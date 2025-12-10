@@ -1,40 +1,53 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irrd: 4.5.0b1 -> 4.5.0b2
-Date: Wed, 10 Dec 2025 09:31:57 +0000
-Message-ID: <469540.patch.d9853b56d2e8@nixpkgs.nixlore.dev>
-In-Reply-To: <469540@nixpkgs.nixlore.dev>
-References: <469540@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Vulkan SDK 1.4.328 -> 1.4.335
+Date: Wed, 10 Dec 2025 09:34:15 +0000
+Message-ID: <469541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469540/commits/d9853b56d2e80f5e8180dafd9661f07336cd9cf4
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469541
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/irrdnet/irrd/compare/v4.5.0b1...v4.5.0b2
----
- pkgs/by-name/ir/irrd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
-index b9d5343b0031..a7378039daf6 100644
---- a/pkgs/by-name/ir/irrd/package.nix
-+++ b/pkgs/by-name/ir/irrd/package.nix
-@@ -41,14 +41,14 @@ in
- 
- py.pkgs.buildPythonPackage rec {
-   pname = "irrd";
--  version = "4.5.0b1";
-+  version = "4.5.0b2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "irrdnet";
-     repo = "irrd";
-     rev = "v${version}";
--    hash = "sha256-Hr/PbC4N/yrYeQ7bTfqIchDFmaL3c4afxV1XS7FR1F8=";
-+    hash = "sha256-MMacxjF0LLSdInSwXwpHJUTdUQJ6sl4yu83vWR/A4Jc=";
-   };
- 
-   postPatch = ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469541
+base-commit: 7828f075c3d7185be92529c7049428b56f2948dd
