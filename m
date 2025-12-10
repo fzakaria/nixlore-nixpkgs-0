@@ -1,8 +1,8 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xterm: extend meta, use finalAttrs
-Date: Wed, 10 Dec 2025 16:12:47 +0000
-Message-ID: <456542.closed.1765383167@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 16:12:50 +0000
+Message-ID: <456542.reopened.1765383170@nixpkgs.nixlore.dev>
 In-Reply-To: <456542@nixpkgs.nixlore.dev>
 References: <456542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
