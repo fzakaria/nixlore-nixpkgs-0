@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: remove git from buildInputs
-Date: Sun, 07 Dec 2025 07:35:55 +0000
-Message-ID: <433821.c3621784830@nixpkgs.nixlore.dev>
-In-Reply-To: <433821@nixpkgs.nixlore.dev>
-References: <433821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.acme: init at 0.4.1
+Date: Wed, 10 Dec 2025 13:35:36 +0000
+Message-ID: <433676.r3562581228@nixpkgs.nixlore.dev>
+In-Reply-To: <433676@nixpkgs.nixlore.dev>
+References: <433676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433821#issuecomment-3621784830
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433676#pullrequestreview-3562581228
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping @lovek323
+Approved.
+
+Reviewed-by: vog <vog@users.noreply.github.com>
