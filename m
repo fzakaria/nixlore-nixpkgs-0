@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] strace: 6.17 -> 6.18
-Date: Wed, 10 Dec 2025 08:17:58 +0000
-Message-ID: <469525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 6.17 -> 6.18
+Date: Wed, 10 Dec 2025 08:17:59 +0000
+Message-ID: <469525.patch.b6c6981befba@nixpkgs.nixlore.dev>
+In-Reply-To: <469525@nixpkgs.nixlore.dev>
+References: <469525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469525/commits/b6c6981befba9f184826c3af3f2efaadcb1aa5f4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468989.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+ChangeLog: https://github.com/strace/strace/releases/tag/v6.18
+(cherry picked from commit af82810f77bd4ff065310262127519b036d9a3a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469525
-base-commit: 1acf2f172ef3d6e31c9913ccb7ba07b13dadfedc
+ pkgs/by-name/st/strace/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
+index 23b9b4b359e8..2bb0ca714f6e 100644
+--- a/pkgs/by-name/st/strace/package.nix
++++ b/pkgs/by-name/st/strace/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "6.17";
++  version = "6.18";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-Cnx77cfvwHbzJCoDEK8q5jwpKjbdQjbweeiKk+mMucA=";
++    hash = "sha256-CtXcupc6aed5ZQ7xyzNbEu5gcW/HMmYJiVvTPm0qcyU=";
+   };
+ 
+   separateDebugInfo = true;
