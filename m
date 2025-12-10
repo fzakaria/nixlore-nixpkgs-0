@@ -1,35 +1,21 @@
-From: "Maor Haimovitz" <maor@mcsimw.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fooyin: add patch for Qt 6.10.1 compatibility
-Date: Wed, 10 Dec 2025 21:43:41 +0000
-Message-ID: <469724.patch.620a930b45b8@nixpkgs.nixlore.dev>
-In-Reply-To: <469724@nixpkgs.nixlore.dev>
-References: <469724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-admin: 1.6.1 -> 2.0.2
+Date: Wed, 10 Dec 2025 21:43:49 +0000
+Message-ID: <469660.rc2608310792@nixpkgs.nixlore.dev>
+In-Reply-To: <469660.patch.86bac5c9b6bd@nixpkgs.nixlore.dev>
+References: <469660@nixpkgs.nixlore.dev> <469660.patch.86bac5c9b6bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469724/commits/620a930b45b8bbb7936ef2551d2f3ddbcecf4932
-X-GitHub-Login: mcsimw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469660#discussion_r2608310792
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fooyin/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
 
-diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
-index 4c65acf2f046..cdaf7c3925bd 100644
---- a/pkgs/by-name/fo/fooyin/package.nix
-+++ b/pkgs/by-name/fo/fooyin/package.nix
-@@ -79,6 +79,12 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  # Fix compatibility with Qt 6.10.1 - should be fixed in next release
-+  postPatch = ''
-+    substituteInPlace src/utils/starrating.cpp \
-+      --replace-fail '.arg(alignment);' '.arg(alignment.toInt());'
-+  '';
-+
-   meta = {
-     description = "Customisable music player";
-     homepage = "https://www.fooyin.org/";
+```suggestion
+    sqlalchemy-with-utils = optional-dependencies.sqlalchemy ++ [
+```
+
+Same for the rest, or use lib.flatten
