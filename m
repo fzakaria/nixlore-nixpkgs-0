@@ -1,33 +1,45 @@
-From: "Connor Baker" <ConnorBaker01@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pkgs/impure-overlays.nix: must always yield a list
-Date: Wed, 10 Dec 2025 00:54:05 +0000
-Message-ID: <469452.patch.e2139c2c73d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.django_5: 5.2.8 -> 5.2.9
+Date: Wed, 10 Dec 2025 00:54:06 +0000
+Message-ID: <469452.patch.064316ce22e8@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/e2139c2c73d6427ff0d2f354c4167de88b7f8961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/064316ce22e8a674e3343e18a861d216137a3929
 X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
-(cherry picked from commit 7c96bdd2e2802fc40225638f3177f07ca50f886f)
----
- pkgs/top-level/impure-overlays.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://docs.djangoproject.com/en/5.2/releases/5.2.9/
+https://www.djangoproject.com/weblog/2025/dec/02/security-releases/
 
-diff --git a/pkgs/top-level/impure-overlays.nix b/pkgs/top-level/impure-overlays.nix
-index 522bb3267429..a46571d08840 100644
---- a/pkgs/top-level/impure-overlays.nix
-+++ b/pkgs/top-level/impure-overlays.nix
-@@ -38,7 +38,7 @@ let
-       )
-     else
-       # it's a file, so the result is the contents of the file itself
--      import path;
-+      [ (import path) ];
- in
- if pathOverlays != "" && builtins.pathExists pathOverlays then
-   overlays pathOverlays
+Fixes: CVE-2025-13372, CVE-2025-64460
+(cherry picked from commit 17c7cd3fff9bf6b9aec76cd261fa2dc0e0cda393)
+---
+ pkgs/development/python-modules/django/5_2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/5_2.nix b/pkgs/development/python-modules/django/5_2.nix
+index 52a828a21e09..0ddc790adb0b 100644
+--- a/pkgs/development/python-modules/django/5_2.nix
++++ b/pkgs/development/python-modules/django/5_2.nix
+@@ -43,7 +43,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.2.8";
++  version = "5.2.9";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ruzQ3CUNqHa0RmxCDBVXbtetkMvz+G/D4/LB/2aBc8I=";
++    hash = "sha256-9URe8hB15WP92AU1YgGGFfZhVxn59gfBRrORZ04L+F0=";
+   };
+ 
+   patches = [
