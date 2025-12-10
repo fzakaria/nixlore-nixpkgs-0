@@ -1,31 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] red: mark rebol unfree
-Date: Wed, 10 Dec 2025 19:42:05 +0000
-Message-ID: <469687.patch.91228fb409e1@nixpkgs.nixlore.dev>
-In-Reply-To: <469687@nixpkgs.nixlore.dev>
-References: <469687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] red: mark rebol unfree
+Date: Wed, 10 Dec 2025 19:42:20 +0000
+Message-ID: <469688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469687/commits/91228fb409e112dccb5f427dcf960ab5314cfec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469688
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61054909e308df9f8a12f38ac2829c69bf89a805)
----
- pkgs/by-name/re/red/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #469478.
 
-diff --git a/pkgs/by-name/re/red/package.nix b/pkgs/by-name/re/red/package.nix
-index 38b84f4f1699..67d193c25ad4 100644
---- a/pkgs/by-name/re/red/package.nix
-+++ b/pkgs/by-name/re/red/package.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
-   rebol = fetchurl {
-     url = "http://www.rebol.com/downloads/v278/rebol-core-278-4-2.tar.gz";
-     sha256 = "1c1v0pyhf3d8z98qc93a5zmx0bbl0qq5lr8mbkdgygqsq2bv2xbz";
-+    meta.license = lib.licenses.unfree; # https://www.rebol.com/license.html
-   };
- 
-   buildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469688
+base-commit: 469b1a5375ce3fe583b0b6496832e95df05c3c79
