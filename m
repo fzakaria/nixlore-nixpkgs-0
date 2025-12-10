@@ -1,29 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fix inputDerivation in case of __structuredAttrs
-Date: Wed, 10 Dec 2025 19:22:10 +0000
-Message-ID: <469652.rc2607931015@nixpkgs.nixlore.dev>
-In-Reply-To: <469652.patch.04c3ba5606c3@nixpkgs.nixlore.dev>
-References: <469652@nixpkgs.nixlore.dev> <469652.patch.04c3ba5606c3@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 19:22:35 +0000
+Message-ID: <469652.c3638616723@nixpkgs.nixlore.dev>
+In-Reply-To: <469652@nixpkgs.nixlore.dev>
+References: <469652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#discussion_r2607931015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#issuecomment-3638616723
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -860,12 +860,23 @@ let
-> [...]
-> +      # inputDerivation produces the inputs; not the outputs, so any
-> +      # restrictions on what used to be the outputs don't serve a purpose
-> +      # anymore.
-> +      outputCheckAttrs = [
-> +        "allowedReferences"
-> +        "allowedRequisites"
-> +        "disallowedReferences"
-> +        "dsiallowedRequisites"
-
-```suggestion
-        "disallowedRequisites"
-```
+Let's get the tests from that other PR (and add more of them), too.
