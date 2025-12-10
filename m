@@ -1,13 +1,13 @@
-From: "drafolin" <drafolin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta3.2 -> 6.0.0-beta3.3, fix update script
-Date: Wed, 10 Dec 2025 12:30:20 +0000
-Message-ID: <469432.c3636878650@nixpkgs.nixlore.dev>
-In-Reply-To: <469432@nixpkgs.nixlore.dev>
-References: <469432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray-minimal: 2.0.3 -> 2.0.5
+Date: Wed, 10 Dec 2025 12:33:19 +0000
+Message-ID: <469234.c3636889443@nixpkgs.nixlore.dev>
+In-Reply-To: <469234@nixpkgs.nixlore.dev>
+References: <469234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469432#issuecomment-3636878650
-X-GitHub-Login: drafolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469234#issuecomment-3636889443
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 469432`
-Commit: `7ebfc639455e5621a7bd78aaacaf72d59f9bbc94`
+Command: `nixpkgs-review pr 469234`
+Commit: `393e97ed15b30025560b08b1ef4725f27a6ee317`
 
 ---
 ### `x86_64-linux`
 
+  :x: 1 package failed to build:
+
+- syncthingtray-minimal
+
   :white_check_mark: 1 package built:
 
-- teamspeak6-client
+- syncthingtray
