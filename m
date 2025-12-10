@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.16.1 -> 3.16.4
-Date: Wed, 10 Dec 2025 06:15:45 +0000
-Message-ID: <469404.c3635561681@nixpkgs.nixlore.dev>
-In-Reply-To: <469404@nixpkgs.nixlore.dev>
-References: <469404@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: nixos/systemd/user requires linger enabled
+Date: Wed, 10 Dec 2025 06:16:40 +0000
+Message-ID: <469258.c3635563613@nixpkgs.nixlore.dev>
+In-Reply-To: <469258@nixpkgs.nixlore.dev>
+References: <469258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469404#issuecomment-3635561681
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469258#issuecomment-3635563613
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7karni wants to merge this PR.
+I disagree, not every piece of software makes sense to document in the (already bloated) NixOS manual. Systemd should document systemd behaviour (and they already do). Also, the error message comes from dbus code, not nixpkgs.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: 7karni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: 7karni is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+If this should be documented anywhere, it'd best go in wiki.nixos.org... where it's already documented: https://wiki.nixos.org/wiki/Systemd/User_Services#Keeping_user_services_running_after_logout
