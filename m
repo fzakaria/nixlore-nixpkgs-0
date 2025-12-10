@@ -1,15 +1,23 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rtl88x2bu: unstable-2025-05-29 -> unstable-2025-12-4
-Date: Wed, 10 Dec 2025 15:46:33 +0000
-Message-ID: <467938.c3637731007@nixpkgs.nixlore.dev>
-In-Reply-To: <467938@nixpkgs.nixlore.dev>
-References: <467938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Justfile: Initialise Justfile with common commands
+Date: Wed, 10 Dec 2025 16:29:37 +0000
+Message-ID: <467740.rc2607367821@nixpkgs.nixlore.dev>
+In-Reply-To: <467740.patch.5f74000a1497@nixpkgs.nixlore.dev>
+References: <467740@nixpkgs.nixlore.dev> <467740.patch.5f74000a1497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467938#issuecomment-3637731007
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467740#discussion_r2607367821
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some error about an `from_timer` and `timer` being undeclared value, which doesn't happen with my local package for some reasons even tho they're exactly the same
+> diff --git a/Justfile b/Justfile
+> @@ -0,0 +1,42 @@
+> +# Format
+> +#
+> +# Formats all files
+> +fmt:
+> +	nix fmt
+
+between running just fmt and nix fmt, we do not gain anything
