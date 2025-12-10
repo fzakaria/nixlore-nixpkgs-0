@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 315.251202.0 -> 315.251204.0
-Date: Wed, 10 Dec 2025 17:22:32 +0000
-Message-ID: <469656.patch.bc082fa91b09@nixpkgs.nixlore.dev>
-In-Reply-To: <469656@nixpkgs.nixlore.dev>
-References: <469656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2025-11-26 -> 0-unstable-2025-12-03
+Date: Wed, 10 Dec 2025 17:22:37 +0000
+Message-ID: <469626.merged.1765387357@nixpkgs.nixlore.dev>
+In-Reply-To: <469626@nixpkgs.nixlore.dev>
+References: <469626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469656/commits/bc082fa91b09641655b018c5575362a1ebbff158
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469626
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03555d2362f26574c9b0eeb4921484079bdf0af4)
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 92cb8783ca1f..46942f129eb7 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "315.251202.0";
-+  version = "315.251204.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-DcuOA0fDmPu0vYjHqS/AEKsMkYrnK/ZjbwMds4WwhAk=";
-+    hash = "sha256-abXveYT07uLrM5jJb9gd/u+CzhFnFQj2Zcg+AMp+UC4=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+Merged into master as 558250507ecca4df5b6dddd71512c33c78eb3b29.
