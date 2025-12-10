@@ -1,27 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] rke2_1_31: mark as vulnerable due to EOL
-Date: Wed, 10 Dec 2025 17:01:13 +0000
-Message-ID: <469588.rc2607484582@nixpkgs.nixlore.dev>
-In-Reply-To: <469588.rc2606737207@nixpkgs.nixlore.dev>
-References: <469588@nixpkgs.nixlore.dev> <469588.rc2606737207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse{,3}: fix build for FreeBSD
+Date: Wed, 10 Dec 2025 17:02:43 +0000
+Message-ID: <469637.rc2607489168@nixpkgs.nixlore.dev>
+In-Reply-To: <469637.rc2607388111@nixpkgs.nixlore.dev>
+References: <469637@nixpkgs.nixlore.dev> <469637.rc2607388111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469588#discussion_r2607484582
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469637#discussion_r2607489168
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
-> @@ -5,15 +5,19 @@ let
+> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
+> @@ -68,13 +70,17 @@ stdenv.mkDerivation rec {
 > [...]
-> +        updateScript = [
-> +          ./update-script.sh
-> +          "31"
-> +        ];
-> +      }
-> +    ) extraArgs).overrideAttrs
-> +      {
-> +        meta.knownVulnerabilities = [ "rke2_1_31 has reached end-of-life" ];
+>      "out"
+>      "dev"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+>      "man"
+>    ]
+> -  ++ lib.optional isFuse3 "udev";
+> +  ++ lib.optional (isFuse3 && stdenv.hostPlatform.isLinux) "udev";
 
-Good point
+FreeBSD has a udev compatibility layer. I didn't include it because I didn't see that udev was actually being provided as a dependency here. Should I provide it?
