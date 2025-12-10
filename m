@@ -1,30 +1,15 @@
-From: "Tomuus" <Tomuus@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to make Steam x86_64-linux package available to download on aarch64-linux
-Date: Wed, 10 Dec 2025 07:56:59 +0000
-Message-ID: <469326.c3635834645@nixpkgs.nixlore.dev>
-In-Reply-To: <469326@nixpkgs.nixlore.dev>
-References: <469326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: add rust-jemalloc-sys to buildInputs
+Date: Wed, 10 Dec 2025 08:00:07 +0000
+Message-ID: <469512.merged.1765353607@nixpkgs.nixlore.dev>
+In-Reply-To: <469512@nixpkgs.nixlore.dev>
+References: <469512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469326#issuecomment-3635834645
-X-GitHub-Login: Tomuus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469512
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still throws the same error, here's a part of my config
-```
-{ pkgs, ... }:
-
-{
-	nixpkgs.config.allowUnsupportedSystem = true;
-
-  environment.systemPackages = with pkgs; [
-		apfs-fuse
-		steam
-		qemu
-		edk2
-  ];
-}
-```
-error: i686 Linux package set can only be used with the x86 family.
+Merged into master as cedfbb6950e8c74fd9ea50e08db389f1774a12ff.
