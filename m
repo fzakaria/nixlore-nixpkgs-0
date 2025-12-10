@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskus: 0.8.0 -> 0.9.0
-Date: Wed, 10 Dec 2025 12:32:35 +0000
-Message-ID: <468576.merged.1765369955@nixpkgs.nixlore.dev>
-In-Reply-To: <468576@nixpkgs.nixlore.dev>
-References: <468576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Crypto kernel modules cleanup
+Date: Wed, 10 Dec 2025 17:28:51 +0000
+Message-ID: <468804.c3638186020@nixpkgs.nixlore.dev>
+In-Reply-To: <468804@nixpkgs.nixlore.dev>
+References: <468804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468576
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468804#issuecomment-3638186020
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a2909bd08b19a13f30c3899fcafe30fec660d8.
+> @jmbaur could this be backported to 25.11 too?
+
+That sounds fine to me, do you mind adding the label?
