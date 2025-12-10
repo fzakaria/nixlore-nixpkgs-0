@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-12-02 -> 0-unstable-2025-12-07
-Date: Wed, 10 Dec 2025 21:19:30 +0000
-Message-ID: <469555.merged.1765401570@nixpkgs.nixlore.dev>
-In-Reply-To: <469555@nixpkgs.nixlore.dev>
-References: <469555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: fix build
+Date: Wed, 10 Dec 2025 21:20:47 +0000
+Message-ID: <469521.merged.1765401647@nixpkgs.nixlore.dev>
+In-Reply-To: <469521@nixpkgs.nixlore.dev>
+References: <469521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469555
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469521
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dc3425d2692c173f35e07b755ba1044c807374f.
+Merged into master as 3d94170a2b8b2838b007fa8493196e88450768ae.
