@@ -1,15 +1,30 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modular-services: add systemd.mainExecStart option
-Date: Wed, 10 Dec 2025 11:42:10 +0000
-Message-ID: <469450.c3636685835@nixpkgs.nixlore.dev>
-In-Reply-To: <469450@nixpkgs.nixlore.dev>
-References: <469450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: init at 1.21.1
+Date: Wed, 10 Dec 2025 11:44:02 +0000
+Message-ID: <469229.rc2606338003@nixpkgs.nixlore.dev>
+In-Reply-To: <469229.patch.83ffe6a48aa1@nixpkgs.nixlore.dev>
+References: <469229@nixpkgs.nixlore.dev> <469229.patch.83ffe6a48aa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469450#issuecomment-3636685835
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469229#discussion_r2606338003
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can update the ghostunnel example to be a lot simpler with this change
+> diff --git a/pkgs/by-name/te/terragrunt-atlantis-config/package.nix b/pkgs/by-name/te/terragrunt-atlantis-config/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-X main.VERSION=${finalAttrs.version}"
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```
+#208242
