@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.{promtheus,-app}: 1.2 -> 1.3
-Date: Wed, 10 Dec 2025 06:09:08 +0000
-Message-ID: <469177.rc2605328238@nixpkgs.nixlore.dev>
-In-Reply-To: <469177.rc2603067577@nixpkgs.nixlore.dev>
-References: <469177@nixpkgs.nixlore.dev> <469177.rc2603067577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] radicle-ci-broker: 0.23.0 -> 0.24.0
+Date: Wed, 10 Dec 2025 06:10:36 +0000
+Message-ID: <469506.merged.1765347036@nixpkgs.nixlore.dev>
+In-Reply-To: <469506@nixpkgs.nixlore.dev>
+References: <469506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469177#discussion_r2605328238
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469506
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/prometheus/default.nix b/pkgs/development/ocaml-modules/prometheus/default.nix
-> @@ -4,32 +4,30 @@
-> [...]
->  }:
->  
->  buildDunePackage rec {
->    pname = "prometheus";
-> -  version = "1.2";
-> +  version = "1.3";
->  
->    src = fetchurl {
-
-This is wrong. Please revert this change.
+Merged into release-25.11 as 1acf2f172ef3d6e31c9913ccb7ba07b13dadfedc.
