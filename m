@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: remove entry from all-packages
-Date: Wed, 10 Dec 2025 20:13:53 +0000
-Message-ID: <468932.c3638796049@nixpkgs.nixlore.dev>
-In-Reply-To: <468932@nixpkgs.nixlore.dev>
-References: <468932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 1.15.0 -> 1.16.0
+Date: Wed, 10 Dec 2025 21:22:07 +0000
+Message-ID: <469017.merged.1765401727@nixpkgs.nixlore.dev>
+In-Reply-To: <469017@nixpkgs.nixlore.dev>
+References: <469017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468932#issuecomment-3638796049
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469017
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this.
+Merged into master as 2542bd62caa96a697c7ead4280dec6c625331410.
