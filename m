@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 5.3.0 -> 5.4.0
-Date: Wed, 10 Dec 2025 01:54:08 +0000
-Message-ID: <469471.patch.88a9907848c9@nixpkgs.nixlore.dev>
-In-Reply-To: <469471@nixpkgs.nixlore.dev>
-References: <469471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desync: enable tests
+Date: Wed, 10 Dec 2025 01:57:31 +0000
+Message-ID: <469469.c3635023594@nixpkgs.nixlore.dev>
+In-Reply-To: <469469@nixpkgs.nixlore.dev>
+References: <469469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469471/commits/88a9907848c91819a7ae7a6e8c9f6de0bae76416
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469469#issuecomment-3635023594
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 25e5da899c68..4e1ad54ad9ef 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "myks";
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     tag = "v${version}";
--    hash = "sha256-oPes5a7szsiYe4B7kYC8io2G7SBVmON+p2sDF21PNxM=";
-+    hash = "sha256-Q8Qtxb+eUaw0eX3F/jkgKKHmjApZ/UsTE+LeJ1FKoCg=";
-   };
- 
--  vendorHash = "sha256-EZnmEYIGvE3BN7S70TsiE1Dkup73bORFx1rYx0cB8Qk=";
-+  vendorHash = "sha256-wHP/l8Evu6F9Kzm88EQv9JMONI3OlWB3jB+88RgzKmo=";
- 
-   subPackages = ".";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469469`
+Commit: `a5b1997496788af6c2323d3f11cbfc5a72065a8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- desync
