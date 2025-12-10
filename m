@@ -1,42 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pgmpy: reduce test dependencies
-Date: Wed, 10 Dec 2025 20:23:15 +0000
-Message-ID: <469703.patch.7ff04e0790b3@nixpkgs.nixlore.dev>
-In-Reply-To: <469703@nixpkgs.nixlore.dev>
-References: <469703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-xet: init at 0.2.0
+Date: Wed, 10 Dec 2025 20:27:42 +0000
+Message-ID: <469690.c3638839452@nixpkgs.nixlore.dev>
+In-Reply-To: <469690@nixpkgs.nixlore.dev>
+References: <469690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469703/commits/7ff04e0790b30c3e5e6e47182b61a8d3c2eb6155
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469690#issuecomment-3638839452
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pgmpy/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pgmpy/default.nix b/pkgs/development/python-modules/pgmpy/default.nix
-index 9079a40236f4..2d0922df3a11 100644
---- a/pkgs/development/python-modules/pgmpy/default.nix
-+++ b/pkgs/development/python-modules/pgmpy/default.nix
-@@ -22,9 +22,7 @@
-   # tests
-   pytestCheckHook,
-   pytest-cov-stub,
--  coverage,
-   mock,
--  black,
- }:
- buildPythonPackage rec {
-   pname = "pgmpy";
-@@ -75,9 +73,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     # xdoctest
-     pytest-cov-stub
--    coverage
-     mock
--    black
-   ];
- 
-   pythonImportsCheck = [ "pgmpy" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 469690`
+Commit: [`02d113655481ade5db423bd93d7d875c53716ca8`](https://github.com/NixOS/nixpkgs/commit/02d113655481ade5db423bd93d7d875c53716ca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02d113655481ade5db423bd93d7d875c53716ca8..pull/469690/head))
+Merge: [`2fc26558cb4c908116072801bfc28d363297e02c`](https://github.com/NixOS/nixpkgs/commit/2fc26558cb4c908116072801bfc28d363297e02c)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/20111479650
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-xet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-xet
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- git-xet
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- git-xet
