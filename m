@@ -1,15 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-python-client: 0.27.1 -> 0.28.0
-Date: Wed, 10 Dec 2025 09:15:30 +0000
-Message-ID: <469474.merged.1765358130@nixpkgs.nixlore.dev>
-In-Reply-To: <469474@nixpkgs.nixlore.dev>
-References: <469474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 3.0.2 -> 3.0.3
+Date: Wed, 10 Dec 2025 09:17:47 +0000
+Message-ID: <469453.r3561501175@nixpkgs.nixlore.dev>
+In-Reply-To: <469453@nixpkgs.nixlore.dev>
+References: <469453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469474
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469453#pullrequestreview-3561501175
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e301db9669f3d11e194410ac07e90beb6d1dac7.
+Approved.
+
+A quick shows no issue.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469453`
+Commit: `5dec6203075d4131c542cb49bae2cabc441d14eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosign
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
