@@ -1,41 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tun2proxy: 0.7.16 -> 0.7.17
-Date: Wed, 10 Dec 2025 19:03:39 +0000
-Message-ID: <469681.patch.7214fbfc5204@nixpkgs.nixlore.dev>
-In-Reply-To: <469681@nixpkgs.nixlore.dev>
-References: <469681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laravel: 5.23.1 -> 5.23.2
+Date: Wed, 10 Dec 2025 19:08:06 +0000
+Message-ID: <469590.c3638565651@nixpkgs.nixlore.dev>
+In-Reply-To: <469590@nixpkgs.nixlore.dev>
+References: <469590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469681/commits/7214fbfc520458907f973e0521312c9c711ef92f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469590#issuecomment-3638565651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tun2proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@heisfer wants to merge this PR.
 
-diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
-index 65a6c7c45920..eba43cc309b7 100644
---- a/pkgs/by-name/tu/tun2proxy/package.nix
-+++ b/pkgs/by-name/tu/tun2proxy/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tun2proxy";
--  version = "0.7.16";
-+  version = "0.7.17";
- 
-   src = fetchCrate {
-     pname = "tun2proxy";
-     inherit (finalAttrs) version;
--    hash = "sha256-VO0dxX2FVKFSW157HYJxvlc2Xe6W+npw+4ls/1ePu80=";
-+    hash = "sha256-QcXFDR5JbjGX2KjGBD2Wd5eSFVTxfXUkSCWhV5QO+r4=";
-   };
- 
--  cargoHash = "sha256-CWaHHKuDr731cf3tms4Sg9NvCjW0TgmxG3vO37z/UrE=";
-+  cargoHash = "sha256-jzUL342AOgaWnS1NBbI/WMXiGHht+eva3yGVlAQeJfo=";
- 
-   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: heisfer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: heisfer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
