@@ -1,46 +1,56 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desync: enable tests
-Date: Wed, 10 Dec 2025 01:52:16 +0000
-Message-ID: <469469.patch.600c38c8b2d5@nixpkgs.nixlore.dev>
-In-Reply-To: <469469@nixpkgs.nixlore.dev>
-References: <469469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deskflow: 1.24.0 -> 1.25.0
+Date: Wed, 10 Dec 2025 01:52:23 +0000
+Message-ID: <469470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469469/commits/600c38c8b2d55a17ba771a255f570d0ba57c91d9
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469470
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/desync/package.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+https://github.com/deskflow/deskflow/releases/tag/v1.25.0
+https://github.com/deskflow/deskflow/compare/v1.24.0...v1.25.0
 
-diff --git a/pkgs/by-name/de/desync/package.nix b/pkgs/by-name/de/desync/package.nix
-index 66ada1106567..4774a38a0fff 100644
---- a/pkgs/by-name/de/desync/package.nix
-+++ b/pkgs/by-name/de/desync/package.nix
-@@ -21,8 +21,21 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  # nix builder doesn't have access to test data; tests fail for reasons unrelated to binary being bad.
--  doCheck = false;
-+  # required for TestHTTPHandlerReadWrite and other tests
-+  __darwinAllowLocalNetworking = true;
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        "TestMountIndex" # FUSE does not work in sandbox
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+        # sendfile is not permitted in Darwin sandbox
-+        "TestS3StoreGetChunk/fail"
-+        "TestS3StoreGetChunk/recover"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd desync \
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469470
+base-commit: 6a65168d976afcf68f2b392bee98f00b1ec88cab
