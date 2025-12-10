@@ -1,56 +1,45 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/meilisearch: enable experimental dumpless upgrade by default
-Date: Wed, 10 Dec 2025 15:27:03 +0000
-Message-ID: <469620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/meilisearch: enable experimental dumpless upgrade by default
+Date: Wed, 10 Dec 2025 15:27:04 +0000
+Message-ID: <469620.patch.e8d7ea8b88cb@nixpkgs.nixlore.dev>
+In-Reply-To: <469620@nixpkgs.nixlore.dev>
+References: <469620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469620/commits/e8d7ea8b88cb2c58ee320e66f70a3e76eb79f072
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #327978
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] manually in repl
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/search/meilisearch.md  | 2 ++
+ nixos/modules/services/search/meilisearch.nix | 3 +++
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469620
-base-commit: ac3f8faff5c1a4191489c7b2f006d9adf4797425
+diff --git a/nixos/modules/services/search/meilisearch.md b/nixos/modules/services/search/meilisearch.md
+index 5f906ae9ed96..4db76aae4d70 100644
+--- a/nixos/modules/services/search/meilisearch.md
++++ b/nixos/modules/services/search/meilisearch.md
+@@ -38,4 +38,6 @@ you first need to add documents to an index before you can search for documents.
+ 
+ - `dump_dir` and `snapshot_dir` are set to `/var/lib/meilisearch/dumps` and `/var/lib/meilisearch/snapshots`, respectively. This is equivalent to the upstream defaults.
+ 
++- `experimental_dumpless_upgrade` is set to true by default in order to allow unattended upgrades.
++
+ - All other options inherit their upstream defaults. In particular, the default configuration uses `env = "development"`, which doesn't require a master key, in which case all routes are unprotected.
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+index fd0dccbb306f..326e89e62fc1 100644
+--- a/nixos/modules/services/search/meilisearch.nix
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -179,6 +179,9 @@ in
+ 
+       # this is intentionally different from upstream's default.
+       no_analytics = lib.mkDefault true;
++
++      # allow updating without manual intervention
++      experimental_dumpless_upgrade = lib.mkDefault true;
+     };
+ 
+     # used to restore dumps
