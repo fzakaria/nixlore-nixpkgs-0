@@ -1,53 +1,75 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {luaPackages,vimPlugins}.neorg-interim-ls: add package
-Date: Wed, 10 Dec 2025 23:55:37 +0000
-Message-ID: <469749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.neorg-interim-ls: add package
+Date: Wed, 10 Dec 2025 23:55:38 +0000
+Message-ID: <469749.patch.db1677833f94@nixpkgs.nixlore.dev>
+In-Reply-To: <469749@nixpkgs.nixlore.dev>
+References: <469749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469749/commits/db1677833f94597feb3f6cf61c2c93864dcb2a0b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469749
-base-commit: a8ff815b2e15b31eae101c2920e430a81d82eaa5
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 2acc4786f130..8e13906fb6f7 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -121,6 +121,7 @@ mini.test,,,,,,
+ moonscript,https://raw.githubusercontent.com/leafo/moonscript/master/moonscript-dev-1.rockspec,,,,,arobyn
+ mpack,,,,,,
+ neorg,,,,,,GaetanLepage
++neorg-interim-ls,,,,,,
+ neotest,,,,,,mrcjkb
+ nlua,,,,,,teto
+ nui.nvim,,,,,,mrcjkb
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 1cf9ccb8e895..4f779987cf29 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3964,6 +3964,38 @@ final: prev: {
+     }
+   ) { };
+ 
++  neorg-interim-ls = callPackage (
++    {
++      buildLuarocksPackage,
++      fetchurl,
++      fetchzip,
++      luaOlder,
++      neorg,
++    }:
++    buildLuarocksPackage {
++      pname = "neorg-interim-ls";
++      version = "2.1.1-1";
++      knownRockspec =
++        (fetchurl {
++          url = "mirror://luarocks/neorg-interim-ls-2.1.1-1.rockspec";
++          sha256 = "0kx8ql89yadlhnw2jl7ck950vrzs0ihjm079mg0vlnklriw4zw5v";
++        }).outPath;
++      src = fetchzip {
++        url = "https://github.com/benlubas/neorg-interim-ls/archive/v2.1.1.zip";
++        sha256 = "1vszvmsy27n68ivi6bmk1hifi00dg33mc9iz66nv2gfmwcfwbsfz";
++      };
++
++      disabled = luaOlder "5.1";
++      propagatedBuildInputs = [ neorg ];
++
++      meta = {
++        homepage = "https://github.com/benlubas/neorg-interim-ls";
++        description = "Temporarily providing a limited set of LSP features to neorg";
++        license.fullName = "MIT";
++      };
++    }
++  ) { };
++
+   neotest = callPackage (
+     {
+       buildLuarocksPackage,
