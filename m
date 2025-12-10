@@ -1,29 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.crowbar: 0.2.1 -> 0.2.2
-Date: Wed, 10 Dec 2025 10:00:59 +0000
-Message-ID: <468998.rc2605978036@nixpkgs.nixlore.dev>
-In-Reply-To: <468998.patch.4c8359600bbc@nixpkgs.nixlore.dev>
-References: <468998@nixpkgs.nixlore.dev> <468998.patch.4c8359600bbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: build native image
+Date: Wed, 10 Dec 2025 10:17:33 +0000
+Message-ID: <468980.c3636352039@nixpkgs.nixlore.dev>
+In-Reply-To: <468980@nixpkgs.nixlore.dev>
+References: <468980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468998#discussion_r2605978036
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468980#issuecomment-3636352039
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/crowbar/default.nix b/pkgs/development/ocaml-modules/crowbar/default.nix
-> @@ -14,24 +13,21 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "stedolan";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-0jjwiOZ9Ut+dv5Iw4xNvf396WTehT1VClxY9VHicw4U=";
-> +    repo = "crowbar";
-> +    rev = "v${finalAttrs.version}";
+@hesiod Builds fine on `aarch64-linux` too, but there's an error here: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/20091559448/job/57639989877#step:6:4575
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Seems to be non-blocking, would like to know your thoughts around it.
