@@ -1,41 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2025.11.4 -> 2025.11.5
-Date: Wed, 10 Dec 2025 21:56:14 +0000
-Message-ID: <469726.patch.7896ff47be99@nixpkgs.nixlore.dev>
-In-Reply-To: <469726@nixpkgs.nixlore.dev>
-References: <469726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] frigate: 0.16.2 -> 0.16.3
+Date: Wed, 10 Dec 2025 22:02:30 +0000
+Message-ID: <469727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469726/commits/7896ff47be9967c5c1954b737e1d60e65f7606f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469727
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.11.5
-(cherry picked from commit 6fd1e66df1dbbb151c49e461f218e1e4641c89f2)
----
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #469507.
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 88cdf44ba5a1..3ee54e8e168d 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.11.4";
-+  version = "2025.11.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-uV5lSlAFHTxIJqkvwRiDWcB2Hw+z+4+phBm2JHld4jA=";
-+    hash = "sha256-ln+LuV//FVb+Jy6cMNth6RaFtusf/ZCLtYowlDnBybE=";
-   };
- 
-   patches = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469727
+base-commit: 6d65bad6b4797f93b396e1e0df193ee171971d3f
