@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.7.1 -> 0.7.2
-Date: Wed, 10 Dec 2025 23:46:45 +0000
-Message-ID: <469739.merged.1765410405@nixpkgs.nixlore.dev>
-In-Reply-To: <469739@nixpkgs.nixlore.dev>
-References: <469739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gns3-{gui,server}: 2.2.54 -> 2.2.55
+Date: Wed, 10 Dec 2025 23:47:19 +0000
+Message-ID: <469747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469747
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f326f1b1ebdf600fcbbe84e25d2bdcfb2bcaac0.
+Bot-based backport to `release-25.11`, triggered by a label in #464326.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469747
+base-commit: 64f8ab902f9a196c79517b5a795c4e451cab5a02
