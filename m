@@ -1,44 +1,51 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "Hugo Renard" <hugo.renard@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/50] cosmic-settings: 1.0.0-beta.9 -> 1.0.0
+Subject: [PATCH 1/1] listmonk: fix missing altcha
 Date: Wed, 10 Dec 2025 23:45:07 +0000
-Message-ID: <469745.patch.482a3e96326c@nixpkgs.nixlore.dev>
-In-Reply-To: <469745@nixpkgs.nixlore.dev>
-References: <469745@nixpkgs.nixlore.dev>
+Message-ID: <469746.patch.c5f504a81e96@nixpkgs.nixlore.dev>
+In-Reply-To: <469746@nixpkgs.nixlore.dev>
+References: <469746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/482a3e96326cde5abb6f6b9277fb7e822d072ffc
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469746/commits/c5f504a81e96b55b6a447356e1d61588c0915ec9
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-settings/compare/epoch-1.0.0-beta.9...epoch-1.0.0
+(cherry picked from commit eab64cf579972e674244af1d5a920efc91f917ac)
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/listmonk/frontend.nix | 5 +++--
+ pkgs/by-name/li/listmonk/package.nix  | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index 73cdba2478cf..3dc447b647b5 100644
---- a/pkgs/by-name/co/cosmic-settings/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -27,17 +27,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings";
--  version = "1.0.0-beta.9";
-+  version = "1.0.0";
+diff --git a/pkgs/by-name/li/listmonk/frontend.nix b/pkgs/by-name/li/listmonk/frontend.nix
+index bdfd81be7d64..53edf18c3608 100644
+--- a/pkgs/by-name/li/listmonk/frontend.nix
++++ b/pkgs/by-name/li/listmonk/frontend.nix
+@@ -27,8 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-settings";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-MNse8aUfRuJ7svNWv/b+XF2LVNKw4O6oZN7bUmrPE78=";
-+    hash = "sha256-tmMxZk7dThuPsLG8RMnEcrbVB1b4Cb+nn3IXkTNbZW0=";
-   };
+   installPhase = ''
+-    mkdir $out
+-    cp -R dist/* $out
++    mkdir -p $out/admin
++    cp -R dist/* $out/admin
++    cp node_modules/altcha/dist/altcha.umd.cjs $out/altcha.umd.js
+   '';
  
--  cargoHash = "sha256-zubJwm+4Jb6Fv2+tu93It4wkD9KJe3KaPUkxlWAvuZE=";
-+  cargoHash = "sha256-wCAh7JoyDT0ugq2k0hV76lAMQb4rgND5TpMRjN4VqmI=";
- 
-   nativeBuildInputs = [
-     cmake
+   inherit meta;
+diff --git a/pkgs/by-name/li/listmonk/package.nix b/pkgs/by-name/li/listmonk/package.nix
+index 5fb2751d1412..cc7b83e15737 100644
+--- a/pkgs/by-name/li/listmonk/package.nix
++++ b/pkgs/by-name/li/listmonk/package.nix
+@@ -46,8 +46,9 @@ buildGoModule (finalAttrs: {
+         "queries.sql"
+         "permissions.json"
+         "static/public:/public"
++        "${finalAttrs.passthru.frontend}/altcha.umd.js:/public/static/altcha.umd.js"
+         "static/email-templates"
+-        "${finalAttrs.passthru.frontend}:/admin"
++        "${finalAttrs.passthru.frontend}/admin:/admin"
+         "i18n:/i18n"
+       ];
+     in
