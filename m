@@ -1,33 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 3.0.2 -> 3.0.3
-Date: Wed, 10 Dec 2025 09:17:47 +0000
-Message-ID: <469453.r3561501175@nixpkgs.nixlore.dev>
-In-Reply-To: <469453@nixpkgs.nixlore.dev>
-References: <469453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diod: 1.0.24 -> 1.1.0
+Date: Wed, 10 Dec 2025 09:18:53 +0000
+Message-ID: <469384.c3636114403@nixpkgs.nixlore.dev>
+In-Reply-To: <469384@nixpkgs.nixlore.dev>
+References: <469384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469453#pullrequestreview-3561501175
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384#issuecomment-3636114403
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-A quick shows no issue.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469453`
-Commit: `5dec6203075d4131c542cb49bae2cabc441d14eb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosign
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Ops, fixed.
