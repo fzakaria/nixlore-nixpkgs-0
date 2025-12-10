@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin-unwrapped: 145.0.2 -> 146.0
-Date: Wed, 10 Dec 2025 10:20:37 +0000
-Message-ID: <469021.closed.1765362037@nixpkgs.nixlore.dev>
-In-Reply-To: <469021@nixpkgs.nixlore.dev>
-References: <469021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.10 -> 3.2.11
+Date: Wed, 10 Dec 2025 10:26:20 +0000
+Message-ID: <468782.c3636388340@nixpkgs.nixlore.dev>
+In-Reply-To: <468782@nixpkgs.nixlore.dev>
+References: <468782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469021
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468782#issuecomment-3636388340
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I misspelled electron...
