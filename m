@@ -1,23 +1,63 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 4.6.3 -> 4.6.4
-Date: Wed, 10 Dec 2025 15:14:09 +0000
-Message-ID: <469322.c3637573722@nixpkgs.nixlore.dev>
-In-Reply-To: <469322@nixpkgs.nixlore.dev>
-References: <469322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 6981 -> 7342
+Date: Wed, 10 Dec 2025 15:23:07 +0000
+Message-ID: <469472.c3637616006@nixpkgs.nixlore.dev>
+In-Reply-To: <469472@nixpkgs.nixlore.dev>
+References: <469472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469322#issuecomment-3637573722
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469472#issuecomment-3637616006
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to have all other machines of these architectures available as remote builders, and then you run:
+## `nixpkgs-review` result
 
-```
-nixpkgs-review pr --systems 'aarch64-linux x86_64-linux aarch64-darwin x86_64-darwin' --post-result 469322
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-As for 'where did I get so many computers?', See:
+Command: `nixpkgs-review pr 469472 --additional-package llama-cpp.passthru.tests`
+Commit: `09a6a0c2dde1db0de8911bdd50e331ccd5605361`
 
-https://nix-community.org/community-builders/
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+- tabby
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+- tabby
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- llama-cpp
+- llama-cpp-vulkan
+- llama-cpp.passthru.tests.metal
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- llama-cpp (llama-cpp.passthru.tests.metal)
+- llama-cpp-vulkan
+- tabby
