@@ -1,20 +1,28 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: navidrome: Jukebox mode does not work
-Date: Wed, 10 Dec 2025 01:44:13 +0000
-Message-ID: <442873.c3634999431@nixpkgs.nixlore.dev>
-In-Reply-To: <442873@nixpkgs.nixlore.dev>
-References: <442873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
+Date: Wed, 10 Dec 2025 17:23:04 +0000
+Message-ID: <443046.c3638161252@nixpkgs.nixlore.dev>
+In-Reply-To: <443046@nixpkgs.nixlore.dev>
+References: <443046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442873#issuecomment-3634999431
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443046#issuecomment-3638161252
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is due to private devices afaict,
-[this](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/audio/navidrome.nix#L149) is where its set
-and the navidrome documentation mentions this [here](https://www.navidrome.org/docs/installation/linux/#create-a-systemd-unit).
+Thank you, @booxter, for dealing with all my requests. This is great work, I'll follow through with it now.
 
-IMO this should be exposed as an option in the nixos module here, something like "enableJukebox", this could/should include mpv conditionally as well.
-I'm not setup to make / test a PR for this service but it should be an easy change if anyone wants to give it a go.
+- [x] Merge this PR into master
+- [x] Merge into staging-next
+- [x] Merge into staging
+- [x] Merge into staging-nixos
+- [x] Merge into haskell-updates
+- [x] Create new PR for release-25.11 https://github.com/NixOS/nixpkgs/pull/469667
+- [x] Merge into staging-next-25.11
+- [x] Merge into staging-25.11
+- [x] Add `.git-blame-ignore-revs` entry on master https://github.com/NixOS/nixpkgs/pull/469665
+- [x] Add `.git-blame-ignore-revs` entry on release-25.11 https://github.com/NixOS/nixpkgs/pull/469671
+
+Not doing it for 25.05 anymore, because that's close to EOL.
