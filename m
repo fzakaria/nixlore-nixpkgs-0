@@ -1,27 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monado: 25.0.0 -> 25.1.0
-Date: Wed, 10 Dec 2025 11:16:36 +0000
-Message-ID: <469440.c3636592360@nixpkgs.nixlore.dev>
-In-Reply-To: <469440@nixpkgs.nixlore.dev>
-References: <469440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.99.5 -> 0.100.0
+Date: Wed, 10 Dec 2025 11:23:19 +0000
+Message-ID: <469420.c3636617348@nixpkgs.nixlore.dev>
+In-Reply-To: <469420@nixpkgs.nixlore.dev>
+References: <469420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469440#issuecomment-3636592360
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469420#issuecomment-3636617348
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469440`
-Commit: `6d98774959a43b54a1cc3a0619b610cfd4940b9e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- monado
+@ofborg test trilium-server
