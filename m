@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.schedula: 1.5.70 -> 1.5.71
-Date: Wed, 10 Dec 2025 21:18:13 +0000
-Message-ID: <469547.merged.1765401493@nixpkgs.nixlore.dev>
-In-Reply-To: <469547@nixpkgs.nixlore.dev>
-References: <469547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-12-02 -> 0-unstable-2025-12-07
+Date: Wed, 10 Dec 2025 21:19:30 +0000
+Message-ID: <469555.merged.1765401570@nixpkgs.nixlore.dev>
+In-Reply-To: <469555@nixpkgs.nixlore.dev>
+References: <469555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469555
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c91c38e42c828629e543999c150b14cd4f598968.
+Merged into master as 4dc3425d2692c173f35e07b755ba1044c807374f.
