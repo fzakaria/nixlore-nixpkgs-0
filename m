@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgroll: 0.14.3 -> 0.16.0
-Date: Wed, 10 Dec 2025 13:25:44 +0000
-Message-ID: <469592.patch.9966c6ef90ed@nixpkgs.nixlore.dev>
-In-Reply-To: <469592@nixpkgs.nixlore.dev>
-References: <469592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: Fix cross
+Date: Wed, 10 Dec 2025 13:29:14 +0000
+Message-ID: <469584.c3637094900@nixpkgs.nixlore.dev>
+In-Reply-To: <469584@nixpkgs.nixlore.dev>
+References: <469584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469592/commits/9966c6ef90ed221be549ab606f3f38b8cf22c7f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469584#issuecomment-3637094900
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgroll/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Are you sure you don't have binfmt enabled?
 
-diff --git a/pkgs/by-name/pg/pgroll/package.nix b/pkgs/by-name/pg/pgroll/package.nix
-index 6e0e7ecd963c..ebf5992bbf88 100644
---- a/pkgs/by-name/pg/pgroll/package.nix
-+++ b/pkgs/by-name/pg/pgroll/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pgroll";
--  version = "0.14.3";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "xataio";
-     repo = "pgroll";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OqBgFeXpvoImoPMKHBCvsPQGhHSBZuNNMLh2/3DPPYo=";
-+    hash = "sha256-xl6mJkJbZ+N/HjrUsknC1UFOM9GFtY4UYnabXvTwkAc=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-rQPWL39AD/qCneuRyJHOQCANmDE7pqmwHx+AavJ/3cw=";
-+  vendorHash = "sha256-j78c7pROEiJVsE0e0hxbr+0uqOmGcBsK1U0F1upgWIw=";
- 
-   excludedPackages = [
-     "dev"
+Pretty sure, yes. I did not enable binfmt ever and I don't think it is by default, right?
+
+For example `nix-build -A pkgsCross.x86_64-freebsd.postgresql` succeeds on master for me.
