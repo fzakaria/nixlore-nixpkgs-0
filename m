@@ -1,40 +1,50 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] audiobookshelf: 2.30.0 -> 2.31.0
-Date: Wed, 10 Dec 2025 00:55:37 +0000
-Message-ID: <469452.patch.f5f6b7d643b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] nginxMainline: 1.29.2 -> 1.29.3
+Date: Wed, 10 Dec 2025 00:55:38 +0000
+Message-ID: <469452.patch.428ca06ab668@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/f5f6b7d643b513c26fb08cf07924da60eee84ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/428ca06ab668f8cf99f0aa34ff63a86b9827bd59
 X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/advplyr/audiobookshelf/releases/tag/v2.31.0
-https://github.com/advplyr/audiobookshelf/compare/refs/tags/v2.30.0...refs/tags/v2.31.0
-(cherry picked from commit 8ac67d943907f0d7ffd1e65870f131c79575dab8)
----
- pkgs/by-name/au/audiobookshelf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes:
+```
+Changes with nginx 1.29.3                                        28 Oct 2025
 
-diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index ec4aaf09a963..3948440add69 100644
---- a/pkgs/by-name/au/audiobookshelf/package.nix
-+++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -15,10 +15,10 @@
+    *) Feature: the "add_header_inherit" and "add_trailer_inherit"
+       directives.
+
+    *) Feature: the $request_port and $is_request_port variables.
+
+    *) Feature: the $ssl_sigalg and $ssl_client_sigalg variables.
+
+    *) Feature: the "volatile" parameter of the "geo" directive.
+
+    *) Feature: now certificate compression is available with BoringSSL.
+
+    *) Bugfix: now certificate compression is disabled with OCSP stapling.
+```
+
+(cherry picked from commit 6b28db6ac1f7ff967a57110ff46ec326dceffae0)
+---
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index d1187a82477c..160921fca63d 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
  
- let
-   source = {
--    version = "2.30.0";
--    hash = "sha256-4nmKTB/EUiyoOzti0BjbKrfnu3CA9XJnekgxFporVyI=";
--    npmDepsHash = "sha256-apr7s6GeYAAYg5n9gJjG9MVRPXJnpJoIvVyyAFw3Als=";
--    clientNpmDepsHash = "sha256-+yDIgQENUmUcxytym8Ke4M6CJ915BvdhgtQFc+ykiD8=";
-+    version = "2.31.0";
-+    hash = "sha256-MxaHbsjewiNU4Zh6HjUO8DPWKi6+05Hl7QmiaOlSzCU=";
-+    npmDepsHash = "sha256-uUdo6QEm7K652VsDrLDJ4Rd6jW3ZjLPN6pq5KqK2OvY=";
-+    clientNpmDepsHash = "sha256-a0eZN/zUoJkJiGHSDqO5lmo9LAN6i8p40sd3rhUD0s0=";
-   };
- 
-   src = fetchFromGitHub {
+ callPackage ./generic.nix args {
+-  version = "1.29.2";
+-  hash = "sha256-Vmnjwp1Jv39utXcnW4bv5FBM+Br4hcWKHtfS57hJJDc=";
++  version = "1.29.3";
++  hash = "sha256-m+/M7RLuCcL04Thdfo4hyR8aWmOxlvePiXwtBEuMkxI=";
+ }
