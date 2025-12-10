@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blinkpy: 0.24.1 -> 0.25.1
-Date: Wed, 10 Dec 2025 19:46:04 +0000
-Message-ID: <469462.merged.1765395964@nixpkgs.nixlore.dev>
-In-Reply-To: <469462@nixpkgs.nixlore.dev>
-References: <469462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.44.2 -> 0.46.0
+Date: Wed, 10 Dec 2025 19:47:46 +0000
+Message-ID: <469349.rc2608007668@nixpkgs.nixlore.dev>
+In-Reply-To: <469349.patch.734f354d9dba@nixpkgs.nixlore.dev>
+References: <469349@nixpkgs.nixlore.dev> <469349.patch.734f354d9dba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469462
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469349#discussion_r2608007668
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d81aea8c86f97a61582238bc6bebac5b0b9cd4f.
+> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+
+Forgot to `lib.getExe`
