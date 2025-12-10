@@ -1,15 +1,23 @@
-From: "typedrat" <typedrat@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.dolphin: crash on start
-Date: Tue, 09 Dec 2025 23:50:54 +0000
-Message-ID: <465801.closed.1765324254@nixpkgs.nixlore.dev>
-In-Reply-To: <465801@nixpkgs.nixlore.dev>
-References: <465801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
+Date: Wed, 10 Dec 2025 04:39:23 +0000
+Message-ID: <465963.rc2605164670@nixpkgs.nixlore.dev>
+In-Reply-To: <465963.patch.f8ba1757c62d@nixpkgs.nixlore.dev>
+References: <465963@nixpkgs.nixlore.dev> <465963.patch.f8ba1757c62d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465801
-X-GitHub-Login: typedrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#discussion_r2605164670
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
+> @@ -71,11 +84,6 @@ in
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    # expose cockpit-bridge system-wide
+> -    environment.systemPackages = [ cfg.package ];
+
+Why remove this?
