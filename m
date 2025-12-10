@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xterm: extend meta, use finalAttrs
-Date: Wed, 10 Dec 2025 16:12:50 +0000
-Message-ID: <456542.reopened.1765383170@nixpkgs.nixlore.dev>
-In-Reply-To: <456542@nixpkgs.nixlore.dev>
-References: <456542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
+Date: Wed, 10 Dec 2025 20:07:47 +0000
+Message-ID: <456481.c3638773744@nixpkgs.nixlore.dev>
+In-Reply-To: <456481@nixpkgs.nixlore.dev>
+References: <456481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456542
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#issuecomment-3638773744
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> @wolfgangwalther Can you please do another review
+
+Please don't expect another review (#469692).
