@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asmjit: 1.18-unstable-2025-11-03 -> 0-unstable-2025-12-09
-Date: Wed, 10 Dec 2025 12:43:38 +0000
-Message-ID: <469581.patch.82912a7855d3@nixpkgs.nixlore.dev>
-In-Reply-To: <469581@nixpkgs.nixlore.dev>
-References: <469581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.34.0 -> 1.35.0
+Date: Wed, 10 Dec 2025 12:44:25 +0000
+Message-ID: <469577.merged.1765370665@nixpkgs.nixlore.dev>
+In-Reply-To: <469577@nixpkgs.nixlore.dev>
+References: <469577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469581/commits/82912a7855d3ca7700e58a109fd0707f490c7e80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469577
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asmjit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/as/asmjit/package.nix b/pkgs/by-name/as/asmjit/package.nix
-index 007affbf0340..6dadb614b844 100644
---- a/pkgs/by-name/as/asmjit/package.nix
-+++ b/pkgs/by-name/as/asmjit/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "asmjit";
--  version = "1.18-unstable-2025-11-03";
-+  version = "0-unstable-2025-12-09";
- 
-   src = fetchFromGitHub {
-     owner = "asmjit";
-     repo = "asmjit";
--    rev = "b56f4176cb9b0c0501da659ac54d4c5877862c7b";
--    hash = "sha256-fOYJak+DiGM3vazKwOffTGuqPuUi7p+I0phBmtfqzME=";
-+    rev = "0cf6eafda249fc99cee2df0fb57a5c5f38e92f93";
-+    hash = "sha256-PBsygYaIS45t2Br3YnIEbNSQcvxuL8JdUaDoHI/2tRY=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 35e198e4e2b626c34d6ae0b962742f2bceb09b7d.
