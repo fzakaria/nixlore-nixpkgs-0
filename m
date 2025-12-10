@@ -1,24 +1,53 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update newt package version to 1.6.1
-Date: Wed, 10 Dec 2025 00:54:17 +0000
-Message-ID: <469452.r3560297323@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] lasuite-docs-collaboration-server: 3.6.0 -> 4.0.0
+Date: Wed, 10 Dec 2025 00:54:18 +0000
+Message-ID: <469452.patch.68d5fd3050f7@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452#pullrequestreview-3560297323
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/68d5fd3050f7b1ef02330b562d3cac62f7ada302
+X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/suitenumerique/docs/releases/tag/v3.7.0
+https://github.com/suitenumerique/docs/releases/tag/v3.8.0
+https://github.com/suitenumerique/docs/releases/tag/v3.8.1
+https://github.com/suitenumerique/docs/releases/tag/v3.8.2
+https://github.com/suitenumerique/docs/releases/tag/v3.9.0
+https://github.com/suitenumerique/docs/releases/tag/v4.0.0
+(cherry picked from commit ca49d25259abefeb11db75c2ffb4e962f9ef0cb3)
+---
+ .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-The PR's base branch is set to `master`, but 1056 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
-  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc d9bc5c7dceb30d8d6fafa10aeb6aa8a48c218454
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index 4aec5a19498f..9cfd59498482 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -13,20 +13,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lasuite-docs-collaboration-server";
+-  version = "3.6.0";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "docs";
+     tag = "v${version}";
+-    hash = "sha256-8bD+rBEN0GEQz3tiPEQYmf/mpijPefFmQchGhYkVBVY=";
++    hash = "sha256-rhbS6NYk8sZmtrNpKJrm24vOwAJGEDVS9fpFWuyvPGA=";
+   };
+ 
+   sourceRoot = "source/src/frontend";
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/src/frontend/yarn.lock";
+-    hash = "sha256-b4JBjJUB1i9jYSy+RFkXKmq6rzp28xHLdPNSH0QO1Ek=";
++    hash = "sha256-ZMeLHpwM0yZvYmA/HSuWbcdqxOH707NNzXppEzV2wEw=";
+   };
+ 
+   nativeBuildInputs = [
