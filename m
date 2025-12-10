@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lambda-crime" <lambda-crime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Fix cross
-Date: Wed, 10 Dec 2025 13:53:58 +0000
-Message-ID: <469584.r3562663315@nixpkgs.nixlore.dev>
-In-Reply-To: <469584@nixpkgs.nixlore.dev>
-References: <469584@nixpkgs.nixlore.dev>
+Subject: Boot image on nixos.org appears to be broken
+Date: Wed, 10 Dec 2025 13:56:42 +0000
+Message-ID: <469598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469584#pullrequestreview-3562663315
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469598
+X-GitHub-Login: lambda-crime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried to install NixOS on a ThinkPad T14 Gen 2 (AMD) using the GUI installer, but when trying to boot into the image on the device the screen only turns black for a moment and returns me to the boot menu.
 
-Tested the aarch64-multiplatform cross build - fixed that way. Thank you!
+Using other installers like the one from the Debian project works fine.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Potentially related issues?:
+- #459766
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469598
