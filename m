@@ -1,27 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diod: 1.0.24 -> 1.1.0
-Date: Wed, 10 Dec 2025 07:14:12 +0000
-Message-ID: <469384.rc2605475303@nixpkgs.nixlore.dev>
-In-Reply-To: <469384.rc2604951908@nixpkgs.nixlore.dev>
-References: <469384@nixpkgs.nixlore.dev> <469384.rc2604951908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.336 -> 1.4.340
+Date: Wed, 10 Dec 2025 07:14:26 +0000
+Message-ID: <469504.c3635711675@nixpkgs.nixlore.dev>
+In-Reply-To: <469504@nixpkgs.nixlore.dev>
+References: <469504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384#discussion_r2605475303
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469504#issuecomment-3635711675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/diod/default.nix b/pkgs/servers/diod/default.nix
-> @@ -11,18 +13,25 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/chaos/diod/releases/download/${version}/${pname}-${version}.tar.gz";
-> -    sha256 = "17wckwfsqj61yixz53nwkc35z66arb1x3napahpi64m7q68jn7gl";
-> +  src = fetchFromGitHub {
-> +    owner = "chaos";
-> +    repo = "diod";
-> +    rev = "v${version}";
+@jaredmontoya wants to merge this PR.
 
-Done, thanks.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
