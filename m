@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repomix: 1.8.0 -> 1.9.2
-Date: Wed, 10 Dec 2025 16:05:49 +0000
-Message-ID: <466811.merged.1765382749@nixpkgs.nixlore.dev>
-In-Reply-To: <466811@nixpkgs.nixlore.dev>
-References: <466811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop lom (aka legendofmiracles)
+Date: Wed, 10 Dec 2025 16:07:21 +0000
+Message-ID: <466617.r3563333699@nixpkgs.nixlore.dev>
+In-Reply-To: <466617@nixpkgs.nixlore.dev>
+References: <466617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466811
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466617#pullrequestreview-3563333699
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 466ddebfb1ea977af739b904d0c0a7f9efa80172.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
