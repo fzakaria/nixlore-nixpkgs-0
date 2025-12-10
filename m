@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: 3.8.7 -> 3.8.11
-Date: Wed, 10 Dec 2025 21:31:17 +0000
-Message-ID: <469682.closed.1765402277@nixpkgs.nixlore.dev>
-In-Reply-To: <469682@nixpkgs.nixlore.dev>
-References: <469682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.28.5 -> 2.28.6
+Date: Wed, 10 Dec 2025 21:31:18 +0000
+Message-ID: <469561.merged.1765402278@nixpkgs.nixlore.dev>
+In-Reply-To: <469561@nixpkgs.nixlore.dev>
+References: <469561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469561
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 516dfe83243d4ed910d10f1a6f11ddb2423f51ff.
