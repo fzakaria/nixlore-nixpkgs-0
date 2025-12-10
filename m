@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neorg: add missing grammars
-Date: Wed, 10 Dec 2025 16:04:09 +0000
-Message-ID: <469629.r3563318980@nixpkgs.nixlore.dev>
-In-Reply-To: <469629@nixpkgs.nixlore.dev>
-References: <469629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 315.251202.0 -> 315.251204.0
+Date: Wed, 10 Dec 2025 16:09:08 +0000
+Message-ID: <469621.r3563343862@nixpkgs.nixlore.dev>
+In-Reply-To: <469621@nixpkgs.nixlore.dev>
+References: <469621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469629#pullrequestreview-3563318980
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469621#pullrequestreview-3563343862
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Might explain why I have custom packages in my nixvim flake for these to be installed lol
+LGTM!
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
