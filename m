@@ -1,57 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python312Packages.langchain-mongodb: 0.8.0 -> 0.9.0
-Date: Wed, 10 Dec 2025 21:24:40 +0000
-Message-ID: <469718.patch.cab625b6a550@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python312Packages.langchain-mistralai: 1.0.1 -> 1.1.0
+Date: Wed, 10 Dec 2025 21:24:41 +0000
+Message-ID: <469718.patch.ffcc3056eb3a@nixpkgs.nixlore.dev>
 In-Reply-To: <469718@nixpkgs.nixlore.dev>
 References: <469718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/cab625b6a5504798aa3b0c5f409b02dab2cfa55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/ffcc3056eb3a33b86ef502c4a1bc0d0de26c6ad1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-mongodb/default.nix           | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/langchain-mistralai/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
-index bf8e928a4ef9..ec1d410d2046 100644
---- a/pkgs/development/python-modules/langchain-mongodb/default.nix
-+++ b/pkgs/development/python-modules/langchain-mongodb/default.nix
-@@ -14,7 +14,9 @@
-   lark,
-   numpy,
-   pymongo,
-+  pymongo-search-utils,
- 
-+  # test
-   freezegun,
-   httpx,
-   langchain-community,
-@@ -33,14 +35,14 @@
+diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
+index 78984d407e34..fb5812ecbd34 100644
+--- a/pkgs/development/python-modules/langchain-mistralai/default.nix
++++ b/pkgs/development/python-modules/langchain-mistralai/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-mongodb";
--  version = "0.8.0";
-+  version = "0.9.0";
+   pname = "langchain-mistralai";
+-  version = "1.0.1";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain-mongodb";
-     tag = "libs/langchain-mongodb/v${version}";
--    hash = "sha256-TpEiTQe4nZEhb7yWdm73oKaHGr58Ej3cNeD1sP5pAxA=";
-+    hash = "sha256-g2FEowzGvP7a/zx/qn8EUxj5s6j/miMlzkRJEE64G0k=";
+     repo = "langchain";
+     tag = "langchain-mistralai==${version}";
+-    hash = "sha256-o9xIIcqsuTgWMeluk3EMY3hbB3wGjhYYfzbHizpNTo8=";
++    hash = "sha256-dmuDgKQW1yAz/8tjQx7LaUiuz5Sh4cAyd9nt33mCPbI=";
    };
  
-   sourceRoot = "${src.name}/libs/langchain-mongodb";
-@@ -61,6 +63,7 @@ buildPythonPackage rec {
-     langchain-text-splitters
-     numpy
-     pymongo
-+    pymongo-search-utils
-   ];
- 
-   nativeCheckInputs = [
+   sourceRoot = "${src.name}/libs/partners/mistralai";
