@@ -1,47 +1,111 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lasuite-docs-collaboration-server: 4.0.0 -> 4.1.0
-Date: Wed, 10 Dec 2025 15:52:11 +0000
-Message-ID: <469628.patch.00d3a01c86c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lasuite-meet: adjust dependencies
+Date: Wed, 10 Dec 2025 15:52:12 +0000
+Message-ID: <469628.patch.8ba7d9e5b45c@nixpkgs.nixlore.dev>
 In-Reply-To: <469628@nixpkgs.nixlore.dev>
 References: <469628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469628/commits/00d3a01c86c90ab8b4822c764d8fb0190c3c3a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469628/commits/8ba7d9e5b45ca4ac9a7d61d6d31f535c5f2737dc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/suitenumerique/docs/blob/v4.1.0/CHANGELOG.md
+The package extras have been missing up until now.
 ---
- .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/la/lasuite-meet/package.nix | 81 +++++++++++++-----------
+ 1 file changed, 43 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index 9cfd59498482..b40a48c5f2bd 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -13,20 +13,20 @@
+diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
+index cd0cab878064..020f75f210f0 100644
+--- a/pkgs/by-name/la/lasuite-meet/package.nix
++++ b/pkgs/by-name/la/lasuite-meet/package.nix
+@@ -32,44 +32,49 @@ python.pkgs.buildPythonApplication rec {
  
- stdenv.mkDerivation rec {
-   pname = "lasuite-docs-collaboration-server";
--  version = "4.0.0";
-+  version = "4.1.0";
+   build-system = with python.pkgs; [ setuptools ];
  
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${version}";
--    hash = "sha256-rhbS6NYk8sZmtrNpKJrm24vOwAJGEDVS9fpFWuyvPGA=";
-+    hash = "sha256-vZkqHlZ1aDOXcrdyV8BXmI95AmMalXOuVLS9XWB/YxU=";
-   };
+-  dependencies = with python.pkgs; [
+-    aiohttp
+-    boto3
+-    brevo-python
+-    brotli
+-    celery
+-    django
+-    django-configurations
+-    django-cors-headers
+-    django-countries
+-    django-extensions
+-    django-lasuite
+-    django-parler
+-    django-redis
+-    django-storages
+-    django-timezone-field
+-    djangorestframework
+-    dockerflow
+-    drf-spectacular
+-    drf-spectacular-sidecar
+-    easy-thumbnails
+-    factory-boy
+-    gunicorn
+-    jsonschema
+-    june-analytics-python
+-    livekit-api
+-    markdown
+-    mozilla-django-oidc
+-    nested-multipart-parser
+-    psycopg
+-    pyjwt
+-    pyopenssl
+-    python-frontmatter
+-    redis
+-    requests
+-    sentry-sdk
+-    whitenoise
+-  ];
++  dependencies =
++    with python.pkgs;
++    [
++      aiohttp
++      boto3
++      brevo-python
++      brotli
++      celery
++      django
++      django-configurations
++      django-cors-headers
++      django-countries
++      django-extensions
++      django-lasuite
++      django-parler
++      django-redis
++      django-storages
++      django-timezone-field
++      djangorestframework
++      dockerflow
++      drf-spectacular
++      drf-spectacular-sidecar
++      easy-thumbnails
++      factory-boy
++      gunicorn
++      jsonschema
++      june-analytics-python
++      livekit-api
++      markdown
++      mozilla-django-oidc
++      nested-multipart-parser
++      psycopg
++      pyjwt
++      pyopenssl
++      python-frontmatter
++      redis
++      requests
++      sentry-sdk
++      whitenoise
++    ]
++    ++ celery.optional-dependencies.redis
++    ++ django-lasuite.optional-dependencies.all
++    ++ django-storages.optional-dependencies.s3;
  
-   sourceRoot = "source/src/frontend";
+   pythonRelaxDeps = true;
  
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/src/frontend/yarn.lock";
--    hash = "sha256-ZMeLHpwM0yZvYmA/HSuWbcdqxOH707NNzXppEzV2wEw=";
-+    hash = "sha256-3yRKWIOPBRrOxBWUW3C5xFjb2dcA6c3cMOD8PZWjHNA=";
-   };
- 
-   nativeBuildInputs = [
