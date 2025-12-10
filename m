@@ -1,57 +1,35 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "Jo" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] hyperspeedcube: update license (#469280)
-Date: Wed, 10 Dec 2025 17:30:02 +0000
-Message-ID: <469658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyperspeedcube: update license (#469280)
+Date: Wed, 10 Dec 2025 17:30:03 +0000
+Message-ID: <469658.patch.35c3ad6e4f15@nixpkgs.nixlore.dev>
+In-Reply-To: <469658@nixpkgs.nixlore.dev>
+References: <469658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469658/commits/35c3ad6e4f156ef86f89b5dbce767bc2d253db23
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit fe21dc532562a038547185b77a488f4d7c9cbbda)
-
-Manual backport of [469280](https://github.com/NixOS/nixpkgs/pull/469280), which fixes issue [469274](https://github.com/NixOS/nixpkgs/issues/469274).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hy/hyperspeedcube/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469658
-base-commit: bf966fb0ae221f834610a5858890e7717018d0c8
+diff --git a/pkgs/by-name/hy/hyperspeedcube/package.nix b/pkgs/by-name/hy/hyperspeedcube/package.nix
+index 51dd533f7726..4a2676384e38 100644
+--- a/pkgs/by-name/hy/hyperspeedcube/package.nix
++++ b/pkgs/by-name/hy/hyperspeedcube/package.nix
+@@ -119,7 +119,10 @@ rustPlatform.buildRustPackage rec {
+       records and runs on all major operating systems plus the web.
+     '';
+     homepage = "https://ajfarkas.dev/hyperspeedcube/";
+-    license = lib.licenses.cc-by-nc-sa-40;
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
+     maintainers = [ lib.maintainers.omnipotententity ];
+     platforms = [ "x86_64-linux" ];
+   };
