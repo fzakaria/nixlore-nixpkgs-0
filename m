@@ -1,40 +1,44 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/50] cosmic-settings-daemon: 1.0.0-beta.9 -> 1.0.0
-Date: Wed, 10 Dec 2025 23:45:08 +0000
-Message-ID: <469745.patch.ff276ff73a4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/50] cosmic-store: 1.0.0-beta.9 -> 1.0.0
+Date: Wed, 10 Dec 2025 23:45:09 +0000
+Message-ID: <469745.patch.98def3324115@nixpkgs.nixlore.dev>
 In-Reply-To: <469745@nixpkgs.nixlore.dev>
 References: <469745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/ff276ff73a4ff397c5a6866b32837236bcd7bd9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745/commits/98def3324115cdd5415c965bd35519467bfe95a1
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-settings-daemon/compare/epoch-1.0.0-beta.9...epoch-1.0.0
+Diff: https://github.com/pop-os/cosmic-store/compare/epoch-1.0.0-beta.9...epoch-1.0.0
 ---
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-store/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index f16059041241..618a09f6433c 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index 252f7f938691..1a1cf9273238 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -15,17 +15,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
+   pname = "cosmic-store";
 -  version = "1.0.0-beta.9";
 +  version = "1.0.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-settings-daemon";
+     repo = "cosmic-store";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-w+k0x+9GlbAEZshfwIcO6I8hVhHdARJn/CA7QBDOVCo=";
-+    hash = "sha256-w3F7RU1i/ppE1F0LEAGKK5S7PecOMp3gMuFQF62HWp4=";
+-    hash = "sha256-6PysnBu6b4REfmIwk7MgYZpNXeFKX2kIrwoflqAAKNg=";
++    hash = "sha256-ibF8ntAxWMuGlXHGp7+CrQ1jAiabuznyRHKnWbStt4w=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-n9QuACHrSctmH8qLpDL3Z6iGyKXhYKVoGOiw14jVIkc=";
++  cargoHash = "sha256-VapIpvjtBo+oSUWtilPR0v5crjDVt0OGdHlx73Gb6Jk=";
+ 
+   nativeBuildInputs = [
+     just
