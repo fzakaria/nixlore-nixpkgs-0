@@ -1,39 +1,28 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamma-launcher: 2.5 -> 2.6
-Date: Wed, 10 Dec 2025 06:13:07 +0000
-Message-ID: <469424.c3635555144@nixpkgs.nixlore.dev>
-In-Reply-To: <469424@nixpkgs.nixlore.dev>
-References: <469424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 3.16.1 -> 3.16.4
+Date: Wed, 10 Dec 2025 06:15:45 +0000
+Message-ID: <469404.c3635561681@nixpkgs.nixlore.dev>
+In-Reply-To: <469404@nixpkgs.nixlore.dev>
+References: <469404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469424#issuecomment-3635555144
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469404#issuecomment-3635561681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@7karni wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: 7karni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 7karni is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 469424`
-Commit: [`77358c693fdb9abf19cb64a80f3a6bc3d325991c`](https://github.com/NixOS/nixpkgs/commit/77358c693fdb9abf19cb64a80f3a6bc3d325991c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77358c693fdb9abf19cb64a80f3a6bc3d325991c..pull/469424/head))
-Merge: [`73920ccd39eda91f18323d108d810c233d289ff6`](https://github.com/NixOS/nixpkgs/commit/73920ccd39eda91f18323d108d810c233d289ff6)
-
-Logs: https://github.com/DrymarchonShaun/nixpkgs-review-gha/actions/runs/20089146442
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gamma-launcher
-- gamma-launcher.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gamma-launcher
-- gamma-launcher.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
