@@ -1,47 +1,27 @@
-From: "Vikingnope" <aidsch0605@outlook.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: 1.7.0 -> 1.8.0
-Date: Wed, 10 Dec 2025 17:00:43 +0000
-Message-ID: <469649.patch.6c40306e7b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <469649@nixpkgs.nixlore.dev>
-References: <469649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.11] rke2_1_31: mark as vulnerable due to EOL
+Date: Wed, 10 Dec 2025 17:01:13 +0000
+Message-ID: <469588.rc2607484582@nixpkgs.nixlore.dev>
+In-Reply-To: <469588.rc2606737207@nixpkgs.nixlore.dev>
+References: <469588@nixpkgs.nixlore.dev> <469588.rc2606737207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469649/commits/6c40306e7b2b6630c29909e1e1788cc1908b301a
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469588#discussion_r2607484582
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homepage-dashboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/rke2/default.nix b/pkgs/applications/networking/cluster/rke2/default.nix
+> @@ -5,15 +5,19 @@ let
+> [...]
+> +        updateScript = [
+> +          ./update-script.sh
+> +          "31"
+> +        ];
+> +      }
+> +    ) extraArgs).overrideAttrs
+> +      {
+> +        meta.knownVulnerabilities = [ "rke2_1_31 has reached end-of-life" ];
 
-diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
-index 901792fe5e31..072fff4b2aca 100644
---- a/pkgs/by-name/ho/homepage-dashboard/package.nix
-+++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "homepage-dashboard";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "gethomepage";
-     repo = "homepage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-03am9z381UozNsmWZefopMp8/tLycXJyiZ5BUGaV1kY=";
-+    hash = "sha256-T2bAN8ucCjcWhXScTI8YxtfrwK9NEfHGHIE8xJgD6Bs=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       ;
-     fetcherVersion = 1;
--    hash = "sha256-svkqmRFwZpcExFWtAbLL0lpHhzsI2s7RiLfQajIqjck=";
-+    hash = "sha256-42dT1za9M4DowBh27UYh2QDyoVoNWA/L/9lyIY5OVwM=";
-   };
- 
-   nativeBuildInputs = [
+Good point
