@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lafoush" <lafoush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python313Packages.pyroute2: remove disabled
-Date: Wed, 10 Dec 2025 00:55:10 +0000
-Message-ID: <469452.patch.7b4d6c56f437@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] [Backport release-25.11] vatprism: 0.3.5 -> 0.3.6 (#467415)
+Date: Wed, 10 Dec 2025 00:55:11 +0000
+Message-ID: <469452.patch.f27d6578053d@nixpkgs.nixlore.dev>
 In-Reply-To: <469452@nixpkgs.nixlore.dev>
 References: <469452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/7b4d6c56f4371afec96f013a7a6f4ac8497f9d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469452/commits/f27d6578053dfba71ffe5156a8274a552340b730
 X-GitHub-Login: lafoush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5e22569e124bb7d70d7d667019edca3bfe443f0)
----
- pkgs/development/python-modules/pyroute2/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyroute2/default.nix b/pkgs/development/python-modules/pyroute2/default.nix
-index 14d79a8d2bd0..2de70282e0c7 100644
---- a/pkgs/development/python-modules/pyroute2/default.nix
-+++ b/pkgs/development/python-modules/pyroute2/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -11,8 +10,6 @@ buildPythonPackage rec {
-   version = "0.9.5";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "svinota";
-     repo = "pyroute2";
+[nixlore: commit f27d6578053dfba71ffe5156a8274a552340b730 is a merge and has no patch of its own.]
