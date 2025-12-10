@@ -1,17 +1,76 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lix: init
-Date: Wed, 10 Dec 2025 19:09:56 +0000
-Message-ID: <469067.rc2607898078@nixpkgs.nixlore.dev>
-In-Reply-To: <469067.rc2606630058@nixpkgs.nixlore.dev>
-References: <469067@nixpkgs.nixlore.dev> <469067.rc2606630058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.7 -> 1.2.8
+Date: Wed, 10 Dec 2025 19:18:58 +0000
+Message-ID: <469490.c3638605166@nixpkgs.nixlore.dev>
+In-Reply-To: <469490@nixpkgs.nixlore.dev>
+References: <469490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469067#discussion_r2607898078
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469490#issuecomment-3638605166
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
+## `nixpkgs-review` result
 
-I should also be clear that your questions are very reasonable without having insights into the plan. Of course not all code exists yet, but the rough ideas were written on Matrix at https://matrix.to/#/!KCM2lsE0d3vhMQY0:lix.systems/$DFAPMCcjyeHhe0cbRrSwTf8jKyV_D4i4PPZ0UKqlQbg .
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469490`
+Commit: `e99156b838014bf807a4ba3ea223716f0c0af7e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python312Packages.oelint-data
+- python312Packages.oelint-data.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python312Packages.oelint-data
+- python312Packages.oelint-data.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python312Packages.oelint-data
+- python312Packages.oelint-data.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- oelint-adv
+- oelint-adv.dist
+- python312Packages.oelint-data
+- python312Packages.oelint-data.dist
+- python313Packages.oelint-data
+- python313Packages.oelint-data.dist
