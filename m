@@ -1,18 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/home-assistant: do not set server_host by default
-Date: Wed, 10 Dec 2025 22:22:48 +0000
-Message-ID: <469704.r3564736489@nixpkgs.nixlore.dev>
-In-Reply-To: <469704@nixpkgs.nixlore.dev>
-References: <469704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pyfa: 2.65.0 -> 2.65.1
+Date: Wed, 10 Dec 2025 22:24:06 +0000
+Message-ID: <469729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469704#pullrequestreview-3564736489
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.11`, triggered by a label in #469615.
 
-I'm fine with removing the default so that people who don't set `server_host` don't see a warning in the web interface.
-But I don't think the warnings make sense because I'm not sure that `server_host` will actually be removed upstream. See the discussion in the Matrix room.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469729
+base-commit: e00369cd1a79a90904243e80fc6fb142821debd6
