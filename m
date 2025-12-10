@@ -1,23 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
-Date: Wed, 10 Dec 2025 09:42:06 +0000
-Message-ID: <455502.rc2605913138@nixpkgs.nixlore.dev>
-In-Reply-To: <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
-References: <455502@nixpkgs.nixlore.dev> <455502.patch.bd94b227ae29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests.overriding: buildPythonPackage: test `stdenv` customisation via `buildPythonPackage.override`
+Date: Wed, 10 Dec 2025 19:42:21 +0000
+Message-ID: <455462.c3638681897@nixpkgs.nixlore.dev>
+In-Reply-To: <455462@nixpkgs.nixlore.dev>
+References: <455462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2605913138
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455462#issuecomment-3638681897
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -25,7 +25,7 @@
->  
->  ### Breaking changes {#sec-nixpkgs-release-26.05-lib-breaking}
->  
-> -- Create the first release note entry in this section!
-> +- `corepack_latest` has been removed, as Corepack is no longer distributed with Node.js.
+> Although I've approved, I would _ideally_ like to see these changes:
+> 
+>     1. Use kebab-case names to for test cases
+> 
+>     2. Simplify the test-case `expr`s
+> 
+>     3. Add coverage for deprecated methods of overriding `stdenv`
 
-This is a library but not a Nixpkgs library (`lib`) 🫠
+Addressed. Thanks for your suggestions!
