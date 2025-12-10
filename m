@@ -1,84 +1,28 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief: make Python and Rust bindings optional
-Date: Wed, 10 Dec 2025 10:37:45 +0000
-Message-ID: <469554.patch.3d9dec3201b6@nixpkgs.nixlore.dev>
-In-Reply-To: <469554@nixpkgs.nixlore.dev>
-References: <469554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quiet: 6.3.0 -> 6.4.1
+Date: Wed, 10 Dec 2025 10:38:20 +0000
+Message-ID: <469427.c3636436244@nixpkgs.nixlore.dev>
+In-Reply-To: <469427@nixpkgs.nixlore.dev>
+References: <469427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469554/commits/3d9dec3201b607e3b314747cde03c275f530def2
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469427#issuecomment-3636436244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lief/package.nix | 29 ++++++++++++++++++-----------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/lief/package.nix b/pkgs/by-name/li/lief/package.nix
-index 656ee6d1de17..bd1ec42d588e 100644
---- a/pkgs/by-name/li/lief/package.nix
-+++ b/pkgs/by-name/li/lief/package.nix
-@@ -8,6 +8,8 @@
-   nix-update-script,
-   testers,
-   validatePkgConfig,
-+  withPython ? true,
-+  withRust ? true,
- }:
- 
- let
-@@ -32,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
-   outputs = [
-     "out"
-     "dev"
-+  ]
-+  ++ lib.optionals withPython [
-     "py"
-   ];
- 
-@@ -43,29 +47,32 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # Not in propagatedBuildInputs because only the $py output needs it; $out is
-   # just the library itself (e.g. C/C++ headers).
--  buildInputs = with python3.pkgs; [
--    python
--    build
--    pathspec
--    pip
--    pydantic
--    scikit-build-core
--  ];
-+  buildInputs =
-+    with python3.pkgs;
-+    lib.optionals withPython [
-+      python
-+      build
-+      pathspec
-+      pip
-+      pydantic
-+      scikit-build-core
-+    ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "LIEF_PYTHON_API" true)
-+    (lib.cmakeBool "LIEF_PYTHON_API" withPython)
-+    (lib.cmakeBool "LIEF_RUST_API" withRust)
-     (lib.cmakeBool "LIEF_EXAMPLES" false)
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-     (lib.cmakeFeature "Python_EXECUTABLE" pyEnv.interpreter)
-   ];
- 
--  postBuild = ''
-+  postBuild = lib.optionalString withPython ''
-     pushd ../api/python
-     ${pyEnv.interpreter} -m build --no-isolation --wheel --skip-dependency-check --config-setting=--parallel=$NIX_BUILD_CORES
-     popd
-   '';
- 
--  postInstall = ''
-+  postInstall = lib.optionalString withPython ''
-     pushd ../api/python
-     ${pyEnv.interpreter} -m pip install --prefix $py dist/*.whl
-     popd
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
