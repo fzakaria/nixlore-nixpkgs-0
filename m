@@ -1,30 +1,28 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Wed, 10 Dec 2025 10:32:25 +0000
-Message-ID: <446307.rc2606093442@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] krita: 5.2.11 -> 5.2.13
+Date: Wed, 10 Dec 2025 10:50:20 +0000
+Message-ID: <446415.c3636484581@nixpkgs.nixlore.dev>
+In-Reply-To: <446415@nixpkgs.nixlore.dev>
+References: <446415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2606093442
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446415#issuecomment-3636484581
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -524,123 +495,137 @@ in
-> [...]
-> +                && builtins.hasAttr "credentials_path" cfg.settings.general.api.server.online_client
-> +              ;
-> +            in
-> +            usesHub && onlineApiCredentialsAreSet;
-> +          message = "`cfg.settings.general.api.server.online_client.credentials_path` needs to set.";
-> +        }
-> +      ];
-> +
+## `nixpkgs-review` result
 
-> i looked in the journal and it seems like it needed the api.server.online_client.credentials_path set if anything needs to pull from crowdsec servers (anything on the hub, and possibly acquisitions)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I added an assertion for this now.
-@AmethystNightshade does that work for you?
+Command: `nixpkgs-review pr 446415`
+Commit: `c307382d25d0b2e7f6c7019438cef565cbd6f21d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- krita
+- krita-plugin-gmic
