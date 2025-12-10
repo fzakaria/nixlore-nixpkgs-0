@@ -1,55 +1,44 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] python312Packages.langsmith: 0.4.49 -> 0.4.58
+Subject: [PATCH 1/1] ffizer: 2.13.5 -> 2.13.6
 Date: Wed, 10 Dec 2025 21:24:42 +0000
-Message-ID: <469718.patch.8f31032cdc53@nixpkgs.nixlore.dev>
-In-Reply-To: <469718@nixpkgs.nixlore.dev>
-References: <469718@nixpkgs.nixlore.dev>
+Message-ID: <469719.patch.f1afd9f2945b@nixpkgs.nixlore.dev>
+In-Reply-To: <469719@nixpkgs.nixlore.dev>
+References: <469719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718/commits/8f31032cdc5399f7051de9ddd3c4acc41fb3678f
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469719/commits/f1afd9f2945bd1534c4cf407ee0a9a1029fa4857
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langsmith/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ff/ffizer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index 22fb68f3ea6b..83c26db7bbef 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -13,6 +13,7 @@
-   pydantic,
-   requests,
-   requests-toolbelt,
-+  uuid-utils,
-   zstandard,
+diff --git a/pkgs/by-name/ff/ffizer/package.nix b/pkgs/by-name/ff/ffizer/package.nix
+index d33c6e110f25..ccced232401b 100644
+--- a/pkgs/by-name/ff/ffizer/package.nix
++++ b/pkgs/by-name/ff/ffizer/package.nix
+@@ -10,7 +10,7 @@
  
-   # tests
-@@ -31,14 +32,14 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "ffizer";
+-  version = "2.13.5";
++  version = "2.13.6";
  
- buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.4.49";
-+  version = "0.4.58";
-   pyproject = true;
+   buildFeatures = [ "cli" ];
  
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     tag = "v${version}";
--    hash = "sha256-LOqSXL261+7xWRS8WI+uY3Ij4NemnIyfp3r+XJdmD+U=";
-+    hash = "sha256-2Cxb7zQDUqAfzR59oVx7r33R88ISTmOSLsoU3Wf9HSQ=";
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "ffizer";
+     repo = "ffizer";
+     rev = version;
+-    hash = "sha256-kYsHhNW9UkttKVNEY9+Z9EZWDNIuhCWTmRJytaZVgKc=";
++    hash = "sha256-1UKXUcoAFQymz1J4oLH8Bwqxby8d+fhcFFYbfQBwTeo=";
    };
  
-   sourceRoot = "${src.name}/python";
-@@ -53,6 +54,7 @@ buildPythonPackage rec {
-     pydantic
-     requests
-     requests-toolbelt
-+    uuid-utils
-     zstandard
-   ];
+-  cargoHash = "sha256-zsJ5RjqxzCwRJQvWi65NwZ/w3lIvZvkE80EdmNeJUdg=";
++  cargoHash = "sha256-+0d2cnRso6M4qhtdb3fk4AZ7vsDl49Ycly98xybaZRg=";
  
+   nativeBuildInputs = [
+     pkg-config
