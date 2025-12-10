@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: add "aarch64-linux" library mapping
-Date: Wed, 10 Dec 2025 20:56:48 +0000
-Message-ID: <469697.merged.1765400208@nixpkgs.nixlore.dev>
-In-Reply-To: <469697@nixpkgs.nixlore.dev>
-References: <469697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.56.0 -> 1.56.1
+Date: Wed, 10 Dec 2025 20:57:38 +0000
+Message-ID: <469611.r3564448646@nixpkgs.nixlore.dev>
+In-Reply-To: <469611@nixpkgs.nixlore.dev>
+References: <469611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469697
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469611#pullrequestreview-3564448646
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e64d6596562c5af989a1b60b88291f93b24b766b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
