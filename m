@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jetti" <61382235+DarJanu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gns3-{gui,server}: 2.2.54 -> 2.2.55
-Date: Wed, 10 Dec 2025 23:47:19 +0000
-Message-ID: <469747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gns3-{gui,server}: 2.2.54 -> 2.2.55
+Date: Wed, 10 Dec 2025 23:47:20 +0000
+Message-ID: <469747.patch.a54b572322c3@nixpkgs.nixlore.dev>
+In-Reply-To: <469747@nixpkgs.nixlore.dev>
+References: <469747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469747/commits/a54b572322c30307b7839b360db6b891062c170f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #464326.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a0c013bc835fca197ee88dabc44cead58f6f24f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469747
-base-commit: 64f8ab902f9a196c79517b5a795c4e451cab5a02
+ pkgs/applications/networking/gns3/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index fa3ffcd39695..45f160931758 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -15,25 +15,25 @@ in
+ {
+   guiStable = mkGui {
+     channel = "stable";
+-    version = "2.2.54";
+-    hash = "sha256-rR7hrNX7BE86x51yaqvTKGfcc8ESnniFNOZ8Bu1Yzuc=";
++    version = "2.2.55";
++    hash = "sha256-6jblQakNpoSQXfy5pU68Aedg661VcwpqQilvqOV15pQ=";
+   };
+ 
+   guiPreview = mkGui {
+     channel = "stable";
+-    version = "2.2.54";
+-    hash = "sha256-rR7hrNX7BE86x51yaqvTKGfcc8ESnniFNOZ8Bu1Yzuc=";
++    version = "2.2.55";
++    hash = "sha256-6jblQakNpoSQXfy5pU68Aedg661VcwpqQilvqOV15pQ=";
+   };
+ 
+   serverStable = mkServer {
+     channel = "stable";
+-    version = "2.2.54";
+-    hash = "sha256-ih/9zIJtex9ikZ4oCuyYEjZ3U/BtxDojOz6FnJ0HOYU=";
++    version = "2.2.55";
++    hash = "sha256-o04RrHYsa5sWYUBDLJ5xgcK4iJK8CfZ4YdAiZ4eV/o4=";
+   };
+ 
+   serverPreview = mkServer {
+     channel = "stable";
+-    version = "2.2.54";
+-    hash = "sha256-ih/9zIJtex9ikZ4oCuyYEjZ3U/BtxDojOz6FnJ0HOYU=";
++    version = "2.2.55";
++    hash = "sha256-o04RrHYsa5sWYUBDLJ5xgcK4iJK8CfZ4YdAiZ4eV/o4=";
+   };
+ }
