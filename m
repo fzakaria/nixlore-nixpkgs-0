@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.20.4 -> 0.20.5
-Date: Thu, 11 Dec 2025 12:29:10 +0000
-Message-ID: <469796.c3641697326@nixpkgs.nixlore.dev>
-In-Reply-To: <469796@nixpkgs.nixlore.dev>
-References: <469796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: don't perform postgresql-setup when in standby mode
+Date: Thu, 11 Dec 2025 12:32:28 +0000
+Message-ID: <469863.c3641709090@nixpkgs.nixlore.dev>
+In-Reply-To: <469863@nixpkgs.nixlore.dev>
+References: <469863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469796#issuecomment-3641697326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469863#issuecomment-3641709090
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+@wolfgangwalther don't we need `postgresql-setup` to await for the DB to be writable? I.e. postgresql.service up == at least read-only DB, postgresql.target up == read-write DB (and the target is up when postgresql-setup is "active").
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+EDIT: reading through the issue I agree that we need a way to turn it off, but the reasoning above was IIRC the main reason why you convinced me to add this service in the first place, so I'd like to retain this property by default :D
