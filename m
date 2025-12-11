@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-docs-theme: 2025.12 -> 2026.4
-Date: Thu, 11 Dec 2025 20:30:35 +0000
-Message-ID: <469924.c3643670922@nixpkgs.nixlore.dev>
-In-Reply-To: <469924@nixpkgs.nixlore.dev>
-References: <469924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genemichaels: 0.8.5 -> 0.9.2
+Date: Thu, 11 Dec 2025 20:30:58 +0000
+Message-ID: <469579.r3569188784@nixpkgs.nixlore.dev>
+In-Reply-To: <469579@nixpkgs.nixlore.dev>
+References: <469579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469924#issuecomment-3643670922
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469579#pullrequestreview-3569188784
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog URL needs an update.
+Approved.
 
-https://github.com/python/python-docs-theme/blob/2025.12/CHANGELOG.md
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
