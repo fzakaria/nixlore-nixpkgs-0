@@ -1,27 +1,27 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swipe-guess: 0.2.1 -> 0.3.1
-Date: Thu, 11 Dec 2025 00:11:50 +0000
-Message-ID: <443712.rc2608650208@nixpkgs.nixlore.dev>
-In-Reply-To: <443712.rc2608586407@nixpkgs.nixlore.dev>
-References: <443712@nixpkgs.nixlore.dev> <443712.rc2608586407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synthv1: 0.9.23 -> 1.3.2
+Date: Thu, 11 Dec 2025 00:36:56 +0000
+Message-ID: <443687.rc2608711519@nixpkgs.nixlore.dev>
+In-Reply-To: <443687.patch.50489e7c5d89@nixpkgs.nixlore.dev>
+References: <443687@nixpkgs.nixlore.dev> <443687.patch.50489e7c5d89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443712#discussion_r2608650208
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443687#discussion_r2608711519
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swipe-guess/package.nix b/pkgs/by-name/sw/swipe-guess/package.nix
-> @@ -2,32 +2,29 @@
+> diff --git a/pkgs/by-name/sy/synthv1/package.nix b/pkgs/by-name/sy/synthv1/package.nix
+> @@ -2,35 +2,42 @@
 > [...]
->    '';
+>      url = "mirror://sourceforge/synthv1/synthv1-${finalAttrs.version}.tar.gz";
+> -    hash = "sha256-0V72T51icT/t9fJf4mwcMYZLjzTPnmiCbU+BdwnCmw4=";
+> +    hash = "sha256-tCxgJdl5PMNvnhPZOsNhlS3LqBksmXBojfnSLZUZKMY=";
+>    };
 >  
-> -  postInstall = ''
-> -    install -Dm555 swipeGuess -t $out/bin
-> -  '';
-> +  nativeBuildInputs = [ scdoc ];
-> +
-> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail  '"''${CONFIG_PREFIX}/''${CMAKE_INSTALL_LIBDIR}"' '"''${CMAKE_INSTALL_LIBDIR}"'
 
-What are you trying to say? That PREFIX should be set to empty?
+Would be nice to upstream this
