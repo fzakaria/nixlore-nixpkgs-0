@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildPython*: simplify overrideStdenvCompat and add nested-override support
-Date: Thu, 11 Dec 2025 00:58:08 +0000
-Message-ID: <455764.rc2608761020@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 04:11:45 +0000
+Message-ID: <455764.rc2609058986@nixpkgs.nixlore.dev>
 In-Reply-To: <455764.rc2608395226@nixpkgs.nixlore.dev>
 References: <455764@nixpkgs.nixlore.dev> <455764.rc2608395226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455764#discussion_r2608761020
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455764#discussion_r2609058986
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    lib.fix (
 > +      result:
 
-> This tells it apart from the `f args` result,
+> `result = fResult args`
 
-Good point. I wonder if that expression would end up as something like `result = fResult args` - I suspect naming it `self` could make sense here? `result = self args`.
+Oops!
 
-Other names could be `fWrapped` or `f'`?
+> Other names could be `fWrapped` or `f'`?
+
+`fSelf`, `fWrapped`, and `f'` all make sense.
