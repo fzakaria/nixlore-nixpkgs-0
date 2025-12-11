@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.hurl-nvim: install grammar
-Date: Thu, 11 Dec 2025 17:00:50 +0000
-Message-ID: <469912.rc2611367069@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 17:02:51 +0000
+Message-ID: <469912.rc2611373188@nixpkgs.nixlore.dev>
 In-Reply-To: <469912.rc2611315301@nixpkgs.nixlore.dev>
 References: <469912@nixpkgs.nixlore.dev> <469912.rc2611315301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469912#discussion_r2611367069
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469912#discussion_r2611373188
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      nvim-treesitter
 > +      (nvim-treesitter.withPlugins (p: [ p.hurl ]))
 
-Yeah... I was very confused trying to git blame back and find it.. I swear we had an issue or a PR related to this... maybe it was someone working on a specific plugin to address it instead of a package set wide change?
+I see. If find it odd that parsers are not accessed through nvim-treesitter, i.e., `nvim-treesitter.parsers` instead of `nvim-treesitter-parsers`. It makes it look like both could diverge more easily.
