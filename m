@@ -1,17 +1,24 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.bugwarrior: 1.8.0 -> 2.0.0
-Date: Thu, 11 Dec 2025 05:19:47 +0000
-Message-ID: <465130.c3640169620@nixpkgs.nixlore.dev>
-In-Reply-To: <465130@nixpkgs.nixlore.dev>
-References: <465130@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 06:15:02 +0000
+Message-ID: <465130.rc2609313176@nixpkgs.nixlore.dev>
+In-Reply-To: <465130.patch.ad6e7926d1ca@nixpkgs.nixlore.dev>
+References: <465130@nixpkgs.nixlore.dev> <465130.patch.ad6e7926d1ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465130#issuecomment-3640169620
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465130#discussion_r2609313176
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that's a bug! https://github.com/GothenburgBitFactory/bugwarrior/pull/1159 I went ahead and moved importlib-metadata to dependencies.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -178,6 +178,8 @@
+>  
+>  - `orjail` package has been removed as it is broken by the latest firejail release and seems unmaintained.
+>  
+> +- `bugwarrior` has been updated to major version 2.0.0 which will likely require manual intervention. See [release notes](https://github.com/GothenburgBitFactory/bugwarrior/releases/tag/2.0.0).
 
-I also reverted the move out of the python package set because I realized that plugins actually need to be able to import bugwarrior. There aren't any worth packaging at this point but bugwarrior isn't inherently a leaf package after all. Sorry for the extra review this caused.
+```suggestion
+- `python3Packages.bugwarrior` has been updated to major version 2.0.0 which will likely require manual intervention. See [release notes](https://github.com/GothenburgBitFactory/bugwarrior/releases/tag/2.0.0).
+```
