@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.osxphotos: 0.74.1 -> 0.74.2
-Date: Thu, 11 Dec 2025 20:41:18 +0000
-Message-ID: <469877.r3569220713@nixpkgs.nixlore.dev>
-In-Reply-To: <469877@nixpkgs.nixlore.dev>
-References: <469877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Thu, 11 Dec 2025 20:41:26 +0000
+Message-ID: <469950.rc2612003838@nixpkgs.nixlore.dev>
+In-Reply-To: <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
+References: <469950@nixpkgs.nixlore.dev> <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469877#pullrequestreview-3569220713
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2612003838
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Is `gzip` the best choice? It could be quite slow for large store, so zstd might be better?
