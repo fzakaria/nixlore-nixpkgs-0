@@ -1,17 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird3: 3.1.4 -> 3.1.5
-Date: Thu, 11 Dec 2025 18:15:57 +0000
-Message-ID: <469886.r3568723418@nixpkgs.nixlore.dev>
-In-Reply-To: <469886@nixpkgs.nixlore.dev>
-References: <469886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] nextcloud31: 31.0.11 -> 31.0.12, nextcloud32: 32.0.2 -> 32.0.3, nextcloudPackages: update
+Date: Thu, 11 Dec 2025 18:16:22 +0000
+Message-ID: <469936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469886#pullrequestreview-3568723418
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-25.05`, triggered by a label in #469881.
 
-Let's probably better wait a moment https://trubka.network.cz/pipermail/bird-users/2025-December/018540.html
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469936
+base-commit: 2950b2013d37e5676207329634b1c1b2475d6024
