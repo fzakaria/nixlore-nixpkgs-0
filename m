@@ -1,22 +1,33 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ykush: init at 1.2.5
-Date: Thu, 11 Dec 2025 15:19:04 +0000
-Message-ID: <469647.c3642420485@nixpkgs.nixlore.dev>
-In-Reply-To: <469647@nixpkgs.nixlore.dev>
-References: <469647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] hue-cli: update json dependency
+Date: Thu, 11 Dec 2025 15:20:04 +0000
+Message-ID: <469835.r3567970808@nixpkgs.nixlore.dev>
+In-Reply-To: <469835@nixpkgs.nixlore.dev>
+References: <469835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469647#issuecomment-3642420485
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469835#pullrequestreview-3567970808
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are still selling the product; and they haven't archived the project.
+Approved.
 
-Is there a notice that they don't maintain the software anymore?
-Or are they just happy with as is; as it is "good enough" for their average customer?
+Builds, the script crashes on startup but that is not new.
 
-Anyway, version 1.2.5 is their currently maintained version and I'd like to use it, as we use their devices in our testracks.
+## `nixpkgs-review` result
 
-I can call them in the next days for publishing a newer version, but 1.2.5 is a worthwhile addition to nixpkgs, imho.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469835`
+Commit: `b8bfbda0751f6b52f9370e54bd98b85b0e4b2c9b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hue-cli
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
