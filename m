@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/facter: add Intel IPU6 camera support
-Date: Thu, 11 Dec 2025 13:54:31 +0000
-Message-ID: <466808.c3642045145@nixpkgs.nixlore.dev>
-In-Reply-To: <466808@nixpkgs.nixlore.dev>
-References: <466808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exabgp: 4.2.25 -> 5.0.1
+Date: Thu, 11 Dec 2025 17:10:03 +0000
+Message-ID: <466614.merged.1765473003@nixpkgs.nixlore.dev>
+In-Reply-To: <466614@nixpkgs.nixlore.dev>
+References: <466614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466808#issuecomment-3642045145
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466614
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/clan-core-changelog-2-12-2025/72847/2
+Merged into master as 0a37cc8d03e5b87cf2ca0ea84cc8645ad7053528.
