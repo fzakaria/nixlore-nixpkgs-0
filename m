@@ -1,15 +1,22 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-pgtrigger: 4.15.4 -> 4.17.0
-Date: Thu, 11 Dec 2025 01:41:07 +0000
-Message-ID: <467227.merged.1765417267@nixpkgs.nixlore.dev>
-In-Reply-To: <467227@nixpkgs.nixlore.dev>
-References: <467227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mediawiki: bump php version
+Date: Thu, 11 Dec 2025 01:42:43 +0000
+Message-ID: <467349.rc2608826462@nixpkgs.nixlore.dev>
+In-Reply-To: <467349.patch.4a32ceb8b7df@nixpkgs.nixlore.dev>
+References: <467349@nixpkgs.nixlore.dev> <467349.patch.4a32ceb8b7df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467227
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467349#discussion_r2608826462
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06ba80fafaca1908fb4bac6415b58d8687233a12.
+> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+> @@ -257,7 +257,7 @@ in
+>  
+>        # https://www.mediawiki.org/wiki/Compatibility
+
+```suggestion
+      # https://www.mediawiki.org/wiki/Compatibility#PHP
+```
