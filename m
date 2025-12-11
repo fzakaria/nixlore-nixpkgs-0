@@ -1,61 +1,21 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "r3dl3g" <r3dl3g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 143.0.7499.40 -> 143.0.7499.109
-Date: Thu, 11 Dec 2025 18:52:30 +0000
-Message-ID: <469933.r3568862254@nixpkgs.nixlore.dev>
-In-Reply-To: <469933@nixpkgs.nixlore.dev>
-References: <469933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jameica: drop myself from maintainers
+Date: Thu, 11 Dec 2025 18:52:43 +0000
+Message-ID: <469941.c3643334506@nixpkgs.nixlore.dev>
+In-Reply-To: <469941@nixpkgs.nixlore.dev>
+References: <469941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469933#pullrequestreview-3568862254
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469941#issuecomment-3643334506
+X-GitHub-Login: r3dl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+To be honest, I feel a bit uncomfortable being the sole maintainer, but I can well understand that at some point it no longer makes sense if you no longer use the software yourself.
 
-~~~shellSession
-$ nix-build -A nixosTests.chromium
-/nix/store/d486vdpc30c4lcs8142q2j0vqxd73b00-vm-test-run-chromium-stable
-~~~
+So thank you very much for always responding to requests so promptly and for all the work you've done for the project so far.
+I will do my best to continue this work.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469933`
-Commit: `4dd56fcb76d165de48844f7ea95e6c553801fc24`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- gotenberg.hyphen
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Best regards,
+r3dl3g
