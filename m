@@ -1,17 +1,15 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbox: add gunicornArgs
-Date: Wed, 10 Dec 2025 17:55:46 +0000
-Message-ID: <462861.r3563824109@nixpkgs.nixlore.dev>
-In-Reply-To: <462861@nixpkgs.nixlore.dev>
-References: <462861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gdal: 3.11.4 -> 3.12.0
+Date: Thu, 11 Dec 2025 08:37:28 +0000
+Message-ID: <462971.c3640831607@nixpkgs.nixlore.dev>
+In-Reply-To: <462971@nixpkgs.nixlore.dev>
+References: <462971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462861#pullrequestreview-3563824109
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971#issuecomment-3640831607
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>
+New rasterio version soon: https://github.com/rasterio/rasterio/releases/tag/1.4.4rc1
