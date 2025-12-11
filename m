@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.143.0 -> 1.144.0
-Date: Thu, 11 Dec 2025 08:01:34 +0000
-Message-ID: <469837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.143.0 -> 1.144.0
+Date: Thu, 11 Dec 2025 08:01:35 +0000
+Message-ID: <469837.patch.30b7439cd353@nixpkgs.nixlore.dev>
+In-Reply-To: <469837@nixpkgs.nixlore.dev>
+References: <469837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469837/commits/30b7439cd3532d2c322f5f42d5219a9c8477a83b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469535.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+ChangeLog: https://github.com/element-hq/synapse/releases/tag/v1.144.0
+(cherry picked from commit 3feca22dc2142a0683332ded8673c66c97e3e315)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469837
-base-commit: ba1f2863ecffc4d23f2dfac4e5ecad2b0677be3f
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 4e2a8089549b..91da2791bc9d 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -14,19 +14,19 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.143.0";
++  version = "1.144.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-Ik80yX2dYG1gyka/zlrQ4vTCzqt1nhBoX/OcLYSNN1w=";
++    hash = "sha256-7m0VHiTNx00bgWFbbdXX6tX9pN89IXHbvx04pp2IwnE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-6jsOGcUAamyQyIcuDZiZGxEGPSwDpYcQkfvPjaHEKjA=";
++    hash = "sha256-CKvdWo9/f8Uhi5idgRhyuZwYua6gQzoKz21XNMaXdl0=";
+   };
+ 
+   postPatch = ''
