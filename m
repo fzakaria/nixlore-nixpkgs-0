@@ -1,30 +1,24 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] super-productivity: add tebriel as maintainer
-Date: Thu, 11 Dec 2025 18:47:57 +0000
-Message-ID: <469944.patch.ced6284b9753@nixpkgs.nixlore.dev>
-In-Reply-To: <469944@nixpkgs.nixlore.dev>
-References: <469944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netron: 8.7.5 -> 8.7.6
+Date: Thu, 11 Dec 2025 18:48:08 +0000
+Message-ID: <469945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469944/commits/ced6284b97530cd17542a47eb961e641117100a5
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469945
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-productivity/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #467893.
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 777ee6009118..b4d163e4626f 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -170,6 +170,7 @@ buildNpmPackage rec {
-     maintainers = with lib.maintainers; [
-       offline
-       pineapplehunter
-+      tebriel
-     ];
-     mainProgram = "super-productivity";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469945
+base-commit: f482661b6e79e475081ce7871728c15df4dad5ca
