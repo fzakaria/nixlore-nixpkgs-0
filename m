@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad-driver-podman: 0.6.3 -> 0.6.4
-Date: Thu, 11 Dec 2025 20:27:09 +0000
-Message-ID: <469689.r3569177229@nixpkgs.nixlore.dev>
-In-Reply-To: <469689@nixpkgs.nixlore.dev>
-References: <469689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-audit: 1.2.0 -> 1.2.1
+Date: Thu, 11 Dec 2025 20:28:05 +0000
+Message-ID: <469706.r3569180209@nixpkgs.nixlore.dev>
+In-Reply-To: <469706@nixpkgs.nixlore.dev>
+References: <469706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469689#pullrequestreview-3569177229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469706#pullrequestreview-3569180209
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
