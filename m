@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler: Apply patches to fix PPC64 ELFv2 support
-Date: Thu, 11 Dec 2025 10:51:01 +0000
-Message-ID: <462247.rc2610113657@nixpkgs.nixlore.dev>
-In-Reply-To: <462247@nixpkgs.nixlore.dev>
-References: <462247@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 13:14:22 +0000
+Message-ID: <462247.rc2610544267@nixpkgs.nixlore.dev>
+In-Reply-To: <462247.rc2610113657@nixpkgs.nixlore.dev>
+References: <462247@nixpkgs.nixlore.dev> <462247.rc2610113657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462247#discussion_r2610113657
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462247#discussion_r2610544267
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++                                       BigEndian    -> stackOffset' + 4
 > ++                                       LittleEndian -> stackOffset'
 
-Isn't this missing the `_               -> stackOffset'` line?
-
-This seems to be still preserved in the fetched patch, why not here?
+Huh, you're right. That definitely wasn't intentional, don't know how that happened…
