@@ -1,49 +1,21 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs_unstable: 2.4.0-rc4 -> 2.4.0-rc5
-Date: Thu, 11 Dec 2025 00:54:12 +0000
-Message-ID: <469763.patch.1316349870ea@nixpkgs.nixlore.dev>
-In-Reply-To: <469763@nixpkgs.nixlore.dev>
-References: <469763@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pysaml2
+Date: Thu, 11 Dec 2025 00:54:21 +0000
+Message-ID: <469563.c3639565637@nixpkgs.nixlore.dev>
+In-Reply-To: <469563@nixpkgs.nixlore.dev>
+References: <469563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469763/commits/1316349870ea3388a38068f946431144edee4cb6
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469563#issuecomment-3639565637
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.4.0-rc4...zfs-2.4.0-rc5
+> Add configuration for matrix-synapse
+> 
+> this has a dependency of pysaml2
 
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.4.0-rc5
----
- pkgs/os-specific/linux/zfs/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 18feb98705db..119c2ca8ed41 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -10,20 +10,20 @@ callPackage ./generic.nix args {
-   kernelModuleAttribute = "zfs_unstable";
- 
-   kernelMinSupportedMajorMinor = "4.18";
--  kernelMaxSupportedMajorMinor = "6.17";
-+  kernelMaxSupportedMajorMinor = "6.18";
- 
-   # this package should point to a version / git revision compatible with the latest kernel release
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.4.0-rc4";
-+  version = "2.4.0-rc5";
-   # rev = "";
- 
-   tests = {
-     inherit (nixosTests.zfs) unstable;
-   };
- 
--  hash = "sha256-PEKIGE6pB+Vs034wDa20s3aMmIIWmOD8yWizseO3fq0=";
-+  hash = "sha256-HLxqzZjAFnaKqzy1CA3RecTdqpheR2pmFCTqMIcm+wk=";
- 
-   extraLongDescription = ''
-     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
+Only if you configure `services.matrix-synapse.settings.saml2_config`.
+And then you have to build your system with `NIXPKGS_ALLOW_BROKEN=1` because `python3Packages.pysaml2` was explicitly marked broken in https://github.com/NixOS/nixpkgs/pull/452743.
+We need upstream to fix https://github.com/IdentityPython/pysaml2/issues/947.
