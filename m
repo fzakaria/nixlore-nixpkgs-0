@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird2: 2.17.2 -> 2.17.3
-Date: Thu, 11 Dec 2025 20:47:49 +0000
-Message-ID: <469885.c3643722994@nixpkgs.nixlore.dev>
-In-Reply-To: <469885@nixpkgs.nixlore.dev>
-References: <469885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bob-nvim: init at 4.1.6
+Date: Thu, 11 Dec 2025 20:47:52 +0000
+Message-ID: <469880.rc2612019125@nixpkgs.nixlore.dev>
+In-Reply-To: <469880.patch.24392eba9897@nixpkgs.nixlore.dev>
+References: <469880@nixpkgs.nixlore.dev> <469880.patch.24392eba9897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885#issuecomment-3643722994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469880#discussion_r2612019125
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/bo/bob-nvim/package.nix b/pkgs/by-name/bo/bob-nvim/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    installShellCompletion --cmd bob \
+> +      --bash <($out/bin/bob complete bash) \
+> +      --fish <($out/bin/bob complete fish) \
+> +      --zsh <($out/bin/bob complete zsh) \
+> +      --nushell <($out/bin/bob complete nushell)
+> +  '';
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-469885-to-release-25.05 origin/release-25.05
-cd .worktree/backport-469885-to-release-25.05
-git switch --create backport-469885-to-release-25.05
-git cherry-pick -x caa0c41c01944155b7d9a6568b96b0a081246c84
+```suggestion
+  postInstall = let
+    bob = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/bob${stdenv.hostPlatform.extensions.executable}";
+  in
+    lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+      installShellCompletion --cmd bob \
+        --bash <(${bob} complete bash) \
+        --fish <(${bob} complete fish) \
+        --zsh <(${bob} complete zsh) \
+        --nushell <(${bob} complete nushell)
+    '';
 ```
+I've seen this kind of pattern used before (e.g. in [ripgrep](https://github.com/NixOS/nixpkgs/blob/8366a569873219932fd9ee93065859b16f85e554/pkgs/by-name/ri/ripgrep/package.nix#L15-L16)), might be worth adding it here.
