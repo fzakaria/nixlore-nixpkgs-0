@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spigot: 20220606.eb585f8 -> 20240909.f158e08
-Date: Thu, 11 Dec 2025 14:40:03 +0000
-Message-ID: <445384.merged.1765464003@nixpkgs.nixlore.dev>
-In-Reply-To: <445384@nixpkgs.nixlore.dev>
-References: <445384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazytrivy: init at 1.2.0
+Date: Thu, 11 Dec 2025 20:18:18 +0000
+Message-ID: <445434.c3643632942@nixpkgs.nixlore.dev>
+In-Reply-To: <445434@nixpkgs.nixlore.dev>
+References: <445434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445434#issuecomment-3643632942
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe215bf971c23790fee973451776e5c6a7920e6a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445434`
+Commit: `928f46972e6539fd7eb3e780e9fb07fe9717e46e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazytrivy
