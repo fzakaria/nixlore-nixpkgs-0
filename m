@@ -1,57 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hue-cli: update json dependency
-Date: Thu, 11 Dec 2025 07:49:30 +0000
-Message-ID: <469836.patch.27e46a1b5bde@nixpkgs.nixlore.dev>
-In-Reply-To: <469836@nixpkgs.nixlore.dev>
-References: <469836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktf-cli: drop
+Date: Thu, 11 Dec 2025 07:50:58 +0000
+Message-ID: <469772.c3640677221@nixpkgs.nixlore.dev>
+In-Reply-To: <469772@nixpkgs.nixlore.dev>
+References: <469772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469836/commits/27e46a1b5bdeb72db53138e284466d247d065ce2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469772#issuecomment-3640677221
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-10663.
-
-(cherry picked from commit 1ad048fee305282fc177de2bb825fb65283de0cf)
----
- pkgs/by-name/hu/hue-cli/Gemfile.lock | 4 ++--
- pkgs/by-name/hu/hue-cli/gemset.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/hu/hue-cli/Gemfile.lock b/pkgs/by-name/hu/hue-cli/Gemfile.lock
-index 0600d6b7eca6..9a17d23c22f7 100644
---- a/pkgs/by-name/hu/hue-cli/Gemfile.lock
-+++ b/pkgs/by-name/hu/hue-cli/Gemfile.lock
-@@ -6,7 +6,7 @@ GEM
-       json
-     hue-lib (0.7.4)
-       json
--    json (2.2.0)
-+    json (2.16.0)
- 
- PLATFORMS
-   ruby
-@@ -15,4 +15,4 @@ DEPENDENCIES
-   hue-cli
- 
- BUNDLED WITH
--   2.1.4
-+   2.6.6
-diff --git a/pkgs/by-name/hu/hue-cli/gemset.nix b/pkgs/by-name/hu/hue-cli/gemset.nix
-index 13dfba9bf576..e1cf73040ee9 100644
---- a/pkgs/by-name/hu/hue-cli/gemset.nix
-+++ b/pkgs/by-name/hu/hue-cli/gemset.nix
-@@ -29,9 +29,9 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0sx97bm9by389rbzv8r1f43h06xcz8vwi3h5jv074gvparql7lcx";
-+      sha256 = "098m3q2jrx4xbf0knrbmflsynmmb5x9q9b0bzpmj7jmm1cr30mna";
-       type = "gem";
-     };
--    version = "2.2.0";
-+    version = "2.16.0";
-   };
- }
+Absolutely, I was more opening this now just to have it as a ready-to-merge PR whenever it is ready to be dropped. Apologies that I didn't make that clear.
