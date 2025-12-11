@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zasm: 4.4.17 -> 4.5.0
-Date: Thu, 11 Dec 2025 08:38:42 +0000
-Message-ID: <469675.c3640835663@nixpkgs.nixlore.dev>
-In-Reply-To: <469675@nixpkgs.nixlore.dev>
-References: <469675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: add dependencies
+Date: Thu, 11 Dec 2025 08:42:20 +0000
+Message-ID: <469825.c3640847242@nixpkgs.nixlore.dev>
+In-Reply-To: <469825@nixpkgs.nixlore.dev>
+References: <469825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469675#issuecomment-3640835663
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469825#issuecomment-3640847242
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Good to see I'm not the only one that uses this package. I honestly thought I was.
