@@ -1,53 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.gtfs-realtime-bindings: 1.0.0 -> 2.0.0
-Date: Thu, 11 Dec 2025 13:51:08 +0000
-Message-ID: <469901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.gtfs-realtime-bindings: 1.0.0 -> 2.0.0
+Date: Thu, 11 Dec 2025 13:51:09 +0000
+Message-ID: <469901.patch.014f7468b9be@nixpkgs.nixlore.dev>
+In-Reply-To: <469901@nixpkgs.nixlore.dev>
+References: <469901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469901/commits/014f7468b9be6173fc645e3569e3f66fb080bb73
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../gtfs-realtime-bindings/default.nix        | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469901
-base-commit: 8fdad3b2e719610dfdd73f9a338d819f49de48a6
+diff --git a/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix b/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix
+index 3e829f12fedf..011fac611106 100644
+--- a/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix
++++ b/pkgs/development/python-modules/gtfs-realtime-bindings/default.nix
+@@ -3,22 +3,23 @@
+   buildPythonPackage,
+   fetchPypi,
+   protobuf,
+-  pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gtfs-realtime-bindings";
+-  version = "1.0.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
++  version = "2.0.0";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-LoztiQRADMk6t+hSCttpNM+mAe2sxvWT/Cy0RIZiu0c=";
++    pname = "gtfs_realtime_bindings";
++    inherit version;
++    hash = "sha256-hhqdz0xA+aWVIARNhw4zawCJStVji88sSpuZiSNUO0I=";
+   };
+ 
+-  propagatedBuildInputs = [ protobuf ];
++  build-system = [ setuptools ];
++
++  dependencies = [ protobuf ];
+ 
+   # Tests are not shipped, only a tarball for Java is present
+   doCheck = false;
+@@ -28,7 +29,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python bindings generated from the GTFS Realtime protocol buffer spec";
+     homepage = "https://github.com/MobilityData/gtfs-realtime-bindings";
+-    license = with lib.licenses; [ asl20 ];
++    license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
