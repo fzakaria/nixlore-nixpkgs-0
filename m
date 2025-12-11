@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hcloud: 2.11.1 -> 2.12.0
-Date: Thu, 11 Dec 2025 17:12:49 +0000
-Message-ID: <469927.patch.0892b64ec1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <469927@nixpkgs.nixlore.dev>
-References: <469927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysilero-vad: 2.1.1 -> 3.0.1
+Date: Thu, 11 Dec 2025 17:14:18 +0000
+Message-ID: <469693.c3642916582@nixpkgs.nixlore.dev>
+In-Reply-To: <469693@nixpkgs.nixlore.dev>
+References: <469693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469927/commits/0892b64ec1dd9151c6bebb5ee25823f416d54dba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469693#issuecomment-3642916582
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
-index da79f5871b8b..eb305ff79585 100644
---- a/pkgs/development/python-modules/hcloud/default.nix
-+++ b/pkgs/development/python-modules/hcloud/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "hcloud";
--  version = "2.11.1";
-+  version = "2.12.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8hL+H1PL+J7d2sDnAF7C6wIep4n4K+cJe9dM1wWynys=";
-+    hash = "sha256-8UWxjvxtcP/z1IskTt/eKcD+Pd37utz+cdY/QfUkQfc=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469693`
+Commit: `8c3055b0d7846b3ce7e78164a285334a0724510f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- calibre
+- piper-tts
+- piper-tts.dist
+- python312Packages.pysilero-vad
+- python312Packages.pysilero-vad.dist
+- python313Packages.pysilero-vad
+- python313Packages.pysilero-vad.dist
+- unbook
+- wyoming-piper
+- wyoming-piper.dist
