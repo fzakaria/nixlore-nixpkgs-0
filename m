@@ -1,48 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wgpu-py: 0.27.0 -> 0.28.1
-Date: Thu, 11 Dec 2025 00:14:25 +0000
-Message-ID: <469750.c3639461834@nixpkgs.nixlore.dev>
-In-Reply-To: <469750@nixpkgs.nixlore.dev>
-References: <469750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_latest: 3.119 -> 3.119.1
+Date: Thu, 11 Dec 2025 00:14:56 +0000
+Message-ID: <469751.c3639463398@nixpkgs.nixlore.dev>
+In-Reply-To: <469751@nixpkgs.nixlore.dev>
+References: <469751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469750#issuecomment-3639461834
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469751#issuecomment-3639463398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A darwin only change, but we use vendored nss there. :shrug: 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469750`
-Commit: `8b635724f66a676cfe8141db3f81abd3e7b5a255`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.rendercanvas
-- python312Packages.rendercanvas.dist
-- python312Packages.wgpu-py
-- python312Packages.wgpu-py.dist
-- python313Packages.rendercanvas
-- python313Packages.rendercanvas.dist
-- python313Packages.wgpu-py
-- python313Packages.wgpu-py.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.rendercanvas
-- python312Packages.rendercanvas.dist
-- python312Packages.wgpu-py
-- python312Packages.wgpu-py.dist
-- python313Packages.rendercanvas
-- python313Packages.rendercanvas.dist
-- python313Packages.wgpu-py
-- python313Packages.wgpu-py.dist
+https://github.com/nss-dev/nss/compare/NSS_3_119_RTM...NSS_3_119_1_RTM
