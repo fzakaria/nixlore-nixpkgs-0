@@ -1,59 +1,122 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] micromamba: simplify by copying executable from mamba-cpp
-Date: Thu, 11 Dec 2025 20:34:53 +0000
-Message-ID: <469965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] micromamba: simplify as a wrapper over mamba-cpp
+Date: Thu, 11 Dec 2025 20:34:54 +0000
+Message-ID: <469965.patch.ec5587c207ca@nixpkgs.nixlore.dev>
+In-Reply-To: <469965@nixpkgs.nixlore.dev>
+References: <469965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469965/commits/ec5587c207ca736417ec0bf43fe2da7f2c127f38
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #465610 to fix merge conflicts in the auto backport #469562 (which this PR supersedes)
+(cherry picked from commit 2bb2a45ff1f7872c62b161dac9ef4271d2a937c5)
 
-**Reason for backporting**: micromamba fails to build on 25.11, whereas on unstable, this is fixed by copying the executable from mamba-cpp.
+Reason: micromamba fails to build on 25.11, whereas on unstable, this is
+fixed by copying the executable from mamba-cpp.
 
-Note that this backport bumps micromamba from 1.5.x to 2.3.x, but that's arguably better than having it be broken.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Note that this backport bumps micromamba from 1.5.x to 2.3.x, but that's
+arguably better than having it be broken.
 ---
+ pkgs/by-name/mi/micromamba/package.nix | 79 ++++----------------------
+ 1 file changed, 12 insertions(+), 67 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469965
-base-commit: 5918f205bcfc5be2f220c36626b64d8f8687ab58
+diff --git a/pkgs/by-name/mi/micromamba/package.nix b/pkgs/by-name/mi/micromamba/package.nix
+index fbc0fc1a3562..792aabefc629 100644
+--- a/pkgs/by-name/mi/micromamba/package.nix
++++ b/pkgs/by-name/mi/micromamba/package.nix
+@@ -1,80 +1,25 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  bzip2,
+-  cli11,
+-  cmake,
+-  curl,
+-  ghc_filesystem,
+-  libarchive,
+-  libsolv,
+-  yaml-cpp,
+-  nlohmann_json,
+-  python3,
+-  reproc,
+-  spdlog,
+-  tl-expected,
++  mamba-cpp,
+ }:
+ 
+-let
+-  libsolv' = libsolv.overrideAttrs (oldAttrs: {
+-    cmakeFlags = oldAttrs.cmakeFlags ++ [
+-      "-DENABLE_CONDA=true"
+-    ];
+-
+-    patches = [
+-      # Apply the same patch as in the "official" boa-forge build:
+-      # https://github.com/mamba-org/boa-forge/tree/master/libsolv
+-      (fetchpatch {
+-        url = "https://raw.githubusercontent.com/mamba-org/boa-forge/20530f80e2e15012078d058803b6e2c75ed54224/libsolv/conda_variant_priorization.patch";
+-        sha256 = "1iic0yx7h8s662hi2jqx68w5kpyrab4fr017vxd4wyxb6wyk35dd";
+-      })
+-    ];
+-  });
+-in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "micromamba";
+-  version = "1.5.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "mamba-org";
+-    repo = "mamba";
+-    rev = "micromamba-" + version;
+-    hash = "sha256-sxZDlMFoMLq2EAzwBVO++xvU1C30JoIoZXEX/sqkXS0=";
+-  };
++  version = mamba-cpp.version;
+ 
+-  nativeBuildInputs = [ cmake ];
++  dontUnpack = true;
++  dontBuild = true;
++  dontConfigure = true;
+ 
+-  buildInputs = [
+-    bzip2
+-    cli11
+-    nlohmann_json
+-    curl
+-    libarchive
+-    yaml-cpp
+-    libsolv'
+-    reproc
+-    spdlog
+-    ghc_filesystem
+-    python3
+-    tl-expected
+-  ];
++  installPhase = ''
++    mkdir -p $out/bin
++    ln -s ${mamba-cpp}/bin/mamba $out/bin/micromamba
++  '';
+ 
+-  cmakeFlags = [
+-    "-DBUILD_LIBMAMBA=ON"
+-    "-DBUILD_SHARED=ON"
+-    "-DBUILD_MICROMAMBA=ON"
+-    # "-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON"
+-  ];
+-
+-  meta = {
+-    description = "Reimplementation of the conda package manager";
+-    homepage = "https://github.com/mamba-org/mamba";
+-    license = lib.licenses.bsd3;
+-    platforms = lib.platforms.all;
++  meta = mamba-cpp.meta // {
+     maintainers = with lib.maintainers; [ mausch ];
+     mainProgram = "micromamba";
+   };
++
+ }
