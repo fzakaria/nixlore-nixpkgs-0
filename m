@@ -1,53 +1,66 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wgpu-py: 0.27.0 -> 0.28.1
-Date: Thu, 11 Dec 2025 00:02:20 +0000
-Message-ID: <469750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wgpu-py: 0.27.0 -> 0.28.1
+Date: Thu, 11 Dec 2025 00:02:21 +0000
+Message-ID: <469750.patch.8b635724f66a@nixpkgs.nixlore.dev>
+In-Reply-To: <469750@nixpkgs.nixlore.dev>
+References: <469750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469750/commits/8b635724f66a676cfe8141db3f81abd3e7b5a255
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/pygfx/wgpu-py/blob/main/CHANGELOG.md#v0280---10-11-2025
+https://github.com/pygfx/wgpu-py/blob/main/CHANGELOG.md#v0281---14-11-2025
 ---
+ pkgs/development/python-modules/wgpu-py/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469750
-base-commit: 2cef7a0b9c6231d75dd3f4258c3af29eb5393ae6
+diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+index 93b55c8d8f69..008b493a220c 100644
+--- a/pkgs/development/python-modules/wgpu-py/default.nix
++++ b/pkgs/development/python-modules/wgpu-py/default.nix
+@@ -39,14 +39,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "wgpu-py";
+-  version = "0.27.0";
++  version = "0.28.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygfx";
+     repo = "wgpu-py";
+     tag = "v${version}";
+-    hash = "sha256-PCZaPG2e6KpV6NDYrnsZIb/rO0/su/dA65s85+/V0HY=";
++    hash = "sha256-91L0rXaMYtDztk9aJQhWDWa8sG+MHQ4sPyidzZmK+ZI=";
+   };
+ 
+   postPatch =
+@@ -59,10 +59,12 @@ buildPythonPackage rec {
+         --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
+         --replace-fail 'path = "tools/hatch_build.py"' ""
+     ''
+-    # Skip the compute_textures / astronauts example during testing, as it uses `imageio` to
++    # Skip the compute_textures example during testing, as it uses `imageio` to
+     # retrieve an image of an astronaut, which touches the network.
++    # Additionally skip the imgui_backend_sea and imgui_basic_example examples during testing,
++    # as they depend on imgui_bundle which has not been packaged for nixpkgs.
+     + ''
+-      substituteInPlace examples/compute_textures.py \
++      substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
+         --replace-fail 'import wgpu' 'import wgpu # run_example = false'
+     '';
+ 
+@@ -79,6 +81,8 @@ buildPythonPackage rec {
+     [
+       cffi
+       sniffio
++      # https://github.com/pygfx/wgpu-py/blob/ff8db1772f7f94bf2a3e82989f5d296d2ddbb923/pyproject.toml#L16
++      (rendercanvas.overrideAttrs { doInstallCheck = false; })
+     ]
+     # Required only on darwin
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
