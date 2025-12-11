@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termusic: 0.12.0 -> 0.12.1
-Date: Thu, 11 Dec 2025 02:45:26 +0000
-Message-ID: <469795.patch.04d2638decbe@nixpkgs.nixlore.dev>
-In-Reply-To: <469795@nixpkgs.nixlore.dev>
-References: <469795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gh: 2.83.1 -> 2.83.2
+Date: Thu, 11 Dec 2025 02:46:11 +0000
+Message-ID: <469782.c3639812614@nixpkgs.nixlore.dev>
+In-Reply-To: <469782@nixpkgs.nixlore.dev>
+References: <469782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469795/commits/04d2638decbe789365af91a1f3011a4ce01a7487
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469782#issuecomment-3639812614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termusic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@mdaniels5757 wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/termusic/package.nix b/pkgs/by-name/te/termusic/package.nix
-index b195411625a3..6900ac51aa04 100644
---- a/pkgs/by-name/te/termusic/package.nix
-+++ b/pkgs/by-name/te/termusic/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "termusic";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "tramhao";
-     repo = "termusic";
-     rev = "v${version}";
--    hash = "sha256-nlQEEwQTmjMB4T8g9E7tHs+I8vnJ0JCx4vglael5bOw=";
-+    hash = "sha256-e+D7ykqGX2UprakCZc9Gmaxct+b19DMfTRMkeIANXqg=";
-   };
- 
--  cargoHash = "sha256-lOp5H7m1ZZepkmbbQ7zAjd5cBtOlmuSAl1zQRtGWWj0=";
-+  cargoHash = "sha256-0JVKY3A3W3vJgDtlZE6gtrXQa2e+4YA6R6mFUYhuQkk=";
- 
-   useNextest = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: mdaniels5757 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mdaniels5757 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
