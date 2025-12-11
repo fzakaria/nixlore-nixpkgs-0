@@ -1,27 +1,27 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler: Apply patches to fix PPC64 ELFv2 support
-Date: Thu, 11 Dec 2025 13:19:29 +0000
-Message-ID: <462247.rc2610561061@nixpkgs.nixlore.dev>
-In-Reply-To: <462247.rc2610113657@nixpkgs.nixlore.dev>
-References: <462247@nixpkgs.nixlore.dev> <462247.rc2610113657@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 13:41:56 +0000
+Message-ID: <462247.c3641993578@nixpkgs.nixlore.dev>
+In-Reply-To: <462247@nixpkgs.nixlore.dev>
+References: <462247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462247#discussion_r2610561061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462247#issuecomment-3641993578
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/ghc-9.4-PPC-Support-ELF-v2-on-powerpc64-big-endian.patch b/pkgs/development/compilers/ghc/ghc-9.4-PPC-Support-ELF-v2-on-powerpc64-big-endian.patch
-> @@ -0,0 +1,216 @@
-> [...]
-> ++                         GCP64ELF 1 -> stackOffset' + 4
-> ++                         -- ELF v2 ABI Revision 1.5 Section 2.2.3.3. requires
-> ++                         -- a single-precision floating-point value
-> ++                         -- to be mapped to the least-significant
-> ++                         -- word in a single doubleword.
-> ++                         GCP64ELF 2 -> case platformByteOrder platform of
-> ++                                       BigEndian    -> stackOffset' + 4
-> ++                                       LittleEndian -> stackOffset'
+CI failure seems caused by #467550. Staging bumped `tls_2_1_12` to `tls_2_1_13` (guessing in #460624), so eval fails:
 
-Should be fixed now. Sorry!
+```
+       >        error: attribute 'tls_2_1_12' missing
+       >        at /nix/store/am23prhsgmcvcz3jiv1gmrxali6q1j49-source/pkgs/development/haskell-modules/configuration-common.nix:3027:41:
+       >          3026|       "haskellPackages.http2-tls: tls override can be removed"
+       >          3027|       (super.http2-tls.override { tls = self.tls_2_1_12; });
+       >              |                                         ^
+       >          3028|
+       >        Did you mean tls_2_1_13?
+```
+
+Will just wait for that to get resolved, I guess…
