@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mlc_3.9a_=E2=86=92_3.12?=
-Date: Thu, 11 Dec 2025 09:18:28 +0000
-Message-ID: <469770.c3640993901@nixpkgs.nixlore.dev>
-In-Reply-To: <469770@nixpkgs.nixlore.dev>
-References: <469770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lx-music-desktop: 2.11.0 -> 2.12.0
+Date: Thu, 11 Dec 2025 09:19:28 +0000
+Message-ID: <469840.c3640997510@nixpkgs.nixlore.dev>
+In-Reply-To: <469840@nixpkgs.nixlore.dev>
+References: <469840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469770#issuecomment-3640993901
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469840#issuecomment-3640997510
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think #467387 already covers that :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6153
