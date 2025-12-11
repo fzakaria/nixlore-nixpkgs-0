@@ -1,10 +1,12 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "Lu Wang" <rebmit@rebmit.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird2: 2.17.2 -> 2.17.3
-Date: Thu, 11 Dec 2025 12:19:38 +0000
-Message-ID: <469885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird2: 2.17.2 -> 2.17.3
+Date: Thu, 11 Dec 2025 12:19:39 +0000
+Message-ID: <469885.patch.caa0c41c0194@nixpkgs.nixlore.dev>
+In-Reply-To: <469885@nixpkgs.nixlore.dev>
+References: <469885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885/commits/caa0c41c01944155b7d9a6568b96b0a081246c84
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,46 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.nic.cz/labs/bird/-/compare/v2.17.2...v2.17.3
 
 Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.17.3/NEWS
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bird2/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469885
-base-commit: 33d55935acef23f17ac265b75cb373c659ac60d8
+diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
+index bf7934adc819..a86924f8d47e 100644
+--- a/pkgs/by-name/bi/bird2/package.nix
++++ b/pkgs/by-name/bi/bird2/package.nix
+@@ -10,16 +10,16 @@
+   nixosTests,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bird";
+-  version = "2.17.2";
++  version = "2.17.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.nic.cz";
+     owner = "labs";
+     repo = "bird";
+-    rev = "v${version}";
+-    hash = "sha256-4kEtSVuEwJIYIk4+OBjBLz72i60TOUKIbvdNKlrcUYM=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Uwvb5u12Hwsv0uouEpGQiTgMgprWUpghbwD3TmKBoOM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,11 +47,11 @@ stdenv.mkDerivation rec {
+   passthru.tests = nixosTests.bird2;
+ 
+   meta = {
+-    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${version}/NEWS";
++    changelog = "https://gitlab.nic.cz/labs/bird/-/blob/v${finalAttrs.version}/NEWS";
+     description = "BIRD Internet Routing Daemon";
+     homepage = "https://bird.network.cz";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ herbetom ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
