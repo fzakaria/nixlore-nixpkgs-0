@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bird2: 2.17.2 -> 2.17.3
-Date: Thu, 11 Dec 2025 20:47:11 +0000
-Message-ID: <469885.merged.1765486031@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 20:47:49 +0000
+Message-ID: <469885.c3643722994@nixpkgs.nixlore.dev>
 In-Reply-To: <469885@nixpkgs.nixlore.dev>
 References: <469885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885#issuecomment-3643722994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d89cf7a4ffa79749ca4c6f21182aa504d88e80c.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-469885-to-release-25.05 origin/release-25.05
+cd .worktree/backport-469885-to-release-25.05
+git switch --create backport-469885-to-release-25.05
+git cherry-pick -x caa0c41c01944155b7d9a6568b96b0a081246c84
+```
