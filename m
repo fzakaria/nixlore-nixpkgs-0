@@ -1,15 +1,60 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Tiebe" <Tiebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.20.0 -> 2.20.1
-Date: Thu, 11 Dec 2025 14:34:58 +0000
-Message-ID: <469789.merged.1765463698@nixpkgs.nixlore.dev>
-In-Reply-To: <469789@nixpkgs.nixlore.dev>
-References: <469789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python-modules.chromadb_1.3.5_=E2=86=92_1.3.6?=
+Date: Thu, 11 Dec 2025 14:43:10 +0000
+Message-ID: <469910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469789
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469910
+X-GitHub-Login: Tiebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c1038cde1885b33d6e7c2c099ca5608736def91.
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+python313Packages.chromadb
+
+### Upstream version
+
+1.3.6
+
+### Nixpkgs version
+
+1.3.5
+
+### Changelog
+
+https://github.com/chroma-core/chroma/releases/tag/1.3.6
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@fabaff 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/469910
