@@ -1,19 +1,17 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lsp-format-modifications-nvim: init at 2025-12-11
-Date: Thu, 11 Dec 2025 17:17:46 +0000
-Message-ID: <469822.rc2611417075@nixpkgs.nixlore.dev>
-In-Reply-To: <469822.rc2609388438@nixpkgs.nixlore.dev>
-References: <469822@nixpkgs.nixlore.dev> <469822.rc2609388438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.http2-tls: fix eval
+Date: Thu, 11 Dec 2025 17:18:05 +0000
+Message-ID: <469928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469822#discussion_r2611417075
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469928
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyroveil/init.sh b/pkgs/by-name/py/pyroveil/init.sh
-> @@ -0,0 +1,14 @@
-> +#!/bin/sh
+This broke via staging merge.
 
-Sorry, added this by mistake
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469928
+base-commit: a19fd797a0ceecf48309c9fca50a11a4d79922e5
