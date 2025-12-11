@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.yt-dlp-ejs: add pythonImportsCheck
-Date: Thu, 11 Dec 2025 14:13:34 +0000
-Message-ID: <469898.merged.1765462414@nixpkgs.nixlore.dev>
-In-Reply-To: <469898@nixpkgs.nixlore.dev>
-References: <469898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc984.haskell-language-server: fix build
+Date: Thu, 11 Dec 2025 14:15:29 +0000
+Message-ID: <469853.c3642134082@nixpkgs.nixlore.dev>
+In-Reply-To: <469853@nixpkgs.nixlore.dev>
+References: <469853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469898
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469853#issuecomment-3642134082
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ebfd05323276556b8704a423f125e7e43252867b.
+> Can't really test this locally, because the build succeeded for me without this fix, too. It only fails in hydra...
+
+What is this witchery??
