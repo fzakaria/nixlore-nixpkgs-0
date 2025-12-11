@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.39.2 -> 3.40.1
-Date: Thu, 11 Dec 2025 11:03:22 +0000
-Message-ID: <469664.r3566887582@nixpkgs.nixlore.dev>
-In-Reply-To: <469664@nixpkgs.nixlore.dev>
-References: <469664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] haskellPackages.http2-tls: fix build, unmark broken
+Date: Thu, 11 Dec 2025 11:07:16 +0000
+Message-ID: <469868.merged.1765451236@nixpkgs.nixlore.dev>
+In-Reply-To: <469868@nixpkgs.nixlore.dev>
+References: <469868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469664#pullrequestreview-3566887582
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469868
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Merged into release-25.11 as 2432a1807e988b4c8db2692fd9087d79e075d41d.
