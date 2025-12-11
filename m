@@ -1,36 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202512101 -> 0.1.202512111
-Date: Thu, 11 Dec 2025 13:43:12 +0000
-Message-ID: <469899.c3641998867@nixpkgs.nixlore.dev>
-In-Reply-To: <469899@nixpkgs.nixlore.dev>
-References: <469899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-check: 0.17.0 -> 0.18.0
+Date: Thu, 11 Dec 2025 13:45:34 +0000
+Message-ID: <469736.c3642009124@nixpkgs.nixlore.dev>
+In-Reply-To: <469736@nixpkgs.nixlore.dev>
+References: <469736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469899#issuecomment-3641998867
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469736#issuecomment-3642009124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@mrcjkb wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrcjkb is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 469899`
-Commit: `618cbc22e289c803fd898872c0c3bea433621dda`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
