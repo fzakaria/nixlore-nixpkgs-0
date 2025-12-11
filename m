@@ -1,19 +1,19 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] COSMIC stable
-Date: Thu, 11 Dec 2025 12:39:59 +0000
-Message-ID: <469745.r3567257889@nixpkgs.nixlore.dev>
-In-Reply-To: <469745@nixpkgs.nixlore.dev>
-References: <469745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird2: 2.17.2 -> 2.17.3
+Date: Thu, 11 Dec 2025 12:40:18 +0000
+Message-ID: <469885.r3567258972@nixpkgs.nixlore.dev>
+In-Reply-To: <469885@nixpkgs.nixlore.dev>
+References: <469885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745#pullrequestreview-3567257889
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885#pullrequestreview-3567258972
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Thanks, LGTM :+1:
 
-Reviewed-by: brianmcgillion <brianmcgillion@users.noreply.github.com>
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
