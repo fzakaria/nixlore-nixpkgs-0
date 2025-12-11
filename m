@@ -1,13 +1,13 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/cockpit: add plugin system; cockpit-zfs: init at 1.2.12-2
-Date: Thu, 11 Dec 2025 10:27:02 +0000
-Message-ID: <465963.rc2610037610@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 11:07:26 +0000
+Message-ID: <465963.rc2610164173@nixpkgs.nixlore.dev>
 In-Reply-To: <465963.rc2605164670@nixpkgs.nixlore.dev>
 References: <465963@nixpkgs.nixlore.dev> <465963.rc2605164670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#discussion_r2610037610
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465963#discussion_r2610164173
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    # expose cockpit-bridge system-wide
 > -    environment.systemPackages = [ cfg.package ];
 
-This seems not related to this PR I have the exact same issue with the nixos-unstable version.
+So that means there's still a hardcoded FHS SSH path.
+
+Let's follow up in a separate PR to fix it then.
