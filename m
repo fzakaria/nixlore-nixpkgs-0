@@ -1,17 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-12-09 -> 0-unstable-2025-12-11
-Date: Thu, 11 Dec 2025 10:57:23 +0000
-Message-ID: <469854.r3566865272@nixpkgs.nixlore.dev>
-In-Reply-To: <469854@nixpkgs.nixlore.dev>
-References: <469854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.disjoint-containers: jailbreak
+Date: Thu, 11 Dec 2025 11:02:43 +0000
+Message-ID: <469847.merged.1765450963@nixpkgs.nixlore.dev>
+In-Reply-To: <469847@nixpkgs.nixlore.dev>
+References: <469847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469854#pullrequestreview-3566865272
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469847
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+Merged into master as a3fd1111a174d717bcf6a2a46312ad26e690e201.
