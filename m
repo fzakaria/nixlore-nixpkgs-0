@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] epson-escpr2: 1.2.36 -> 1.2.37
-Date: Thu, 11 Dec 2025 19:35:14 +0000
-Message-ID: <469955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epson-escpr2: 1.2.36 -> 1.2.37
+Date: Thu, 11 Dec 2025 19:35:15 +0000
+Message-ID: <469955.patch.905159f604e1@nixpkgs.nixlore.dev>
+In-Reply-To: <469955@nixpkgs.nixlore.dev>
+References: <469955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469955/commits/905159f604e1443d6db16b0782ae0b5d2c54da18
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468913.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9e0d221eae79a13d19790f44202cbbee13fed52f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469955
-base-commit: bfba6393590bad29eebe3040e60129fc8c6520ac
+ pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
+index 8523d3aff4d1..8b8fde26a5e9 100644
+--- a/pkgs/by-name/ep/epson-escpr2/package.nix
++++ b/pkgs/by-name/ep/epson-escpr2/package.nix
+@@ -8,15 +8,15 @@
+ 
+ stdenv.mkDerivation {
+   pname = "epson-inkjet-printer-escpr2";
+-  version = "1.2.36";
++  version = "1.2.37";
+ 
+   src = fetchurl {
+     # To find the most recent version go to
+     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
+     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
+ 
+-    url = "https://download-center.epson.com/f/module/bb48b7e6-662f-4152-a86f-c1a78fc74b1f/epson-inkjet-printer-escpr2-1.2.36-1.tar.gz";
+-    hash = "sha256-0R4dFhT1XhjXMOeRxCbTIT1K83bkwiAhpu/W10DSlxM=";
++    url = "https://download-center.epson.com/f/module/1316b6b0-77cd-438c-95e1-c71e760a7579/epson-inkjet-printer-escpr2-1.2.37-1.tar.gz";
++    hash = "sha256-jSh2HVb490CYJ/C+Eh1T5TmnBF7hmBmsGHuVbiWTHQ0=";
+   };
+ 
+   buildInputs = [ cups ];
