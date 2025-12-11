@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 13.1.0 -> 13.2.0
-Date: Thu, 11 Dec 2025 07:59:50 +0000
-Message-ID: <469741.c3640704106@nixpkgs.nixlore.dev>
-In-Reply-To: <469741@nixpkgs.nixlore.dev>
-References: <469741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio_rs: 0.6.1 -> 0.6.2
+Date: Thu, 11 Dec 2025 08:01:24 +0000
+Message-ID: <469802.r3566194989@nixpkgs.nixlore.dev>
+In-Reply-To: <469802@nixpkgs.nixlore.dev>
+References: <469802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469741#issuecomment-3640704106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469802#pullrequestreview-3566194989
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ereslibre wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ereslibre is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: MarkusZoppelt <MarkusZoppelt@users.noreply.github.com>
