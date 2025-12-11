@@ -1,23 +1,31 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nanobind: 2.9.2 -> 2.10.1
-Date: Thu, 11 Dec 2025 16:55:55 +0000
-Message-ID: <469291.r3568404065@nixpkgs.nixlore.dev>
-In-Reply-To: <469291@nixpkgs.nixlore.dev>
-References: <469291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: init at 1.21.1
+Date: Thu, 11 Dec 2025 17:48:36 +0000
+Message-ID: <469229.r3568617504@nixpkgs.nixlore.dev>
+In-Reply-To: <469229@nixpkgs.nixlore.dev>
+References: <469229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469291#pullrequestreview-3568404065
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469229#pullrequestreview-3568617504
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Hi @phiadaarr and thanks for the update and the heads-up :)
+## `nixpkgs-review` result
 
-This is an issue caused by incompatible uses of https://cmake.org/cmake/help/latest/module/FindPython.html and https://cmake.org/cmake/help/latest/module/FindPython3.html
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've already reported similar issues to upstream, and it is now going through an important CMake refactor, so I guess for now your fix is good enough, and I'll remove the patch when upsteam will be in a better shape
+Command: `nixpkgs-review pr 469229`
+Commit: `d38fdabec54e676e47766d6cae7bd14d2b782b9f`
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terragrunt-atlantis-config
+
+Reviewed-by: maevii <maevii@users.noreply.github.com>
