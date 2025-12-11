@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: don't perform postgresql-setup when in standby mode
-Date: Thu, 11 Dec 2025 12:58:37 +0000
-Message-ID: <469863.c3641807651@nixpkgs.nixlore.dev>
-In-Reply-To: <469863@nixpkgs.nixlore.dev>
-References: <469863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 1.7.1 -> 1.7.2
+Date: Thu, 11 Dec 2025 13:02:08 +0000
+Message-ID: <469887.merged.1765458128@nixpkgs.nixlore.dev>
+In-Reply-To: <469887@nixpkgs.nixlore.dev>
+References: <469887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469863#issuecomment-3641807651
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So instead of disabling the postgresql-setup service, should we instead check for the presence of the `standby.signal` file as the first thing? If it's present, we exit the postgresql-setup script immediately. If it's not, we proceed.
+Merged into master as daca99a84a71f50f6561a85b1c6fad505962e83b.
