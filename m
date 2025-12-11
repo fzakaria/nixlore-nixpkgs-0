@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
-Date: Thu, 11 Dec 2025 22:14:59 +0000
-Message-ID: <469996.c3644012826@nixpkgs.nixlore.dev>
-In-Reply-To: <469996@nixpkgs.nixlore.dev>
-References: <469996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.9.7 -> 0.9.8
+Date: Thu, 11 Dec 2025 22:15:22 +0000
+Message-ID: <469978.r3569534475@nixpkgs.nixlore.dev>
+In-Reply-To: <469978@nixpkgs.nixlore.dev>
+References: <469978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996#issuecomment-3644012826
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469978#pullrequestreview-3569534475
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not build it as I didn't want to build all of staging, but it did eval fine
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
