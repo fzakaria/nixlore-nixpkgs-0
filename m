@@ -1,122 +1,90 @@
-From: "Mauricio Scheffer" <mauricioscheffer@gmail.com>
+From: "Ben Mares" <services-git-throwaway2@tensorial.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] micromamba: simplify as a wrapper over mamba-cpp
-Date: Thu, 11 Dec 2025 20:34:54 +0000
-Message-ID: <469965.patch.ec5587c207ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] micromamba: simplify by copying executable from mamba-cpp
+Date: Thu, 11 Dec 2025 20:34:55 +0000
+Message-ID: <469965.patch.40d3c72e3883@nixpkgs.nixlore.dev>
 In-Reply-To: <469965@nixpkgs.nixlore.dev>
 References: <469965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469965/commits/ec5587c207ca736417ec0bf43fe2da7f2c127f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469965/commits/40d3c72e3883d39dcb3d664e3fa9433701301698
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2bb2a45ff1f7872c62b161dac9ef4271d2a937c5)
-
-Reason: micromamba fails to build on 25.11, whereas on unstable, this is
-fixed by copying the executable from mamba-cpp.
-
-Note that this backport bumps micromamba from 1.5.x to 2.3.x, but that's
-arguably better than having it be broken.
+(cherry picked from commit 6a744485573e0718a6a2ae0785f6869b062b1ed7)
 ---
- pkgs/by-name/mi/micromamba/package.nix | 79 ++++----------------------
- 1 file changed, 12 insertions(+), 67 deletions(-)
+ pkgs/by-name/mi/micromamba/package.nix | 48 +++++++++++++++++++++++---
+ 1 file changed, 44 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/mi/micromamba/package.nix b/pkgs/by-name/mi/micromamba/package.nix
-index fbc0fc1a3562..792aabefc629 100644
+index 792aabefc629..6c6ed46282bd 100644
 --- a/pkgs/by-name/mi/micromamba/package.nix
 +++ b/pkgs/by-name/mi/micromamba/package.nix
-@@ -1,80 +1,25 @@
- {
+@@ -2,9 +2,11 @@
    lib,
    stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  bzip2,
--  cli11,
--  cmake,
--  curl,
--  ghc_filesystem,
--  libarchive,
--  libsolv,
--  yaml-cpp,
--  nlohmann_json,
--  python3,
--  reproc,
--  spdlog,
--  tl-expected,
-+  mamba-cpp,
+   mamba-cpp,
++  testers,
++  runCommand,
  }:
  
--let
--  libsolv' = libsolv.overrideAttrs (oldAttrs: {
--    cmakeFlags = oldAttrs.cmakeFlags ++ [
--      "-DENABLE_CONDA=true"
--    ];
--
--    patches = [
--      # Apply the same patch as in the "official" boa-forge build:
--      # https://github.com/mamba-org/boa-forge/tree/master/libsolv
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/mamba-org/boa-forge/20530f80e2e15012078d058803b6e2c75ed54224/libsolv/conda_variant_priorization.patch";
--        sha256 = "1iic0yx7h8s662hi2jqx68w5kpyrab4fr017vxd4wyxb6wyk35dd";
--      })
--    ];
--  });
--in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
    pname = "micromamba";
--  version = "1.5.8";
--
--  src = fetchFromGitHub {
--    owner = "mamba-org";
--    repo = "mamba";
--    rev = "micromamba-" + version;
--    hash = "sha256-sxZDlMFoMLq2EAzwBVO++xvU1C30JoIoZXEX/sqkXS0=";
--  };
-+  version = mamba-cpp.version;
+   version = mamba-cpp.version;
  
--  nativeBuildInputs = [ cmake ];
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontConfigure = true;
+@@ -14,12 +16,50 @@ stdenv.mkDerivation {
  
--  buildInputs = [
--    bzip2
--    cli11
--    nlohmann_json
--    curl
--    libarchive
--    yaml-cpp
--    libsolv'
--    reproc
--    spdlog
--    ghc_filesystem
--    python3
--    tl-expected
--  ];
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    ln -s ${mamba-cpp}/bin/mamba $out/bin/micromamba
-+  '';
+   installPhase = ''
+     mkdir -p $out/bin
+-    ln -s ${mamba-cpp}/bin/mamba $out/bin/micromamba
++
++    # We copy the binary instead of symlinking.
++    # Mamba determines its identity (mamba vs micromamba) by reading /proc/self/exe.
++    # If we symlink, it resolves to 'mamba', causing shell init scripts to fail.
++    # Ref: <https://github.com/NixOS/nixpkgs/pull/460788#issuecomment-3585230714>
++    cp ${mamba-cpp}/bin/mamba $out/bin/micromamba
+   '';
  
--  cmakeFlags = [
--    "-DBUILD_LIBMAMBA=ON"
--    "-DBUILD_SHARED=ON"
--    "-DBUILD_MICROMAMBA=ON"
--    # "-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON"
--  ];
--
--  meta = {
--    description = "Reimplementation of the conda package manager";
--    homepage = "https://github.com/mamba-org/mamba";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.all;
-+  meta = mamba-cpp.meta // {
++  passthru.tests = {
++    # 1. Standard version check
++    version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "micromamba --version";
++    };
++
++    # 2. Regression test for the shell initialization issue
++    # This ensures that after sourcing the shell hook, `micromamba activate` works.
++    # If the binary were a symlink resolving to 'mamba', the hook would define a
++    # `mamba()` function instead of `micromamba()`, causing `micromamba activate` to fail.
++    shell-init =
++      runCommand "test-micromamba-shell-hook"
++        {
++          nativeBuildInputs = [ finalAttrs.finalPackage ];
++        }
++        ''
++          # The shell hook includes 'complete' commands for bash completion,
++          # which fail in non-interactive bash. We temporarily ignore errors
++          # during eval since we only care about the function definition.
++          set +e
++          eval "$(micromamba shell hook --shell bash)" 2>/dev/null
++          set -e
++
++          # Test that the micromamba function works (not mamba).
++          # If shell initialization fails above, then we expect to see an
++          # error beginning with something like:
++          #     'mamba' is running as a subprocess and can't modify the parent shell.
++          micromamba activate
++
++          touch $out
++        '';
++  };
++
+   meta = mamba-cpp.meta // {
      maintainers = with lib.maintainers; [ mausch ];
      mainProgram = "micromamba";
    };
-+
- }
+-
+-}
++})
