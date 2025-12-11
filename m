@@ -1,15 +1,27 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "jbott" <jbott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2025.2.1 -> 2025.3.2
-Date: Thu, 11 Dec 2025 21:00:22 +0000
-Message-ID: <469024.c3643759352@nixpkgs.nixlore.dev>
-In-Reply-To: <469024@nixpkgs.nixlore.dev>
-References: <469024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: fix loading buildx plugin
+Date: Thu, 11 Dec 2025 21:56:04 +0000
+Message-ID: <468812.rc2612192891@nixpkgs.nixlore.dev>
+In-Reply-To: <468812.rc2596667653@nixpkgs.nixlore.dev>
+References: <468812@nixpkgs.nixlore.dev> <468812.rc2596667653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469024#issuecomment-3643759352
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468812#discussion_r2612192891
+X-GitHub-Login: jbott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I can launch idea-ultimate with jbr 21.0.9. I tired to enable AI assistant but I don't have a subscription so it just shows the front page.
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -294,10 +293,8 @@ let
+> [...]
+>            patchShebangs man scripts/build/
+>            substituteInPlace ./scripts/build/.variables --replace-fail "set -eu" ""
+> -        ''
+> -        + lib.optionalString (plugins != [ ]) ''
+> -          substituteInPlace ./cli-plugins/manager/manager_unix.go --replace-fail /usr/libexec/docker/cli-plugins \
+> -              "${pluginsRef}/libexec/docker/cli-plugins"
+> +          substituteInPlace ./cli-plugins/manager/manager.go --replace-fail 'defaultSystemPluginDirs...' \
+> +            'strings.Split(os.Getenv("DOCKER_CLI_PLUGIN_DIRS"), string(os.PathListSeparator))...'
+
+I updated this to use a patch, and I think that looks better.
