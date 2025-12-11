@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hue-cli: update json dependency
-Date: Thu, 11 Dec 2025 07:49:14 +0000
-Message-ID: <467337.c3640671177@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 07:49:31 +0000
+Message-ID: <467337.c3640672268@nixpkgs.nixlore.dev>
 In-Reply-To: <467337@nixpkgs.nixlore.dev>
 References: <467337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467337#issuecomment-3640671177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467337#issuecomment-3640672268
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #469835
+Successfully created backport PR for `release-25.11`:
+- #469836
