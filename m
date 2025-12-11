@@ -1,56 +1,344 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trgui-ng: 1.5.0 -> 1.5.1
-Date: Thu, 11 Dec 2025 04:39:20 +0000
-Message-ID: <469810.patch.089dff171f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <469810@nixpkgs.nixlore.dev>
-References: <469810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.3.1 -> 6.5.0
+Date: Thu, 11 Dec 2025 04:42:12 +0000
+Message-ID: <469685.c3640085328@nixpkgs.nixlore.dev>
+In-Reply-To: <469685@nixpkgs.nixlore.dev>
+References: <469685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469810/commits/089dff171f9cd448b316f22906a7e81554314cce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469685#issuecomment-3640085328
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trgui-ng/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trgui-ng/package.nix b/pkgs/by-name/tr/trgui-ng/package.nix
-index 7c016eeceddf..e8e131cfa48e 100644
---- a/pkgs/by-name/tr/trgui-ng/package.nix
-+++ b/pkgs/by-name/tr/trgui-ng/package.nix
-@@ -15,13 +15,13 @@
-   webkitgtk_4_1,
- }:
- let
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "openscopeproject";
-     repo = "TrguiNG";
-     tag = "v${version}";
--    hash = "sha256-N049HA+X9DcXyhmFbnxjfbQoKlf3dA73c1IOYFrDgwc=";
-+    hash = "sha256-IcOkKYxkU7c+sIPcig10sR1L66xb7oYim7KALWsz9rQ=";
-   };
- 
-   meta = {
-@@ -34,7 +34,7 @@ let
-   frontend = buildNpmPackage (finalAttrs: {
-     pname = "TrguiNG-frontend";
-     inherit version src;
--    npmDepsHash = "sha256-Ql1/itjEfvYigUzEZDWsGgJj7oZ1p6Bo00eLHRVHi4c=";
-+    npmDepsHash = "sha256-5ev3Aj1fIy/qvw543OwdGTTWmdqbpobJdTGlX5B2VD0=";
- 
-     npmBuildScript = "webpack-prod";
- 
-@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "TrguiNG";
-   inherit version src;
- 
--  cargoHash = "sha256-YGBLAO8lFvbowbT3yt2m/OQrpGzWghtyyZQJeYVQijA=";
-+  cargoHash = "sha256-coyKwBz26Ohl/+gJS8X+kTYOhaQ1pfY7/rbupF+CaUY=";
- 
-   postPatch = ''
-     cp ${dbip-country-lite}/share/dbip/dbip-country-lite.mmdb src-tauri/dbip.mmdb
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469685`
+Commit: `84b0a458b38052492af3366f5c6eea5ef7a06b32`
+
+---
+### `aarch64-darwin`
+
+  :x: 6 packages failed to build:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+
+  :white_check_mark: 309 packages built:
+
+- apkleaks
+- apkleaks.dist
+- checkov
+- checkov.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- flattenReferencesGraph
+- flattenReferencesGraph.dist
+- jadx
+- multiqc
+- multiqc.dist
+- prowler
+- prowler.dist
+- python312Packages.bumps
+- python312Packages.bumps.dist
+- python312Packages.chart-studio
+- python312Packages.chart-studio.dist
+- python312Packages.cltk
+- python312Packages.cltk.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-templates
+- python312Packages.dash-bootstrap-templates.dist
+- python312Packages.dash.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.holistic-trace-analysis
+- python312Packages.holistic-trace-analysis.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+- python312Packages.iplotx
+- python312Packages.iplotx.dist
+- python312Packages.itables
+- python312Packages.itables.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-node-parser-docling
+- python312Packages.llama-index-node-parser-docling.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-milvus
+- python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.optuna
+- python312Packages.optuna-dashboard
+- python312Packages.optuna-dashboard.dist
+- python312Packages.optuna.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+- python313Packages.chart-studio
+- python313Packages.chart-studio.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.holistic-trace-analysis
+- python313Packages.holistic-trace-analysis.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.itables
+- python313Packages.itables.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.llama-index.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.optuna.dist
+- python313Packages.plotly
+- python313Packages.plotly.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- quark-engine
+- quark-engine.dist
+- theharvester
+- theharvester.dist
+- tts
+- tts.dist
