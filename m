@@ -1,19 +1,17 @@
 From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] docs: gitlab-runner with example & VM test (shell-runner & podman-runner)
-Date: Wed, 10 Dec 2025 17:31:38 +0000
-Message-ID: <441161.rc2607594276@nixpkgs.nixlore.dev>
-In-Reply-To: <441161.rc2578209418@nixpkgs.nixlore.dev>
-References: <441161@nixpkgs.nixlore.dev> <441161.rc2578209418@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 07:58:51 +0000
+Message-ID: <441161.c3640701162@nixpkgs.nixlore.dev>
+In-Reply-To: <441161@nixpkgs.nixlore.dev>
+References: <441161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#discussion_r2607594276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#issuecomment-3640701162
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.conf b/nixos/tests/gitlab/runner/podman-runner/files/containers/etc/containers/registries.conf
-
-@SuperSandro2000 : These files come from:
-https://github.com/containers/image_build/blob/main/buildah/Containerfile
-And I extract them from `quay.io/buildah/stable:latest:/etc/containers` but not sure if I can extract them in Nix. Do you know a way?
+@SuperSandro2000 : I reduced the amount of stuff in the auxillary container config files.
+Would be great if we could merge this PR soon since IMO this is an improvement to the status quo with gitlab/gitlab-runner and its docs etc. **and also to the fact that now there are tests!**
+Thanks for a rereview. The Gitlab Runner podman executor only runs on x86_64-linux for simplicity and the image pulling in the tests.
