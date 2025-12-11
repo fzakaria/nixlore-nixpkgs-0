@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wyoming/piper: allow netlink sockets
-Date: Thu, 11 Dec 2025 00:24:21 +0000
-Message-ID: <469755.merged.1765412661@nixpkgs.nixlore.dev>
-In-Reply-To: <469755@nixpkgs.nixlore.dev>
-References: <469755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {luaPackages,vimPlugins}.neorg-interim-ls: add package
+Date: Thu, 11 Dec 2025 00:25:34 +0000
+Message-ID: <469749.merged.1765412734@nixpkgs.nixlore.dev>
+In-Reply-To: <469749@nixpkgs.nixlore.dev>
+References: <469749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469755
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469749
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ca5175e4ac782f20a9df7b6a359b2f85d01e9e.
+Merged into master as 10feac2a88dcc703019c3afb9a638653617b8269.
