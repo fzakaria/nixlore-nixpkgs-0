@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netron: 8.7.6 -> 8.7.7
-Date: Thu, 11 Dec 2025 16:51:23 +0000
-Message-ID: <469925.patch.0e12b22fa415@nixpkgs.nixlore.dev>
-In-Reply-To: <469925@nixpkgs.nixlore.dev>
-References: <469925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wifitui: init at 0.8.0
+Date: Thu, 11 Dec 2025 16:52:00 +0000
+Message-ID: <469923.rc2611338979@nixpkgs.nixlore.dev>
+In-Reply-To: <469923.patch.b7bd3d82d118@nixpkgs.nixlore.dev>
+References: <469923@nixpkgs.nixlore.dev> <469923.patch.b7bd3d82d118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469925/commits/0e12b22fa41522f5a342c66ab97e9f68eac4c50d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469923#discussion_r2611338979
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netron/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wi/wifitui/package.nix b/pkgs/by-name/wi/wifitui/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-JFs+7MDc0/hIDrefSRLWXurwJvvpR7LHJmCvmO1lpHA=";
+> +  };
+> +
+> +  vendorHash = "sha256-SEQPc13cefzT8SyuD3UmNtTDgcrXUGTX54SBrnOHJJw=";
+> +
+> +  ldflags = [
+> +    "-X main.Version=${version}"
+> +  ];
 
-diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
-index 08963d43fb3b..e31fb244ff0f 100644
---- a/pkgs/by-name/ne/netron/package.nix
-+++ b/pkgs/by-name/ne/netron/package.nix
-@@ -16,16 +16,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "netron";
--  version = "8.7.6";
-+  version = "8.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "lutzroeder";
-     repo = "netron";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gVaNYbKTvymRl1M58Hk2CAxiRXB73adfkaRbpGHsReI=";
-+    hash = "sha256-QQnHdOmQOJ18YzBc1SWLysUjwdOHFm4HggM4MDz2Qow=";
-   };
- 
--  npmDepsHash = "sha256-ScEqjtCafuCQ3+KgQnQQ6q+t483Sy/0N5kSQUsbgnRw=";
-+  npmDepsHash = "sha256-Jg4nXoQBXTBSRygL73jLjXOn5g1t2K5L79YzkmBURwY=";
- 
-   nativeBuildInputs = [ jq ];
- 
+It's also pretty common to use `-s` and `-w`, but it's up to you if you want those flags.
