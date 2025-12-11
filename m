@@ -1,17 +1,28 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
-Date: Thu, 11 Dec 2025 16:39:06 +0000
-Message-ID: <469788.rc2611298547@nixpkgs.nixlore.dev>
-In-Reply-To: <469788.r3567350450@nixpkgs.nixlore.dev>
-References: <469788@nixpkgs.nixlore.dev> <469788.r3567350450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.hurl-nvim: install grammar
+Date: Thu, 11 Dec 2025 16:44:28 +0000
+Message-ID: <469912.rc2611315301@nixpkgs.nixlore.dev>
+In-Reply-To: <469912.patch.7ff339946917@nixpkgs.nixlore.dev>
+References: <469912@nixpkgs.nixlore.dev> <469912.patch.7ff339946917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#discussion_r2611298547
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469912#discussion_r2611315301
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/default.nix b/ci/default.nix
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1481,7 +1481,7 @@ assertNoAdditions {
+>    hurl-nvim = super.hurl-nvim.overrideAttrs {
+>      dependencies = with self; [
+>        nui-nvim
+> -      nvim-treesitter
+> +      (nvim-treesitter.withPlugins (p: [ p.hurl ]))
 
-Oh I wasn't aware of this, this is something that should have been removed in https://github.com/NixOS/nixpkgs/pull/465406. Should be moved to a separate commit as it's not related to the test merge
+```suggestion
+      nvim-treesitter
+      nvim-treesitter-parsers.hurl
+```
+
+Is it available this way? I believe that's how we refactored to avoid polluting multiple copies of `nvim-treesitter`
