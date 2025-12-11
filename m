@@ -1,15 +1,55 @@
-From: "brittonr" <brittonr@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.13.1 -> 1.16.1
-Date: Thu, 11 Dec 2025 01:04:50 +0000
-Message-ID: <469716.c3639588500@nixpkgs.nixlore.dev>
-In-Reply-To: <469716@nixpkgs.nixlore.dev>
-References: <469716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: 2.86.1 -> 2.86.2
+Date: Thu, 11 Dec 2025 01:06:30 +0000
+Message-ID: <469765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469716#issuecomment-3639588500
-X-GitHub-Login: brittonr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469765
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build and all tests passed on my m2 macbook. I'll try to play with nixpkgs-review-gha to see what is going on there. Seems to just be flaky test from a race condition.
+@jtojnar Glib 2.86.2, with the fix for the [issue with XDG_TEMPLATES_DIR making Nautilus unbearably slow](https://discourse.nixos.org/t/psa-gnome-files-nautilus-very-slow-in-unstable-post-2025-11-03/72242), has been released. I have neither the resources nor the skills to test it, so please treat this as more of an update request than a serious PR.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469765
+base-commit: 795ce4c7c1d5d519cf1d010a438aa291bafd57d5
