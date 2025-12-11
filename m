@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amazon-ion: include c_ext module
-Date: Thu, 11 Dec 2025 06:43:01 +0000
-Message-ID: <461391.merged.1765435381@nixpkgs.nixlore.dev>
-In-Reply-To: <461391@nixpkgs.nixlore.dev>
-References: <461391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_playwright_1.54.1_=E2=86=92_1.56.1?=
+Date: Thu, 11 Dec 2025 21:54:44 +0000
+Message-ID: <461183.c3643940516@nixpkgs.nixlore.dev>
+In-Reply-To: <461183@nixpkgs.nixlore.dev>
+References: <461183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461391
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461183#issuecomment-3643940516
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaa9b9c49332ed2bf0d2c0c6e8db52eb7d28db64.
+Working on this now.
