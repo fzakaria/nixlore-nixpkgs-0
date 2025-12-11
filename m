@@ -1,29 +1,34 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
-Date: Thu, 11 Dec 2025 10:33:25 +0000
-Message-ID: <467550.rc2610058484@nixpkgs.nixlore.dev>
-In-Reply-To: <467550.rc2588583127@nixpkgs.nixlore.dev>
-References: <467550@nixpkgs.nixlore.dev> <467550.rc2588583127@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 10:51:41 +0000
+Message-ID: <467550.c3641349224@nixpkgs.nixlore.dev>
+In-Reply-To: <467550@nixpkgs.nixlore.dev>
+References: <467550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#discussion_r2610058484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#issuecomment-3641349224
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -3032,6 +3032,19 @@ with haskellLib;
-> [...]
->  
-> +  # Needs tls >= 2.1.10
-> +  http2-tls = super.http2-tls.override { tls = self.tls_2_1_12; };
-> +
-> +  # Relax http2 version bound (5.3.9 -> 5.3.10)
-> +  # Tests fail with duplicate IsLabel instance error
-> +  # Doesn't compile on darwin
-> +  grapesy =
+## `nixpkgs-review` result
 
-> Did you run `regenerate-hackage-packages.sh` without the `--fast` option to get to transitive broken packages, too?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Did that now.
+Command: `nixpkgs-review pr 467550`
+Commit: `75bdc641bc387759a1c67a4906e1a5053034228b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- haskell.package-list
+- haskellPackages.eventlog-live-otelcol
+- haskellPackages.eventlog-live-otelcol.doc
+- haskellPackages.grapesy
+- haskellPackages.grapesy.data
+- haskellPackages.grapesy.doc
+- haskellPackages.http2-tls
+- haskellPackages.http2-tls.doc
