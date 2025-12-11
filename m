@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] jenkins: 2.528.1 -> 2.528.2
-Date: Thu, 11 Dec 2025 15:58:30 +0000
-Message-ID: <469921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.528.1 -> 2.528.2
+Date: Thu, 11 Dec 2025 15:58:31 +0000
+Message-ID: <469921.patch.c2dcb3a50542@nixpkgs.nixlore.dev>
+In-Reply-To: <469921@nixpkgs.nixlore.dev>
+References: <469921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469921/commits/c2dcb3a50542fb0b4102f9b63909f596122151c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #462590.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 81b389fa0c96354d6d0fd04b4e26e9b8b1942c38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469921
-base-commit: aa03f48c39421b5f85a0908ed9a7f2b61ac3fc68
+ pkgs/by-name/je/jenkins/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
+index b2f28e1d3746..67ee2aceff60 100644
+--- a/pkgs/by-name/je/jenkins/package.nix
++++ b/pkgs/by-name/je/jenkins/package.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jenkins";
+-  version = "2.528.1";
++  version = "2.528.2";
+ 
+   src = fetchurl {
+     url = "https://get.jenkins.io/war-stable/${finalAttrs.version}/jenkins.war";
+-    hash = "sha256-1jDcomX3Wo1YHxJ6kjTxZ51LCACo83DQOtShVM63KVs=";
++    hash = "sha256-YiWtzsAQ6gdcLWmP69vXLfduIV3WtsocV5u07Osq1cc=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
