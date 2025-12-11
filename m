@@ -1,19 +1,15 @@
-From: "lenny" <me@lenny.ninja>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ycwd: init at 5676daf
-Date: Thu, 11 Dec 2025 18:55:03 +0000
-Message-ID: <469946.patch.6aa846a05c81@nixpkgs.nixlore.dev>
-In-Reply-To: <469946@nixpkgs.nixlore.dev>
-References: <469946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] netron: 8.7.5 -> 8.7.6
+Date: Thu, 11 Dec 2025 18:57:46 +0000
+Message-ID: <469945.merged.1765479466@nixpkgs.nixlore.dev>
+In-Reply-To: <469945@nixpkgs.nixlore.dev>
+References: <469945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469946/commits/6aa846a05c8129917c239d6c093e6b92c3c14444
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469945
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 50281 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6aa846a05c8129917c239d6c093e6b92c3c14444.patch
+Merged into release-25.11 as 5ef18f35f71667965a56bcda3879be73c6ccfb4c.
