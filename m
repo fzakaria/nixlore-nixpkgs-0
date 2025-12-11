@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: don't perform postgresql-setup when in standby mode
-Date: Thu, 11 Dec 2025 11:18:04 +0000
-Message-ID: <469863.c3641442360@nixpkgs.nixlore.dev>
-In-Reply-To: <469863@nixpkgs.nixlore.dev>
-References: <469863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vscode-diff-nvim: 1.6.2 -> 2.0.0-next.17
+Date: Thu, 11 Dec 2025 11:20:19 +0000
+Message-ID: <469866.r3566945877@nixpkgs.nixlore.dev>
+In-Reply-To: <469866@nixpkgs.nixlore.dev>
+References: <469866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469863#issuecomment-3641442360
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469866#pullrequestreview-3566945877
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't wanna ask for it, because it felt too much, but that's very much appreciated, yes :)
+Changes requested.
+
+2.0.0-next.3 is a pre-release, so we should not bump it until a stable version is released
