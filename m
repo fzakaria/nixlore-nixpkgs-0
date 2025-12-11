@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.50.1 -> 1.51.0
-Date: Thu, 11 Dec 2025 09:02:32 +0000
-Message-ID: <469756.c3640928095@nixpkgs.nixlore.dev>
-In-Reply-To: <469756@nixpkgs.nixlore.dev>
-References: <469756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-10-28 -> 2025-12-08
+Date: Thu, 11 Dec 2025 09:03:18 +0000
+Message-ID: <469627.r3566411322@nixpkgs.nixlore.dev>
+In-Reply-To: <469627@nixpkgs.nixlore.dev>
+References: <469627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469756#issuecomment-3640928095
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469627#pullrequestreview-3566411322
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aduh95 is a maintainer of all touched packages.
+LGTM. Tested with vscodium.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469627`
+Commit: `d8411f400f81e96240853fbcfbb4e8aab4618347`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
