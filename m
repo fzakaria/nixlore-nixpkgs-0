@@ -1,31 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jameica: drop myself from maintainers
-Date: Thu, 11 Dec 2025 18:37:52 +0000
-Message-ID: <469941.patch.f2e44686673f@nixpkgs.nixlore.dev>
-In-Reply-To: <469941@nixpkgs.nixlore.dev>
-References: <469941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npingler: 0.4.0 -> 0.5.0
+Date: Thu, 11 Dec 2025 18:42:16 +0000
+Message-ID: <469775.merged.1765478536@nixpkgs.nixlore.dev>
+In-Reply-To: <469775@nixpkgs.nixlore.dev>
+References: <469775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469941/commits/f2e44686673fd26b7de65f1cdfb14d5ebac58677
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469775
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't been using jameica for a while now.
----
- pkgs/by-name/ja/jameica/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/ja/jameica/package.nix b/pkgs/by-name/ja/jameica/package.nix
-index 88300186770b..b32d1573ac61 100644
---- a/pkgs/by-name/ja/jameica/package.nix
-+++ b/pkgs/by-name/ja/jameica/package.nix
-@@ -123,7 +123,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [
--      flokli
-       r3dl3g
-     ];
-     mainProgram = "jameica";
+Merged into master as 863ac1070a6244186f50142acf6a6ee547e81dc5.
