@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exabgp: 4.2.25 -> 5.0.1
-Date: Thu, 11 Dec 2025 17:10:03 +0000
-Message-ID: <466614.merged.1765473003@nixpkgs.nixlore.dev>
-In-Reply-To: <466614@nixpkgs.nixlore.dev>
-References: <466614@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: amdgpu regression causing freezes, fix available upstream
+Date: Thu, 11 Dec 2025 21:07:42 +0000
+Message-ID: <466945.c3643783268@nixpkgs.nixlore.dev>
+In-Reply-To: <466945@nixpkgs.nixlore.dev>
+References: <466945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466614
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3643783268
+X-GitHub-Login: ToRRent1812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a37cc8d03e5b87cf2ca0ea84cc8645ad7053528.
+Same issue, very annoying. Is there a non-flake way of reverting the firmware?
