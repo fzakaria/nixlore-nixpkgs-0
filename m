@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-keyboard-configurator: build on darwin
-Date: Thu, 11 Dec 2025 02:48:39 +0000
-Message-ID: <468313.merged.1765421319@nixpkgs.nixlore.dev>
-In-Reply-To: <468313@nixpkgs.nixlore.dev>
-References: <468313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libqb: 2.0.8 -> 2.0.9, modernize, fixes hash mismatch
+Date: Thu, 11 Dec 2025 10:22:00 +0000
+Message-ID: <468102.c3641241687@nixpkgs.nixlore.dev>
+In-Reply-To: <468102@nixpkgs.nixlore.dev>
+References: <468102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468313
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468102#issuecomment-3641241687
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34907c1869c34393dfef961e31048498dc34957d.
+> add `src.postFetch` as requested in [#469725 (review)](https://github.com/NixOS/nixpkgs/pull/469725#pullrequestreview-3564726248)
+
+~Done, I think?~ (EDIT: nope, broke something) Is it safe to leave https://github.com/ClusterLabs/libqb/blob/e8dc81b6e8883f2d1916ac066c62e8a3d3353dc9/configure.ac#L822-L852 as-is?
