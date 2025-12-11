@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
-Date: Thu, 11 Dec 2025 20:41:48 +0000
-Message-ID: <469950.rc2612004794@nixpkgs.nixlore.dev>
-In-Reply-To: <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
-References: <469950@nixpkgs.nixlore.dev> <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird2: 2.17.2 -> 2.17.3
+Date: Thu, 11 Dec 2025 20:42:11 +0000
+Message-ID: <469885.r3569222978@nixpkgs.nixlore.dev>
+In-Reply-To: <469885@nixpkgs.nixlore.dev>
+References: <469885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2612004794
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885#pullrequestreview-3569222978
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+Approved.
 
-Shouldn't this be placed in $out still?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
