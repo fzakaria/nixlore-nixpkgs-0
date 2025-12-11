@@ -1,17 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: easyeffects: crashes when it opens file picker
-Date: Thu, 11 Dec 2025 18:48:15 +0000
-Message-ID: <467263.c3643316512@nixpkgs.nixlore.dev>
-In-Reply-To: <467263@nixpkgs.nixlore.dev>
-References: <467263@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fooyin
+Date: Thu, 11 Dec 2025 19:00:02 +0000
+Message-ID: <467288.c3643357857@nixpkgs.nixlore.dev>
+In-Reply-To: <467288@nixpkgs.nixlore.dev>
+References: <467288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467263#issuecomment-3643316512
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467288#issuecomment-3643357857
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We cannot add a gapps wrapper to every other qt application.
+> > This should be a fine temporary fix
+> > environment.systemPackages = [
+> >   (pkgs.fooyin.overrideAttrs {
+> >     postPatch = ''
+> >       substituteInPlace src/utils/starrating.cpp \
+> >         --replace-fail '.arg(alignment);' '.arg(alignment.toInt());'
+> >     '';
+> >   })
+> > ];
+> 
+> This doesn't make any difference on my end.
 
-We already do that for the qt wrapper 😉
+@xfzv odd, it compiles successfully for me with this postPatch, I tested it right now on the nixos 25.11 branch you are on.
