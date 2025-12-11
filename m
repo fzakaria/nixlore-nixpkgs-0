@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.osxphotos: 0.74.1 -> 0.74.2
-Date: Thu, 11 Dec 2025 20:46:35 +0000
-Message-ID: <469877.merged.1765485995@nixpkgs.nixlore.dev>
-In-Reply-To: <469877@nixpkgs.nixlore.dev>
-References: <469877@nixpkgs.nixlore.dev>
+Subject: Re: Idea: Split moreutils into separate packages
+Date: Thu, 11 Dec 2025 20:46:39 +0000
+Message-ID: <469882.c3643719696@nixpkgs.nixlore.dev>
+In-Reply-To: <469882@nixpkgs.nixlore.dev>
+References: <469882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469877
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469882#issuecomment-3643719696
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8366a569873219932fd9ee93065859b16f85e554.
+> * moreutils' `parallel` conflicts with GNU Parallel, and the debugging+workaround is non-trivial
+
+`lib.hiPrio` will sort that.
