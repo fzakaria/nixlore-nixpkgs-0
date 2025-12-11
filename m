@@ -1,55 +1,52 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] aquamarine: remove all-packages.nix definition
-Date: Thu, 11 Dec 2025 01:21:17 +0000
-Message-ID: <469771.patch.eda379518c72@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] armips: remove all-packages.nix definition
+Date: Thu, 11 Dec 2025 01:21:18 +0000
+Message-ID: <469771.patch.4e793c067dba@nixpkgs.nixlore.dev>
 In-Reply-To: <469771@nixpkgs.nixlore.dev>
 References: <469771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771/commits/eda379518c72d5e736472de86f2ee5a5450c2c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771/commits/4e793c067dba26ebdf3410859901ff01761dcfd9
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aq/aquamarine/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix        | 4 ----
+ pkgs/by-name/ar/armips/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix    | 4 ----
  2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
-index e0ab69ecc1d6..c458f0521c0c 100644
---- a/pkgs/by-name/aq/aquamarine/package.nix
-+++ b/pkgs/by-name/aq/aquamarine/package.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/by-name/ar/armips/package.nix b/pkgs/by-name/ar/armips/package.nix
+index 72c1bada4f56..a4881193b7da 100644
+--- a/pkgs/by-name/ar/armips/package.nix
++++ b/pkgs/by-name/ar/armips/package.nix
+@@ -1,11 +1,11 @@
  {
-   lib,
 -  stdenv,
-+  gcc15Stdenv,
-   cmake,
++  clangStdenv,
+   lib,
    fetchFromGitHub,
-   hwdata,
-@@ -21,7 +21,7 @@
-   wayland-protocols,
-   wayland-scanner,
+   cmake,
  }:
--stdenv.mkDerivation (finalAttrs: {
-+gcc15Stdenv.mkDerivation (finalAttrs: {
-   pname = "aquamarine";
-   version = "0.10.0";
+ 
+-stdenv.mkDerivation rec {
++clangStdenv.mkDerivation rec {
+   pname = "armips";
+   version = "0.11.0";
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b448d14a7cd5..86421b33c675 100644
+index 86421b33c675..a50a177c3a86 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1948,10 +1948,6 @@ with pkgs;
-     cairo = cairo.override { xcbSupport = true; };
-   };
+@@ -4152,10 +4152,6 @@ with pkgs;
+   adaptivecppWithCuda = adaptivecpp.override { cudaSupport = true; };
+   adaptivecppWithRocm = adaptivecpp.override { rocmSupport = true; };
  
--  aquamarine = callPackage ../by-name/aq/aquamarine/package.nix {
--    stdenv = gcc15Stdenv;
+-  armips = callPackage ../by-name/ar/armips/package.nix {
+-    stdenv = clangStdenv;
 -  };
 -
-   hyprshade = python3Packages.callPackage ../applications/window-managers/hyprwm/hyprshade { };
- 
-   hyprlandPlugins = recurseIntoAttrs (
+   binaryen = callPackage ../development/compilers/binaryen {
+     nodejs = nodejs-slim;
+     inherit (python3Packages) filecheck;
