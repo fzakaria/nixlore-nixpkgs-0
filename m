@@ -1,60 +1,33 @@
-From: "Tiebe" <Tiebe@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_python-modules.chromadb_1.3.5_=E2=86=92_1.3.6?=
-Date: Thu, 11 Dec 2025 14:43:10 +0000
-Message-ID: <469910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hue-cli: update json dependency
+Date: Thu, 11 Dec 2025 14:44:39 +0000
+Message-ID: <469836.r3567800643@nixpkgs.nixlore.dev>
+In-Reply-To: <469836@nixpkgs.nixlore.dev>
+References: <469836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469910
-X-GitHub-Login: Tiebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469836#pullrequestreview-3567800643
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.05)
+Builds, bin is broken but it is not something introduced by the change.
 
-### Package name
+## `nixpkgs-review` result
 
-python313Packages.chromadb
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Upstream version
-
-1.3.6
-
-### Nixpkgs version
-
-1.3.5
-
-### Changelog
-
-https://github.com/chroma-core/chroma/releases/tag/1.3.6
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@fabaff 
+Command: `nixpkgs-review pr 469836`
+Commit: `27e46a1b5bdeb72db53138e284466d247d065ce2`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
+- hue-cli
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/469910
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
