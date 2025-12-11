@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxPackages_latest.xpad-noone: fix build
-Date: Thu, 11 Dec 2025 14:01:22 +0000
-Message-ID: <469872.merged.1765461682@nixpkgs.nixlore.dev>
-In-Reply-To: <469872@nixpkgs.nixlore.dev>
-References: <469872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karakeep: 0.27.0 -> 0.29.1 and add (gnu)tar for CLI command
+Date: Thu, 11 Dec 2025 14:03:27 +0000
+Message-ID: <469902.c3642083086@nixpkgs.nixlore.dev>
+In-Reply-To: <469902@nixpkgs.nixlore.dev>
+References: <469902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469872
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469902#issuecomment-3642083086
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as cb40561ab2f144d97d8bac3410b18c8096eccbac.
+Will rebase over https://github.com/NixOS/nixpkgs/pull/467541 if that one is merged first..
