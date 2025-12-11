@@ -1,23 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve IPv6 support
-Date: Thu, 11 Dec 2025 09:47:46 +0000
-Message-ID: <469709.rc2609906799@nixpkgs.nixlore.dev>
-In-Reply-To: <469709.rc2608400035@nixpkgs.nixlore.dev>
-References: <469709@nixpkgs.nixlore.dev> <469709.rc2608400035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdownlint-cli: 0.46.0 -> 0.47.0
+Date: Thu, 11 Dec 2025 09:48:36 +0000
+Message-ID: <469834.merged.1765446516@nixpkgs.nixlore.dev>
+In-Reply-To: <469834@nixpkgs.nixlore.dev>
+References: <469834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469709#discussion_r2609906799
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469834
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-> @@ -112,7 +113,7 @@ def run_wrapper(
->              "ssh",
->              *remote.opts,
->              *SSH_DEFAULT_OPTS,
-> -            remote.host,
-> +            fix_ipv6(remote.host),
-
-I have moved that function to the Remote class. I didn't add the logic to from_args() since the host needs to be left unchanged for other commands executed by subprocess.
+Merged into master as 86ac898bae901aa7035788ca38dbbdd1f3c3b7c4.
