@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] bird2: 2.17.2 -> 2.17.3
-Date: Thu, 11 Dec 2025 22:45:06 +0000
-Message-ID: <469969.c3644101281@nixpkgs.nixlore.dev>
-In-Reply-To: <469969@nixpkgs.nixlore.dev>
-References: <469969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dotnetCorePackages.sdk_9_0-bin: 9.0.307 -> 9.0.308
+Date: Thu, 11 Dec 2025 22:45:50 +0000
+Message-ID: <469929.merged.1765493150@nixpkgs.nixlore.dev>
+In-Reply-To: <469929@nixpkgs.nixlore.dev>
+References: <469929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469969#issuecomment-3644101281
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469929
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 334f16617cc3c3eb18462042366980566b6fea29.
