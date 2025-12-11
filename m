@@ -1,10 +1,12 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.lomiri: Reduce flakiness
-Date: Thu, 11 Dec 2025 18:47:45 +0000
-Message-ID: <469943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.lomiri: Reduce flakiness
+Date: Thu, 11 Dec 2025 18:47:46 +0000
+Message-ID: <469943.patch.e33d3f16ebf3@nixpkgs.nixlore.dev>
+In-Reply-To: <469943@nixpkgs.nixlore.dev>
+References: <469943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469943/commits/e33d3f16ebf3c19670057fd3b6a3870fe94afc25
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,49 +15,141 @@ Content-Transfer-Encoding: 8bit
 Looking for the clock indicator's text has gotten too flaky.
 
 We have working launcher button customisation now, so look for its colour instead.
-
 ---
+ nixos/tests/lomiri.nix | 93 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 69 insertions(+), 24 deletions(-)
 
-There is still some OCR for the AM/PM text, but those are limited to the greeter, where the text is alot larger. I'll keep an eye on that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469943
-base-commit: a87f087fcedf32dfbcc034103378f6668ea60039
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+index f018cf269458..7364e6046c67 100644
+--- a/nixos/tests/lomiri.nix
++++ b/nixos/tests/lomiri.nix
+@@ -76,6 +76,71 @@ let
+   };
+ 
+   sharedTestFunctions = ''
++    from collections.abc import Callable
++    import tempfile
++    import subprocess
++
++    # Based on terminal-emulators.nix' check_for_pink
++    def check_for_color(color: str) -> Callable[[bool], bool]:
++      def check_for_color_retry(final=False) -> bool:
++        with tempfile.NamedTemporaryFile() as tmpin:
++          machine.send_monitor_command("screendump {}".format(tmpin.name))
++
++          cmd = 'convert {} -define histogram:unique-colors=true -format "%c" histogram:info:'.format(
++            tmpin.name
++          )
++          ret = subprocess.run(cmd, shell=True, capture_output=True)
++          if ret.returncode != 0:
++            raise Exception(
++              "image analysis failed with exit code {}".format(ret.returncode)
++            )
++
++          text = ret.stdout.decode("utf-8")
++          return color in text
++
++      return check_for_color_retry
++
++    def check_for_color_continued_presence(color: str) -> Callable[[bool], bool]:
++      colorFunc: Callable[[bool], bool] = check_for_color(color)
++      def check_for_color_continued_presence_retry(final=False) -> bool:
++        colorPresent: bool = colorFunc(final)
++
++        if final:
++          # If it fails now, retry handles the exception raising.
++          # Otherwise, we passed.
++          return colorPresent
++        else:
++          if colorPresent:
++            # We want retry to continue running us until the timeout, so signal failure.
++            return False
++          else:
++            # Color disappeared
++            raise Exception(
++              "color {} has disappeared from the screen!".format(color)
++            )
++      return check_for_color_continued_presence_retry
++
++    def ensure_lomiri_running():
++      """
++      Ensure that Lomiri has finished starting up.
++      """
++
++      # Process runs
++      machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
++
++      # Output rendering from Lomiri has started when it starts printing performance diagnostics
++      machine.wait_for_console_text("Last frame took")
++
++      # One of the last UI elements that loads is the clock. In the past, we could OCR for AM/PM to ensure it's there. That is now flaky.
++      # The next best thing is to look for the launcher button, and ensure it stays around for awhile (DE doesn't crash).
++      launcherColor: str = "#5277C3"
++      with machine.nested("Waiting for the screen to have launcherColor {} on it:".format(launcherColor)):
++        retry(check_for_color(launcherColor))
++      with machine.nested("Ensuring launcherColor {} stays present on the screen:".format(launcherColor)):
++        retry(fn=check_for_color_continued_presence(launcherColor), timeout=30)
++
++      machine.screenshot("lomiri_launched")
++
+     def wait_for_text(text):
+       """
+       Wait for on-screen text, and try to optimise retry count for slow hardware.
+@@ -179,12 +244,7 @@ let
+ 
+             # The session should start, and not be stuck in i.e. a crash loop
+             with subtest("lomiri starts"):
+-                machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
+-                # Output rendering from Lomiri has started when it starts printing performance diagnostics
+-                machine.wait_for_console_text("Last frame took")
+-                # Look for datetime's clock, one of the last elements to load
+-                wait_for_text(r"(AM|PM)")
+-                machine.screenshot("lomiri_launched")
++                ensure_lomiri_running()
+ 
+             # The ayatana indicators are an important part of the experience, and they hold the only graphical way of exiting the session.
+             # There's a test app we could use that also displays their contents, but it's abit inconsistent.
+@@ -398,12 +458,7 @@ in
+ 
+           # The session should start, and not be stuck in i.e. a crash loop
+           with subtest("lomiri starts"):
+-              machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
+-              # Output rendering from Lomiri has started when it starts printing performance diagnostics
+-              machine.wait_for_console_text("Last frame took")
+-              # Look for datetime's clock, one of the last elements to load
+-              wait_for_text(r"(AM|PM)")
+-              machine.screenshot("lomiri_launched")
++              ensure_lomiri_running()
+ 
+           # Working terminal keybind is good
+           with subtest("terminal keybind works"):
+@@ -550,12 +605,7 @@ in
+ 
+           # The session should start, and not be stuck in i.e. a crash loop
+           with subtest("lomiri starts"):
+-              machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
+-              # Output rendering from Lomiri has started when it starts printing performance diagnostics
+-              machine.wait_for_console_text("Last frame took")
+-              # Look for datetime's clock, one of the last elements to load
+-              wait_for_text(r"(AM|PM)")
+-              machine.screenshot("lomiri_launched")
++              ensure_lomiri_running()
+ 
+           # Working terminal keybind is good
+           with subtest("terminal keybind works"):
+@@ -716,14 +766,9 @@ in
+ 
+                 # Login
+                 machine.send_chars("${pwInput}\n")
+-                machine.wait_until_succeeds("pgrep -u ${user} -f 'lomiri --mode=full-shell'")
+ 
+-                # Output rendering from Lomiri has started when it starts printing performance diagnostics
+-                machine.wait_for_console_text("Last frame took")
+                 # And the desktop doesn't render the wallpaper anymore. Grumble grumble...
+-                # Look for datetime's clock, one of the last elements to load
+-                wait_for_text(r"(AM|PM)")
+-                machine.screenshot("lomiri_launched")
++                ensure_lomiri_running()
+ 
+             # Lomiri in desktop mode should use the correct keymap
+             with subtest("lomiri session keymap works"):
