@@ -1,15 +1,27 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pysaml2
-Date: Thu, 11 Dec 2025 01:42:27 +0000
-Message-ID: <469563.c3639673173@nixpkgs.nixlore.dev>
-In-Reply-To: <469563@nixpkgs.nixlore.dev>
-References: <469563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: fetch patches from GitHub
+Date: Thu, 11 Dec 2025 01:42:38 +0000
+Message-ID: <469773.c3639673591@nixpkgs.nixlore.dev>
+In-Reply-To: <469773@nixpkgs.nixlore.dev>
+References: <469773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469563#issuecomment-3639673173
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469773#issuecomment-3639673591
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah thank you so much for that clarification, I combed through my configs and found that I had set allowBroken to true. Literally no memory of ever doing that or why I would do that, but thank you so much for the clarification
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469773`
+Commit: `2a69deeb73098e4149065eba20f8da49940fe819`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- megasync
