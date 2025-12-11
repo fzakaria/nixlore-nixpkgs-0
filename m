@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.119 -> 3.119.1
-Date: Thu, 11 Dec 2025 00:14:56 +0000
-Message-ID: <469751.c3639463398@nixpkgs.nixlore.dev>
-In-Reply-To: <469751@nixpkgs.nixlore.dev>
-References: <469751@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_railway-wallet:_5.22.4_->_5.23.7_Updated_URL_fo?= =?utf-8?q?rmat_to_match_new_rele=E2=80=A6?=
+Date: Thu, 11 Dec 2025 00:19:20 +0000
+Message-ID: <469644.r3565038337@nixpkgs.nixlore.dev>
+In-Reply-To: <469644@nixpkgs.nixlore.dev>
+References: <469644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469751#issuecomment-3639463398
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469644#pullrequestreview-3565038337
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A darwin only change, but we use vendored nss there. :shrug: 
+Approved.
 
-https://github.com/nss-dev/nss/compare/NSS_3_119_RTM...NSS_3_119_1_RTM
+Reviewed-by: mitchmindtree <mitchmindtree@users.noreply.github.com>
