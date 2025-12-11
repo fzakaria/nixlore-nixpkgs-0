@@ -1,24 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lsp-format-modifications-nvim: init at 2025-12-11
+Subject: Re: [PATCH 0/3] [Backport release-25.11] nextcloud31: 31.0.11 -> 31.0.12, nextcloud32: 32.0.2 -> 32.0.3, nextcloudPackages: update
 Date: Thu, 11 Dec 2025 21:49:32 +0000
-Message-ID: <469822.rc2612177787@nixpkgs.nixlore.dev>
-In-Reply-To: <469822.rc2612171414@nixpkgs.nixlore.dev>
-References: <469822@nixpkgs.nixlore.dev> <469822.rc2612171414@nixpkgs.nixlore.dev>
+Message-ID: <469937.r3569450907@nixpkgs.nixlore.dev>
+In-Reply-To: <469937@nixpkgs.nixlore.dev>
+References: <469937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469822#discussion_r2612177787
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469937#pullrequestreview-3569450907
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -7769,6 +7769,19 @@ final: prev: {
->      meta.hydraPlatforms = [ ];
->    };
->  
-> +  lsp-format-modifications-nvim = buildVimPlugin {
-> +    pname = "lsp-format-modifications.nvim";
-> +    version = "2025-07-05";
+Approved.
 
-Then fix the script before adding more packages that violate rules!
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
