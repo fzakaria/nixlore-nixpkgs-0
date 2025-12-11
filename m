@@ -1,35 +1,27 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flashinfer: jit broken
-Date: Fri, 05 Dec 2025 14:37:56 +0000
-Message-ID: <443227.c3617187949@nixpkgs.nixlore.dev>
-In-Reply-To: <443227@nixpkgs.nixlore.dev>
-References: <443227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intiface-central: 2.6.7 -> 2.6.8-unstable-2025-09-14
+Date: Thu, 11 Dec 2025 00:38:58 +0000
+Message-ID: <443068.rc2608716198@nixpkgs.nixlore.dev>
+In-Reply-To: <443068.patch.cf3eab4fa4ea@nixpkgs.nixlore.dev>
+References: <443068@nixpkgs.nixlore.dev> <443068.patch.cf3eab4fa4ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443227#issuecomment-3617187949
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443068#discussion_r2608716198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using the following override right now, and everything works:
-```
-myVllm = ((pkgs.vllm.overridePythonAttrs (oldAttrs: {
-      dependencies = with pkgs; [
-        ninja
-        cudaPackages.cuda_nvcc
-        cudaPackages.cudatoolkit
-        cudaPackages.cuda_cudart
-      ] ++ oldAttrs.dependencies;
-    })).overrideAttrs (oldAttrs: {
-      postInstall = (oldAttrs.postInstall or "") + ''
-        wrapProgram "$out/bin/vllm" \
-          --set LIBRARY_PATH ${pkgs.cudaPackages.cuda_cudart}/lib \
-          --set CUDA_HOME ${pkgs.cudaPackages.cudatoolkit}
-      '';
-    }));
-```
+> diff --git a/pkgs/by-name/in/intiface-central/update.sh b/pkgs/by-name/in/intiface-central/update.sh
+> @@ -1,14 +1,14 @@
+> [...]
+>  
+>  set -eou pipefail
+>  
+> -ROOT="$(dirname "$(readlink -f "$0")")"
+> +PACKAGE_DIR=$(realpath "$(dirname "$0")")
+>  
+> -latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/intiface/intiface-central/releases/latest | jq --raw-output .tag_name)
+> +latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} --fail --silent https://api.github.com/repos/intiface/intiface-central/releases/latest | jq --raw-output .tag_name)
 
-I manually cleared the flashinfer cache, and it works when running it as my user.
-
-Running it as a service is still having issues with ninja right now, and it takes 45 minutes to compile vllm, so iterating is slow.
+There is no point in expanding those short args with the long ones.
