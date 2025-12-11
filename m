@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sshfs: 2025.10.0 -> 2025.11.0
-Date: Thu, 11 Dec 2025 14:01:16 +0000
-Message-ID: <469720.merged.1765461676@nixpkgs.nixlore.dev>
-In-Reply-To: <469720@nixpkgs.nixlore.dev>
-References: <469720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxPackages_latest.xpad-noone: fix build
+Date: Thu, 11 Dec 2025 14:01:22 +0000
+Message-ID: <469872.merged.1765461682@nixpkgs.nixlore.dev>
+In-Reply-To: <469872@nixpkgs.nixlore.dev>
+References: <469872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469720
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469872
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de906a6f940458d6fa70af07e41b82139ff9369a.
+Merged into release-25.11 as cb40561ab2f144d97d8bac3410b18c8096eccbac.
