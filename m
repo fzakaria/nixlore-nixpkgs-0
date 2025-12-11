@@ -1,27 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix inputDerivation in case of __structuredAttrs
-Date: Thu, 11 Dec 2025 02:13:25 +0000
-Message-ID: <469652.rc2608870138@nixpkgs.nixlore.dev>
-In-Reply-To: <469652.rc2607931015@nixpkgs.nixlore.dev>
-References: <469652@nixpkgs.nixlore.dev> <469652.rc2607931015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Thu, 11 Dec 2025 02:17:10 +0000
+Message-ID: <469788.c3639751330@nixpkgs.nixlore.dev>
+In-Reply-To: <469788@nixpkgs.nixlore.dev>
+References: <469788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#discussion_r2608870138
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3639751330
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -860,12 +860,23 @@ let
-> [...]
-> +      # inputDerivation produces the inputs; not the outputs, so any
-> +      # restrictions on what used to be the outputs don't serve a purpose
-> +      # anymore.
-> +      outputCheckAttrs = [
-> +        "allowedReferences"
-> +        "allowedRequisites"
-> +        "disallowedReferences"
-> +        "dsiallowedRequisites"
-
-ah shit. why does `git push --force-with-lease` not complain, when I've commit something via the github interface??
+Sorry for the pings, I think the bot requested everyone for review since this removes an obsolete K3s path from a formatting exception in `ci/default.nix`. CI itself isn't actually touched in any way.
