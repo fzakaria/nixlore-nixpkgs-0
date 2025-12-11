@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idea: Split moreutils into separate packages
-Date: Thu, 11 Dec 2025 20:46:39 +0000
-Message-ID: <469882.c3643719696@nixpkgs.nixlore.dev>
-In-Reply-To: <469882@nixpkgs.nixlore.dev>
-References: <469882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird2: 2.17.2 -> 2.17.3
+Date: Thu, 11 Dec 2025 20:47:11 +0000
+Message-ID: <469885.merged.1765486031@nixpkgs.nixlore.dev>
+In-Reply-To: <469885@nixpkgs.nixlore.dev>
+References: <469885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469882#issuecomment-3643719696
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469885
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * moreutils' `parallel` conflicts with GNU Parallel, and the debugging+workaround is non-trivial
-
-`lib.hiPrio` will sort that.
+Merged into master as 2d89cf7a4ffa79749ca4c6f21182aa504d88e80c.
