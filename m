@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidized: 0.34.3 -> 0.35.0
-Date: Thu, 11 Dec 2025 12:48:48 +0000
-Message-ID: <467816.merged.1765457328@nixpkgs.nixlore.dev>
-In-Reply-To: <467816@nixpkgs.nixlore.dev>
-References: <467816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.extunix: init at 0.4.4
+Date: Thu, 11 Dec 2025 14:26:44 +0000
+Message-ID: <467932.c3642181754@nixpkgs.nixlore.dev>
+In-Reply-To: <467932@nixpkgs.nixlore.dev>
+References: <467932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467932#issuecomment-3642181754
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb1172b72f6ae1b0a5adad5c393e42276ef9fe3b.
+@stepbrobd, fixed
