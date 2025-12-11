@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] COSMIC stable
+Subject: Re: [PATCH 0/1] suitesparse-graphblas: 10.2.0 -> 10.3.0
 Date: Thu, 11 Dec 2025 19:36:59 +0000
-Message-ID: <469745.merged.1765481819@nixpkgs.nixlore.dev>
-In-Reply-To: <469745@nixpkgs.nixlore.dev>
-References: <469745@nixpkgs.nixlore.dev>
+Message-ID: <469792.merged.1765481819@nixpkgs.nixlore.dev>
+In-Reply-To: <469792@nixpkgs.nixlore.dev>
+References: <469792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469792
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de578da2e1099044096a515ff2c5a4e5486ae291.
+Merged into master as 4f5296705cff3b1d00a1cc13b31c9e9b7b3e5f4a.
