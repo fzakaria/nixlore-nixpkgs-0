@@ -1,22 +1,34 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.torch: cudnn runtime compilation fails - libnvrtc not in runpath
-Date: Wed, 10 Dec 2025 23:40:37 +0000
-Message-ID: <461334.c3639388571@nixpkgs.nixlore.dev>
-In-Reply-To: <461334@nixpkgs.nixlore.dev>
-References: <461334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.amazon-ion: include c_ext module
+Date: Thu, 11 Dec 2025 06:37:42 +0000
+Message-ID: <461391.c3640460614@nixpkgs.nixlore.dev>
+In-Reply-To: <461391@nixpkgs.nixlore.dev>
+References: <461391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461334#issuecomment-3639388571
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461391#issuecomment-3640460614
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> 3043400:	find library=libnvrtc.so [0]; searching
-> ...
-> 3043400:	 search path=/nix/store/rdj62gf4zjpwj5ffxdq5ql0gk3piq09w-zlib-1.3.1/lib:/nix/store/fly29nz0gwiww48y76myy0mimv12wz5w-gcc-14.3.0-lib/lib:/nix/store/l1q4cdis5blgij8ac1cwwmxgm4kl62ab-gcc-14.3.0-libgcc/lib:/nix/store/sqdpvh996bxbpg93pjp4zbaw3a8j6lza-cuda12.8-cudnn-9.13.0.50-lib/lib		(RUNPATH from file /nix/store/40cy5bxldrc86hr493j1na3vpg5qyj44-python3-3.13.9-env/lib/python3.13/site-packages/torch/lib/libtorch_global_deps.so)
-> ```
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The bit I was looking for is `RUNPATH from file /nix/store/.../lib/python3.13/site-packages/torch/lib/libtorch_global_deps.so`. This should have contained the nvrtc directory and it doesn't
+Command: `nixpkgs-review pr 461391`
+Commit: `a76d0f23d837022b424c7ab38c2601b23a8d2da5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.amazon-ion
+- python312Packages.amazon-ion.dist
+- python312Packages.kestra
+- python312Packages.kestra.dist
+- python313Packages.amazon-ion
+- python313Packages.amazon-ion.dist
+- python313Packages.kestra
+- python313Packages.kestra.dist
