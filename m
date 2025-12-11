@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zathuraPkgs.zathura_core: 0.5.13 -> 0.5.14
-Date: Wed, 10 Dec 2025 19:51:29 +0000
-Message-ID: <462459.merged.1765396289@nixpkgs.nixlore.dev>
-In-Reply-To: <462459@nixpkgs.nixlore.dev>
-References: <462459@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
+Date: Thu, 11 Dec 2025 07:40:54 +0000
+Message-ID: <462407.r3566123828@nixpkgs.nixlore.dev>
+In-Reply-To: <462407@nixpkgs.nixlore.dev>
+References: <462407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462459
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407#pullrequestreview-3566123828
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8e8c9a8bed0b09901aa4d690bc47c25839b54f1.
+Hi, please include a note in docs/release-notes/rl-2605
