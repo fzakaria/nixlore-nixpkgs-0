@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speakeasy-cli: init at 1.636.3
-Date: Thu, 11 Dec 2025 15:29:32 +0000
-Message-ID: <451628.merged.1765466972@nixpkgs.nixlore.dev>
-In-Reply-To: <451628@nixpkgs.nixlore.dev>
-References: <451628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: 6.2.12 -> 15.1.0, add columnar
+Date: Thu, 11 Dec 2025 20:31:21 +0000
+Message-ID: <451922.c3643673305@nixpkgs.nixlore.dev>
+In-Reply-To: <451922@nixpkgs.nixlore.dev>
+References: <451922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451922#issuecomment-3643673305
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92627f36c9e3843921ef59b97e39bf1db270f357.
+Please rebase because of 567e8dfd8eddc5468e6380fc563ab8a27422ab1d :)
+Also `15.1.0` seems to be the lastest version, you might want to update to that (or not).
