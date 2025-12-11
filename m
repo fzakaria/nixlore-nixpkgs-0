@@ -1,29 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.disjoint-containers: jailbreak
-Date: Thu, 11 Dec 2025 10:57:00 +0000
-Message-ID: <469847.c3641368001@nixpkgs.nixlore.dev>
-In-Reply-To: <469847@nixpkgs.nixlore.dev>
-References: <469847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] haskellPackages.http2-tls: fix build, unmark broken
+Date: Thu, 11 Dec 2025 10:57:18 +0000
+Message-ID: <469868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469847#issuecomment-3641368001
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #467550.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 469847`
-Commit: `c703233fcf0b33d6dcf639f6a25823785b91c5dc`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- haskell.package-list
-- haskellPackages.disjoint-containers
-- haskellPackages.disjoint-containers.doc
+GitHub: https://github.com/NixOS/nixpkgs/pull/469868
+base-commit: de2489542e74fe33c73f73e3361e236583d3d5da
