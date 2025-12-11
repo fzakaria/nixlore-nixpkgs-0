@@ -1,29 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve IPv6 support
-Date: Thu, 11 Dec 2025 10:20:05 +0000
-Message-ID: <469709.rc2610015644@nixpkgs.nixlore.dev>
-In-Reply-To: <469709.patch.2af4e3982a10@nixpkgs.nixlore.dev>
-References: <469709@nixpkgs.nixlore.dev> <469709.patch.2af4e3982a10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.66.0 -> 0.69.0
+Date: Thu, 11 Dec 2025 10:20:06 +0000
+Message-ID: <469857.r3566726523@nixpkgs.nixlore.dev>
+In-Reply-To: <469857@nixpkgs.nixlore.dev>
+References: <469857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469709#discussion_r2610015644
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469857#pullrequestreview-3566726523
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
-> @@ -93,6 +93,29 @@ def test_run(mock_run: Any) -> None:
-> [...]
-> +            "'some flags'",
-> +        ],
-> +        check=True,
-> +        text=True,
-> +        errors="surrogateescape",
-> +        env=None,
-> +        input=None,
-> +    )
+Approved.
 
-I think this test covers this case right? `host_split[0] + "@" + host_fixed`
-
-Can you write a test that covers the other case too?
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
