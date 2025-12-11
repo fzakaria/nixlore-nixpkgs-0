@@ -1,23 +1,41 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest.xpad-noone: fix build
-Date: Thu, 11 Dec 2025 10:02:33 +0000
-Message-ID: <469622.rc2609957741@nixpkgs.nixlore.dev>
-In-Reply-To: <469622.rc2607397689@nixpkgs.nixlore.dev>
-References: <469622@nixpkgs.nixlore.dev> <469622.rc2607397689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.packages.{ghc902Binary,ghc984Binary}: don't expose
+Date: Thu, 11 Dec 2025 10:05:25 +0000
+Message-ID: <469851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469622#discussion_r2609957741
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469851
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/xpad-noone/default.nix b/pkgs/os-specific/linux/xpad-noone/default.nix
-> @@ -23,6 +24,14 @@ stdenv.mkDerivation (finalAttr: {
->  
->    makeFlags = kernelModuleMakeFlags;
->  
-> +  patches = [
-> +    (fetchpatch2 {
+No point in exposing the package set for the binary bootstrap compiler - we don't want to use that for anything else anyway.
 
-On top of that, patches from unmerged pull requests should be vendored
+Prevents accidentally recursing into that package set and having eval failures, thus closes #460053
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469851
+base-commit: e2cf8f69e2c433a8b024a391e5998b8a2660c596
