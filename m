@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "jeremystucki" <jeremystucki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 1.0-unstable-2025-11-06 -> 1.1-unstable-2026-01-20
-Date: Thu, 11 Dec 2025 11:59:30 +0000
-Message-ID: <463662.r3567091821@nixpkgs.nixlore.dev>
-In-Reply-To: <463662@nixpkgs.nixlore.dev>
-References: <463662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_9_0-bin: 9.0.307 -> 9.0.308
+Date: Thu, 11 Dec 2025 13:30:32 +0000
+Message-ID: <463584.c3641947840@nixpkgs.nixlore.dev>
+In-Reply-To: <463584@nixpkgs.nixlore.dev>
+References: <463584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463662#pullrequestreview-3567091821
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463584#issuecomment-3641947840
+X-GitHub-Login: jeremystucki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Ping @kuznero @mdarocha @corngood
