@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler: Apply patches to fix PPC64 ELFv2 support
-Date: Thu, 11 Dec 2025 17:25:10 +0000
-Message-ID: <462247.closed.1765473910@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 17:25:12 +0000
+Message-ID: <462247.reopened.1765473912@nixpkgs.nixlore.dev>
 In-Reply-To: <462247@nixpkgs.nixlore.dev>
 References: <462247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
