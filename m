@@ -1,17 +1,24 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.3.1 -> 6.5.0
-Date: Thu, 11 Dec 2025 03:00:36 +0000
-Message-ID: <469685.rc2608942558@nixpkgs.nixlore.dev>
-In-Reply-To: <469685@nixpkgs.nixlore.dev>
-References: <469685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xpad: patch to fix AM_GETTEXT autoconf errors
+Date: Thu, 11 Dec 2025 03:02:52 +0000
+Message-ID: <469800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469685#discussion_r2608942558
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469800
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+Bot-based backport to `release-25.11`, triggered by a label in #469375.
 
-Nit: Should be in a separate commit
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469800
+base-commit: 06e69c17ae82141a00084840815f9907d00381ad
