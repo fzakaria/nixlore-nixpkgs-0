@@ -1,15 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.5 -> 0.14.6
-Date: Thu, 11 Dec 2025 03:41:05 +0000
-Message-ID: <469799.c3639936555@nixpkgs.nixlore.dev>
-In-Reply-To: <469799@nixpkgs.nixlore.dev>
-References: <469799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] zfs_unstable: 2.4.0-rc4 -> 2.4.0-rc5
+Date: Thu, 11 Dec 2025 03:41:55 +0000
+Message-ID: <469787.merged.1765424515@nixpkgs.nixlore.dev>
+In-Reply-To: <469787@nixpkgs.nixlore.dev>
+References: <469787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469799#issuecomment-3639936555
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469787
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 86d007a5c68c526b939b972012216b9240104038.
