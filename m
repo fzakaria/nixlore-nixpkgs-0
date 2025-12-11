@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sqlcipher: 4.6.1 -> 4.12.0
-Date: Thu, 11 Dec 2025 14:37:18 +0000
-Message-ID: <443808.rc2610839994@nixpkgs.nixlore.dev>
-In-Reply-To: <443808.patch.99cdbb56c7f6@nixpkgs.nixlore.dev>
-References: <443808@nixpkgs.nixlore.dev> <443808.patch.99cdbb56c7f6@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 17:04:51 +0000
+Message-ID: <443808.rc2611378923@nixpkgs.nixlore.dev>
+In-Reply-To: <443808.rc2610839994@nixpkgs.nixlore.dev>
+References: <443808@nixpkgs.nixlore.dev> <443808.rc2610839994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443808#discussion_r2610839994
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443808#discussion_r2611378923
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      tcl
 > +    util-linux
 
-But we don't link against it, do we? It is used from PATH.
+Yes, this is for using the rename command.
