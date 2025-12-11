@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-ipmi: 0.5.7 -> 0.5.8
-Date: Thu, 11 Dec 2025 11:09:43 +0000
-Message-ID: <469871.patch.eab78e4968ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.python-ipmi: modernize
+Date: Thu, 11 Dec 2025 11:09:44 +0000
+Message-ID: <469871.patch.02838a7ce7f2@nixpkgs.nixlore.dev>
 In-Reply-To: <469871@nixpkgs.nixlore.dev>
 References: <469871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469871/commits/eab78e4968ac83dc1ed3e5b07fc8972d352ed2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469871/commits/02838a7ce7f2ddd9715063236d283f92a7815561
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-ipmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-ipmi/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-ipmi/default.nix b/pkgs/development/python-modules/python-ipmi/default.nix
-index 011a6c9027c1..286c450d9614 100644
+index 286c450d9614..549ea21dc74d 100644
 --- a/pkgs/development/python-modules/python-ipmi/default.nix
 +++ b/pkgs/development/python-modules/python-ipmi/default.nix
-@@ -8,14 +8,14 @@
+@@ -25,17 +25,15 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "python-ipmi";
--  version = "0.5.7";
-+  version = "0.5.8";
-   pyproject = true;
+   build-system = [ setuptools ];
  
-   src = fetchFromGitHub {
-     owner = "kontron";
-     repo = "python-ipmi";
-     tag = version;
--    hash = "sha256-vwjVUkTeVC1On1I1BtM0kBbne6CbX/6Os1+HA8WN9jU=";
-+    hash = "sha256-9xPnLNyHKvVebRM/mIoEVzhT2EwmgJxCTztLSZrnXVc=";
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "pyipmi" ];
+ 
+   meta = {
+     description = "Python IPMI Library";
+-    mainProgram = "ipmitool.py";
+     homepage = "https://github.com/kontron/python-ipmi";
+-    license = with lib.licenses; [ lgpl2Plus ];
++    license = lib.licenses.lgpl2Plus;
+     maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "ipmitool.py";
    };
- 
-   postPatch = ''
+ }
