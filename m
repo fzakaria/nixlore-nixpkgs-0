@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
-Date: Thu, 11 Dec 2025 07:40:54 +0000
-Message-ID: <462407.r3566123828@nixpkgs.nixlore.dev>
-In-Reply-To: <462407@nixpkgs.nixlore.dev>
-References: <462407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.dddvb: 0.9.40 -> 0.9.40a
+Date: Thu, 11 Dec 2025 09:49:41 +0000
+Message-ID: <462358.merged.1765446581@nixpkgs.nixlore.dev>
+In-Reply-To: <462358@nixpkgs.nixlore.dev>
+References: <462358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407#pullrequestreview-3566123828
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462358
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, please include a note in docs/release-notes/rl-2605
+Merged into master as 4d6ef00b6ac880d76996d48fbe2d59e1ebf84aaf.
