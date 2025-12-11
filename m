@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildPython*: simplify overrideStdenvCompat and add nested-override support
-Date: Wed, 10 Dec 2025 22:11:29 +0000
-Message-ID: <455764.rc2608395226@nixpkgs.nixlore.dev>
-In-Reply-To: <455764.patch.553a6c3d3a18@nixpkgs.nixlore.dev>
-References: <455764@nixpkgs.nixlore.dev> <455764.patch.553a6c3d3a18@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 00:58:08 +0000
+Message-ID: <455764.rc2608761020@nixpkgs.nixlore.dev>
+In-Reply-To: <455764.rc2608395226@nixpkgs.nixlore.dev>
+References: <455764@nixpkgs.nixlore.dev> <455764.rc2608395226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455764#discussion_r2608395226
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455764#discussion_r2608761020
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    lib.fix (
 > +      result:
 
-How about calling it `fResult` or `fFinal`? This tells it apart from the `f args` result, which would be helpful if we would like to add the `result.__stdenv` compatibility layer.
+> This tells it apart from the `f args` result,
+
+Good point. I wonder if that expression would end up as something like `result = fResult args` - I suspect naming it `self` could make sense here? `result = self args`.
+
+Other names could be `fWrapped` or `f'`?
