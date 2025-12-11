@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-sysinfo: 0-unstable-2025-07-05 -> 0-unstable-2025-09-22
-Date: Thu, 11 Dec 2025 01:13:39 +0000
-Message-ID: <469759.c3639604921@nixpkgs.nixlore.dev>
-In-Reply-To: <469759@nixpkgs.nixlore.dev>
-References: <469759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-weather: 0-unstable-2025-08-23 -> 0-unstable-2025-12-03
+Date: Thu, 11 Dec 2025 01:13:40 +0000
+Message-ID: <469760.c3639604952@nixpkgs.nixlore.dev>
+In-Reply-To: <469760@nixpkgs.nixlore.dev>
+References: <469760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469759#issuecomment-3639604921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469760#issuecomment-3639604952
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
