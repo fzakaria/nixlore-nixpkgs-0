@@ -1,15 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.model-hosting-container-standards: 0.1.9 -> 0.1.11
-Date: Thu, 11 Dec 2025 20:25:43 +0000
-Message-ID: <469956.merged.1765484743@nixpkgs.nixlore.dev>
-In-Reply-To: <469956@nixpkgs.nixlore.dev>
-References: <469956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcfflasher: 4.10.0 -> 4.11.0
+Date: Thu, 11 Dec 2025 20:27:06 +0000
+Message-ID: <469961.c3643659462@nixpkgs.nixlore.dev>
+In-Reply-To: <469961@nixpkgs.nixlore.dev>
+References: <469961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469956
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469961#issuecomment-3643659462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2065b1fceef42176f8d945b50ed0f68f0d0c9989.
+@fleaz wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: fleaz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fleaz is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
