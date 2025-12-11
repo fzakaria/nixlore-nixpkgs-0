@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/postgresql: postgresql-setup never finishes if database is setup as a standby
-Date: Thu, 11 Dec 2025 10:27:28 +0000
-Message-ID: <469859.c3641262670@nixpkgs.nixlore.dev>
-In-Reply-To: <469859@nixpkgs.nixlore.dev>
-References: <469859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.66.0 -> 0.69.0
+Date: Thu, 11 Dec 2025 10:28:42 +0000
+Message-ID: <469857.c3641267340@nixpkgs.nixlore.dev>
+In-Reply-To: <469857@nixpkgs.nixlore.dev>
+References: <469857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469859#issuecomment-3641262670
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469857#issuecomment-3641267340
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also note that we still need to make the `postgresql.target` work - so the postgresql-setup service should also not be added here in that case:
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/7c53f0670b1c26c6a5bc0e31b55dcfacdd2370bc/nixos/modules/services/databases/postgresql.nix#L767-L774
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469857`
+Commit: `f7d8503e76dab2cf0424212779c36ac34b65c4f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
