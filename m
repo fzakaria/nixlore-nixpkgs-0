@@ -1,21 +1,57 @@
-From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.36.1 -> 1.37.0
-Date: Thu, 11 Dec 2025 21:33:35 +0000
-Message-ID: <469979.c3643874027@nixpkgs.nixlore.dev>
-In-Reply-To: <469979@nixpkgs.nixlore.dev>
-References: <469979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/k3s: add azey7f
+Date: Thu, 11 Dec 2025 21:35:47 +0000
+Message-ID: <469981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469979#issuecomment-3643874027
-X-GitHub-Login: mrdavidlaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469981
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-✅ Additional testing completed:
+I'm already maintaining RKE2, and since K3s is so similar I'd like to help maintain it as well. Also see #469788.
 
-```
-nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
-```
+cc @Mic92 @euank @marcusramberg @wrmilling
 
-Build succeeded: `/nix/store/bahjyh1qlsyxv113gndn6w9pr3ksd5xw-test-bootstrap-tools`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469981
+base-commit: 8a17616e5982e6cd1e6ac450c57351aa13c6ba5c
