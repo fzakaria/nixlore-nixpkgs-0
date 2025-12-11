@@ -1,29 +1,33 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add security.run0 module
-Date: Thu, 11 Dec 2025 14:08:32 +0000
-Message-ID: <468166.rc2610731401@nixpkgs.nixlore.dev>
-In-Reply-To: <468166.rc2594489232@nixpkgs.nixlore.dev>
-References: <468166@nixpkgs.nixlore.dev> <468166.rc2594489232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.528.1 -> 2.528.2
+Date: Thu, 11 Dec 2025 16:00:00 +0000
+Message-ID: <468192.r3568167019@nixpkgs.nixlore.dev>
+In-Reply-To: <468192@nixpkgs.nixlore.dev>
+References: <468192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468166#discussion_r2610731401
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468192#pullrequestreview-3568167019
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      default = true;
-> +      description = ''
-> +        Whether users of the `wheel` group must
-> +        provide a password to run commands as super user via {command}`run0`.
-> +      '';
-> +    };
-> +
-> +    enableSudoAlias = lib.mkEnableOption "make {command}`sudo` an alias to {command}`run0`.";
+Approved.
 
-I extended the wrapper to error out in case any parameters are in use.
+Tests succeed.
 
-This works well for users who use `sudo` as an alias with `wheelNeedsPassword = false` and for all other cases the script explains that it's not compatible.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468192`
+Commit: `71aa197afcf505fb57f4deb29d533ce2cc1df54b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jenkins
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
