@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-12-03 -> 1.21.1-unstable-2025-12-08
-Date: Thu, 11 Dec 2025 09:07:55 +0000
-Message-ID: <469769.r3566430137@nixpkgs.nixlore.dev>
-In-Reply-To: <469769@nixpkgs.nixlore.dev>
-References: <469769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 6.18
+Date: Thu, 11 Dec 2025 09:09:07 +0000
+Message-ID: <469698.c3640958123@nixpkgs.nixlore.dev>
+In-Reply-To: <469698@nixpkgs.nixlore.dev>
+References: <469698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469769#pullrequestreview-3566430137
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469698#issuecomment-3640958123
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+The build error is a general build problem of the 5.10 kernel.
