@@ -1,33 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2025.2.3.3 -> 2025.2.3.4
-Date: Thu, 11 Dec 2025 05:39:31 +0000
-Message-ID: <469816.patch.b0a91657e973@nixpkgs.nixlore.dev>
-In-Reply-To: <469816@nixpkgs.nixlore.dev>
-References: <469816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible: 13.0.0 -> 13.1.0
+Date: Thu, 11 Dec 2025 05:54:23 +0000
+Message-ID: <469623.c3640305431@nixpkgs.nixlore.dev>
+In-Reply-To: <469623@nixpkgs.nixlore.dev>
+References: <469623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469816/commits/b0a91657e973723d87a9242e5215bebac0f03dea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469623#issuecomment-3640305431
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index f2957e2865c1..5d7e327670e7 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -24,8 +24,8 @@ let
-     sha256Hash = "sha256-ciu+To5Kcus8FPDz1D43AD+qOqfPHaW4JsEBr9fx2PE=";
-   };
-   latestVersion = {
--    version = "2025.2.3.3"; # "Android Studio Otter 3 Feature Drop | 2025.2.3 Canary 3"
--    sha256Hash = "sha256-cU6EFqmM1GsaWdGE1sbR/9eHXiYXKYV/m1/H0a+A1Bw=";
-+    version = "2025.2.3.4"; # "Android Studio Otter 3 Feature Drop | 2025.2.3 Canary 4"
-+    sha256Hash = "sha256-Oi+sGK8d7ms/BYt7F9xwEFGPdQUEHhfdclKQi9vAxgU=";
-   };
- in
- {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469623`
+Commit: `34d31cf0df741ed08dca22e1a1741af7f5e7e8c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 47 packages built:
+
+- ansible (python313Packages.ansible-core)
+- ansible-doctor
+- ansible-doctor.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (python313Packages.ansible-core.dist)
+- molecule (python313Packages.molecule)
+- molecule.dist (python313Packages.molecule.dist)
+- python312Packages.ansible
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-core
+- python312Packages.ansible-core.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.ansible.dist
+- python312Packages.dynaconf
+- python312Packages.dynaconf.dist
+- python312Packages.molecule
+- python312Packages.molecule.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- python313Packages.ansible
+- python313Packages.ansible-compat
+- python313Packages.ansible-compat.dist
+- python313Packages.ansible-kernel
+- python313Packages.ansible-kernel.dist
+- python313Packages.ansible-runner
+- python313Packages.ansible-runner.dist
+- python313Packages.ansible-vault-rw
+- python313Packages.ansible-vault-rw.dist
+- python313Packages.ansible.dist
+- python313Packages.dynaconf
+- python313Packages.dynaconf.dist
+- python313Packages.pytest-ansible
+- python313Packages.pytest-ansible.dist
+- python313Packages.pytest-testinfra
+- python313Packages.pytest-testinfra.dist
+- scap-security-guide
