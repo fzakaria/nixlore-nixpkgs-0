@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: 2025.10.13.00 -> 2025.12.01.00
-Date: Thu, 11 Dec 2025 07:15:42 +0000
-Message-ID: <466393.closed.1765437342@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 07:15:44 +0000
+Message-ID: <466393.reopened.1765437344@nixpkgs.nixlore.dev>
 In-Reply-To: <466393@nixpkgs.nixlore.dev>
 References: <466393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
