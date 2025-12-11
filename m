@@ -1,28 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-check: 0.17.0 -> 0.18.0
-Date: Thu, 11 Dec 2025 13:45:34 +0000
-Message-ID: <469736.c3642009124@nixpkgs.nixlore.dev>
-In-Reply-To: <469736@nixpkgs.nixlore.dev>
-References: <469736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.yt-dlp-ejs: add pythonImportsCheck
+Date: Thu, 11 Dec 2025 13:45:58 +0000
+Message-ID: <469898.c3642010554@nixpkgs.nixlore.dev>
+In-Reply-To: <469898@nixpkgs.nixlore.dev>
+References: <469898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469736#issuecomment-3642009124
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469898#issuecomment-3642010554
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrcjkb wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mrcjkb is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 469898 -p python3Packages.yt-dlp-ejs`
+Commit: [`ab00439cf877e1b98748b016cc30bd3eb4757a76`](https://github.com/NixOS/nixpkgs/commit/ab00439cf877e1b98748b016cc30bd3eb4757a76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab00439cf877e1b98748b016cc30bd3eb4757a76..pull/469898/head))
+Merge: [`a04817f25f917f6542a233cc03b839b774c45c0f`](https://github.com/NixOS/nixpkgs/commit/a04817f25f917f6542a233cc03b839b774c45c0f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20134869565
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
