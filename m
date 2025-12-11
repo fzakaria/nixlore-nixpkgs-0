@@ -1,22 +1,21 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lsp-format-modifications-nvim: init at 2025-12-11
-Date: Thu, 11 Dec 2025 19:28:11 +0000
-Message-ID: <469822.rc2611811650@nixpkgs.nixlore.dev>
-In-Reply-To: <469822.patch.f06b022214e4@nixpkgs.nixlore.dev>
-References: <469822@nixpkgs.nixlore.dev> <469822.patch.f06b022214e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] COSMIC stable
+Date: Thu, 11 Dec 2025 19:28:14 +0000
+Message-ID: <469745.r3568986629@nixpkgs.nixlore.dev>
+In-Reply-To: <469745@nixpkgs.nixlore.dev>
+References: <469745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469822#discussion_r2611811650
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745#pullrequestreview-3568986629
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -7873,6 +7769,19 @@ final: prev: {
->      meta.hydraPlatforms = [ ];
->    };
->  
-> +  lsp-format-modifications-nvim = buildVimPlugin {
+Approved.
 
-PR name and commit message lack the `-nvim` suffix
+Diff LGTM.
+
+Well done everyone!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
