@@ -1,24 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fantomas: 7.0.3 -> 7.0.5
-Date: Thu, 11 Dec 2025 19:34:39 +0000
-Message-ID: <469635.rc2611831438@nixpkgs.nixlore.dev>
-In-Reply-To: <469635.patch.7f42a3e85b3f@nixpkgs.nixlore.dev>
-References: <469635@nixpkgs.nixlore.dev> <469635.patch.7f42a3e85b3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] epson-escpr2: 1.2.36 -> 1.2.37
+Date: Thu, 11 Dec 2025 19:35:14 +0000
+Message-ID: <469955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469635#discussion_r2611831438
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
-> @@ -2,9 +2,9 @@
->  
->  buildDotnetGlobalTool {
->    pname = "fantomas";
-> -  version = "7.0.3";
-> +  version = "7.0.5";
+Bot-based backport to `release-25.11`, triggered by a label in #468913.
 
-This release only appears on https://www.nuget.org/packages/Fantomas/ 
-There is no sign of 7.0.5 in the source github repo.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469955
+base-commit: bfba6393590bad29eebe3040e60129fc8c6520ac
