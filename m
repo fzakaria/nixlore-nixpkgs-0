@@ -1,48 +1,56 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] bluespec: remove all-packages.nix definition
-Date: Thu, 11 Dec 2025 01:21:25 +0000
-Message-ID: <469771.patch.da56e4218376@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] cantata: remove all-packages.nix definition
+Date: Thu, 11 Dec 2025 01:21:26 +0000
+Message-ID: <469771.patch.3ed381ca4a48@nixpkgs.nixlore.dev>
 In-Reply-To: <469771@nixpkgs.nixlore.dev>
 References: <469771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771/commits/da56e4218376d22ac5e29a28bbb410e431bc7a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771/commits/3ed381ca4a48ff56bf9b4234cfd1fc4695dfe558
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/bluespec/package.nix | 3 ++-
- pkgs/top-level/all-packages.nix      | 4 ----
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/cantata/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix     | 4 ----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
-index ec1bf56298e2..c5eeb8e962d9 100644
---- a/pkgs/by-name/bl/bluespec/package.nix
-+++ b/pkgs/by-name/bl/bluespec/package.nix
-@@ -17,7 +17,8 @@
-   yices, # bsc uses a patched version of yices
-   zlib,
-   ghc,
--  gmp-static,
-+  gmp,
-+  gmp-static ? gmp.override { withStatic = true; },
-   iverilog,
-   asciidoctor,
-   texliveFull,
+diff --git a/pkgs/by-name/ca/cantata/package.nix b/pkgs/by-name/ca/cantata/package.nix
+index 7f64c6c1d881..709bd0322c2a 100644
+--- a/pkgs/by-name/ca/cantata/package.nix
++++ b/pkgs/by-name/ca/cantata/package.nix
+@@ -25,7 +25,7 @@
+   withHttpStream ? true,
+   gst_all_1,
+   withReplaygain ? true,
+-  ffmpeg,
++  ffmpeg_6,
+   speex,
+   mpg123,
+   withMtp ? true,
+@@ -92,7 +92,7 @@ let
+       ];
+       enable = withReplaygain;
+       pkgs = [
+-        ffmpeg
++        ffmpeg_6
+         speex
+         mpg123
+       ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d7f247f2577..f8906ddaff80 100644
+index f8906ddaff80..df2ef2e107c3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4153,10 +4153,6 @@ with pkgs;
-     inherit (python3Packages) filecheck;
+@@ -14075,10 +14075,6 @@ with pkgs;
+     fltk = fltk13;
    };
  
--  bluespec = callPackage ../by-name/bl/bluespec/package.nix {
--    gmp-static = gmp.override { withStatic = true; };
+-  cantata = callPackage ../by-name/ca/cantata/package.nix {
+-    ffmpeg = ffmpeg_6;
 -  };
 -
-   codon = callPackage ../development/compilers/codon {
-     inherit (llvmPackages) lld stdenv;
+   libkazv = callPackage ../by-name/li/libkazv/package.nix {
+     libcpr = libcpr_1_10_5;
    };
