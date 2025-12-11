@@ -1,17 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests/cosmic: test more GUI packages
-Date: Thu, 11 Dec 2025 13:00:20 +0000
-Message-ID: <468715.c3641815173@nixpkgs.nixlore.dev>
-In-Reply-To: <468715@nixpkgs.nixlore.dev>
-References: <468715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.crowbar: 0.2.1 -> 0.2.2
+Date: Thu, 11 Dec 2025 14:23:10 +0000
+Message-ID: <468998.c3642165677@nixpkgs.nixlore.dev>
+In-Reply-To: <468998@nixpkgs.nixlore.dev>
+References: <468998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468715#issuecomment-3641815173
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468998#issuecomment-3642165677
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry about that. These tests are a bit different than a typical Nix derivation. The build phase is the phase when the VM runs. If there are any problems in test (apps crashing, compositor not launching, etc), the VM exits erroneously and the build fails. `$out/` is an empty directory. So, as long as the test can be built, everything is working fine.
-
-Thanks!
+@vbgl, fixed.
