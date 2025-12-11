@@ -1,27 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.9.7 -> 0.9.8
-Date: Thu, 11 Dec 2025 22:13:58 +0000
-Message-ID: <469978.c3644009841@nixpkgs.nixlore.dev>
-In-Reply-To: <469978@nixpkgs.nixlore.dev>
-References: <469978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Thu, 11 Dec 2025 22:14:02 +0000
+Message-ID: <469950.rc2612245881@nixpkgs.nixlore.dev>
+In-Reply-To: <469950.rc2612004794@nixpkgs.nixlore.dev>
+References: <469950@nixpkgs.nixlore.dev> <469950.rc2612004794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469978#issuecomment-3644009841
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2612245881
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469978`
-Commit: `06b03403b88cfe3c67e2c100a43254bdb0abcefc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jjui
+I commented on the line that creates the `fetcher-version` file in the output. Not sure why GitHub lost the context here :/
