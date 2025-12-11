@@ -1,29 +1,33 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] masklint: 0.3.0 -> 0.4.1
-Date: Thu, 11 Dec 2025 15:12:01 +0000
-Message-ID: <466465.rc2610973244@nixpkgs.nixlore.dev>
-In-Reply-To: <466465.rc2594902933@nixpkgs.nixlore.dev>
-References: <466465@nixpkgs.nixlore.dev> <466465.rc2594902933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemstash: regenerate lockfile
+Date: Thu, 11 Dec 2025 15:34:45 +0000
+Message-ID: <466341.r3568043660@nixpkgs.nixlore.dev>
+In-Reply-To: <466341@nixpkgs.nixlore.dev>
+References: <466341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466465#discussion_r2610973244
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466341#pullrequestreview-3568043660
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/masklint/package.nix b/pkgs/by-name/ma/masklint/package.nix
-> @@ -16,10 +19,16 @@ rustPlatform.buildRustPackage {
-> [...]
->  
-> -  cargoHash = "sha256-TDk7hEZ628iUnKI0LMBtsSAVNF6BGukHwB8kh70eo4U=";
-> +  cargoHash = "sha256-WZwl7fdy1HNKQU1zCwifoOvmFRr/fnsvmIG2wf6ILPY=";
-> +
-> +  nativeCheckInputs = [
-> +    shellcheck # shells
-> +    ruff # python
-> +    rubocop # ruby
+Approved.
 
-I tried to do it
+Starts and serves requests as expected.
 
-I don't know if i did it well, it seems to work
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466341`
+Commit: `c723294021b5860e118892476b7ad9227439b49b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gemstash
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
