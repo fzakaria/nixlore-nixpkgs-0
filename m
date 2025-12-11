@@ -1,17 +1,28 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.3.1 -> 6.5.0
-Date: Thu, 11 Dec 2025 03:26:29 +0000
-Message-ID: <469685.rc2608977253@nixpkgs.nixlore.dev>
-In-Reply-To: <469685.rc2608942558@nixpkgs.nixlore.dev>
-References: <469685@nixpkgs.nixlore.dev> <469685.rc2608942558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gamma-launcher: 2.5 -> 2.6
+Date: Thu, 11 Dec 2025 03:27:03 +0000
+Message-ID: <469738.c3639905717@nixpkgs.nixlore.dev>
+In-Reply-To: <469738@nixpkgs.nixlore.dev>
+References: <469738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469685#discussion_r2608977253
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469738#issuecomment-3639905717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+@DrymarchonShaun wants to merge this PR.
 
-That was an editing glitch, now fixed
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: DrymarchonShaun is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DrymarchonShaun is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
