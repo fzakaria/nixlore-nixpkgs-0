@@ -1,35 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.119 -> 3.119.1
-Date: Thu, 11 Dec 2025 00:47:10 +0000
-Message-ID: <469762.patch.b7ae6f82ee17@nixpkgs.nixlore.dev>
-In-Reply-To: <469762@nixpkgs.nixlore.dev>
-References: <469762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: add patch for Qt 6.10.1 compatibility
+Date: Thu, 11 Dec 2025 00:47:18 +0000
+Message-ID: <469724.r3565161729@nixpkgs.nixlore.dev>
+In-Reply-To: <469724@nixpkgs.nixlore.dev>
+References: <469724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469762/commits/b7ae6f82ee170140332b42c71d2f797c98b2ca04
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469724#pullrequestreview-3565161729
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_119_1.rst
-(cherry picked from commit a90f3cfcc68dbc6d5e65181202b4c39ec5cfb46a)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 77407b426b04..05ef18209dfb 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.119";
--  hash = "sha256-Lz2zWWjcneJ5X4sfOvPzEewMAKyDU7PluhWPV5E3By4=";
-+  version = "3.119.1";
-+  hash = "sha256-GxLTqHcVWGiFezcwdctXJ8k9wqizVJPHyLBPZzphLro=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
