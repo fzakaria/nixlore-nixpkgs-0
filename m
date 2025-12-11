@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] paperless-ngx: 2.19.6 -> 2.20.0
-Date: Thu, 11 Dec 2025 12:44:22 +0000
-Message-ID: <464405.rc2610449651@nixpkgs.nixlore.dev>
-In-Reply-To: <464405.rc2595706668@nixpkgs.nixlore.dev>
-References: <464405@nixpkgs.nixlore.dev> <464405.rc2595706668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: 5.0.0 -> 5.1.0
+Date: Thu, 11 Dec 2025 13:03:18 +0000
+Message-ID: <464424.rc2610508168@nixpkgs.nixlore.dev>
+In-Reply-To: <464424.patch.e4bbf31c6ad1@nixpkgs.nixlore.dev>
+References: <464424@nixpkgs.nixlore.dev> <464424.patch.e4bbf31c6ad1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464405#discussion_r2610449651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464424#discussion_r2610508168
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -168,11 +168,10 @@ python.pkgs.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
+> @@ -87,19 +87,19 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -    "django-cors-headers"
-> -    "drf-spectacular-sidecar"
-> -    "filelock"
-> -    "ocrmypdf"
-> +    "python-dotenv"
->      "redis"
-> +    # requested by maintainer
-> +    "ocrmypdf"
+>          suffix = "linux-x86_64.deb";
+> -        hash = "sha256-ZsppON33jnn52eoVtCX7gyWy7lLlRRrhzvOz7reCP4Q=";
+> +        hash = "sha256-tCuOhThuyIcjJJyIpbpK+3eTCfrQMsIiNt3jZxYL5pU=";
+>        };
+>        "x86_64-darwin" = fetchArtifact {
+>          suffix = "macos-universal.dmg";
+> -        hash = "sha256-OMgDMWBsG/Powfti4ObeZfWFir8KzCbzi8ujV6Y967s=";
+> +        hash = "sha256-b+4IeZNWgU5psqDN4F1VDvF6nSf5B7i9XG1GdOTswYU=";
 
-Yeah, that would be really nice to have.
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/ba5ggg7hqwbchq9fi7x46npzxkglmkiz-Spotube-5.1.0-macos-universal.dmg.drv':
+         specified: sha256-b+4IeZNWgU5psqDN4F1VDvF6nSf5B7i9XG1GdOTswYU=
+            got:    sha256-OqFlyv9sR7yG5GqkZjfFb0xMzDeRNNzJOBap7Pa2etw=
+```
+
+Any idea why it is different, did they recreate this artifact?
