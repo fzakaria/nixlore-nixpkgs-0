@@ -1,81 +1,60 @@
-From: "Calvin Loncaric" <marvinx03@gmail.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix CVS on Darwin
-Date: Thu, 11 Dec 2025 21:20:10 +0000
-Message-ID: <469976.patch.800b0b62a666@nixpkgs.nixlore.dev>
-In-Reply-To: <469976@nixpkgs.nixlore.dev>
-References: <469976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Thu, 11 Dec 2025 21:23:11 +0000
+Message-ID: <469788.c3643837483@nixpkgs.nixlore.dev>
+In-Reply-To: <469788@nixpkgs.nixlore.dev>
+References: <469788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469976/commits/800b0b62a6665237d07f38977eb4780b92411de1
-X-GitHub-Login: Calvin-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3643837483
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, invocations of CVS (and by extension `fetchcvs`) usually die
-immediately on Darwin with
+> Regarding the change of test exposure, what is your use-case to run all tests for all versions?
 
-    cvs [checkout aborted]: received abort signal
+@rorosen Mostly PRs like #465396, though now that you're a committer those will probably be less common. I loosely based the `handleTest -> runTest` conversion off the wireguard tests, which also use a similar structure:
 
-The root cause is a Homebrew patch that is incompatible with the Debian
-patchset.  Currently nixpkgs pulls in both.  This commit fixes the
-problem by removing the Homebrew patch.
+```nix
+nix-repl> builtins.attrNames nixosTests.wireguard
+[
+  "wireguard-amneziawg-linux-6_12"
+  "wireguard-amneziawg-linux-latest"
+  "wireguard-amneziawg-quick-linux-6_12"
+  "wireguard-amneziawg-quick-linux-latest"
+  "wireguard-basic-linux-6_12"
+  "wireguard-basic-linux-latest"
+  "wireguard-dynamic-refresh-linux-6_12"
+  "wireguard-dynamic-refresh-linux-latest"
+  "wireguard-dynamic-refresh-networkd-linux-6_12"
+  "wireguard-dynamic-refresh-networkd-linux-latest"
+  "wireguard-generated-linux-6_12"
+  "wireguard-generated-linux-latest"
+  "wireguard-namespaces-linux-6_12"
+  "wireguard-namespaces-linux-latest"
+  "wireguard-networkd-linux-6_12"
+  "wireguard-networkd-linux-latest"
+  "wireguard-wg-quick-linux-6_12"
+  "wireguard-wg-quick-linux-latest"
+  "wireguard-wg-quick-nftables-linux-6_12"
+  "wireguard-wg-quick-nftables-linux-latest"
+]
+```
 
-This is the Homebrew patch:
+> > I'd also like to help with K3s maintenance going forward
+> 
+> Happy to hear that. The header in `team-list.nix` says you should ping one of the team maintainers, if you want to be added.
+> 
+> ```
+> nix eval -f lib teams.k3s.githubMaintainers --json | jq
+> ```
+> 
+> I suggest you open a PR that adds you to the k3s team in `maintainers/github-teams.json` and ping the team maintainers in the PR.
 
-    --- a/lib/vasnprintf.c  2017-01-01 00:00:00.000000000 -0000
-    +++ b/lib/vasnprintf.c  2017-01-01 00:00:00.000000000 -0000
-    @@ -558,11 +558,13 @@
-              }
-            *p = dp->conversion;
-     #if USE_SNPRINTF
-    +# if ! (defined __APPLE__ && defined __MACH__)
-            p[1] = '%';
-            p[2] = 'n';
-            p[3] = '\0';
-    -#else
-    +# else
-            p[1] = '\0';
-    +# endif
-     #endif
+Thanks, somehow I skipped that comment in `team-list.nix`.
 
-            /* Construct the arguments for calling snprintf or sprintf.  */
+> You may also consider adding yourself as a RKE2 maintainer, if you like to.
 
-A close inspection reveals that the patch misbehaves when
-`USE_SNPRINTF == 0`:
-
- - Without the patch, the line `p[1] = '\0';` would run.
- - With the patch, the entire block is skipped, and no 0 byte is
-   written anywhere!
-
-The patch normally works because on Darwin `USE_SNPRINTF == 1`.  But
-the Debian patchset hard-codes `USE_SNPRINTF == 0`:
-
-    +#if 0
-    +/* disabled for security reasons, to avoid having %n in writable memory */
-     # define USE_SNPRINTF (HAVE_DECL__SNPRINTF || HAVE_SNPRINTF)
-    +#else
-    +# define USE_SNPRINTF 0
-    +#endif
-
-All this is to say that we don't need both patches.  The Debian
-patchset alone suffices.
----
- pkgs/by-name/cv/cvs/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/by-name/cv/cvs/package.nix b/pkgs/by-name/cv/cvs/package.nix
-index 47c4c2f888c7..531bd454362c 100644
---- a/pkgs/by-name/cv/cvs/package.nix
-+++ b/pkgs/by-name/cv/cvs/package.nix
-@@ -24,10 +24,6 @@ stdenv.mkDerivation {
- 
-   patches = [
-     ./getcwd-chroot.patch
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/Homebrew/formula-patches/24118ec737c7/cvs/vasnprintf-high-sierra-fix.diff";
--      sha256 = "1ql6aaia7xkfq3vqhlw5bd2z2ywka82zk01njs1b2szn699liymg";
--    })
-     # Debian Patchset,
-     # contains patches for CVE-2017-12836 and CVE-2012-0804 among other things
-     (fetchurl {
+Already did that in the previous PR, but thanks for the offer :)
+https://github.com/NixOS/nixpkgs/blob/24a49010de81ec3dd95c77942707f04b5bdab665/pkgs/applications/networking/cluster/rke2/builder.nix#L159-L160
