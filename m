@@ -1,36 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysilero-vad: 2.1.1 -> 3.0.1
-Date: Thu, 11 Dec 2025 17:14:18 +0000
-Message-ID: <469693.c3642916582@nixpkgs.nixlore.dev>
-In-Reply-To: <469693@nixpkgs.nixlore.dev>
-References: <469693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.lsp-format-modifications-nvim: init at 2025-12-11
+Date: Thu, 11 Dec 2025 17:16:37 +0000
+Message-ID: <469822.rc2611413446@nixpkgs.nixlore.dev>
+In-Reply-To: <469822.rc2610035137@nixpkgs.nixlore.dev>
+References: <469822@nixpkgs.nixlore.dev> <469822.rc2610035137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469693#issuecomment-3642916582
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469822#discussion_r2611413446
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -7873,6 +7769,19 @@ final: prev: {
+>      meta.hydraPlatforms = [ ];
+>    };
+>  
+> +  lsp-format-modifications-nvim = buildVimPlugin {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469693`
-Commit: `8c3055b0d7846b3ce7e78164a285334a0724510f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- calibre
-- piper-tts
-- piper-tts.dist
-- python312Packages.pysilero-vad
-- python312Packages.pysilero-vad.dist
-- python313Packages.pysilero-vad
-- python313Packages.pysilero-vad.dist
-- unbook
-- wyoming-piper
-- wyoming-piper.dist
+Sorry for that
