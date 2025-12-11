@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python-qt: disable vulnerable Qt5 webengine by default, add Qt6 support, clean, adopt
-Date: Thu, 11 Dec 2025 08:48:51 +0000
-Message-ID: <437521.c3640869031@nixpkgs.nixlore.dev>
-In-Reply-To: <437521@nixpkgs.nixlore.dev>
-References: <437521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/traefik: refactor, add `plugins` option, add documentation
+Date: Thu, 11 Dec 2025 14:56:18 +0000
+Message-ID: <437073.c3642319724@nixpkgs.nixlore.dev>
+In-Reply-To: <437073@nixpkgs.nixlore.dev>
+References: <437073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437521#issuecomment-3640869031
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437073#issuecomment-3642319724
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased after #443046
+Could this be split into multiple, smaller PRs? For example the plugin capability should be mostly standalone from what I can tell.
