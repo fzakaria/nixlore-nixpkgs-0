@@ -1,85 +1,90 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hurrycurry-server: init at 3.0.1
-Date: Thu, 11 Dec 2025 09:12:59 +0000
-Message-ID: <469843.patch.3d466bc9c958@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hurrycurry-client: init at 3.0.1
+Date: Thu, 11 Dec 2025 09:13:00 +0000
+Message-ID: <469843.patch.f3328632ef81@nixpkgs.nixlore.dev>
 In-Reply-To: <469843@nixpkgs.nixlore.dev>
 References: <469843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469843/commits/3d466bc9c958610b5d16fb864ecf5261bcb1c68a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469843/commits/f3328632ef81ce7c5ee9086aad4a481026cd7cb4
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hu/hurrycurry-server/package.nix | 60 +++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/hu/hurrycurry-server/package.nix
+ pkgs/by-name/hu/hurrycurry-client/package.nix | 65 +++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/hu/hurrycurry-client/package.nix
 
-diff --git a/pkgs/by-name/hu/hurrycurry-server/package.nix b/pkgs/by-name/hu/hurrycurry-server/package.nix
+diff --git a/pkgs/by-name/hu/hurrycurry-client/package.nix b/pkgs/by-name/hu/hurrycurry-client/package.nix
 new file mode 100644
-index 000000000000..55cfddde7095
+index 000000000000..50db70fe73a0
 --- /dev/null
-+++ b/pkgs/by-name/hu/hurrycurry-server/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/hu/hurrycurry-client/package.nix
+@@ -0,0 +1,65 @@
 +{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitea,
-+  deno,
++  stdenv,
++  hurrycurry-server,
++  godot_4_5,
++  ffmpeg,
 +  writableTmpDirAsHomeHook,
++  copyDesktopItems,
++  makeDesktopItem,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "hurrycurry-server";
-+  version = "3.0.1";
++stdenv.mkDerivation {
++  pname = "hurrycurry-client";
++  inherit (hurrycurry-server) version src;
 +
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "hurrycurry";
-+    repo = "hurrycurry";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HUxuM4H7DGn4DmxioUwBZN8+b6ro5JBWnqS3oBR4nH4=";
-+  };
++  nativeBuildInputs = [
++    godot_4_5
++    ffmpeg
++    writableTmpDirAsHomeHook
++    copyDesktopItems
++  ];
 +
 +  postPatch = ''
-+    substituteInPlace server/src/main.rs \
-+      --replace-fail '/usr/local/share/hurrycurry/data' "$out/share/hurrycurry/data"
-+    # Don't rely on makefile to compile rust programs
-+    substituteInPlace makefile \
-+      --replace-fail 'target/release' "$out/bin"
 +    patchShebangs --build data/recipes/anticurry.sed
 +  '';
 +
-+  cargoHash = "sha256-7SzzVxw4r/+5s3cYP20vnSe/DWpcn1BCqMOt0T3865k=";
++  buildPhase = ''
++    runHook preBuild
 +
-+  nativeBuildInputs = [ deno ];
++    ln -s "${godot_4_5.export-template}" $HOME/.local
 +
-+  # server/discover/src/main.rs:18:1 #![feature(never_type)]
-+  env.RUSTC_BOOTSTRAP = true;
++    make all_client
++    pushd client
++      mkdir -p build
++      godot4 --headless --export-release "${stdenv.hostPlatform.config}" ./build/hurrycurry
++    popd
 +
-+  postBuild = ''
-+    make all_data
++    runHook postBuild
 +  '';
 +
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++  installPhase = ''
++    runHook preInstall
 +
-+  checkFlags = [ "--skip=test::packet_sender_verif" ];
++    install -Dm755 client/build/hurrycurry -t $out/bin
++    install -Dm644 client/icons/main.png $out/share/icons/hicolor/1024x1024/apps/hurrycurry.png
 +
-+  dontUseCargoParallelTests = true; # Race condition in creating scoreboard
-+
-+  postInstall = ''
-+    mkdir -p $out/share/hurrycurry
-+    cp -r data $out/share/hurrycurry/
-+    rm $out/share/hurrycurry/data/recipes/{default.js,anticurry.sed,*~}
++    runHook postInstall
 +  '';
 +
-+  meta = {
-+    description = "Cooperative 3D multiplayer game about cooking";
-+    homepage = "https://hurrycurry.org";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    mainProgram = "hurrycurry-server";
++  desktopItems = [
++    (makeDesktopItem {
++      type = "Application";
++      name = "hurrycurry";
++      exec = "hurrycurry";
++      icon = "hurrycurry";
++      terminal = false;
++      comment = "Cooperative 3D multiplayer game about cooking";
++      desktopName = "Hurry Curry!";
++      categories = [ "Game" ];
++    })
++  ];
++
++  meta = hurrycurry-server.meta // {
++    mainProgram = "hurrycurry";
 +  };
-+})
++}
