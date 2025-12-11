@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcfflasher: 4.10.0 -> 4.11.0
-Date: Thu, 11 Dec 2025 20:32:08 +0000
-Message-ID: <469961.merged.1765485128@nixpkgs.nixlore.dev>
-In-Reply-To: <469961@nixpkgs.nixlore.dev>
-References: <469961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy: 2.1.14 -> 2.1.15
+Date: Thu, 11 Dec 2025 20:32:43 +0000
+Message-ID: <469613.r3569193426@nixpkgs.nixlore.dev>
+In-Reply-To: <469613@nixpkgs.nixlore.dev>
+References: <469613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469613#pullrequestreview-3569193426
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4579cb3ab2fe308196fb4ccf75ce3e2c72cdbc3d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
