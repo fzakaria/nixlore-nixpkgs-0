@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.selda{,-json,-sqlite}: unbreak
-Date: Thu, 11 Dec 2025 09:07:22 +0000
-Message-ID: <469710.c3640951150@nixpkgs.nixlore.dev>
-In-Reply-To: <469710@nixpkgs.nixlore.dev>
-References: <469710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.50.1 -> 1.51.0
+Date: Thu, 11 Dec 2025 09:07:45 +0000
+Message-ID: <469756.merged.1765444065@nixpkgs.nixlore.dev>
+In-Reply-To: <469756@nixpkgs.nixlore.dev>
+References: <469756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469710#issuecomment-3640951150
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469756
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asked for a hackage release in https://github.com/valderman/selda/pull/203, let's see what they say.
+Merged into master as 4aa7951b6e026674715c8f2de53550f6f973f04b.
