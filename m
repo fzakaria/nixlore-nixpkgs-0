@@ -1,27 +1,35 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ownserver: init at 0.7.1
-Date: Thu, 11 Dec 2025 20:39:13 +0000
-Message-ID: <469114.rc2611998321@nixpkgs.nixlore.dev>
-In-Reply-To: <469114.rc2611236965@nixpkgs.nixlore.dev>
-References: <469114@nixpkgs.nixlore.dev> <469114.rc2611236965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 8.4 -> 8.5
+Date: Thu, 11 Dec 2025 20:42:11 +0000
+Message-ID: <469321.c3643706409@nixpkgs.nixlore.dev>
+In-Reply-To: <469321@nixpkgs.nixlore.dev>
+References: <469321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469114#discussion_r2611998321
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469321#issuecomment-3643706409
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ow/ownserver/package.nix b/pkgs/by-name/ow/ownserver/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "ownserver";
-> +  version = "0.7.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Kumassy";
-> +    repo = "ownserver";
-> +    rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-Done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469321`
+Commit: `da73bc01685831e63b4ed37407a1fdfa8b6ec9f4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- casacore
+- gnuastro
+- kstars
+- siril
+- stellarsolver
+- wcslib
+- wcslib.man
+
+@NixOS/nixpkgs-merge-bot merge
