@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] corepack: init at 0.34.4
-Date: Thu, 11 Dec 2025 07:36:27 +0000
-Message-ID: <455502.rc2609505805@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 07:37:44 +0000
+Message-ID: <455502.rc2609508999@nixpkgs.nixlore.dev>
 In-Reply-To: <455502.rc2605913138@nixpkgs.nixlore.dev>
 References: <455502@nixpkgs.nixlore.dev> <455502.rc2605913138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2609505805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455502#discussion_r2609508999
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -- Create the first release note entry in this section!
 > +- `corepack_latest` has been removed, as Corepack is no longer distributed with Node.js.
 
-https://github.com/NixOS/nixpkgs/pull/469833
+Didn't notice before merging, good catch
