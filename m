@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-11-28 -> 0-unstable-2025-12-09
-Date: Thu, 11 Dec 2025 20:53:59 +0000
-Message-ID: <469806.r3569260170@nixpkgs.nixlore.dev>
-In-Reply-To: <469806@nixpkgs.nixlore.dev>
-References: <469806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.james-yu.latex-workshop: 10.11.3 -> 10.12.0
+Date: Thu, 11 Dec 2025 20:54:15 +0000
+Message-ID: <469830.merged.1765486455@nixpkgs.nixlore.dev>
+In-Reply-To: <469830@nixpkgs.nixlore.dev>
+References: <469830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469806#pullrequestreview-3569260170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469830
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 83f1fc65aa8f34dd6de213b03968aaf23a37cf81.
