@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] yt-dlp: 2025.11.12 -> 2025.12.08
-Date: Thu, 11 Dec 2025 02:36:42 +0000
-Message-ID: <469754.merged.1765420602@nixpkgs.nixlore.dev>
-In-Reply-To: <469754@nixpkgs.nixlore.dev>
-References: <469754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix inputDerivation in case of __structuredAttrs
+Date: Thu, 11 Dec 2025 02:37:18 +0000
+Message-ID: <469652.c3639795833@nixpkgs.nixlore.dev>
+In-Reply-To: <469652@nixpkgs.nixlore.dev>
+References: <469652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469754
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#issuecomment-3639795833
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6c51907af181c91516db2b62dbf9295e09211ec4.
+@Ericson2314 This time I intentionally reintroduced the typo temporarily to make sure the tests I added would catch it.
