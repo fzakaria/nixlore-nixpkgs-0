@@ -1,17 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests: init Kaidan
-Date: Thu, 11 Dec 2025 08:36:06 +0000
-Message-ID: <469539.r3566289990@nixpkgs.nixlore.dev>
-In-Reply-To: <469539@nixpkgs.nixlore.dev>
-References: <469539@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 08:47:34 +0000
+Message-ID: <469539.rc2609705239@nixpkgs.nixlore.dev>
+In-Reply-To: <469539.rc2609651215@nixpkgs.nixlore.dev>
+References: <469539@nixpkgs.nixlore.dev> <469539.rc2609651215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469539#pullrequestreview-3566289990
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469539#discussion_r2609705239
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/kaidan/default.nix b/nixos/tests/kaidan/default.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +        wait_main_screen()
+> +        click_position(366, 598) # chat address
+> +        login_user(user)
+> +        machine.sleep(1)
+> +
+> +      # add user to the contact list
+> +      # NOTE: currently, we're hardcoding this to add to john's contact list,
+> +      # since it's simpler than somhow reading the screen, determining where
 
-Thanks you Fedi. Looks good to me. I found one typo.
+Oops. Fixed 😅
