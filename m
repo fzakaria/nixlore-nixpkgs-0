@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.dddvb: 0.9.40 -> 0.9.40a
-Date: Thu, 11 Dec 2025 09:49:41 +0000
-Message-ID: <462358.merged.1765446581@nixpkgs.nixlore.dev>
-In-Reply-To: <462358@nixpkgs.nixlore.dev>
-References: <462358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.mkDerivation: faster haddockPhase
+Date: Thu, 11 Dec 2025 10:36:40 +0000
+Message-ID: <462361.c3641296848@nixpkgs.nixlore.dev>
+In-Reply-To: <462361@nixpkgs.nixlore.dev>
+References: <462361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462358
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462361#issuecomment-3641296848
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d6ef00b6ac880d76996d48fbe2d59e1ebf84aaf.
+> Also running a `time nix build #myPkg.doc` is now 10 seconds faster for one of my packages.
+
+Which package in Nixpkgs can we try this on?
