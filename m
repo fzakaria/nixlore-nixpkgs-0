@@ -1,44 +1,33 @@
-From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.69.0 -> 0.71.0
-Date: Thu, 11 Dec 2025 20:40:29 +0000
-Message-ID: <469967.patch.8deb8ae4be11@nixpkgs.nixlore.dev>
-In-Reply-To: <469967@nixpkgs.nixlore.dev>
-References: <469967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/repart-verity-store: expose data corruption on xhci
+Date: Thu, 11 Dec 2025 20:40:31 +0000
+Message-ID: <469968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469967/commits/8deb8ae4be11f639f47968d33353d553de08486e
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469968
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Opening as a pull request, but this is mostly a bug report.
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 404748b0d193..faa968e8564f 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -14,18 +14,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.69.0";
-+  version = "0.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-VOW1L3Vh9dw20qg5uDRz9rnKF+QvcNpIgn27DqWICAI=";
-+    hash = "sha256-PIjRU+NKUBXC2j9hckt6siBlvYFIvq2N4kon5clTvv8=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-X5eN4xh900kdrMvdOBHZdHsd3fP2kW2rc59+SxTrlss=";
-+  cargoHash = "sha256-H71fQ3Ou5BduABskX3Qe4TYEd3CcKBw3l6FZijh6Das=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+When booting a dm-verity backed image on a USB drive, the kernel will report data corruption:
+```
+vm-test-run-appliance-repart-image-verity-store-usb> machine # [    3.989316] systemd[1]: Starting NixOS Activation...
+vm-test-run-appliance-repart-image-verity-store-usb> machine # [    4.159470] device-mapper: verity: 8:3: metadata block 111718 is corrupted
+vm-test-run-appliance-repart-image-verity-store-usb> machine # [    4.163204] device-mapper: verity: 8:3: metadata block 111719 is corrupted
+vm-test-run-appliance-repart-image-verity-store-usb> machine # [    4.164262] device-mapper: verity: 8:3: metadata block 111719 is corrupted
+vm-test-run-appliance-repart-image-verity-store-usb> machine # [    4.165916] device-mapper: verity: 8:3: metadata block 111719 is corrupted
+vm-test-run-appliance-repart-image-verity-store-usb> machine # [    4.047041] systemd[1]: initrd-nixos-activation.service: Main process exited, code=dumped, status=7/BUS
+```
+
+It might not necessarily reproduce every time, it usually takes 2-3 attempt to reproduce.
+
+This only appears to be the case on XHCI (XHCI=usb3, could not reproduce on EHCI (usb2)).
+
+I can't observe any corruption when using `veritysetup verify`. I tend to believe this is a kernel bug, but I'm open to suggestions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469968
+base-commit: dd45140a99c89d90a65ed2fcdd6dcadd42dccea9
