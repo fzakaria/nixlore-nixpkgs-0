@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.yt-dlp-ejs: add pythonImportsCheck
-Date: Thu, 11 Dec 2025 13:33:03 +0000
-Message-ID: <469898.r3567472737@nixpkgs.nixlore.dev>
-In-Reply-To: <469898@nixpkgs.nixlore.dev>
-References: <469898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] COSMIC stable
+Date: Thu, 11 Dec 2025 13:35:10 +0000
+Message-ID: <469745.c3641967784@nixpkgs.nixlore.dev>
+In-Reply-To: <469745@nixpkgs.nixlore.dev>
+References: <469745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469898#pullrequestreview-3567472737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469745#issuecomment-3641967784
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Is it possible to backport it to stable v 25.11 ?
