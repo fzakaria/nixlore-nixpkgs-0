@@ -1,53 +1,58 @@
-From: "jim3692" <jim3692@users.noreply.github.com>
+From: "jim3692" <31220180+jim3692@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chess-tui: 1.6.2 -> 2.0.0
-Date: Thu, 11 Dec 2025 19:20:26 +0000
-Message-ID: <469951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chess-tui: 1.6.2 -> 2.0.0
+Date: Thu, 11 Dec 2025 19:20:27 +0000
+Message-ID: <469951.patch.df440ecac8a2@nixpkgs.nixlore.dev>
+In-Reply-To: <469951@nixpkgs.nixlore.dev>
+References: <469951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469951/commits/df440ecac8a2e5215098193b3b48dc83e436ec7f
 X-GitHub-Login: jim3692
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ch/chess-tui/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469951
-base-commit: 1a01d7df385314834e70e64fbba2de568314efa3
+diff --git a/pkgs/by-name/ch/chess-tui/package.nix b/pkgs/by-name/ch/chess-tui/package.nix
+index db0c8fd174fa..e613f107ad05 100644
+--- a/pkgs/by-name/ch/chess-tui/package.nix
++++ b/pkgs/by-name/ch/chess-tui/package.nix
+@@ -2,26 +2,32 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  openssl,
++  pkg-config,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "chess-tui";
+-  version = "1.6.2";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "thomas-mauran";
+     repo = "chess-tui";
+     tag = finalAttrs.version;
+-    hash = "sha256-OGzYxFGHSH1X8Q8dcB35on/2D+sc0e+chtgObOWUGGM=";
++    hash = "sha256-SIQoi/pnbS1TyX6iA8azo0nVfsCQd6ntn9VZCz/Zkgw=";
+   };
+ 
+-  cargoHash = "sha256-JfX2JWQVrVvq/P/rFumO9QAeJSTxXIKXJxjXmvl1y+g=";
++  cargoHash = "sha256-aWj8ruu/Y/VCgvhAkWVfDDztmVzHsZix88JUAOYttmg=";
+ 
+   checkFlags = [
+     # assertion failed: result.is_ok()
+     "--skip=tests::test_config_create"
+   ];
+ 
++  buildInputs = [ openssl ];
++  nativeBuildInputs = [ pkg-config ];
++  PKG_CONFIG_PATH = "${openssl.dev}/lib/pkgconfig";
++
+   meta = {
+     description = "Chess TUI implementation in rust";
+     homepage = "https://github.com/thomas-mauran/chess-tui";
