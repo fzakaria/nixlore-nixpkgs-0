@@ -1,55 +1,30 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "Stefan Zabka" <stefan.zabka@camunda.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] camunda-modeler: add vringar as maintainer
-Date: Thu, 11 Dec 2025 11:27:04 +0000
-Message-ID: <469873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] camunda-modeler: add vringar as maintainer
+Date: Thu, 11 Dec 2025 11:27:05 +0000
+Message-ID: <469873.patch.4590b92a8ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <469873@nixpkgs.nixlore.dev>
+References: <469873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469873/commits/4590b92a8ed3f026270fadbc0e505206974f79e3
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-teams.wdz has been unresponsive on https://github.com/NixOS/nixpkgs/pull/451940 for multiple months and the tool is required for my workflow, so I'm willing to adopt it
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/camunda-modeler/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469873
-base-commit: ebc05fec99711a1ff0d9c5b4aab28835539d139a
+diff --git a/pkgs/by-name/ca/camunda-modeler/package.nix b/pkgs/by-name/ca/camunda-modeler/package.nix
+index 35836de9ef3f..78a176edce79 100644
+--- a/pkgs/by-name/ca/camunda-modeler/package.nix
++++ b/pkgs/by-name/ca/camunda-modeler/package.nix
+@@ -77,6 +77,7 @@ stdenvNoCC.mkDerivation rec {
+     homepage = "https://github.com/camunda/camunda-modeler";
+     description = "Integrated modeling solution for BPMN, DMN and Forms based on bpmn.io";
+     teams = [ lib.teams.wdz ];
++    maintainers = with lib.maintainers; [ vringar ];
+     license = lib.licenses.mit;
+     inherit (electron.meta) platforms;
+     mainProgram = "camunda-modeler";
