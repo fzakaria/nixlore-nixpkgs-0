@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydralauncher: 3.7.5 -> 3.7.6
-Date: Thu, 11 Dec 2025 14:34:38 +0000
-Message-ID: <469819.c3642218442@nixpkgs.nixlore.dev>
-In-Reply-To: <469819@nixpkgs.nixlore.dev>
-References: <469819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.20.0 -> 2.20.1
+Date: Thu, 11 Dec 2025 14:34:58 +0000
+Message-ID: <469789.merged.1765463698@nixpkgs.nixlore.dev>
+In-Reply-To: <469789@nixpkgs.nixlore.dev>
+References: <469789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469819#issuecomment-3642218442
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469789
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8c1038cde1885b33d6e7c2c099ca5608736def91.
