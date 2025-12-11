@@ -1,24 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixieditor: add darwin support
-Date: Thu, 11 Dec 2025 22:19:58 +0000
-Message-ID: <469953.rc2612258827@nixpkgs.nixlore.dev>
-In-Reply-To: <469953.rc2612255605@nixpkgs.nixlore.dev>
-References: <469953@nixpkgs.nixlore.dev> <469953.rc2612255605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.digitalocean_digitalocean: 2.70.0 -> 2.71.0
+Date: Thu, 11 Dec 2025 22:20:05 +0000
+Message-ID: <469994.merged.1765491605@nixpkgs.nixlore.dev>
+In-Reply-To: <469994@nixpkgs.nixlore.dev>
+References: <469994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469953#discussion_r2612258827
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469994
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixieditor/package.nix b/pkgs/by-name/pi/pixieditor/package.nix
-> @@ -70,6 +72,7 @@ buildDotnetModule (finalAttrs: {
->  
->    nativeBuildInputs = [
->      copyDesktopItems
-> +    icnsify
->    ];
-
-this should prob be optional as well?
-but otherwise lgtm
+Merged into master as d21f5e3178bdfce2e894e0bd9b6535ac6593a734.
