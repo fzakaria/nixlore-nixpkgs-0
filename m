@@ -1,36 +1,31 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hotcrp: init at 3.1
-Date: Thu, 11 Dec 2025 20:21:03 +0000
-Message-ID: <469672.rc2611950832@nixpkgs.nixlore.dev>
-In-Reply-To: <469672.patch.854ea24955fa@nixpkgs.nixlore.dev>
-References: <469672@nixpkgs.nixlore.dev> <469672.patch.854ea24955fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dyalog: 19.0.50027 -> 20.0.52753
+Date: Thu, 11 Dec 2025 20:21:37 +0000
+Message-ID: <469934.rc2611952078@nixpkgs.nixlore.dev>
+In-Reply-To: <469934.patch.40cb45d465d9@nixpkgs.nixlore.dev>
+References: <469934@nixpkgs.nixlore.dev> <469934.patch.40cb45d465d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469672#discussion_r2611950832
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469934#discussion_r2611952078
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hotcrp/package.nix b/pkgs/by-name/ho/hotcrp/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Conference review software";
-> +    homepage = "https://read.seas.harvard.edu/~kohler/hotcrp/";
-> +    downloadPage = "https://github.com/kohler/hotcrp";
-> +    changelog = "https://github.com/kohler/hotcrp/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
+> diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
+> @@ -149,9 +180,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      for exec in "dyalog" "dyalog.rt"; do
+>          patchelf ${dyalogHome}/$exec --add-needed libncurses.so
+>      done
+> -  ''
+> -  + lib.optionalString htmlRendererSupport ''
+> -    patchelf ${dyalogHome}/libcef.so --add-needed libudev.so --add-needed libGL.so
 
-```suggestion
-    license = lib.licenses.free; # MIT-like custom license
-```
+Are we sure we can remove libGL.so from here?
 
-I'm not sure we should fully qualify this as MIT, the license also includes this condition:
+I'm getting the following error even just by entering the interpreter:
+`
+ERR: Display.cpp:1079 (initialize): ANGLE Display::initialize error 12289: Could not dlopen libGL.so.1: libGL.so.1: cannot open shared object file: No such file or directory
+`
 
-> The names and trademarks of copyright holders may not be used in
-> advertising or publicity pertaining to the software without specific
-> prior permission. Title to copyright in this software and any associated
-> documentation will at all times remain with the copyright holders.
+It doesn't actually cause the HTMLRenderer not to work, just shows the error upon launch.
