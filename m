@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: 3.8.7 -> 3.8.11
-Date: Thu, 11 Dec 2025 10:41:39 +0000
-Message-ID: <469682.merged.1765449699@nixpkgs.nixlore.dev>
-In-Reply-To: <469682@nixpkgs.nixlore.dev>
-References: <469682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] gitlab: 18.6.1 -> 18.6.2
+Date: Thu, 11 Dec 2025 10:46:18 +0000
+Message-ID: <469855.r3566825924@nixpkgs.nixlore.dev>
+In-Reply-To: <469855@nixpkgs.nixlore.dev>
+References: <469855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469682
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469855#pullrequestreview-3566825924
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce51843403e3005ecf3140fff47117c9074f6719.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
