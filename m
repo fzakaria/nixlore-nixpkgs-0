@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud31: 31.0.11 -> 31.0.12, nextcloud32: 32.0.2 -> 32.0.3, nextcloudPackages: update
-Date: Thu, 11 Dec 2025 18:15:43 +0000
-Message-ID: <469881.merged.1765476943@nixpkgs.nixlore.dev>
-In-Reply-To: <469881@nixpkgs.nixlore.dev>
-References: <469881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird3: 3.1.4 -> 3.1.5
+Date: Thu, 11 Dec 2025 18:15:57 +0000
+Message-ID: <469886.r3568723418@nixpkgs.nixlore.dev>
+In-Reply-To: <469886@nixpkgs.nixlore.dev>
+References: <469886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469881
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469886#pullrequestreview-3568723418
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1982c7531f646456cff9b370e6ef6fde0a0e7e3.
+Changes requested.
+
+Let's probably better wait a moment https://trubka.network.cz/pipermail/bird-users/2025-December/018540.html
