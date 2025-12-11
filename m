@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.27.0 -> 0.28.0
-Date: Thu, 11 Dec 2025 01:47:07 +0000
-Message-ID: <460194.c3639684392@nixpkgs.nixlore.dev>
-In-Reply-To: <460194@nixpkgs.nixlore.dev>
-References: <460194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ubpm: 0.10.0 -> 0.13.0-unstable-2025-10-18, migrate to pkgs/by-name, migrate from `Qt5` to `Qt6`
+Date: Thu, 11 Dec 2025 08:15:24 +0000
+Message-ID: <460553.r3566243679@nixpkgs.nixlore.dev>
+In-Reply-To: <460553@nixpkgs.nixlore.dev>
+References: <460553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460194#issuecomment-3639684392
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460553#pullrequestreview-3566243679
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It runs tar when user runs `karakeep dump`, which should only happen after build and install? This is not during build from what I understand.
+Approved.
 
-Yeah, so it would be better to substitute it because otherwise tar is picked up from the environment.
+Reviewed-by: kurnevsky <kurnevsky@users.noreply.github.com>
