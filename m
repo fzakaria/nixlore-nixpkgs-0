@@ -1,25 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lsp-format-modifications-nvim: init at 2025-12-11
-Date: Thu, 11 Dec 2025 21:48:17 +0000
-Message-ID: <469822.rc2612174942@nixpkgs.nixlore.dev>
-In-Reply-To: <469822.rc2612171414@nixpkgs.nixlore.dev>
-References: <469822@nixpkgs.nixlore.dev> <469822.rc2612171414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] jenkins: 2.528.2 -> 2.528.3
+Date: Thu, 11 Dec 2025 21:48:20 +0000
+Message-ID: <469986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469822#discussion_r2612174942
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -7769,6 +7769,19 @@ final: prev: {
->      meta.hydraPlatforms = [ ];
->    };
->  
-> +  lsp-format-modifications-nvim = buildVimPlugin {
-> +    pname = "lsp-format-modifications.nvim";
-> +    version = "2025-07-05";
+Bot-based backport to `release-25.05`, triggered by a label in #469920.
 
-This is the normal behavior of the vim plugin script. You can see that all vim plugins are the same.
-If you think that this warrants a fix, then it should go in a separate PR targeting `vimPluginsUpdater`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469986
+base-commit: 2950b2013d37e5676207329634b1c1b2475d6024
