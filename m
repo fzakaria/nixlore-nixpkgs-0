@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: clean up 'meta = with' pattern
-Date: Wed, 10 Dec 2025 18:09:12 +0000
-Message-ID: <443046.c3638350467@nixpkgs.nixlore.dev>
-In-Reply-To: <443046@nixpkgs.nixlore.dev>
-References: <443046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.leonardssh.vscord: 5.3.5 -> 5.3.8
+Date: Thu, 11 Dec 2025 12:44:12 +0000
+Message-ID: <442723.c3641751140@nixpkgs.nixlore.dev>
+In-Reply-To: <442723@nixpkgs.nixlore.dev>
+References: <442723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443046#issuecomment-3638350467
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442723#issuecomment-3641751140
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow! This is awesome! Thank you!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 442723`
+Commit: `643b7b8041378652d19ef43dce269fd496ce1abc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.leonardssh.vscord
