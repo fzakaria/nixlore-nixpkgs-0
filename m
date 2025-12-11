@@ -1,54 +1,46 @@
-From: "Sejder" <Sejder@users.noreply.github.com>
+From: "Mikkelsej" <mikkel.sejdelin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rstudio: fix hardcoded /usr/bin/which paths
-Date: Thu, 11 Dec 2025 12:53:30 +0000
-Message-ID: <469894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: fix hardcoded /usr/bin/which paths
+Date: Thu, 11 Dec 2025 12:53:31 +0000
+Message-ID: <469894.patch.1ed19e33d281@nixpkgs.nixlore.dev>
+In-Reply-To: <469894@nixpkgs.nixlore.dev>
+References: <469894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469894/commits/1ed19e33d28199471e99157f4a968f6332e8476d
 X-GitHub-Login: Sejder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rstudio: fix hardcoded /usr/bin/which paths
-
-Replaced impure hardcoded paths with `substituteInPlace` to fix build on NixOS.
-Necessary because `/usr/bin/which` does not exist on NixOS and results in a  runtime crash. Discussed at https://discourse.nixos.org/t/rstudio-bug-segmentation-fault/73012/10
-
-Found the following files using grep and patched them:
-* src/node/desktop/src/main/detect-r.ts
-* src/node/desktop/src/main/gwt-callback.ts
-* src/cpp/session/modules/clang/CodeCompletion.cpp
-* src/cpp/core/system/PosixSystemTests.cpp
-
-cc  @ciil @tomasajt
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 ---
+ pkgs/by-name/rs/rstudio/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469894
-base-commit: b6ee38a3f3dd72bc4cf45b6bafc3dc2fb1e72706
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 96cae1777c00..add0e2360079 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -10,7 +10,7 @@
+   fetchzip,
+   replaceVars,
+   runCommand,
+-
++  which,
+   ant,
+   cacert,
+   cmake,
+@@ -217,6 +217,14 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
++    # fix hardcoded paths to /usr/bin/which
++    substituteInPlace \
++    src/node/desktop/src/main/detect-r.ts \
++    src/node/desktop/src/main/gwt-callback.ts \
++    src/cpp/session/modules/clang/CodeCompletion.cpp \
++    src/cpp/core/system/PosixSystemTests.cpp \
++    --replace-fail "/usr/bin/which" "${lib.getExe which}"
++
+     # fix .desktop Exec field
+     substituteInPlace src/node/desktop/resources/freedesktop/rstudio.desktop.in \
+       --replace-fail "\''${CMAKE_INSTALL_PREFIX}/rstudio" "rstudio"
