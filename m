@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crocoddyl: 3.1.0 -> 3.2.0
-Date: Thu, 11 Dec 2025 17:58:38 +0000
-Message-ID: <469333.merged.1765475918@nixpkgs.nixlore.dev>
-In-Reply-To: <469333@nixpkgs.nixlore.dev>
-References: <469333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 10.0.161 -> 10.0.162
+Date: Thu, 11 Dec 2025 18:02:08 +0000
+Message-ID: <469520.r3568669992@nixpkgs.nixlore.dev>
+In-Reply-To: <469520@nixpkgs.nixlore.dev>
+References: <469520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469333
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469520#pullrequestreview-3568669992
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e16041020b082ca847b3658ee1b69f8e6a4323b1.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
