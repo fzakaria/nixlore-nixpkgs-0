@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmylua-check: 0.17.0 -> 0.18.0
+Subject: Re: [PATCH 0/2] python313Packages.iamdata: 0.1.202512101 -> 0.1.202512111
 Date: Thu, 11 Dec 2025 13:50:54 +0000
-Message-ID: <469736.merged.1765461054@nixpkgs.nixlore.dev>
-In-Reply-To: <469736@nixpkgs.nixlore.dev>
-References: <469736@nixpkgs.nixlore.dev>
+Message-ID: <469899.merged.1765461054@nixpkgs.nixlore.dev>
+In-Reply-To: <469899@nixpkgs.nixlore.dev>
+References: <469899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469899
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fdad3b2e719610dfdd73f9a338d819f49de48a6.
+Merged into master as 3d0ab40f770b2b6dc20785fd8745b56eb760e4ea.
