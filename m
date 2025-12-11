@@ -1,15 +1,17 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
-Date: Thu, 11 Dec 2025 02:17:10 +0000
-Message-ID: <469788.c3639751330@nixpkgs.nixlore.dev>
-In-Reply-To: <469788@nixpkgs.nixlore.dev>
-References: <469788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: remove all-packages.nix overrides of packages defined in by-name (H)
+Date: Thu, 11 Dec 2025 02:19:53 +0000
+Message-ID: <469776.r3565330185@nixpkgs.nixlore.dev>
+In-Reply-To: <469776@nixpkgs.nixlore.dev>
+References: <469776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3639751330
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469776#pullrequestreview-3565330185
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the pings, I think the bot requested everyone for review since this removes an obsolete K3s path from a formatting exception in `ci/default.nix`. CI itself isn't actually touched in any way.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
