@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcslib: 8.4 -> 8.5
-Date: Thu, 11 Dec 2025 20:42:53 +0000
-Message-ID: <469321.c3643708684@nixpkgs.nixlore.dev>
-In-Reply-To: <469321@nixpkgs.nixlore.dev>
-References: <469321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
+Date: Thu, 11 Dec 2025 20:44:15 +0000
+Message-ID: <469294.c3643712992@nixpkgs.nixlore.dev>
+In-Reply-To: <469294@nixpkgs.nixlore.dev>
+References: <469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469321#issuecomment-3643708684
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#issuecomment-3643712992
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@returntoreality wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: returntoreality is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Marking this as ready for review since my PR has been merged. Looking to merge this over the weekend.
