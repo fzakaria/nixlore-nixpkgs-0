@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nelm: 1.17.2 -> 1.19.0
-Date: Thu, 11 Dec 2025 00:22:49 +0000
-Message-ID: <469595.merged.1765412569@nixpkgs.nixlore.dev>
-In-Reply-To: <469595@nixpkgs.nixlore.dev>
-References: <469595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wyoming/piper: allow netlink sockets
+Date: Thu, 11 Dec 2025 00:24:21 +0000
+Message-ID: <469755.merged.1765412661@nixpkgs.nixlore.dev>
+In-Reply-To: <469755@nixpkgs.nixlore.dev>
+References: <469755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469595
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ff6e72387f60339259cfe15f7fbf03d934ad2a.
+Merged into master as 27ca5175e4ac782f20a9df7b6a359b2f85d01e9e.
