@@ -1,59 +1,55 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] treewide: remove all-packages.nix overrides of packages defined in by-name (H)
-Date: Thu, 11 Dec 2025 01:40:11 +0000
-Message-ID: <469776@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] hyprcursor: remove all-packages.nix definition
+Date: Thu, 11 Dec 2025 01:40:12 +0000
+Message-ID: <469776.patch.dcf9478afdb2@nixpkgs.nixlore.dev>
+In-Reply-To: <469776@nixpkgs.nixlore.dev>
+References: <469776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469776/commits/dcf9478afdb2742ec22ed54b6f7bf3a9fed1e8b3
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a step towards resurrecting #454525.
-
-(I did not use the work already done in #453948 for this, unfortunately, as I noticed the link when preparing this PR... Oh well.)
-
-Should be 0 rebuilds.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hy/hyprcursor/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix        | 4 ----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469776
-base-commit: b33d4c1b2a9fefa892d9c1857a8a616d7abce197
+diff --git a/pkgs/by-name/hy/hyprcursor/package.nix b/pkgs/by-name/hy/hyprcursor/package.nix
+index ca36cdaef2fe..a0dca3c3415b 100644
+--- a/pkgs/by-name/hy/hyprcursor/package.nix
++++ b/pkgs/by-name/hy/hyprcursor/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  gcc15Stdenv,
+   fetchFromGitHub,
+   cmake,
+   pkg-config,
+@@ -12,7 +12,7 @@
+   tomlplusplus,
+   nix-update-script,
+ }:
+-stdenv.mkDerivation (finalAttrs: {
++gcc15Stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprcursor";
+   version = "0.1.13";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a4b3203986a..3523c7ed7f11 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1990,10 +1990,6 @@ with pkgs;
+     stdenv = gcc15Stdenv;
+   };
+ 
+-  hyprcursor = callPackage ../by-name/hy/hyprcursor/package.nix {
+-    stdenv = gcc15Stdenv;
+-  };
+-
+   hyprgraphics = callPackage ../by-name/hy/hyprgraphics/package.nix {
+     stdenv = gcc15Stdenv;
+   };
