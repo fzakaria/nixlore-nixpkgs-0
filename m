@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.mongodb_mongodbatlas: 2.2.0 -> 2.3.0
-Date: Thu, 11 Dec 2025 23:07:36 +0000
-Message-ID: <470007.patch.76b5bc628181@nixpkgs.nixlore.dev>
-In-Reply-To: <470007@nixpkgs.nixlore.dev>
-References: <470007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmotor: init at 0.6.1
+Date: Thu, 11 Dec 2025 23:08:31 +0000
+Message-ID: <469999.rc2612349493@nixpkgs.nixlore.dev>
+In-Reply-To: <469999.patch.13ccc4e03208@nixpkgs.nixlore.dev>
+References: <469999@nixpkgs.nixlore.dev> <469999.patch.13ccc4e03208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470007/commits/76b5bc628181494e36e9a65b16bf8ade88d40bc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469999#discussion_r2612349493
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/openmotor/package.nix b/pkgs/by-name/op/openmotor/package.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +  pname = "openmotor";
+> +  version = "0.6.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "reilleya";
+> +    repo = "openMotor";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 15918999cb52..79f3005bf196 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -913,13 +913,13 @@
-     "vendorHash": "sha256-5cqj1O57snU+NoVqmWc/KIGnowQNMww+rJxYfIPvHWU="
-   },
-   "mongodb_mongodbatlas": {
--    "hash": "sha256-/AoY7E8sMq74ulxU1DpBXYHgDuLIZ9EMHNz5PmiRAPM=",
-+    "hash": "sha256-5OZUz3NxanfUZXaLGf4/IJXj4WnRJX4lXQMsraQxONI=",
-     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
-     "owner": "mongodb",
-     "repo": "terraform-provider-mongodbatlas",
--    "rev": "v2.2.0",
-+    "rev": "v2.3.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-k2pLh6I1KQvEZczOIi6OlQ+hFb/vRUka3NdyAfNRXMc="
-+    "vendorHash": "sha256-wbV68V083UGVoX0Hh3BfA9O9MqUxVLBRz4GXSaJ0vY0="
-   },
-   "namecheap_namecheap": {
-     "hash": "sha256-fHH9sHI1mqQ9q9nX9DHJ0qfEfmDB4/2uzyVvUuIAF18=",
+```suggestion
+    tag = "v${version}";
+```
