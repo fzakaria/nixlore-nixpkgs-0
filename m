@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netron: 8.7.6 -> 8.7.7
-Date: Thu, 11 Dec 2025 19:03:49 +0000
-Message-ID: <469925.merged.1765479829@nixpkgs.nixlore.dev>
-In-Reply-To: <469925@nixpkgs.nixlore.dev>
-References: <469925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netron: 8.7.6 -> 8.7.7
+Date: Thu, 11 Dec 2025 19:04:33 +0000
+Message-ID: <469947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469925
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2270cbac27e5f2596985a044e3b4cf108c6ef949.
+Bot-based backport to `release-25.11`, triggered by a label in #469925.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469947
+base-commit: b3648cfcad9fbc6eb0f397e35b04bff6748abb50
