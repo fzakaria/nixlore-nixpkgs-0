@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: 1.12.1 -> 1.13.0
-Date: Tue, 09 Dec 2025 05:40:30 +0000
-Message-ID: <467551.merged.1765258830@nixpkgs.nixlore.dev>
-In-Reply-To: <467551@nixpkgs.nixlore.dev>
-References: <467551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.http2-tls: fix build, unmark broken
+Date: Thu, 11 Dec 2025 10:33:25 +0000
+Message-ID: <467550.rc2610058484@nixpkgs.nixlore.dev>
+In-Reply-To: <467550.rc2588583127@nixpkgs.nixlore.dev>
+References: <467550@nixpkgs.nixlore.dev> <467550.rc2588583127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467550#discussion_r2610058484
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf7c6b17b2baf8a36d414059ae3f96b20f43ced9.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3032,6 +3032,19 @@ with haskellLib;
+> [...]
+>  
+> +  # Needs tls >= 2.1.10
+> +  http2-tls = super.http2-tls.override { tls = self.tls_2_1_12; };
+> +
+> +  # Relax http2 version bound (5.3.9 -> 5.3.10)
+> +  # Tests fail with duplicate IsLabel instance error
+> +  # Doesn't compile on darwin
+> +  grapesy =
+
+> Did you run `regenerate-hackage-packages.sh` without the `--fast` option to get to transitive broken packages, too?
+
+Did that now.
