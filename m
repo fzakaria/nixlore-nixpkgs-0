@@ -1,10 +1,12 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: add in-tree comments for patches
-Date: Thu, 11 Dec 2025 09:13:19 +0000
-Message-ID: <469844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: add in-tree comments for patches
+Date: Thu, 11 Dec 2025 09:13:20 +0000
+Message-ID: <469844.patch.9754f5e62e2f@nixpkgs.nixlore.dev>
+In-Reply-To: <469844@nixpkgs.nixlore.dev>
+References: <469844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469844/commits/9754f5e62e2f9f990f3564f48918e0f2989f7976
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Adds in-tree comments for all patches, to better comply with the style
 guide.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ut/util-linux/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469844
-base-commit: 17f5fc5c740165cca7110c68c1afcf776da0e9ea
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index 6b5a028ca029..b71a6d6bfb03 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -48,7 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # Search $PATH for the shutdown binary instead of hard-coding /sbin/shutdown,
++    # which isn't valid on NixOS (and a compatibility link on most other modern
++    # distros anyway).
+     ./rtcwake-search-PATH-for-shutdown.patch
++    # bits: only build when cpu_set_t is available
++    # Otherwise, the build fails on macOS
+     (fetchurl {
+       name = "bits-only-build-when-cpu_set_t-is-available.patch";
+       url = "https://lore.kernel.org/util-linux/20250501075806.88759-1-hi@alyssa.is/raw";
