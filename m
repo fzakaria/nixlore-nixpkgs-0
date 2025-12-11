@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gita: 0.16.6.1 -> 0.16.8.2
-Date: Thu, 11 Dec 2025 03:12:08 +0000
-Message-ID: <467355.merged.1765422728@nixpkgs.nixlore.dev>
-In-Reply-To: <467355@nixpkgs.nixlore.dev>
-References: <467355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add freeformType to ensureClauses option
+Date: Thu, 11 Dec 2025 06:07:50 +0000
+Message-ID: <467286.c3640365776@nixpkgs.nixlore.dev>
+In-Reply-To: <467286@nixpkgs.nixlore.dev>
+References: <467286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467355
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467286#issuecomment-3640365776
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6983ab481730e58020105c5fe5445a35ab7a56f4.
+@wolfgangwalther 
+I added the validation.
+I also updated the tests I locally tested with `nix build ".#nixosTests.postgresql.postgresql.postgresql_18.postgresql-clauses"`.
+
+@Ma27
+Should I keep or remove the documentation for the submodule options of ensureClauses?
