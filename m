@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud31: 31.0.11 -> 31.0.12, nextcloud32: 32.0.2 -> 32.0.3, nextcloudPackages: update
+Subject: [PATCH 1/3] nextcloud31: 31.0.11 -> 31.0.12
 Date: Thu, 11 Dec 2025 18:16:23 +0000
-Message-ID: <469881.c3643199107@nixpkgs.nixlore.dev>
-In-Reply-To: <469881@nixpkgs.nixlore.dev>
-References: <469881@nixpkgs.nixlore.dev>
+Message-ID: <469936.patch.a2eeb29665f3@nixpkgs.nixlore.dev>
+In-Reply-To: <469936@nixpkgs.nixlore.dev>
+References: <469936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469881#issuecomment-3643199107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469936/commits/a2eeb29665f31d684c6d8b1166ab2ead9d1c9f34
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #469936
+(cherry picked from commit 07db1f562cbe36865872a1aa3e7b1c7486840b62)
+---
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 2bfb1a34e6f3..78b8850efdb9 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -67,8 +67,8 @@ in
+   };
+ 
+   nextcloud31 = generic {
+-    version = "31.0.11";
+-    hash = "sha256-iC95OquosB5ZgrZCJSJrMjcxUrv/HNLJLjMudJcLe8Y=";
++    version = "31.0.12";
++    hash = "sha256-spCJ0KvDkY9z8r4tdWhbjXALj9i+9BYpfyVDQyXwnDY=";
+     packages = nextcloud31Packages;
+   };
+ 
