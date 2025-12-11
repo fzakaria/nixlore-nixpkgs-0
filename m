@@ -1,36 +1,54 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "Sejder" <Sejder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.leonardssh.vscord: 5.3.5 -> 5.3.8
-Date: Thu, 11 Dec 2025 12:50:35 +0000
-Message-ID: <469893.patch.5a65d8abd1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <469893@nixpkgs.nixlore.dev>
-References: <469893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rstudio: fix hardcoded /usr/bin/which paths
+Date: Thu, 11 Dec 2025 12:53:30 +0000
+Message-ID: <469894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469893/commits/5a65d8abd1c3acb7e3356a4d99367ad5abdcbedd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469894
+X-GitHub-Login: Sejder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/leonardssh/vscord/releases/tag/v5.3.8
-Diff: https://github.com/leonardssh/vscord/compare/v5.3.5...v5.3.8
-(cherry picked from commit 643b7b8041378652d19ef43dce269fd496ce1abc)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+rstudio: fix hardcoded /usr/bin/which paths
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ddeabd28c6cb..7147998c959a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2806,8 +2806,8 @@ let
-         mktplcRef = {
-           name = "vscord";
-           publisher = "leonardssh";
--          version = "5.3.5";
--          hash = "sha256-b5osn7UeSkr8gnLZ/PkrxS0WmgHUwfS0jnwTc1Uw0Sg=";
-+          version = "5.3.8";
-+          hash = "sha256-tqyhu6pa+UFwCYpS3xioeSw4oET0TFfQmJ8hsSz3q/k=";
-         };
-         meta = {
-           description = "Highly customizable Discord Rich Presence extension for Visual Studio Code";
+Replaced impure hardcoded paths with `substituteInPlace` to fix build on NixOS.
+Necessary because `/usr/bin/which` does not exist on NixOS and results in a  runtime crash. Discussed at https://discourse.nixos.org/t/rstudio-bug-segmentation-fault/73012/10
+
+Found the following files using grep and patched them:
+* src/node/desktop/src/main/detect-r.ts
+* src/node/desktop/src/main/gwt-callback.ts
+* src/cpp/session/modules/clang/CodeCompletion.cpp
+* src/cpp/core/system/PosixSystemTests.cpp
+
+cc  @ciil @tomasajt
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469894
+base-commit: b6ee38a3f3dd72bc4cf45b6bafc3dc2fb1e72706
