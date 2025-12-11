@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-auditable: Refactor & clean-up, to by-name, 0.6.5 -> 0.7.2
-Date: Thu, 11 Dec 2025 17:33:44 +0000
-Message-ID: <464651.merged.1765474424@nixpkgs.nixlore.dev>
-In-Reply-To: <464651@nixpkgs.nixlore.dev>
-References: <464651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nix-daemon-firewall: Add a module to firewall FODs
+Date: Thu, 11 Dec 2025 18:57:10 +0000
+Message-ID: <464613.c3643348368@nixpkgs.nixlore.dev>
+In-Reply-To: <464613@nixpkgs.nixlore.dev>
+References: <464613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464651
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464613#issuecomment-3643348368
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 73da10a50781b14d03dade94d1e4853f07433701.
+@dasJ did you play with using mitmproxy in transparent mode? that would be next logical evolution of this idea, with added per-domain filtering.
