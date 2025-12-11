@@ -1,17 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ykush: init at 1.2.5
-Date: Thu, 11 Dec 2025 02:39:53 +0000
-Message-ID: <469647.rc2608912356@nixpkgs.nixlore.dev>
-In-Reply-To: <469647.patch.8fc87e66cf56@nixpkgs.nixlore.dev>
-References: <469647@nixpkgs.nixlore.dev> <469647.patch.8fc87e66cf56@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tor-browser: 15.0.2 -> 15.0.3
+Date: Thu, 11 Dec 2025 02:43:04 +0000
+Message-ID: <469794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469647#discussion_r2608912356
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yk/ykush/package.nix b/pkgs/by-name/yk/ykush/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #469288.
 
-We don't have version command?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/469794
+base-commit: 6c51907af181c91516db2b62dbf9295e09211ec4
