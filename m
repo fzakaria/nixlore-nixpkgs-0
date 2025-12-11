@@ -1,19 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo4j: 5.26.1 -> 2025.10.1
-Date: Thu, 11 Dec 2025 21:27:38 +0000
-Message-ID: <469122.r3569382900@nixpkgs.nixlore.dev>
-In-Reply-To: <469122@nixpkgs.nixlore.dev>
-References: <469122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.15 -> 2.6.17
+Date: Thu, 11 Dec 2025 22:05:04 +0000
+Message-ID: <469438.c3643976459@nixpkgs.nixlore.dev>
+In-Reply-To: <469438@nixpkgs.nixlore.dev>
+References: <469438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469122#pullrequestreview-3569382900
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469438#issuecomment-3643976459
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built successfully with nixpkgs-review. Tested briefly the neo4j binary.
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+One eval failed with "error: interrupted by the user". Seems flakey; let's try rerolling.
