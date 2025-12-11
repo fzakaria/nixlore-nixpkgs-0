@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libqb: 2.0.8 -> 2.0.9, modernize, fixes hash mismatch
-Date: Thu, 11 Dec 2025 10:35:22 +0000
-Message-ID: <468102.c3641292186@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 11:10:17 +0000
+Message-ID: <468102.c3641415983@nixpkgs.nixlore.dev>
 In-Reply-To: <468102@nixpkgs.nixlore.dev>
 References: <468102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468102#issuecomment-3641292186
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468102#issuecomment-3641415983
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second attempt done...
+> Is it safe to leave https://github.com/ClusterLabs/libqb/blob/e8dc81b6e8883f2d1916ac066c62e8a3d3353dc9/configure.ac#L822-L852 as-is?
+
+Yes. The problem is lines containing `$Format`.
