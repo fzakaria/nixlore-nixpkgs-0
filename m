@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] nextcloud31: 31.0.11 -> 31.0.12, nextcloud32: 32.0.2 -> 32.0.3, nextcloudPackages: update
-Date: Thu, 11 Dec 2025 18:16:38 +0000
-Message-ID: <469937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nextcloud31: 31.0.11 -> 31.0.12
+Date: Thu, 11 Dec 2025 18:16:39 +0000
+Message-ID: <469937.patch.813ee81595de@nixpkgs.nixlore.dev>
+In-Reply-To: <469937@nixpkgs.nixlore.dev>
+References: <469937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469937/commits/813ee81595deffc196f27834854dc7468437f9ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469881.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 07db1f562cbe36865872a1aa3e7b1c7486840b62)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/469937
-base-commit: f482661b6e79e475081ce7871728c15df4dad5ca
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 426b9cbef8ca..9f58744d6cbf 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -59,8 +59,8 @@ let
+ in
+ {
+   nextcloud31 = generic {
+-    version = "31.0.11";
+-    hash = "sha256-iC95OquosB5ZgrZCJSJrMjcxUrv/HNLJLjMudJcLe8Y=";
++    version = "31.0.12";
++    hash = "sha256-spCJ0KvDkY9z8r4tdWhbjXALj9i+9BYpfyVDQyXwnDY=";
+     packages = nextcloud31Packages;
+   };
+ 
