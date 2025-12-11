@@ -1,48 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 2.20.0 -> 2.20.1
-Date: Thu, 11 Dec 2025 02:01:25 +0000
-Message-ID: <469789.patch.9e5064b0c529@nixpkgs.nixlore.dev>
-In-Reply-To: <469789@nixpkgs.nixlore.dev>
-References: <469789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gamma-launcher: 2.5 -> 2.6
+Date: Thu, 11 Dec 2025 02:01:38 +0000
+Message-ID: <469738.c3639709148@nixpkgs.nixlore.dev>
+In-Reply-To: <469738@nixpkgs.nixlore.dev>
+References: <469738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469789/commits/9e5064b0c5290d0db8e22d231360a0d9a51f2b7e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469738#issuecomment-3639709148
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.20.1
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 47dabbea41c3..984063fdd74c 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -28,13 +28,13 @@
-   xorg,
- }:
- let
--  version = "2.20.0";
-+  version = "2.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${version}";
--    hash = "sha256-uf6/cl41lp2zEp3+gTbTYQlJcM3bdLTtOo+vEUrGIco=";
-+    hash = "sha256-16eW8Yca/HgIr0wiFQq6Q5czCgA7gac1sR1q2g+ZkEc=";
-   };
- 
-   python = python3.override {
-@@ -80,7 +80,7 @@ let
-     pnpmDeps = pnpm.fetchDeps {
-       inherit (finalAttrs) pname version src;
-       fetcherVersion = 2;
--      hash = "sha256-JqFkA8t5D0SmhlKwhiKIztzWGXf+vO0Ro1ABVGXVzS8=";
-+      hash = "sha256-+fE+IUyhoENnweFggLuS9LHwcLTZrLS1TBzuXHkaNAk=";
-     };
- 
-     nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 469738`
+Commit: [`fce0da431cd0e297a8bf862fc44cee9700356644`](https://github.com/NixOS/nixpkgs/commit/fce0da431cd0e297a8bf862fc44cee9700356644) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fce0da431cd0e297a8bf862fc44cee9700356644..pull/469738/head))
+Merge: [`abe4c0286ffaf1f228dfc4cd42f507bad60f53d7`](https://github.com/NixOS/nixpkgs/commit/abe4c0286ffaf1f228dfc4cd42f507bad60f53d7)
+
+Logs: https://github.com/DrymarchonShaun/nixpkgs-review-gha/actions/runs/20119407910
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gamma-launcher
+- gamma-launcher.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gamma-launcher
+- gamma-launcher.dist
