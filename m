@@ -1,46 +1,55 @@
-From: "Mikkelsej" <mikkel.sejdelin@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudio: fix hardcoded /usr/bin/which paths
-Date: Thu, 11 Dec 2025 12:53:31 +0000
-Message-ID: <469894.patch.1ed19e33d281@nixpkgs.nixlore.dev>
-In-Reply-To: <469894@nixpkgs.nixlore.dev>
-References: <469894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yt-dlp-ejs: add pythonImportsCheck
+Date: Thu, 11 Dec 2025 12:55:55 +0000
+Message-ID: <469823.c3641795999@nixpkgs.nixlore.dev>
+In-Reply-To: <469823@nixpkgs.nixlore.dev>
+References: <469823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469894/commits/1ed19e33d28199471e99157f4a968f6332e8476d
-X-GitHub-Login: Sejder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469823#issuecomment-3641795999
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rstudio/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
-index 96cae1777c00..add0e2360079 100644
---- a/pkgs/by-name/rs/rstudio/package.nix
-+++ b/pkgs/by-name/rs/rstudio/package.nix
-@@ -10,7 +10,7 @@
-   fetchzip,
-   replaceVars,
-   runCommand,
--
-+  which,
-   ant,
-   cacert,
-   cmake,
-@@ -217,6 +217,14 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postPatch = ''
-+    # fix hardcoded paths to /usr/bin/which
-+    substituteInPlace \
-+    src/node/desktop/src/main/detect-r.ts \
-+    src/node/desktop/src/main/gwt-callback.ts \
-+    src/cpp/session/modules/clang/CodeCompletion.cpp \
-+    src/cpp/core/system/PosixSystemTests.cpp \
-+    --replace-fail "/usr/bin/which" "${lib.getExe which}"
-+
-     # fix .desktop Exec field
-     substituteInPlace src/node/desktop/resources/freedesktop/rstudio.desktop.in \
-       --replace-fail "\''${CMAKE_INSTALL_PREFIX}/rstudio" "rstudio"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 469823 -p python3Packages.yt-dlp-ejs`
+Commit: [`4f3319b37125b34f54258aecedc75a652aaab877`](https://github.com/NixOS/nixpkgs/commit/4f3319b37125b34f54258aecedc75a652aaab877) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f3319b37125b34f54258aecedc75a652aaab877..pull/469823/head))
+Merge: [`08baccf88415144294c7d067638cff08d42357af`](https://github.com/NixOS/nixpkgs/commit/08baccf88415144294c7d067638cff08d42357af)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20133530638
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.yt-dlp-ejs
+- python3Packages.yt-dlp-ejs.dist (python3Packages.yt-dlp-ejs.dist.dist)
