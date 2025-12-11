@@ -1,34 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camunda-modeler: 5.39.0 -> 5.42.0
-Date: Thu, 11 Dec 2025 11:05:03 +0000
-Message-ID: <451940.c3641397826@nixpkgs.nixlore.dev>
-In-Reply-To: <451940@nixpkgs.nixlore.dev>
-References: <451940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakeasy-cli: init at 1.636.3
+Date: Thu, 11 Dec 2025 14:39:25 +0000
+Message-ID: <451628.rc2610847923@nixpkgs.nixlore.dev>
+In-Reply-To: <451628.rc2425875086@nixpkgs.nixlore.dev>
+References: <451628@nixpkgs.nixlore.dev> <451628.rc2425875086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451940#issuecomment-3641397826
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451628#discussion_r2610847923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vringar wants to merge this PR.
+> diff --git a/pkgs/by-name/sp/speakeasy-cli/package.nix b/pkgs/by-name/sp/speakeasy-cli/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    description = "CLI tool for Speakeasy";
+> +    homepage = "https://www.speakeasyapi.dev/";
+> +    changelog = "https://github.com/speakeasy-api/speakeasy/releases/tag/v${version}";
+> +    license = lib.licenses.elastic20;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    maintainers = with lib.maintainers; [
+> +      eveeifyeve
+> +      flemzord
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vringar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: vringar is a maintainer of all touched packages.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - johannwagner
-> - n0emis
-> - yuyuyureka
-
-:x: Pull Request could not be merged (#305350)
+```suggestion
+```
+No response, so I would say that counts as a no.
