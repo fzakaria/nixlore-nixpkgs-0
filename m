@@ -1,15 +1,15 @@
-From: "f0rki" <f0rki@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.66.0 -> 0.68.2
-Date: Thu, 11 Dec 2025 07:53:52 +0000
-Message-ID: <469733.c3640686860@nixpkgs.nixlore.dev>
-In-Reply-To: <469733@nixpkgs.nixlore.dev>
-References: <469733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.143.0 -> 1.144.0
+Date: Thu, 11 Dec 2025 07:55:48 +0000
+Message-ID: <469831.c3640692322@nixpkgs.nixlore.dev>
+In-Reply-To: <469831@nixpkgs.nixlore.dev>
+References: <469831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469733#issuecomment-3640686860
-X-GitHub-Login: f0rki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469831#issuecomment-3640692322
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am wondering what is the preferred way: `GOEXPERIMENT = "..."` or `env.GOEXPERIMENT = "..."`. Both seem to be used in other packages?
+Duplicates https://github.com/NixOS/nixpkgs/pull/469535
