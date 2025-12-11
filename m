@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-editor: 29.3.1 -> 29.4.0
-Date: Thu, 11 Dec 2025 02:06:12 +0000
-Message-ID: <469011.merged.1765418772@nixpkgs.nixlore.dev>
-In-Reply-To: <469011@nixpkgs.nixlore.dev>
-References: <469011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr2: 1.2.36 -> 1.2.37
+Date: Thu, 11 Dec 2025 03:08:30 +0000
+Message-ID: <468913.merged.1765422510@nixpkgs.nixlore.dev>
+In-Reply-To: <468913@nixpkgs.nixlore.dev>
+References: <468913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468913
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 215dee1b900dcbcca95f4a4b88588181821a2f14.
+Merged into master as b8da22564f5d83db4bd4be9ef1c6c07d627826b0.
