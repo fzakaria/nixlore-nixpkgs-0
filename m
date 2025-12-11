@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdwatch: 0.1.15 -> 0.1.16
-Date: Thu, 11 Dec 2025 22:30:30 +0000
-Message-ID: <470000.patch.ded9c4836dc9@nixpkgs.nixlore.dev>
-In-Reply-To: <470000@nixpkgs.nixlore.dev>
-References: <470000@nixpkgs.nixlore.dev>
+Subject: Re: Idea: Split moreutils into separate packages
+Date: Thu, 11 Dec 2025 22:30:34 +0000
+Message-ID: <469882.c3644066062@nixpkgs.nixlore.dev>
+In-Reply-To: <469882@nixpkgs.nixlore.dev>
+References: <469882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470000/commits/ded9c4836dc91f466516dad446f07de390afcd24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469882#issuecomment-3644066062
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdwatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @k0ral @pSub What do you think?
 
-diff --git a/pkgs/by-name/md/mdwatch/package.nix b/pkgs/by-name/md/mdwatch/package.nix
-index aac95f821933..3910f350e7f2 100644
---- a/pkgs/by-name/md/mdwatch/package.nix
-+++ b/pkgs/by-name/md/mdwatch/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdwatch";
--  version = "0.1.15";
-+  version = "0.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "santoshxshrestha";
-     repo = "mdwatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zwlbWxvdtZJuz7gFdgmny6s1FsoxoBXkP4s7vF77oEo=";
-+    hash = "sha256-3iqursj/d4z24SW+7qChe5BUMLhXeJOAsT6PhQG+NMU=";
-   };
- 
--  cargoHash = "sha256-9XD8HbgnXhGsg1iZ/zYlk5080AhKqb8JxKKx5bxFE8M=";
-+  cargoHash = "sha256-7WpmvCNPOWk1F7tmB4U/EyjauFZOdkixCTO1lKTphrM=";
- 
-   updateScript = nix-update-script { };
- 
+Since you asked: I don’t have a strong opinion on splitting `moreutils`. I don’t feel it’s necessary, but I’m not opposed to it either, so long as we keep a `moreutils` metapackage that installs the full bundle (using `buildEnv`, I guess ?), and it doesn’t add too much boilerplate to maintain.
