@@ -1,60 +1,106 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] <pkg>.overridePythonAttrs: take both `checkPhase` and `installCheckPhase` and pass `installCheckPhase`
-Date: Thu, 11 Dec 2025 04:05:34 +0000
-Message-ID: <469804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.buildPythonPackage: redirect pre/postCheck to pre/postInstallCheck
+Date: Thu, 11 Dec 2025 04:05:35 +0000
+Message-ID: <469804.patch.cd199e2ab765@nixpkgs.nixlore.dev>
+In-Reply-To: <469804@nixpkgs.nixlore.dev>
+References: <469804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469804/commits/cd199e2ab765a04246e89a9f7a210f6c87586606
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change makes `buildPythonPackage` and `overridePythonAttrs` take both `checkPhase`-related attributes and `installCheckPhase`-related attributes, and pass only the `installCheckPhase`-related ones to `stdenv.mkDerivation`, keeping the `<pkg>.overrideAttrs` interface clean and ordered.
+Goal: Unify the <pkg>.overrideAttrs interface for Python packages.
 
-This PR depends on:
--  #379637
+Specify preInstallCheck/postInstallCheck as preCheck/postCheck
+if the latter is not specified.
 
-After merging the depending PR, this PR should cause few or no rebuilds.
+Use preInstallCheck/postInstallCheck in buildPython* setup hooks.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When the checkPhase argument is specified,
+replace `runHook pre/postCheck` with `runHook pre/postInstallCheck`
+before assigning it to `installCheckPhase`.
 ---
+ .../interpreters/python/hooks/pytest-check-hook.sh |  4 ++--
+ .../python/hooks/unittest-check-hook.sh            |  4 ++--
+ .../interpreters/python/mk-python-derivation.nix   | 14 +++++++++++++-
+ 3 files changed, 17 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/469804
-base-commit: d8eae6e977f18af4dd76361eaa7a7b3201db75d0
+diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+index 84643a3b50ca..6af363cf4a6c 100644
+--- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+@@ -22,7 +22,7 @@ function _pytestIncludeExcludeExpr() {
+ 
+ function pytestCheckPhase() {
+     echo "Executing pytestCheckPhase"
+-    runHook preCheck
++    runHook preInstallCheck
+ 
+     # Compose arguments
+     local -a flagsArray=(-m pytest)
+@@ -90,7 +90,7 @@ EOF
+     echoCmd 'pytest flags' "${flagsArray[@]}"
+     @pythonCheckInterpreter@ "${flagsArray[@]}"
+ 
+-    runHook postCheck
++    runHook postInstallCheck
+     echo "Finished executing pytestCheckPhase"
+ }
+ 
+diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+index 3ee947e278e6..0fa8ee5203f6 100644
+--- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+@@ -5,7 +5,7 @@ echo "Sourcing unittest-check-hook"
+ 
+ unittestCheckPhase() {
+     echo "Executing unittestCheckPhase"
+-    runHook preCheck
++    runHook preInstallCheck
+ 
+     local -a flagsArray=()
+ 
+@@ -16,7 +16,7 @@ unittestCheckPhase() {
+     echoCmd 'unittest flags' "${flagsArray[@]}"
+     @pythonCheckInterpreter@ -m unittest discover "${flagsArray[@]}"
+ 
+-    runHook postCheck
++    runHook postInstallCheck
+     echo "Finished executing unittestCheckPhase"
+ }
+ 
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 04deb32b6a3a..87f8052df712 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -102,6 +102,8 @@ let
+   cleanAttrs = flip removeAttrs [
+     "disabled"
+     "checkPhase"
++    "preCheck"
++    "postCheck"
+     "checkInputs"
+     "nativeCheckInputs"
+     "doCheck"
+@@ -433,7 +435,17 @@ let
+     // optionalAttrs (attrs ? checkPhase) {
+       # If given use the specified checkPhase, otherwise use the setup hook.
+       # Longer-term we should get rid of `checkPhase` and use `installCheckPhase`.
+-      installCheckPhase = attrs.checkPhase;
++      installCheckPhase =
++        lib.replaceStrings
++          [ "runHook preCheck\n" "runHook postCheck\n" ]
++          [ "runHook preInstallCheck\n" "runHook postInstallCheck\n" ]
++          attrs.checkPhase;
++    }
++    // optionalAttrs (attrs ? preCheck) {
++      preInstallCheck = attrs.preInstallCheck or attrs.preCheck;
++    }
++    // optionalAttrs (attrs ? postCheck) {
++      postInstallCheck = attrs.postInstallCheck or attrs.postCheck;
+     }
+     //
+       lib.mapAttrs
