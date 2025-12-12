@@ -1,36 +1,31 @@
-From: "Klaus Frank" <2544867+agowa@users.noreply.github.com>
+From: "YanWQ-monad" <YanWQmonad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] docs: Make nixpkgs.pkgs defaultText c'n'p-able
-Date: Fri, 12 Dec 2025 22:23:13 +0000
-Message-ID: <470269.patch.04441322288d@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] smokeping: add LWPProtocolHttps dependency
+Date: Fri, 12 Dec 2025 22:23:14 +0000
+Message-ID: <470269.patch.b571ec834d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <470269@nixpkgs.nixlore.dev>
 References: <470269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/04441322288debf083bc07ffb8722aeceb0fc0a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/b571ec834d5d5859219edd3c2aada0904eb809de
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the defaultText of nixpkgs.pkgs uses the cfg variable. The search.nixos.org page is not able to resolve that variable.
-
-Replacing "cfg" within this docs text with the non-aliased "config.nixpkgs".
-
-(cherry picked from commit 14b19cf62d022812f1bc39be849efa2984016ed3)
+(cherry picked from commit 3df986e45e2171fe645d6dc76bb266252fdc262e)
 ---
- nixos/modules/misc/nixpkgs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sm/smokeping/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 12b4a6453449..449a08a97b61 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -119,7 +119,7 @@ in
-     pkgs = lib.mkOption {
-       defaultText = lib.literalExpression ''
-         import "''${nixos}/.." {
--          inherit (cfg) config overlays localSystem crossSystem;
-+          inherit (config.nixpkgs) config overlays localSystem crossSystem;
-         }
-       '';
-       type = pkgsType;
+diff --git a/pkgs/by-name/sm/smokeping/package.nix b/pkgs/by-name/sm/smokeping/package.nix
+index cc17ecae7ac6..d5156d3f696b 100644
+--- a/pkgs/by-name/sm/smokeping/package.nix
++++ b/pkgs/by-name/sm/smokeping/package.nix
+@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
+     NetOpenSSH
+     NetSNMP
+     LWP
++    LWPProtocolHttps
+     IOTty
+     fping
+     NetDNS
