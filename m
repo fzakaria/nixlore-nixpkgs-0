@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-140-unwrapped: 140.5.0esr -> 140.6.0esr
-Date: Fri, 12 Dec 2025 15:53:26 +0000
-Message-ID: <470176.patch.14962bd05dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <470176@nixpkgs.nixlore.dev>
-References: <470176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2025-12-05 -> 0-unstable-2025-12-10
+Date: Fri, 12 Dec 2025 15:54:36 +0000
+Message-ID: <470172.c3647139156@nixpkgs.nixlore.dev>
+In-Reply-To: <470172@nixpkgs.nixlore.dev>
+References: <470172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470176/commits/14962bd05dd59cb4a6e02c7aca3fa0e89c42eb84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470172#issuecomment-3647139156
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@HeitorAugustoLN wants to merge this PR.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index a39ee4b78846..885111c9af86 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -100,8 +100,8 @@ rec {
-   thunderbird-140 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "140.5.0esr";
--    sha512 = "ce0d0ab4715831656e6c841d75a69109db6d64b4151ab69ecc954f1d3a045abf64e641e0fa46113cc7f3149bfe237687d4c11de1c14d013ce76e55679cadb1c5";
-+    version = "140.6.0esr";
-+    sha512 = "817a807381fa0b5e5e2c3f961931855788649ed596b1c6773ec5b0d6715e90df137ab0f755408a9137b5573169c2e2040bf6a01c4ecdb9a8b010e6c43dbb6381";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-140";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
