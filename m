@@ -1,16 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.peewee-migrate: 1.13.0 -> 1.14.0
-Date: Thu, 11 Dec 2025 21:42:05 +0000
-Message-ID: <459065.c3643901982@nixpkgs.nixlore.dev>
-In-Reply-To: <459065@nixpkgs.nixlore.dev>
-References: <459065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wyoming-piper: 2.0.0 -> 2.1.2
+Date: Fri, 12 Dec 2025 10:54:51 +0000
+Message-ID: <459162.rc2613795102@nixpkgs.nixlore.dev>
+In-Reply-To: <459162.patch.332b1f231992@nixpkgs.nixlore.dev>
+References: <459162@nixpkgs.nixlore.dev> <459162.patch.332b1f231992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459065#issuecomment-3643901982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459162#discussion_r2613795102
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/blakeblackshear/frigate/pull/21243
-- https://github.com/klen/peewee_migrate/issues/239
+> diff --git a/nixos/modules/services/home-automation/wyoming/piper.nix b/nixos/modules/services/home-automation/wyoming/piper.nix
+> @@ -168,8 +178,9 @@ in
+>                  "--noise-w-scale"
+>                  options.noiseWidth
+>                ]
+> -              ++ lib.optionals options.streaming [
+> -                "--streaming"
+> +              ++ lib.optionals options.zerconf.enable [
+
+```suggestion
+              ++ lib.optionals options.zeroconf.enable [
+```
