@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] jenkins: 2.528.2 -> 2.528.3
-Date: Fri, 12 Dec 2025 08:28:22 +0000
-Message-ID: <469986.c3645461424@nixpkgs.nixlore.dev>
-In-Reply-To: <469986@nixpkgs.nixlore.dev>
-References: <469986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.528.2 -> 2.528.3
+Date: Fri, 12 Dec 2025 08:28:23 +0000
+Message-ID: <469987.c3645461496@nixpkgs.nixlore.dev>
+In-Reply-To: <469987@nixpkgs.nixlore.dev>
+References: <469987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469986#issuecomment-3645461424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469987#issuecomment-3645461496
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +27,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 
 > [!TIP]
 > Maintainers eligible to merge are:
-> - coreyoconnor
 > - earldouglas
 > - NeQuissimus
 
