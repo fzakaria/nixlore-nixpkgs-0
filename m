@@ -1,32 +1,23 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quarto: 1.7.34 -> 1.8.26
-Date: Fri, 12 Dec 2025 09:40:58 +0000
-Message-ID: <460030.c3645706643@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2025 09:43:53 +0000
+Message-ID: <460030.r3571095860@nixpkgs.nixlore.dev>
 In-Reply-To: <460030@nixpkgs.nixlore.dev>
 References: <460030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460030#issuecomment-3645706643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460030#pullrequestreview-3571095860
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> This issue occurs because the papermill package is not included in the Python environment. Adding papermill via extraPythonPackages to the Quarto environment should fix the error. I don't know whether papermill should be included by default or if we should keep Quarto minimal and let users extend it as needed.
 
-Command: `nixpkgs-review pr 460030`
-Commit: `c1d5548ff82b36f9d55c49f2a7c1a67e5a32eb6f`
+I think it can go into `optional-dependencies` in a future PR.
 
----
-### `x86_64-linux`
+Diff looks good.
 
-  :white_check_mark: 6 packages built:
-
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
