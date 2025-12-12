@@ -1,63 +1,46 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcamera: 0.5.2 -> 0.6.0
-Date: Fri, 12 Dec 2025 08:43:09 +0000
-Message-ID: <470093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcamera: 0.5.2 -> 0.6.0
+Date: Fri, 12 Dec 2025 08:43:10 +0000
+Message-ID: <470093.patch.b8bc22382c9a@nixpkgs.nixlore.dev>
+In-Reply-To: <470093@nixpkgs.nixlore.dev>
+References: <470093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470093/commits/b8bc22382c9a1d298d6cda468f39a917d0874621
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://git.libcamera.org/libcamera/libcamera.git/tag/?h=v0.6.0
-
-Release notes: https://lists.libcamera.org/pipermail/libcamera-devel/2025-November/055244.html
-
-I'm hoping that this will help with https://github.com/NixOS/nixpkgs/issues/225743
-
-Hans de Goede has pushed a number of fixes to components such as ipa_soft_simple that have been problematic for IPU6 cameras, which will be included in this version.
-
-I've built all the direct dependers, and they seem to be functioning OK. ~~I'm also rebuilding my system to test this out more thoroughly, but it might take a while due to the number of rebuilds here.~~ Update: I have rebuilt my system with no regressions, and confirmed that this fixes my webcam issues.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libcamera/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470093
-base-commit: 9dabdba62a9ef450d065c7b3db97289040f9b1b4
+diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+index 5633a74ec866..97d3893925eb 100644
+--- a/pkgs/by-name/li/libcamera/package.nix
++++ b/pkgs/by-name/li/libcamera/package.nix
+@@ -27,12 +27,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcamera";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchgit {
+     url = "https://git.libcamera.org/libcamera/libcamera.git";
+     rev = "v${version}";
+-    hash = "sha256-nr1LmnedZMGBWLf2i5uw4E/OMeXObEKgjuO+PUx/GDY=";
++    hash = "sha256-zGcbzL1Q2hUaj/s9NjBlp7hVjmSFb0GF8CnCoDS82Tw=";
+   };
+ 
+   outputs = [
+@@ -112,6 +112,7 @@ stdenv.mkDerivation rec {
+     "-Dv4l2=true"
+     (lib.mesonEnable "tracing" withTracing)
+     (lib.mesonEnable "qcam" withQcam)
++    "-Dlibunwind=disabled"
+     "-Dlc-compliance=disabled" # tries unconditionally to download gtest when enabled
+     # Avoid blanket -Werror to evade build failures on less
+     # tested compilers.
