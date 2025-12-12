@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: remove all-packages.nix overrides of packages defined in by-name (A-C)
-Date: Fri, 12 Dec 2025 16:31:51 +0000
-Message-ID: <469771.r3572673069@nixpkgs.nixlore.dev>
-In-Reply-To: <469771@nixpkgs.nixlore.dev>
-References: <469771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Fri, 12 Dec 2025 16:44:13 +0000
+Message-ID: <469788.c3647328928@nixpkgs.nixlore.dev>
+In-Reply-To: <469788@nixpkgs.nixlore.dev>
+References: <469788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771#pullrequestreview-3572673069
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3647328928
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Regarding the change of test exposure, what is your use-case to run all tests for all versions?
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@rorosen Changed the code to instead expose a .all attr next to the existing tests, should be a good compromise.
