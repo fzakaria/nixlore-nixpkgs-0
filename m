@@ -1,37 +1,34 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solana-cli: 2.3.13 -> 3.0.12
-Date: Fri, 12 Dec 2025 08:27:09 +0000
-Message-ID: <470030.c3645456443@nixpkgs.nixlore.dev>
-In-Reply-To: <470030@nixpkgs.nixlore.dev>
-References: <470030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] jenkins: 2.528.2 -> 2.528.3
+Date: Fri, 12 Dec 2025 08:28:22 +0000
+Message-ID: <469986.c3645461424@nixpkgs.nixlore.dev>
+In-Reply-To: <469986@nixpkgs.nixlore.dev>
+References: <469986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470030#issuecomment-3645456443
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469986#issuecomment-3645461424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@felixsinger wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: felixsinger is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 470030`
-Commit: [`fc68d19b447657157a9f9704c21af168ff1964be`](https://github.com/NixOS/nixpkgs/commit/fc68d19b447657157a9f9704c21af168ff1964be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc68d19b447657157a9f9704c21af168ff1964be..pull/470030/head))
-Merge: [`fdcf09966de50da9fddc0b2fa31ff761d94a811f`](https://github.com/NixOS/nixpkgs/commit/fdcf09966de50da9fddc0b2fa31ff761d94a811f)
+> [!TIP]
+> Maintainers eligible to merge are:
+> - coreyoconnor
+> - earldouglas
+> - NeQuissimus
 
-Logs: https://github.com/JacoMalan1/nixpkgs-review-gha/actions/runs/20159989070
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- solana-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- solana-cli
+:x: Pull Request could not be merged (#305350)
