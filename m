@@ -1,46 +1,34 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2025.12.0 -> 2025.12.2
-Date: Fri, 12 Dec 2025 04:43:59 +0000
-Message-ID: <470061.patch.e3b3c81b15a7@nixpkgs.nixlore.dev>
-In-Reply-To: <470061@nixpkgs.nixlore.dev>
-References: <470061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elegant-sddm: replace with Qt6 compatible repo
+Date: Fri, 12 Dec 2025 04:51:02 +0000
+Message-ID: <470060.c3644897598@nixpkgs.nixlore.dev>
+In-Reply-To: <470060@nixpkgs.nixlore.dev>
+References: <470060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470061/commits/e3b3c81b15a72d74bb96c531ba1d30379340b302
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470060#issuecomment-3644897598
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jdx/mise/compare/v2025.12.0...v2025.12.2
-Changelog: https://github.com/jdx/mise/releases/tag/v2025.12.2
+## `nixpkgs-review` result
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470060`
+Commit: `bb14e6c24b54cfebd631b9657bac650063dbfdbe`
+
 ---
- pkgs/by-name/mi/mise/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 0ab5d6eb33cc..a3451956d660 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -22,16 +22,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2025.12.0";
-+  version = "2025.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-QQE8Dt/juQTf1E+zigOpqlQmpaiTWr+MTlLduCkjxDU=";
-+    hash = "sha256-dAlz8aLkO/XL4CYPxiOD23kEB06QHJllQVtTiwGJKzw=";
-   };
- 
--  cargoHash = "sha256-su7HbmVEEUDvqj7147ATln+7ra/dgFCs8q1h+aWqh4Q=";
-+  cargoHash = "sha256-UcnFrhcuouuPXYSqTmFJPI5AqtSNN3oZTwvIsyQ2MkE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  :white_check_mark: 1 package built:
+
+- elegant-sddm-qt6
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- elegant-sddm-qt6
