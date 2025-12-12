@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mikkelsej" <mikkel.sejdelin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rstudio: fix hardcoded /usr/bin/which paths
-Date: Fri, 12 Dec 2025 07:33:33 +0000
-Message-ID: <470082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rstudio: fix hardcoded /usr/bin/which paths
+Date: Fri, 12 Dec 2025 07:33:34 +0000
+Message-ID: <470082.patch.c5492ec50771@nixpkgs.nixlore.dev>
+In-Reply-To: <470082@nixpkgs.nixlore.dev>
+References: <470082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470082/commits/c5492ec5077152247c56920e567af892c28a7d91
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469894.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1ed19e33d28199471e99157f4a968f6332e8476d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470082
-base-commit: cae51841e1d4f51fe8f4519acdb79a398eeac687
+ pkgs/by-name/rs/rstudio/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/rs/rstudio/package.nix b/pkgs/by-name/rs/rstudio/package.nix
+index 510a1a39eebb..1d1609663904 100644
+--- a/pkgs/by-name/rs/rstudio/package.nix
++++ b/pkgs/by-name/rs/rstudio/package.nix
+@@ -10,7 +10,7 @@
+   fetchzip,
+   replaceVars,
+   runCommand,
+-
++  which,
+   ant,
+   cacert,
+   cmake,
+@@ -217,6 +217,14 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
++    # fix hardcoded paths to /usr/bin/which
++    substituteInPlace \
++    src/node/desktop/src/main/detect-r.ts \
++    src/node/desktop/src/main/gwt-callback.ts \
++    src/cpp/session/modules/clang/CodeCompletion.cpp \
++    src/cpp/core/system/PosixSystemTests.cpp \
++    --replace-fail "/usr/bin/which" "${lib.getExe which}"
++
+     # fix .desktop Exec field
+     substituteInPlace src/node/desktop/resources/freedesktop/rstudio.desktop.in \
+       --replace-fail "\''${CMAKE_INSTALL_PREFIX}/rstudio" "rstudio"
