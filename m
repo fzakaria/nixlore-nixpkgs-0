@@ -1,73 +1,27 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver*_6: fixup darwin
-Date: Fri, 12 Dec 2025 18:31:21 +0000
-Message-ID: <470212.patch.330fc1e70323@nixpkgs.nixlore.dev>
-In-Reply-To: <470212@nixpkgs.nixlore.dev>
-References: <470212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 14.27.0 -> 15.0.0
+Date: Fri, 12 Dec 2025 18:31:51 +0000
+Message-ID: <470058.c3647661765@nixpkgs.nixlore.dev>
+In-Reply-To: <470058@nixpkgs.nixlore.dev>
+References: <470058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470212/commits/330fc1e703235a28f2a12103f1f8270648147887
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470058#issuecomment-3647661765
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now it starts and resolves on an aarch64-darwin.
----
- pkgs/by-name/kn/knot-resolver-manager_6/package.nix |  7 +++++++
- pkgs/by-name/kn/knot-resolver_6/package.nix         | 10 ++++++++++
- 2 files changed, 17 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-index 0f10f208e7be..c7c6f7d7f493 100644
---- a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-@@ -25,6 +25,12 @@ python3Packages.buildPythonPackage {
-     substitute '${knot-resolver.unwrapped.config_py}'/knot_resolver/constants.py ./python/knot_resolver/constants.py \
-       --replace-fail '${knot-resolver.unwrapped.out}/etc' '/etc' \
-       --replace-fail '${knot-resolver.unwrapped.out}/sbin' '${knot-resolver}/bin'
-+  ''
-+  # On non-Linux let's simplify construction of the knot-resolver command line,
-+  # as it would break because of nixpkgs-specific wrapping of python packages.
-+  + ''
-+    substituteInPlace python/knot_resolver/controller/supervisord/config_file.py \
-+      --replace-fail 'args = [sys.executable] + sys.argv' 'args = sys.argv'
-   '';
- 
-   build-system = with python3Packages; [
-@@ -42,6 +48,7 @@ python3Packages.buildPythonPackage {
-     typing-extensions
-   ];
- 
-+  doCheck = python3Packages.stdenv.isLinux; # maybe in future
-   nativeCheckInputs = with python3Packages; [
-     augeas
-     dnspython
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-index 3aaf30ae4a65..f961f28e4209 100644
---- a/pkgs/by-name/kn/knot-resolver_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   # native deps.
-   runCommand,
-   pkg-config,
-@@ -48,6 +49,15 @@ let
-       "config_py"
-     ];
- 
-+    patches = [
-+      (fetchpatch {
-+        name = "test-cache-aarch64-darwin.patch";
-+        url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/d155d0dbe408a3327b39f70e122aea6fb2b86684.diff";
-+        excludes = [ "NEWS" ];
-+        hash = "sha256-3w33v8UfhGdA50BlkfHpQLFxg+5ELk0lp7RzgvkSzK8=";
-+      })
-+    ];
-+
-     # Path fixups for the NixOS service.
-     # systemd Exec* options are difficult to override in NixOS *if present*, so we drop them.
-     postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470058`
+Commit: `6e2215c671d131deccec278c705e367bf6080607`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- firebase-tools
