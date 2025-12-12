@@ -1,19 +1,23 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Vortriz" <Vortriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud: build from source
-Date: Thu, 11 Dec 2025 22:09:32 +0000
-Message-ID: <442910.c3643991489@nixpkgs.nixlore.dev>
-In-Reply-To: <442910@nixpkgs.nixlore.dev>
-References: <442910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.marimo: 0.15.2 -> 0.19.5
+Date: Fri, 12 Dec 2025 18:51:40 +0000
+Message-ID: <443053.rc2615247086@nixpkgs.nixlore.dev>
+In-Reply-To: <443053.rc2452370921@nixpkgs.nixlore.dev>
+References: <443053@nixpkgs.nixlore.dev> <443053.rc2452370921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442910#issuecomment-3643991489
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443053#discussion_r2615247086
+X-GitHub-Login: Vortriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more patches :tada:
+> diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
+> @@ -31,15 +35,27 @@
+>    versionCheckHook,
+>  }:
+>  
+> +let
+> +  msgspec-m = msgspec.overridePythonAttrs (old: {
 
-I still think there are a few thinks to fix, but a general review should be possible now.
-Is there anything I could do to make it easier for the reviewers?
-@Ma27 @onny maybe it would be possible to do a guided review IRL since you are also based in Karlsruhe AFAIK? Maybe something for next year though ;)
+a gentle ping, since it has been a while. also, please bump this to the latest version.
