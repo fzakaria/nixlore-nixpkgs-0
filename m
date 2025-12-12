@@ -1,17 +1,27 @@
-From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
+From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: 0.15.3 -> 0.20.0
-Date: Fri, 12 Dec 2025 14:01:00 +0000
-Message-ID: <466260.r3571938376@nixpkgs.nixlore.dev>
-In-Reply-To: <466260@nixpkgs.nixlore.dev>
-References: <466260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apidog: init at 2.7.51
+Date: Fri, 12 Dec 2025 19:23:20 +0000
+Message-ID: <466083.c3647841007@nixpkgs.nixlore.dev>
+In-Reply-To: <466083@nixpkgs.nixlore.dev>
+References: <466083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466260#pullrequestreview-3571938376
-X-GitHub-Login: lukas-mertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466083#issuecomment-3647841007
+X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: lukas-mertens <lukas-mertens@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 466083`
+Commit: `559f6d04ac13d2defa43d6632f1c95f00b894c85`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apidog
