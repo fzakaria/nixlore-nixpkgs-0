@@ -1,17 +1,15 @@
-From: "applejag" <applejag@users.noreply.github.com>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-schema: 2.3.0 -> 2.3.1
-Date: Fri, 12 Dec 2025 18:27:21 +0000
-Message-ID: <469997.r3573078989@nixpkgs.nixlore.dev>
-In-Reply-To: <469997@nixpkgs.nixlore.dev>
-References: <469997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.3.5 -> 1.3.6
+Date: Fri, 12 Dec 2025 18:30:53 +0000
+Message-ID: <469975.c3647658592@nixpkgs.nixlore.dev>
+In-Reply-To: <469975@nixpkgs.nixlore.dev>
+References: <469975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469997#pullrequestreview-3573078989
-X-GitHub-Login: applejag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469975#issuecomment-3647658592
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applejag <applejag@users.noreply.github.com>
+new push just added the comment
