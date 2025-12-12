@@ -1,65 +1,59 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixpkgs-plugin-update: ruff format
-Date: Fri, 12 Dec 2025 21:31:16 +0000
-Message-ID: <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
-In-Reply-To: <470251@nixpkgs.nixlore.dev>
-References: <470251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pylance: 0.39.0 -> 1.0.0
+Date: Fri, 12 Dec 2025 21:35:14 +0000
+Message-ID: <470252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251/commits/4a660f857d4fd994d99e23dacc29411979145e4c
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470252
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- .../src/nixpkgs_plugin_update/__init__.py          | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-index fb5870a1424a..ca34f52e6b8b 100644
---- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-+++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-@@ -256,9 +256,9 @@ class RepoGitHub(Repo):
-             assert commit_link is not None, f"No link tag found feed entry {xml!r}"
-             url = urlparse(commit_link.get("href"))
-             updated_tag = latest_entry.find(ATOM_UPDATED)
--            assert (
--                updated_tag is not None and updated_tag.text is not None
--            ), f"No updated tag found feed entry {xml!r}"
-+            assert updated_tag is not None and updated_tag.text is not None, (
-+                f"No updated tag found feed entry {xml!r}"
-+            )
-             updated = datetime.strptime(updated_tag.text, "%Y-%m-%dT%H:%M:%SZ")
-             return Path(str(url.path)).name, updated
- 
-@@ -641,7 +641,7 @@ class Editor:
- 
-             date, last_tag = Plugin.parse_version_string(version_str)
- 
--            pdesc = PluginDesc.load_from_string(config, f'{attr["homePage"]} as {name}')
-+            pdesc = PluginDesc.load_from_string(config, f"{attr['homePage']} as {name}")
-             p = Plugin(
-                 attr["pname"],
-                 checksum["rev"],
-@@ -769,7 +769,7 @@ class Editor:
- 
-         for plugin_desc, plugin, redirect in fetched:
-             # Check if plugin is a Plugin object and has normalized_name attribute
--            if isinstance(plugin, Plugin) and hasattr(plugin, 'normalized_name'):
-+            if isinstance(plugin, Plugin) and hasattr(plugin, "normalized_name"):
-                 result[plugin.normalized_name] = (plugin_desc, plugin, redirect)
-             elif isinstance(plugin, Exception):
-                 # For exceptions, we can't determine the normalized_name
-@@ -777,7 +777,9 @@ class Editor:
-                 log.error(f"Error fetching plugin {plugin_desc.name}: {plugin!r}")
-             else:
-                 # For unexpected types, log the issue
--                log.error(f"Unexpected plugin type for {plugin_desc.name}: {type(plugin)}")
-+                log.error(
-+                    f"Unexpected plugin type for {plugin_desc.name}: {type(plugin)}"
-+                )
- 
-         return list(result.values())
- 
+## Things done
+
+Diff: https://github.com/lancedb/lance/compare/v0.39.0...v1.0.0
+Changelog: https://github.com/lancedb/lance/releases/tag/v1.0.0
+
+cc @natsukium
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470252
+base-commit: 549201bc56d8b74936f36f23c384dc3dfcae90b3
