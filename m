@@ -1,37 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] networkmanager_strongswan: apply patch for CVE-2025-9615
-Date: Fri, 12 Dec 2025 23:48:20 +0000
-Message-ID: <470288.patch.b68cf95a632d@nixpkgs.nixlore.dev>
-In-Reply-To: <470288@nixpkgs.nixlore.dev>
-References: <470288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strongswan: 6.0.3 -> 6.0.4
+Date: Fri, 12 Dec 2025 23:48:32 +0000
+Message-ID: <470286.c3648535799@nixpkgs.nixlore.dev>
+In-Reply-To: <470286@nixpkgs.nixlore.dev>
+References: <470286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470288/commits/b68cf95a632df176bdc6ca72266c721d9908ef05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470286#issuecomment-3648535799
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: package has already advanced to the next major version on unstable
----
- pkgs/by-name/ne/networkmanager_strongswan/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/ne/networkmanager_strongswan/package.nix b/pkgs/by-name/ne/networkmanager_strongswan/package.nix
-index 1f19a10087c1..8c458b153536 100644
---- a/pkgs/by-name/ne/networkmanager_strongswan/package.nix
-+++ b/pkgs/by-name/ne/networkmanager_strongswan/package.nix
-@@ -22,6 +22,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-jL8kf63MsCbTTvYn1M7YbpUOMXPl2h/ZY7Rpz2rAr34=";
-   };
- 
-+  patches = [
-+    (fetchurl {
-+      url = "https://download.strongswan.org/security/CVE-2025-9615/NetworkManager-strongswan-1.5.0-1.6.3_nm_credential_access.patch";
-+      hash = "sha256-gqpFRHeIkg9sNZ5yDjdQTSB0NqpwLzqoZPoqDoFYIZ0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     intltool
-     pkg-config
+For 25.05, see https://github.com/NixOS/nixpkgs/pull/470288
