@@ -1,166 +1,134 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xdpyinfo: refactor & move to pkgs/by-name from xorg namespace
-Date: Fri, 12 Dec 2025 20:09:06 +0000
-Message-ID: <470232.patch.ac96806db10b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xrdb: refactor & move to pkgs/by-name from xorg namespace
+Date: Fri, 12 Dec 2025 20:09:07 +0000
+Message-ID: <470232.patch.077d6f4d863f@nixpkgs.nixlore.dev>
 In-Reply-To: <470232@nixpkgs.nixlore.dev>
 References: <470232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470232/commits/ac96806db10b0a33063e996344ea78d20e47f8a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470232/commits/077d6f4d863ffbaa7659d08caa3589ebd8effaec
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 relevant changes:
-- use gitlab source instead of xorg release tarballs
-  -> builds with meson
-- remove and add some dependencies according to the upstream meson.build
-- remove malloc0returnsnull and NIX_CFLAGS_LINK hacks, as it didn't seem
-  to do anything. (I build it both cross and static and the output of
-  `xdpyinfo -ext all` doesn't change.)
+- switch to gitlab source instead of release tarball
 ---
- pkgs/by-name/xd/xdpyinfo/package.nix          | 75 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 60 +--------------
+ pkgs/by-name/xr/xrdb/package.nix              | 58 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 17 -----
+ pkgs/servers/x11/xorg/overrides.nix           |  7 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 79 insertions(+), 76 deletions(-)
- create mode 100644 pkgs/by-name/xd/xdpyinfo/package.nix
+ 5 files changed, 62 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/xr/xrdb/package.nix
 
-diff --git a/pkgs/by-name/xd/xdpyinfo/package.nix b/pkgs/by-name/xd/xdpyinfo/package.nix
+diff --git a/pkgs/by-name/xr/xrdb/package.nix b/pkgs/by-name/xr/xrdb/package.nix
 new file mode 100644
-index 000000000000..fab1d39b6e19
+index 000000000000..653849f1f157
 --- /dev/null
-+++ b/pkgs/by-name/xd/xdpyinfo/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/xr/xrdb/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitLab,
-+  meson,
++  autoreconfHook,
 +  pkg-config,
-+  ninja,
++  util-macros,
++  xorgproto,
 +  libx11,
-+  libxcb,
-+  libxext,
-+  libxi,
-+  libxtst,
-+  libxcomposite,
-+  libxinerama,
-+  libxpresent,
-+  libxrandr,
-+  libxrender,
-+  libxxf86dga,
-+  libxxf86vm,
++  libxmu,
++  mcpp,
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xdpyinfo";
-+  version = "1.4.0";
++  pname = "xrdb";
++  version = "1.2.2";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
-+    owner = "xorg";
-+    repo = "app/xdpyinfo";
-+    tag = "xdpyinfo-${finalAttrs.version}";
-+    hash = "sha256-zN2ViUJhrndqyLFCzcUi2DRg2K2q9eJXzHlUsMNmhNg=";
++    group = "xorg";
++    owner = "app";
++    repo = "xrdb";
++    tag = "xrdb-${finalAttrs.version}";
++    hash = "sha256-XCi/E6tVaLYGRsMWJalCl1J8VIT4xV6KFuo+K//LQGY=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    meson
++    autoreconfHook
 +    pkg-config
-+    ninja
++    util-macros
 +  ];
 +
 +  buildInputs = [
++    xorgproto
 +    libx11
-+    libxcb
-+    libxext
-+    libxi
-+    libxtst
-+    # optional deps
-+    libxcomposite
-+    libxinerama
-+    libxpresent
-+    libxrandr
-+    libxrender
-+    libxxf86dga
-+    libxxf86vm
++    libxmu
 +  ];
 +
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=xdpyinfo-(.*)" ]; };
++  # replace gcc with mcpp as preprocessor to reduce the closure size
++  # see https://github.com/NixOS/nixpkgs/issues/9480
++  configureFlags = [ "--with-cpp=${lib.getExe mcpp}" ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=xrdb-(.*)" ]; };
 +
 +  meta = {
-+    description = "display information utility for X";
-+    longDescription = ''
-+      xdpyinfo is a utility for displaying information about an X server.
-+      It is used to examine the capabilities of a server, the predefined
-+      values for various parameters used in communicating between clients
-+      and the server, and the different types of screens, visuals, and X11
-+      protocol extensions that are available.
-+    '';
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xdpyinfo";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "xdpyinfo";
++    description = "X resource database utility";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xrdb";
++    license = with lib.licenses; [
++      hpndDec
++      mitOpenGroup
++    ];
++    mainProgram = "xrdb";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 535fdf04308a..735eb8667b0e 100644
+index 735eb8667b0e..4f983ac010d6 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -122,6 +122,7 @@
-   xcursorgen,
-   xcursor-themes,
-   xdm,
-+  xdpyinfo,
-   xdriinfo,
-   xev,
-   xeyes,
-@@ -198,6 +199,7 @@ self: with self; {
-     xconsole
-     xcursorgen
-     xdm
-+    xdpyinfo
-     xdriinfo
-     xev
-     xeyes
-@@ -408,64 +410,6 @@ self: with self; {
+@@ -147,6 +147,7 @@
+   xorg-sgml-doctools,
+   xprop,
+   xrandr,
++  xrdb,
+   xrefresh,
+   xset,
+   xsetroot,
+@@ -220,6 +221,7 @@ self: with self; {
+     xorgproto
+     xprop
+     xrandr
++    xrdb
+     xrefresh
+     xset
+     xsetroot
+@@ -2584,44 +2586,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xdpyinfo = callPackage (
+-  xrdb = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libdmx,
 -      libX11,
--      libxcb,
--      libXcomposite,
--      libXext,
--      libXi,
--      libXinerama,
+-      libXmu,
 -      xorgproto,
--      libXrender,
--      libXtst,
--      libXxf86dga,
--      libXxf86misc,
--      libXxf86vm,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xdpyinfo";
--      version = "1.3.4";
+-      pname = "xrdb";
+-      version = "1.2.2";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz";
--        sha256 = "0aw2yhx4ys22231yihkzhnw9jsyzksl4yyf3sx0689npvf0sbbd8";
+-        url = "mirror://xorg/individual/app/xrdb-1.2.2.tar.xz";
+-        sha256 = "1x1ka0zbcw66a06jvsy92bvnsj9vxbvnq1hbn1az4f0v4fmzrx9i";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -169,19 +137,9 @@ index 535fdf04308a..735eb8667b0e 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libdmx
 -        libX11
--        libxcb
--        libXcomposite
--        libXext
--        libXi
--        libXinerama
+-        libXmu
 -        xorgproto
--        libXrender
--        libXtst
--        libXxf86dga
--        libXxf86misc
--        libXxf86vm
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -192,70 +150,55 @@ index 535fdf04308a..735eb8667b0e 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xf86inputevdev = callPackage (
+   xtrap = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index c0f6faebd7f8..56ec18bce9f0 100755
+index 56ec18bce9f0..e0eaa35c4ce5 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -453,6 +453,7 @@ print OUT <<EOF;
-   xcursorgen,
-   xcursor-themes,
-   xdm,
-+  xdpyinfo,
-   xdriinfo,
-   xev,
-   xeyes,
-@@ -529,6 +530,7 @@ self: with self; {
-     xconsole
-     xcursorgen
-     xdm
-+    xdpyinfo
-     xdriinfo
-     xev
-     xeyes
+@@ -478,6 +478,7 @@ print OUT <<EOF;
+   xorg-sgml-doctools,
+   xprop,
+   xrandr,
++  xrdb,
+   xrefresh,
+   xset,
+   xsetroot,
+@@ -551,6 +552,7 @@ self: with self; {
+     xorgproto
+     xprop
+     xrandr
++    xrdb
+     xrefresh
+     xset
+     xsetroot
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 435ae1d54cf8..c8967f582180 100644
+index c8967f582180..76d0b9fccf9c 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -59,10 +59,6 @@
- let
-   inherit (stdenv.hostPlatform) isDarwin;
+@@ -674,13 +674,6 @@ self: super:
  
--  malloc0ReturnsNullCrossFlag = lib.optional (
--    stdenv.hostPlatform != stdenv.buildPlatform
--  ) "--enable-malloc0returnsnull";
--
-   addMainProgram =
-     pkg:
-     {
-@@ -115,19 +111,6 @@ self: super:
+   xpr = addMainProgram super.xpr { };
  
-   mkfontdir = xorg.mkfontscale;
- 
--  xdpyinfo = super.xdpyinfo.overrideAttrs (attrs: {
--    configureFlags = attrs.configureFlags or [ ] ++ malloc0ReturnsNullCrossFlag;
--    preConfigure =
--      attrs.preConfigure or ""
--      # missing transitive dependencies
--      + lib.optionalString stdenv.hostPlatform.isStatic ''
--        export NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK -lXau -lXdmcp"
--      '';
+-  xrdb = super.xrdb.overrideAttrs (attrs: {
+-    configureFlags = [ "--with-cpp=${mcpp}/bin/mcpp" ];
 -    meta = attrs.meta // {
--      mainProgram = "xdpyinfo";
+-      mainProgram = "xrdb";
 -    };
 -  });
 -
-   xf86inputevdev = super.xf86inputevdev.overrideAttrs (attrs: {
-     outputs = [
-       "out"
+   xwd = addMainProgram super.xwd { };
+ }
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 027e9080a4ba..aa63854c51c2 100644
+index aa63854c51c2..6477442a08e7 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -1,5 +1,4 @@
- mirror://xorg/individual/app/xclock-1.1.1.tar.xz
--mirror://xorg/individual/app/xdpyinfo-1.3.4.tar.xz
- mirror://xorg/individual/app/xfd-1.1.4.tar.xz
- mirror://xorg/individual/app/xfs-1.2.2.tar.xz
- mirror://xorg/individual/app/xinit-1.4.4.tar.xz
+@@ -8,7 +8,6 @@ mirror://xorg/individual/app/xkbevd-1.1.6.tar.xz
+ mirror://xorg/individual/app/xkbprint-1.0.7.tar.xz
+ mirror://xorg/individual/app/xload-1.2.0.tar.xz
+ mirror://xorg/individual/app/xpr-1.2.0.tar.xz
+-mirror://xorg/individual/app/xrdb-1.2.2.tar.xz
+ mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
+ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
+ mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
