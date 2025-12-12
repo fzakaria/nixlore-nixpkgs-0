@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/outline: fix shellcheck error
-Date: Fri, 12 Dec 2025 00:57:20 +0000
-Message-ID: <461057.merged.1765501040@nixpkgs.nixlore.dev>
-In-Reply-To: <461057@nixpkgs.nixlore.dev>
-References: <461057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_playwright_1.54.1_=E2=86=92_1.56.1?=
+Date: Fri, 12 Dec 2025 06:52:14 +0000
+Message-ID: <461183.c3645168535@nixpkgs.nixlore.dev>
+In-Reply-To: <461183@nixpkgs.nixlore.dev>
+References: <461183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461057
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461183#issuecomment-3645168535
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb061408b1773a49b295d6abeb714784f85a925b.
+related: #460313
