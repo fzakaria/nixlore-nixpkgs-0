@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiogram: 3.22.0 -> 3.23.0
-Date: Fri, 12 Dec 2025 09:38:43 +0000
-Message-ID: <470104.patch.04a5bd9041e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.aiogram: remove disabled
+Date: Fri, 12 Dec 2025 09:38:44 +0000
+Message-ID: <470104.patch.f7b9f7e1c979@nixpkgs.nixlore.dev>
 In-Reply-To: <470104@nixpkgs.nixlore.dev>
 References: <470104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470104/commits/04a5bd9041e79a9fdbfa131369689510c2f68924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470104/commits/f7b9f7e1c97998bfc255ffc48fbdf77b56d4c092
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiogram/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index 6db1be8e5a48..1b5bad313f5e 100644
+index 1b5bad313f5e..09db1d9520aa 100644
 --- a/pkgs/development/python-modules/aiogram/default.nix
 +++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.22.0";
-+  version = "3.23.0";
+@@ -21,7 +21,6 @@
+   pytest-asyncio,
+   pytest-lazy-fixture,
+   pytestCheckHook,
+-  pythonOlder,
+   pytz,
+   redis,
+   uvloop,
+@@ -32,8 +31,6 @@ buildPythonPackage rec {
+   version = "3.23.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
      owner = "aiogram";
      repo = "aiogram";
-     tag = "v${version}";
--    hash = "sha256-4LZ4+bt9n0q8WMaMEaAAIFnEuDUSd+Aq+YW49Xbcp5c=";
-+    hash = "sha256-vk77HsZT/BwQHAWwgMpKJQSN6HUfIycl7GCFbZ5Fbr8=";
-   };
- 
-   build-system = [ hatchling ];
