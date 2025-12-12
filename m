@@ -1,27 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sentence-transformers: 5.1.2 -> 5.2.0
-Date: Fri, 12 Dec 2025 23:19:28 +0000
-Message-ID: <469957.rc2615826523@nixpkgs.nixlore.dev>
-In-Reply-To: <469957.patch.4a77c965ddb7@nixpkgs.nixlore.dev>
-References: <469957@nixpkgs.nixlore.dev> <469957.patch.4a77c965ddb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.{langchain,langgraph,langsmith}*: update
+Date: Fri, 12 Dec 2025 23:27:30 +0000
+Message-ID: <469718.rc2615838109@nixpkgs.nixlore.dev>
+In-Reply-To: <469718.patch.5ab57534a5b6@nixpkgs.nixlore.dev>
+References: <469718@nixpkgs.nixlore.dev> <469718.patch.5ab57534a5b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469957#discussion_r2615826523
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718#discussion_r2615838109
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/optimum-onnx/default.nix b/pkgs/development/python-modules/optimum-onnx/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/development/python-modules/uuid-utils/default.nix b/pkgs/development/python-modules/uuid-utils/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
+> +    owner = "aminalaee";
+> +    repo = "uuid-utils";
+> +    tag = version;
+> +    hash = "sha256-oH+TA4UWet3ES247cQbl77hImcO5onfdn7uOIh2To4g=";
+> +  };
 > +
-> +  optional-dependencies = {
-> +    onnxruntime = [
-> +      onnxruntime
-> +    ];
-> +    onnxruntime-gpu = [
-> +      # onnxruntime-gpu
-> +    ];
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit src;
 
-Just comment this out, like in sentence-transformers
+```suggestion
+    inherit pname src version;
+```
+nit
