@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "gastrodon" <gastrodon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.3.5 -> 1.3.6
-Date: Fri, 12 Dec 2025 17:43:31 +0000
-Message-ID: <469975.c3647517305@nixpkgs.nixlore.dev>
-In-Reply-To: <469975@nixpkgs.nixlore.dev>
-References: <469975@nixpkgs.nixlore.dev>
+Subject: Re: git: gitconfig not being placed
+Date: Fri, 12 Dec 2025 17:44:23 +0000
+Message-ID: <470046.c3647519691@nixpkgs.nixlore.dev>
+In-Reply-To: <470046@nixpkgs.nixlore.dev>
+References: <470046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469975#issuecomment-3647517305
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470046#issuecomment-3647519691
+X-GitHub-Login: gastrodon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah, now with both the disabled test and path i can build it on x86_64 Linux
-
-Nice work. I'm running nixpkgs-review on macos (Darwin) to make sure it's good there.
+Whoops, thanks for pointing that out!
