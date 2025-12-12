@@ -1,15 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix inputDerivation in case of __structuredAttrs
-Date: Fri, 12 Dec 2025 15:27:05 +0000
-Message-ID: <469652.c3646997086@nixpkgs.nixlore.dev>
-In-Reply-To: <469652@nixpkgs.nixlore.dev>
-References: <469652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.3.5 -> 1.3.6
+Date: Fri, 12 Dec 2025 15:28:18 +0000
+Message-ID: <469975.c3647001380@nixpkgs.nixlore.dev>
+In-Reply-To: <469975@nixpkgs.nixlore.dev>
+References: <469975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#issuecomment-3646997086
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469975#issuecomment-3647001380
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it normal for CI to be stuck in queue for a whole day? I don't mind necessarily, I just want to make sure there's nothing I should be doing to push this forward.
+yeah, now with both the disabled test and path i can build it on x86_64 Linux
