@@ -1,110 +1,56 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/50] nixos-rebuild-ng: remove withNgSuffix option
-Date: Fri, 12 Dec 2025 19:27:38 +0000
-Message-ID: <470224.patch.19b7452eff85@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/50] nixos-rebuild-ng: remove test for multiple versions of Nix/Lix
+Date: Fri, 12 Dec 2025 19:27:39 +0000
+Message-ID: <470224.patch.37715895cac8@nixpkgs.nixlore.dev>
 In-Reply-To: <470224@nixpkgs.nixlore.dev>
 References: <470224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470224/commits/19b7452eff859608cd93bcd32034ffbf4ec456dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470224/commits/37715895cac8283a3bafb65a28bfb87fb3f4ba62
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is not necessary anymore since we don't do conditional features based
+on Nix version since #433056.
 ---
- nixos/modules/installer/tools/tools.nix         | 1 -
- nixos/tests/installer.nix                       | 1 -
- pkgs/by-name/ni/nixos-rebuild-ng/package.nix    | 7 +------
- pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix | 2 +-
- pkgs/top-level/aliases.nix                      | 1 +
- 5 files changed, 3 insertions(+), 9 deletions(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 18 ------------------
+ 1 file changed, 18 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 0a8942d64b6a..fa12f47489ff 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -70,7 +70,6 @@ let
-   nixos-install = pkgs.nixos-install.override { };
-   nixos-rebuild-ng = pkgs.nixos-rebuild-ng.override {
-     nix = config.nix.package;
--    withNgSuffix = false;
-     withReexec = true;
-   };
- 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index d9df8f820ee7..ffd1680c5df8 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -727,7 +727,6 @@ let
-                   libxslt.bin
-                   nixos-artwork.wallpapers.simple-dark-gray-bottom
-                   (nixos-rebuild-ng.override {
--                    withNgSuffix = false;
-                     withReexec = true;
-                   })
-                   ntp
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-index 33f52e0e1c68..95d17c3984f7 100644
+index 95d17c3984f7..de9d27242dd7 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-@@ -9,7 +9,6 @@
-   python3Packages,
-   runCommand,
-   scdoc,
--  withNgSuffix ? true,
-   withReexec ? false,
-   withShellFiles ? true,
-   # Very long tmp dirs lead to "too long for Unix domain socket"
-@@ -22,7 +21,7 @@
+@@ -16,8 +16,6 @@
+   withTmpdir ? if stdenv.hostPlatform.isDarwin then "/tmp" else null,
+   # passthru.tests
+   nixosTests,
+-  nixVersions,
+-  lixPackageSets,
    nixos-rebuild-ng,
  }:
  let
--  executable = if withNgSuffix then "nixos-rebuild-ng" else "nixos-rebuild";
-+  executable = "nixos-rebuild";
- in
- python3Packages.buildPythonApplication rec {
-   pname = "nixos-rebuild-ng";
-@@ -57,9 +56,6 @@ python3Packages.buildPythonApplication rec {
-       --subst-var-by executable ${executable} \
-       --subst-var-by withReexec ${lib.boolToString withReexec} \
-       --subst-var-by withShellFiles ${lib.boolToString withShellFiles}
--
--    substituteInPlace pyproject.toml \
--      --replace-fail nixos-rebuild ${executable}
-   '';
- 
-   postInstall = lib.optionalString withShellFiles ''
-@@ -105,7 +101,6 @@ python3Packages.buildPythonApplication rec {
-       tests = {
+@@ -102,22 +100,6 @@ python3Packages.buildPythonApplication rec {
          with_reexec = nixos-rebuild-ng.override {
            withReexec = true;
--          withNgSuffix = false;
          };
-         with_nix_latest = nixos-rebuild-ng.override {
-           nix = nixVersions.latest;
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix b/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix
-index 1a614e8d8655..3408d95d2cdf 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/tests/repl.nix
-@@ -37,7 +37,7 @@ runCommand "test-nixos-rebuild-repl"
-     nativeBuildInputs = [
-       expect
-       nix
--      (nixos-rebuild-ng.override { withNgSuffix = false; })
-+      nixos-rebuild-ng
-     ];
+-        with_nix_latest = nixos-rebuild-ng.override {
+-          nix = nixVersions.latest;
+-        };
+-        with_nix_stable = nixos-rebuild-ng.override {
+-          nix = nixVersions.stable;
+-        };
+-        with_nix_2_28 = nixos-rebuild-ng.override {
+-          # oldest supported version in nixpkgs
+-          nix = nixVersions.nix_2_28;
+-        };
+-        with_lix_latest = nixos-rebuild-ng.override {
+-          nix = lixPackageSets.latest.lix;
+-        };
+-        with_lix_stable = nixos-rebuild-ng.override {
+-          nix = lixPackageSets.stable.lix;
+-        };
  
-     nixpkgs = if builtins.pathExists (path + "/.git") then lib.cleanSource path else path;
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c6db26d29989..2741ca060094 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1165,6 +1165,7 @@ mapAliases {
-     else
-       nixfmt;
-   nixForLinking = throw "nixForLinking has been removed, use `nixVersions.nixComponents_<version>` instead"; # Added 2025-08-14
-+  nixos-rebuild = nixos-rebuild-ng; # Added 2025-12-02
-   nixosTest = throw "'nixosTest' has been renamed to/replaced by 'testers.nixosTest'"; # Converted to throw 2025-10-27
-   nixStable = throw "'nixStable' has been renamed to/replaced by 'nixVersions.stable'"; # Converted to throw 2025-10-27
-   nm-tray = throw "'nm-tray' has been removed, as it only works with Plasma 5"; # Added 2025-08-30
+         inherit (nixosTests)
+           # FIXME: this test is disabled since it times out in @ofborg
