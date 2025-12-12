@@ -1,42 +1,57 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] epson-escpr2: 1.2.35 -> 1.2.36
-Date: Fri, 12 Dec 2025 22:23:35 +0000
-Message-ID: <470269.patch.300b5efcc8d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] kopia: 0.22.0 -> 0.22.2
+Date: Fri, 12 Dec 2025 22:23:36 +0000
+Message-ID: <470269.patch.d73ae206625e@nixpkgs.nixlore.dev>
 In-Reply-To: <470269@nixpkgs.nixlore.dev>
 References: <470269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/300b5efcc8d69a62207f44be447252050b9497e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/d73ae206625e58d35e6f5a2816581b3c9a0c7b1f
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1919f1b66335fb5846b4d2175f014ab49c23c2bd)
+https://github.com/kopia/kopia/releases/tag/v0.22.2
+(cherry picked from commit a01032ad99a0fe5f64936b2fa9842d473a2f33ee)
 ---
- pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ko/kopia/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 984c6633b04f..8523d3aff4d1 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -8,15 +8,15 @@
+diff --git a/pkgs/by-name/ko/kopia/package.nix b/pkgs/by-name/ko/kopia/package.nix
+index db70904a2390..89e297077923 100644
+--- a/pkgs/by-name/ko/kopia/package.nix
++++ b/pkgs/by-name/ko/kopia/package.nix
+@@ -11,16 +11,16 @@
  
- stdenv.mkDerivation {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.35";
-+  version = "1.2.36";
+ buildGoModule rec {
+   pname = "kopia";
+-  version = "0.22.0";
++  version = "0.22.2";
  
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
- 
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/17/28/09/4e8dc40219d4b52e414b608de92552af4fd46eca/epson-inkjet-printer-escpr2-1.2.35-1.tar.gz";
--    hash = "sha256-aYEuEION/C32/SnngreX/nqK/6Yzkuxf0k0HpferTYM=";
-+    url = "https://download-center.epson.com/f/module/bb48b7e6-662f-4152-a86f-c1a78fc74b1f/epson-inkjet-printer-escpr2-1.2.36-1.tar.gz";
-+    hash = "sha256-0R4dFhT1XhjXMOeRxCbTIT1K83bkwiAhpu/W10DSlxM=";
+   src = fetchFromGitHub {
+     owner = "kopia";
+     repo = "kopia";
+     tag = "v${version}";
+-    hash = "sha256-5ItNevLcZhAsYgxdJd2u62z9NkKyYUojWcRQgk/NTmU=";
++    hash = "sha256-UtyOMXX6Q0fhlnSMmI5d+0BHGvoWkPZbcm9B6vWG05Y=";
    };
  
-   buildInputs = [ cups ];
+-  vendorHash = "sha256-/s5qkhLdFuv2lTdtbZEQqL83C6Pan9K3nwvC8yMbj8o=";
++  vendorHash = "sha256-zjUkVU9I+Dp21QcOZPT30Ki570vQJPyK4UYSy8PEiZI=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -31,6 +31,12 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  postPatch = ''
++    substituteInPlace internal/mount/mount_posix_webdav_helper_linux.go \
++      --replace-fail "/usr/bin/mount" "mount" \
++      --replace-fail "/usr/bin/umount" "umount"
++  '';
++
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd kopia \
+       --bash <($out/bin/kopia --completion-script-bash) \
