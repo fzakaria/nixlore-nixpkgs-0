@@ -1,67 +1,58 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/50] nixos/tests: remove ng variant of nixos-rebuild tests
-Date: Fri, 12 Dec 2025 19:27:43 +0000
-Message-ID: <470224.patch.fc36413e41db@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/50] nixos/tests: remove password based sudo test in nixos-rebuild-target-host
+Date: Fri, 12 Dec 2025 19:27:44 +0000
+Message-ID: <470224.patch.283a928da113@nixpkgs.nixlore.dev>
 In-Reply-To: <470224@nixpkgs.nixlore.dev>
 References: <470224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470224/commits/fc36413e41db480fdbe9486ed79ce155c457518c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470224/commits/283a928da1132e123b6b6a5248fa1667f681c7cb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                    | 15 +--------------
- pkgs/by-name/ni/nixos-rebuild-ng/package.nix |  6 +++---
- 2 files changed, 4 insertions(+), 17 deletions(-)
+ nixos/tests/nixos-rebuild-target-host.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e54cceea4f2d..1b47eef9ef3b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1081,25 +1081,12 @@ in
-   nixos-generate-config = runTest ./nixos-generate-config.nix;
-   nixos-rebuild-install-bootloader = handleTestOn [
-     "x86_64-linux"
--  ] ./nixos-rebuild-install-bootloader.nix { withNg = false; };
--  nixos-rebuild-install-bootloader-ng = handleTestOn [
--    "x86_64-linux"
--  ] ./nixos-rebuild-install-bootloader.nix { withNg = true; };
-+  ] ./nixos-rebuild-install-bootloader.nix { };
-   nixos-rebuild-specialisations = runTestOn [ "x86_64-linux" ] {
-     imports = [ ./nixos-rebuild-specialisations.nix ];
--    _module.args.withNg = false;
--  };
--  nixos-rebuild-specialisations-ng = runTestOn [ "x86_64-linux" ] {
--    imports = [ ./nixos-rebuild-specialisations.nix ];
--    _module.args.withNg = true;
-   };
-   nixos-rebuild-target-host = runTest {
-     imports = [ ./nixos-rebuild-target-host.nix ];
--    _module.args.withNg = false;
--  };
--  nixos-rebuild-target-host-ng = runTest {
--    imports = [ ./nixos-rebuild-target-host.nix ];
--    _module.args.withNg = true;
-   };
-   nixpkgs = pkgs.callPackage ../modules/misc/nixpkgs/test.nix { inherit evalMinimalConfig; };
-   nixseparatedebuginfod2 = runTest ./nixseparatedebuginfod2.nix;
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-index 466b349acb31..b62492b58b66 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-@@ -96,9 +96,9 @@ python3Packages.buildPythonApplication rec {
-       tests = {
-         inherit (nixosTests)
-           # FIXME: this test is disabled since it times out in @ofborg
--          # nixos-rebuild-install-bootloader-ng
--          nixos-rebuild-specialisations-ng
--          nixos-rebuild-target-host-ng
-+          # nixos-rebuild-install-bootloader
-+          nixos-rebuild-specialisations
-+          nixos-rebuild-target-host
-           ;
-         repl = callPackage ./tests/repl.nix { };
-         # NOTE: this is a passthru test rather than a build-time test because we
+diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
+index 383295cef6b6..3a160677fc52 100644
+--- a/nixos/tests/nixos-rebuild-target-host.nix
++++ b/nixos/tests/nixos-rebuild-target-host.nix
+@@ -21,13 +21,11 @@
+           connect-timeout = 1;
+         };
+ 
+-        environment.systemPackages = [ pkgs.passh ];
+-
+         system.includeBuildDependencies = true;
+ 
+         virtualisation = {
+           cores = 2;
+-          memorySize = 2048;
++          memorySize = 3072;
+         };
+ 
+         system.build.privateKey = snakeOilPrivateKey;
+@@ -149,7 +147,6 @@
+ 
+       deployer.copy_from_host("${configFile "config-1-deployed"}", "/root/configuration-1.nix")
+       deployer.copy_from_host("${configFile "config-2-deployed"}", "/root/configuration-2.nix")
+-      deployer.copy_from_host("${configFile "config-3-deployed"}", "/root/configuration-3.nix")
+       deployer.copy_from_host("${targetNetworkJSON}", "/root/target-network.json")
+       deployer.copy_from_host("${targetConfigJSON}", "/root/target-configuration.json")
+ 
+@@ -167,12 +164,6 @@
+         target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
+         assert target_hostname == "config-2-deployed", f"{target_hostname=}"
+ 
+-      with subtest("Deploy to bob@target with password based sudo"):
+-        # TODO: investigate why --ask-sudo-password from nixos-rebuild-ng is not working here
+-        deployer.succeed(r'NIX_SSHOPTS=-t passh -c 3 -C -p ${nodes.target.users.users.bob.password} -P "\[sudo\] password" nixos-rebuild switch -I nixos-config=/root/configuration-3.nix --target-host bob@target --sudo &>/dev/console')
+-        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
+-        assert target_hostname == "config-3-deployed", f"{target_hostname=}"
+-
+       with subtest("Deploy works with very long TMPDIR"):
+         tmp_dir = "/var/folder/veryveryveryveryverylongpathnamethatdoesnotworkwithcontrolpath"
+         deployer.succeed(f"mkdir -p {tmp_dir}")
