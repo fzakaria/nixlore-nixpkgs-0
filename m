@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] libreoffice: avoid qt&kde dev dependencies when build with kdeIntegration
-Date: Fri, 12 Dec 2025 21:21:07 +0000
-Message-ID: <469780.merged.1765574467@nixpkgs.nixlore.dev>
-In-Reply-To: <469780@nixpkgs.nixlore.dev>
-References: <469780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.117 -> 0.0.119
+Date: Fri, 12 Dec 2025 21:22:52 +0000
+Message-ID: <469569.c3648184458@nixpkgs.nixlore.dev>
+In-Reply-To: <469569@nixpkgs.nixlore.dev>
+References: <469569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469569#issuecomment-3648184458
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1de204a56d896271f8f2dac28eae89e4e7a57ba5.
+bumped manually and works fine, however vencord has a few bugs. Is updaterScript for vencord broken? I can't see any PR to bump ver https://github.com/Vendicated/Vencord/commit/dd9a14a4ad61544a5152f2cac0a4bc9050094c61
