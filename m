@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "adeci" <adeci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.2.13 -> 5.2.14
-Date: Fri, 12 Dec 2025 11:13:26 +0000
-Message-ID: <470107.c3646050539@nixpkgs.nixlore.dev>
-In-Reply-To: <470107@nixpkgs.nixlore.dev>
-References: <470107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.0.65 -> 2.0.67
+Date: Fri, 12 Dec 2025 11:18:14 +0000
+Message-ID: <470114.c3646066303@nixpkgs.nixlore.dev>
+In-Reply-To: <470114@nixpkgs.nixlore.dev>
+References: <470114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470107#issuecomment-3646050539
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470114#issuecomment-3646066303
+X-GitHub-Login: adeci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 470107`
-Commit: [`9af7a8f3c33f3c70ecb15c6bdf93a7de121b5e63`](https://github.com/NixOS/nixpkgs/commit/9af7a8f3c33f3c70ecb15c6bdf93a7de121b5e63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9af7a8f3c33f3c70ecb15c6bdf93a7de121b5e63..pull/470107/head))
-Merge: [`ceaca947e1564e0d6478b57d93ade482ee97421a`](https://github.com/NixOS/nixpkgs/commit/ceaca947e1564e0d6478b57d93ade482ee97421a)
+Command: `nixpkgs-review pr 470114`
+Commit: [`b9784a369e847226d9c9347c61ae7b1876a508ec`](https://github.com/NixOS/nixpkgs/commit/b9784a369e847226d9c9347c61ae7b1876a508ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9784a369e847226d9c9347c61ae7b1876a508ec..pull/470114/head))
+Merge: [`ed171bd8d055de2a5811f821daccf2e0ff406d1c`](https://github.com/NixOS/nixpkgs/commit/ed171bd8d055de2a5811f821daccf2e0ff406d1c)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/20162970583
+Logs: https://github.com/adeci/nixpkgs-review-gha/actions/runs/20164905461
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- krita
-- krita-plugin-gmic
+- claude-code
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- krita
-- krita-plugin-gmic
+- claude-code
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-code
 
 ---
 ### `aarch64-darwin`
