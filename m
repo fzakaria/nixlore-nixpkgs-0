@@ -1,20 +1,30 @@
-From: "loucass003" <loucass003@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slimevr: 0.17.0 -> 18.1.0
-Date: Fri, 12 Dec 2025 19:22:11 +0000
-Message-ID: <470100.c3647837449@nixpkgs.nixlore.dev>
-In-Reply-To: <470100@nixpkgs.nixlore.dev>
-References: <470100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convertwithmoss: init at 20.3.0
+Date: Fri, 12 Dec 2025 19:23:27 +0000
+Message-ID: <470158.rc2615332038@nixpkgs.nixlore.dev>
+In-Reply-To: <470158.patch.7dfe637dbbef@nixpkgs.nixlore.dev>
+References: <470158@nixpkgs.nixlore.dev> <470158.patch.7dfe637dbbef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470100#issuecomment-3647837449
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470158#discussion_r2615332038
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-> > https://discourse.nixos.org/t/prs-ready-for-review/3032/6154
-> 
-> I didn't realize you claimed that the package has been abandoned. I'm the one who originally made the package, and I've always actively maintained it. @ImUrX has as well. You would have seen that if you looked for any recent PRs, so I'm really not sure why you claimed that. The `18.0.0/18.1.0` update has only just been released as well.
+> diff --git a/pkgs/by-name/co/convertwithmoss/package.nix b/pkgs/by-name/co/convertwithmoss/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  glib,
+> +  gtk3,
+> +  libxxf86vm,
+> +  libxtst,
+> +  libGL,
+> +  nix-update-script,
+> +}:
+> +maven.buildMavenPackage rec {
 
-Sorry its just that from my end the package had been stuck on 0.16.3 for quite a while. And i thought uriel was the main maintainer. i didnt want to upset you with that. To me it just looked like there was no activity anymore
+```suggestion
+maven.buildMavenPackage (finalAttrs: {
+```
+Should be preferred nowadays, see #315337
