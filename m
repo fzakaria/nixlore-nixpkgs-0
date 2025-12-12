@@ -1,180 +1,477 @@
 From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kieran.meinhardt@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/nspawn-container: run-nspawn as cli application
-Date: Fri, 12 Dec 2025 21:20:53 +0000
-Message-ID: <470248.patch.1e3c78f75d1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/virtualisation: factor out common networking options between qemu-vm and nspawn-container
+Date: Fri, 12 Dec 2025 21:20:54 +0000
+Message-ID: <470248.patch.f4baee30bba4@nixpkgs.nixlore.dev>
 In-Reply-To: <470248@nixpkgs.nixlore.dev>
 References: <470248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248/commits/1e3c78f75d1cba608d2a57c95859f8f5924f8c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248/commits/f4baee30bba470d7834e1ba29840f23263d2287d
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nspawn-container/default.nix              | 42 +++++------------
- .../nspawn-container/run-nspawn/package.nix   |  8 +++-
- .../run-nspawn/src/pyproject.toml             |  5 +-
- .../run-nspawn/src/run_nspawn/__init__.py     | 46 ++++++++++++++++++-
- 4 files changed, 66 insertions(+), 35 deletions(-)
+ .../guest-networking-options.nix              | 138 ++++++++++++++++++
+ .../nspawn-container/default.nix              | 126 +---------------
+ nixos/modules/virtualisation/qemu-vm.nix      | 128 +---------------
+ 3 files changed, 141 insertions(+), 251 deletions(-)
+ create mode 100644 nixos/modules/virtualisation/guest-networking-options.nix
 
+diff --git a/nixos/modules/virtualisation/guest-networking-options.nix b/nixos/modules/virtualisation/guest-networking-options.nix
+new file mode 100644
+index 000000000000..fb450cfa09ba
+--- /dev/null
++++ b/nixos/modules/virtualisation/guest-networking-options.nix
+@@ -0,0 +1,138 @@
++# This module defines networking options for virtual machines and containers.
++# It is intended to be used with systemd-nspawn containers and QEMU virtual machines.
++{ config, lib, ... }:
++let
++  inherit (lib) types;
++
++  interfaceType = types.submodule (
++    { name, ... }:
++    {
++      options = {
++        name = lib.mkOption {
++          type = types.str;
++          default = name;
++          description = ''
++            Interface name
++          '';
++        };
++
++        vlan = lib.mkOption {
++          type = types.ints.unsigned;
++          description = ''
++            VLAN to which the network interface is connected.
++          '';
++        };
++
++        assignIP = lib.mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Automatically assign an IP address to the network interface using the same scheme as
++            virtualisation.vlans.
++          '';
++        };
++      };
++    }
++  );
++
++  cfg = config.virtualisation;
++
++  # Convert legacy VLANs to named interfaces.
++  vlansNumbered = lib.listToAttrs (
++    lib.forEach (lib.zipLists cfg.vlans (lib.range 1 255)) (
++      v:
++      let
++        name = "eth${toString v.snd}";
++      in
++      lib.nameValuePair name {
++        inherit name;
++        vlan = v.fst;
++        assignIP = true;
++      }
++    )
++  );
++in
++{
++  options = {
++    networking.primaryIPAddress = lib.mkOption {
++      type = types.str;
++      default = "";
++      internal = true;
++      description = "Primary IP address used in /etc/hosts.";
++    };
++
++    networking.primaryIPv6Address = lib.mkOption {
++      type = types.str;
++      default = "";
++      internal = true;
++      description = "Primary IPv6 address used in /etc/hosts.";
++    };
++
++    virtualisation.vlans = lib.mkOption {
++      type = types.listOf types.ints.unsigned;
++      default = if cfg.interfaces == { } then [ 1 ] else [ ];
++      defaultText = lib.literalExpression ''if cfg.interfaces == {} then [ 1 ] else [ ]'';
++      example = [
++        1
++        2
++      ];
++      description = ''
++        Virtual networks to which the container or VM is connected. Each number «N» in
++        this list causes the container to have a virtual Ethernet interface
++        attached to a separate virtual network on which it will be assigned IP
++        address `192.168.«N».«M»`, where «M» is the index of this container in
++        the list of containers.
++      '';
++    };
++
++    virtualisation.interfaces = lib.mkOption {
++      default = { };
++      example = {
++        enp1s0.vlan = 1;
++      };
++      description = ''
++        Extra network interfaces to add to the container or VM in addition to the ones
++        created by {option}`virtualisation.vlans`.
++      '';
++      type = types.attrsOf interfaceType;
++    };
++
++    virtualisation.allInterfaces = lib.mkOption {
++      type = types.attrsOf interfaceType;
++      readOnly = true;
++      description = ''
++        All network interfaces for the container or VM. Combines
++        {option}`virtualisation.vlans` and {option}`virtualisation.interfaces`.
++      '';
++      default = vlansNumbered // cfg.interfaces;
++    };
++  };
++  config = {
++    assertions = [
++      (
++        let
++          conflictingKeys = lib.intersectAttrs vlansNumbered cfg.interfaces;
++        in
++        {
++          assertion = conflictingKeys == { };
++          message = ''
++            `virtualisation.vlans` and `virtualisation.interfaces` have conflicting keys: ${lib.concatStringsSep "," (lib.attrNames conflictingKeys)}
++          '';
++        }
++      )
++      (
++        let
++          allInterfaceNames =
++            (lib.mapAttrsToList (k: i: i.name) vlansNumbered)
++            ++ (lib.mapAttrsToList (k: i: i.name) cfg.interfaces);
++        in
++        {
++          assertion = lib.allUnique allInterfaceNames;
++          message = ''
++            `virtualisation.vlans` and `virtualisation.interfaces` have conflicting interface names: ${lib.concatStringsSep "," allInterfaceNames}
++          '';
++        }
++      )
++    ];
++  };
++}
 diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
-index f7f7016289e0..c3dc37f1f269 100644
+index c3dc37f1f269..c3ab6f1e4873 100644
 --- a/nixos/modules/virtualisation/nspawn-container/default.nix
 +++ b/nixos/modules/virtualisation/nspawn-container/default.nix
-@@ -220,37 +220,17 @@ in
- 
-     system.build.nspawn =
-       let
--        toPythonStr =
--          s:
--          assert builtins.typeOf s == "string";
--          # Hack: JSON strings are (AFAIK) valid Python expressions that
--          # represent the exact same string.
--          builtins.toJSON s;
+@@ -19,106 +19,11 @@
+ let
+   inherit (lib) types;
+   cfg = config.virtualisation;
 -
--        toPythonExpression = data: /* python */ "json.loads(${toPythonStr (builtins.toJSON data)})";
-+        run-nspawn = pkgs.callPackage ./run-nspawn { };
-+        commandLineOptions = lib.cli.toCommandLineShellGNU { } {
-+          container-name = config.system.name;
-+          root-dir = cfg.rootDir;
-+          interfaces-json = builtins.toJSON (lib.attrValues cfg.allInterfaces);
-+          init = "${config.system.build.toplevel}/init";
-+          cmdline-json = builtins.toJSON cfg.cmdline;
-+        };
-       in
--      pkgs.writers.writePython3Bin "run-${config.system.name}-nspawn"
--        {
--          libraries = ps: [
--            (pkgs.callPackage ./run-nspawn { python3Packages = ps; })
--          ];
--        }
--        ''
--          import json
--          import os
--          import sys
--          from pathlib import Path
+-  interfaceType = types.submodule (
+-    { name, ... }:
+-    {
+-      options = {
+-        name = lib.mkOption {
+-          type = types.str;
+-          default = name;
+-          description = ''
+-            Interface name
+-          '';
+-        };
 -
--          import run_nspawn
+-        vlan = lib.mkOption {
+-          type = types.ints.unsigned;
+-          description = ''
+-            VLAN to which the network interface is connected.
+-          '';
+-        };
 -
--          run_nspawn.run(
--            container_name=${toPythonStr config.system.name},  # noqa
--            root_dir_str=Path(os.environ.get("RUN_NSPAWN_ROOT_DIR", ${toPythonStr cfg.rootDir})),  # noqa
--            interfaces=${toPythonExpression (lib.attrValues cfg.allInterfaces)},  # noqa
--            nspawn_options=${toPythonExpression config.virtualisation.systemd-nspawn.options} + sys.argv[1:],  # noqa
--            init=${toPythonStr "${config.system.build.toplevel}/init"},  # noqa
--            cmdline=${toPythonExpression cfg.cmdline},  # noqa
--          )
--        '';
-+      pkgs.writers.writeDashBin "run-${config.system.name}-nspawn" ''
-+        exec ${lib.getExe run-nspawn} ${commandLineOptions} ${lib.escapeShellArgs config.virtualisation.systemd-nspawn.options} "$@"
-+      '';
-   };
- }
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/package.nix b/nixos/modules/virtualisation/nspawn-container/run-nspawn/package.nix
-index 08b07c6b8cfa..4f7a0e68748b 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/package.nix
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/package.nix
-@@ -1,5 +1,5 @@
+-        assignIP = lib.mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = ''
+-            Automatically assign an IP address to the network interface using the same scheme as
+-            virtualisation.vlans.
+-          '';
+-        };
+-      };
+-    }
+-  );
+-
+-  # Convert legacy VLANs to named interfaces.
+-  vlansNumbered = lib.listToAttrs (
+-    lib.forEach (lib.zipLists cfg.vlans (lib.range 1 255)) (
+-      v:
+-      let
+-        name = "eth${toString v.snd}";
+-      in
+-      lib.nameValuePair name {
+-        inherit name;
+-        vlan = v.fst;
+-        assignIP = true;
+-      }
+-    )
+-  );
+ in
  {
--  buildPythonPackage,
-+  buildPythonApplication,
-   e2fsprogs,
-   iproute2,
-   lib,
-@@ -9,7 +9,7 @@
-   systemd,
- }:
+-  options = {
+-    networking.primaryIPAddress = lib.mkOption {
+-      type = types.str;
+-      default = "";
+-      internal = true;
+-      description = "Primary IP address used in /etc/hosts.";
+-    };
++  imports = [ ../guest-networking-options.nix ];
  
--buildPythonPackage {
-+buildPythonApplication {
-   pname = "run-nspawn";
-   version = "1.0";
-   pyproject = true;
-@@ -47,4 +47,8 @@ buildPythonPackage {
-     echo -e "\x1b[32m## run ruff format\x1b[0m"
-     ruff format --check --diff .
-   '';
-+
-+  meta = {
-+    mainProgram = "run-nspawn";
-+  };
- }
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/pyproject.toml b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/pyproject.toml
-index e67bb76c3c24..6fb4fe4336dc 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/pyproject.toml
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/pyproject.toml
-@@ -4,7 +4,10 @@ build-backend = "setuptools.build_meta"
- 
- [project]
- name = "run-nspawn"
--version = "0.0.0"
-+version = "1.0"
-+
-+[project.scripts]
-+run-nspawn = "run_nspawn:main"
- 
- [tool.setuptools.packages]
- find = {}
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-index 333bd5634366..99f50038fd7c 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-@@ -11,7 +11,6 @@ from pathlib import Path
- 
- logger = logging.getLogger()
- 
+-    networking.primaryIPv6Address = lib.mkOption {
+-      type = types.str;
+-      default = "";
+-      internal = true;
+-      description = "Primary IPv6 address used in /etc/hosts.";
+-    };
 -
- # Install a SIGTERM handler so all our context managers get a chance to
- # clean up.
- signal.signal(signal.SIGTERM, lambda _signum, _frame: sys.exit(0))
-@@ -204,3 +203,48 @@ def run(
-             )
+-    virtualisation.vlans = lib.mkOption {
+-      type = types.listOf types.ints.unsigned;
+-      default = if cfg.interfaces == { } then [ 1 ] else [ ];
+-      defaultText = lib.literalExpression ''if cfg.interfaces == {} then [ 1 ] else [ ]'';
+-      example = [
+-        1
+-        2
+-      ];
+-      description = ''
+-        Virtual networks to which the container is connected. Each number «N» in
+-        this list causes the container to have a virtual Ethernet interface
+-        attached to a separate virtual network on which it will be assigned IP
+-        address `192.168.«N».«M»`, where «M» is the index of this container in
+-        the list of containers.
+-      '';
+-    };
+-
+-    virtualisation.interfaces = lib.mkOption {
+-      default = { };
+-      example = {
+-        enp1s0.vlan = 1;
+-      };
+-      description = ''
+-        Network interfaces to add to the container.
+-      '';
+-      type = types.attrsOf interfaceType;
+-    };
+-
+-    virtualisation.allInterfaces = lib.mkOption {
+-      type = types.attrsOf interfaceType;
+-      readOnly = true;
+-      description = ''
+-        All network interfaces for the container. Combines
+-        {option}`virtualisation.vlans` and {option}`virtualisation.interfaces`.
+-      '';
+-      default = vlansNumbered // cfg.interfaces;
+-    };
++  options = {
  
-         sys.exit(exit_code)
-+
-+
-+def main():
-+    import argparse
-+    import json
-+
-+    arg_parser = argparse.ArgumentParser()
-+    arg_parser.add_argument(
-+        "--container-name", required=True, help="Name of the container"
-+    )
-+    arg_parser.add_argument(
-+        "--root-dir",
-+        required=True,
-+        help="Path to container root directory (overridable with RUN_NSPAWN_ROOT_DIR)",
-+    )
-+    arg_parser.add_argument(
-+        "--interfaces-json",
-+        dest="interfaces",
-+        type=json.loads,
-+        required=True,
-+        help="JSON-encoded list of interfaces, each with 'name' and 'vlan' fields",
-+    )
-+    arg_parser.add_argument("--init", required=True, help="Path to init binary")
-+    arg_parser.add_argument(
-+        "--cmdline-json",
-+        dest="cmdline",
-+        type=json.loads,
-+        default=[],
-+        help="JSON-encoded list of command line arguments to pass to init",
-+    )
-+    # Parse only known args to allow for extra args to be passed to systemd-nspawn.
-+    args, nspawn_options = arg_parser.parse_known_args()
-+
-+    run(
-+        container_name=args.container_name,
-+        root_dir_str=os.getenv("RUN_NSPAWN_ROOT_DIR", default=args.root_dir),
-+        interfaces=args.interfaces,
-+        nspawn_options=nspawn_options,
-+        init=args.init,
-+        cmdline=args.cmdline,
-+    )
-+
-+
-+if __name__ == "__main__":
-+    main()
+     virtualisation.cmdline = lib.mkOption {
+       type = types.listOf types.str;
+@@ -163,33 +68,6 @@ in
+   };
+ 
+   config = {
+-    assertions = [
+-      (
+-        let
+-          conflictingKeys = lib.intersectAttrs vlansNumbered cfg.interfaces;
+-        in
+-        {
+-          assertion = conflictingKeys == { };
+-          message = ''
+-            `virtualisation.vlans` and `virtualisation.interfaces` have conflicting keys: ${lib.concatStringsSep "," (lib.attrNames conflictingKeys)}
+-          '';
+-        }
+-      )
+-      (
+-        let
+-          allInterfaceNames =
+-            (lib.mapAttrsToList (k: i: i.name) vlansNumbered)
+-            ++ (lib.mapAttrsToList (k: i: i.name) cfg.interfaces);
+-        in
+-        {
+-          assertion = lib.allUnique allInterfaceNames;
+-          message = ''
+-            `virtualisation.vlans` and `virtualisation.interfaces` have conflicting interface names: ${lib.concatStringsSep "," allInterfaceNames}
+-          '';
+-        }
+-      )
+-    ];
+-
+     boot.isNspawnContainer = true;
+ 
+     # Needed since nixpkgs 7fb2f407c01b017737eafc26b065d7f56434a992 removed the getty unit by default.
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index a83f825de444..762349a39753 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -360,58 +360,12 @@ let
+     copyChannel = false;
+     OVMF = cfg.efi.OVMF;
+   };
+-
+-  interfaceType = types.submodule (
+-    { name, ... }:
+-    {
+-      options = {
+-        name = mkOption {
+-          type = types.str;
+-          default = name;
+-          description = ''
+-            Interface name
+-          '';
+-        };
+-
+-        vlan = mkOption {
+-          type = types.ints.unsigned;
+-          description = ''
+-            VLAN to which the network interface is connected.
+-          '';
+-        };
+-
+-        assignIP = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = ''
+-            Automatically assign an IP address to the network interface using the same scheme as
+-            virtualisation.vlans.
+-          '';
+-        };
+-      };
+-    }
+-  );
+-
+-  # Convert legacy VLANs to named interfaces.
+-  vlansNumbered = lib.listToAttrs (
+-    lib.forEach (lib.zipLists cfg.vlans (lib.range 1 255)) (
+-      v:
+-      let
+-        name = "eth${toString v.snd}";
+-      in
+-      lib.nameValuePair name {
+-        inherit name;
+-        vlan = v.fst;
+-        assignIP = true;
+-      }
+-    )
+-  );
+-
+ in
+ {
+   imports = [
+     ../profiles/qemu-guest.nix
+     ./disk-size-option.nix
++    ./guest-networking-options.nix
+     (mkRenamedOptionModule
+       [
+         "virtualisation"
+@@ -726,48 +680,6 @@ in
+       '';
+     };
+ 
+-    virtualisation.vlans = mkOption {
+-      type = types.listOf types.ints.unsigned;
+-      default = if config.virtualisation.interfaces == { } then [ 1 ] else [ ];
+-      defaultText = lib.literalExpression ''if config.virtualisation.interfaces == {} then [ 1 ] else [ ]'';
+-      example = [
+-        1
+-        2
+-      ];
+-      description = ''
+-        Virtual networks to which the VM is connected.  Each
+-        number «N» in this list causes
+-        the VM to have a virtual Ethernet interface attached to a
+-        separate virtual network on which it will be assigned IP
+-        address
+-        `192.168.«N».«M»`,
+-        where «M» is the index of this VM
+-        in the list of VMs.
+-      '';
+-    };
+-
+-    virtualisation.interfaces = mkOption {
+-      default = { };
+-      example = {
+-        enp1s0.vlan = 1;
+-      };
+-      description = ''
+-        Extra network interfaces to add to the VM in addition to the ones
+-        created by {option}`virtualisation.vlans`.
+-      '';
+-      type = types.attrsOf interfaceType;
+-    };
+-
+-    virtualisation.allInterfaces = mkOption {
+-      type = types.attrsOf interfaceType;
+-      readOnly = true;
+-      description = ''
+-        All network interfaces for the VM. Combines
+-        {option}`virtualisation.vlans` and {option}`virtualisation.interfaces`.
+-      '';
+-      default = vlansNumbered // cfg.interfaces;
+-    };
+-
+     virtualisation.writableStore = mkOption {
+       type = types.bool;
+       default = cfg.mountHostNixStore;
+@@ -790,20 +702,6 @@ in
+       '';
+     };
+ 
+-    networking.primaryIPAddress = mkOption {
+-      type = types.str;
+-      default = "";
+-      internal = true;
+-      description = "Primary IP address used in /etc/hosts.";
+-    };
+-
+-    networking.primaryIPv6Address = mkOption {
+-      type = types.str;
+-      default = "";
+-      internal = true;
+-      description = "Primary IPv6 address used in /etc/hosts.";
+-    };
+-
+     virtualisation.host.pkgs = mkOption {
+       type = options.nixpkgs.pkgs.type;
+       default = pkgs;
+@@ -1286,30 +1184,6 @@ in
+         )
+       )
+       ++ [
+-        (
+-          let
+-            conflictingKeys = lib.intersectAttrs vlansNumbered cfg.interfaces;
+-          in
+-          {
+-            assertion = conflictingKeys == { };
+-            message = ''
+-              `virtualisation.vlans` and `virtualisation.interfaces` have conflicting keys: ${lib.concatStringsSep "," (lib.attrNames conflictingKeys)}
+-            '';
+-          }
+-        )
+-        (
+-          let
+-            allInterfaceNames =
+-              (lib.mapAttrsToList (k: i: i.name) vlansNumbered)
+-              ++ (lib.mapAttrsToList (k: i: i.name) cfg.interfaces);
+-          in
+-          {
+-            assertion = lib.allUnique allInterfaceNames;
+-            message = ''
+-              `virtualisation.vlans` and `virtualisation.interfaces` have conflicting interface names: ${lib.concatStringsSep "," allInterfaceNames}
+-            '';
+-          }
+-        )
+         {
+           assertion = pkgs.stdenv.hostPlatform.is32bit -> cfg.memorySize < 2047;
+           message = ''
