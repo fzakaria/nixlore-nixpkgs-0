@@ -1,40 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.lacuscore: 1.20.1 -> 1.21.0
-Date: Fri, 12 Dec 2025 09:34:01 +0000
-Message-ID: <470103.patch.063986282a32@nixpkgs.nixlore.dev>
-In-Reply-To: <470103@nixpkgs.nixlore.dev>
-References: <470103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.7.3851.58 -> 7.7.3851.61
+Date: Fri, 12 Dec 2025 09:36:50 +0000
+Message-ID: <470090.c3645691638@nixpkgs.nixlore.dev>
+In-Reply-To: <470090@nixpkgs.nixlore.dev>
+References: <470090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470103/commits/063986282a322ecea5a507c73a7b8b6ceadb7ce4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470090#issuecomment-3645691638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.21.0
----
- pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@max06 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
-index fc6087030270..94a79f5ed2a6 100644
---- a/pkgs/development/python-modules/lacuscore/default.nix
-+++ b/pkgs/development/python-modules/lacuscore/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "lacuscore";
--  version = "1.20.1";
-+  version = "1.21.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ail-project";
-     repo = "LacusCore";
-     tag = "v${version}";
--    hash = "sha256-L7hmqNymXkZD/NQk1OQ9H34aJcCa6W23gkQSjomv7Iw=";
-+    hash = "sha256-q/JVvhI1NZTuX8vRWi/Q9ANE8ZTaTFNfb94n0NpH+/0=";
-   };
- 
-   pythonRelaxDeps = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
