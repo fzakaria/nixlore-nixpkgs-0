@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
-Date: Fri, 12 Dec 2025 05:21:46 +0000
-Message-ID: <469996.rc2612963947@nixpkgs.nixlore.dev>
-In-Reply-To: <469996.patch.3a7deefec320@nixpkgs.nixlore.dev>
-References: <469996@nixpkgs.nixlore.dev> <469996.patch.3a7deefec320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.56.0 -> 1.57.0
+Date: Fri, 12 Dec 2025 05:22:04 +0000
+Message-ID: <469991.c3644962948@nixpkgs.nixlore.dev>
+In-Reply-To: <469991@nixpkgs.nixlore.dev>
+References: <469991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996#discussion_r2612963947
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469991#issuecomment-3644962948
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-> @@ -74,11 +75,23 @@ rustPlatform.buildRustPackage.override
-> [...]
-> +            --fish <(CARGO_COMPLETE=fish cargo) \
-> +            --zsh <(CARGO_COMPLETE=zsh cargo)
-> +        ''
-> +      else
-> +        ''
-> +          installShellCompletion --name cargo \
-> +            --bash src/tools/cargo/src/etc/cargo.bashcomp.sh \
-> +            --fish ${pkgsBuildBuild.cargo}/share/fish/vendor_completions.d/*.fish \
+It now works with chromium.
 
-so cross-cargo will be built twice just for the sake of completions?
+Seems that playwright wants chrome to be in `chrome-linux64` and not `chrome-linux`, was a bit confused about where to change this path, but I figured it out.
