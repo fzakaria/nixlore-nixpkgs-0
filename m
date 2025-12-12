@@ -1,57 +1,146 @@
-From: "spacedentist" <spacedentist@users.noreply.github.com>
+From: "Sven Over" <sven@svenover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noctalia-shell: init at 3.7.5
-Date: Fri, 12 Dec 2025 07:43:30 +0000
-Message-ID: <470084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noctalia-shell: init at 3.7.5
+Date: Fri, 12 Dec 2025 07:43:31 +0000
+Message-ID: <470084.patch.91aa5543661e@nixpkgs.nixlore.dev>
+In-Reply-To: <470084@nixpkgs.nixlore.dev>
+References: <470084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084/commits/91aa5543661e73725810043322cdef7544b15a0d
 X-GitHub-Login: spacedentist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new package "noctalia-shell"
-
-> "A sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/no/noctalia-shell/package.nix | 121 +++++++++++++++++++++
+ 1 file changed, 121 insertions(+)
+ create mode 100644 pkgs/by-name/no/noctalia-shell/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470084
-base-commit: f129cf8b939a206ceb82d39d41aa9e2bc6f3a1a3
+diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
+new file mode 100644
+index 000000000000..5fa2706a6bcb
+--- /dev/null
++++ b/pkgs/by-name/no/noctalia-shell/package.nix
+@@ -0,0 +1,121 @@
++{
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  stdenvNoCC,
++
++  # build
++  qt6,
++  quickshell,
++
++  # runtime deps
++  brightnessctl,
++  cava,
++  cliphist,
++  ddcutil,
++  matugen,
++  wlsunset,
++  wl-clipboard,
++  imagemagick,
++  wget,
++  gpu-screen-recorder,
++
++  # calendar support
++  python3,
++  evolution-data-server,
++  libical,
++  glib,
++  libsoup_3,
++  json-glib,
++  gobject-introspection,
++
++  brightnessctlSupport ? true,
++  cavaSupport ? true,
++  cliphistSupport ? true,
++  ddcutilSupport ? true,
++  matugenSupport ? true,
++  wlsunsetSupport ? true,
++  wl-clipboardSupport ? true,
++  imagemagickSupport ? true,
++  gpuScreenRecorderSupport ? stdenvNoCC.hostPlatform.system == "x86_64-linux",
++  calendarSupport ? false,
++}:
++let
++  runtimeDeps = [
++    wget
++  ]
++  ++ lib.optional brightnessctlSupport brightnessctl
++  ++ lib.optional cavaSupport cava
++  ++ lib.optional cliphistSupport cliphist
++  ++ lib.optional ddcutilSupport ddcutil
++  ++ lib.optional matugenSupport matugen
++  ++ lib.optional wlsunsetSupport wlsunset
++  ++ lib.optional wl-clipboardSupport wl-clipboard
++  ++ lib.optional imagemagickSupport imagemagick
++  ++ lib.optional gpuScreenRecorderSupport gpu-screen-recorder
++  ++ lib.optional calendarSupport (python3.withPackages (pp: [ pp.pygobject3 ]));
++
++  giTypelibPath = lib.makeSearchPath "lib/girepository-1.0" [
++    evolution-data-server
++    libical
++    glib.out
++    libsoup_3
++    json-glib
++    gobject-introspection
++  ];
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "noctalia-shell";
++  version = "3.7.5";
++
++  src = fetchFromGitHub {
++    owner = "noctalia-dev";
++    repo = "noctalia-shell";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TBrsYS+n+8AsXRAP4wA3JNOdT604QmPo8yeSTT/p61I=";
++  };
++
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtmultimedia
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/noctalia-shell $out/bin
++    ln -s ${quickshell}/bin/qs $out/bin/noctalia-shell
++
++    cp -R \
++      Assets Bin Commons CREDITS.md Helpers Modules Services Shaders Widgets shell.qml \
++      $out/share/noctalia-shell
++
++    rm -R $out/share/noctalia-shell/Assets/Screenshots
++    rm -R $out/share/noctalia-shell/Bin/dev
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    qtWrapperArgs+=(
++      --prefix PATH : ${lib.makeBinPath runtimeDeps}
++      --add-flags "-p $out/share/noctalia-shell"
++      ${lib.optionalString calendarSupport "--prefix GI_TYPELIB_PATH : ${giTypelibPath}"}
++    )
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell";
++    homepage = "https://github.com/noctalia-dev/noctalia-shell";
++    license = lib.licenses.mit;
++    mainProgram = "noctalia-shell";
++    maintainers = with lib.maintainers; [ spacedentist ];
++    platforms = quickshell.meta.platforms;
++  };
++})
