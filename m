@@ -1,27 +1,20 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "gale-explores" <gale-explores@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: init at 3.7.5
-Date: Fri, 12 Dec 2025 19:55:17 +0000
-Message-ID: <470084.rc2615407802@nixpkgs.nixlore.dev>
-In-Reply-To: <470084.patch.91aa5543661e@nixpkgs.nixlore.dev>
-References: <470084@nixpkgs.nixlore.dev> <470084.patch.91aa5543661e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slimevr: 0.17.0 -> 18.1.0
+Date: Fri, 12 Dec 2025 19:58:37 +0000
+Message-ID: <470100.c3647950634@nixpkgs.nixlore.dev>
+In-Reply-To: <470100@nixpkgs.nixlore.dev>
+References: <470100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084#discussion_r2615407802
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470100#issuecomment-3647950634
+X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +      noctalia-shell-${version}/Commons \
-> +      noctalia-shell-${version}/CREDITS.md \
-> +      noctalia-shell-${version}/Helpers \
-> +      noctalia-shell-${version}/Modules \
-> +      noctalia-shell-${version}/Services \
-> +      noctalia-shell-${version}/Shaders \
-> +      noctalia-shell-${version}/Widgets \
-> +      noctalia-shell-${version}/shell.qml
+> Stupid question. But we could make our release pipelines trigger the update in here? i like the ideas of the release to be out as soon as we release them. But maybe it is not good practice for nixpkgs? How long does the bot usually take to make a pr?
 
-Do all of these need to be included? I think we should exclude everything that isn't strictly necessary (or even better, extract to temporary dir and only copy over needed things).
+Packages get added to the queue based on stuff like new releases on GitHub or Repology so in a way your release pipeline does trigger the update; it just has to make it through the queue. I don't know the stats, but I think that only usually takes a few days at most. The problem is when running the update script fails. It isn't uncommon for stuff like a web request to time out due to throttling. You can see the logs for `slimevr` update attempts here: https://nixpkgs-update-logs.nix-community.org/slimevr/
+
+You could have your pipelines auto create a PR using the update script here, but it will have to get reviewed and have a committer merge it.
+Note that it also takes a few days for a package update to make it from the `master` branch once merged to `nixpkgs-unstable`. A backporting PR is also needed if you want to keep the stable branch up to date. The backporting PR can be auto-created with the `backport-release-*` GitHub tags and self-merged with the merge bot.
