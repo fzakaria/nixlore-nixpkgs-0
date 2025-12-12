@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: prepare_slab_obj_exts_hook, bio-200: Failed to create slab extension vector!
-Date: Fri, 12 Dec 2025 23:23:22 +0000
-Message-ID: <470228.c3648489430@nixpkgs.nixlore.dev>
-In-Reply-To: <470228@nixpkgs.nixlore.dev>
-References: <470228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: init at 0.7.7
+Date: Fri, 12 Dec 2025 23:37:08 +0000
+Message-ID: <470188.r3573919259@nixpkgs.nixlore.dev>
+In-Reply-To: <470188@nixpkgs.nixlore.dev>
+References: <470188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470228#issuecomment-3648489430
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470188#pullrequestreview-3573919259
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're going to need a lot more information. When does this happen? At build time? At runtime? What steps did you take before this? Which exact kernel are you using? Any custom kernel modules?
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
