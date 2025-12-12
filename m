@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.10.8 -> 1.11.1
-Date: Fri, 12 Dec 2025 23:48:05 +0000
-Message-ID: <469428.merged.1765583285@nixpkgs.nixlore.dev>
-In-Reply-To: <469428@nixpkgs.nixlore.dev>
-References: <469428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.27.1 -> 1.28.0
+Date: Fri, 12 Dec 2025 23:58:19 +0000
+Message-ID: <469382.r3573943906@nixpkgs.nixlore.dev>
+In-Reply-To: <469382@nixpkgs.nixlore.dev>
+References: <469382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469428
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469382#pullrequestreview-3573943906
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d4c575aae16619caf7a22036d899a4f7230816.
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
