@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tutanota-desktop: 315.251202.0 -> 315.251204.0
-Date: Fri, 12 Dec 2025 19:19:10 +0000
-Message-ID: <469656.merged.1765567150@nixpkgs.nixlore.dev>
-In-Reply-To: <469656@nixpkgs.nixlore.dev>
-References: <469656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix inputDerivation in case of __structuredAttrs
+Date: Fri, 12 Dec 2025 19:24:48 +0000
+Message-ID: <469652.c3647845903@nixpkgs.nixlore.dev>
+In-Reply-To: <469652@nixpkgs.nixlore.dev>
+References: <469652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469656
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469652#issuecomment-3647845903
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 163b375a2f92e379566b2ee7851344c1fafa2414.
+Okay, I tested this locally using `nix-build -A tests.stdenv`, and there were indeed problems with the tests. So I fixed those problems, and tested again. These tests catch it if we misspell or remove one of the `outputCheckAttrs`.
+
+And they pass with this PR as it currently is.
