@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mcsimw" <mcsimw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alterx: 0.0.6 -> 0.1.0
-Date: Fri, 12 Dec 2025 08:14:48 +0000
-Message-ID: <469973.merged.1765527288@nixpkgs.nixlore.dev>
-In-Reply-To: <469973@nixpkgs.nixlore.dev>
-References: <469973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: add patch for Qt 6.10.1 compatibility
+Date: Fri, 12 Dec 2025 08:18:10 +0000
+Message-ID: <469724.c3645420208@nixpkgs.nixlore.dev>
+In-Reply-To: <469724@nixpkgs.nixlore.dev>
+References: <469724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469973
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469724#issuecomment-3645420208
+X-GitHub-Login: mcsimw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b337fdc81d07dfcf47a94b2167ab924071e7c9.
+> Please squash into one commit
+
+done, hopefully it does not have to be a signed commit lol.
