@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve IPv6 support
-Date: Fri, 12 Dec 2025 10:21:19 +0000
-Message-ID: <469709.r3571233769@nixpkgs.nixlore.dev>
-In-Reply-To: <469709@nixpkgs.nixlore.dev>
-References: <469709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Fri, 12 Dec 2025 10:21:37 +0000
+Message-ID: <469950.rc2613697369@nixpkgs.nixlore.dev>
+In-Reply-To: <469950.rc2613522485@nixpkgs.nixlore.dev>
+References: <469950@nixpkgs.nixlore.dev> <469950.rc2613522485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469709#pullrequestreview-3571233769
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2613697369
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Maybe it'd be nice to explain this in a comment? Or at least as additional info in the commit message.
