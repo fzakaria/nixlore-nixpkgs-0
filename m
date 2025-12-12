@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.19.3 -> 0.20.0
-Date: Fri, 12 Dec 2025 10:01:58 +0000
-Message-ID: <470095.c3645783076@nixpkgs.nixlore.dev>
-In-Reply-To: <470095@nixpkgs.nixlore.dev>
-References: <470095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nibabel: 5.3.2 -> 5.3.3
+Date: Fri, 12 Dec 2025 10:01:59 +0000
+Message-ID: <470069.merged.1765533719@nixpkgs.nixlore.dev>
+In-Reply-To: <470069@nixpkgs.nixlore.dev>
+References: <470069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470095#issuecomment-3645783076
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470069
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: taranarmo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 3205b4e8791ba484e41e6e71f2fa35713777ec10.
