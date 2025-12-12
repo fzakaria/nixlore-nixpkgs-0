@@ -1,27 +1,15 @@
-From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apidog: init at 2.7.51
-Date: Fri, 12 Dec 2025 19:23:20 +0000
-Message-ID: <466083.c3647841007@nixpkgs.nixlore.dev>
-In-Reply-To: <466083@nixpkgs.nixlore.dev>
-References: <466083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeekscript: set updateScript to use VERSION file, 1.3.2-unstable-2025-11-10 -> 1.3.2-61
+Date: Fri, 12 Dec 2025 23:12:49 +0000
+Message-ID: <466301.merged.1765581169@nixpkgs.nixlore.dev>
+In-Reply-To: <466301@nixpkgs.nixlore.dev>
+References: <466301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466083#issuecomment-3647841007
-X-GitHub-Login: DomagojAlaber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466301
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466083`
-Commit: `559f6d04ac13d2defa43d6632f1c95f00b894c85`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apidog
+Merged into master as 307cf2503b66f342889730de8fec911c105179ca.
