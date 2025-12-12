@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: linux-firmware: amdgpu regression causing freezes, fix available upstream
-Date: Fri, 12 Dec 2025 09:47:07 +0000
-Message-ID: <466945.c3645728589@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2025 11:03:55 +0000
+Message-ID: <466945.c3646019454@nixpkgs.nixlore.dev>
 In-Reply-To: <466945@nixpkgs.nixlore.dev>
 References: <466945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3645728589
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3646019454
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still not sure how many systems are affected, because none of mine are. There should hopefully be a new linux-firmware tag in the next few days (it's about time for one), if that doesn't happen, we can revert.
+I believe having more than one GPU increases the problem.
+I personally overriden my linux-firmware version to a specific git commit after a revert of the problematic file.
