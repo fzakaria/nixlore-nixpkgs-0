@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tofu-ls: 0.3.0 -> 0.3.1
-Date: Fri, 12 Dec 2025 20:48:19 +0000
-Message-ID: <470242.patch.e232d849be8f@nixpkgs.nixlore.dev>
-In-Reply-To: <470242@nixpkgs.nixlore.dev>
-References: <470242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxPackages.nvidiaPackages.production: 580.105.08 -> 580.119.02
+Date: Fri, 12 Dec 2025 20:48:54 +0000
+Message-ID: <470243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470242/commits/e232d849be8fc4ee8416968362a9c788389c7c9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tofu-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470229.
 
-diff --git a/pkgs/by-name/to/tofu-ls/package.nix b/pkgs/by-name/to/tofu-ls/package.nix
-index 470cc6cad105..d79c2a1a5adf 100644
---- a/pkgs/by-name/to/tofu-ls/package.nix
-+++ b/pkgs/by-name/to/tofu-ls/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tofu-ls";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "opentofu";
-     repo = "tofu-ls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1n4BLep3KPku/eqZYsQVu57jq4fcua6pGGWq9oYh2Hg=";
-+    hash = "sha256-BrCBltZJ56SM7XxWy/bgaHXOob8e3cJNfsB3/2k1u0s=";
-   };
- 
--  vendorHash = "sha256-y7gyhek1urGVe1se8yd+EqgfeOGDde80AfwIwlk7Zso=";
-+  vendorHash = "sha256-Uq/4rd3OvCBhp53MEMLiWL/V6hkygwdBLSN8Wzwqoew=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470243
+base-commit: 50cf042e0d9f8e00d3b764d2b311e35e87b0a9c2
