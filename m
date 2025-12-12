@@ -1,27 +1,36 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/reaction: init
-Date: Fri, 12 Dec 2025 17:42:03 +0000
-Message-ID: <468019.rc2615074231@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2025 17:54:59 +0000
+Message-ID: <468019.rc2615104886@nixpkgs.nixlore.dev>
 In-Reply-To: <468019.patch.10c4b77c91b5@nixpkgs.nixlore.dev>
 References: <468019@nixpkgs.nixlore.dev> <468019.patch.10c4b77c91b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019#discussion_r2615074231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019#discussion_r2615104886
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/reaction.nix b/nixos/modules/services/security/reaction.nix
-> @@ -0,0 +1,194 @@
+> diff --git a/nixos/tests/reaction.nix b/nixos/tests/reaction.nix
+> @@ -0,0 +1,96 @@
 > [...]
-> +              ${lib.getExe cfg.package} test-config -c ${settingsDir}
-> +              touch $out
-> +            ''
-> +          );
+> +      # Wait for everything to be ready.
+> +      server.wait_for_unit("multi-user.target")
+> +      server.wait_for_unit("reaction")
+> +      server.wait_for_unit("sshd")
+> +      client.wait_for_unit("multi-user.target")
 > +
-> +      # Easier to debug conf when we have direct access to it,
-> +      # rather than having to look for it in the systemd service file.
-> +      environment.etc."reaction".source = settingsDir;
+> +      client_addr = "${(lib.head nodes.client.networking.interfaces.eth1.ipv4.addresses).address}"
+> +      server_addr = "${(lib.head nodes.server.networking.interfaces.eth1.ipv4.addresses).address}"
 
-Can be removed I guess?
+with ipv6 addresses, reaction is banning a `2001:db8:1::/64` cidr; so using ipv4 addresses instead
+
+```
+ssh:
+  failedlogin:
+    2001:db8:1::/64:
+      actions:
+        unban6:
+        - 2025-12-14T17:51:43
+```
