@@ -1,62 +1,54 @@
-From: "Gon Solo" <gonsolo@gmail.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdk-ciel: init at 2.3.1
-Date: Fri, 12 Dec 2025 14:46:33 +0000
-Message-ID: <470163.patch.867433dc45aa@nixpkgs.nixlore.dev>
-In-Reply-To: <470163@nixpkgs.nixlore.dev>
-References: <470163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mistralai: init at 1.9.11
+Date: Fri, 12 Dec 2025 14:50:56 +0000
+Message-ID: <470164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470163/commits/867433dc45aac20124dc647e704813a1135aebad
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470164
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdk-ciel/package.nix | 37 ++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/pd/pdk-ciel/package.nix
+## Things done
+Added MistralAI python SDK.
 
-diff --git a/pkgs/by-name/pd/pdk-ciel/package.nix b/pkgs/by-name/pd/pdk-ciel/package.nix
-new file mode 100644
-index 000000000000..648d3c10b556
---- /dev/null
-+++ b/pkgs/by-name/pd/pdk-ciel/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "ciel";
-+  version = "2.3.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fossi-foundation";
-+    repo = "ciel";
-+    tag = version;
-+    hash = "sha256-/B4s0X+/2rTkR81zK5fwFKmMAgfFYH2n/6etH7WYyik=";
-+  };
-+
-+  build-system = [ python3Packages.poetry-core ];
-+
-+  dependencies = with python3Packages; [
-+    pyyaml
-+    click
-+    httpx
-+    pcpp
-+    rich
-+    zstandard
-+  ];
-+
-+  meta = {
-+    description = "Tool for managing Process Design Kits (PDKs) for ASIC and FPGA flows";
-+    homepage = "https://github.com/fossi-foundation/ciel";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ gonsolo ];
-+    mainProgram = "ciel";
-+  };
-+}
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470164
+base-commit: b5760f5914a6623482903a52b6cf79f14d1169b9
