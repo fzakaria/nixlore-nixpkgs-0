@@ -1,15 +1,21 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: require +aes,+sse2 to fix build error
-Date: Fri, 12 Dec 2025 12:11:58 +0000
-Message-ID: <470004.c3646237852@nixpkgs.nixlore.dev>
-In-Reply-To: <470004@nixpkgs.nixlore.dev>
-References: <470004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solana-cli: 2.3.13 -> 3.0.12
+Date: Fri, 12 Dec 2025 12:15:33 +0000
+Message-ID: <470030.r3571596590@nixpkgs.nixlore.dev>
+In-Reply-To: <470030@nixpkgs.nixlore.dev>
+References: <470030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470004#issuecomment-3646237852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470030#pullrequestreview-3571596590
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change looks good, would you be able to run a nixpkgs-review ?
+Approved.
+
+Im good with this
+Leaving this open a little longer to give others a chance to review.
+This is a major bump after all
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>
