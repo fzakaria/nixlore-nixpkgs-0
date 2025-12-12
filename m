@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pmeinhold" <pmeinhold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: export build flags as a shell variable
-Date: Fri, 12 Dec 2025 08:27:58 +0000
-Message-ID: <463887.reopened.1765528078@nixpkgs.nixlore.dev>
-In-Reply-To: <463887@nixpkgs.nixlore.dev>
-References: <463887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] update and fix `scipopt-*` packages
+Date: Fri, 12 Dec 2025 12:18:16 +0000
+Message-ID: <463827.c3646258366@nixpkgs.nixlore.dev>
+In-Reply-To: <463827@nixpkgs.nixlore.dev>
+References: <463827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827#issuecomment-3646258366
+X-GitHub-Login: pmeinhold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Interesting. I don't know why `metaio (lp)` fails on MaxOS.
+For as long as I did not find out what the root cause is, I think we should disable `scipopt-zimpl` as a dependency on macos by default.
