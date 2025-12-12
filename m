@@ -1,30 +1,15 @@
-From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
-Date: Fri, 12 Dec 2025 04:57:34 +0000
-Message-ID: <445841.c3644908672@nixpkgs.nixlore.dev>
-In-Reply-To: <445841@nixpkgs.nixlore.dev>
-References: <445841@nixpkgs.nixlore.dev>
+Subject: Re: cinnamon-settings-daemon: Unmaintained xklavier dependency - also cinnamon-control-center - causes warnings
+Date: Fri, 12 Dec 2025 13:02:26 +0000
+Message-ID: <445996.closed.1765544546@nixpkgs.nixlore.dev>
+In-Reply-To: <445996@nixpkgs.nixlore.dev>
+References: <445996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#issuecomment-3644908672
-X-GitHub-Login: VTimofeenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445996
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done,
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `e3a29d3d00e0bbdec0e7b501cd62abceab4e9803`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- snowflake-cli
-- snowflake-cli.dist
+Closed.
