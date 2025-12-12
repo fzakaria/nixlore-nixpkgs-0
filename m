@@ -1,40 +1,15 @@
-From: =?utf-8?q?Gunnar_=C3=9E=C3=B3r_Magn=C3=BAsson?= <gunnar@magnusson.io>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnats-c: fix CMake _IMPORT_PREFIX
-Date: Fri, 12 Dec 2025 10:11:23 +0000
-Message-ID: <470109.patch.0eaeed139ab0@nixpkgs.nixlore.dev>
-In-Reply-To: <470109@nixpkgs.nixlore.dev>
-References: <470109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
+Date: Fri, 12 Dec 2025 10:12:08 +0000
+Message-ID: <470091.merged.1765534328@nixpkgs.nixlore.dev>
+In-Reply-To: <470091@nixpkgs.nixlore.dev>
+References: <470091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470109/commits/0eaeed139ab069e834291671fa57541adc9714d5
-X-GitHub-Login: gunnihinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470091
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generated cnats-config.cmake file looks for include files under $out
-but should look for them under $dev. Fix this in the same way as, for
-example, in [1]. See [2] for other instances.
-
-[1] https://github.com/NixOS/nixpkgs/pull/424658
-[2] https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20_import_prefix
----
- pkgs/by-name/li/libnats-c/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/li/libnats-c/package.nix b/pkgs/by-name/li/libnats-c/package.nix
-index b071dd050ac5..4fc6f8938002 100644
---- a/pkgs/by-name/li/libnats-c/package.nix
-+++ b/pkgs/by-name/li/libnats-c/package.nix
-@@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
-       --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
-   '';
- 
-+  postFixup = ''
-+    substituteInPlace $dev/lib/cmake/cnats/cnats-config.cmake \
-+      --replace-fail "_IMPORT_PREFIX \"$out\"" "_IMPORT_PREFIX \"$dev\""
-+  '';
-+
-   meta = {
-     description = "C API for the NATS messaging system";
-     homepage = "https://github.com/nats-io/nats.c";
+Merged into release-25.11 as 27aa8c8736e507f37350f883f5bc56a2aef99660.
