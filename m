@@ -1,55 +1,75 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.textual: Use explicit tree-sitter language dependencies
-Date: Fri, 12 Dec 2025 00:44:50 +0000
-Message-ID: <470024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.textual: Use explicit tree-sitter language dependencies
+Date: Fri, 12 Dec 2025 00:44:51 +0000
+Message-ID: <470024.patch.cd42d815fec8@nixpkgs.nixlore.dev>
+In-Reply-To: <470024@nixpkgs.nixlore.dev>
+References: <470024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470024/commits/cd42d815fec8c93286a9db7e52c83ef5b1a48ea0
 X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tree-sitter-languages is deprecated and broken on the latest version of tree-sitter. Thus, textual doesn't support syntax highlighting of any languages right now. tree-sitter-language-pack is a replacement fork for tree-sitter-languages, but isn't plug-and-play with textual. Add dependencies for all the currently Python-packaged tree-sitter languages, so that at least some languages work with textual.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+tree-sitter-languages is deprecated and broken on the latest version of
+tree-sitter. Thus, textual doesn't support syntax highlighting of any
+languages right now. tree-sitter-language-pack is a replacement fork for
+tree-sitter-languages, but isn't plug-and-play with textual. Add
+dependencies for all the currently Python-packaged tree-sitter
+languages, so that at least some languages work with textual.
 ---
+ .../python-modules/textual/default.nix        | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470024
-base-commit: ed1e0c2c7186125dde4ec1160fc42912f3c6a665
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+index 13d2672ae14a..fdfd847f639e 100644
+--- a/pkgs/development/python-modules/textual/default.nix
++++ b/pkgs/development/python-modules/textual/default.nix
+@@ -15,7 +15,16 @@
+ 
+   # optional-dependencies
+   tree-sitter,
+-  tree-sitter-languages,
++  tree-sitter-c-sharp,
++  tree-sitter-html,
++  tree-sitter-javascript,
++  tree-sitter-make,
++  tree-sitter-markdown,
++  tree-sitter-python,
++  tree-sitter-rust,
++  tree-sitter-sql,
++  tree-sitter-yaml,
++  tree-sitter-zeek,
+ 
+   # tests
+   jinja2,
+@@ -24,8 +33,6 @@
+   pytestCheckHook,
+   syrupy,
+   time-machine,
+-  tree-sitter-markdown,
+-  tree-sitter-python,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -58,8 +65,17 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     syntax = [
+       tree-sitter
+-    ]
+-    ++ lib.optionals (!tree-sitter-languages.meta.broken) [ tree-sitter-languages ];
++      tree-sitter-c-sharp
++      tree-sitter-html
++      tree-sitter-javascript
++      tree-sitter-make
++      tree-sitter-markdown
++      tree-sitter-python
++      tree-sitter-rust
++      tree-sitter-sql
++      tree-sitter-yaml
++      tree-sitter-zeek
++    ];
+   };
+ 
+   nativeCheckInputs = [
