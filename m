@@ -1,17 +1,16 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrbk: add extraArgs option
-Date: Wed, 10 Dec 2025 00:08:47 +0000
-Message-ID: <460724.r3560200050@nixpkgs.nixlore.dev>
-In-Reply-To: <460724@nixpkgs.nixlore.dev>
-References: <460724@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `lazy-options.json`
+Date: Fri, 12 Dec 2025 00:48:38 +0000
+Message-ID: <460942.c3644424487@nixpkgs.nixlore.dev>
+In-Reply-To: <460942@nixpkgs.nixlore.dev>
+References: <460942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460724#pullrequestreview-3560200050
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460942#issuecomment-3644424487
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+Can you reproduce it?
+Probably caused by https://github.com/NixOS/nixpkgs/pull/458605, but I'm not sure what is trying to reference it after being removed.
