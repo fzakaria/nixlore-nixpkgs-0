@@ -1,19 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JollyDevelopment" <JollyDevelopment@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-140-unwrapped: 140.5.0esr -> 140.6.0esr
-Date: Fri, 12 Dec 2025 18:04:18 +0000
-Message-ID: <470184.r3573012796@nixpkgs.nixlore.dev>
-In-Reply-To: <470184@nixpkgs.nixlore.dev>
-References: <470184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tribler: fix missing ui png
+Date: Fri, 12 Dec 2025 18:07:19 +0000
+Message-ID: <470202.rc2615135501@nixpkgs.nixlore.dev>
+In-Reply-To: <470202.rc2615117111@nixpkgs.nixlore.dev>
+References: <470202@nixpkgs.nixlore.dev> <470202.rc2615117111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470184#pullrequestreview-3573012796
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470202#discussion_r2615135501
+X-GitHub-Login: JollyDevelopment
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
+> @@ -115,7 +115,7 @@ python3.pkgs.buildPythonApplication {
+>    '';
+>  
+>    postInstall = ''
+> -    ln -s ${tribler-webui} $out/lib/python*/site-packages/tribler/ui
+> +    ln -s ${tribler-webui} $out/lib/python3.12/site-packages/tribler/ui
 
-Builds for me.  It should be fine, but we could wait a bit behind nixpkgs unstable.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+perfect. I was wondering if there was a better way to do that, ty. i'll update and amend the commit.
