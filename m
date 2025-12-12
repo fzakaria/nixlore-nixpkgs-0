@@ -1,19 +1,28 @@
-From: "make-42" <make-42@users.noreply.github.com>
+From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: amdgpu regression causing freezes, fix available upstream
-Date: Fri, 12 Dec 2025 19:08:28 +0000
-Message-ID: <466945.c3647785270@nixpkgs.nixlore.dev>
-In-Reply-To: <466945@nixpkgs.nixlore.dev>
-References: <466945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siesta: 5.2.2 -> 5.4.1
+Date: Fri, 12 Dec 2025 19:15:23 +0000
+Message-ID: <466803.c3647809492@nixpkgs.nixlore.dev>
+In-Reply-To: <466803@nixpkgs.nixlore.dev>
+References: <466803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466945#issuecomment-3647785270
-X-GitHub-Login: make-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466803#issuecomment-3647809492
+X-GitHub-Login: DomagojAlaber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also experiencing this.
+## `nixpkgs-review` result
 
-I'd been racking my brain as to why my system would freeze as soon as I moved my mouse on GDM (on boot), I did everything from changing login managers, trying to run Niri through the tty to no avail. This seems to be the issue I'm facing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-System is with an RX 9070 XT.
+Command: `nixpkgs-review pr 466803`
+Commit: `d6fa34c1f2bc3d0780d1e0800a16576e7c5a6ee6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- siesta
+- siesta-mpi
