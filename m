@@ -1,28 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2025-11-01 -> 8.2-unstable-2025-12-09
-Date: Fri, 12 Dec 2025 08:28:21 +0000
-Message-ID: <470074.c3645461355@nixpkgs.nixlore.dev>
-In-Reply-To: <470074@nixpkgs.nixlore.dev>
-References: <470074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
+Date: Fri, 12 Dec 2025 08:29:13 +0000
+Message-ID: <470091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470074#issuecomment-3645461355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470091
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@YvesStraten wants to merge this PR.
+Bot-based backport to `release-25.11`, triggered by a label in #267296.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: YvesStraten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: YvesStraten is a maintainer of all touched packages.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470091
+base-commit: 506abd55ba21c76b5d09ba4ec32a171a8ae18376
