@@ -1,66 +1,54 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tests.overriding: modularize Python tests
-Date: Fri, 12 Dec 2025 08:29:14 +0000
-Message-ID: <470091.patch.1176bf13c87c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] makeOverridablePythonPackage: simplify implementation
+Date: Fri, 12 Dec 2025 08:29:15 +0000
+Message-ID: <470091.patch.ac8f3230d5b9@nixpkgs.nixlore.dev>
 In-Reply-To: <470091@nixpkgs.nixlore.dev>
 References: <470091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470091/commits/1176bf13c87cc19a45238f4000de4e56e4f53141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470091/commits/ac8f3230d5b90c7f21eb35eac0aca6259b561e39
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test with a pseudopackage python-package-stub.
+Attach overridePythonAttrs by attribute set update
+instead of `stdenv.mkDerivation`'s `passthru`.
 
-Modularize the transforming function and testing function.
-
-(cherry picked from commit 1653d671aad93624ec9f8a930b0bd67c2f9fc2d1)
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
+(cherry picked from commit e8302431efb34fe0694a8bbc8f8f84abca456618)
 ---
- pkgs/test/overriding.nix | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ .../python/python-packages-base.nix             | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index a2221183a8a6..1ecc95220c71 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -292,14 +292,33 @@ let
- 
-   tests-python =
-     let
--      p = pkgs.python3Packages.xpybutil.overridePythonAttrs (_: {
--        dontWrapPythonPrograms = true;
--      });
-+      python-package-stub = pkgs.python3Packages.callPackage (
-+        {
-+          buildPythonPackage,
-+          emptyDirectory,
-+        }:
-+        buildPythonPackage {
-+          pname = "python-package-stub";
-+          version = "0.1.0";
-+          pyproject = true;
-+          src = emptyDirectory;
-+        }
-+      ) { };
-+      applyOverridePythonAttrs =
-+        p:
-+        p.overridePythonAttrs (previousAttrs: {
-+          overridePythonAttrsFlag = previousAttrs.overridePythonAttrsFlag or 0 + 1;
-+        });
-     in
-     {
-       overridePythonAttrs = {
--        expr = !lib.hasInfix "wrapPythonPrograms" p.postFixup;
--        expected = true;
-+        expr = (applyOverridePythonAttrs python-package-stub).overridePythonAttrsFlag;
-+        expected = 1;
-+      };
-+      overridePythonAttrs-nested = {
-+        expr =
-+          (applyOverridePythonAttrs (applyOverridePythonAttrs python-package-stub)).overridePythonAttrsFlag;
-+        expected = 2;
-       };
-     };
- 
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index e3a92bef52f3..22c829bf736c 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -19,22 +19,13 @@ let
+     lib.mirrorFunctionArgs f (
+       origArgs:
+       let
+-        args = lib.fix (
+-          lib.extends (_: previousAttrs: {
+-            passthru = (previousAttrs.passthru or { }) // {
+-              overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
+-            };
+-          }) (_: origArgs)
+-        );
+-        result = f args;
+-        overrideWith = newArgs: args // (if pkgs.lib.isFunction newArgs then newArgs args else newArgs);
++        result = f origArgs;
++        overrideWith = newArgs: origArgs // lib.toFunction newArgs origArgs;
+       in
+-      if builtins.isAttrs result then
++      if lib.isAttrs result then
+         result
+-      else if builtins.isFunction result then
+-        {
++        // {
+           overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
+-          __functor = self: result;
+         }
+       else
+         result
