@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-hg: remove Bashisms
-Date: Fri, 12 Dec 2025 09:37:38 +0000
-Message-ID: <468320.r3571072865@nixpkgs.nixlore.dev>
-In-Reply-To: <468320@nixpkgs.nixlore.dev>
-References: <468320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] mktoc: init at 4.0.0
+Date: Fri, 12 Dec 2025 12:03:09 +0000
+Message-ID: <468142.c3646208905@nixpkgs.nixlore.dev>
+In-Reply-To: <468142@nixpkgs.nixlore.dev>
+References: <468142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468320#pullrequestreview-3571072865
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468142#issuecomment-3646208905
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@KevinGimbel The ofborg checks for linux are both successful. They just complain that they don't find any tests for `maintainers` or for your package `mktoc`, but this is expected behavior, since there are no NixOS Tests assigned for those packages.
