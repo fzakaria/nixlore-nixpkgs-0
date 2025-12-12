@@ -1,68 +1,57 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests.overriding: test buildPythonPackage.override
-Date: Fri, 12 Dec 2025 10:39:51 +0000
-Message-ID: <470117.patch.4a930c4a596f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests.overriding: add overridePythonAttrs-stdenv-deprecated
+Date: Fri, 12 Dec 2025 10:39:52 +0000
+Message-ID: <470117.patch.286d3262bb73@nixpkgs.nixlore.dev>
 In-Reply-To: <470117@nixpkgs.nixlore.dev>
 References: <470117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470117/commits/4a930c4a596f70897b3541b64cc67b4e2b60b942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470117/commits/286d3262bb73ab5457c7651a5b3238b46117c9fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
-(cherry picked from commit dacf4930a9000d4b00853125104db1006184edd1)
+(cherry picked from commit 06711e45a0316e0f33b4f903067b26e706773daf)
 ---
- pkgs/test/overriding.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ pkgs/test/overriding.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 7b387e385ff0..cbc502a4cb84 100644
+index cbc502a4cb84..35d38691aea1 100644
 --- a/pkgs/test/overriding.nix
 +++ b/pkgs/test/overriding.nix
-@@ -304,6 +304,23 @@ let
-           src = emptyDirectory;
-         }
-       ) { };
-+
-+      package-stub-gcc = package-stub.override (previousArgs: {
-+        buildPythonPackage = previousArgs.buildPythonPackage.override {
-+          stdenv = pkgs.gccStdenv;
-+        };
-+      });
-+      package-stub-clang = package-stub-gcc.override (previousArgs: {
-+        buildPythonPackage = previousArgs.buildPythonPackage.override {
-+          stdenv = pkgs.clangStdenv;
-+        };
-+      });
-+      package-stub-libcxx = package-stub-clang.override (previousArgs: {
-+        buildPythonPackage = previousArgs.buildPythonPackage.override {
-+          stdenv = pkgs.libcxxStdenv;
-+        };
-+      });
-+
-       applyOverridePythonAttrs =
-         p:
-         p.overridePythonAttrs (previousAttrs: {
-@@ -319,6 +336,19 @@ let
-         );
-     in
-     {
-+      buildPythonPackage-override-gccStdenv = {
-+        expr = package-stub-gcc.stdenv;
-+        expected = pkgs.gccStdenv;
-+      };
-+      buildPythonPackage-override-clangStdenv = {
-+        expr = package-stub-clang.stdenv;
+@@ -348,14 +348,20 @@ let
+         expr = package-stub-libcxx.stdenv;
+         expected = pkgs.libcxxStdenv;
+       };
++      overridePythonAttrs-stdenv-deprecated = {
++        expr =
++          (package-stub.overridePythonAttrs (_: {
++            stdenv = pkgs.clangStdenv;
++          })).stdenv;
 +        expected = pkgs.clangStdenv;
 +      };
-+      buildPythonPackage-override-libcxxStdenv = {
-+        expr = package-stub-libcxx.stdenv;
-+        expected = pkgs.libcxxStdenv;
-+      };
-+
+ 
        overridePythonAttrs = {
          expr = (applyOverridePythonAttrs package-stub).overridePythonAttrsFlag;
          expected = 1;
+       };
+       overridePythonAttrs-nested = {
+-        expr =
+-          (applyOverridePythonAttrs (applyOverridePythonAttrs package-stub)).overridePythonAttrsFlag;
++        expr = (applyOverridePythonAttrs (applyOverridePythonAttrs package-stub)).overridePythonAttrsFlag;
+         expected = 2;
+       };
+       overrideAttrs-overridePythonAttrs-test-overrideAttrs = {
+@@ -371,8 +377,7 @@ let
+         };
+       };
+       overrideAttrs-overridePythonAttrs-test-overridePythonAttrs = {
+-        expr =
+-          (applyOverridePythonAttrs (overrideAttrsFooBar package-stub)) ? overridePythonAttrsFlag;
++        expr = (applyOverridePythonAttrs (overrideAttrsFooBar package-stub)) ? overridePythonAttrsFlag;
+         expected = true;
+       };
+       overrideAttrs-overridePythonAttrs-test-commutation = {
