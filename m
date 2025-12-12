@@ -1,22 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylance: 0.39.0 -> 1.0.0
-Date: Fri, 12 Dec 2025 23:49:17 +0000
-Message-ID: <470252.c3648536953@nixpkgs.nixlore.dev>
-In-Reply-To: <470252@nixpkgs.nixlore.dev>
-References: <470252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/prometheus/mqtt-exporter: correct MQTT_IGNORED_TOPICS variable name
+Date: Fri, 12 Dec 2025 23:51:46 +0000
+Message-ID: <470291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470252#issuecomment-3648536953
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge @happysalada feel free to force-push if you know how to fix the `polars` update. It is currently broken:
-```
-Executing maturinBuildHook
-/build/source/py-polars /build/source
-maturinBuildHook flags: --jobs=64 --offline --target x86_64-unknown-linux-gnu --manylinux off --strip --release --out /build/source/dist --interpreter python3.13
-💥 maturin failed
-  Caused by: Can't find /build/source/py-polars/Cargo.toml (in /build/source/py-polars)
- ```
+Bot-based backport to `release-25.11`, triggered by a label in #468817.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470291
+base-commit: cbe99de4f42aeb5f06aedbb1246d9ef40807845c
