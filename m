@@ -1,43 +1,43 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixos/ddclient: fix missing 'password=' config key
-Date: Fri, 12 Dec 2025 22:22:54 +0000
-Message-ID: <470269.patch.07b025a452a6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_009/100]_bat:_0.26.0_=E2=86=92_0.26.1?=
+Date: Fri, 12 Dec 2025 22:22:55 +0000
+Message-ID: <470269.patch.ed263e2fd86c@nixpkgs.nixlore.dev>
 In-Reply-To: <470269@nixpkgs.nixlore.dev>
 References: <470269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/07b025a452a65cb3b0efd4db602a232e84896c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/ed263e2fd86c9641c8085ff382875d20ce0997f0
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `password=` prefix was missing for the `protocol == nsupdate` and
-`secretsFile != null` cases. As a result, there's a line in the
-generated config file containing only the path to the secrets file / the
-`secrets_placeholder`, which `ddclient` interprets as a hostname for
-which to update a DNS entry, which won't work for obvious reasons.
-
-(cherry picked from commit 1af18e36bfdd7364e81a2e31e1807b875bcb4202)
+(cherry picked from commit c36ed8fed8f75e7a1b502b825dee810b7f4050d7)
 ---
- nixos/modules/services/networking/ddclient.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index 773387939a7c..826e387383a6 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -20,11 +20,11 @@ let
-     ${lib.optionalString (cfg.username != "") "login=${cfg.username}"}
-     ${
-       if cfg.protocol == "nsupdate" then
--        "/run/${RuntimeDirectory}/ddclient.key"
-+        "password=/run/${RuntimeDirectory}/ddclient.key"
-       else if (cfg.passwordFile != null) then
-         "password=@password_placeholder@"
-       else if (cfg.secretsFile != null) then
--        "@secrets_placeholder@"
-+        "password=@secrets_placeholder@"
-       else
-         ""
-     }
+diff --git a/pkgs/by-name/ba/bat/package.nix b/pkgs/by-name/ba/bat/package.nix
+index 9128100012ce..51f873ae66dd 100644
+--- a/pkgs/by-name/ba/bat/package.nix
++++ b/pkgs/by-name/ba/bat/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bat";
+-  version = "0.26.0";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = "bat";
+     rev = "v${version}";
+-    hash = "sha256-JWpdAO+OCqoWa6KVR8sxvHHy1SdR4BmRO0oU0ZAOWl0=";
++    hash = "sha256-IbTvFT37BFo0tKOiApDL9sT+/nMD33MO3TXuho+lF2c=";
+   };
+ 
+-  cargoHash = "sha256-wb86yWWnRHs1vG8+oyhs6bUD4x7AdWvIvPPNBcLs4Hs=";
++  cargoHash = "sha256-WRLCs1hrwFT3tya9CzKUuh5g+6fYqKDtv3yvDx8Wws8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
