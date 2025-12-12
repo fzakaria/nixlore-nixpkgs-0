@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartufo: 5.0.2 -> 6.0.0
-Date: Fri, 12 Dec 2025 07:56:15 +0000
-Message-ID: <469654.r3570730301@nixpkgs.nixlore.dev>
-In-Reply-To: <469654@nixpkgs.nixlore.dev>
-References: <469654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gvm-tools: 25.4.3 -> 25.4.4
+Date: Fri, 12 Dec 2025 07:57:37 +0000
+Message-ID: <470033.merged.1765526257@nixpkgs.nixlore.dev>
+In-Reply-To: <470033@nixpkgs.nixlore.dev>
+References: <470033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469654#pullrequestreview-3570730301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470033
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 5e178de70c77839e880a8f3e1dea120bd9e4b85d.
