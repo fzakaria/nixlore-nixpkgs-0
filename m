@@ -1,41 +1,53 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] folder-color-switcher: 1.6.8 -> 1.6.9
-Date: Fri, 12 Dec 2025 15:24:02 +0000
-Message-ID: <470169.patch.81ec2e5206a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] mint-l-theme: 2.0.2 -> 2.0.3
+Date: Fri, 12 Dec 2025 15:24:03 +0000
+Message-ID: <470169.patch.ea7a81705071@nixpkgs.nixlore.dev>
 In-Reply-To: <470169@nixpkgs.nixlore.dev>
 References: <470169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470169/commits/81ec2e5206a76d7e96db78efe4a2428d6c329913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470169/commits/ea7a8170507170002639c586d2a04e7c309df6c8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/folder-color-switcher/compare/d135f29d688d89a0e7b48acec9e08738c7976ee1...fefe156e336d2a0bbfe1ca61cf4e6873c74ae405
+https://github.com/linuxmint/mint-l-theme/compare/2.0.2...2.0.3
 ---
- pkgs/by-name/fo/folder-color-switcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/mint-l-theme/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
-index 616a02ae13a4..8e5b1956c690 100644
---- a/pkgs/by-name/fo/folder-color-switcher/package.nix
-+++ b/pkgs/by-name/fo/folder-color-switcher/package.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/mi/mint-l-theme/package.nix b/pkgs/by-name/mi/mint-l-theme/package.nix
+index 01476cf1d229..9244a81ae887 100644
+--- a/pkgs/by-name/mi/mint-l-theme/package.nix
++++ b/pkgs/by-name/mi/mint-l-theme/package.nix
+@@ -3,25 +3,23 @@
+   lib,
+   fetchFromGitHub,
+   python3,
+-  sassc,
+-  sass,
++  python3Packages,
+ }:
  
- stdenvNoCC.mkDerivation {
-   pname = "folder-color-switcher";
--  version = "1.6.8";
-+  version = "1.6.9";
+ stdenvNoCC.mkDerivation rec {
+   pname = "mint-l-theme";
+-  version = "2.0.2";
++  version = "2.0.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "folder-color-switcher";
-     # They don't really do tags, this is just a named commit.
--    rev = "d135f29d688d89a0e7b48acec9e08738c7976ee1";
--    hash = "sha256-3EFnQxTYcJLGjfAzZNS7pgVDUwuU3juOAwUyaKOHemI=";
-+    rev = "fefe156e336d2a0bbfe1ca61cf4e6873c74ae405";
-+    hash = "sha256-KL3ipzZiHEj+jwAmbIOCeSBOwm3bMpJf4PVhGS+Xx24=";
+     repo = "mint-l-theme";
+     rev = version;
+-    hash = "sha256-QPTU/wCOytleuiQAodGzZ1MGWD2Sk7eoeXWpi6nS5As=";
++    hash = "sha256-RdcojX+8SQDJ9LPb81iMzdoCZBpoypf/+aQcgotnVGE=";
    };
  
    nativeBuildInputs = [
+     python3
+-    sassc
+-    sass
++    python3Packages.libsass
+   ];
+ 
+   postPatch = ''
