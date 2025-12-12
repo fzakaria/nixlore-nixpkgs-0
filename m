@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] lightdm-slick-greeter: 2.2.3 -> 2.2.4
-Date: Fri, 12 Dec 2025 15:24:08 +0000
-Message-ID: <470169.patch.d7c26c8062b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] timeshift: 25.07.7 -> 25.12.0
+Date: Fri, 12 Dec 2025 15:24:09 +0000
+Message-ID: <470169.patch.fcb8a88a13f0@nixpkgs.nixlore.dev>
 In-Reply-To: <470169@nixpkgs.nixlore.dev>
 References: <470169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470169/commits/d7c26c8062b98c0bce01d879c7d2489ef13b8753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470169/commits/fcb8a88a13f089144d9049d56d07935d035e917d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/slick-greeter/compare/2.2.3...2.2.4
+https://github.com/linuxmint/timeshift/compare/25.07.7...25.12.0
 ---
- pkgs/by-name/li/lightdm-slick-greeter/package.nix | 4 ++--
+ pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lightdm-slick-greeter/package.nix b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
-index c43509b41000..59d4a40fa5f0 100644
---- a/pkgs/by-name/li/lightdm-slick-greeter/package.nix
-+++ b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 95980f5c5fd3..93f79f5c9192 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "lightdm-slick-greeter";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "timeshift";
+-  version = "25.07.7";
++  version = "25.12.0";
+   outputs = [
+     "out"
+     "man"
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "linuxmint";
-     repo = "slick-greeter";
-     rev = version;
--    hash = "sha256-htyFH1Q8RFyvkW75NMpjajNJDzv/87k/Dr8+R5beT2w=";
-+    hash = "sha256-Kq5FcippvMyxxA56uH41UdOCrP2wSuw0Tyv1OFxKD5Q=";
+     repo = "timeshift";
+     tag = finalAttrs.version;
+-    hash = "sha256-X3TwUkOeGzcgFM/4Fyfs8eQuGK2wHe3t13WSpIizX8s=";
++    hash = "sha256-JAp1kZ8DBjhB6Xk4ZeL2ozJoTPPcu5gn7Fh+vbm+Zjg=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
