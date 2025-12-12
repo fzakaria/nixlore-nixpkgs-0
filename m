@@ -1,15 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_playwright_1.54.1_=E2=86=92_1.56.1?=
-Date: Thu, 11 Dec 2025 21:54:44 +0000
-Message-ID: <461183.c3643940516@nixpkgs.nixlore.dev>
-In-Reply-To: <461183@nixpkgs.nixlore.dev>
-References: <461183@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ayugram-desktop
+Date: Fri, 12 Dec 2025 00:26:20 +0000
+Message-ID: <461460.c3644373029@nixpkgs.nixlore.dev>
+In-Reply-To: <461460@nixpkgs.nixlore.dev>
+References: <461460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461183#issuecomment-3643940516
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461460#issuecomment-3644373029
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on this now.
+It builds currently: https://hydra.nixos.org/build/316073208
