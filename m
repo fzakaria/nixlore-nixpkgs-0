@@ -1,38 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_akkoma:_3.15.2_=E2=86=92_3.17.0?=
-Date: Fri, 12 Dec 2025 17:59:20 +0000
-Message-ID: <469295.c3647565749@nixpkgs.nixlore.dev>
-In-Reply-To: <469295@nixpkgs.nixlore.dev>
-References: <469295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diod: 1.0.24 -> 1.1.0
+Date: Fri, 12 Dec 2025 18:27:23 +0000
+Message-ID: <469384.c3647648589@nixpkgs.nixlore.dev>
+In-Reply-To: <469384@nixpkgs.nixlore.dev>
+References: <469384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469295#issuecomment-3647565749
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469384#issuecomment-3647648589
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469295 --checkout commit`
-Commit: `b2942857a3400a6d4da4ae13b6aae56cb3744756`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- akkoma
-- akkoma-admin-fe
-- akkoma-fe
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- akkoma
-- akkoma-admin-fe
-- akkoma-fe
+Not really, I can't get it to work on the old version either (`user lookup: Operation not permitted`). Just wanted to note that default config doesn't work for me, maybe using it wrong, but I can get it to work with `allsquash = false`. But maybe I don't understand the setup correctly…
