@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starc: 0.7.8 -> 0.8.0
-Date: Fri, 12 Dec 2025 05:14:13 +0000
-Message-ID: <469374.c3644947745@nixpkgs.nixlore.dev>
-In-Reply-To: <469374@nixpkgs.nixlore.dev>
-References: <469374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thorium-reader: 3.2.2 -> 3.3.0
+Date: Fri, 12 Dec 2025 05:19:22 +0000
+Message-ID: <469482.merged.1765516762@nixpkgs.nixlore.dev>
+In-Reply-To: <469482@nixpkgs.nixlore.dev>
+References: <469482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469374#issuecomment-3644947745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469482
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pancaek wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pancaek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pancaek is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as e0a47179a4cda9b6a14d6915865199559d0e42a6.
