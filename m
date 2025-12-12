@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.129 -> 2.4.131
-Date: Fri, 12 Dec 2025 08:59:42 +0000
-Message-ID: <470019.r3570935952@nixpkgs.nixlore.dev>
-In-Reply-To: <470019@nixpkgs.nixlore.dev>
-References: <470019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.33.0 -> 1.33.1
+Date: Fri, 12 Dec 2025 09:00:41 +0000
+Message-ID: <469864.merged.1765530041@nixpkgs.nixlore.dev>
+In-Reply-To: <469864@nixpkgs.nixlore.dev>
+References: <469864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470019#pullrequestreview-3570935952
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469864
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Upstream changelog LGTM
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Merged into master as 38892f97c4edb30df47252df5f20a79eeea2cbe1.
