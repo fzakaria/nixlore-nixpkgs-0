@@ -1,84 +1,28 @@
-From: "Michael Livshin" <mlivshin@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rassumfrassum: init at 0.3.3
-Date: Fri, 12 Dec 2025 21:41:00 +0000
-Message-ID: <470255.patch.e84c95f6240d@nixpkgs.nixlore.dev>
-In-Reply-To: <470255@nixpkgs.nixlore.dev>
-References: <470255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.367 -> 0.0.369
+Date: Fri, 12 Dec 2025 21:41:06 +0000
+Message-ID: <470249.c3648235649@nixpkgs.nixlore.dev>
+In-Reply-To: <470249@nixpkgs.nixlore.dev>
+References: <470249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470255/commits/e84c95f6240d1cb13e6d0c7aa373af2aa9ad9a72
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470249#issuecomment-3648235649
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build with checks disabled, at least for the time being.
----
- pkgs/by-name/ra/rassumfrassum/package.nix | 58 +++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/ra/rassumfrassum/package.nix
+@dbreyfogle wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rassumfrassum/package.nix b/pkgs/by-name/ra/rassumfrassum/package.nix
-new file mode 100644
-index 000000000000..888e4271c98b
---- /dev/null
-+++ b/pkgs/by-name/ra/rassumfrassum/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  basedpyright,
-+  # codebook,
-+  ruff,
-+  ty,
-+}:
-+
-+let
-+  version = "0.3.3";
-+in
-+python3Packages.buildPythonApplication {
-+  pname = "rassumfrassum";
-+  inherit version;
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "joaotavora";
-+    repo = "rassumfrassum";
-+    tag = "v${version}";
-+    hash = "sha256-3Hcews5f7o45GUmFdpLwkAHf0bthC1tUikkxau952Ec=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs rass test/
-+  '';
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  # The test suite is timing-sensitive at present and running it on
-+  # Hydra does not add much value in any case, given that this package
-+  # depends on nothing but core Python, and that nothing depends on
-+  # this package...
-+  doCheck = false;
-+
-+  # ...but let's have the plumbing in place for if/when it becomes
-+  # possible to run tests on Hydra reliably.
-+  nativeCheckInputs = [
-+    # codebook (does not work in sandbox)
-+    basedpyright
-+    ruff
-+    ty
-+  ];
-+
-+  checkPhase = ''
-+    test/run-all.sh
-+  '';
-+
-+  meta = {
-+    description = "Connect an LSP client to multiple LSP servers";
-+    homepage = "https://github.com/joaotavora/rassumfrassum";
-+    changelog = "https://github.com/joaotavora/rassumfrassum/releases/tag/v${version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.cmm ];
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: dbreyfogle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dbreyfogle is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
