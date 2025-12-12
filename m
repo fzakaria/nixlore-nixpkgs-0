@@ -1,48 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterlab-git: 0.51.4 -> 0.52.0
-Date: Fri, 12 Dec 2025 09:08:23 +0000
-Message-ID: <470098.patch.bb7cc8731b16@nixpkgs.nixlore.dev>
-In-Reply-To: <470098@nixpkgs.nixlore.dev>
-References: <470098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.22.28 -> 1.22.31
+Date: Fri, 12 Dec 2025 09:09:52 +0000
+Message-ID: <470067.r3570970788@nixpkgs.nixlore.dev>
+In-Reply-To: <470067@nixpkgs.nixlore.dev>
+References: <470067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470098/commits/bb7cc8731b16fef035417d9fb084f1799562d6f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470067#pullrequestreview-3570970788
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-git/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
-index e2b45e47cc93..fcc2cae5d8c0 100644
---- a/pkgs/development/python-modules/jupyterlab-git/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab-git";
--  version = "0.51.4";
-+  version = "0.52.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyterlab";
-     repo = "jupyterlab-git";
-     tag = "v${version}";
--    hash = "sha256-8/XspIMT2x/buBKbUTknpyh0VGionozavjgi67gg1/k=";
-+    hash = "sha256-BMzn+134hSYUFrDF+4+Bs81hzSURP9VNX4D9x2UuPMQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
- 
-   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
-     inherit src;
--    hash = "sha256-9GmQv4UYH+uRPgAZed6IJC+7uMKhlXvokVwd248yi/4=";
-+    hash = "sha256-3pVc4xz5ilamCg97wdaLQliBHeSr3mPYwhgnz/lvfj0=";
-   };
- 
-   build-system = [
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
