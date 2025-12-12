@@ -1,88 +1,58 @@
-From: "bdudelsack" <bdudelsack@users.noreply.github.com>
+From: "gunnihinn" <gunnihinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: capacities: .desktop file has incorrect Exec path (AppRun instead of capacities)
-Date: Fri, 12 Dec 2025 10:07:28 +0000
-Message-ID: <470108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnats-c: fix CMake _IMPORT_PREFIX
+Date: Fri, 12 Dec 2025 10:11:22 +0000
+Message-ID: <470109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470108
-X-GitHub-Login: bdudelsack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470109
+X-GitHub-Login: gunnihinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+The generated cnats-config.cmake file looks for include files under $out but should look for them under $dev. Fix this in the same way as, for example, in [1]. See [2] for other instances.
 
-- Unstable (26.05)
+[1] https://github.com/NixOS/nixpkgs/pull/424658
+[2] https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20_import_prefix
 
-### Describe the bug
+## Things done
 
-The capacities package installs a .desktop file with `Exec=AppRun --no-sandbox %U`, which doesn't work because `AppRun` is an AppImage-internal command that doesn't exist in the Nix store path.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  1. Install capacities: `nix profile install nixpkgs#capacities`
-  2. Try to launch from application menu/launcher
-  3. Nothing happens
-
-### Expected behaviour
-
-  The .desktop file should have `Exec=capacities --no-sandbox %U` so the application can be launched from desktop environments.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-  **Current .desktop content:**
-  [Desktop Entry]
-  Name=Capacities
-  Exec=AppRun --no-sandbox %U
-  ...
-
-  **Suggested fix in `package.nix`:**
-
-  Replace the simple `install` command with a sed substitution:
-
-  ```nix
-  install -m 444 -D ${appimageContents}/capacities.desktop $out/share/applications/capacities.desktop
-  substituteInPlace $out/share/applications/capacities.desktop \
-    --replace-fail "Exec=AppRun" "Exec=capacities"
-```
-
-### System metadata
-
-  - Package: capacities
-  - Version: 1.52.6
-  - System: x86_64-linux
-
-### Notify maintainers
-
-cc @redyf 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/470108
+GitHub: https://github.com/NixOS/nixpkgs/pull/470109
+base-commit: c376cd077cca42bc837467579d0a37f430bd5eef
