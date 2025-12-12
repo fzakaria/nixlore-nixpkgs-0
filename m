@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cashews: 7.4.3 -> 7.4.4
-Date: Fri, 12 Dec 2025 18:38:50 +0000
-Message-ID: <470213.patch.a96fcc5f10ce@nixpkgs.nixlore.dev>
-In-Reply-To: <470213@nixpkgs.nixlore.dev>
-References: <470213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slimevr: 0.17.0 -> 18.1.0
+Date: Fri, 12 Dec 2025 18:40:00 +0000
+Message-ID: <470100.merged.1765564800@nixpkgs.nixlore.dev>
+In-Reply-To: <470100@nixpkgs.nixlore.dev>
+References: <470100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470213/commits/a96fcc5f10ce4927a855db6e6d68a7a9070ce20b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470100
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cashews/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cashews/default.nix b/pkgs/development/python-modules/cashews/default.nix
-index 8b0291b51830..4f1ea982051b 100644
---- a/pkgs/development/python-modules/cashews/default.nix
-+++ b/pkgs/development/python-modules/cashews/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "cashews";
--  version = "7.4.3";
-+  version = "7.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Krukov";
-     repo = "cashews";
-     tag = version;
--    hash = "sha256-L6EpSZ6ssRV9fQLuJ6SxKB8QS9fo4qAQ3YKcc1u7sHY=";
-+    hash = "sha256-KYMKqTLXQR7/pgXCOgDb9F2pelw9uyjEeJAwhWuXEZ8=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 51871acc6586329405fcb14b30991597a2e90f60.
