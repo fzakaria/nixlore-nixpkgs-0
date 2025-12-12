@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veridian: 0-unstable-2024-12-25 -> 0-unstable-2025-12-01
-Date: Fri, 12 Dec 2025 20:07:34 +0000
-Message-ID: <466822.c3647975850@nixpkgs.nixlore.dev>
-In-Reply-To: <466822@nixpkgs.nixlore.dev>
-References: <466822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: init at 4.6.5
+Date: Fri, 12 Dec 2025 20:08:45 +0000
+Message-ID: <466747.c3647979358@nixpkgs.nixlore.dev>
+In-Reply-To: <466747@nixpkgs.nixlore.dev>
+References: <466747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466822#issuecomment-3647975850
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747#issuecomment-3647979358
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6155
+Merging with the generated config seems like a good idea, however there isn't much point now that all the options are defined in nix. If I would do it again I would probably save myself the trouble of defining all options in nix and just merge with a generated conifg.
