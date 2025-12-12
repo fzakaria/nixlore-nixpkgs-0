@@ -1,57 +1,56 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tests.overriding: add overridePythonAttrs-stdenv-deprecated
-Date: Fri, 12 Dec 2025 10:39:52 +0000
-Message-ID: <470117.patch.286d3262bb73@nixpkgs.nixlore.dev>
-In-Reply-To: <470117@nixpkgs.nixlore.dev>
-References: <470117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coredns: 1.13.1 -> 1.13.2
+Date: Fri, 12 Dec 2025 10:45:16 +0000
+Message-ID: <470118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470117/commits/286d3262bb73ab5457c7651a5b3238b46117c9fc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470118
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
-(cherry picked from commit 06711e45a0316e0f33b4f903067b26e706773daf)
----
- pkgs/test/overriding.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Casual bump and add myself (@johanot) as maintainer.
+Hoping existing maintainers will accept the latter :)
 
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index cbc502a4cb84..35d38691aea1 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -348,14 +348,20 @@ let
-         expr = package-stub-libcxx.stdenv;
-         expected = pkgs.libcxxStdenv;
-       };
-+      overridePythonAttrs-stdenv-deprecated = {
-+        expr =
-+          (package-stub.overridePythonAttrs (_: {
-+            stdenv = pkgs.clangStdenv;
-+          })).stdenv;
-+        expected = pkgs.clangStdenv;
-+      };
- 
-       overridePythonAttrs = {
-         expr = (applyOverridePythonAttrs package-stub).overridePythonAttrsFlag;
-         expected = 1;
-       };
-       overridePythonAttrs-nested = {
--        expr =
--          (applyOverridePythonAttrs (applyOverridePythonAttrs package-stub)).overridePythonAttrsFlag;
-+        expr = (applyOverridePythonAttrs (applyOverridePythonAttrs package-stub)).overridePythonAttrsFlag;
-         expected = 2;
-       };
-       overrideAttrs-overridePythonAttrs-test-overrideAttrs = {
-@@ -371,8 +377,7 @@ let
-         };
-       };
-       overrideAttrs-overridePythonAttrs-test-overridePythonAttrs = {
--        expr =
--          (applyOverridePythonAttrs (overrideAttrsFooBar package-stub)) ? overridePythonAttrsFlag;
-+        expr = (applyOverridePythonAttrs (overrideAttrsFooBar package-stub)) ? overridePythonAttrsFlag;
-         expected = true;
-       };
-       overrideAttrs-overridePythonAttrs-test-commutation = {
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470118
+base-commit: ee37d10000e5de931eeeb58b13d705fd4acf04fe
