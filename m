@@ -1,27 +1,23 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: improve IPv6 support
-Date: Fri, 12 Dec 2025 09:22:13 +0000
-Message-ID: <469709.rc2613517549@nixpkgs.nixlore.dev>
-In-Reply-To: <469709.rc2610015644@nixpkgs.nixlore.dev>
-References: <469709@nixpkgs.nixlore.dev> <469709.rc2610015644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Fri, 12 Dec 2025 09:22:56 +0000
+Message-ID: <469950.rc2613519506@nixpkgs.nixlore.dev>
+In-Reply-To: <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
+References: <469950@nixpkgs.nixlore.dev> <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469709#discussion_r2613517549
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2613519506
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
-> @@ -93,6 +93,29 @@ def test_run(mock_run: Any) -> None:
-> [...]
-> +            "'some flags'",
-> +        ],
-> +        check=True,
-> +        text=True,
-> +        errors="surrogateescape",
-> +        env=None,
-> +        input=None,
-> +    )
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/serve.nix b/pkgs/development/tools/pnpm/fetch-deps/serve.nix
+> @@ -22,7 +27,12 @@ writeShellApplication {
+>  
+>      echo "Copying pnpm store '${pnpmDeps}' to temporary store..."
+>  
+> -    cp -Tr "${pnpmDeps}" "$storePath"
+> +    if [[ $fetcherVersion -ge 3 ]]; then
 
-I have added a separate unit test for ssh_host(). I've also added tests for none-IPv6 hosts there too. Does it look good to you?
+Why use `-ge 3` and not `== 3`? Maybe the 4th version will be something completely different?
