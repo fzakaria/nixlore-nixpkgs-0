@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gale-explores" <gale-explores@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 14.27.0 -> 15.0.0
-Date: Fri, 12 Dec 2025 18:41:02 +0000
-Message-ID: <470058.c3647694543@nixpkgs.nixlore.dev>
-In-Reply-To: <470058@nixpkgs.nixlore.dev>
-References: <470058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: remove myself from maintainers
+Date: Fri, 12 Dec 2025 18:41:48 +0000
+Message-ID: <470206.r3573130174@nixpkgs.nixlore.dev>
+In-Reply-To: <470206@nixpkgs.nixlore.dev>
+References: <470206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470058#issuecomment-3647694543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470206#pullrequestreview-3573130174
+X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sarahec is a maintainer of all touched packages.
+Hey. Thanks for all your active contributions both on this and upstream SlimeVR. I was quite sad to see that you don't appear to be part of SlimeVR anymore. I'd love if you stayed a maintainer here regardless of that odd post, but it's up to you.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: gale-explores <gale-explores@users.noreply.github.com>
