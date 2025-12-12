@@ -1,16 +1,24 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.43.1 -> 1.45.0
-Date: Fri, 12 Dec 2025 06:41:27 +0000
-Message-ID: <470066.c3645140345@nixpkgs.nixlore.dev>
-In-Reply-To: <470066@nixpkgs.nixlore.dev>
-References: <470066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] alpaca: 8.5.0 -> 8.5.1
+Date: Fri, 12 Dec 2025 06:47:01 +0000
+Message-ID: <470076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470066#issuecomment-3645140345
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes:
-- https://github.com/NixOS/nixpkgs/pull/469392
+Bot-based backport to `release-25.11`, triggered by a label in #470039.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470076
+base-commit: bb89e582e88f24890e285c189acd5426f9381cb0
