@@ -1,82 +1,70 @@
 From: "Luana" <luana@luana.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/actual: Allow for user and group setting
-Date: Fri, 12 Dec 2025 21:47:23 +0000
-Message-ID: <470256.patch.3a535dc67f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/actual: Add tests for user, group, port and dataDir setting
+Date: Fri, 12 Dec 2025 21:47:24 +0000
+Message-ID: <470256.patch.f884556f2c4c@nixpkgs.nixlore.dev>
 In-Reply-To: <470256@nixpkgs.nixlore.dev>
 References: <470256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470256/commits/3a535dc67f4e2f8d18eb33332aa96315b5512f88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470256/commits/f884556f2c4c6343e70b7b8b44162a70d7bc0d76
 X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/actual.nix | 39 +++++++++++++++++++---
- 1 file changed, 35 insertions(+), 4 deletions(-)
+ nixos/tests/actual.nix | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/actual.nix b/nixos/modules/services/web-apps/actual.nix
-index 29180036af9f..f51b0c9a0dba 100644
---- a/nixos/modules/services/web-apps/actual.nix
-+++ b/nixos/modules/services/web-apps/actual.nix
-@@ -31,6 +31,26 @@ in
-       description = "Whether to open the firewall for the specified port.";
+diff --git a/nixos/tests/actual.nix b/nixos/tests/actual.nix
+index 26ddcb3d236e..77020fc6c47c 100644
+--- a/nixos/tests/actual.nix
++++ b/nixos/tests/actual.nix
+@@ -9,8 +9,47 @@
+       services.actual.enable = true;
      };
  
-+    user = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      description = ''
-+        User account under which Actual runs.
++  nodes.machine2 =
++    { ... }:
++    {
++      services.actual = {
++        enable = true;
++        user = "actual";
++        group = "actual";
++        settings = {
++          port = 7000;
++          dataDir = "/var/lib/actual-test";
++        };
++      };
 +
-+        If null is specified (default), a temporary user will be created by systemd. Otherwise won't be automatically created by the service.
-+      '';
++      users.users.actual = {
++        group = "actual";
++        home = "/var/lib/actual-test";
++        isSystemUser = true;
++      };
++
++      users.groups.actual = { };
++
++      systemd.tmpfiles.settings = {
++        "10-actualdir" = {
++          "/var/lib/actual-test" = {
++            d = {
++              group = "actual";
++              mode = "0755";
++              user = "actual";
++            };
++          };
++        };
++      };
 +    };
 +
-+    group = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-+      default = null;
-+      description = ''
-+        Group account under which Actual runs.
+   testScript = ''
++    start_all()
 +
-+        If null is specified (default), a temporary user will be created by systemd. Otherwise won't be automatically created by the service.
-+      '';
-+    };
+     machine.wait_for_open_port(3000)
+     machine.succeed("curl -fvvv -Ls http://localhost:3000/ | grep 'Actual'")
 +
-     settings = mkOption {
-       default = { };
-       description = ''
-@@ -101,9 +121,6 @@ in
- 
-       serviceConfig = {
-         ExecStart = getExe cfg.package;
--        DynamicUser = true;
--        User = "actual";
--        Group = "actual";
-         StateDirectory = "actual";
-         RuntimeDirectory = "actual";
-         WorkingDirectory = cfg.settings.dataDir;
-@@ -146,7 +163,21 @@ in
-           "@pkey"
-         ];
-         UMask = "0077";
--      };
-+      }
-+      // (
-+        if cfg.user != null then
-+          {
-+            DynamicUser = false;
-+            Group = cfg.group;
-+            User = cfg.user;
-+          }
-+        else
-+          {
-+            DynamicUser = true;
-+            User = "actual";
-+            Group = "actual";
-+          }
-+      );
-     };
-   };
- 
++    machine2.wait_for_open_port(7000)
++    machine2.succeed("curl -fvvv -Ls http://localhost:7000/ | grep 'Actual'")
+   '';
+ }
