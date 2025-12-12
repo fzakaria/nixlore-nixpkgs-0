@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdot: 1.4 -> 1.6
-Date: Fri, 12 Dec 2025 12:37:18 +0000
-Message-ID: <470133.patch.c89381f99bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <470133@nixpkgs.nixlore.dev>
-References: <470133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] haskellPackages.http2-tls: fix eval
+Date: Fri, 12 Dec 2025 12:42:38 +0000
+Message-ID: <470134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470133/commits/c89381f99bf7ddcf515789463b258282d683ce5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470134
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xdot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #469928.
 
-diff --git a/pkgs/development/python-modules/xdot/default.nix b/pkgs/development/python-modules/xdot/default.nix
-index 6ac7981e1660..fc855ca615c1 100644
---- a/pkgs/development/python-modules/xdot/default.nix
-+++ b/pkgs/development/python-modules/xdot/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "xdot";
--  version = "1.4";
-+  version = "1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jrfonseca";
-     repo = "xdot.py";
-     rev = version;
--    hash = "sha256-fkO1bINRkCCzVRrQg9+vIODbN+bpXq2OHBKkzzZUZNA=";
-+    hash = "sha256-eOuD8q7qN2MAFklIy28lfR0nEMsKDqVO+HE3+M0k5T0=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470134
+base-commit: ee4bd40f987c2559989e5151b333a1795982b13f
