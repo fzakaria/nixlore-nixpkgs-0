@@ -1,36 +1,24 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] victorialogs: run tests via passthru.tests
+Subject: Re: [PATCH 000/100] Fix swap module shellcheck failure
 Date: Fri, 12 Dec 2025 22:23:03 +0000
-Message-ID: <470269.patch.8bf03fbc6e09@nixpkgs.nixlore.dev>
+Message-ID: <470269.r3573777721@nixpkgs.nixlore.dev>
 In-Reply-To: <470269@nixpkgs.nixlore.dev>
 References: <470269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/8bf03fbc6e09070c62a46b3f2e8a9b480a5c3775
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269#pullrequestreview-3573777721
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a2cf882ce6d7eb14d3d5337a3be847748976855)
----
- pkgs/by-name/vi/victorialogs/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index db4f7c868503..9f562333faaf 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -48,11 +48,7 @@ buildGoModule (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru = {
--    tests = {
--      inherit (nixosTests)
--        victorialogs
--        ;
--    };
-+    tests = lib.recurseIntoAttrs nixosTests.victorialogs;
-     updateScript = nix-update-script { };
-   };
- 
+The PR's base branch is set to `master`, but 1335 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
+  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc 09eb77e94fa25202af8f3e81ddc7353d9970ac1b
+  git push --force-with-lease
+  ```
