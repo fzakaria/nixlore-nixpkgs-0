@@ -1,15 +1,15 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: remove all-packages.nix overrides of packages defined in by-name (A-C)
-Date: Fri, 12 Dec 2025 04:16:59 +0000
-Message-ID: <469771.r3570233021@nixpkgs.nixlore.dev>
-In-Reply-To: <469771@nixpkgs.nixlore.dev>
-References: <469771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.60.0 -> 0.61.0
+Date: Fri, 12 Dec 2025 04:23:04 +0000
+Message-ID: <470006.c3644848764@nixpkgs.nixlore.dev>
+In-Reply-To: <470006@nixpkgs.nixlore.dev>
+References: <470006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771#pullrequestreview-3570233021
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470006#issuecomment-3644848764
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clash-verge-rev lgtm
+@NixOS/nixpkgs-merge-bot merge
