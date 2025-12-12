@@ -1,72 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amp-cli: 0.0.1764921674-g2aab2c -> 0.0.1765512638-g55c240
-Date: Fri, 12 Dec 2025 07:24:16 +0000
-Message-ID: <470080.patch.b1c58c62dc20@nixpkgs.nixlore.dev>
-In-Reply-To: <470080@nixpkgs.nixlore.dev>
-References: <470080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: prefer standard name for old and final Attrs
+Date: Fri, 12 Dec 2025 07:28:23 +0000
+Message-ID: <470081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470080/commits/b1c58c62dc202c8e68ae1eb3ed0c6ef67283a7af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470081
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amp-cli/package-lock.json | 8 ++++----
- pkgs/by-name/am/amp-cli/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/am/amp-cli/package-lock.json b/pkgs/by-name/am/amp-cli/package-lock.json
-index b2bfa353734b..585a72e7aa8c 100644
---- a/pkgs/by-name/am/amp-cli/package-lock.json
-+++ b/pkgs/by-name/am/amp-cli/package-lock.json
-@@ -5,7 +5,7 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@sourcegraph/amp": "^0.0.1764921674-g2aab2c"
-+        "@sourcegraph/amp": "^0.0.1765512638-g55c240"
-       }
-     },
-     "node_modules/@napi-rs/keyring": {
-@@ -228,9 +228,9 @@
-       }
-     },
-     "node_modules/@sourcegraph/amp": {
--      "version": "0.0.1764921674-g2aab2c",
--      "resolved": "https://registry.npmjs.org/@sourcegraph/amp/-/amp-0.0.1764921674-g2aab2c.tgz",
--      "integrity": "sha512-TWDUHrEX1qK0nS1bg740q2+m0z3O/Udr5+8rqU97lchgYBVVzlrNhDrvy/dbzOoAc0m0FX9R1WFsdRTcgWv7bQ==",
-+      "version": "0.0.1765512638-g55c240",
-+      "resolved": "https://registry.npmjs.org/@sourcegraph/amp/-/amp-0.0.1765512638-g55c240.tgz",
-+      "integrity": "sha512-OwBrOrcgKJtQ+ROCbSkrzFPWvxG9Jy4Us86moPWDcsecBGpaaJrOSf19bDSr9LJZ6vAJUN2lEF4CVQ9GWTgcDg==",
-       "license": "Amp Commercial License",
-       "dependencies": {
-         "@napi-rs/keyring": "1.1.9"
-diff --git a/pkgs/by-name/am/amp-cli/package.nix b/pkgs/by-name/am/amp-cli/package.nix
-index 3b5c9dfa7587..793d1b953563 100644
---- a/pkgs/by-name/am/amp-cli/package.nix
-+++ b/pkgs/by-name/am/amp-cli/package.nix
-@@ -9,11 +9,11 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "amp-cli";
--  version = "0.0.1764921674-g2aab2c";
-+  version = "0.0.1765512638-g55c240";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@sourcegraph/amp/-/amp-${finalAttrs.version}.tgz";
--    hash = "sha256-N4BSXADVFAkvpVTDVJTnwGwmavydRT2Utq2SZdQiiVI=";
-+    hash = "sha256-4AETzU+Ni/tOgNLVQuNs43xqXiyLRxdj/WA55cduDms=";
-   };
- 
-   postPatch = ''
-@@ -45,7 +45,7 @@ buildNpmPackage (finalAttrs: {
-     chmod +x bin/amp-wrapper.js
-   '';
- 
--  npmDepsHash = "sha256-RtvUbBeHyKmMMplg+vy49ZW5SulZIFcNXIHhw6kDgpU=";
-+  npmDepsHash = "sha256-nQ6cI2KHlJRMwbmrCFoxAltEeCDBkQxLC+xoxPL5SVA=";
- 
-   propagatedBuildInputs = [
-     ripgrep
+There are 468 occurences of  "old: " attrs pattern
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470081
+base-commit: 83d9f516c4b1b710bc78f1654eddb4e6a96a4c6a
