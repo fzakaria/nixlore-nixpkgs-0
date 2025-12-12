@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cameractrls: 0.6.9 -> 0.6.10
-Date: Fri, 12 Dec 2025 04:40:18 +0000
-Message-ID: <470059.patch.3009626bcfb8@nixpkgs.nixlore.dev>
-In-Reply-To: <470059@nixpkgs.nixlore.dev>
-References: <470059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elegant-sddm: replace with Qt6 compatible repo
+Date: Fri, 12 Dec 2025 04:43:56 +0000
+Message-ID: <470060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470059/commits/3009626bcfb89cfe2bfbc43cd815fa2d5143488a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470060
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2982dddd891bd3bd2bf6b6313a87b183812a64d)
----
- pkgs/by-name/ca/cameractrls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+SDDM theme "Elegant" but with support for qt6
 
-diff --git a/pkgs/by-name/ca/cameractrls/package.nix b/pkgs/by-name/ca/cameractrls/package.nix
-index d67c5712fa3b..dc74233bb324 100644
---- a/pkgs/by-name/ca/cameractrls/package.nix
-+++ b/pkgs/by-name/ca/cameractrls/package.nix
-@@ -40,14 +40,14 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "cameractrls";
--  version = "0.6.9";
-+  version = "0.6.10";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "soyersoyer";
-     repo = "cameractrls";
-     rev = "v${version}";
--    hash = "sha256-eQwTEu8lBToh3N8FSlNQbTIGnIejnJLKScyN07jnzqQ=";
-+    hash = "sha256-WtFwi7X2RvOqx8sYLhzurm6DYbwbVOswYJfb17aORF0=";
-   };
- 
-   postPatch = ''
+With the dropping of qt5 with sddm in [#444954](https://github.com/NixOS/nixpkgs/pull/444954) the package `elegant-sddm` will not work and another [repo](https://github.com/rainD4X/Elegant-sddm-qt6) does fix it for qt6. I just was not sure if we should replace the old package since in theory it's not usable now or just create a new package.
+
+@GaetanLepage thoughts on replacing vs. just a new package?
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [X] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470060
+base-commit: a2136add4b7c4efb540e6381c5ed7d537ed75d37
