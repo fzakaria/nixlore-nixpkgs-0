@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 580.105.08 -> 580.119.02
-Date: Fri, 12 Dec 2025 20:48:18 +0000
-Message-ID: <470229.merged.1765572498@nixpkgs.nixlore.dev>
-In-Reply-To: <470229@nixpkgs.nixlore.dev>
-References: <470229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinfoil-cli: 0.10.2 -> 0.10.3
+Date: Fri, 12 Dec 2025 20:48:36 +0000
+Message-ID: <470115.r3573560654@nixpkgs.nixlore.dev>
+In-Reply-To: <470115@nixpkgs.nixlore.dev>
+References: <470115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470229
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470115#pullrequestreview-3573560654
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf5277a5c1fc11425de2f2f14c92b1a8774990df.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
