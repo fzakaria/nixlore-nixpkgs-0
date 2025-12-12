@@ -1,15 +1,32 @@
-From: "Naraenda" <Naraenda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
-Date: Sun, 07 Dec 2025 01:22:35 +0000
-Message-ID: <459868.c3621458586@nixpkgs.nixlore.dev>
-In-Reply-To: <459868@nixpkgs.nixlore.dev>
-References: <459868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.7.34 -> 1.8.26
+Date: Fri, 12 Dec 2025 09:40:58 +0000
+Message-ID: <460030.c3645706643@nixpkgs.nixlore.dev>
+In-Reply-To: <460030@nixpkgs.nixlore.dev>
+References: <460030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868#issuecomment-3621458586
-X-GitHub-Login: Naraenda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460030#issuecomment-3645706643
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recent changes in the `.csproj`-files made the post-fixup much easier. Also the trainer/callibration tool should be fetched from the other repositories. I'm currently just fetching latest release (like what baballonia does in CI). [You can see the out-of-tree package I wrote for it.](https://github.com/Naraenda/nix-config/blob/develop/pkgs/baballonia-git/default.nix)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460030`
+Commit: `c1d5548ff82b36f9d55c49f2a7c1a67e5a32eb6f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
