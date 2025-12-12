@@ -1,53 +1,41 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gdb: move to by-name, modernize, enable tests
-Date: Fri, 12 Dec 2025 13:56:20 +0000
-Message-ID: <470156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gdb: remove needless assert
+Date: Fri, 12 Dec 2025 13:56:21 +0000
+Message-ID: <470156.patch.0a4634fce60e@nixpkgs.nixlore.dev>
+In-Reply-To: <470156@nixpkgs.nixlore.dev>
+References: <470156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470156/commits/0a4634fce60e989ec857ed30c9e0f97ccab98a51
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also enabled tests
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+python3 is always available in scope
 ---
+ pkgs/development/tools/misc/gdb/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470156
-base-commit: 19589ecd6da197cb9bb63508c172c2f55a8a0eaf
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 9ca6edd26495..82d33bfbc4ce 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -26,7 +26,7 @@
+   libiconv,
+ 
+   pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin,
+-  python3 ? null,
++  python3,
+   enableDebuginfod ? lib.meta.availableOn stdenv.hostPlatform elfutils,
+   elfutils,
+   guile ? null,
+@@ -49,8 +49,6 @@ let
+   ) "${stdenv.targetPlatform.config}-";
+ in
+ 
+-assert pythonSupport -> python3 != null;
+-
+ stdenv.mkDerivation rec {
+   pname = targetPrefix + basename + lib.optionalString hostCpuOnly "-host-cpu-only";
+   version = "17.1";
