@@ -1,24 +1,27 @@
-From: "adrlau" <adrlau@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp: init at master-406-d939f6e
-Date: Fri, 12 Dec 2025 16:23:26 +0000
-Message-ID: <469575.c3647256696@nixpkgs.nixlore.dev>
-In-Reply-To: <469575@nixpkgs.nixlore.dev>
-References: <469575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bob-nvim: init at 4.1.6
+Date: Fri, 12 Dec 2025 16:24:24 +0000
+Message-ID: <469880.rc2614842096@nixpkgs.nixlore.dev>
+In-Reply-To: <469880.rc2612019125@nixpkgs.nixlore.dev>
+References: <469880@nixpkgs.nixlore.dev> <469880.rc2612019125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469575#issuecomment-3647256696
-X-GitHub-Login: adrlau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469880#discussion_r2614842096
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did cleanup and update / restructure like you suggested.  
-(Not sure if the innlining was like you wanted, so please take a look at that)
+> diff --git a/pkgs/by-name/bo/bob-nvim/package.nix b/pkgs/by-name/bo/bob-nvim/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    installShellCompletion --cmd bob \
+> +      --bash <($out/bin/bob complete bash) \
+> +      --fish <($out/bin/bob complete fish) \
+> +      --zsh <($out/bin/bob complete zsh) \
+> +      --nushell <($out/bin/bob complete nushell)
+> +  '';
 
-Removed the python stuff, because the script seems to have been removed from uppstream.
-
-Added the packages with -vulkan rocm and cuda, with overrides for the support, much like llama-cpp does. 
-With that I have now tested on vulkan and cuda now, and seems to work.
-
-I have tried compiling for rocm, but i dont have an officially supported rocm gpu (6700xt), and building the dependency  rocm-llvm-libcxx-6.0.2 fails on my machine. 
-I have no way to personally test darwin stuff.
+If I understand it correctly it makes shell completions work even when cross compiling, which I feel like could be useful. This is very much non-blocking though, so feel free to not include it.
