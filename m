@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asusrouter: 1.21.1 -> 1.21.3
-Date: Fri, 12 Dec 2025 08:07:21 +0000
-Message-ID: <470042.r3570769653@nixpkgs.nixlore.dev>
-In-Reply-To: <470042@nixpkgs.nixlore.dev>
-References: <470042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: remove K3s test exclusion from yamlfmt
+Date: Fri, 12 Dec 2025 08:08:51 +0000
+Message-ID: <469989.r3570773697@nixpkgs.nixlore.dev>
+In-Reply-To: <469989@nixpkgs.nixlore.dev>
+References: <469989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470042#pullrequestreview-3570769653
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469989#pullrequestreview-3570773697
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+Thanks
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>
