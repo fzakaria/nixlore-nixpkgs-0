@@ -1,53 +1,43 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] yt-dlp: make deno available to python dependents
-Date: Fri, 12 Dec 2025 22:22:53 +0000
-Message-ID: <470269.patch.db056e9c348d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] nixos/ddclient: fix missing 'password=' config key
+Date: Fri, 12 Dec 2025 22:22:54 +0000
+Message-ID: <470269.patch.07b025a452a6@nixpkgs.nixlore.dev>
 In-Reply-To: <470269@nixpkgs.nixlore.dev>
 References: <470269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/db056e9c348d357634808fbd9a82ab0c28a1efa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470269/commits/07b025a452a65cb3b0efd4db602a232e84896c8d
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 89b0cab3ee8f3f1b00d968fc21afa8091a6b024d)
----
- pkgs/by-name/yt/yt-dlp/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+The `password=` prefix was missing for the `protocol == nsupdate` and
+`secretsFile != null` cases. As a result, there's a line in the
+generated config file containing only the path to the secrets file / the
+`secrets_placeholder`, which `ddclient` interprets as a hostname for
+which to update a DNS entry, which won't work for obvious reasons.
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 977dd7b10ce5..0bfbab877b87 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -38,6 +38,13 @@ python3Packages.buildPythonApplication rec {
-     substituteInPlace yt_dlp/networking/_curlcffi.py \
-       --replace-fail "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version < (0, 14)" \
-       "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version"
-+    ${lib.optionalString javascriptSupport ''
-+      # deno is required for full YouTube support (since 2025.11.12).
-+      # This makes yt-dlp find deno even if it is used as a python dependency, i.e. in kodiPackages.sendtokodi.
-+      # Crafted so people can replace deno with one of the other JS runtimes.
-+      substituteInPlace yt_dlp/utils/_jsruntime.py \
-+        --replace-fail "path = _determine_runtime_path(self._path, '${deno.meta.mainProgram}')" "path = '${lib.getExe deno}'"
-+    ''}
-   '';
- 
-   build-system = with python3Packages; [ hatchling ];
-@@ -87,7 +94,6 @@ python3Packages.buildPythonApplication rec {
- 
-   # Ensure these utilities are available in $PATH:
-   # - ffmpeg: post-processing & transcoding support
--  # - deno: required for full YouTube support (since 2025.11.12)
-   # - rtmpdump: download files over RTMP
-   # - atomicparsley: embedding thumbnails
-   makeWrapperArgs =
-@@ -95,7 +101,6 @@ python3Packages.buildPythonApplication rec {
-       packagesToBinPath =
-         lib.optional atomicparsleySupport atomicparsley
-         ++ lib.optional ffmpegSupport ffmpeg-headless
--        ++ lib.optional javascriptSupport deno
-         ++ lib.optional rtmpSupport rtmpdump;
-     in
-     lib.optionals (packagesToBinPath != [ ]) [
+(cherry picked from commit 1af18e36bfdd7364e81a2e31e1807b875bcb4202)
+---
+ nixos/modules/services/networking/ddclient.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+index 773387939a7c..826e387383a6 100644
+--- a/nixos/modules/services/networking/ddclient.nix
++++ b/nixos/modules/services/networking/ddclient.nix
+@@ -20,11 +20,11 @@ let
+     ${lib.optionalString (cfg.username != "") "login=${cfg.username}"}
+     ${
+       if cfg.protocol == "nsupdate" then
+-        "/run/${RuntimeDirectory}/ddclient.key"
++        "password=/run/${RuntimeDirectory}/ddclient.key"
+       else if (cfg.passwordFile != null) then
+         "password=@password_placeholder@"
+       else if (cfg.secretsFile != null) then
+-        "@secrets_placeholder@"
++        "password=@secrets_placeholder@"
+       else
+         ""
+     }
