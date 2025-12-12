@@ -1,15 +1,19 @@
-From: "cachebag" <cachebag@users.noreply.github.com>
+From: "gcleroux" <gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nmrs-gui: init at 1.5.1
-Date: Fri, 12 Dec 2025 19:59:01 +0000
-Message-ID: <467311.c3647951682@nixpkgs.nixlore.dev>
-In-Reply-To: <467311@nixpkgs.nixlore.dev>
-References: <467311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazecor: 1.7.0 -> 1.8.3
+Date: Fri, 12 Dec 2025 23:57:03 +0000
+Message-ID: <467161.r3573942833@nixpkgs.nixlore.dev>
+In-Reply-To: <467161@nixpkgs.nixlore.dev>
+References: <467161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467311#issuecomment-3647951682
-X-GitHub-Login: cachebag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467161#pullrequestreview-3573942833
+X-GitHub-Login: gcleroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again @joncorv for this kind gesture. Was just curious if I could get an update on this? @dotlambda
+Approved.
+
+LGTM
+
+Reviewed-by: gcleroux <gcleroux@users.noreply.github.com>
