@@ -1,56 +1,104 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imhex: 1.37.4 -> 1.38.1
-Date: Fri, 12 Dec 2025 10:18:13 +0000
-Message-ID: <470111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imhex: 1.37.4 -> 1.38.1
+Date: Fri, 12 Dec 2025 10:18:14 +0000
+Message-ID: <470111.patch.f2642a9101a8@nixpkgs.nixlore.dev>
+In-Reply-To: <470111@nixpkgs.nixlore.dev>
+References: <470111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470111/commits/f2642a9101a8bedccbc9b7870f3cb9eda657f1a9
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates ImHex to the [v1.38 release](https://github.com/WerWolv/ImHex/releases/tag/v1.38.0).
-The pattern repository is now installed via CMake, so I've removed the copy step. I've not tested the MacOS build though, so it might need more adjustments.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/im/imhex/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470111
-base-commit: e16eb5648fcc2dfab4ef1b174d9f5cca88764735
+diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+index 794dbf6a60ae..bc563ca95895 100644
+--- a/pkgs/by-name/im/imhex/package.nix
++++ b/pkgs/by-name/im/imhex/package.nix
+@@ -20,22 +20,21 @@
+   fmt_11,
+   nlohmann_json,
+   yara,
+-  rsync,
+   nix-update-script,
+   autoPatchelfHook,
+   makeWrapper,
+ }:
+ 
+ let
+-  version = "1.37.4";
+-  patterns_version = "1.37.4";
++  version = "1.38.1";
++  patterns_version = "1.38.1";
+ 
+   patterns_src = fetchFromGitHub {
+     name = "ImHex-Patterns-source-${patterns_version}";
+     owner = "WerWolv";
+     repo = "ImHex-Patterns";
+     tag = "ImHex-v${patterns_version}";
+-    hash = "sha256-2NgMYaG6+XKp0fIHAn3vAcoXXa3EF4HV01nI+t1IL1U=";
++    hash = "sha256-MqQHzR5lKWhQI6pIX1kbAPDVG18UrMJM45mtIe/ggJE=";
+   };
+ 
+ in
+@@ -49,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "WerWolv";
+     repo = "ImHex";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uenwAaIjtBzrtiLdy6fh5TxtbWtUJbtybNOLP3+8blA=";
++    hash = "sha256-lkpFiXuEF72nBkPuInv683Ct1Uu+uZ0PGejI9cVEUp0=";
+   };
+ 
+   strictDeps = true;
+@@ -60,7 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     perl
+     pkg-config
+-    rsync
+     makeWrapper
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+@@ -78,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mbedtls
+     nlohmann_json
+     yara
++    llvm
+   ];
+ 
+   # autoPatchelfHook only searches for *.so and *.so.*, and won't find *.hexpluglib
+@@ -104,17 +103,18 @@ stdenv.mkDerivation (finalAttrs: {
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+ 
+   # Comment out fixup_bundle in PostprocessBundle.cmake as we are not building a standalone application
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++  postPatch = ''
++    # Link patterns source into location expected by cmake when IMHEX_OFFLINE_BUILD is set
++    ln -s ${patterns_src} ImHex-Patterns
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace cmake/modules/PostprocessBundle.cmake \
+       --replace-fail "fixup_bundle" "#fixup_bundle"
+   '';
+ 
+-  # rsync is used here so we can not copy the _schema.json files
+   postInstall =
+     if stdenv.hostPlatform.isLinux then
+       ''
+-        mkdir -p $out/share/imhex
+-        rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,nodes,patterns} $out/share/imhex
+         # without this imhex is not able to find pattern files
+         wrapProgram $out/bin/imhex --prefix XDG_DATA_DIRS : $out/share
+       ''
+@@ -122,7 +122,6 @@ stdenv.mkDerivation (finalAttrs: {
+       ''
+         mkdir -p $out/Applications
+         mv $out/imhex.app $out/Applications
+-        rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,nodes,patterns} "$out/Applications/imhex.app/Contents/MacOS"
+         install_name_tool \
+           -change "$out/lib/libimhex.${finalAttrs.version}${stdenv.hostPlatform.extensions.sharedLibrary}" \
+           "@executable_path/../Frameworks/libimhex.${finalAttrs.version}${stdenv.hostPlatform.extensions.sharedLibrary}" \
