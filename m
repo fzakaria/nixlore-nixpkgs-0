@@ -1,37 +1,23 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildRebar3: copy src for use in mix deps
-Date: Fri, 12 Dec 2025 14:39:31 +0000
-Message-ID: <470162.patch.c05324bf11c6@nixpkgs.nixlore.dev>
-In-Reply-To: <470162@nixpkgs.nixlore.dev>
-References: <470162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdk-ciel: init at 2.3.1
+Date: Fri, 12 Dec 2025 14:46:32 +0000
+Message-ID: <470163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470162/commits/c05324bf11c6c8c8f976538b34267a49676bae0f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470163
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/build-rebar3.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Add https://github.com/fossi-foundation/ciel.
+It's a requirement for librelane which I'm going to add later.
 
-diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
-index 77b40461f80e..f59856953af4 100644
---- a/pkgs/development/beam-modules/build-rebar3.nix
-+++ b/pkgs/development/beam-modules/build-rebar3.nix
-@@ -89,6 +89,14 @@ let
-         ''
-         + postPatch;
- 
-+        preConfigure = ''
-+          # Copy the source so it can be used by mix projects
-+          # do this before building to avoid build artifacts but after patching
-+          # to include any modifications
-+          mkdir -p $out/src
-+          cp -r "." "$out/src"
-+        '';
-+
-         buildPhase = ''
-           runHook preBuild
-           HOME=. rebar3 bare compile --paths "."
+- Built on platform:
+  - [x ] x86_64-linux
+
+Maybe you can have a look @eljamm, @imincik .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470163
+base-commit: eea0ecccbc3ab5fab097dcb6f8e240203882aedf
