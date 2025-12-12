@@ -1,53 +1,62 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "William Phetsinorath" <william.phetsinorath@shikanime.studio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghstack: fix package build failure after Poetry to uv migration
-Date: Fri, 12 Dec 2025 21:27:10 +0000
-Message-ID: <470250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghstack: fix package build failure after Poetry to uv migration
+Date: Fri, 12 Dec 2025 21:27:11 +0000
+Message-ID: <470250.patch.d7e7825bd3d7@nixpkgs.nixlore.dev>
+In-Reply-To: <470250@nixpkgs.nixlore.dev>
+References: <470250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470250/commits/d7e7825bd3d7793523b02ddeffe15bcf52bdd6a7
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: William Phetsinorath <william.phetsinorath@shikanime.studio>
+Change-Id: Id68e4d607dbc2c9e3528b563dd1906236a6a6964
 ---
+ pkgs/by-name/gh/ghstack/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470250
-base-commit: 98906a890a8926f98d3d0b01ce1b91fda49ebeb5
+diff --git a/pkgs/by-name/gh/ghstack/package.nix b/pkgs/by-name/gh/ghstack/package.nix
+index 179b74c1d7a8..9e8ef3e0b628 100644
+--- a/pkgs/by-name/gh/ghstack/package.nix
++++ b/pkgs/by-name/gh/ghstack/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+ }:
+ 
+-python3.pkgs.buildPythonApplication {
++python3.pkgs.buildPythonApplication rec {
+   pname = "ghstack";
+   version = "0.12.0";
+   pyproject = true;
+@@ -12,11 +12,16 @@ python3.pkgs.buildPythonApplication {
+   src = fetchFromGitHub {
+     owner = "ezyang";
+     repo = "ghstack";
+-    rev = "fa7e7023d798aad6b115b88c5ad67ce88a4fc2a6";
+-    hash = "sha256-Ywwjeupa8eE/vkrbl5SIbvQs53xaLnq9ieWRFwzmuuc=";
++    tag = version;
++    hash = "sha256-pLKwDezkwGrqYgP4WnIl5nAam6bMNO6BK+xbxhp7Aq8=";
+   };
+ 
+-  build-system = [ python3.pkgs.poetry-core ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'requires = ["uv_build>=0.6,<0.7"]' 'requires = ["uv_build>=0.6"]'
++  '';
++
++  build-system = [ python3.pkgs.uv-build ];
+ 
+   dependencies = with python3.pkgs; [
+     aiohttp
+@@ -27,7 +32,7 @@ python3.pkgs.buildPythonApplication {
+     typing-extensions
+   ];
+ 
+-  pythonImportsCheck = [ "ghstack" ];
++  pythonImportsCheck = [ "ghstack.cli" ];
+ 
+   meta = {
+     description = "Submit stacked diffs to GitHub on the command line";
