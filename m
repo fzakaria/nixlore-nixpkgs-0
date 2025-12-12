@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: remove myself from maintainers
-Date: Fri, 12 Dec 2025 20:18:56 +0000
-Message-ID: <470206.c3648014339@nixpkgs.nixlore.dev>
-In-Reply-To: <470206@nixpkgs.nixlore.dev>
-References: <470206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 5.2.13 -> 5.2.14
+Date: Fri, 12 Dec 2025 20:19:39 +0000
+Message-ID: <470107.r3573463955@nixpkgs.nixlore.dev>
+In-Reply-To: <470107@nixpkgs.nixlore.dev>
+References: <470107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470206#issuecomment-3648014339
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470107#pullrequestreview-3573463955
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems there was no offense intended from upstream so I hope there are no hard feelings here. That being said, you are of course welcome to maintain whatever you choose to. Thanks for your work on this and I hope you will stay active in other areas of nixpkgs.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
