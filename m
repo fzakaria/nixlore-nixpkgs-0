@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] k3s: update all packages
-Date: Fri, 12 Dec 2025 08:16:37 +0000
-Message-ID: <468946.merged.1765527397@nixpkgs.nixlore.dev>
-In-Reply-To: <468946@nixpkgs.nixlore.dev>
-References: <468946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-vlm: 0.3.3 -> 0.3.9
+Date: Fri, 12 Dec 2025 08:48:02 +0000
+Message-ID: <468778.c3645523896@nixpkgs.nixlore.dev>
+In-Reply-To: <468778@nixpkgs.nixlore.dev>
+References: <468778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468946
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468778#issuecomment-3645523896
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 506abd55ba21c76b5d09ba4ec32a171a8ae18376.
+@GaetanLepage I assume it builds on darwin, can you post nixpkgs-review
