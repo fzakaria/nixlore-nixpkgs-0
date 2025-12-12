@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashmq: 1.23.2 -> 1.24.0
-Date: Fri, 12 Dec 2025 07:37:43 +0000
-Message-ID: <470028.r3570675445@nixpkgs.nixlore.dev>
-In-Reply-To: <470028@nixpkgs.nixlore.dev>
-References: <470028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trgui-ng: 1.5.0 -> 1.5.1
+Date: Fri, 12 Dec 2025 07:39:29 +0000
+Message-ID: <469810.merged.1765525169@nixpkgs.nixlore.dev>
+In-Reply-To: <469810@nixpkgs.nixlore.dev>
+References: <469810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470028#pullrequestreview-3570675445
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469810
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as bcf7768b660dc807e6c99dd51cae886b5de2acbb.
