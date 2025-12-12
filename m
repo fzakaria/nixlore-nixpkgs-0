@@ -1,8 +1,8 @@
 From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dingtalk: init linux at 8.1.0.6021101 and darwin at 8.2.10
-Date: Fri, 12 Dec 2025 09:32:32 +0000
-Message-ID: <431371.closed.1765531952@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2025 09:33:20 +0000
+Message-ID: <431371.reopened.1765532000@nixpkgs.nixlore.dev>
 In-Reply-To: <431371@nixpkgs.nixlore.dev>
 References: <431371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
