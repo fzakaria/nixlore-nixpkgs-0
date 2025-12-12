@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
-Date: Fri, 12 Dec 2025 15:34:00 +0000
-Message-ID: <469996.rc2614645545@nixpkgs.nixlore.dev>
-In-Reply-To: <469996.rc2612963947@nixpkgs.nixlore.dev>
-References: <469996@nixpkgs.nixlore.dev> <469996.rc2612963947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: remove K3s test exclusion from yamlfmt
+Date: Fri, 12 Dec 2025 15:37:05 +0000
+Message-ID: <469989.merged.1765553825@nixpkgs.nixlore.dev>
+In-Reply-To: <469989@nixpkgs.nixlore.dev>
+References: <469989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996#discussion_r2614645545
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469989
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-> @@ -74,11 +75,23 @@ rustPlatform.buildRustPackage.override
-> [...]
-> +            --fish <(CARGO_COMPLETE=fish cargo) \
-> +            --zsh <(CARGO_COMPLETE=zsh cargo)
-> +        ''
-> +      else
-> +        ''
-> +          installShellCompletion --name cargo \
-> +            --bash src/tools/cargo/src/etc/cargo.bashcomp.sh \
-> +            --fish ${pkgsBuildBuild.cargo}/share/fish/vendor_completions.d/*.fish \
-
-Yeah, it's decently common.
+Merged into master as 1e0e4f2df5a72eea0df19789575f6402d2981b48.
