@@ -1,10 +1,12 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-lspconfig: 2025-12-11 -> 2025-12-12
-Date: Fri, 12 Dec 2025 20:34:49 +0000
-Message-ID: <470237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-lspconfig: 2025-12-11 -> 2025-12-12
+Date: Fri, 12 Dec 2025 20:34:50 +0000
+Message-ID: <470237.patch.bf9f11e3665a@nixpkgs.nixlore.dev>
+In-Reply-To: <470237@nixpkgs.nixlore.dev>
+References: <470237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470237/commits/bf9f11e3665ac93363e064ca6a2141e552690e18
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/neovim/nvim-lspconfig/pull/4233
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470237
-base-commit: 340e1779ee38a0214749036be1e6511417d02bc8
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 6400c39a8e9c..5a590676409b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11415,12 +11415,12 @@ final: prev: {
+ 
+   nvim-lspconfig = buildVimPlugin {
+     pname = "nvim-lspconfig";
+-    version = "2025-12-11";
++    version = "2025-12-12";
+     src = fetchFromGitHub {
+       owner = "neovim";
+       repo = "nvim-lspconfig";
+-      rev = "7af6f57d517d8cc68f249e0d27364c188a097812";
+-      sha256 = "1mlb8778pv5s7hf4agzjf7cvpj7axn9pa6g3haddqgr6bpxiinli";
++      rev = "0044d0987ef7e624d04141d0f90d0481fd3c3663";
++      sha256 = "0rkz22y07l06f69kvrkin7flr4pzp71mn7px91rv5slp83i9d6n4";
+     };
+     meta.homepage = "https://github.com/neovim/nvim-lspconfig/";
+     meta.hydraPlatforms = [ ];
