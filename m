@@ -1,59 +1,60 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild-ng: remove nixosTests
-Date: Fri, 12 Dec 2025 16:20:30 +0000
-Message-ID: <470182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild-ng: remove nixosTests
+Date: Fri, 12 Dec 2025 16:20:31 +0000
+Message-ID: <470182.patch.269eeafaef91@nixpkgs.nixlore.dev>
+In-Reply-To: <470182@nixpkgs.nixlore.dev>
+References: <470182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470182/commits/269eeafaef91e0504e436767679cb869b9a24c35
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the recent changes that makes any PR that rebuilds NixOS tests to target `staging-nixos`, landing changing in `nixos-rebuild-ng` is becoming annoying since we need to wait for the longer release cycle of that branch.
+Since the recent changes that makes any PR that rebuilds NixOS tests to
+target `staging-nixos`, landing changing in `nixos-rebuild-ng` is
+becoming annoying since we need to wait for the longer release cycle of
+that branch.
 
-Running `nixosTests` for every change is probably unnecessary because different from the old `nixos-rebuild`, `nixos-rebuild-ng` includes lots of unit tests so it is unlikely to break.
+Running `nixosTests` for every change is probably unnecessary because
+different from the old `nixos-rebuild`, `nixos-rebuild-ng` includes lots
+of unit tests so it is unlikely to break.
 
-So let's remove it for now. We can still manually run nixosTests in a specific PR with OfBorg if needed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+So let's remove it for now. We can still manually run nixosTests in a
+specific PR with OfBorg if needed.
 ---
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470182
-base-commit: e0e87115785d5685244ddcedb84fd0397fac4030
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+index b62492b58b66..9752547a2d8a 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+@@ -9,12 +9,11 @@
+   python3Packages,
+   runCommand,
+   scdoc,
++
+   withShellFiles ? true,
+   # Very long tmp dirs lead to "too long for Unix domain socket"
+   # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
+   withTmpdir ? if stdenv.hostPlatform.isDarwin then "/tmp" else null,
+-  # passthru.tests
+-  nixosTests,
+ }:
+ let
+   executable = "nixos-rebuild";
+@@ -94,12 +93,6 @@ python3Packages.buildPythonApplication rec {
+       };
+ 
+       tests = {
+-        inherit (nixosTests)
+-          # FIXME: this test is disabled since it times out in @ofborg
+-          # nixos-rebuild-install-bootloader
+-          nixos-rebuild-specialisations
+-          nixos-rebuild-target-host
+-          ;
+         repl = callPackage ./tests/repl.nix { };
+         # NOTE: this is a passthru test rather than a build-time test because we
+         # want to keep the build closures small
