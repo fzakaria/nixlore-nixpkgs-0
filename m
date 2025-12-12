@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kdePackages.kwin: backport crash fix recommended by upstream
-Date: Fri, 12 Dec 2025 15:34:08 +0000
-Message-ID: <470170.merged.1765553648@nixpkgs.nixlore.dev>
-In-Reply-To: <470170@nixpkgs.nixlore.dev>
-References: <470170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.playwrightcapture: 1.35.1 -> 1.36.0, python313Packages.lacuscore: 1.20.1 -> 1.21.0
+Date: Fri, 12 Dec 2025 15:35:46 +0000
+Message-ID: <470103.merged.1765553746@nixpkgs.nixlore.dev>
+In-Reply-To: <470103@nixpkgs.nixlore.dev>
+References: <470103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470170
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470103
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e8ba8485bcec48aad545fb152b32dc8552d2b151.
+Merged into master as 07ece4f03814a8b2b4b10bf98d734bdd7b800e6a.
