@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-ollama: 1.0.0 -> 1.0.1
-Date: Fri, 12 Dec 2025 23:03:17 +0000
-Message-ID: <470276.patch.2ee90a867588@nixpkgs.nixlore.dev>
-In-Reply-To: <470276@nixpkgs.nixlore.dev>
-References: <470276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.4.7 -> 6.4.8
+Date: Fri, 12 Dec 2025 23:03:28 +0000
+Message-ID: <470274.c3648445962@nixpkgs.nixlore.dev>
+In-Reply-To: <470274@nixpkgs.nixlore.dev>
+References: <470274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470276/commits/2ee90a86758877d62ad0d8a854aa81d2784c34a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470274#issuecomment-3648445962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-ollama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@TerryGarcia wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
-index 93072b464538..860a7c2f012d 100644
---- a/pkgs/development/python-modules/langchain-ollama/default.nix
-+++ b/pkgs/development/python-modules/langchain-ollama/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-ollama";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-ollama==${version}";
--    hash = "sha256-BINQYT+tLHAOKU54Cu6KP2vDg02MgkK9+XOYli8AXzs=";
-+    hash = "sha256-+AMaKC055ET/Turd4z89gxXC6wWnlrrA1ldvMl1Z8w8=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/ollama";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
