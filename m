@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: remove +1 footer
-Date: Tue, 09 Dec 2025 19:37:12 +0000
-Message-ID: <426306.c3633956518@nixpkgs.nixlore.dev>
-In-Reply-To: <426306@nixpkgs.nixlore.dev>
-References: <426306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellystat: init
+Date: Fri, 12 Dec 2025 20:57:09 +0000
+Message-ID: <426270.rc2615561999@nixpkgs.nixlore.dev>
+In-Reply-To: <426270.patch.a61a6552e279@nixpkgs.nixlore.dev>
+References: <426270@nixpkgs.nixlore.dev> <426270.patch.a61a6552e279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426306#issuecomment-3633956518
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426270#discussion_r2615561999
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't block such a change. :)
+> diff --git a/nixos/modules/services/misc/jellystat.nix b/nixos/modules/services/misc/jellystat.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        POSTGRES_DB = cfg.postgresDatabase;
+> +        JWT_SECRET = cfg.jwtSecret;
+> +        JS_PORT = toString cfg.port;
+> +        JS_LISTEN_IP = cfg.listenAddress;
+> +      };
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        ExecStart = "${pkgs.nodejs}/bin/node ${pkgs.jellystat.out}/backend/server.js";
+
+Why not use the `cfg.package` here?
