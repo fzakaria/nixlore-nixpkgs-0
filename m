@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_convco_0.6.1_=E2=86=92_0.6.2?=
-Date: Fri, 05 Dec 2025 17:53:10 +0000
-Message-ID: <448394.closed.1764957190@nixpkgs.nixlore.dev>
-In-Reply-To: <448394@nixpkgs.nixlore.dev>
-References: <448394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wyoming-piper: 2.0.0 -> 2.1.2
+Date: Fri, 12 Dec 2025 10:58:00 +0000
+Message-ID: <448472.c3645995767@nixpkgs.nixlore.dev>
+In-Reply-To: <448472@nixpkgs.nixlore.dev>
+References: <448472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448394
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448472#issuecomment-3645995767
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Already done in #459162
