@@ -1,33 +1,27 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib/modules: deprecate 'mkAliasIfDef'
-Date: Fri, 12 Dec 2025 13:46:47 +0000
-Message-ID: <470154.patch.6ca8927eb02a@nixpkgs.nixlore.dev>
-In-Reply-To: <470154@nixpkgs.nixlore.dev>
-References: <470154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/util-linux: add tests
+Date: Fri, 12 Dec 2025 13:48:50 +0000
+Message-ID: <470137.rc2614275543@nixpkgs.nixlore.dev>
+In-Reply-To: <470137.patch.96d5cca107d9@nixpkgs.nixlore.dev>
+References: <470137@nixpkgs.nixlore.dev> <470137.patch.96d5cca107d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470154/commits/6ca8927eb02a89d4df4e4639ca9af6c8e40f0256
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470137#discussion_r2614275543
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/tests/util-linux.nix b/nixos/tests/util-linux.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    {
+> +      networking.useDHCP = false;
+> +
+> +      networking.interfaces = lib.mkForce { };
+> +
+> +      environment.systemPackages = [
+> +        (pkgs.writeShellScriptBin "util-linux-test" ''
+> +          source ${util-linux-with-check.inputDerivation}
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index bb8faf06c9d6..b43454f651a9 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1542,7 +1542,9 @@ let
-     in
-     mkIf option.isDefined (wrap (mkMerge defsWithPrio));
- 
--  mkAliasIfDef = option: mkIf option.isDefined;
-+  mkAliasIfDef =
-+    lib.warn "Usage of 'mkAliasIfDef' has been deprecated. Use 'mkIf option.isDefined' instead."
-+      (option: mkIf option.isDefined);
- 
-   /**
-     Compatibility.
+Didn't expect it to be this disgusting, I would prefer your previous approach tbh
