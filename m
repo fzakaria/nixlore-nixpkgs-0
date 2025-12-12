@@ -1,20 +1,19 @@
-From: "maikelthedev" <maikelthedev@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dino Messenger with no default config (sound off) compared to versions elsewhere.
-Date: Fri, 12 Dec 2025 09:52:57 +0000
-Message-ID: <469614.c3645747781@nixpkgs.nixlore.dev>
-In-Reply-To: <469614@nixpkgs.nixlore.dev>
-References: <469614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-lspconfig: patch the default command for flow
+Date: Fri, 12 Dec 2025 09:53:27 +0000
+Message-ID: <470013.r3571128213@nixpkgs.nixlore.dev>
+In-Reply-To: <470013@nixpkgs.nixlore.dev>
+References: <470013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469614#issuecomment-3645747781
-X-GitHub-Login: maikelthedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470013#pullrequestreview-3571128213
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- 
-> Also, kind of _wild_ that upstream does not provide a way to disable sounds without _recompiling the entire application_ - to me that's a basic feature of a chat app 🤷 
+Changes requested.
 
-I would agree if sounds being disabled weren't their default for any other version except the one in nixpkgs that they have no control of.
+Blocking in favor of https://github.com/neovim/nvim-lspconfig/pull/4233
 
-And btw thank you very much for providing a temporary solution I can just paste in configuration.nix
+I'd like to avoid landing this patch if upstream are receptive.
