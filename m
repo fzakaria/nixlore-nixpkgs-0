@@ -1,59 +1,58 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] just: 1.43.1 -> 1.45.0
-Date: Fri, 12 Dec 2025 05:13:20 +0000
-Message-ID: <470066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] just: 1.43.1 -> 1.45.0
+Date: Fri, 12 Dec 2025 05:13:21 +0000
+Message-ID: <470066.patch.cdd957ee6d09@nixpkgs.nixlore.dev>
+In-Reply-To: <470066@nixpkgs.nixlore.dev>
+References: <470066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470066/commits/cdd957ee6d09be8857fe0ce554a45145614bedd8
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves: #473487
-
 Changelog: https://github.com/casey/just/blob/1.45.0/CHANGELOG.md
 
 Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ju/just/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470066
-base-commit: ce59f68159628485d6edb2ea1f13e3d0227fcc86
+diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
+index 16655bfe8757..1182233cdd95 100644
+--- a/pkgs/by-name/ju/just/package.nix
++++ b/pkgs/by-name/ju/just/package.nix
+@@ -17,7 +17,7 @@
+   withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+ }:
+ let
+-  version = "1.43.1";
++  version = "1.45.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit version;
+@@ -34,10 +34,10 @@ rustPlatform.buildRustPackage {
+     owner = "casey";
+     repo = "just";
+     tag = version;
+-    hash = "sha256-ma1P8mcSnU/G/B/pN2tDEVokP+fGShGFodS2TG4wyQY=";
++    hash = "sha256-D+xMPpn8JLX88eIO9zY051K81KPGBhcFvhBIwuTDymk=";
+   };
+ 
+-  cargoHash = "sha256-nT5GTAvj2+ytbOpRNNVardchK1aXPCiJGSUp5ZoBCVA=";
++  cargoHash = "sha256-zokI+mWyI/HmzP7GuO59usEsscl3tpeyhNT2tXmLny8=";
+ 
+   nativeBuildInputs =
+     lib.optionals (installShellCompletions || installManPages) [ installShellFiles ]
+@@ -91,8 +91,8 @@ rustPlatform.buildRustPackage {
+       # No linkcheck in sandbox
+       echo 'optional = true' >> book/en/book.toml
+       mdbook build book/en
+-      mkdir -p $doc/share/doc/$name
+-      mv ./book/en/build/html $doc/share/doc/$name
++      mkdir -p $doc/share/doc/$name/html
++      mv ./book/en/build/* $doc/share/doc/$name/html
+     ''
+     + lib.optionalString installManPages ''
+       $out/bin/just --man > ./just.1
