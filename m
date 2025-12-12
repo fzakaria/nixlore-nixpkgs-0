@@ -1,115 +1,134 @@
 From: "Jasi" <jawsi@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gtuber: remove
-Date: Fri, 12 Dec 2025 23:09:30 +0000
-Message-ID: <470280.patch.facd5effd970@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pipeline: fix playback errors; overhaul build
+Date: Fri, 12 Dec 2025 23:09:31 +0000
+Message-ID: <470280.patch.ce7636811b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <470280@nixpkgs.nixlore.dev>
 References: <470280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470280/commits/facd5effd970a92d79a5cc0ac162ecf64283e65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470280/commits/ce7636811b2b63d30efa1adb78e602c64481fd71
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtuber/package.nix   | 56 ----------------------------
- pkgs/by-name/pi/pipeline/package.nix |  2 -
- pkgs/top-level/aliases.nix           |  1 +
- 3 files changed, 1 insertion(+), 58 deletions(-)
- delete mode 100644 pkgs/by-name/gt/gtuber/package.nix
+Adds build fixes based on the flake file build process present in the
+upstream repository.
 
-diff --git a/pkgs/by-name/gt/gtuber/package.nix b/pkgs/by-name/gt/gtuber/package.nix
-deleted file mode 100644
-index 750c7acdd7ff..000000000000
---- a/pkgs/by-name/gt/gtuber/package.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  meson,
--  ninja,
--  pkg-config,
--  gobject-introspection,
--  vala,
--  glib,
--  libsoup_3,
--  json-glib,
--  libxml2,
--  gst_all_1,
--  unstableGitUpdater,
--}:
--
--stdenv.mkDerivation {
--  pname = "gtuber";
--  version = "0-unstable-2025-01-19";
--
--  src = fetchFromGitHub {
--    owner = "Rafostar";
--    repo = "gtuber";
--    rev = "446e26668a4e01fc2ca9c261a7f1c281577e566d";
--    hash = "sha256-5Z6sID7Alm4FWl1qCQV1w5DmGsmor2vbnZUJi3Is650=";
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    gobject-introspection # For g-ir-scanner
--    vala # For vapigen
--  ];
--  buildInputs = [
--    glib
--    libsoup_3
--    json-glib
--    libxml2
--    gst_all_1.gstreamer
--    gst_all_1.gst-plugins-base
--  ];
--
--  passthru = {
--    updateScript = unstableGitUpdater { };
--  };
--
--  meta = {
--    description = "GStreamer plugin for streaming videos from websites";
--    homepage = "https://rafostar.github.io/gtuber/";
--    license = lib.licenses.lgpl21Plus;
--    maintainers = with lib.maintainers; [ chuangzhu ];
--    platforms = lib.platforms.unix;
--  };
--}
+Peertube videos play back normally, but has a "duplication" effect at
+certain screen sizes. YouTube videos do not play at all due to an
+error reported back by the yt-dlp plugin that the requested format
+cannot be found.
+
+A workaround for this is to rely on the external player which
+functions as expected with mpv.
+---
+ pkgs/by-name/pi/pipeline/package.nix | 48 +++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
+
 diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
-index 3895c27dcc07..6edb8ff5379d 100644
+index 6edb8ff5379d..53e4c5898a60 100644
 --- a/pkgs/by-name/pi/pipeline/package.nix
 +++ b/pkgs/by-name/pi/pipeline/package.nix
-@@ -20,7 +20,6 @@
+@@ -13,15 +13,18 @@
+   pkg-config,
+   wrapGAppsHook4,
+   glib,
+-  appstream-glib,
++  appstream,
+   desktop-file-utils,
+   blueprint-compiler,
+   sqlite,
    clapper-unwrapped,
++  clapper-enhancers,
    gettext,
    gst_all_1,
--  gtuber,
    glib-networking,
    gnome,
++  libjxl,
++  libheif,
    webp-pixbuf-loader,
-@@ -71,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
+   librsvg,
+   nix-update-script,
+@@ -34,12 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitLab {
+     owner = "schmiddi-on-mobile";
+     repo = "pipeline";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-iMBdyjN6fMDOSE110tA9i6+D4UaNGG2aBoq+4s0YyJI=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) src;
++    inherit (finalAttrs) src pname version;
+     hash = "sha256-w+q90i6FQRPFceniUfwouU2p673O4sVnsRfowCu2fWY=";
+   };
+ 
+@@ -47,12 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     cargo
++    gettext
+     rustPlatform.cargoSetupHook
+     rustc
+     pkg-config
+     wrapGAppsHook4
+     glib
+-    appstream-glib
++    appstream
+     desktop-file-utils
+     blueprint-compiler
+   ];
+@@ -63,30 +67,36 @@ stdenv.mkDerivation (finalAttrs: {
+     openssl
+     sqlite
+     clapper-unwrapped
+-
++    clapper-enhancers
+     gst_all_1.gstreamer
+     gst_all_1.gst-libav
+     gst_all_1.gst-plugins-base
+-    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
++    gst_all_1.gst-plugins-good
      gst_all_1.gst-plugins-bad
-     gettext
--    gtuber
+-    gettext
++    gst_all_1.gst-plugins-ugly
++    gst_all_1.gst-vaapi
      glib-networking # For GIO_EXTRA_MODULES. Fixes "TLS support is not available"
    ];
  
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 55ae9d9c4cbc..1b3eb69a17d2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -713,6 +713,7 @@ mapAliases {
-   grub2_full = throw "'grub2_full' has been renamed to/replaced by 'grub2'"; # Converted to throw 2025-10-27
-   gtkcord4 = throw "'gtkcord4' has been renamed to/replaced by 'dissent'"; # Converted to throw 2025-10-27
-   gtkextra = throw "'gtkextra' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
-+  gtuber = throw "'gtuber' has been removed due to being discontinued by upstream."; # Added 2025-12-12
-   guile-disarchive = throw "'guile-disarchive' has been renamed to/replaced by 'disarchive'"; # Converted to throw 2025-10-27
-   guile-sdl = throw "guile-sdl has been removed, as it was broken"; # Added 2025-08-25
-   gutenprintBin = gutenprint-bin; # Added 2025-08-21
+-  # Pull in WebP support for YouTube avatars.
+-  # In postInstall to run before gappsWrapperArgsHook.
+-  postInstall = ''
+-    export GDK_PIXBUF_MODULE_FILE="${
+-      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+-        extraLoaders = [
+-          webp-pixbuf-loader
+-          librsvg
+-        ];
+-      }
+-    }"
++  preFixup = ''
++    gappsWrapperArgs+=(
++       --set GDK_PIXBUF_MODULE_FILE ${
++         gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++           extraLoaders = [
++             libjxl
++             librsvg
++             webp-pixbuf-loader
++             libheif.lib
++           ];
++         }
++       }
++       --set CLAPPER_ENHANCERS_PATH ${clapper-enhancers}/${clapper-enhancers.passthru.pluginPath}
++    )
+   '';
+ 
+-  passthru.updateScript = nix-update-script { attrPath = finalAttrs.pname; };
++  passthru = {
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "Watch YouTube and PeerTube videos in one place";
