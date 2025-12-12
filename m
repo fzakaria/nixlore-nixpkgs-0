@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.rpclib: 9.0.0 -> 10.2.0
-Date: Fri, 12 Dec 2025 05:08:34 +0000
-Message-ID: <469954.r3570313302@nixpkgs.nixlore.dev>
-In-Reply-To: <469954@nixpkgs.nixlore.dev>
-References: <469954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
+Date: Fri, 12 Dec 2025 05:21:46 +0000
+Message-ID: <469996.rc2612963947@nixpkgs.nixlore.dev>
+In-Reply-To: <469996.patch.3a7deefec320@nixpkgs.nixlore.dev>
+References: <469996@nixpkgs.nixlore.dev> <469996.patch.3a7deefec320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469954#pullrequestreview-3570313302
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996#discussion_r2612963947
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -74,11 +75,23 @@ rustPlatform.buildRustPackage.override
+> [...]
+> +            --fish <(CARGO_COMPLETE=fish cargo) \
+> +            --zsh <(CARGO_COMPLETE=zsh cargo)
+> +        ''
+> +      else
+> +        ''
+> +          installShellCompletion --name cargo \
+> +            --bash src/tools/cargo/src/etc/cargo.bashcomp.sh \
+> +            --fish ${pkgsBuildBuild.cargo}/share/fish/vendor_completions.d/*.fish \
 
-This PR is SPAM.
+so cross-cargo will be built twice just for the sake of completions?
