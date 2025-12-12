@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gdb: move to by-name, modernize, enable tests
-Date: Fri, 12 Dec 2025 14:07:41 +0000
-Message-ID: <470156.closed.1765548461@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2025 14:07:43 +0000
+Message-ID: <470156.reopened.1765548463@nixpkgs.nixlore.dev>
 In-Reply-To: <470156@nixpkgs.nixlore.dev>
 References: <470156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
