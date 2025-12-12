@@ -1,75 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] xed-editor: 3.8.5 -> 3.8.6
-Date: Fri, 12 Dec 2025 15:24:10 +0000
-Message-ID: <470169.patch.4f2c7dff1e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] xapp-symbolic-icons: 1.0.5 -> 1.0.6
+Date: Fri, 12 Dec 2025 15:24:11 +0000
+Message-ID: <470169.patch.bfd47f3ab90e@nixpkgs.nixlore.dev>
 In-Reply-To: <470169@nixpkgs.nixlore.dev>
 References: <470169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470169/commits/4f2c7dff1e9b3b4cc7d370bed197a7b9a2999fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470169/commits/bfd47f3ab90e68891da49adaf8e0ec771d580977
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xed/compare/3.8.5...3.8.6
+https://github.com/xapp-project/xapp-symbolic-icons/compare/1.0.5...1.0.6
 ---
- pkgs/by-name/xe/xed-editor/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/by-name/xa/xapp-symbolic-icons/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xe/xed-editor/package.nix b/pkgs/by-name/xe/xed-editor/package.nix
-index 89a4b75fb664..faf9c3c7591b 100644
---- a/pkgs/by-name/xe/xed-editor/package.nix
-+++ b/pkgs/by-name/xe/xed-editor/package.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   libxml2,
-   libpeas,
-   glib,
-@@ -13,6 +12,7 @@
-   xapp-symbolic-icons,
-   pkg-config,
-   python3,
-+  python3Packages,
-   meson,
-   ninja,
-   versionCheckHook,
-@@ -23,25 +23,19 @@
+diff --git a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+index f6ce2c05d6f9..ed655051286a 100644
+--- a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
++++ b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+@@ -9,13 +9,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "xed-editor";
--  version = "3.8.5";
-+  version = "3.8.6";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "xapp-symbolic-icons";
+-  version = "1.0.5";
++  version = "1.0.6";
  
    src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "xed";
-     rev = version;
--    hash = "sha256-iPD9SawHA0bwnZvC+IyMq9cFE1YOYLISehUJjTXiqGw=";
-+    hash = "sha256-CeKgJg9pyQdnpatdlgqviLnzNv9JCVDm+bFv56trrT8=";
+     owner = "xapp-project";
+     repo = "xapp-symbolic-icons";
+     tag = finalAttrs.version;
+-    hash = "sha256-lzxNtalNNKTamoToHWXkqWUoPqQZiWvgETVqLF1ov8Q=";
++    hash = "sha256-vKQLqpKII790bl+oXvKP08sOBCsgpKwHIR2N/bq3pcM=";
    };
  
-   patches = [
-     # We patch gobject-introspection and meson to store absolute paths to libraries in typelibs
-     # but that requires the install_dir is an absolute path.
-     ./correct-gir-lib-path.patch
--
--    # Switch to girepository-2.0
--    (fetchpatch {
--      url = "https://src.fedoraproject.org/rpms/xed/raw/6c1a775158f166a3bc5759a6c7bd57bab8f2771a/f/libpeas_libgirepository2.patch";
--      hash = "sha256-wGbmS33YHMiSfd3S0fQRhL6tT536kto69MSgPkY2QIs=";
--    })
-   ];
- 
    nativeBuildInputs = [
-@@ -62,6 +56,7 @@ stdenv.mkDerivation rec {
-     gtksourceview4
-     libpeas
-     gspell
-+    python3Packages.pygobject3
-     xapp
-   ];
- 
