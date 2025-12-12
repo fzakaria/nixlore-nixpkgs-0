@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anseryde" <Anseryde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-awscrt: 0.29.2 -> 0.30.0
-Date: Fri, 12 Dec 2025 04:57:43 +0000
-Message-ID: <470062.patch.6de71369b151@nixpkgs.nixlore.dev>
-In-Reply-To: <470062@nixpkgs.nixlore.dev>
-References: <470062@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_krita_5.2.13_=E2=86=92_krita_5.2.14?=
+Date: Fri, 12 Dec 2025 04:57:53 +0000
+Message-ID: <470063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470062/commits/6de71369b151aa0cfffc93467ae6196b34e0ae8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470063
+X-GitHub-Login: Anseryde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index a11df13d9d07..c0d0ba705089 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-awscrt";
--  version = "0.29.2";
-+  version = "0.30.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
--    hash = "sha256-QeAeFNZGh3vTEOfjxJ/xk/g2FIC5Vo6XsWOXdQCbvvo=";
-+    hash = "sha256-Ni/Y9errz82SLLn9gnT7N131UDGfeAMe43eerAuezHk=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (26.05)
+
+### Package name
+
+krita
+
+### Upstream version
+
+5.2.14
+
+### Nixpkgs version
+
+5.2.13
+
+### Changelog
+
+https://krita.org/en/posts/2025/krita-5.2.14-released/?pk_kwd=Krita5.2.14bugfixrelease!
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@sifmelcara @nek0 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/470063
