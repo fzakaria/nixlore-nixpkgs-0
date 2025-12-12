@@ -1,30 +1,28 @@
-From: "Johan Thomsen" <write@ownrisk.dk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coredns: add johanot as maintainer
-Date: Fri, 12 Dec 2025 10:45:18 +0000
-Message-ID: <470118.patch.05d5e54291c2@nixpkgs.nixlore.dev>
-In-Reply-To: <470118@nixpkgs.nixlore.dev>
-References: <470118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 13.7.0 -> 13.8.5
+Date: Fri, 12 Dec 2025 10:46:48 +0000
+Message-ID: <470064.c3645957987@nixpkgs.nixlore.dev>
+In-Reply-To: <470064@nixpkgs.nixlore.dev>
+References: <470064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470118/commits/05d5e54291c2e0d21b7fb7ea0e3309b32840f4e0
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470064#issuecomment-3645957987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coredns/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@rc-zb wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index e18316be9e1b..982b34bd4550 100644
---- a/pkgs/by-name/co/coredns/package.nix
-+++ b/pkgs/by-name/co/coredns/package.nix
-@@ -135,6 +135,7 @@ buildGoModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       deltaevo
-       djds
-+      johanot
-       rtreffer
-       rushmorem
-     ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
