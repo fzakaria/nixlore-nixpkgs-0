@@ -1,43 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-update: 1.13.1 -> 1.14.0
-Date: Fri, 12 Dec 2025 23:11:20 +0000
-Message-ID: <470281.patch.4b451575d4a4@nixpkgs.nixlore.dev>
-In-Reply-To: <470281@nixpkgs.nixlore.dev>
-References: <470281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] zeekscript: set updateScript to use VERSION file, 1.3.2-unstable-2025-11-10 -> 1.3.2-61
+Date: Fri, 12 Dec 2025 23:13:22 +0000
+Message-ID: <470282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470281/commits/4b451575d4a4695ab74cd7fad088e1e65c8309df
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nix-update/compare/1.13.1...v1.14.0
+Bot-based backport to `release-25.11`, triggered by a label in #466301.
 
-Changelog: https://github.com/Mic92/nix-update/releases/tag/v1.14.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ni/nix-update/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nix-update/package.nix b/pkgs/by-name/ni/nix-update/package.nix
-index d005fd639f5c..8d1f0c39f12c 100644
---- a/pkgs/by-name/ni/nix-update/package.nix
-+++ b/pkgs/by-name/ni/nix-update/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nix-update";
--  version = "1.13.1";
-+  version = "1.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nix-update";
--    tag = version;
--    hash = "sha256-b/Ymvz4Un67j7UulzBJtmKrwcchpEE/si/QOn/m8m80=";
-+    tag = "v${version}";
-+    hash = "sha256-l6EvOXUZcbx712WYN3L4y8Qdim9sEISH06CWxgav6cQ=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/470282
+base-commit: 74c72d6db13b0d6311eeee89c2106a14cb01b1a8
