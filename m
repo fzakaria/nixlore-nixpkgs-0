@@ -1,26 +1,28 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ovn: 25.09.0 -> 25.09.1
-Date: Fri, 12 Dec 2025 02:10:50 +0000
-Message-ID: <470037.c3644595117@nixpkgs.nixlore.dev>
-In-Reply-To: <470037@nixpkgs.nixlore.dev>
-References: <470037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 7342 -> 7356
+Date: Fri, 12 Dec 2025 02:11:06 +0000
+Message-ID: <469896.c3644595609@nixpkgs.nixlore.dev>
+In-Reply-To: <469896@nixpkgs.nixlore.dev>
+References: <469896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470037#issuecomment-3644595117
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469896#issuecomment-3644595609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens I posted this here since I can't push to your branch. It includes a new patch to disable another scapy test.
+@booxter wants to merge this PR.
 
-But it still fails, now at least not hanging, in:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: booxter is a maintainer of all touched packages.
 
-```
-ovn> ## ----------------------- ##
-ovn> ## ovn 25.09.1 test suite. ##
-ovn> ## ----------------------- ##
-ovn> 675: ovn -- check CoPP config -- parallelization=yes FAILED (ovn-northd.at:4109)
-```
-
-We'll need to solve it before merging. I may take a look later this week. Feel free to take the change from here into your PR - or close your PR and designate this one the new main one.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
