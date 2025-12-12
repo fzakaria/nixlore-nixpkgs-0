@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 7.7.3851.58 -> 7.7.3851.61
-Date: Fri, 12 Dec 2025 08:21:52 +0000
-Message-ID: <470090.patch.e2e59f6a5265@nixpkgs.nixlore.dev>
-In-Reply-To: <470090@nixpkgs.nixlore.dev>
-References: <470090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: prefer standard name for old and final Attrs
+Date: Fri, 12 Dec 2025 08:22:13 +0000
+Message-ID: <470081.rc2613350539@nixpkgs.nixlore.dev>
+In-Reply-To: <470081.rc2613338609@nixpkgs.nixlore.dev>
+References: <470081@nixpkgs.nixlore.dev> <470081.rc2613338609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470090/commits/e2e59f6a5265c69aff86616fd830b6f8a5d4e145
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470081#discussion_r2613350539
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+> @@ -27,19 +27,19 @@ let
+> [...]
+>      pname = "bash${lib.optionalString interactive "-interactive"}";
+> -    version = "5.3${fa.patch_suffix}";
+> -    patch_suffix = "p${toString (builtins.length upstreamPatches)}";
+> +    version = "5.3${patch_suffix}";
+>  
+>      src = fetchurl {
+> -      url = "mirror://gnu/bash/bash-${lib.removeSuffix fa.patch_suffix fa.version}.tar.gz";
+> +      url = "mirror://gnu/bash/bash-${lib.removeSuffix patch_suffix finalAttrs.version}.tar.gz";
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index afb3f4cece60..c700ac3088f0 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -66,7 +66,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "7.7.3851.58";
-+  version = "7.7.3851.61";
- 
-   suffix =
-     {
-@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-WPJB2wMS9F1WqCxZzAnonA5YkqHnnEmW/SJ4qYJImtU=";
--        x86_64-linux = "sha256-w10CX3j7Iq1kthLvklynN17k6A77VIkkRl0QT5ui+Bk=";
-+        aarch64-linux = "sha256-zpo5GJjOsZlsj+UZX3Pj1dmrFL4MVIT+SVFC1hCXR3Y=";
-+        x86_64-linux = "sha256-yCYskWEE6+rsKjWKa97ybmU041fVc88n4mFWAvR+IuY=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+I refactored it into variable on line 30
