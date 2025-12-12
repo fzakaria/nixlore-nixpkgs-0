@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-lspconfig: patch the default command for flow
-Date: Fri, 12 Dec 2025 20:42:36 +0000
-Message-ID: <470013.closed.1765572156@nixpkgs.nixlore.dev>
-In-Reply-To: <470013@nixpkgs.nixlore.dev>
-References: <470013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonata: 1.7.2 -> 1.7.3
+Date: Fri, 12 Dec 2025 20:42:47 +0000
+Message-ID: <469790.r3573542366@nixpkgs.nixlore.dev>
+In-Reply-To: <469790@nixpkgs.nixlore.dev>
+References: <469790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470013
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469790#pullrequestreview-3573542366
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
