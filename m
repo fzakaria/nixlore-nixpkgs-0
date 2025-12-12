@@ -1,17 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2025.2.1 -> 2025.3.2
-Date: Fri, 12 Dec 2025 13:30:48 +0000
-Message-ID: <469024.c3646498459@nixpkgs.nixlore.dev>
-In-Reply-To: <469024@nixpkgs.nixlore.dev>
-References: <469024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] wireshark: 4.4.7 -> 4.4.12
+Date: Fri, 12 Dec 2025 13:47:14 +0000
+Message-ID: <468806.merged.1765547234@nixpkgs.nixlore.dev>
+In-Reply-To: <468806@nixpkgs.nixlore.dev>
+References: <468806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469024#issuecomment-3646498459
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468806
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since [IntelliJ IDEA](https://blog.jetbrains.com/idea/2025/12/intellij-idea-unified-release/) and [PyCharm](https://www.jetbrains.com/pycharm/whatsnew) all merged Community / Professional editions into one in 2025.3, should we also rename `jetbrains.idea-ultimate` and `jetbrains.pycharm-ultimate` too?
-
-@ShadowRZ This is being taken care of in #466331
+Merged into release-25.05 as 6eb53faade5b3f5c27262505718f104a79e215cd.
