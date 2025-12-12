@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.3.5 -> 1.3.6
-Date: Fri, 12 Dec 2025 18:37:49 +0000
-Message-ID: <469975.c3647683874@nixpkgs.nixlore.dev>
-In-Reply-To: <469975@nixpkgs.nixlore.dev>
-References: <469975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-llvm: init at unstable-2025-11-14
+Date: Fri, 12 Dec 2025 18:39:19 +0000
+Message-ID: <470035.c3647689109@nixpkgs.nixlore.dev>
+In-Reply-To: <470035@nixpkgs.nixlore.dev>
+References: <470035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469975#issuecomment-3647683874
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470035#issuecomment-3647689109
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> new push just added the comment
+Finally we actually have intel-llvm. I can not even begin with how many hours I have tried to get the build system to handle offline build resources by reading through those CMake files. Thanks for getting this done (and partially upstreamed).
 
-Thank you! Nice work.
+I will review this when I have a bit of time.
