@@ -1,44 +1,52 @@
 From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] eclipse: fix update script to fail on prefetch failures
-Date: Fri, 12 Dec 2025 00:59:39 +0000
-Message-ID: <470029.patch.91957ae4ac75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] eclipses: minor cleanups
+Date: Fri, 12 Dec 2025 00:59:40 +0000
+Message-ID: <470029.patch.b4146ca568a7@nixpkgs.nixlore.dev>
 In-Reply-To: <470029@nixpkgs.nixlore.dev>
 References: <470029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470029/commits/91957ae4ac756904e634b653ab828b8ec419bdfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470029/commits/b4146ca568a746995eb59ec5e6570813a327c4fa
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/update.sh | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+* remove unused arguments
 
-diff --git a/pkgs/applications/editors/eclipse/update.sh b/pkgs/applications/editors/eclipse/update.sh
-index 8d58ee6ad47c..92a7814a1307 100755
---- a/pkgs/applications/editors/eclipse/update.sh
-+++ b/pkgs/applications/editors/eclipse/update.sh
-@@ -58,8 +58,19 @@ for id in $(cat $ECLIPSES_JSON | jq -r '.eclipses | keys | .[]'); do
-             url="https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/${year}-${month}/R/eclipse-${id}-${year}-${month}-R-linux-gtk-${arch}.tar.gz";
-         fi
+* clean up documentation comment for update.sh a bit
+---
+ pkgs/applications/editors/eclipse/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index c43d9cb3179d..5eb5d8029bef 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -11,10 +11,8 @@
+   zlib,
+   glib,
+   gtk3,
+-  gtk2,
+   libXtst,
+   jdk,
+-  jdk8,
+   gsettings-desktop-schemas,
+   webkitgtk_4_1 ? null, # for internal web browser
+   buildEnv,
+@@ -22,10 +20,12 @@
+   callPackage,
+ }:
  
--        echo "prefetching ${id} ${arch}";
--        h=$(nix store prefetch-file --json "$url" | jq -r .hash);
-+        # sometimes a mirror is down; retrying a few times should eventually get us redirected to a working mirror
-+        for try in $(seq 1 5); do
-+            echo "prefetching ${id} ${arch} (try ${try})";
-+            h=$(nix store prefetch-file --json "$url" | jq -r .hash);
-+
-+            if [ "$h" != "" ]; then break; fi
-+        done
-+
-+        if [ "$h" == "" ]; then
-+            echo "unable to prefetch and hash ${id} for ${arch} from ${url}";
-+            echo "see above output for errors";
-+            exit 1;
-+        fi
+-# use ./update.sh to help with updating for each quarterly release
++# ./update.sh fully automates updating for each quarterly release.  you can run
++# it manually, or wait for https://nix-community.github.io/nixpkgs-update/ to do
++# so.
+ #
+-# then, to test:
+-# for e in cpp dsl embedcpp modeling platform sdk java jee committers rcp; do for s in pkgs pkgsCross.aarch64-multiplatform; do echo; echo $s $e; nix-build -A ${s}.eclipses.eclipse-${e} -o eclipse-${s}-${e}; done; done
++# then, to test (on x86_64):
++# for e in $(cat pkgs/applications/editors/eclipse/eclipses.json | jq '.eclipses | keys | .[] | ascii_downcase' -r); do for s in pkgs pkgsCross.aarch64-multiplatform; do echo; echo $s $e; nix-build -A ${s}.eclipses.eclipse-${e} -o eclipse-${s}-${e}; done; done
  
-         t=$(mktemp);
-         cat $ECLIPSES_JSON | jq -r ".eclipses.${id}.hashes.${arch} = \"${h}\"" > $t;
+ let
+   eclipses = lib.trivial.importJSON ./eclipses.json;
