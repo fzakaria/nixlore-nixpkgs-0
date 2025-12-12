@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/k3s: add azey7f
-Date: Fri, 12 Dec 2025 15:39:33 +0000
-Message-ID: <469981.merged.1765553973@nixpkgs.nixlore.dev>
-In-Reply-To: <469981@nixpkgs.nixlore.dev>
-References: <469981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: Add Fish shell completions, generate others from source when possible
+Date: Fri, 12 Dec 2025 15:39:37 +0000
+Message-ID: <469996.rc2614665513@nixpkgs.nixlore.dev>
+In-Reply-To: <469996.rc2612963947@nixpkgs.nixlore.dev>
+References: <469996@nixpkgs.nixlore.dev> <469996.rc2612963947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469981
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469996#discussion_r2614665513
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48b1e7e1530b3d5b91bd2f6d4b6e009f2c048e41.
+> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+> @@ -74,11 +75,23 @@ rustPlatform.buildRustPackage.override
+> [...]
+> +            --fish <(CARGO_COMPLETE=fish cargo) \
+> +            --zsh <(CARGO_COMPLETE=zsh cargo)
+> +        ''
+> +      else
+> +        ''
+> +          installShellCompletion --name cargo \
+> +            --bash src/tools/cargo/src/etc/cargo.bashcomp.sh \
+> +            --fish ${pkgsBuildBuild.cargo}/share/fish/vendor_completions.d/*.fish \
+
+I'm not even sure this will result in an additional build compared to before since Cargo requires Cargo to build
