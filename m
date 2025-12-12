@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] wireshark: 4.4.7 -> 4.4.12
-Date: Fri, 12 Dec 2025 13:47:14 +0000
-Message-ID: <468806.merged.1765547234@nixpkgs.nixlore.dev>
-In-Reply-To: <468806@nixpkgs.nixlore.dev>
-References: <468806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus/mqtt-exporter: correct MQTT_IGNORED_TOPICS variable name
+Date: Fri, 12 Dec 2025 16:34:24 +0000
+Message-ID: <468817.r3572683624@nixpkgs.nixlore.dev>
+In-Reply-To: <468817@nixpkgs.nixlore.dev>
+References: <468817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468806
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468817#pullrequestreview-3572683624
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 6eb53faade5b3f5c27262505718f104a79e215cd.
+Change looks good.
+
+You should update your commit description and PR name according to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). Something like this:
+
+```
+nixos/prometheus/mqtt-exporter: correct MQTT_IGNORED_TOPICS variable name
+```
