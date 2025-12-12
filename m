@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2025.11.2 -> 2025.11.3
-Date: Fri, 12 Dec 2025 08:05:17 +0000
-Message-ID: <469239.merged.1765526717@nixpkgs.nixlore.dev>
-In-Reply-To: <469239@nixpkgs.nixlore.dev>
-References: <469239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly: 0.5.25 -> 0.5.27
+Date: Fri, 12 Dec 2025 09:04:20 +0000
+Message-ID: <469511.c3645574698@nixpkgs.nixlore.dev>
+In-Reply-To: <469511@nixpkgs.nixlore.dev>
+References: <469511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469239
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469511#issuecomment-3645574698
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0139a447c3ea323b94196cc063e6f5918a2de26f.
+@NixOS/nixpkgs-merge-bot merge
