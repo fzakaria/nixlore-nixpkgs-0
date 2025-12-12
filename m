@@ -1,102 +1,55 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "xuanduc987" <xuanduc987@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chromadb: 1.3.5 -> 1.3.6
-Date: Fri, 12 Dec 2025 02:41:29 +0000
-Message-ID: <469975.c3644659739@nixpkgs.nixlore.dev>
-In-Reply-To: <469975@nixpkgs.nixlore.dev>
-References: <469975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli2: 2.31.39 -> 2.32.15
+Date: Fri, 12 Dec 2025 02:46:08 +0000
+Message-ID: <470041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469975#issuecomment-3644659739
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470041
+X-GitHub-Login: xuanduc987
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/aws/aws-cli/compare/2.31.39...2.32.15
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 469975`
-Commit: `6fe77e96ba97a0642304f3788cadbaa7e6bcfc7d`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 28 packages failed to build:
-
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- open-webui
-- open-webui.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.crewai
-- python312Packages.crewai.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
-- python313Packages.chromadb
-- python313Packages.chromadb.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index.dist
-- seagoat
-- seagoat.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-python312Packages.chromadb
-<pre>  /build/source/chromadb/test/utils/test_embedding_function_schemas.py:362: DeprecationWarning: Bm25EmbeddingFunction is deprecated. Please use ChromaBm25EmbeddingFunction instead.
-    return ef_class(model_name=&quot;test-model&quot;)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-chromadb/test/configurations/test_collection_configuration.py::test_legacy_embedding_function[rust_sqlite_ephemeral]
-chromadb/test/configurations/test_collection_configuration.py::test_legacy_embedding_function[rust_sqlite_persistent]
-  /build/source/chromadb/test/configurations/test_collection_configuration.py:108: DeprecationWarning: legacy embedding function config
-    config = load_collection_configuration_from_json(coll._model.configuration_json)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED chromadb/test/utils/test_embedding_function_schemas.py::TestEmbeddingFunctionSchemas::test_embedding_function_config_roundtrip[simple_ef] - AssertionError: Configs don&#x27;t match after recreation for simple_ef
-assert &lt;MagicMock na...733885948576&#x27;&gt; == {&#x27;dim&#x27;: &lt;Magi...33786562128&#x27;&gt;}
-
-  Full diff:
-  + &lt;MagicMock name=&#x27;mock.get_config()&#x27; id=&#x27;140733885948576&#x27;&gt;
-  - {
-  -     &#x27;dim&#x27;: &lt;MagicMock name=&#x27;mock.get_config().__getitem__()&#x27; id=&#x27;140733786562128&#x27;&gt;,
-  - }
-ERROR chromadb/test/property/test_schema.py
-= 1 failed, 561 passed, 38 skipped, 2 xpassed, 3470 warnings, 1 error in 110.28s (0:01:50) =</pre>
-
-python313Packages.chromadb
-<pre>  /build/source/chromadb/test/utils/test_embedding_function_schemas.py:362: DeprecationWarning: Bm25EmbeddingFunction is deprecated. Please use ChromaBm25EmbeddingFunction instead.
-    return ef_class(model_name=&quot;test-model&quot;)
-
-chromadb/test/configurations/test_collection_configuration.py::test_legacy_embedding_function[rust_sqlite_ephemeral]
-chromadb/test/configurations/test_collection_configuration.py::test_legacy_embedding_function[rust_sqlite_persistent]
-  /build/source/chromadb/test/configurations/test_collection_configuration.py:108: DeprecationWarning: legacy embedding function config
-    config = load_collection_configuration_from_json(coll._model.configuration_json)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED chromadb/test/utils/test_embedding_function_schemas.py::TestEmbeddingFunctionSchemas::test_embedding_function_config_roundtrip[simple_ef] - AssertionError: Configs don&#x27;t match after recreation for simple_ef
-assert &lt;MagicMock na...733784405200&#x27;&gt; == {&#x27;dim&#x27;: &lt;Magi...33779855072&#x27;&gt;}
-
-  Full diff:
-  + &lt;MagicMock name=&#x27;mock.get_config()&#x27; id=&#x27;140733784405200&#x27;&gt;
-  - {
-  -     &#x27;dim&#x27;: &lt;MagicMock name=&#x27;mock.get_config().__getitem__()&#x27; id=&#x27;140733779855072&#x27;&gt;,
-  - }
-ERROR chromadb/test/property/test_schema.py
-= 1 failed, 562 passed, 37 skipped, 2 xpassed, 3470 warnings, 1 error in 152.80s (0:02:32) =</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470041
+base-commit: 2eaabf0f2fe2e72358a486128e7d5f62ddba5bbd
