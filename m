@@ -1,15 +1,22 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux_6_18.nvidia_x11: Fails to build due to get_dev_pagemap API change
-Date: Fri, 12 Dec 2025 19:57:02 +0000
-Message-ID: <467814.c3647944530@nixpkgs.nixlore.dev>
-In-Reply-To: <467814@nixpkgs.nixlore.dev>
-References: <467814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: use cmake build
+Date: Fri, 12 Dec 2025 20:35:18 +0000
+Message-ID: <467837.r3573521156@nixpkgs.nixlore.dev>
+In-Reply-To: <467837@nixpkgs.nixlore.dev>
+References: <467837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467814#issuecomment-3647944530
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467837#pullrequestreview-3573521156
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not in the release notes, but the production version released yesterday ([580.119.02](https://www.nvidia.com/en-us/drivers/details/259042/)) should fix it I think. From quickly glancing through the code... PR for this update is #470229.
+Approved.
+
+Built successfully with nixpkgs-review:
+--------- Report for 'x86_64-linux' ---------
+28 packages built:
+grimblast hdrop hyprland hyprland.dev hyprland.man hyprlandPlugins.borders-plus-plus hyprlandPlugins.csgo-vulkan-fix hyprlandPlugins.hy3 hyprlandPlugins.hypr-darkwindow hyprlandPlugins.hypr-dynamic-cursors hyprlandPlugins.hyprbars hyprlandPlugins.hyprexpo hyprlandPlugins.hyprfocus hyprlandPlugins.hyprgrass hyprlandPlugins.hyprscrolling hyprlandPlugins.hyprspace hyprlandPlugins.hyprsplit hyprlandPlugins.hyprtrails hyprlandPlugins.hyprwinwrap hyprlandPlugins.xtra-dispatchers hyprpanel hyprshade hyprshade.dist hyprshell hyprshot nwg-panel nwg-panel.dist xdg-desktop-portal-hyprland
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
