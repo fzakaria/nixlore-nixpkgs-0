@@ -1,57 +1,94 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/util-linux: add tests
-Date: Fri, 12 Dec 2025 12:51:29 +0000
-Message-ID: <470137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] util-linux: add passthru.tests.withCheck
+Date: Fri, 12 Dec 2025 12:51:30 +0000
+Message-ID: <470137.patch.a75b43f01bca@nixpkgs.nixlore.dev>
+In-Reply-To: <470137@nixpkgs.nixlore.dev>
+References: <470137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470137/commits/a75b43f01bca20b6d423f13f7c41a33d45d8dad6
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a NixOS test that runs the upstream test-suite for util-linux.
+Adds a `passthru.tests.withCheck` derivation that runs the upstream test-suite for util-linux.
 
-It skips some tests for now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It skips incompatible tests that are known to fail in the sandboxed environment.
 ---
+ pkgs/by-name/ut/util-linux/package.nix | 55 ++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470137
-base-commit: c7082c6af4b4c375992c6580e546c712f3947f6e
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index bfabdf565486..6db5de67d366 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -33,6 +33,9 @@
+   withLastlog ? !stdenv.hostPlatform.isDarwin && lib.meta.availableOn stdenv.hostPlatform pam,
+   gitUpdater,
+   nixosTests,
++  # For tests
++  bash,
++  e2fsprogs,
+ }:
+ 
+ # lastlog requires PAM, or else it's broken.
+@@ -218,6 +221,58 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     tests = {
+       inherit (nixosTests) pam-lastlog;
++
++      withCheck = finalAttrs.finalPackage.overrideAttrs (old: {
++        nativeCheckInputs = [
++          e2fsprogs
++        ];
++
++        doCheck = true;
++
++        postPatch = old.postPatch or "" + ''
++          patchShebangs tests
++
++          # enosys: replace /bin/false with the one from coreutils
++          sed -i "s@/bin/false@${lib.getExe' coreutils "false"}@" tests/helpers/test_enosys.c
++
++          # silence errors from trying to write to closed pipe
++          sed -i "s@| head -1@2>/dev/null | head -1@" tests/ts/findmnt/df-options
++
++          # coresched: replace /bin/bash with the Nix store path to bash
++          sed -i "s@ /bin/bash\b@ ${lib.getExe' bash "bash"}@" tests/ts/coresched/coresched
++
++          # patch shebang in tests/ts/mount/special
++          sed -i "s|#!/bin/bash|#!${bash}/bin/bash|" tests/ts/mount/special
++        '';
++
++        preCheck = ''
++          # skip tests that are incompatible/unreliable with the sandbox environment
++          exclude=(
++            fadvise/drop
++            fincore/count
++            fallocate/fallocate
++            lsfd/column-ainodeclass
++            lsfd/column-type
++            lsfd/mkfds-netlink-protocol
++            lsfd/mkfds-tcp6
++            lsfd/mkfds-tcp
++            lsfd/mkfds-unix-dgram
++            lsfd/mkfds-unix-stream-requiring-sockdiag
++            lsfd/mkfds-socketpair
++            lsfd/option-inet
++            lsfd/mkfds-udp
++            lsfd/mkfds-udp6
++            lsfd/mkfds-udp-lite
++            lsfd/mkfds-udp6-lite
++            lsfd/option-inet-udplite
++            lsblk/lsblk
++          )
++
++          checkFlagsArray+=(
++            "TESTS_COMPONENTS=--exclude=\"''${exclude[*]}\""
++          )
++        '';
++      });
+     };
+   }
+   // lib.optionalAttrs (!isMinimal) {
