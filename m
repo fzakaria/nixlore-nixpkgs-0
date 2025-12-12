@@ -1,38 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 143.0.7499.40-1 -> 143.0.7499.109-1
-Date: Fri, 12 Dec 2025 17:05:49 +0000
-Message-ID: <470193.r3572816491@nixpkgs.nixlore.dev>
-In-Reply-To: <470193@nixpkgs.nixlore.dev>
-References: <470193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mistralai: init at 1.9.11
+Date: Fri, 12 Dec 2025 17:06:10 +0000
+Message-ID: <470164.rc2614974215@nixpkgs.nixlore.dev>
+In-Reply-To: <470164.patch.acedec8ea892@nixpkgs.nixlore.dev>
+References: <470164@nixpkgs.nixlore.dev> <470164.patch.acedec8ea892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470193#pullrequestreview-3572816491
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470164#discussion_r2614974215
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    ];
+> +  };
+> +
+> +  pythonImportsCheck = [ "mistralai" ];
+> +
+> +  meta = {
+> +    description = "Python Client SDK for the Mistral AI API";
+> +    homepage = "https://pypi.org/project/mistralai/";
 
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/ff37arq0102yc26yphp2m60pdwgr12sk-vm-test-run-chromium-ungoogled
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470193`
-Commit: `05748b86da6f9cf30cfc60aaf1949cbe6a76fb30`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+```suggestion
+    homepage = "https://github.com/mistralai/client-python";
+```
