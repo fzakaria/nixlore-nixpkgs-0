@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-rs: 0.9.2 -> 0.9.3
-Date: Fri, 12 Dec 2025 17:48:47 +0000
-Message-ID: <470205.patch.f6637a257b06@nixpkgs.nixlore.dev>
-In-Reply-To: <470205@nixpkgs.nixlore.dev>
-References: <470205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 0.20.0 -> 0.22.1
+Date: Fri, 12 Dec 2025 17:48:57 +0000
+Message-ID: <470131.merged.1765561737@nixpkgs.nixlore.dev>
+In-Reply-To: <470131@nixpkgs.nixlore.dev>
+References: <470131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470205/commits/f6637a257b063597be25358e2844bd9b85dbf18d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470131
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clash-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-index 4ce8bb9bbd8f..191c52f5d6a9 100644
---- a/pkgs/by-name/cl/clash-rs/package.nix
-+++ b/pkgs/by-name/cl/clash-rs/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-rs";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "Watfaq";
-     repo = "clash-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FFbRopIaAOpfb+Wbj+EUXRr89EQE108h8OMn+fpL+ew=";
-+    hash = "sha256-MVj+GcSt0Q9bWLz7MpCIj9MtnHh/GRB3p+DapMPLxeY=";
-   };
- 
--  cargoHash = "sha256-JYvITscH1K6xLE6XZpMrEFZWcbue7x7xuPxVQW/Vjb0=";
-+  cargoHash = "sha256-Ikur9G6oSdKbK7gdZozBkplUjPfSjIABTVHjX7UPPvc=";
- 
-   cargoPatches = [ ./Cargo.patch ];
- 
+Merged into master as f0a33ba877ece0ba12d0fdf6272fe86e312b75c1.
