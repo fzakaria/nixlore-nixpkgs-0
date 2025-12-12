@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] fetchDenoDeps: init
-Date: Thu, 11 Dec 2025 21:09:09 +0000
-Message-ID: <453904.rc2612073665@nixpkgs.nixlore.dev>
-In-Reply-To: <453904.rc2609111072@nixpkgs.nixlore.dev>
-References: <453904@nixpkgs.nixlore.dev> <453904.rc2609111072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] kubectl-cnpg: 1.25.1 -> 1.27.0
+Date: Fri, 12 Dec 2025 15:02:41 +0000
+Message-ID: <453825.closed.1765551761@nixpkgs.nixlore.dev>
+In-Reply-To: <453825@nixpkgs.nixlore.dev>
+References: <453825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904#discussion_r2612073665
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453825
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/deno/fetch-deno-deps/default.nix b/pkgs/build-support/deno/fetch-deno-deps/default.nix
-> @@ -0,0 +1,257 @@
-> [...]
-> +        defaultName = "denoDeps-fetched-${finalAttrs.pname}-${finalAttrs.version}";
-> +      in
-> +      {
-> +        name =
-> +          if enableAutoFodInvalidation then
-> +            fodNameGenerator argsForFodInvalidation finalAttrs.pname finalAttrs.version
-> +          else
-> +            args.name or defaultName;
-
-For every wrapper, you need to use `extendMkDerivation`, including wrappers of your wrappers. This makes idiomatic derivation constructors that have fixed-pointer arguments and proper overriding. Please make *all* of your wrappers, including your wrappers of wrappers, use this.
+Closed without merging.
