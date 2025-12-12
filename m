@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 0.4.0-unstable-2025-12-03 -> 0.4.0-unstable-2025-12-11
-Date: Fri, 12 Dec 2025 22:44:23 +0000
-Message-ID: <470273.patch.9fcc740e38d1@nixpkgs.nixlore.dev>
-In-Reply-To: <470273@nixpkgs.nixlore.dev>
-References: <470273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.4.7 -> 6.4.8
+Date: Fri, 12 Dec 2025 22:45:13 +0000
+Message-ID: <470274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470273/commits/9fcc740e38d17a7d2215de2088c4c5a4c6efe28f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470274
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #469807.
 
-diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
-index 30a367f022ac..13331594cfec 100644
---- a/pkgs/by-name/ch/chirp/package.nix
-+++ b/pkgs/by-name/ch/chirp/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "chirp";
--  version = "0.4.0-unstable-2025-12-03";
-+  version = "0.4.0-unstable-2025-12-11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = "chirp";
--    rev = "ac7574adb5e1c93a2f7c32aa218b7974dd15b4e5";
--    hash = "sha256-GXzegpdm61QvuXaUVokMO5rC7mrOOw2dD+0FGZLF9HY=";
-+    rev = "02e4fd371333129f3496431f400c63442a427806";
-+    hash = "sha256-1D50VYW8YGHlwfKyIMx/mrCsbqKqPSK+VZitLfZlozs=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470274
+base-commit: c4ae4c5298f14b52d4445d779f213093202e903f
