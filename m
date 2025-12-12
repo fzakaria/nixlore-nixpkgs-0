@@ -1,57 +1,65 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] umami: 3.0.2 -> 3.0.3
-Date: Fri, 12 Dec 2025 10:35:22 +0000
-Message-ID: <470116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] umami: 3.0.2 -> 3.0.3
+Date: Fri, 12 Dec 2025 10:35:23 +0000
+Message-ID: <470116.patch.0072ad32ecd8@nixpkgs.nixlore.dev>
+In-Reply-To: <470116@nixpkgs.nixlore.dev>
+References: <470116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470116/commits/0072ad32ecd847d7d86f253256d4902a058ff4c1
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/umami-software/umami/releases/tag/v3.0.3
-
-Addresses CVE-2025-55183, CVE-2025-55184 and CVE-2025-67779
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/um/umami/package.nix  | 6 +++---
+ pkgs/by-name/um/umami/sources.json | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470116
-base-commit: 48b1e7e1530b3d5b91bd2f6d4b6e009f2c048e41
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index 9df179d015a1..9042e1e5d3d3 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -72,7 +72,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "umami";
+-  version = "3.0.2";
++  version = "3.0.3";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -84,7 +84,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "umami-software";
+     repo = "umami";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6ega3ShfZlEnoFuFSh420hB8sp2qoJuAYnzeoOdpODs=";
++    hash = "sha256-rkOD52suE6bihJqKvMdIvqHRIcWhSxXzUkCfmdNbC40=";
+   };
+ 
+   # install dev dependencies as well, for rollup
+@@ -98,7 +98,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       src
+       ;
+     fetcherVersion = 2;
+-    hash = "sha256-zHpIqhxfvJ/so7bKvrGMqVGGnquJNnSI/0q3PE+VQ1Y=";
++    hash = "sha256-eXurT8kfVJcJoFunrt7h8LKuhsIhGrYDW6shvGA6GXY=";
+   };
+ 
+   env.CYPRESS_INSTALL_BINARY = "0";
+diff --git a/pkgs/by-name/um/umami/sources.json b/pkgs/by-name/um/umami/sources.json
+index 1f691d4d685b..48c653cabebc 100644
+--- a/pkgs/by-name/um/umami/sources.json
++++ b/pkgs/by-name/um/umami/sources.json
+@@ -1,7 +1,7 @@
+ {
+   "geocities": {
+-    "rev": "6ba4792cd60bfab42cab9ff0b0614106a6f98cb9",
+-    "date": "2025-12-04",
+-    "hash": "sha256-1NJbjXHk2jL18FTyN5CpWYIe1JO4bCqrgb/YTobDniY="
++    "rev": "c311451d8c87eff88329f08a0fae5f84fc0303fe",
++    "date": "2025-12-11",
++    "hash": "sha256-tDK2p1VUmVfbzl0EhcGZbWP/1ao/U3f9vcK49f0MErc="
+   }
+ }
