@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoprism: 250707-d28b3101e -> 251130-b3068414c
-Date: Sat, 13 Dec 2025 08:07:17 +0000
-Message-ID: <468531.merged.1765613237@nixpkgs.nixlore.dev>
-In-Reply-To: <468531@nixpkgs.nixlore.dev>
-References: <468531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode-idna: 16.0.0 -> 17.0.0
+Date: Sat, 13 Dec 2025 12:11:48 +0000
+Message-ID: <468394.merged.1765627908@nixpkgs.nixlore.dev>
+In-Reply-To: <468394@nixpkgs.nixlore.dev>
+References: <468394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468531
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468394
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f060ee23ab77c1a6533756c04a7e5b8d756f286.
+Merged into master as f12a2fa07d6ccb8265e2108e31a54bca8e15216d.
