@@ -1,57 +1,40 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: fix prefixKey for structuredAttrs
-Date: Sat, 13 Dec 2025 09:32:22 +0000
-Message-ID: <470397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: fix prefixKey for structuredAttrs
+Date: Sat, 13 Dec 2025 09:32:23 +0000
+Message-ID: <470397.patch.d7b24b856e0b@nixpkgs.nixlore.dev>
+In-Reply-To: <470397@nixpkgs.nixlore.dev>
+References: <470397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470397/commits/d7b24b856e0b11feb92dd633d155ca98731f6601
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comment should say it all.
-
-I've encountered the issue for `ocaml`, but `eresi` has the same issue and has a conveniently small closure for testing since we have to rebuild the world.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/stdenv/generic/setup.sh | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470397
-base-commit: 6b5a50c01156b2380e65196c0c87fa850df40de7
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index f051ae6c7d44..5c047faafcf6 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1455,7 +1455,16 @@ configurePhase() {
+     fi
+ 
+     if [[ -z "${dontAddPrefix:-}" && -n "$prefix" ]]; then
+-        prependToVar configureFlags "${prefixKey:---prefix=}$prefix"
++        # For __structuredAttrs: if prefixKey ends in a space,
++        # we need to add the prefixKey and the prefix as separate entries,
++        # and since we prepend, we do it in reverse order.
++        local -r prefixKeyOrDefault="${prefixKey:---prefix=}"
++        if [ "${prefixKeyOrDefault: -1}" = " " ]; then
++            prependToVar configureFlags "$prefix"
++            prependToVar configureFlags "${prefixKeyOrDefault::-1}"
++        else
++            prependToVar configureFlags "$prefixKeyOrDefault$prefix"
++        fi
+     fi
+ 
+     if [[ -f "$configureScript" ]]; then
