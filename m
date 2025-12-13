@@ -1,17 +1,19 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshlab: update patch to fix darwin build
-Date: Sat, 13 Dec 2025 09:14:51 +0000
-Message-ID: <470285.r3574284580@nixpkgs.nixlore.dev>
-In-Reply-To: <470285@nixpkgs.nixlore.dev>
-References: <470285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioairzone: 1.0.2 -> 1.0.4
+Date: Sat, 13 Dec 2025 09:15:42 +0000
+Message-ID: <470334.r3574284829@nixpkgs.nixlore.dev>
+In-Reply-To: <470334@nixpkgs.nixlore.dev>
+References: <470334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470285#pullrequestreview-3574284580
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470334#pullrequestreview-3574284829
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
