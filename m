@@ -1,55 +1,72 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-kra-ora-thumbnailer: init at 1.4
-Date: Sat, 13 Dec 2025 23:24:46 +0000
-Message-ID: <470562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-kra-ora-thumbnailer: init at 1.4
+Date: Sat, 13 Dec 2025 23:24:47 +0000
+Message-ID: <470562.patch.8a126d2c92a8@nixpkgs.nixlore.dev>
+In-Reply-To: <470562@nixpkgs.nixlore.dev>
+References: <470562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470562/commits/8a126d2c92a81c7141926b58b4f61d329613ccfa
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #275046
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../gn/gnome-kra-ora-thumbnailer/package.nix  | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470562
-base-commit: a17196972b91e77908c582865216666686fedfe6
+diff --git a/pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix b/pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix
+new file mode 100644
+index 000000000000..484e4eeb87d1
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  gnome-common,
++  intltool,
++  libarchive,
++  gdk-pixbuf,
++  autoreconfHook,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gnome-kra-ora-thumbnailer";
++  version = "1.4";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "GNOME";
++    repo = "gnome-kra-ora-thumbnailer";
++    tag = finalAttrs.version;
++    hash = "sha256-zyEX8vOn8Gdt3B8sx3oXcRUpm2h2use4CUKsWqaqbaw=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    intltool
++    autoreconfHook
++    pkg-config
++    gnome-common
++  ];
++
++  buildInputs = [
++    libarchive
++    gdk-pixbuf
++  ];
++
++  meta = {
++    description = "Thumbnailer for Krita and MyPaint images";
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-kra-ora-thumbnailer/-/blob/${finalAttrs.src.tag}?ref_type=tags";
++    changelog = "https://gitlab.gnome.org/GNOME/gnome-kra-ora-thumbnailer/-/blob/${finalAttrs.src.tag}/NEWS?ref_type=tags";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ pancaek ];
++    platforms = lib.platforms.linux;
++  };
++})
