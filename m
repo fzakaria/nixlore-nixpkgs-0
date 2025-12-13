@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "hubslade" <hubslade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openutau: 0.1.529 -> 0.1.565
-Date: Sat, 13 Dec 2025 00:18:24 +0000
-Message-ID: <467767.merged.1765585104@nixpkgs.nixlore.dev>
-In-Reply-To: <467767@nixpkgs.nixlore.dev>
-References: <467767@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
+Date: Sat, 13 Dec 2025 01:25:49 +0000
+Message-ID: <467783.c3648708206@nixpkgs.nixlore.dev>
+In-Reply-To: <467783@nixpkgs.nixlore.dev>
+References: <467783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467767
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783#issuecomment-3648708206
+X-GitHub-Login: hubslade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d67a49c1ae405edc353aaaea88d34190518c3df7.
+If someone using home-manager is looking for a workaround.
+
+```
+  home.sessionVariables = {
+    # Make GTK3 file-chooser settings discoverable
+    GSETTINGS_SCHEMA_DIR ="${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}/glib-2.0/schemas";
+  };
+```
+
+Afterwards I can use freecad from the terminal without crashing.
