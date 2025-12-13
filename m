@@ -1,44 +1,27 @@
-From: "utopiatopia" <98685984+utopiatopia@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.11.58 -> 2.11.62
-Date: Sat, 13 Dec 2025 11:42:10 +0000
-Message-ID: <470417.patch.5291782aca8a@nixpkgs.nixlore.dev>
-In-Reply-To: <470417@nixpkgs.nixlore.dev>
-References: <470417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zswap: init module
+Date: Sat, 13 Dec 2025 11:45:57 +0000
+Message-ID: <470366.rc2616255263@nixpkgs.nixlore.dev>
+In-Reply-To: <470366.patch.9bcddd22fd54@nixpkgs.nixlore.dev>
+References: <470366@nixpkgs.nixlore.dev> <470366.patch.9bcddd22fd54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470417/commits/5291782aca8a6b1dd21389526394f78de5965fb3
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470366#discussion_r2616255263
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stats/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/zswap.nix b/nixos/modules/system/boot/zswap.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +        '';
+> +      }
+> +      {
+> +        assertion = config.swapDevices != [ ];
+> +        message = ''
+> +          Zswap requires at least one physical swap device to function as a backing store.
+> +
+> +          Try adding the following to your configuration:
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 1a9fb908e342..73d64c7610b9 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.58";
-+  version = "2.11.62";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-2q9gPXrJ8elek+NuQq7RkdRnfnUc5Rw3Jopp6Q3R+UI=";
-+    hash = "sha256-23xTP1NbJ43eWISELAUu7aZuIW2cr5O8jV2nRppi9Yw=";
-   };
- 
-   sourceRoot = ".";
-@@ -31,6 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-+    changelog = "https://github.com/exelban/stats/releases/tag/v${finalAttrs.version}";
-     description = "macOS system monitor in your menu bar";
-     homepage = "https://github.com/exelban/stats";
-     license = lib.licenses.mit;
+You should state that this is just an example
