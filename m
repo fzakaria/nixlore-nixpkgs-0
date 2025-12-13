@@ -1,24 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: add bash completion
-Date: Sat, 13 Dec 2025 14:15:38 +0000
-Message-ID: <470244.rc2616331366@nixpkgs.nixlore.dev>
-In-Reply-To: <470244.rc2616331255@nixpkgs.nixlore.dev>
-References: <470244@nixpkgs.nixlore.dev> <470244.rc2616331255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.58 -> 2.11.62
+Date: Sat, 13 Dec 2025 14:16:33 +0000
+Message-ID: <470417.merged.1765635393@nixpkgs.nixlore.dev>
+In-Reply-To: <470417@nixpkgs.nixlore.dev>
+References: <470417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470244#discussion_r2616331366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470417
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -151,6 +153,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-> 
->      mkdir -p $out/include
->      cp $src/include/llama.h $out/include/
-> +
-> +    installShellCompletion --cmd llama-server --bash <($out/bin/llama-server --completion-bash)
->    ''
-
-And are other shell completions available?
+Merged into master as 5140886d17d0a89472cd2e2118749b5285be07a3.
