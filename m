@@ -1,26 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: add `runShellCheck` argument
-Date: Sat, 13 Dec 2025 17:16:31 +0000
-Message-ID: <470445.rc2616422314@nixpkgs.nixlore.dev>
-In-Reply-To: <470445.rc2616397339@nixpkgs.nixlore.dev>
-References: <470445@nixpkgs.nixlore.dev> <470445.rc2616397339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.12 -> 1.12.13
+Date: Sat, 13 Dec 2025 17:17:02 +0000
+Message-ID: <470489.c3649634167@nixpkgs.nixlore.dev>
+In-Reply-To: <470489@nixpkgs.nixlore.dev>
+References: <470489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470445#discussion_r2616422314
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470489#issuecomment-3649634167
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/lychee.nix b/pkgs/build-support/testers/lychee.nix
-> @@ -58,8 +58,7 @@ let
->          online = writeShellApplication {
->            name = "run-lychee-online";
->            runtimeInputs = [ finalAttrs.passthru.lychee ];
-> -          # Comment out to run shellcheck:
-> -          checkPhase = "";
-> +          runShellCheck = false;
+## `nixpkgs-review` result
 
-Two checks are automatically done in that function: `shellcheck` and bash dry-run. You would want to turn off only the first one, as dry-run just checks for syntax errors. `shellcheck` is just a linter and can be annoying if you are packaging third-party scripts.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`doCheck = false` would suggest turning off both of those checks, not only the annoying linter
+Command: `nixpkgs-review pr 470489`
+Commit: `648e433bb49a685ca81a73eb9fe7556904ece4e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
