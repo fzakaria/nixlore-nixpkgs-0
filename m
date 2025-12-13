@@ -1,61 +1,68 @@
-From: "tinou98" <tinou98@users.noreply.github.com>
+From: "MATILLAT Quentin" <qmatillat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentelemetry-collector{,-contrib,-releases.otelcol-{k8s,otlp}}: Fix hash for update 0.124.0 -> 0.135.0
-Date: Sat, 13 Dec 2025 14:46:29 +0000
-Message-ID: <470448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentelemetry-collector{,-contrib,-releases.otelcol-{k8s,otlp}}: Fix hash for update 0.124.0 -> 0.135.0
+Date: Sat, 13 Dec 2025 14:46:30 +0000
+Message-ID: <470448.patch.9d0170b30b00@nixpkgs.nixlore.dev>
+In-Reply-To: <470448@nixpkgs.nixlore.dev>
+References: <470448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470448/commits/9d0170b30b00d79230270c5ffa3bba8484fdf8fa
 X-GitHub-Login: tinou98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash seem to correspond to the version `0.124.0`, while the advertised version is `0.135.0`
-
-If we run `nix run nixpkgs#opentelemetry-collector -- -v`, this displays `otelcol version 0.124.0` (tested with nixpkgs master, unstable, 25.11)
-
-It seems that #450884 is doing the same mistake, maybe this fix should be done in this PR ? But I preferred to do it here in a separate PR in case we want to backport it.
-
-## Things done
-
-Update hash for `opentelemetry-collector-releases` and all distribution
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The hash seem to correspond to the 0.124.0
+While the advertised version is 0.135.0
 ---
+ .../misc/opentelemetry-collector/releases.nix  | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470448
-base-commit: 255bc710bcde2d48c3a5789d5830fb5b75a1540d
+diff --git a/pkgs/tools/misc/opentelemetry-collector/releases.nix b/pkgs/tools/misc/opentelemetry-collector/releases.nix
+index 656ee5fc0aa2..a7b3f31bcd35 100644
+--- a/pkgs/tools/misc/opentelemetry-collector/releases.nix
++++ b/pkgs/tools/misc/opentelemetry-collector/releases.nix
+@@ -26,7 +26,7 @@ let
+     owner = "open-telemetry";
+     repo = "opentelemetry-collector-releases";
+     rev = "v${version}";
+-    hash = "sha256-/I6kYm/j2hO2OAZaWVIRYI1ejBTGMI3PzTjRLcmwziQ=";
++    hash = "sha256-N163rC8kErZresODLV8bNOp/lZR+I/s9ddC/nZrzH5c=";
+   };
+ 
+   # Then from this src, we use the tool to generate some go code, including
+@@ -148,26 +148,26 @@ in
+ lib.recurseIntoAttrs {
+   otelcol = mkDistribution {
+     name = "otelcol";
+-    sourceHash = "sha256-XGQIHkRfCSdEnZlhodN38BKZGkgOPuUnxveG4yX0rMw=";
+-    vendorHash = "sha256-0i+eHVBwYvEKf4kXfyOuN/gEkDk2/5s7+3HQjYCtI94=";
++    sourceHash = "sha256-OXcBpnHOLuIP6kR676NMIkqaP+kQXsvacFFKrsnTMAQ=";
++    vendorHash = "sha256-sK/H9VxL7kCrROqr5zJUcn7NfPh7ZpsJ/0TQeEWKnm8=";
+   };
+ 
+   otelcol-contrib = mkDistribution {
+     name = "otelcol-contrib";
+-    sourceHash = "sha256-87VmiafluGem4p5hRP+UmPuSJeXdXjZkubWzqhXtyJg=";
+-    vendorHash = "sha256-/qSXvt8oQ0C3V49an7TNUw0bcNVnXd5Qmz5oCRp+KTE=";
++    sourceHash = "sha256-tkuWU1Wx5lQey57euRww4QHsL16oayYWw395sVujbdA=";
++    vendorHash = "sha256-bsDOxrupB4XzVhGU7zbHHeEG5lxHBqWij6pcfjsgP7Y=";
+     proxyVendor = true; # hash mismatch between linux and darwin
+   };
+ 
+   otelcol-k8s = mkDistribution {
+     name = "otelcol-k8s";
+-    sourceHash = "sha256-B5NbbQBIz3RZ/+jSxNhuY+zpfhHlg26cvUlMqlYXtq0=";
+-    vendorHash = "sha256-2dGNrsskrCh76bTMuPYcRH+bMl/sE+KVn2mOqcF2PeI=";
++    sourceHash = "sha256-kO5xLaw7/eXimkPbxSqr/csh/omUlsrKG/5O27VlY5c=";
++    vendorHash = "sha256-h0IA7iaS+LOkYJAsghwOtUeEL6GWNtpGc6xDKT21Q9I=";
+   };
+ 
+   otelcol-otlp = mkDistribution {
+     name = "otelcol-otlp";
+-    sourceHash = "sha256-c83fzhC4XbvRHZ3XwXQgwsyW1TDiDs0T/bX3h53n2RE=";
+-    vendorHash = "sha256-QVNQFsaACvlByQWwpl2emSIrL+how78WtU51YJ2AvAU=";
++    sourceHash = "sha256-d2R3DWh13gXtzm0mBMfnMUV+t8qVLiccQQ/W3yGyd4Q=";
++    vendorHash = "sha256-zTThbJFoqZ4hecQ5DBwdnjEngU8N/V9YfVjxt2LW8PM=";
+   };
+ }
