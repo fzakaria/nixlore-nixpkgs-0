@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solana-cli: 2.3.13 -> 3.0.12
-Date: Sat, 13 Dec 2025 10:54:49 +0000
-Message-ID: <470030.merged.1765623289@nixpkgs.nixlore.dev>
-In-Reply-To: <470030@nixpkgs.nixlore.dev>
-References: <470030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctagdrc: 0.1.1 -> 1.1.0
+Date: Sat, 13 Dec 2025 11:18:21 +0000
+Message-ID: <469717.c3649230395@nixpkgs.nixlore.dev>
+In-Reply-To: <469717@nixpkgs.nixlore.dev>
+References: <469717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470030
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469717#issuecomment-3649230395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4440aedd1c41500da58a42b90f7aced5ff8386e7.
+Please add a link to the changelog and diff in the commit message and PR description.
