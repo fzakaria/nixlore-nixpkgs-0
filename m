@@ -1,57 +1,75 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "Haonan Chen" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/slurm: fix wrapper script variable expansion, and refactor
-Date: Sat, 13 Dec 2025 08:07:58 +0000
-Message-ID: <470374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/slurm: fix wrapper and refactor
+Date: Sat, 13 Dec 2025 08:07:59 +0000
+Message-ID: <470374.patch.96b408c71bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <470374@nixpkgs.nixlore.dev>
+References: <470374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470374/commits/96b408c71bf84ab168a98525db0c7ba22a04f211
 X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slurm reads config files in `/etc` by default. In the NixOS module, Slurm was wrapped by pointing the environment variable `SLURM_CONF` to the config file in nix store, which was generated from nixos config.
-
-Additionally, the script was designed to allow users to override the `SLURM_CONF` environment variable to temporarily use a different group of configs. However, it did not work as intended, due to `$SLURM_CONF` was expanded at **build time**, leaving only `if [ -z "" ]` in the build result.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/computing/slurm/slurm.nix        | 46 +++++++++----------
+ 1 file changed, 21 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470374
-base-commit: 7c25c077b86e7043e71035db63b874adbb4b96b5
+diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+index 4d01d4533f67..822e455ea50b 100644
+--- a/nixos/modules/services/computing/slurm/slurm.nix
++++ b/nixos/modules/services/computing/slurm/slurm.nix
+@@ -336,31 +336,27 @@ in
+ 
+   config =
+     let
+-      wrappedSlurm = pkgs.stdenv.mkDerivation {
+-        name = "wrappedSlurm";
+-
+-        builder = pkgs.writeText "builder.sh" ''
+-          mkdir -p $out/bin
+-          find  ${lib.getBin cfg.package}/bin -type f -executable | while read EXE
+-          do
+-            exename="$(basename $EXE)"
+-            wrappername="$out/bin/$exename"
+-            cat > "$wrappername" <<EOT
+-          #!/bin/sh
+-          if [ -z "$SLURM_CONF" ]
+-          then
+-            SLURM_CONF="${cfg.etcSlurm}/slurm.conf" "$EXE" "\$@"
+-          else
+-            "$EXE" "\$0"
+-          fi
+-          EOT
+-            chmod +x "$wrappername"
+-          done
+-
+-          mkdir -p $out/share
+-          ln -s ${lib.getBin cfg.package}/share/man $out/share/man
+-        '';
+-      };
++      wrappedSlurm = pkgs.runCommand "wrappedSlurm" { } ''
++        mkdir -p $out/bin
++        find  ${lib.getBin cfg.package}/bin -type f -executable | while read EXE
++        do
++          exename="$(basename $EXE)"
++          wrappername="$out/bin/$exename"
++          cat > "$wrappername" <<EOT
++        #!/bin/sh
++        if [ -z "\$SLURM_CONF" ]
++        then
++          SLURM_CONF="${cfg.etcSlurm}/slurm.conf" "$EXE" "\$@"
++        else
++          "$EXE" "\$0"
++        fi
++        EOT
++          chmod +x "$wrappername"
++        done
++
++        mkdir -p $out/share
++        ln -s ${lib.getBin cfg.package}/share/man $out/share/man
++      '';
+ 
+     in
+     lib.mkIf (cfg.enableStools || cfg.client.enable || cfg.server.enable || cfg.dbdserver.enable) {
