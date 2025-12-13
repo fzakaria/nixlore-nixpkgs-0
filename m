@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] fix inputDerivation in case of __structuredAttrs
-Date: Sat, 13 Dec 2025 16:54:09 +0000
-Message-ID: <470487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stdenv: make inputDerivation name distinct from original
+Date: Sat, 13 Dec 2025 16:54:10 +0000
+Message-ID: <470487.patch.e18301773bb6@nixpkgs.nixlore.dev>
+In-Reply-To: <470487@nixpkgs.nixlore.dev>
+References: <470487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470487/commits/e18301773bb69c7b99a57f0171874970f19cd21c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469652.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: infinisil <github@infinisil.com>
+(cherry picked from commit 23644a2b513edad86535d1dc983be2835cbcf99d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470487
-base-commit: a9774085ffef838a1c0da103b336cfbb74ede500
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 8ae991cb5366..7457efabfea6 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -879,7 +879,7 @@ let
+           deleteFixedOutputRelatedAttrs derivationArg
+           // {
+             # Add a name in case the original drv didn't have one
+-            name = derivationArg.name or "inputDerivation";
++            name = "inputDerivation" + lib.optionalString (derivationArg ? name) "-${derivationArg.name}";
+             # This always only has one output
+             outputs = [ "out" ];
+ 
