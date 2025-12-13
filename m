@@ -1,21 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl, fetchgit: use `__structuredAttrs = true` and pass `curlOptsList` and `sparseCheckout` as lists
-Date: Sat, 13 Dec 2025 15:40:06 +0000
-Message-ID: <464475.c3649550896@nixpkgs.nixlore.dev>
-In-Reply-To: <464475@nixpkgs.nixlore.dev>
-References: <464475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: 2.1.2 -> 2.2.1
+Date: Sat, 13 Dec 2025 15:50:39 +0000
+Message-ID: <464516.r3574445211@nixpkgs.nixlore.dev>
+In-Reply-To: <464516@nixpkgs.nixlore.dev>
+References: <464516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464475#issuecomment-3649550896
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464516#pullrequestreview-3574445211
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we should revert this commit first.
+Approved.
 
-If a fix isn't immediately obvious then yes, we should revert for now. If we think we'll have a fix today, then I'm happy to hold off on reverting.
+@NixOS/nixpkgs-merge-bot merge
 
-I suspect the certificate flags may be being defined somewhere in a way that assumes `__structuredAttrs = false`?
-
-Personally I'd like to see a regression test added for "empty hash" FODs, so that we can know this is fixed and feel more confident about it not breaking again in the future.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
