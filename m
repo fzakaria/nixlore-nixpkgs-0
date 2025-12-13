@@ -1,31 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/dovecot: remove dovecot2 alias
-Date: Sat, 13 Dec 2025 15:31:17 +0000
-Message-ID: <470461.patch.e323a8264448@nixpkgs.nixlore.dev>
-In-Reply-To: <470461@nixpkgs.nixlore.dev>
-References: <470461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pgadmin: 9.10 -> 9.11
+Date: Sat, 13 Dec 2025 15:34:54 +0000
+Message-ID: <470462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470461/commits/e323a8264448bc1b21ed5b0f321e9a695602d207
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was here to ease the migration and can be retired for 26.05.
----
- nixos/modules/services/mail/dovecot.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470190.
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index fd6972283884..94e92d233786 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -691,7 +691,6 @@ in
-     environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
- 
-     systemd.services.dovecot = {
--      aliases = [ "dovecot2.service" ];
-       description = "Dovecot IMAP/POP3 server";
-       documentation = [
-         "man:dovecot(1)"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470462
+base-commit: 64f5bbedddec1a47fda55d0af9d917c9d48d4f3d
