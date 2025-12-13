@@ -1,51 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: init at 1.3.2
-Date: Sat, 13 Dec 2025 11:10:36 +0000
-Message-ID: <470407.c3649224946@nixpkgs.nixlore.dev>
-In-Reply-To: <470407@nixpkgs.nixlore.dev>
-References: <470407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qq: add versionConfigScript to disable auto update
+Date: Sat, 13 Dec 2025 11:13:12 +0000
+Message-ID: <470408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470407#issuecomment-3649224946
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #467729.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 470407`
-Commit: [`4a10ac740a3e201f7515be3ebeb5278791834a54`](https://github.com/NixOS/nixpkgs/commit/4a10ac740a3e201f7515be3ebeb5278791834a54) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a10ac740a3e201f7515be3ebeb5278791834a54..pull/470407/head))
-Merge: [`242a026c42e6638853cdd70c3c55996504bd235d`](https://github.com/NixOS/nixpkgs/commit/242a026c42e6638853cdd70c3c55996504bd235d)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20191141531
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/470408
+base-commit: fe188f8e4200bea37b324a805c3f400ae50cf389
