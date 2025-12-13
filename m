@@ -1,55 +1,40 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fishPlugins.done: 1.20.1 -> 1.21.1
-Date: Sat, 13 Dec 2025 17:27:20 +0000
-Message-ID: <470500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fishPlugins.done: 1.20.1 -> 1.20.2
+Date: Sat, 13 Dec 2025 17:27:21 +0000
+Message-ID: <470500.patch.5c45de788976@nixpkgs.nixlore.dev>
+In-Reply-To: <470500@nixpkgs.nixlore.dev>
+References: <470500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470500/commits/5c45de7889761c73d028e477c29e10ea0bbd2827
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/franciscolourenco/done/releases/tag/1.21.1
-Diff: https://github.com/franciscolourenco/done/compare/1.20.1...1.21.1
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/franciscolourenco/done/releases/tag/1.20.2
+Diff: https://github.com/franciscolourenco/done/compare/1.20.1...1.20.2
 ---
+ pkgs/shells/fish/plugins/done.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470500
-base-commit: b8c672931965114fb37aae1ec17008e49b966d06
+diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
+index 1f2fdba74286..49c0258f7266 100644
+--- a/pkgs/shells/fish/plugins/done.nix
++++ b/pkgs/shells/fish/plugins/done.nix
+@@ -7,13 +7,13 @@
+ 
+ buildFishPlugin rec {
+   pname = "done";
+-  version = "1.20.1";
++  version = "1.20.2";
+ 
+   src = fetchFromGitHub {
+     owner = "franciscolourenco";
+     repo = "done";
+     rev = version;
+-    hash = "sha256-GXKchepYti5Pb1ODFeJL3apDGg7Tn69skQQhvV2nSeQ=";
++    hash = "sha256-nwK78AqgaXbbM3QdCnyj9Y4ppqwPQWKV7+dh1Ksw9Ek=";
+   };
+ 
+   checkPlugins = [ fishtape ];
