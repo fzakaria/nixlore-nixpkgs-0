@@ -1,62 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.warp-lang: 1.10.0 -> 1.11.0
-Date: Sat, 13 Dec 2025 22:10:25 +0000
-Message-ID: <470554.patch.973cec2bed1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.wazeroutecalculator: 0.15 -> 0.16
+Date: Sat, 13 Dec 2025 22:10:26 +0000
+Message-ID: <470554.patch.d52e407bae6d@nixpkgs.nixlore.dev>
 In-Reply-To: <470554@nixpkgs.nixlore.dev>
 References: <470554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/973cec2bed1a5f957d837cca53c4e2fb63bd3026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/d52e407bae6d219eb349c618dc3471b91a1fd15b
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
----
- .../python-modules/warp-lang/default.nix           | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/warp-lang/default.nix b/pkgs/development/python-modules/warp-lang/default.nix
-index d9550d87bd0f..9271b6eb8001 100644
---- a/pkgs/development/python-modules/warp-lang/default.nix
-+++ b/pkgs/development/python-modules/warp-lang/default.nix
-@@ -39,13 +39,11 @@ let
-   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else args.stdenv;
-   stdenv = throw "Use effectiveStdenv instead of stdenv directly, as it may be replaced by cudaPackages.backendStdenv";
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+---
+ .../python-modules/wazeroutecalculator/default.nix         | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wazeroutecalculator/default.nix b/pkgs/development/python-modules/wazeroutecalculator/default.nix
+index b4eb85e24db0..4422fe278211 100644
+--- a/pkgs/development/python-modules/wazeroutecalculator/default.nix
++++ b/pkgs/development/python-modules/wazeroutecalculator/default.nix
+@@ -7,13 +7,12 @@
  
--  version = "1.10.0";
--
-   libmathdx = callPackage ./libmathdx.nix { };
- in
--buildPythonPackage.override { stdenv = effectiveStdenv; } {
-+buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
-   pname = "warp-lang";
--  inherit version;
-+  version = "1.11.0";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "wazeroutecalculator";
+-  version = "0.15";
++  version = "0.16";
+   format = "setuptools";
  
-   # TODO(@connorbaker): Some CUDA setup hook is failing when __structuredAttrs is false,
-@@ -56,8 +54,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } {
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "warp";
--    tag = "v${version}";
--    hash = "sha256-9OEyYdVq+/SzxHfNT+sa/YeBKklaUfpKUiJZuiuzxhQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wV4F6E4l0lfPB8zk/XhmdMNk649j5aJelW/DVu2R5mM=";
+   src = fetchPypi {
+-    pname = "WazeRouteCalculator";
+-    inherit version;
+-    hash = "sha256-DB5oWthWNwamFG3kNxA/kmUBOVogoSg5LI2KrI39s4M=";
++    inherit pname version;
++    hash = "sha256-tJip0tSlwr7a5UVH77dAPNHag4v1JShU1vHA9xKhbwg=";
    };
  
-   patches = lib.optionals standaloneSupport [
-@@ -314,9 +312,9 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } {
-       JAX and Paddle.
-     '';
-     homepage = "https://github.com/NVIDIA/warp";
--    changelog = "https://github.com/NVIDIA/warp/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/NVIDIA/warp/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux ++ [ "aarch64-darwin" ];
-     maintainers = with lib.maintainers; [ yzx9 ];
-   };
--}
-+})
+   propagatedBuildInputs = [ requests ];
