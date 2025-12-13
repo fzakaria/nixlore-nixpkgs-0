@@ -1,12 +1,12 @@
 From: "William Phetsinorath" <william.phetsinorath@shikanime.studio>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] agent-client-protocol: init at 0.7.0
-Date: Sat, 13 Dec 2025 00:23:29 +0000
-Message-ID: <470305.patch.cae07c9f780c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mistralai: init at 1.9.11
+Date: Sat, 13 Dec 2025 00:23:30 +0000
+Message-ID: <470305.patch.ce6874a084bc@nixpkgs.nixlore.dev>
 In-Reply-To: <470305@nixpkgs.nixlore.dev>
 References: <470305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470305/commits/cae07c9f780c515dfefc8156209cb85d8d933f64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470305/commits/ce6874a084bc63e3603f3c28a72e6997d40439e3
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,64 +15,79 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: William Phetsinorath <william.phetsinorath@shikanime.studio>
 Change-Id: I2617c16050098c675a7d1cbe29194a326a6a6964
 ---
- .../agent-client-protocol/default.nix         | 37 +++++++++++++++++++
+ .../python-modules/mistralai/default.nix      | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/agent-client-protocol/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mistralai/default.nix
 
-diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
 new file mode 100644
-index 000000000000..1ba238b96152
+index 000000000000..bc0c654ea322
 --- /dev/null
-+++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/mistralai/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  buildPythonPackage,
++  eval-type-backport,
 +  fetchFromGitHub,
++  httpx,
++  invoke,
 +  lib,
-+  pdm-backend,
++  orjson,
++  poetry-core,
 +  pydantic,
 +  python-dateutil,
++  pyyaml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "agent-client-protocol";
-+  version = "0.7.0";
++  pname = "mistralai";
++  version = "1.9.11";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "agentclientprotocol";
-+    repo = "python-sdk";
-+    rev = version;
-+    hash = "sha256-WgqAm8u/mmMEuObhOp1t1HDL2e00ra9YKXjtDj0NIL8=";
++    owner = "mistralai";
++    repo = "client-python";
++    rev = "v${version}";
++    sha256 = "sha256-34+HK4kTY1fcNWqiEJ/j5CA3xynO9DO3TCblndAJmmg=";
 +  };
 +
-+  build-system = [
-+    pdm-backend
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "README-PYPI.md" "README.md"
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  dependencies = [
++  propagatedBuildInputs = [
++    eval-type-backport
++    httpx
++    invoke
++    orjson
 +    pydantic
 +    python-dateutil
++    pyyaml
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python SDK for Agent Client Protocol (ACP)";
-+    homepage = "https://github.com/agentclientprotocol/python-sdk";
++    description = "The Mistral AI Python client";
++    homepage = "https://github.com/mistralai/client-python";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ shikanime ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 605d475eae08..83d34f66c275 100644
+index 83d34f66c275..55175c414609 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -138,6 +138,8 @@ self: super: with self; {
+@@ -18678,6 +18678,8 @@ self: super: with self; {
  
-   agate-sql = callPackage ../development/python-modules/agate-sql { };
+   textual-slider = callPackage ../development/python-modules/textual-slider { };
  
-+  agent-client-protocol = callPackage ../development/python-modules/agent-client-protocol { };
++  textual-speedups = callPackage ../development/python-modules/textual-speedups { };
 +
-   agent-py = callPackage ../development/python-modules/agent-py { };
+   textual-textarea = callPackage ../development/python-modules/textual-textarea { };
  
-   aggdraw = callPackage ../development/python-modules/aggdraw { };
+   textual-universal-directorytree =
