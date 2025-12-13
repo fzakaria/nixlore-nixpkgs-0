@@ -1,41 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "elliotberman" <elliotberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.11.20 -> 8.11.22
-Date: Sat, 13 Dec 2025 15:59:02 +0000
-Message-ID: <470055.c3649566321@nixpkgs.nixlore.dev>
-In-Reply-To: <470055@nixpkgs.nixlore.dev>
-References: <470055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: Use explicit tree-sitter language dependencies
+Date: Sat, 13 Dec 2025 16:02:45 +0000
+Message-ID: <470024.c3649569587@nixpkgs.nixlore.dev>
+In-Reply-To: <470024@nixpkgs.nixlore.dev>
+References: <470024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470055#issuecomment-3649566321
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470024#issuecomment-3649569587
+X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Not a blocker, but we don't have all optional dependencies, and we have some that are not listed in https://github.com/Textualize/textual/blob/v6.8.0/pyproject.toml#L78-L95.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470055`
-Commit: `f7de7ae22b685de975f3b0bc9b43062b2de1984b`
+Agreed. I think Textual added a bunch of common languages to get a nice out-of-box experience. I chose to add all the python modules for tree-sitter languages nixpkgs currently supports. I didn't want to add new packages without anyone really needing them (quickly become stale!), since I personally cared about Markdown, SQL, and YAML support.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- _1password-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
+Would it be possible to get this backported to 25.11 too? I don't have permission to add the tags.
