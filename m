@@ -1,37 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Haennetz" <Haennetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wire-desktop: 3.40.3718 -> 3.40.3882
-Date: Sat, 13 Dec 2025 15:19:03 +0000
-Message-ID: <470456.patch.4ca0044f3848@nixpkgs.nixlore.dev>
-In-Reply-To: <470456@nixpkgs.nixlore.dev>
-References: <470456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cloudlog: add myself as maintainer
+Date: Sat, 13 Dec 2025 15:19:59 +0000
+Message-ID: <470457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470456/commits/4ca0044f3848cb03de8d9bb003b0500be8f0adc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470457
+X-GitHub-Login: Haennetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wire-desktop/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Since I'm already maintainer of the cloud log package and the module is now unmaintained I want to maintain the module as well.
 
-diff --git a/pkgs/by-name/wi/wire-desktop/versions.json b/pkgs/by-name/wi/wire-desktop/versions.json
-index 3ef3c71d0589..d1771695f066 100644
---- a/pkgs/by-name/wi/wire-desktop/versions.json
-+++ b/pkgs/by-name/wi/wire-desktop/versions.json
-@@ -1,10 +1,10 @@
- {
-   "linux": {
--    "version": "3.40.3718",
--    "hash": "sha256-1jBhF+Rnys8C3DaVbCKHDiylox2WG1qRvwnDbQrp1Mk="
-+    "version": "3.40.3882",
-+    "hash": "sha256-8cZGbOngQ0LcUdCcalexkF2nEDb+u3I0zqEbRf/sRiw="
-   },
-   "macos": {
--    "version": "3.40.5285",
--    "hash": "sha256-pcWB3irdPyDj55dWmNyc+oThVGgHtIu//EAk1k/56is="
-+    "version": "3.40.5442",
-+    "hash": "sha256-BxGkAbkl5kgeHq4dgITYsU1fXFY8XDWEOfwjHnk6XtQ="
-   }
- }
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470457
+base-commit: 605694c5d07c4fc78bfb8aab6c4e7b7cd33f82b9
