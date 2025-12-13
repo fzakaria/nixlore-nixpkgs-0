@@ -1,15 +1,15 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zapret: 72.2 -> 72.3
-Date: Sat, 13 Dec 2025 20:00:36 +0000
-Message-ID: <470533.c3649758860@nixpkgs.nixlore.dev>
-In-Reply-To: <470533@nixpkgs.nixlore.dev>
-References: <470533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hspell: fix build with structuredAttrs
+Date: Sat, 13 Dec 2025 20:01:09 +0000
+Message-ID: <470418.merged.1765656069@nixpkgs.nixlore.dev>
+In-Reply-To: <470418@nixpkgs.nixlore.dev>
+References: <470418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470533#issuecomment-3649758860
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470418
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as 5345050d2ba2905c21627a54ee728b144f38a42e.
