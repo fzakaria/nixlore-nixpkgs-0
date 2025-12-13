@@ -1,12 +1,12 @@
 From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crc: 2.56.0 -> 2.57.0
-Date: Sat, 13 Dec 2025 02:55:11 +0000
-Message-ID: <469411.c3648802969@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 03:08:48 +0000
+Message-ID: <469411.c3648825430@nixpkgs.nixlore.dev>
 In-Reply-To: <469411@nixpkgs.nixlore.dev>
 References: <469411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469411#issuecomment-3648802969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469411#issuecomment-3648825430
 X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
