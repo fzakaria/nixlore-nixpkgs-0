@@ -1,40 +1,25 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mistral-vibe: init at 1.1.3
-Date: Sat, 13 Dec 2025 00:43:08 +0000
-Message-ID: <470305.c3648616769@nixpkgs.nixlore.dev>
-In-Reply-To: <470305@nixpkgs.nixlore.dev>
-References: <470305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/k3s: make auto-deploy-charts test standalone
+Date: Sat, 13 Dec 2025 00:43:19 +0000
+Message-ID: <470296.r3573983979@nixpkgs.nixlore.dev>
+In-Reply-To: <470296@nixpkgs.nixlore.dev>
+References: <470296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470305#issuecomment-3648616769
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470296#pullrequestreview-3573983979
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Blocker for #470278 (#469989). Tests ran fine:
+```
+/nix/store/0wkwcbwwg9drx3v54b2bkk1wxdrl3n43-vm-test-run-k3s-1.30.14+k3s2-auto-deploy-helm
+/nix/store/qwfp63b9m1av029504x1668slfilpbw8-vm-test-run-k3s-1.31.11+k3s1-auto-deploy-helm
+/nix/store/lpk273ka3awr9j0is315kmniv41ci80d-vm-test-run-k3s-1.32.7+k3s1-auto-deploy-helm
+/nix/store/dvv5x0hls4pl74mixpyl375vmzfxyrqj-vm-test-run-k3s-1.33.3+k3s1-auto-deploy-helm
+```
 
-Command: `nixpkgs-review pr 470305`
-Commit: `ada997542c5c4060fa2114d6b751224e3e7e6ef9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-- python312Packages.agent-client-protocol
-- python312Packages.agent-client-protocol.dist
-- python312Packages.mistralai
-- python312Packages.mistralai.dist
-- python312Packages.textual-speedups
-- python312Packages.textual-speedups.dist
-- python313Packages.agent-client-protocol
-- python313Packages.agent-client-protocol.dist
-- python313Packages.mistralai
-- python313Packages.mistralai.dist
-- python313Packages.textual-speedups
-- python313Packages.textual-speedups.dist
+Reviewed-by: maevii <maevii@users.noreply.github.com>
