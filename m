@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-collaboration-ui: 2.1.2 -> 2.2.0
-Date: Sat, 13 Dec 2025 01:06:30 +0000
-Message-ID: <470316.patch.f88dbddcd09d@nixpkgs.nixlore.dev>
-In-Reply-To: <470316@nixpkgs.nixlore.dev>
-References: <470316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] xorg.xf86video{glide,glint,newport,tga,wsfb}: remove broken xorg video drivers packages && xorg.xf86video{ark,geode,i128,s3virge,v4l,vodoo}: don't mark as broken anymore
+Date: Sat, 13 Dec 2025 01:09:38 +0000
+Message-ID: <470311.c3648676978@nixpkgs.nixlore.dev>
+In-Reply-To: <470311@nixpkgs.nixlore.dev>
+References: <470311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470316/commits/f88dbddcd09d082d7be4ae4a00eff3a979fd3293
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470311#issuecomment-3648676978
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyter-collaboration-ui/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-index 3c00ed89adda..18d8dee2add5 100644
---- a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-collaboration-ui";
--  version = "2.1.2";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "jupyter_collaboration_ui";
-     inherit version;
--    hash = "sha256-Eajdc0AI47AtxLUW4xwxCZw3G/1aiKCa8Mnh7bYq00s=";
-+    hash = "sha256-ZQHBVZ/yMxWE+hg8OLIzTBiGdh5xy+CvjV9SXyXqM20=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470311`
+Commit: `67eae401d8e68c41577e5976d8347ab189a64214`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- xorg.xf86videov4l
+
+---
+
+Error logs: `aarch64-darwin`
+
+xorg.xf86videov4l
+<pre>Perhaps you should add the directory containing `xorg-server.pc&#x27;
+to the PKG_CONFIG_PATH environment variable
+No package &#x27;xorg-server&#x27; found
+checking if RANDR is defined... no
+Package xorg-server was not found in the pkg-config search path.
+Perhaps you should add the directory containing `xorg-server.pc&#x27;
+to the PKG_CONFIG_PATH environment variable
+No package &#x27;xorg-server&#x27; found
+checking if XV is defined... no
+checking for XORG... no
+configure: error: Package requirements (xorg-server &gt;= 1.0.99.901 xproto ) were not met:
+
+No package &#x27;xorg-server&#x27; found
+
+Consider adjusting the PKG_CONFIG_PATH environment variable if you
+installed software in a non-standard prefix.
+
+Alternatively, you may set the environment variables XORG_CFLAGS
+and XORG_LIBS to avoid the need to call pkg-config.
+See the pkg-config man page for more details.</pre>
