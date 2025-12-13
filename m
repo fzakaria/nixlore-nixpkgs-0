@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: inline patch due to errors fetching from AUR
-Date: Sat, 13 Dec 2025 18:31:48 +0000
-Message-ID: <470480.c3649692200@nixpkgs.nixlore.dev>
-In-Reply-To: <470480@nixpkgs.nixlore.dev>
-References: <470480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
+Date: Sat, 13 Dec 2025 18:32:18 +0000
+Message-ID: <470517.c3649692513@nixpkgs.nixlore.dev>
+In-Reply-To: <470517@nixpkgs.nixlore.dev>
+References: <470517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470480#issuecomment-3649692200
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#issuecomment-3649692513
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dthelegend Amazing! Thanks:)
+Okay. Looks like the error came back.
