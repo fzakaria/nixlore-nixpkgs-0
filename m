@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] zapret: 72.2 -> 72.3
-Date: Sat, 13 Dec 2025 19:58:30 +0000
-Message-ID: <470533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapret: 72.2 -> 72.3
+Date: Sat, 13 Dec 2025 19:58:31 +0000
+Message-ID: <470533.patch.35adc5d2d328@nixpkgs.nixlore.dev>
+In-Reply-To: <470533@nixpkgs.nixlore.dev>
+References: <470533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470533/commits/35adc5d2d32871144d113fd10391d22a1fb9f3d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #466583.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d81836b2a392d576717a8a2d8b4705c3bf41e633)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470533
-base-commit: 60b3fc19c5a5a6264c32cf42bcc8a26b5f178b7c
+ pkgs/by-name/za/zapret/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
+index f554c4f56b7b..9909e2d51f53 100644
+--- a/pkgs/by-name/za/zapret/package.nix
++++ b/pkgs/by-name/za/zapret/package.nix
+@@ -13,7 +13,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zapret";
+-  version = "72.2";
++  version = "72.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bol-van";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tDoo4PxfK/JB4Q10QQECYKf34nL2YkoHcUhp3aKbtYI=";
++    hash = "sha256-JTjw6yfM5DAFL9H+EvXXmUzkK0YTZ6Jx8qwOOvja5q4=";
+   };
+ 
+   buildInputs = [
