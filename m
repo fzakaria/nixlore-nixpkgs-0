@@ -1,24 +1,75 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-25.11] lasuite-docs: 4.0.0 -> 4.1.0; python3Packages.django-lasuite: 0.0.18 -> 0.0.22
-Date: Sat, 13 Dec 2025 00:25:12 +0000
-Message-ID: <470306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib.concatAttrValues: init
+Date: Sat, 13 Dec 2025 00:25:13 +0000
+Message-ID: <470306.patch.fb38428296f6@nixpkgs.nixlore.dev>
+In-Reply-To: <470306@nixpkgs.nixlore.dev>
+References: <470306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470306/commits/fb38428296f66cc7db9afa2525b47eb8cdad5640
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469628.
+This is useful for adding all optional-dependencies to the
+nativeCheckInputs of Python packages.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fafebf715da9e947c58177613b077e03cc8bbaae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470306
-base-commit: d67a49c1ae405edc353aaaea88d34190518c3df7
+ lib/default.nix |  1 +
+ lib/lists.nix   | 24 +++++++++++++++++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index e10332ca58dd..044277fa24f5 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -303,6 +303,7 @@ let
+         elem
+         elemAt
+         isList
++        concatAttrValues
+         ;
+       inherit (self.strings)
+         concatStrings
+diff --git a/lib/lists.nix b/lib/lists.nix
+index a59613f06ef3..c2ddf22ba026 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -11,7 +11,7 @@ let
+     warn
+     pipe
+     ;
+-  inherit (lib.attrsets) mapAttrs attrNames;
++  inherit (lib.attrsets) mapAttrs attrNames attrValues;
+   inherit (lib) max;
+ in
+ rec {
+@@ -1995,4 +1995,26 @@ rec {
+   */
+   mutuallyExclusive = a: b: length a == 0 || !(any (x: elem x a) b);
+ 
++  /**
++    Concatenate all attributes of an attribute set.
++    This assumes that every attribute of the set is a list.
++
++    # Inputs
++
++    `set`
++
++    : Attribute set with attributes that are lists
++
++    # Examples
++    :::{.example}
++    ## `lib.concatAttrValues` usage example
++
++    ```nix
++    concatAttrValues { a = [ 1 2 ]; b = [ 3 ]; }
++    => [ 1 2 3 ]
++    ```
++
++    :::
++  */
++  concatAttrValues = set: concatLists (attrValues set);
+ }
