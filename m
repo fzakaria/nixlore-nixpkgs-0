@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Change NixOS version 25.05 -> 25.11, to match the command afterwards
-Date: Sat, 13 Dec 2025 14:31:56 +0000
-Message-ID: <470443.merged.1765636316@nixpkgs.nixlore.dev>
-In-Reply-To: <470443@nixpkgs.nixlore.dev>
-References: <470443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypng: update src.hash
+Date: Sat, 13 Dec 2025 14:34:34 +0000
+Message-ID: <470438.c3649491373@nixpkgs.nixlore.dev>
+In-Reply-To: <470438@nixpkgs.nixlore.dev>
+References: <470438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470443
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470438#issuecomment-3649491373
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 255bc710bcde2d48c3a5789d5830fb5b75a1540d.
+Do I need to change `pythonPackages` to `python3Packages` in the commit message to get ofborg to build it? (or should I be changing something in the PR itself)
