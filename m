@@ -1,15 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] fladder: init at 0.8.0
-Date: Sat, 13 Dec 2025 14:53:09 +0000
-Message-ID: <465019.c3649505888@nixpkgs.nixlore.dev>
-In-Reply-To: <465019@nixpkgs.nixlore.dev>
-References: <465019@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.qemu-user
+Date: Sat, 13 Dec 2025 15:14:34 +0000
+Message-ID: <464805.c3649528776@nixpkgs.nixlore.dev>
+In-Reply-To: <464805@nixpkgs.nixlore.dev>
+References: <464805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#issuecomment-3649505888
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464805#issuecomment-3649528776
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa, just wanted to ask for another review when you have some time, thanks :)
+Reproduced on aarch64 NixOS 25.11 with `nix shell nixpkgs#pkgs.pkgsStatic.qemu-user`. I also discovered this when I set up `boot.binfmt.emulatedSystems = ["x86_64-linux"]` on my aarch64 system.
