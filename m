@@ -1,59 +1,61 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-prefetch-script: explicit GNU util usage
-Date: Sat, 13 Dec 2025 05:43:04 +0000
-Message-ID: <470357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-prefetch-scripts: drop gnused as a hard dependency
+Date: Sat, 13 Dec 2025 05:43:05 +0000
+Message-ID: <470357.patch.f5d87c57fc79@nixpkgs.nixlore.dev>
+In-Reply-To: <470357@nixpkgs.nixlore.dev>
+References: <470357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470357/commits/f5d87c57fc7909487b40632d7c23a46850ff5c99
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not all scripts require `gnused`. SVN forgot to add `gnugrep`. Breaking out from #462164 in response to #470300.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../nix-prefetch-scripts/default.nix                | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470357
-base-commit: 68182b726e3ac8ef9d28197a2e9675733c8818d1
+diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+index 579814a3bacf..1dade613d9a5 100644
+--- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
++++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+@@ -35,15 +35,7 @@ let
+       installPhase = ''
+         install -vD ${src} $out/bin/$name;
+         wrapProgram $out/bin/$name \
+-          --prefix PATH : ${
+-            lib.makeBinPath (
+-              deps
+-              ++ [
+-                coreutils
+-                gnused
+-              ]
+-            )
+-          } \
++          --prefix PATH : ${lib.makeBinPath ( deps ++ [ coreutils ])} \
+           --set HOME /homeless-shelter
+       '';
+ 
+@@ -63,6 +55,7 @@ rec {
+   # we expect people to have a Nix implementation available ambiently.
+   nix-prefetch-bzr = mkPrefetchScript "bzr" ../../../build-support/fetchbzr/nix-prefetch-bzr [
+     breezy
++    gnused
+   ];
+   nix-prefetch-cvs = mkPrefetchScript "cvs" ../../../build-support/fetchcvs/nix-prefetch-cvs [ cvs ];
+   nix-prefetch-darcs = mkPrefetchScript "darcs" ../../../build-support/fetchdarcs/nix-prefetch-darcs [
+@@ -76,11 +69,13 @@ rec {
+     gawk
+     gitMinimal
+     git-lfs
++    gnused
+   ];
+   nix-prefetch-hg = mkPrefetchScript "hg" ../../../build-support/fetchhg/nix-prefetch-hg [
+     mercurial
+   ];
+   nix-prefetch-svn = mkPrefetchScript "svn" ../../../build-support/fetchsvn/nix-prefetch-svn [
++    gnused
+     subversion
+   ];
+   nix-prefetch-pijul = mkPrefetchScript "pijul" ../../../build-support/fetchpijul/nix-prefetch-pijul [
