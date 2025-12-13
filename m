@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.12.39 -> 1.12.43
-Date: Sat, 13 Dec 2025 05:32:50 +0000
-Message-ID: <470110.merged.1765603970@nixpkgs.nixlore.dev>
-In-Reply-To: <470110@nixpkgs.nixlore.dev>
-References: <470110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.20.0 -> 0.21.0
+Date: Sat, 13 Dec 2025 06:33:15 +0000
+Message-ID: <470207.c3649042015@nixpkgs.nixlore.dev>
+In-Reply-To: <470207@nixpkgs.nixlore.dev>
+References: <470207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470110
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470207#issuecomment-3649042015
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f0da096e64716e15aa2f2491679bf71462ad9bd.
+@NixOS/nixpkgs-merge-bot merge
