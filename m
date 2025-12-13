@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm: 0.27.1 -> 0.28
-Date: Sat, 13 Dec 2025 00:39:06 +0000
-Message-ID: <470309.patch.40008a1a1a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <470309@nixpkgs.nixlore.dev>
-References: <470309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixos/gitea: increase start up time out
+Date: Sat, 13 Dec 2025 00:40:28 +0000
+Message-ID: <470310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470309/commits/40008a1a1a3bc32044a3f49fd5e6cacffbb09c4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470310
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #469774.
 
-diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index a943c405d447..f04cd5b18be8 100644
---- a/pkgs/development/python-modules/llm/default.nix
-+++ b/pkgs/development/python-modules/llm/default.nix
-@@ -165,7 +165,7 @@ let
- 
-   llm = buildPythonPackage rec {
-     pname = "llm";
--    version = "0.27.1";
-+    version = "0.28";
-     pyproject = true;
- 
-     build-system = [ setuptools ];
-@@ -176,7 +176,7 @@ let
-       owner = "simonw";
-       repo = "llm";
-       tag = version;
--      hash = "sha256-HWzuPhI+oiCKBeiHK7x9Sc54ZB88Py60FzprMLlZGrY=";
-+      hash = "sha256-PMQGyBwP6UCIz7p94atWgepbw9IwW6ym60sfP/PBrCA=";
-     };
- 
-     patches = [ ./001-disable-install-uninstall-commands.patch ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470310
+base-commit: d67a49c1ae405edc353aaaea88d34190518c3df7
