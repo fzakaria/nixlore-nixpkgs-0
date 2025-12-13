@@ -1,34 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.dateparser: fix ruamel.yaml 0.19 compat
-Date: Sat, 13 Dec 2025 22:11:44 +0000
-Message-ID: <470554.patch.8075b73c2969@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.specfile: fix src hash
+Date: Sat, 13 Dec 2025 22:11:45 +0000
+Message-ID: <470554.patch.bdd1c5be986c@nixpkgs.nixlore.dev>
 In-Reply-To: <470554@nixpkgs.nixlore.dev>
 References: <470554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/8075b73c29699bb07e05fc9dd7436fad5250fe0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/bdd1c5be986c66db7eb3145b27f2465dc984edc2
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dateparser/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/specfile/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index e88eb4d03c5b..abc30320ad11 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -39,6 +39,11 @@ buildPythonPackage rec {
-       url = "https://github.com/scrapinghub/dateparser/commit/6b23348b9367d43bebc9a40b00dda3363eb2acd5.patch";
-       hash = "sha256-LriRbGdYxF51Nwrm7Dp4kivyMikzmhytNQo0txMGsVI=";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/scrapinghub/dateparser/commit/cbe29797c463c7939234df2923af310ed10aeb4f.patch";
-+      includes = [ "dateparser_scripts/write_complete_data.py" ];
-+      hash = "sha256-mDHDZlWU2G/NU2W+dxSRb6rRb/bp2PoTbgz8wXhaNCo=";
-+    })
-   ];
+diff --git a/pkgs/development/python-modules/specfile/default.nix b/pkgs/development/python-modules/specfile/default.nix
+index e17d9f361951..5689a7c5cac0 100644
+--- a/pkgs/development/python-modules/specfile/default.nix
++++ b/pkgs/development/python-modules/specfile/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "packit";
+     repo = "specfile";
+     tag = finalAttrs.version;
+-    hash = "sha256-cqHQIzgxfWHSDIIx72RIwt0o3MEJHXRzMNSgQ0VCWms=";
++    hash = "sha256-crrCHEwAWQclr7aY9nT1VyQ4PZh9Z02yfhtbwIrLnwc=";
+   };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [
