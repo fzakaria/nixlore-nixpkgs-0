@@ -1,15 +1,27 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: december 2025 updates
-Date: Sat, 13 Dec 2025 02:16:19 +0000
-Message-ID: <469483.c3648756116@nixpkgs.nixlore.dev>
-In-Reply-To: <469483@nixpkgs.nixlore.dev>
-References: <469483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.56.0 -> 2.57.0
+Date: Sat, 13 Dec 2025 02:55:11 +0000
+Message-ID: <469411.c3648802969@nixpkgs.nixlore.dev>
+In-Reply-To: <469411@nixpkgs.nixlore.dev>
+References: <469411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469483#issuecomment-3648756116
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469411#issuecomment-3648802969
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm not sure I understand what is going on, this is my first package. Is there something other than `dotnet-sdk = dotnetCorePackages.sdk_10_0;` I should be using in the package?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469411`
+Commit: `c5d7bbc86d3107f1279ac400f64d6d74ff9b6d66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crc
