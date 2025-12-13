@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 6.1.0 -> 6.2.0
-Date: Sat, 13 Dec 2025 13:36:10 +0000
-Message-ID: <469963.c3649440718@nixpkgs.nixlore.dev>
-In-Reply-To: <469963@nixpkgs.nixlore.dev>
-References: <469963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Sat, 13 Dec 2025 13:38:12 +0000
+Message-ID: <469788.rc2616312911@nixpkgs.nixlore.dev>
+In-Reply-To: <469788.patch.49bd3e5ef62c@nixpkgs.nixlore.dev>
+References: <469788@nixpkgs.nixlore.dev> <469788.patch.49bd3e5ef62c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469963#issuecomment-3649440718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#discussion_r2616312911
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@moni-dz wants to merge this PR.
+> diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+> @@ -470,14 +470,9 @@ buildGoModule (finalAttrs: {
+> [...]
+> -          let
+> -            k3s_version = "k3s_" + lib.replaceStrings [ "." ] [ "_" ] (lib.versions.majorMinor version);
+> -          in
+> -          lib.mapAttrs (name: value: nixosTests.k3s.${name}.${k3s_version}) nixosTests.k3s;
+> +        versionedPackage = "k3s_" + lib.replaceStrings [ "." ] [ "_" ] (lib.versions.majorMinor k3sVersion);
+>        in
+> -      mkTests k3sVersion;
+> +      lib.filterAttrs (name: _: lib.hasSuffix versionedPackage name) nixosTests.k3s.all;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: moni-dz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: moni-dz is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+We should revert this now that there is an .all attr, that way the test names stay the same.
