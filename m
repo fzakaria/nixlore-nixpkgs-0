@@ -1,67 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "banhathome" <banhathome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codebuff: 1.0.540 -> 1.0.549
-Date: Sat, 13 Dec 2025 07:47:43 +0000
-Message-ID: <470371.patch.cd9651f40d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <470371@nixpkgs.nixlore.dev>
-References: <470371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bolt-launcher: add startupWMClass to .desktop
+Date: Sat, 13 Dec 2025 07:54:25 +0000
+Message-ID: <470372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470371/commits/cd9651f40d0aab3d28eb24fccd46cc4069e98eb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470372
+X-GitHub-Login: banhathome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codebuff/package-lock.json | 8 ++++----
- pkgs/by-name/co/codebuff/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/codebuff/package-lock.json b/pkgs/by-name/co/codebuff/package-lock.json
-index 6efc8a852a07..3ca21f032cc3 100644
---- a/pkgs/by-name/co/codebuff/package-lock.json
-+++ b/pkgs/by-name/co/codebuff/package-lock.json
-@@ -5,7 +5,7 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "codebuff": "^1.0.540"
-+        "codebuff": "^1.0.549"
-       }
-     },
-     "node_modules/chownr": {
-@@ -18,9 +18,9 @@
-       }
-     },
-     "node_modules/codebuff": {
--      "version": "1.0.540",
--      "resolved": "https://registry.npmjs.org/codebuff/-/codebuff-1.0.540.tgz",
--      "integrity": "sha512-mlNld49vsoHZZPw55oqboT0PpLCMafop5VTlR9XqxZxO9c2qGs730pCNURqOygaFUwRAVjF61os8Idyn3SroOA==",
-+      "version": "1.0.549",
-+      "resolved": "https://registry.npmjs.org/codebuff/-/codebuff-1.0.549.tgz",
-+      "integrity": "sha512-DDVYrw9SuKMEddYVCI33phSTys1qh3wtSWA8f05I+1Y1zRiM+OugCJVmL9Kik8tTRSDsNSJLGpby5/8F3j2BXA==",
-       "cpu": [
-         "x64",
-         "arm64"
-diff --git a/pkgs/by-name/co/codebuff/package.nix b/pkgs/by-name/co/codebuff/package.nix
-index 6bdacd2a8d73..70ffa7d4a1ae 100644
---- a/pkgs/by-name/co/codebuff/package.nix
-+++ b/pkgs/by-name/co/codebuff/package.nix
-@@ -6,14 +6,14 @@
- 
- buildNpmPackage rec {
-   pname = "codebuff";
--  version = "1.0.540";
-+  version = "1.0.549";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/codebuff/-/codebuff-${version}.tgz";
--    hash = "sha256-k5JbnNSGle1qWKSXTaR/xdNdovB4UY201SKS2BK637E=";
-+    hash = "sha256-I/lMVxxwww8/Zk+lB7/7cPptGn+Qwuo2YUJ91r77MGk=";
-   };
- 
--  npmDepsHash = "sha256-xvB+D8cOAA+YP4MdM8lByuP7QmSItTKi/uKPfiuy6pc=";
-+  npmDepsHash = "sha256-uTkyzmUZsBFtEHIPR41dm5OGZTPtwI/OlH741BQR9p4=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+Add startupWMClass to Bolt Launcher's .desktop. Verified locally that it works
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470372
+base-commit: fb812c98a7c867a8389d165c2bed5d7a08a41478
