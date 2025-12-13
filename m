@@ -1,64 +1,101 @@
-From: =?utf-8?q?Tristan_Dani=C3=ABl_Maat?= <tm@tlater.net>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/automatic-timezoned: Fix boot delays and systemd unit ordering
-Date: Sat, 13 Dec 2025 06:03:45 +0000
-Message-ID: <470359.patch.718167630e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <470359@nixpkgs.nixlore.dev>
-References: <470359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: fix cross-compilation build
+Date: Sat, 13 Dec 2025 06:08:41 +0000
+Message-ID: <470353.c3649026240@nixpkgs.nixlore.dev>
+In-Reply-To: <470353@nixpkgs.nixlore.dev>
+References: <470353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470359/commits/718167630e3d15ac76f80b4f07f0a8febb2fb6eb
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470353#issuecomment-3649026240
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the service sets `WantedBy=default.target`, `graphical.target`
-ends up waiting for it to complete. Since `geoclue.service`, which
-*this* service depends on, in turn depends on `network-online.target`,
-this ends up making full boot wait for network availability.
+## `nixpkgs-review` result
 
-This is obviously unintended; The unit should have always had an
-`After=default.target`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Furthermore, the systemd docs recommend depending on specifically
-`multi-user.target` *or* `graphical.target`, rather than
-`default.target`. In practice, on a default NixOS system, using
-`default.target` delays starting this service until a graphical
-session starts - this is obviously not ideal, since it makes sense to
-update the timezone on a non-graphical system as well, so we fix that
-while we're at it.
+Command: `nixpkgs-review pr 470353`
+Commit: [`dcfa54707525c36cea10552f5753425c61f99017`](https://github.com/NixOS/nixpkgs/commit/dcfa54707525c36cea10552f5753425c61f99017) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcfa54707525c36cea10552f5753425c61f99017..pull/470353/head))
+Merge: [`1b73d1feca16a48149743e1100b8daef2227632a`](https://github.com/NixOS/nixpkgs/commit/1b73d1feca16a48149743e1100b8daef2227632a)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/20187290342
+
 ---
- nixos/modules/services/system/automatic-timezoned.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/system/automatic-timezoned.nix b/nixos/modules/services/system/automatic-timezoned.nix
-index 8fc87fb93cd0..f6e347e2729f 100644
---- a/nixos/modules/services/system/automatic-timezoned.nix
-+++ b/nixos/modules/services/system/automatic-timezoned.nix
-@@ -57,13 +57,16 @@ in
-       automatic-timezoned = {
-         description = "Automatically update system timezone based on location";
-         requires = [ "automatic-timezoned-geoclue-agent.service" ];
--        after = [ "automatic-timezoned-geoclue-agent.service" ];
-+        after = [
-+          "automatic-timezoned-geoclue-agent.service"
-+          "multi-user.target"
-+        ];
-         serviceConfig = {
-           Type = "exec";
-           User = "automatic-timezoned";
-           ExecStart = "${cfg.package}/bin/automatic-timezoned";
-         };
--        wantedBy = [ "default.target" ];
-+        wantedBy = [ "multi-user.target" ];
-       };
- 
-       automatic-timezoned-geoclue-agent = {
-@@ -77,7 +80,6 @@ in
-           Restart = "on-failure";
-           PrivateTmp = true;
-         };
--        wantedBy = [ "default.target" ];
-       };
- 
-     };
+  :white_check_mark: 15 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- out-of-tree
+- podman
+- podman-desktop
+- podman.man
+- python312Packages.ansible-builder
+- python312Packages.ansible-builder.dist
+- ramalama
+- ramalama.dist
+- sh4d0wup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- out-of-tree
+- podman
+- podman-desktop
+- podman.man
+- python312Packages.ansible-builder
+- python312Packages.ansible-builder.dist
+- ramalama
+- ramalama.dist
+- sh4d0wup
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 13 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- out-of-tree
+- podman
+- podman-desktop
+- podman.man
+- python312Packages.ansible-builder
+- python312Packages.ansible-builder.dist
+- ramalama
+- ramalama.dist
+- sh4d0wup
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 11 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- out-of-tree
+- podman
+- podman-desktop
+- podman.man
+- python312Packages.ansible-builder
+- python312Packages.ansible-builder.dist
+- sh4d0wup
