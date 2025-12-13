@@ -1,15 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/treefmt: remove K3s test exclusion from yamlfmt
-Date: Sat, 13 Dec 2025 16:22:02 +0000
-Message-ID: <470279.merged.1765642922@nixpkgs.nixlore.dev>
-In-Reply-To: <470279@nixpkgs.nixlore.dev>
-References: <470279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/treefmt: remove K3s test exclusion from yamlfmt
+Date: Sat, 13 Dec 2025 16:22:32 +0000
+Message-ID: <470278.c3649583823@nixpkgs.nixlore.dev>
+In-Reply-To: <470278@nixpkgs.nixlore.dev>
+References: <470278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470279
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470278#issuecomment-3649583823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 90c5c13e2d0fe444adc0b81505be0a99665ad312.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-470278-to-release-25.05 origin/release-25.05
+cd .worktree/backport-470278-to-release-25.05
+git switch --create backport-470278-to-release-25.05
+git cherry-pick -x 63f003d89293bf9540f512c6809be2afbed5661a
+```
