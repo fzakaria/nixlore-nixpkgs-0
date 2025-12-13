@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: december 2025 updates
-Date: Sat, 13 Dec 2025 18:26:06 +0000
-Message-ID: <469483.merged.1765650366@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 18:26:38 +0000
+Message-ID: <469483.c3649688928@nixpkgs.nixlore.dev>
 In-Reply-To: <469483@nixpkgs.nixlore.dev>
 References: <469483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469483
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469483#issuecomment-3649688928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da2a79b8d48529f3967b130060645bbf07b9c3d.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-469483-to-release-25.11 origin/release-25.11
+cd .worktree/backport-469483-to-release-25.11
+git switch --create backport-469483-to-release-25.11
+git cherry-pick -x 4209b59ab1516b82e62f8348118adbd6a999ad7e 723a7b8c5ec99cb2275aadf2fd83f65d2c6dd6ec d5020fb2463f7ba2e7cdf7cebb298bdf564a9ac5
+```
