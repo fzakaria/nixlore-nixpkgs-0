@@ -1,25 +1,27 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sat, 13 Dec 2025 16:08:55 +0000
-Message-ID: <446307.rc2616388635@nixpkgs.nixlore.dev>
-In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.7.3-unstable-2025-01-22 -> 3.7.5
+Date: Sat, 13 Dec 2025 16:29:58 +0000
+Message-ID: <446257.rc2616398235@nixpkgs.nixlore.dev>
+In-Reply-To: <446257.rc2488026691@nixpkgs.nixlore.dev>
+References: <446257@nixpkgs.nixlore.dev> <446257.rc2488026691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2616388635
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446257#discussion_r2616398235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -721,6 +717,13 @@ in
->              ProtectKernelModules = true;
->              ProtectControlGroups = true;
->              ProtectProc = "invisible";
+> diff --git a/pkgs/by-name/si/sipp/package.nix b/pkgs/by-name/si/sipp/package.nix
+> @@ -11,14 +11,11 @@
+> [...]
+> -    owner = "SIPp";
+> -    repo = "sipp";
+> -    rev = "464cf74c7321069b51c10f0c37f19ba16c2e7138";
+> -    hash = "sha256-mloeBKgDXmsa/WAUhlDsgNdhK8dpisGf3ti5UQQchJ8=";
+> -    leaveDotGit = true;
+> +  version = "3.7.5";
 > +
-> +            StateDirectory = "crowdsec ";
+> +  src = fetchurl {
 
-```suggestion
-            StateDirectory = "crowdsec";
-```
+Self generated source archives are also not free from trouble and sometimes contain errors themselves or make applying patches harder.
