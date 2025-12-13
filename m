@@ -1,55 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.calendar_export: 0.1.0 -> 0.1.0-unstable-2025-12-13
-Date: Sat, 13 Dec 2025 14:40:49 +0000
-Message-ID: <470446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.calendar_export: 0.1.0 -> 0.1.0-unstable-2025-12-13
+Date: Sat, 13 Dec 2025 14:40:50 +0000
+Message-ID: <470446.patch.6f04372d188c@nixpkgs.nixlore.dev>
+In-Reply-To: <470446@nixpkgs.nixlore.dev>
+References: <470446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470446/commits/6f04372d188c3aec4cb5b985edaa66ecd8cefa61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/JosephAbbey/ha_calendar_export/compare/v0.1.0...abe73d46a42aaec11aca19fed7913ceb525ca784
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../custom-components/calendar_export/package.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470446
-base-commit: 255bc710bcde2d48c3a5789d5830fb5b75a1540d
+diff --git a/pkgs/servers/home-assistant/custom-components/calendar_export/package.nix b/pkgs/servers/home-assistant/custom-components/calendar_export/package.nix
+index b63dee9ad998..7e090b453eea 100644
+--- a/pkgs/servers/home-assistant/custom-components/calendar_export/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/calendar_export/package.nix
+@@ -5,16 +5,16 @@
+   icalendar,
+ }:
+ 
+-buildHomeAssistantComponent rec {
++buildHomeAssistantComponent {
+   owner = "JosephAbbey";
+   domain = "calendar_export";
+-  version = "0.1.0";
++  version = "0.1.0-unstable-2025-12-13";
+ 
+   src = fetchFromGitHub {
+     owner = "JosephAbbey";
+     repo = "ha_calendar_export";
+-    tag = "v${version}";
+-    hash = "sha256-ULnkjnBc0oR1CwA+Mz1RnVamEXOKpgd60xryZMkCQwg=";
++    rev = "abe73d46a42aaec11aca19fed7913ceb525ca784";
++    hash = "sha256-x1UXjpFXKU06FDPLbpPx39nwr1o3ZuluWuSNKomS8SU=";
+   };
+ 
+   dependencies = [ icalendar ];
