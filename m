@@ -1,15 +1,15 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoprism: 250707-d28b3101e -> 251130-b3068414c
-Date: Sat, 13 Dec 2025 01:31:45 +0000
-Message-ID: <468531.c3648714606@nixpkgs.nixlore.dev>
-In-Reply-To: <468531@nixpkgs.nixlore.dev>
-References: <468531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-talk-desktop: correct hash, set updateScript, use patchelf in argument
+Date: Sat, 13 Dec 2025 01:39:40 +0000
+Message-ID: <468530.merged.1765589980@nixpkgs.nixlore.dev>
+In-Reply-To: <468530@nixpkgs.nixlore.dev>
+References: <468530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468531#issuecomment-3648714606
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468530
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bachp since you updated this last
+Merged into master as 67cf8d3e9ad4315870a0c1ed511abb746c7673e7.
