@@ -1,24 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlequalizer: 1.0.0 -> 1.1.0
-Date: Sat, 13 Dec 2025 22:05:17 +0000
-Message-ID: <461805.rc2616555973@nixpkgs.nixlore.dev>
-In-Reply-To: <461805.patch.9f39cf09606e@nixpkgs.nixlore.dev>
-References: <461805@nixpkgs.nixlore.dev> <461805.patch.9f39cf09606e@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 22:46:56 +0000
+Message-ID: <461805.rc2616575814@nixpkgs.nixlore.dev>
+In-Reply-To: <461805.rc2616555763@nixpkgs.nixlore.dev>
+References: <461805@nixpkgs.nixlore.dev> <461805.rc2616555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616555973
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616575814
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/zl/zlequalizer/package.nix b/pkgs/by-name/zl/zlequalizer/package.nix
-> @@ -52,6 +55,7 @@ clangStdenv.mkDerivation (finalAttrs: {
->      expat
->      fontconfig
->      freetype
-> +    git
+> @@ -29,14 +30,16 @@
+> [...]
+>      owner = "ZL-Audio";
+>      repo = "ZLEqualizer";
+>      tag = "${finalAttrs.version}";
+> -    hash = "sha256-9TmvjBXTrvR0+qnGDFhCczanxiry3d43QVn/pJLUREY=";
+> +    hash = "sha256-c5Xg1rfe3Sgul+6dlg+G8QDAFk5t/Wq8tq7uweGsXEk=";
+>      fetchSubmodules = true;
+> +    # We need the .git to get the commit hash in the settings screen
+> +    leaveDotGit = true;
 
-```suggestion
-```
-and then we should replace git with a dummy script or replace the information in the build script.
+Could you provide some guidance, or an example, on how to do that?
+I have no idea how to get this information, especially without git!
