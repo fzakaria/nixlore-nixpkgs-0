@@ -1,25 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ly: fix shell session outputs being piped to syslog
-Date: Sat, 13 Dec 2025 20:37:55 +0000
-Message-ID: <427541.rc2616517094@nixpkgs.nixlore.dev>
-In-Reply-To: <427541.rc2330104356@nixpkgs.nixlore.dev>
-References: <427541@nixpkgs.nixlore.dev> <427541.rc2330104356@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 20:38:20 +0000
+Message-ID: <427541.rc2616517340@nixpkgs.nixlore.dev>
+In-Reply-To: <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
+References: <427541@nixpkgs.nixlore.dev> <427541.patch.b3f5cd0ba8e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#discussion_r2616517094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427541#discussion_r2616517340
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
-> @@ -64,5 +69,20 @@ in
->        machineNoX11.wait_for_file("/run/user/${toString user.uid}/sway-ipc.*.sock")
->        machineNoX11.sleep(5)
->        machineNoX11.screenshot("sway")
-> +
-> +      machineShell.wait_until_tty_matches("1", "password:")
-> +      machineShell.send_key("ctrl-alt-f1")
-> +      machineShell.sleep(1)
+> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+> @@ -33,6 +33,41 @@ let
+>      exec systemd-cat -t xserver-wrapper ${xdmcfg.xserverBin} ${toString xdmcfg.xserverArgs} "$@"
+>    '';
+>  
+> +  # handle shell sessions, otherwise call the default xsession-wrapper
+> +  sessionWrapper = pkgs.writeScript "xsession-wrapper" ''
 
-We could wait on the screen or retry a couple of times with a timeout.
+```suggestion
+  sessionWrapper = pkgs.writeShellScript "xsession-wrapper" ''
+```
