@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-scripts: use bash without readline
-Date: Sat, 13 Dec 2025 16:30:34 +0000
-Message-ID: <470300.merged.1765643434@nixpkgs.nixlore.dev>
-In-Reply-To: <470300@nixpkgs.nixlore.dev>
-References: <470300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urdf-viz: init at 0.46.1
+Date: Sat, 13 Dec 2025 16:30:39 +0000
+Message-ID: <470290.c3649591242@nixpkgs.nixlore.dev>
+In-Reply-To: <470290@nixpkgs.nixlore.dev>
+References: <470290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470300
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470290#issuecomment-3649591242
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c4147152d359d797881d1e11c71bf8c2178fa7b.
+I don't have write access but hopefully with my review it should be easier for a committer :)
