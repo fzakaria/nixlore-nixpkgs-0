@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] home-assistant-custom-components.calendar_export: 0.1.0 -> 0.1.0-unstable-2025-12-13
-Date: Sat, 13 Dec 2025 15:20:32 +0000
-Message-ID: <470458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.calendar_export: 0.1.0 -> 0.1.0-unstable-2025-12-13
+Date: Sat, 13 Dec 2025 15:20:33 +0000
+Message-ID: <470446.c3649535177@nixpkgs.nixlore.dev>
+In-Reply-To: <470446@nixpkgs.nixlore.dev>
+References: <470446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470446#issuecomment-3649535177
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470446.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470458
-base-commit: 74ff10c2e639433ff48d2e7d302b6a906ac5f739
+Successfully created backport PR for `release-25.11`:
+- #470458
