@@ -1,15 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] infisical: 0.41.90 -> 0.43.22
-Date: Sat, 13 Dec 2025 09:21:18 +0000
-Message-ID: <440298.c3649146088@nixpkgs.nixlore.dev>
-In-Reply-To: <440298@nixpkgs.nixlore.dev>
-References: <440298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.42 -> 0.3.1
+Date: Sat, 13 Dec 2025 16:41:12 +0000
+Message-ID: <440520.merged.1765644072@nixpkgs.nixlore.dev>
+In-Reply-To: <440520@nixpkgs.nixlore.dev>
+References: <440520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440298#issuecomment-3649146088
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I merged incorrectly. I'll reopen this after a successful merge
+Merged into master as e4d24b21ff3c067aa6bb5b247c1ef76f411c5add.
