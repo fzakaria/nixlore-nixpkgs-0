@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lomiri.lomiri-content-hub: 2.1.0 -> 2.2.1
-Date: Sat, 13 Dec 2025 18:08:48 +0000
-Message-ID: <468294.merged.1765649328@nixpkgs.nixlore.dev>
-In-Reply-To: <468294@nixpkgs.nixlore.dev>
-References: <468294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove periklis
+Date: Sat, 13 Dec 2025 21:13:32 +0000
+Message-ID: <468478.merged.1765660412@nixpkgs.nixlore.dev>
+In-Reply-To: <468478@nixpkgs.nixlore.dev>
+References: <468478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468294
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468478
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb3d58e1de5b03ab94aab6d722c5727e13847478.
+Merged into master as 7b075f613bfe9484b2e54420c569d5ea96244c1a.
