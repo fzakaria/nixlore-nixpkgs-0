@@ -1,26 +1,24 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 7.0.0 -> 7.0.5
-Date: Sat, 13 Dec 2025 12:33:46 +0000
-Message-ID: <470404.r3574363636@nixpkgs.nixlore.dev>
-In-Reply-To: <470404@nixpkgs.nixlore.dev>
-References: <470404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixosTests.lomiri: Reduce flakiness
+Date: Sat, 13 Dec 2025 12:38:20 +0000
+Message-ID: <470425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470404#pullrequestreview-3574363636
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built it with nixpkgs-review then ran 'bikeshed --version', the output is:
-```
-bikeshed --version
-/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13: No module named pip
-ERROR: Broken or incomplete manual installation.
+Bot-based backport to `release-25.11`, triggered by a label in #469943.
 
-Run "pip3 install -r /nix/store/379r3s1h109rc99rg4wkng46fw3rwpg2-bikeshed-7.0.4/lib/python3.13/site-packages/requirements.txt" to complete installation
-Meanwhile, attempting to run Bikeshed anyway...
-7.0.4
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-In fact any other command is prefixed with the error "Broken or incomplete manual installation"
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470425
+base-commit: c5201fde92704f8bfe8581ade87cde76c7dd541a
