@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vscode-diff-nvim: 1.6.2 -> 2.0.0-next.17
-Date: Sat, 13 Dec 2025 15:22:39 +0000
-Message-ID: <469866.c3649536605@nixpkgs.nixlore.dev>
-In-Reply-To: <469866@nixpkgs.nixlore.dev>
-References: <469866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.4.2 -> 0.4.3
+Date: Sat, 13 Dec 2025 15:23:25 +0000
+Message-ID: <469964.merged.1765639405@nixpkgs.nixlore.dev>
+In-Reply-To: <469964@nixpkgs.nixlore.dev>
+References: <469964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469866#issuecomment-3649536605
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469964
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2.0.0-next.3 is a pre-release, so we should not bump it until a stable version is released
-
-Something I've not looked into, but wonder if nixpkgs-update has/needs support for detecting pre-release tags and an option for opting in/out of treating them as valid.
+Merged into master as 1acd5afd5aa1894d299ee66cf60f32f8fe5178b3.
