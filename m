@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghc-binary: fix build with structuredAttrs
-Date: Sat, 13 Dec 2025 15:36:44 +0000
-Message-ID: <470435.rc2616372897@nixpkgs.nixlore.dev>
-In-Reply-To: <470435.patch.a43b8f328558@nixpkgs.nixlore.dev>
-References: <470435@nixpkgs.nixlore.dev> <470435.patch.a43b8f328558@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 15:39:44 +0000
+Message-ID: <470435.rc2616374261@nixpkgs.nixlore.dev>
+In-Reply-To: <470435.rc2616372897@nixpkgs.nixlore.dev>
+References: <470435@nixpkgs.nixlore.dev> <470435.rc2616372897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470435#discussion_r2616372897
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470435#discussion_r2616374261
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  __structuredAttrs = true;
 
-why?
+To prevent regressions.
