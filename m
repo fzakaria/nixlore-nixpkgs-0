@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghstack: fix package build failure after Poetry to uv migration
-Date: Sat, 13 Dec 2025 01:30:24 +0000
-Message-ID: <470250.rc2615967154@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 01:30:34 +0000
+Message-ID: <470250.rc2615967248@nixpkgs.nixlore.dev>
 In-Reply-To: <470250.patch.dfc16bc4ae87@nixpkgs.nixlore.dev>
 References: <470250@nixpkgs.nixlore.dev> <470250.patch.dfc16bc4ae87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470250#discussion_r2615967154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470250#discussion_r2615967248
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/gh/ghstack/package.nix b/pkgs/by-name/gh/ghstack/package.nix
 
-```suggestion
-    tag = version;
-```
+Please separate this to another commit
