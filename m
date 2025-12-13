@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evcxr: fails at runtime with "error renaming libctx.dylib" on Darwin
-Date: Sat, 13 Dec 2025 16:59:38 +0000
-Message-ID: <470474.c3649621532@nixpkgs.nixlore.dev>
-In-Reply-To: <470474@nixpkgs.nixlore.dev>
-References: <470474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.185 -> 0.0.194
+Date: Sat, 13 Dec 2025 16:59:40 +0000
+Message-ID: <470325.merged.1765645180@nixpkgs.nixlore.dev>
+In-Reply-To: <470325@nixpkgs.nixlore.dev>
+References: <470325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470474#issuecomment-3649621532
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm betting [this commit](https://github.com/evcxr/evcxr/commit/5a54bbf018a77f49732bf4865bfd5d8bce00b05d) to fix [this issue](https://github.com/evcxr/evcxr/issues/192) is the culprit, as it seems to be looking for the shared library in the build directory.
+Merged into master as 602d46f01ee92f735e669ca9dfc386a71d90fe97.
