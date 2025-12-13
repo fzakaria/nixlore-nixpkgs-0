@@ -1,53 +1,41 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libtirpc: fix build with structuredAttrs
-Date: Sat, 13 Dec 2025 23:06:00 +0000
-Message-ID: <470560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtirpc: fix build with structuredAttrs
+Date: Sat, 13 Dec 2025 23:06:01 +0000
+Message-ID: <470560.patch.3de301bf14c2@nixpkgs.nixlore.dev>
+In-Reply-To: <470560@nixpkgs.nixlore.dev>
+References: <470560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470560/commits/3de301bf14c2172b93bbe9e7ce711b16a3ba3926
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libtirpc/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470560
-base-commit: 5345050d2ba2905c21627a54ee728b144f38a42e
+diff --git a/pkgs/by-name/li/libtirpc/package.nix b/pkgs/by-name/li/libtirpc/package.nix
+index b0296afa746f..292659aa3e34 100644
+--- a/pkgs/by-name/li/libtirpc/package.nix
++++ b/pkgs/by-name/li/libtirpc/package.nix
+@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
+     "dev"
+   ];
+ 
+-  KRB5_CONFIG = "${libkrb5.dev}/bin/krb5-config";
++  env.KRB5_CONFIG = "${libkrb5.dev}/bin/krb5-config";
++
+   nativeBuildInputs = [ autoreconfHook ];
+   propagatedBuildInputs = [ libkrb5 ];
+   strictDeps = true;
+@@ -44,6 +45,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://sourceforge.net/projects/libtirpc/";
+     description = "Transport-independent Sun RPC implementation (TI-RPC)";
