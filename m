@@ -1,27 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: prefer standard name for old and final Attrs
-Date: Sat, 13 Dec 2025 21:17:19 +0000
-Message-ID: <470081.rc2616534585@nixpkgs.nixlore.dev>
-In-Reply-To: <470081.rc2613338609@nixpkgs.nixlore.dev>
-References: <470081@nixpkgs.nixlore.dev> <470081.rc2613338609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdb: move to by-name, modernize, enable tests
+Date: Sat, 13 Dec 2025 21:24:31 +0000
+Message-ID: <470156.closed.1765661071@nixpkgs.nixlore.dev>
+In-Reply-To: <470156@nixpkgs.nixlore.dev>
+References: <470156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470081#discussion_r2616534585
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470156
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-> @@ -27,19 +27,19 @@ let
-> [...]
->      pname = "bash${lib.optionalString interactive "-interactive"}";
-> -    version = "5.3${fa.patch_suffix}";
-> -    patch_suffix = "p${toString (builtins.length upstreamPatches)}";
-> +    version = "5.3${patch_suffix}";
->  
->      src = fetchurl {
-> -      url = "mirror://gnu/bash/bash-${lib.removeSuffix fa.patch_suffix fa.version}.tar.gz";
-> +      url = "mirror://gnu/bash/bash-${lib.removeSuffix patch_suffix finalAttrs.version}.tar.gz";
-
-Dropped this change, will add to #470079
+Closed without merging.
