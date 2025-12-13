@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniproxy: 0.6.1 -> 0.7.0
-Date: Sat, 13 Dec 2025 00:22:25 +0000
-Message-ID: <446221.r3573965044@nixpkgs.nixlore.dev>
-In-Reply-To: <446221@nixpkgs.nixlore.dev>
-References: <446221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-tools: 2.10 -> 2.14
+Date: Sat, 13 Dec 2025 00:24:50 +0000
+Message-ID: <446214.r3573967090@nixpkgs.nixlore.dev>
+In-Reply-To: <446214@nixpkgs.nixlore.dev>
+References: <446214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446221#pullrequestreview-3573965044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446214#pullrequestreview-3573967090
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
