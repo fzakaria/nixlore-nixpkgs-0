@@ -1,55 +1,208 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/zswap: init module
-Date: Sat, 13 Dec 2025 07:40:33 +0000
-Message-ID: <470366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/zswap: init module
+Date: Sat, 13 Dec 2025 07:40:34 +0000
+Message-ID: <470366.patch.8a9c90e696a7@nixpkgs.nixlore.dev>
+In-Reply-To: <470366@nixpkgs.nixlore.dev>
+References: <470366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470366/commits/8a9c90e696a7f0e68e04bce1447091850fe46ca1
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add zswap support for NixOS!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/module-list.nix       |   1 +
+ nixos/modules/system/boot/zswap.nix | 170 ++++++++++++++++++++++++++++
+ 2 files changed, 171 insertions(+)
+ create mode 100644 nixos/modules/system/boot/zswap.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470366
-base-commit: 4181b2b98d96e31f05dfe4295583ef75a01461c0
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 430872242d57..63bda8834a70 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1895,6 +1895,7 @@
+   ./system/boot/unl0kr.nix
+   ./system/boot/uvesafb.nix
+   ./system/boot/zram-as-tmp.nix
++  ./system/boot/zswap.nix
+   ./system/etc/etc-activation.nix
+   ./system/service/systemd/system.nix
+   ./system/service/systemd/user.nix
+diff --git a/nixos/modules/system/boot/zswap.nix b/nixos/modules/system/boot/zswap.nix
+new file mode 100644
+index 000000000000..827539baef6e
+--- /dev/null
++++ b/nixos/modules/system/boot/zswap.nix
+@@ -0,0 +1,170 @@
++# Zswap - Compressed Cache for Swap Pages
++#
++# Reference documentation:
++# - https://docs.kernel.org/admin-guide/mm/zswap.html
++# - https://www.kernel.org/doc/html/v6.1/admin-guide/mm/zswap.html
++#
++# IMPORTANT: When modifying this file, ensure that activationScripts implementation
++# remains consistent with config implementation (kernel parameters and sysfs settings)
++
++{ config, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.boot.zswap;
++
++  # Get the current configured kernel version string
++  kernelVersion = config.boot.kernelPackages.kernel.version;
++
++  # Check if kernel supports zsmalloc as zswap backend (>= 6.3)
++  zsmallocSupported = versionAtLeast kernelVersion "6.3";
++in
++{
++  options.boot.zswap = {
++    enable = mkEnableOption "Zswap (Compressed Cache for Swap Pages)";
++
++    compressor = mkOption {
++      type = types.enum [
++        "zstd"
++        "lz4"
++        "lzo"
++        "lz4hc"
++        "deflate"
++        "842"
++      ];
++      default = "zstd";
++      description = ''
++        Compression algorithm to use for zswap.
++
++        Available options:
++        - 'zstd': Best compression ratio, excellent for Nix builds (default)
++        - 'lz4': Fastest compression, lowest latency
++        - 'lz4hc': High-compression variant of lz4, slower but better ratio
++        - 'lzo': Good balance of speed and compression (kernel default)
++        - 'deflate': Higher compression, slower processing
++        - '842': Hardware-accelerated compression on supported systems
++
++        Note: The chosen algorithm must be supported by your kernel configuration.
++      '';
++    };
++
++    zpool = mkOption {
++      type = types.enum [
++        "zsmalloc"
++        "zbud"
++      ];
++      default = if zsmallocSupported then "zsmalloc" else "zbud";
++      defaultText = literalExpression "if kernel >= 6.3 then \"zsmalloc\" else \"zbud\"";
++      description = ''
++        Kernel zpool allocator.
++        'zsmalloc' is strongly recommended for kernels >= 6.3 as it offers the best density.
++        For older kernels, 'zbud' is the fallback.
++
++        Note: 'z3fold' was removed from Linux kernel 6.8 and later.
++      '';
++    };
++
++    maxPoolPercent = mkOption {
++      type = types.ints.between 1 100;
++      default = 25;
++      description = ''
++        The maximum percentage of system memory that Zswap can occupy (1-100).
++
++        Higher values provide more compression cache but increase memory pressure.
++        Default is 25% (higher than kernel default of 20%) for better Nix build performance.
++
++        Recommended ranges:
++        - Desktop systems: 15-25%
++        - Low-memory systems: 30-50%
++        - Server systems: 10-20%
++      '';
++    };
++
++    acceptThresholdPercent = mkOption {
++      type = types.ints.between 1 100;
++      default = 90;
++      description = ''
++        Threshold percentage at which zswap starts accepting pages again after the pool becomes full (1-100).
++
++        This parameter provides hysteresis to prevent pool oscillation.
++        When the pool usage drops below this threshold, zswap starts accepting new pages.
++        Default is 90% as recommended by kernel documentation.
++      '';
++    };
++
++    shrinkerEnabled = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Enable the zswap shrinker to reclaim memory when under pressure.
++
++        When enabled, the shrinker will automatically reclaim compressed pages
++        from the zswap pool when the system is under memory pressure, helping
++        to prevent out-of-memory situations.
++
++        It is recommended to keep this enabled for most workloads, especially
++        on systems with limited memory.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    # 1. Core configuration: kernel parameters
++    boot.kernelParams = [
++      "zswap.enabled=1"
++      "zswap.compressor=${cfg.compressor}"
++      "zswap.zpool=${cfg.zpool}"
++      "zswap.max_pool_percent=${toString cfg.maxPoolPercent}"
++      "zswap.accept_threshold_percent=${toString cfg.acceptThresholdPercent}"
++      "zswap.shrinker_enabled=${if cfg.shrinkerEnabled then "1" else "0"}"
++    ];
++
++    # 2. Dependency management: ensure required modules are included in initrd or kernel
++    # This ensures Zswap is ready early in the boot process (before swap is mounted)
++    boot.initrd.kernelModules = [
++      cfg.compressor
++      cfg.zpool
++    ];
++
++    assertions = [
++      {
++        assertion = !config.zramSwap.enable;
++        message = ''
++          Conflicting options enabled: 'boot.zswap.enable' and 'zramSwap.enable'.
++
++          You cannot enable Zswap and Zram simultaneously as it leads to double compression
++          and inefficient memory management.
++
++          Please disable one of them:
++            - To use Zswap (requires a physical swap device): Set 'zramSwap.enable = false'.
++            - To use Zram (swap in RAM): Set 'boot.zswap.enable = false'.
++        '';
++      }
++      {
++        assertion = config.swapDevices != [ ];
++        message = ''
++          Zswap requires at least one physical swap device to function as a backing store.
++
++          Try adding the following to your configuration (example):
++
++          swapDevices = [ {
++            device = "/var/lib/swapfile";
++            size = 16 * 1024; # 16GB
++          } ];
++        '';
++      }
++      {
++        assertion = (cfg.zpool == "zsmalloc") -> zsmallocSupported;
++        message = ''
++          Zswap allocator 'zsmalloc' is not supported on kernel version ${kernelVersion}.
++          Support for zsmalloc in Zswap was added in Linux 6.3.
++
++          Please use 'zbud' instead: boot.zswap.zpool = "zbud";
++        '';
++      }
++    ];
++  };
++
++  meta.maintainers = with lib.maintainers; [ luochen1990 ];
++}
