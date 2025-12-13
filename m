@@ -1,21 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm: refactor fetchDeps and configHook to top-level attributes
-Date: Sat, 13 Dec 2025 11:43:09 +0000
-Message-ID: <469437.r3574308457@nixpkgs.nixlore.dev>
-In-Reply-To: <469437@nixpkgs.nixlore.dev>
-References: <469437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.thewatchman: init at 0.7.0-beta.1
+Date: Sat, 13 Dec 2025 12:07:49 +0000
+Message-ID: <469133.rc2616270090@nixpkgs.nixlore.dev>
+In-Reply-To: <469133.rc2600648904@nixpkgs.nixlore.dev>
+References: <469133@nixpkgs.nixlore.dev> <469133.rc2600648904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437#pullrequestreview-3574308457
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469133#discussion_r2616270090
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix b/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  fetchFromGitHub,
+> +  prettytable,
+> +  pytest-homeassistant-custom-component,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildHomeAssistantComponent rec {
+> +  owner = "Watchman";
 
-Thanks for your work!
-I haven't checked the first treewide yet, the rest of the changes look good.
-While I'm not the happiest with the new overriding interface (diff is +1008 −418), I don't have a better idea and I'm fine with it.
-
-Can you rebase to fix the merge conflict? After that I'll review the first treewides, rebuild all packages, all pnpm deps and if it's all good I'd say it's ready for merge.
+`owner` is here to indicate where the component originated, as in which fork it is from.
