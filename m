@@ -1,17 +1,28 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: 1.13.1 -> 1.14.0
-Date: Sat, 13 Dec 2025 19:44:06 +0000
-Message-ID: <470281.r3574534438@nixpkgs.nixlore.dev>
-In-Reply-To: <470281@nixpkgs.nixlore.dev>
-References: <470281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: 72.3 -> 72.4
+Date: Sat, 13 Dec 2025 19:44:10 +0000
+Message-ID: <470524.c3649746161@nixpkgs.nixlore.dev>
+In-Reply-To: <470524@nixpkgs.nixlore.dev>
+References: <470524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470281#pullrequestreview-3574534438
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470524#issuecomment-3649746161
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Nishimara wants to merge this PR.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Nishimara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Nishimara is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
