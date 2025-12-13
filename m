@@ -1,15 +1,45 @@
-From: "Redlonghead" <Redlonghead@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] urdf-viz: init at 0.46.1
-Date: Sat, 13 Dec 2025 16:30:39 +0000
-Message-ID: <470290.c3649591242@nixpkgs.nixlore.dev>
-In-Reply-To: <470290@nixpkgs.nixlore.dev>
-References: <470290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.185 -> 0.0.194
+Date: Sat, 13 Dec 2025 16:31:08 +0000
+Message-ID: <470325.r3574459879@nixpkgs.nixlore.dev>
+In-Reply-To: <470325@nixpkgs.nixlore.dev>
+References: <470325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470290#issuecomment-3649591242
-X-GitHub-Login: Redlonghead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470325#pullrequestreview-3574459879
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have write access but hopefully with my review it should be easier for a committer :)
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470325`
+Commit: `ef4704a644c6ce2b5548829e57450129c07f4dd1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
