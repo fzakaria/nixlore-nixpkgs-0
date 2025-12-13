@@ -1,69 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildEnv: enable structuredAttrs
-Date: Sat, 13 Dec 2025 10:09:43 +0000
-Message-ID: <470402.patch.5a5e4fe70bd8@nixpkgs.nixlore.dev>
-In-Reply-To: <470402@nixpkgs.nixlore.dev>
-References: <470402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-12-01 -> 0.0.27-unstable-2025-12-09
+Date: Sat, 13 Dec 2025 10:16:24 +0000
+Message-ID: <470401.c3649184453@nixpkgs.nixlore.dev>
+In-Reply-To: <470401@nixpkgs.nixlore.dev>
+References: <470401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470402/commits/5a5e4fe70bd850531d961a2a25af438b67b0ac30
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470401#issuecomment-3649184453
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/buildenv/default.nix | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
-index 5996239a16b4..e3af855f3e61 100644
---- a/pkgs/build-support/buildenv/default.nix
-+++ b/pkgs/build-support/buildenv/default.nix
-@@ -88,30 +88,37 @@ lib.makeOverridable (
-       lib.flatten
-       (lib.remove null)
-     ];
-+
-+    pkgs = builtins.toJSON chosenOutputs;
-   in
-   runCommand name
-     (
--      rec {
-+      {
-+        env = {
-+          inherit
-+            pkgs
-+            extraPrefix
-+            ignoreCollisions
-+            checkCollisionContents
-+            ignoreSingleFileOutputs
-+            manifest
-+            ;
-+          pathsToLinkJSON = builtins.toJSON pathsToLink;
-+          extraPathsFrom = toString (lib.optional includeClosures (writeClosure pathsForClosure));
-+        };
-         inherit
--          manifest
--          ignoreCollisions
--          checkCollisionContents
--          ignoreSingleFileOutputs
-           passthru
-           meta
-           pathsToLink
--          extraPrefix
-           postBuild
-           nativeBuildInputs
-           buildInputs
-           ;
--        pathsToLinkJSON = builtins.toJSON pathsToLink;
--        pkgs = builtins.toJSON chosenOutputs;
--        extraPathsFrom = lib.optional includeClosures (writeClosure pathsForClosure);
-         preferLocalBuild = true;
-         allowSubstitutes = false;
-         # XXX: The size is somewhat arbitrary
-         passAsFile = if builtins.stringLength pkgs >= 128 * 1024 then [ "pkgs" ] else [ ];
-+        __structuredAttrs = true;
-       }
-       // lib.optionalAttrs (pname != null) {
-         inherit pname;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470401`
+Commit: `e635f38072f7e74040e265d52460f761f29e9e22`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
