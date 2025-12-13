@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-collaboration-ui: 2.1.2 -> 2.2.0
-Date: Sat, 13 Dec 2025 09:35:43 +0000
-Message-ID: <470316.r3574290916@nixpkgs.nixlore.dev>
-In-Reply-To: <470316@nixpkgs.nixlore.dev>
-References: <470316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-sendxmpp: 0.15.1 -> 0.15.3
+Date: Sat, 13 Dec 2025 09:36:06 +0000
+Message-ID: <470321.c3649155336@nixpkgs.nixlore.dev>
+In-Reply-To: <470321@nixpkgs.nixlore.dev>
+References: <470321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470316#pullrequestreview-3574290916
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470321#issuecomment-3649155336
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
