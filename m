@@ -1,76 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.overrides: fix pytest9 compat
-Date: Sat, 13 Dec 2025 22:11:34 +0000
-Message-ID: <470554.patch.dc5914413ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.home-assistant-chip-core: remove ecdsa dependency
+Date: Sat, 13 Dec 2025 22:11:35 +0000
+Message-ID: <470554.patch.ace60e4a9341@nixpkgs.nixlore.dev>
 In-Reply-To: <470554@nixpkgs.nixlore.dev>
 References: <470554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/dc5914413ccbf8eae2df17c845729f5287cb9fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/ace60e4a9341612434578f4fd462be2234a67337
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/overrides/default.nix      | 11 ++++-------
- .../overrides/pytest9-compat.patch            | 19 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/python-modules/overrides/pytest9-compat.patch
+In nixpkgs ecdsa is marked vulnerable because the upstream author
+declared the library to be a testing and teaching tool and not fit for
+production usage.
 
-diff --git a/pkgs/development/python-modules/overrides/default.nix b/pkgs/development/python-modules/overrides/default.nix
-index c938ee0d8506..6e039f28c807 100644
---- a/pkgs/development/python-modules/overrides/default.nix
-+++ b/pkgs/development/python-modules/overrides/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonAtLeast,
-   pytestCheckHook,
-   setuptools,
- }:
-@@ -19,14 +18,12 @@ buildPythonPackage rec {
-     hash = "sha256-gQDw5/RpAFNYWFOuxIAArPkCOoBYWUnsDtv1FEFteHo=";
-   };
+In project-chip ecdsa is only used for testing purposes, so it is
+apparently safe to remove.
+---
+ .../python-modules/home-assistant-chip-core/default.nix        | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+index 2cf2b5602511..24932e6b44e7 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+@@ -42,6 +42,9 @@ buildPythonPackage rec {
+   ]
+   ++ home-assistant-chip-wheels.propagatedBuildInputs;
  
--  nativeBuildInputs = [ setuptools ];
-+  # https://github.com/mkorpela/overrides/pull/136
-+  patches = [ ./pytest9-compat.patch ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  build-system = [ setuptools ];
- 
--  disabledTests = lib.optionals (pythonAtLeast "3.12") [
--    # KeyError: 'assertRaises'
--    "test_enforcing_when_incompatible"
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "overrides" ];
- 
-diff --git a/pkgs/development/python-modules/overrides/pytest9-compat.patch b/pkgs/development/python-modules/overrides/pytest9-compat.patch
-new file mode 100644
-index 000000000000..e810f60c76f5
---- /dev/null
-+++ b/pkgs/development/python-modules/overrides/pytest9-compat.patch
-@@ -0,0 +1,19 @@
-+diff --git a/conftest.py b/conftest.py
-+index a00ac4e..51f37fe 100644
-+--- a/conftest.py
-++++ b/conftest.py
-+@@ -1,11 +1,10 @@
-+ import sys
-++from pathlib import Path
-+ from typing import Optional
-+ 
-+-import py
-+ 
-+-
-+-def pytest_ignore_collect(path: py.path.local, config: "Config") -> Optional[bool]:
-++def pytest_ignore_collect(collection_path: Path) -> Optional[bool]:
-+     if sys.version_info[0] == 3 and sys.version_info[1] < 8:
-+-        if str(path).endswith("__py38.py"):
-++        if str(collection_path.name).endswith("__py38.py"):
-+             return True
-+     return None
++  # only used for testing purposes, unsafe to use in production
++  pythonRemoveDeps = [ "ecdsa" ];
++
+   pythonNamespaces = [
+     "chip"
+     "chip.clusters"
