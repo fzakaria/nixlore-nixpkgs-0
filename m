@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchdarcs: add {pre,post}Fetch hooks
-Date: Sat, 13 Dec 2025 16:41:42 +0000
-Message-ID: <469215.r3574463767@nixpkgs.nixlore.dev>
-In-Reply-To: <469215@nixpkgs.nixlore.dev>
-References: <469215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teamspeak6-client: 6.0.0-beta3.2 -> 6.0.0-beta3.3, fix update script
+Date: Sat, 13 Dec 2025 16:48:50 +0000
+Message-ID: <469432.merged.1765644530@nixpkgs.nixlore.dev>
+In-Reply-To: <469432@nixpkgs.nixlore.dev>
+References: <469432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469215#pullrequestreview-3574463767
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469432
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as 78637540a2df94092a5d15eab424e40b9d97b612.
