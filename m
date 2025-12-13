@@ -1,19 +1,15 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odoo{17,18,}: use pyproject = true, update dependency list
-Date: Tue, 11 Nov 2025 13:05:59 +0000
-Message-ID: <427045.r3447986268@nixpkgs.nixlore.dev>
-In-Reply-To: <427045@nixpkgs.nixlore.dev>
-References: <427045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
+Date: Sat, 13 Dec 2025 16:28:28 +0000
+Message-ID: <426985.merged.1765643308@nixpkgs.nixlore.dev>
+In-Reply-To: <426985@nixpkgs.nixlore.dev>
+References: <426985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427045#pullrequestreview-3447986268
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, apologies for delay on review
-
-Reviewed-by: siriobalmelli <siriobalmelli@users.noreply.github.com>
+Merged into master as 13c93713237d90bfbd30fe8fb14c60042fac67c9.
