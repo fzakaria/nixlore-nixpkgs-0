@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.05] networkmanager: 1.52.1 -> 1.52.2
-Date: Sat, 13 Dec 2025 00:16:50 +0000
-Message-ID: <470302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: 1.52.1 -> 1.52.2
+Date: Sat, 13 Dec 2025 00:16:51 +0000
+Message-ID: <470302.patch.3cf0863cff8c@nixpkgs.nixlore.dev>
+In-Reply-To: <470302@nixpkgs.nixlore.dev>
+References: <470302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470302/commits/3cf0863cff8c10f813bac9eb07a042d2489d17c3
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,34 @@ Changelog: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/1.
 Diff: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.52.1...1.52.2
 
 Not-cherry-picked-because: package has already advanced to the next major version on unstable
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/networking/networkmanager/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470302
-base-commit: 87472138adb32194640175abac8bb9b0e220161e
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 2655954b08c8..11e2df2ad058 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -60,11 +60,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "networkmanager";
+-  version = "1.52.1";
++  version = "1.52.2";
+ 
+   src = fetchurl {
+     url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/${finalAttrs.version}/downloads/NetworkManager-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ixIsc0k6cvK65SfBJc69h3EWcbkDUtvisXiKupV1rG8=";
++    hash = "sha256-NlhkDniLvLagAMKalfDczE3+u6Qcbl6akK0ebarLUSw=";
+   };
+ 
+   outputs = [
+@@ -231,7 +231,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://networkmanager.dev";
+     description = "Network configuration and management tool";
+     license = licenses.gpl2Plus;
+-    changelog = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/${version}/NEWS";
++    changelog = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/${finalAttrs.version}/NEWS";
+     maintainers = with maintainers; [
+       domenkozar
+       obadz
