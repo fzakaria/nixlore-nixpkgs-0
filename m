@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlequalizer: 1.0.0 -> 1.1.0
-Date: Sat, 13 Dec 2025 22:46:56 +0000
-Message-ID: <461805.rc2616575814@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 23:25:52 +0000
+Message-ID: <461805.rc2616591371@nixpkgs.nixlore.dev>
 In-Reply-To: <461805.rc2616555763@nixpkgs.nixlore.dev>
 References: <461805@nixpkgs.nixlore.dev> <461805.rc2616555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616575814
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616591371
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # We need the .git to get the commit hash in the settings screen
 > +    leaveDotGit = true;
 
-Could you provide some guidance, or an example, on how to do that?
-I have no idea how to get this information, especially without git!
+Looking at https://github.com/ZL-Audio/ZLEqualizer/blob/main/cmake-includes/GitVersion.cmake
+
+What if we just ignore all this Git stuff and define `FOOBAR_VERSION` and `FOOBAR_HASH` as CMake flags? Or remove this file and add the two C defines ourselves?
