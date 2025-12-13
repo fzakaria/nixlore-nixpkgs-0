@@ -1,57 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.deepdiff: provide pytz for tests
-Date: Sat, 13 Dec 2025 22:11:19 +0000
-Message-ID: <470554.patch.2a31372cb984@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] globus-cli: 3.38.0 -> 3.41.0
+Date: Sat, 13 Dec 2025 22:11:20 +0000
+Message-ID: <470554.patch.ce140c713f01@nixpkgs.nixlore.dev>
 In-Reply-To: <470554@nixpkgs.nixlore.dev>
 References: <470554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/2a31372cb9846008b550d69e86d14f975463d418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/ce140c713f01c98890d7771b6a3004b5e56d2f86
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and bring them in alphabetical order.
+https://github.com/globus/globus-cli/releases/tag/3.41.0
 ---
- .../python-modules/deepdiff/default.nix            | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/by-name/gl/globus-cli/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
-index 0c0478fc751c..fc51d319ed94 100644
---- a/pkgs/development/python-modules/deepdiff/default.nix
-+++ b/pkgs/development/python-modules/deepdiff/default.nix
-@@ -18,12 +18,13 @@
-   # tests
-   jsonpickle,
-   numpy,
-+  pandas,
-+  polars,
-+  pydantic,
-   pytestCheckHook,
-   python-dateutil,
--  pydantic,
-+  pytz,
-   tomli-w,
--  polars,
--  pandas,
-   uuid6,
- }:
+diff --git a/pkgs/by-name/gl/globus-cli/package.nix b/pkgs/by-name/gl/globus-cli/package.nix
+index 7b0e8c765957..cd101d19950b 100644
+--- a/pkgs/by-name/gl/globus-cli/package.nix
++++ b/pkgs/by-name/gl/globus-cli/package.nix
+@@ -8,18 +8,18 @@
  
-@@ -60,12 +61,13 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     jsonpickle
-     numpy
-+    pandas
-+    polars
-+    pydantic
-     pytestCheckHook
-     python-dateutil
--    pydantic
-+    pytz
-     tomli-w
--    polars
--    pandas
-     uuid6
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
+ python3Packages.buildPythonApplication rec {
+   pname = "globus-cli";
+-  version = "3.38.0";
++  version = "3.41.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "globus";
+     repo = "globus-cli";
+     tag = version;
+-    hash = "sha256-TjJ0GBXRYSMbWfCkGJSBzToHEjoN5ZJAzZe2yiRJhtg=";
++    hash = "sha256-bTS4dXQU49asmPmgUnf4VjAWJ34+1YbXmCJ4KOeOoMI=";
+   };
+ 
+   build-system = with python3Packages; [
+-    setuptools
++    flit-core
+     ruamel-yaml
+   ];
+ 
+@@ -32,6 +32,8 @@ python3Packages.buildPythonApplication rec {
+     requests
+   ];
+ 
++  pythonRelaxDeps = [ "globus-sdk" ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   nativeCheckInputs = with python3Packages; [
