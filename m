@@ -1,33 +1,53 @@
-From: "Firelight Flagboy" <firelight.flagboy@gmail.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/moonraker: Fix permission issues on tmpfiles
-Date: Sat, 13 Dec 2025 08:13:40 +0000
-Message-ID: <470376.patch.deda3f7f1de9@nixpkgs.nixlore.dev>
-In-Reply-To: <470376@nixpkgs.nixlore.dev>
-References: <470376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.71.0 -> 0.72.0
+Date: Sat, 13 Dec 2025 08:15:22 +0000
+Message-ID: <470377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470376/commits/deda3f7f1de9c094e6a854add45b4fd74aa28b7c
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470377
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configuration of tmpfiles was not creating the expected filesystem tree.
-The cause was the missing path listing of `{moonraker}/tools` result in `{moonraker}/tools`
-to be created with the owner set as `root:root` preventing `systemd-tmpfiles` from creating link for `klipper-estimator`
----
- nixos/modules/services/misc/moonraker.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Things done
 
-diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
-index 53b69a729f27..639f9798a627 100644
---- a/nixos/modules/services/misc/moonraker.nix
-+++ b/nixos/modules/services/misc/moonraker.nix
-@@ -176,6 +176,7 @@ in
-     ]
-     ++ lib.optional (cfg.configDir != null) "d '${cfg.configDir}' - ${cfg.user} ${cfg.group} - -"
-     ++ lib.optionals cfg.analysis.enable [
-+      "d '${cfg.stateDir}/tools' - ${cfg.user} ${cfg.group} - -"
-       "d '${cfg.stateDir}/tools/klipper_estimator' - ${cfg.user} ${cfg.group} - -"
-       "L+ '${cfg.stateDir}/tools/klipper_estimator/klipper_estimator_linux' - - - - ${lib.getExe pkgs.klipper-estimator}"
-     ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470377
+base-commit: 60f1ca3a5d749efee7ff2258230cb0175b7aa2d8
