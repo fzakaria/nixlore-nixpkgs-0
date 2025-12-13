@@ -1,25 +1,40 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/k3s: make auto-deploy-charts test standalone
-Date: Sat, 13 Dec 2025 00:43:05 +0000
-Message-ID: <470297.r3573983845@nixpkgs.nixlore.dev>
-In-Reply-To: <470297@nixpkgs.nixlore.dev>
-References: <470297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mistral-vibe: init at 1.1.3
+Date: Sat, 13 Dec 2025 00:43:08 +0000
+Message-ID: <470305.c3648616769@nixpkgs.nixlore.dev>
+In-Reply-To: <470305@nixpkgs.nixlore.dev>
+References: <470305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470297#pullrequestreview-3573983845
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470305#issuecomment-3648616769
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Blocker for #470279 (#469989). Tests ran fine:
-```
-/nix/store/cz08xy6lpcqsxx56yn1mr515grplh8n5-vm-test-run-k3s-1.31.14+k3s1-auto-deploy-helm
-/nix/store/c80ls9mhzsbkwzga357l3vr27dcds5n5-vm-test-run-k3s-1.32.10+k3s1-auto-deploy-helm
-/nix/store/zrzhqq4wzpmf01hxb1xqivsb990f7rmm-vm-test-run-k3s-1.33.6+k3s1-auto-deploy-helm
-/nix/store/13xhkw0jq0ni8ffk6l3pz1lp56md892m-vm-test-run-k3s-1.34.2+k3s1-auto-deploy-helm
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+Command: `nixpkgs-review pr 470305`
+Commit: `ada997542c5c4060fa2114d6b751224e3e7e6ef9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python312Packages.agent-client-protocol
+- python312Packages.agent-client-protocol.dist
+- python312Packages.mistralai
+- python312Packages.mistralai.dist
+- python312Packages.textual-speedups
+- python312Packages.textual-speedups.dist
+- python313Packages.agent-client-protocol
+- python313Packages.agent-client-protocol.dist
+- python313Packages.mistralai
+- python313Packages.mistralai.dist
+- python313Packages.textual-speedups
+- python313Packages.textual-speedups.dist
