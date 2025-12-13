@@ -1,24 +1,60 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: add `runShellCheck` argument
-Date: Sat, 13 Dec 2025 14:36:09 +0000
-Message-ID: <470445.rc2616341771@nixpkgs.nixlore.dev>
-In-Reply-To: <470445.patch.4abfe5e3cbcd@nixpkgs.nixlore.dev>
-References: <470445@nixpkgs.nixlore.dev> <470445.patch.4abfe5e3cbcd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tantivy: init at 0.25.1
+Date: Sat, 13 Dec 2025 14:37:10 +0000
+Message-ID: <470444.c3649493582@nixpkgs.nixlore.dev>
+In-Reply-To: <470444@nixpkgs.nixlore.dev>
+References: <470444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470445#discussion_r2616341771
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470444#issuecomment-3649493582
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -372,13 +378,15 @@ rec {
->            ];
->            # GHC (=> shellcheck) isn't supported on some platforms (such as risc-v)
->            # but we still want to use writeShellApplication on those platforms
-> -          shellcheckCommand = lib.optionalString shellcheck-minimal.compiler.bootstrapAvailable ''
-> -            # use shellcheck which does not include docs
-> -            # pandoc takes long to build and documentation isn't needed for just running the cli
+## `nixpkgs-review` result
 
-A huge amount of rebuilds is simply because I moved this comment from bash to nix
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470444`
+Commit: `9e6272be7c9976673e437aa7327a3d01adcb456e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tantivy
+- python312Packages.tantivy.dist
+- python313Packages.tantivy
+- python313Packages.tantivy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tantivy
+- python312Packages.tantivy.dist
+- python313Packages.tantivy
+- python313Packages.tantivy.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tantivy
+- python312Packages.tantivy.dist
+- python313Packages.tantivy
+- python313Packages.tantivy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tantivy
+- python312Packages.tantivy.dist
+- python313Packages.tantivy
+- python313Packages.tantivy.dist
