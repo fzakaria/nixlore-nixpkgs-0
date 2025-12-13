@@ -1,18 +1,23 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvBootstrapTools: fix build by fetching pie fix commit
-Date: Fri, 12 Dec 2025 12:03:50 +0000
-Message-ID: <448220.c3646211468@nixpkgs.nixlore.dev>
-In-Reply-To: <448220@nixpkgs.nixlore.dev>
-References: <448220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scmccid: 5.0.11 -> 5.0.35
+Date: Sat, 13 Dec 2025 00:30:17 +0000
+Message-ID: <448234.rc2615902193@nixpkgs.nixlore.dev>
+In-Reply-To: <448234.patch.1438ff7e5fc7@nixpkgs.nixlore.dev>
+References: <448234@nixpkgs.nixlore.dev> <448234.patch.1438ff7e5fc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448220#issuecomment-3646211468
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448234#discussion_r2615902193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, hold on, we never moved this patch to main gcc and removed it from bootstrap:
-https://github.com/NixOS/nixpkgs/blob/9dabdba62a9ef450d065c7b3db97289040f9b1b4/pkgs/stdenv/linux/make-bootstrap-tools.nix#L50-L64
+> diff --git a/pkgs/by-name/sc/scmccid/package.nix b/pkgs/by-name/sc/scmccid/package.nix
+> @@ -8,45 +8,52 @@
+>  
+>  assert stdenv ? cc && stdenv.cc.libc != null;
 
-I currently do not have the capacity to get this fixed before saturday next week, but i suspect gcc 15 (which is now in staging) needs us to revisit this anyways quite soon.
+```suggestion
+```
+
+that should never be false
