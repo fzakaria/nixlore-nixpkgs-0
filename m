@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pudb: 2025.1.4 -> 2025.1.5
-Date: Sat, 13 Dec 2025 04:21:10 +0000
-Message-ID: <470345.patch.2172cf077c46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pudb: remove disabled
+Date: Sat, 13 Dec 2025 04:21:11 +0000
+Message-ID: <470345.patch.41ca0f9be2d9@nixpkgs.nixlore.dev>
 In-Reply-To: <470345@nixpkgs.nixlore.dev>
 References: <470345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470345/commits/2172cf077c4641889020a4e9746a0254c0e3f6bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470345/commits/41ca0f9be2d9e92c74ca5852e3933e2cda469af2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pudb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pudb/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pudb/default.nix b/pkgs/development/python-modules/pudb/default.nix
-index b3d30b012423..8dcd447973a5 100644
+index 8dcd447973a5..ba9cadfdb79b 100644
 --- a/pkgs/development/python-modules/pudb/default.nix
 +++ b/pkgs/development/python-modules/pudb/default.nix
-@@ -15,14 +15,14 @@
+@@ -10,7 +10,6 @@
+   urwid-readline,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "pudb";
--  version = "2025.1.4";
-+  version = "2025.1.5";
+@@ -18,8 +17,6 @@ buildPythonPackage rec {
+   version = "2025.1.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
+-  disabled = pythonOlder "3.8";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-dAacEMmdINNsKQb+hV4A1QtmAgE8SIHbN0FuMnh66gY=";
-+    hash = "sha256-5t7bgfw8jNzWbPYuhjN8uRNXDrssmUyatSAS0Fnghq0=";
-   };
- 
-   build-system = [ hatchling ];
+     hash = "sha256-5t7bgfw8jNzWbPYuhjN8uRNXDrssmUyatSAS0Fnghq0=";
