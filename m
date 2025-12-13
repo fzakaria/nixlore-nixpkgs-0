@@ -1,49 +1,48 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] xf86videotga: remove obsolete video driver
-Date: Sat, 13 Dec 2025 00:43:33 +0000
-Message-ID: <470311.patch.796857bdd3ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] xf86videowsfb: remove broken video driver
+Date: Sat, 13 Dec 2025 00:43:34 +0000
+Message-ID: <470311.patch.3be2de30a1bb@nixpkgs.nixlore.dev>
 In-Reply-To: <470311@nixpkgs.nixlore.dev>
 References: <470311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470311/commits/796857bdd3aefb75625d722d1698c1f78d17da3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470311/commits/3be2de30a1bbaeade870bfcaec89f60372adc6d9
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/default.nix   | 38 -----------------------------
+ pkgs/servers/x11/xorg/default.nix   | 36 -----------------------------
  pkgs/servers/x11/xorg/overrides.nix |  6 +----
  pkgs/servers/x11/xorg/tarballs.list |  1 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
+ 3 files changed, 1 insertion(+), 42 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 679522c0c027..c1bbd5cb1980 100644
+index c1bbd5cb1980..ff479dcb0adb 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2036,44 +2036,6 @@ self: with self; {
+@@ -2270,42 +2270,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xf86videotga = callPackage (
+-  xf86videowsfb = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      xorgproto,
--      libpciaccess,
 -      xorgserver,
+-      xorgproto,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xf86-video-tga";
--      version = "1.2.2";
+-      pname = "xf86-video-wsfb";
+-      version = "0.4.0";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/driver/xf86-video-tga-1.2.2.tar.bz2";
--        sha256 = "0cb161lvdgi6qnf1sfz722qn38q7kgakcvj7b45ba3i0020828r0";
+-        url = "mirror://xorg/individual/driver/xf86-video-wsfb-0.4.0.tar.bz2";
+-        sha256 = "0hr8397wpd0by1hc47fqqrnaw3qdqd8aqgwgzv38w5k3l3jy6p4p";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -52,9 +51,8 @@ index 679522c0c027..c1bbd5cb1980 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        xorgproto
--        libpciaccess
 -        xorgserver
+-        xorgproto
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -65,39 +63,38 @@ index 679522c0c027..c1bbd5cb1980 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xf86videotrident = callPackage (
+   xfd = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 462c85bf214d..3b014994111b 100644
+index 3b014994111b..9b3ea4255d6f 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -242,11 +242,6 @@ self: super:
+@@ -252,11 +252,6 @@ self: super:
        broken = true;
      };
    });
--  xf86videotga = super.xf86videotga.overrideAttrs (attrs: {
+-  xf86videowsfb = super.xf86videowsfb.overrideAttrs (attrs: {
 -    meta = attrs.meta // {
 -      broken = true;
 -    };
 -  });
-   xf86videov4l = super.xf86videov4l.overrideAttrs (attrs: {
-     meta = attrs.meta // {
-       broken = true;
-@@ -741,4 +736,5 @@ self: super:
-     see https://gitlab.freedesktop.org/xorg/driver/xf86-video-glint/-/issues/1
+ 
+   xf86videoomap = super.xf86videoomap.overrideAttrs (attrs: {
+     env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error=format-overflow" ];
+@@ -737,4 +732,5 @@ self: super:
    ''; # added 2025-12-13
    xf86videonewport = throw "The Xorg Newport video driver is broken and hasn't had a release since 2012"; # added 2025-12-13
-+  xf86videotga = throw "The Xorg TGA (aka DEC 21030) video driver is broken and hasn't had a release since 2012"; # added 2025-12-13
+   xf86videotga = throw "The Xorg TGA (aka DEC 21030) video driver is broken and hasn't had a release since 2012"; # added 2025-12-13
++  xf86videowsfb = throw "The Xorg BSD wsdisplay framebuffer video driver is broken and hasn't had a release since 2012"; # added 2025-12-13
  }
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 1efabd4ece32..9022355cb8c1 100644
+index 9022355cb8c1..4d61ba966659 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -51,7 +51,6 @@ mirror://xorg/individual/driver/xf86-video-suncg6-1.1.3.tar.xz
- mirror://xorg/individual/driver/xf86-video-sunffb-1.2.3.tar.xz
- mirror://xorg/individual/driver/xf86-video-sunleo-1.2.3.tar.xz
- mirror://xorg/individual/driver/xf86-video-tdfx-1.5.0.tar.bz2
--mirror://xorg/individual/driver/xf86-video-tga-1.2.2.tar.bz2
- mirror://xorg/individual/driver/xf86-video-trident-1.4.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-v4l-0.3.0.tar.bz2
- mirror://xorg/individual/driver/xf86-video-vboxvideo-1.0.1.tar.xz
+@@ -57,6 +57,5 @@ mirror://xorg/individual/driver/xf86-video-vboxvideo-1.0.1.tar.xz
+ mirror://xorg/individual/driver/xf86-video-vesa-2.6.0.tar.xz
+ mirror://xorg/individual/driver/xf86-video-vmware-13.4.0.tar.xz
+ mirror://xorg/individual/driver/xf86-video-voodoo-1.2.6.tar.xz
+-mirror://xorg/individual/driver/xf86-video-wsfb-0.4.0.tar.bz2
+ mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
+ mirror://xorg/individual/xserver/xorg-server-21.1.20.tar.xz
