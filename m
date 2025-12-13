@@ -1,43 +1,56 @@
-From: "qrzbing" <qrzbing@foxmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] picgo: prune development dependencies
-Date: Fri, 11 Dec 2026 02:54:38 +0000
-Message-ID: <600600.patch.4157c48a0582@nixpkgs.nixlore.dev>
-In-Reply-To: <600600@nixpkgs.nixlore.dev>
-References: <600600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grummage: init at 2.0.0
+Date: Sat, 13 Dec 2025 22:38:24 +0000
+Message-ID: <470556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600600/commits/4157c48a0582d3bd336aa8f7664e225268782936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470556
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #578375
+Homepage: https://github.com/popey/grummage
+Tested with: https://github.com/CortezFrazierJr/my_recipe_book/blob/main/sampleCycloneDX.json
 
-Reinstall only production dependencies from the offline pnpm store after
-building, removing devDependencies (including electron-builder and its
-vendored 7zip-bin/7za binaries) and avoiding build-time nodejs shebang
-references in the runtime closure.
+## Things done
 
-(cherry picked from commit 224b886ef33c2eef5663656a1a74f555c132f8bb)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pi/picgo/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
-index d79b7b52df12..1f2518d8de53 100644
---- a/pkgs/by-name/pi/picgo/package.nix
-+++ b/pkgs/by-name/pi/picgo/package.nix
-@@ -48,6 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     pnpm run build
- 
-+    # Reinstall production dependencies cleanly from the offline store rather than
-+    # using `pnpm prune`, avoiding dangling symlinks and build-time nodejs shebangs
-+    # in the runtime closure.
-+    rm -rf node_modules
-+    CI=true pnpm install --offline --frozen-lockfile --ignore-scripts --prod
-+
-     runHook postBuild
-   '';
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470556
+base-commit: fd105d0563b426f2b9048f7268839f34d69e093e
