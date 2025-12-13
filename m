@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {workflows/lint,ci/github-script}: lint commit messages
-Date: Sat, 13 Dec 2025 21:42:51 +0000
-Message-ID: <470523.rc2616545895@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 21:42:57 +0000
+Message-ID: <470523.rc2616545946@nixpkgs.nixlore.dev>
 In-Reply-To: <470523.rc2616531628@nixpkgs.nixlore.dev>
 References: <470523@nixpkgs.nixlore.dev> <470523.rc2616531628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470523#discussion_r2616545895
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470523#discussion_r2616545946
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    core.setFailed(
 > +      'Committers: merging is discouraged, but would not break the base branch.',
 
-Now that you mention it, I vaguely recall a discussion around dropping that notice from nixpkgs-vet, for fear that it encourages merging on red CI and muddies the waters around what is a pass or fail.
-
-My preference is not repeating the mistake here, but it's a minor detail and I'm not blocking on it. Feel free to disagree 😁
+On second thought, this message really does make more sense in the context of nixpkgs-vet than here. (Breaking the base isn't a possibility with commit messages, but very much is for e.g. an invalidly named by-name directory.) I'll apply this.
