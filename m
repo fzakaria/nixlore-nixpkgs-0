@@ -1,17 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camunda-modeler: add vringar as maintainer
-Date: Sat, 13 Dec 2025 10:26:37 +0000
-Message-ID: <469873.r3574306367@nixpkgs.nixlore.dev>
-In-Reply-To: <469873@nixpkgs.nixlore.dev>
-References: <469873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: remove all-packages.nix overrides of packages defined in by-name (A-C)
+Date: Sat, 13 Dec 2025 10:34:47 +0000
+Message-ID: <469771.r3574309122@nixpkgs.nixlore.dev>
+In-Reply-To: <469771@nixpkgs.nixlore.dev>
+References: <469771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469873#pullrequestreview-3574306367
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771#pullrequestreview-3574309122
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks for stepping up as a maintainer :)
+bazel_7 looks ok
+
+Reviewed-by: boltzmannrain <boltzmannrain@users.noreply.github.com>
