@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_10_0-bin: 10.0.100 -> 10.0.101
-Date: Sat, 13 Dec 2025 13:48:14 +0000
-Message-ID: <470348.closed.1765633694@nixpkgs.nixlore.dev>
-In-Reply-To: <470348@nixpkgs.nixlore.dev>
-References: <470348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optimum-onnx: 0.0.2 -> 0.0.3
+Date: Sat, 13 Dec 2025 13:53:42 +0000
+Message-ID: <470430.merged.1765634022@nixpkgs.nixlore.dev>
+In-Reply-To: <470430@nixpkgs.nixlore.dev>
+References: <470430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470348
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9ce8dfb2c65eea36da301ac69a628f010488408c.
