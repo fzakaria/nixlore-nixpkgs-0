@@ -1,33 +1,129 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
-Date: Sat, 13 Dec 2025 23:25:47 +0000
-Message-ID: <470517.c3649920455@nixpkgs.nixlore.dev>
-In-Reply-To: <470517@nixpkgs.nixlore.dev>
-References: <470517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nix-update: 1.13.1 -> 1.14.0
+Date: Sat, 13 Dec 2025 23:28:33 +0000
+Message-ID: <470529.c3649921923@nixpkgs.nixlore.dev>
+In-Reply-To: <470529@nixpkgs.nixlore.dev>
+References: <470529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#issuecomment-3649920455
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470529#issuecomment-3649921923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue that is fixed by this PR:
+## `nixpkgs-review` result
 
-```
-lock.json
-       > Setting npm_config_cache to /nix/store/xyhk6dqpw5pgd4haarlgpp28gmwqi166-qwen-code-0.4.1-npm-deps
-       > Installing dependencies
-       > npm error code ENOTCACHED
-       > npm error request to https://registry.npmjs.org/@types%2freact-dom failed: cache mode is 'only-if-cached' but no cached response is available.
-       > npm error Log files were not written due to an error writing to the directory: /nix/store/xyhk6dqpw5pgd4haarlgpp28gmwqi166-qwen-code-0.4.1-npm-deps/_logs
-       > npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-       >
-       > ERROR: npm failed to install dependencies
-       >
-       > Here are a few things you can try, depending on the error:
-       > 1. Set `makeCacheWritable = true`
-       >   Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
-       > 2. Set `npmFlags = [ "--legacy-peer-deps" ]`
-       >
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470529`
+Commit: `b13f0695cd4df89fe6316ef17170dc5c334ecc90`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- chirpstack-concentratord
+- corto
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- mdwatch
+- meshlab
+- mlv-app
+- nix-update
+- nix-update.dist
+- python312Packages.pymeshlab (python313Packages.pymeshlab)
+- sus-compiler
+- vclab-nexus
+- vclab-nexus.bin
+- xosd-xft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- chirpstack-concentratord
+- corto
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- mdwatch
+- meshlab
+- nix-update
+- nix-update.dist
+- python312Packages.pymeshlab (python313Packages.pymeshlab)
+- sus-compiler
+- vclab-nexus
+- vclab-nexus.bin
+- xosd-xft
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- corto
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- mdwatch
+- meshlab
+- nix-update
+- nix-update.dist
+- python312Packages.pymeshlab (python313Packages.pymeshlab)
+- sus-compiler
+- vclab-nexus
+- vclab-nexus.bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- corto
+- crush
+- gcalcli
+- gcalcli.dist
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- mdwatch
+- meshlab
+- nix-update
+- nix-update.dist
+- python312Packages.pymeshlab (python313Packages.pymeshlab)
+- sus-compiler
+- vclab-nexus
+- vclab-nexus.bin
