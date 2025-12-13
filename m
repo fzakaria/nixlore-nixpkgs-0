@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] xinit: refactor & move to pkgs/by-name from xorg namespace
-Date: Sat, 13 Dec 2025 14:10:57 +0000
-Message-ID: <470439.patch.5a95ffa9f16c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] xinput: refactor & move to pkgs/by-name from xorg namespace
+Date: Sat, 13 Dec 2025 14:10:58 +0000
+Message-ID: <470439.patch.8d84a60eb7c4@nixpkgs.nixlore.dev>
 In-Reply-To: <470439@nixpkgs.nixlore.dev>
 References: <470439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470439/commits/5a95ffa9f16c910cf6caa458e3a4e3157d934b01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470439/commits/8d84a60eb7c44de436b47081f1b5b42e69feceb2
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,153 +14,127 @@ Content-Transfer-Encoding: 8bit
 
 relevant changes:
 - switch to GitLab source instead of release tarball
-- remove the outdated postPatch subtituteInPlace
-  - I would have needed to go into postConfigure when using GitLab
-    source, however swapping --replace with --replace-fail made it fail.
-- change the postFixup sed command to a somewhat equivalent substituteInPlace
-- remove the stdenv = clangStdenv override for darwin since stdenv is
-  using clang on darwin anyway
 ---
- pkgs/by-name/xi/xinit/package.nix             | 85 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 38 +--------
+ pkgs/by-name/xi/xinput/package.nix            | 61 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 46 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 36 --------
+ pkgs/servers/x11/xorg/overrides.nix           |  2 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 89 insertions(+), 73 deletions(-)
- create mode 100644 pkgs/by-name/xi/xinit/package.nix
+ 5 files changed, 65 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/xi/xinput/package.nix
 
-diff --git a/pkgs/by-name/xi/xinit/package.nix b/pkgs/by-name/xi/xinit/package.nix
+diff --git a/pkgs/by-name/xi/xinput/package.nix b/pkgs/by-name/xi/xinput/package.nix
 new file mode 100644
-index 000000000000..cd1b7eb26009
+index 000000000000..e382442bdd42
 --- /dev/null
-+++ b/pkgs/by-name/xi/xinit/package.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/by-name/xi/xinput/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitLab,
-+  buildPackages,
 +  autoreconfHook,
 +  pkg-config,
 +  util-macros,
-+  darwin,
-+  libx11,
 +  xorgproto,
-+  xauth,
-+  xorg-server,
++  libx11,
++  libxext,
++  libxi,
++  libxinerama,
++  libxrandr,
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xinit";
-+  version = "1.4.4";
++  pname = "xinput";
++  version = "1.6.4";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
 +    owner = "app";
-+    repo = "xinit";
-+    tag = "xinit-${finalAttrs.version}";
-+    hash = "sha256-1GL0xJ/l9BnhoUyD5m1Ch86hjcRdBnys366qM4Lj84U=";
++    repo = "xinput";
++    tag = "xinput-${finalAttrs.version}";
++    hash = "sha256-EsSytLzwAHMwseW4pD/c+/J1MaCWPsE7RPoMIwT96yk=";
 +  };
 +
 +  strictDeps = true;
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    pkg-config
 +    util-macros
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.bootstrap_cmds
 +  ];
 +
 +  buildInputs = [
-+    libx11
 +    xorgproto
-+  ];
-+
-+  propagatedBuildInputs = [
-+    xauth
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 +    libx11
-+    xorgproto
++    libxext
++    libxi
++    libxinerama
++    libxrandr
 +  ];
-+
-+  configureFlags = [
-+    "--with-xserver=${xorg-server.out}/bin/X"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--with-bundle-id-prefix=org.nixos.xquartz"
-+    "--with-launchdaemons-dir=${placeholder "out"}/LaunchDaemons"
-+    "--with-launchagents-dir=${placeholder "out"}/LaunchAgents"
-+  ];
-+
-+  postFixup = ''
-+    substituteInPlace $out/bin/startx \
-+      --replace-fail '"''${prefix}/etc/X11/xinit/xinitrc"' '/etc/X11/xinit/xinitrc' \
-+      --replace-fail '"$xinitdir/xserverrc"' '/etc/X11/xinit/xserverrc'
-+  '';
 +
 +  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=xinit-(.*)" ]; };
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=xinput-(.*)" ]; };
 +  };
 +
 +  meta = {
-+    description = "X server & client startup utilities (includes startx)";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xinit";
++    description = "Utility to configure and test XInput devices";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xinput";
 +    license = with lib.licenses; [
-+      mitOpenGroup
-+      x11
++      hpndSellVariant
++      mit
 +    ];
-+    mainProgram = "xinit";
++    mainProgram = "xinput";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 79141d56bf1e..b62e8afb1f99 100644
+index b62e8afb1f99..78643f2538d1 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -134,6 +134,7 @@
-   xgamma,
+@@ -135,6 +135,7 @@
    xgc,
    xhost,
-+  xinit,
+   xinit,
++  xinput,
    xkbevd,
    xkbprint,
    xkbutils,
-@@ -221,6 +222,7 @@ self: with self; {
-     xgamma
+@@ -223,6 +224,7 @@ self: with self; {
      xgc
      xhost
-+    xinit
+     xinit
++    xinput
      xkbevd
      xkbprint
      xkbutils
-@@ -2124,42 +2126,6 @@ self: with self; {
+@@ -2126,50 +2128,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xinit = callPackage (
+-  xinput = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libX11,
 -      xorgproto,
+-      libX11,
+-      libXext,
+-      libXi,
+-      libXinerama,
+-      libXrandr,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xinit";
--      version = "1.4.4";
+-      pname = "xinput";
+-      version = "1.6.4";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xinit-1.4.4.tar.xz";
--        sha256 = "1ygymifhg500sx1ybk8x4d1zn4g4ywvlnyvqwcf9hzsc2rx7r920";
+-        url = "mirror://xorg/individual/app/xinput-1.6.4.tar.xz";
+-        sha256 = "1j2pf28c54apr56v1fmvprp657n6x4sdrv8f24rx3138cl6x015d";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -169,8 +143,12 @@ index 79141d56bf1e..b62e8afb1f99 100644
 -      strictDeps = true;
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libX11
 -        xorgproto
+-        libX11
+-        libXext
+-        libXi
+-        libXinerama
+-        libXrandr
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -181,81 +159,47 @@ index 79141d56bf1e..b62e8afb1f99 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xinput = callPackage (
+   xkbcomp = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9c2c32c17c80..4d3895a46e2c 100755
+index 4d3895a46e2c..f90a8f5252d7 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -466,6 +466,7 @@ print OUT <<EOF;
-   xgamma,
+@@ -467,6 +467,7 @@ print OUT <<EOF;
    xgc,
    xhost,
-+  xinit,
+   xinit,
++  xinput,
    xkbevd,
    xkbprint,
    xkbutils,
-@@ -553,6 +554,7 @@ self: with self; {
-     xgamma
+@@ -555,6 +556,7 @@ self: with self; {
      xgc
      xhost
-+    xinit
+     xinit
++    xinput
      xkbevd
      xkbprint
      xkbutils
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index f09cbb0b800f..d8a69f4885a7 100644
+index d8a69f4885a7..c9fb851e4cfe 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -338,42 +338,6 @@ self: super:
-       postPatch = lib.concatStrings (lib.mapAttrsToList patchIn layouts);
-     });
+@@ -385,8 +385,6 @@ self: super:
+     ];
+   });
  
--  xinit =
--    (super.xinit.override {
--      stdenv = if isDarwin then clangStdenv else stdenv;
--    }).overrideAttrs
--      (attrs: {
--        nativeBuildInputs = attrs.nativeBuildInputs ++ lib.optional isDarwin bootstrap_cmds;
--        depsBuildBuild = [ buildPackages.stdenv.cc ];
--        configureFlags = [
--          "--with-xserver=${xorg.xorgserver.out}/bin/X"
--        ]
--        ++ lib.optionals isDarwin [
--          "--with-bundle-id-prefix=org.nixos.xquartz"
--          "--with-launchdaemons-dir=\${out}/LaunchDaemons"
--          "--with-launchagents-dir=\${out}/LaunchAgents"
--        ];
--        postPatch = ''
--          # Avoid replacement of word-looking cpp's builtin macros in Nix's cross-compiled paths
--          substituteInPlace Makefile.in --replace "PROGCPPDEFS =" "PROGCPPDEFS = -Dlinux=linux -Dunix=unix"
--        '';
--        propagatedBuildInputs =
--          attrs.propagatedBuildInputs or [ ]
--          ++ [ xorg.xauth ]
--          ++ lib.optionals isDarwin [
--            xorg.libX11
--            xorg.xorgproto
--          ];
--        postFixup = ''
--          sed -i $out/bin/startx \
--            -e '/^sysserverrc=/ s:=.*:=/etc/X11/xinit/xserverrc:' \
--            -e '/^sysclientrc=/ s:=.*:=/etc/X11/xinit/xinitrc:'
--        '';
--        meta = attrs.meta // {
--          mainProgram = "xinit";
--        };
--      });
+-  xinput = addMainProgram super.xinput { };
 -
-   xf86videointel = super.xf86videointel.overrideAttrs (attrs: {
-     # the update script only works with released tarballs :-/
-     name = "xf86-video-intel-2024-05-06";
+   xwd = addMainProgram super.xwd { };
+ }
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 5e12f1358438..5c120927dcb8 100644
+index 5c120927dcb8..f5f58328112e 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -1,4 +1,3 @@
--mirror://xorg/individual/app/xinit-1.4.4.tar.xz
- mirror://xorg/individual/app/xinput-1.6.4.tar.xz
+-mirror://xorg/individual/app/xinput-1.6.4.tar.xz
  mirror://xorg/individual/app/xkbcomp-1.5.0.tar.xz
  mirror://xorg/individual/app/xtrap-1.0.3.tar.bz2
+ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
