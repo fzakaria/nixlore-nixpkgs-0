@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sentence-transformers: 5.1.2 -> 5.2.0
-Date: Sat, 13 Dec 2025 01:02:51 +0000
-Message-ID: <469957.merged.1765587771@nixpkgs.nixlore.dev>
-In-Reply-To: <469957@nixpkgs.nixlore.dev>
-References: <469957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: prune node_modules
+Date: Sat, 13 Dec 2025 01:12:46 +0000
+Message-ID: <469568.r3574037616@nixpkgs.nixlore.dev>
+In-Reply-To: <469568@nixpkgs.nixlore.dev>
+References: <469568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469957
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469568#pullrequestreview-3574037616
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8bb9ea944ade313fe9288a521e155990f6ede4d.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
