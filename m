@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] manticoresearch: 6.2.12 -> 15.1.0, add columnar
-Date: Sat, 13 Dec 2025 22:10:19 +0000
-Message-ID: <451922.rc2616558300@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 22:10:26 +0000
+Message-ID: <451922.rc2616558321@nixpkgs.nixlore.dev>
 In-Reply-To: <451922.patch.82e93700b933@nixpkgs.nixlore.dev>
 References: <451922@nixpkgs.nixlore.dev> <451922.patch.82e93700b933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451922#discussion_r2616558300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451922#discussion_r2616558321
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/manticoresearch/columnar.nix b/pkgs/by-name/ma/manticoresearch/columnar.nix
 > @@ -0,0 +1,164 @@
 > [...]
-> +      license = lib.licenses.asl20;
 > +      platforms = lib.platforms.all;
 > +    };
 > +  });
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    pname = "fastpfor";
 > +    version = "simde"; # see FP_GITHUB in columnar's cmake/GetFastPFor.cmake
 > +    src = fetchzip {
+> +      url = "https://github.com/manticoresoftware/FastPFor/archive/refs/heads/simde.zip";
 
-same
+We cannot point to a branch
