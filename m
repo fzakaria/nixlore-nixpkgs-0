@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 6.1.0 -> 6.2.0
-Date: Sat, 13 Dec 2025 13:40:49 +0000
-Message-ID: <469963.merged.1765633249@nixpkgs.nixlore.dev>
-In-Reply-To: <469963@nixpkgs.nixlore.dev>
-References: <469963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Sat, 13 Dec 2025 13:58:13 +0000
+Message-ID: <469788.c3649458264@nixpkgs.nixlore.dev>
+In-Reply-To: <469788@nixpkgs.nixlore.dev>
+References: <469788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469963
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3649458264
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 277812ee551d5b7261a6b713e8ac6bcbd80856bf.
+I removed the `ci` and backport labels (and hope the bot doesn't add them again). Not sure if the backport label was intentional or a bot leftover, but I'd argue that we don't backport this PR, except there are good reasons to do so
