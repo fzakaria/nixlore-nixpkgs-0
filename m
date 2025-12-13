@@ -1,27 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
-Date: Sat, 13 Dec 2025 16:54:34 +0000
-Message-ID: <470251.rc2616411937@nixpkgs.nixlore.dev>
-In-Reply-To: <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
-References: <470251@nixpkgs.nixlore.dev> <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.185 -> 0.0.194
+Date: Sat, 13 Dec 2025 16:54:37 +0000
+Message-ID: <470325.c3649618018@nixpkgs.nixlore.dev>
+In-Reply-To: <470325@nixpkgs.nixlore.dev>
+References: <470325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2616411937
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470325#issuecomment-3649618018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -204,6 +245,36 @@ def latest_commit(self) -> tuple[str, datetime]:
->              updated = datetime.strptime(updated_tag.text, "%Y-%m-%dT%H:%M:%SZ")
->              return Path(str(url.path)).name, updated
->  
-> +    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-> +    def get_latest_tag(self) -> str | None:
-> +        try:
-> +            tags_url = f"https://api.github.com/repos/{self.owner}/{self.repo}/tags?per_page=1"
+@kachick wants to merge this PR.
 
-Strictly speaking, do we need to URL-encode `owner` and `repo` here to ensure they are properly escaped?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-I assume it's _almost_ impossible for a GH owner/repo to contain URL-special-chars, but it's still worth considering the correct way to construct this URL.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
