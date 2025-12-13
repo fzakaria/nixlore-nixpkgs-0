@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-12-01 -> 0.0.27-unstable-2025-12-09
-Date: Sat, 13 Dec 2025 09:55:50 +0000
-Message-ID: <470401.patch.e635f38072f7@nixpkgs.nixlore.dev>
-In-Reply-To: <470401@nixpkgs.nixlore.dev>
-References: <470401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coinmetrics-api-client: 2025.10.21.15 -> 2025.12.12.16
+Date: Sat, 13 Dec 2025 09:56:17 +0000
+Message-ID: <470294.r3574297393@nixpkgs.nixlore.dev>
+In-Reply-To: <470294@nixpkgs.nixlore.dev>
+References: <470294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470401/commits/e635f38072f7e74040e265d52460f761f29e9e22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470294#pullrequestreview-3574297393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/avante-nvim/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-index c3c138c25c3b..252f3d396330 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-@@ -12,12 +12,12 @@
-   pkgs,
- }:
- let
--  version = "0.0.27-unstable-2025-12-01";
-+  version = "0.0.27-unstable-2025-12-09";
-   src = fetchFromGitHub {
-     owner = "yetone";
-     repo = "avante.nvim";
--    rev = "d3ec7c7320151244f07252a73628b1417f694b06";
--    hash = "sha256-xwjY/yCjySqs6ndZitgVfhnCgxzB4mbplpefv5vVCN0=";
-+    rev = "bbf6d8f0d9aa072a2ccffc7701936eaa71985f92";
-+    hash = "sha256-Ig4yMpoNEWMIHqh3Cq6taAkyBFesLk+C+nb/Kld18ag=";
-   };
-   avante-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "avante-nvim-lib";
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
