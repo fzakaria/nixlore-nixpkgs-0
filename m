@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscar64: 1.32.265 -> 1.32.266
-Date: Fri, 12 Dec 2025 23:55:23 +0000
-Message-ID: <468090.merged.1765583723@nixpkgs.nixlore.dev>
-In-Reply-To: <468090@nixpkgs.nixlore.dev>
-References: <468090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-parallel: 1.18.1 -> 1.20.0
+Date: Sat, 13 Dec 2025 00:04:17 +0000
+Message-ID: <468342.merged.1765584257@nixpkgs.nixlore.dev>
+In-Reply-To: <468342@nixpkgs.nixlore.dev>
+References: <468342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468090
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468342
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fc7da904fa527f341f0993f61f84856139edef4.
+Merged into master as 1bb4349238a139e2f7502156af01f4a936a2bfae.
