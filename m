@@ -1,29 +1,15 @@
 From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
-Date: Sat, 13 Dec 2025 03:22:26 +0000
-Message-ID: <469294.rc2616026598@nixpkgs.nixlore.dev>
-In-Reply-To: <469294.patch.7296e7958dd2@nixpkgs.nixlore.dev>
-References: <469294@nixpkgs.nixlore.dev> <469294.patch.7296e7958dd2@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 03:25:45 +0000
+Message-ID: <469294.r3574141749@nixpkgs.nixlore.dev>
+In-Reply-To: <469294@nixpkgs.nixlore.dev>
+References: <469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#discussion_r2616026598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#pullrequestreview-3574141749
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
-> @@ -19,11 +19,11 @@
-> [...]
->    pname = "bash";
-> -  version = "5.2.15";
-> +  version = "5.2.37";
->  
->    src = fetchurl {
->      url = "mirror://gnu/bash/bash-${version}.tar.gz";
-> -    sha256 = "132qng0jy600mv1fs95ylnlisx2wavkkgpb19c6kmz7lnmjhjwhk";
-> +    sha256 = "sha256-lZmyLs0dV4etfTt78MWfMSszltHigRdd0fikAU2mIf8=";
-
-```suggestion
-    hash = "sha256-lZmyLs0dV4etfTt78MWfMSszltHigRdd0fikAU2mIf8=";
-```
+I am a huge fan of these changes! Despite the large amount of changes, the comments added are super helpful in getting me up to speed with the changes, and helping folks be as accustomed to this code as possible is good. Just a few lines should be specifying hash instead of sha256(See #325892), aside from that I am glad to merge this!
