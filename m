@@ -1,15 +1,1252 @@
-From: "UndefProphet" <UndefProphet@users.noreply.github.com>
+From: "user" <email@generic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Merge branch 'NixOS:master' into hatsune-miku-windows-linux-cursors
-Date: Sat, 13 Dec 2025 05:10:05 +0000
-Message-ID: <470354.patch.ac2cf5708656@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "Merge branch 'NixOS:master' into hatsune-miku-windows-linux-cursors"
+Date: Sat, 13 Dec 2025 05:10:06 +0000
+Message-ID: <470354.patch.e384c78e9720@nixpkgs.nixlore.dev>
 In-Reply-To: <470354@nixpkgs.nixlore.dev>
 References: <470354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470354/commits/ac2cf57086567cc44034ac885347c0c2e157f9c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470354/commits/e384c78e97208b1085f0015eb3134bf48489fb49
 X-GitHub-Login: UndefProphet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ac2cf57086567cc44034ac885347c0c2e157f9c5 is a merge and has no patch of its own.]
+This reverts commit ac2cf57086567cc44034ac885347c0c2e157f9c5, reversing
+changes made to ede5d9d6074ae0988aa30c0ca4d8a2bbd5ab5828.
+---
+ CONTRIBUTING.md                               |    2 +-
+ doc/languages-frameworks/lua.section.md       |    2 +-
+ doc/release-notes/rl-2605.section.md          |    2 -
+ maintainers/maintainer-list.nix               |   41 +-
+ maintainers/team-list.nix                     |   11 -
+ .../manual/installation/upgrading.chapter.md  |    2 +-
+ nixos/doc/manual/redirects.json               |    9 +
+ .../manual/release-notes/rl-2411.section.md   |    2 +-
+ .../manual/release-notes/rl-2605.section.md   |   10 -
+ .../src/test_driver/machine/__init__.py       |    3 +
+ nixos/modules/module-list.nix                 |    3 +-
+ nixos/modules/programs/dsearch.nix            |    2 +-
+ nixos/modules/programs/wayland/dms-shell.nix  |  134 +-
+ nixos/modules/rename.nix                      |    3 -
+ nixos/modules/security/acme/default.nix       |   13 +-
+ .../services/admin/komodo-periphery.nix       |  338 ----
+ .../services/desktop-managers/cosmic.nix      |    1 -
+ .../services/display-managers/dms-greeter.nix |  113 +-
+ nixos/modules/services/mail/dovecot.nix       |   15 +
+ nixos/modules/services/mail/postfix.nix       |    2 +-
+ nixos/modules/services/misc/gitlab.nix        |    2 +-
+ .../services/network-filesystems/diod.nix     |   39 +-
+ .../services/networking/suricata/default.nix  |    2 +-
+ nixos/modules/services/security/physlock.nix  |    1 -
+ .../services/security/vaultwarden/default.nix |  252 ++-
+ nixos/modules/services/video/frigate.nix      |   11 -
+ nixos/modules/services/web-apps/part-db.nix   |    2 +-
+ .../services/web-apps/pingvin-share.md        |   43 +
+ .../services/web-apps/pingvin-share.nix       |  226 +++
+ .../modules/services/web-apps/szurubooru.nix  |   33 +-
+ nixos/modules/services/x11/hardware/cmt.nix   |    2 +-
+ nixos/modules/services/x11/hardware/wacom.nix |    8 +-
+ .../services/x11/window-managers/oxwm.nix     |   24 -
+ nixos/modules/services/x11/xserver.nix        |    2 +-
+ nixos/modules/tasks/filesystems.nix           |    2 +-
+ nixos/tests/all-tests.nix                     |    2 +-
+ nixos/tests/cosmic.nix                        |   23 +-
+ nixos/tests/komodo-periphery.nix              |   26 -
+ nixos/tests/lomiri-calculator-app.nix         |    4 +-
+ nixos/tests/lomiri-calendar-app.nix           |    2 +-
+ nixos/tests/lomiri-clock-app.nix              |    4 +-
+ nixos/tests/lomiri-docviewer-app.nix          |    4 +-
+ nixos/tests/lomiri-mediaplayer-app.nix        |    2 +-
+ nixos/tests/lomiri-music-app.nix              |    4 +-
+ nixos/tests/lomiri.nix                        |  101 +-
+ nixos/tests/mysql/mysql-autobackup.nix        |    2 +-
+ nixos/tests/nebula/connectivity.nix           |   82 +-
+ nixos/tests/nebula/reload.nix                 |    2 +-
+ nixos/tests/pingvin-share.nix                 |   24 +
+ nixos/tests/suricata.nix                      |    2 +-
+ nixos/tests/szurubooru.nix                    |    1 -
+ .../backup/timeshift/unwrapped.nix            |    4 +-
+ .../editors/jetbrains/bin/versions.json       |  416 ++---
+ .../editors/jetbrains/plugins/plugins.json    | 1395 +++++++++--------
+ .../editors/neovim/build-neovim-plugin.nix    |   12 +-
+ .../editors/neovim/tests/default.nix          |    4 +-
+ .../editors/vim/plugins/generated.nix         |   13 -
+ .../non-generated/avante-nvim/default.nix     |    6 +-
+ .../non-generated/fff-nvim/default.nix        |    8 +-
+ .../non-generated/sonarlint-nvim/default.nix  |    6 +-
+ .../editors/vim/plugins/overrides.nix         |   17 +-
+ .../editors/vim/plugins/vim-plugin-names      |    1 -
+ .../elijah-potter.harper/default.nix          |    2 +-
+ .../default.nix                               |    2 +-
+ pkgs/applications/editors/vscode/generic.nix  |    2 -
+ pkgs/applications/editors/vscode/vscode.nix   |   16 +-
+ .../emulators/libretro/cores/fbalpha2012.nix  |    6 +-
+ .../emulators/libretro/cores/flycast.nix      |    6 +-
+ .../libretro/cores/genesis-plus-gx.nix        |    6 +-
+ .../emulators/libretro/cores/play.nix         |    6 +-
+ pkgs/applications/misc/redshift/default.nix   |    1 +
+ pkgs/applications/misc/ubpm/default.nix       |   67 +
+ .../terraform-providers/providers.json        |   40 +-
+ .../networking/mumble/default.nix             |   10 +-
+ .../version-management/git/default.nix        |  570 +++++++
+ .../version-management/git/docbook2texi.patch |   38 +
+ .../git/git-send-email-honor-PATH.patch       |   36 +
+ .../version-management/git/git-sh-i18n.patch  |   23 +
+ .../git/installCheck-path.patch               |   13 +
+ .../version-management/git/ssh-path.patch     |   26 +
+ .../version-management/git/update.sh          |   19 +
+ .../video/jellyfin-media-player/default.nix   |   83 +-
+ .../disable-update-notifications.patch        |   13 +
+ .../jellyfin-media-player/fix-web-path.patch  |   38 +
+ .../video/kodi/addons/youtube/default.nix     |    4 +-
+ .../video/mpv/scripts/mpv-gallery-view.nix    |   77 -
+ .../cli-system-plugin-dir-from-env.patch      |   31 -
+ .../virtualization/docker/compose.nix         |    6 +-
+ .../virtualization/docker/default.nix         |   19 +-
+ pkgs/build-support/fetchgitlab/default.nix    |    2 +-
+ pkgs/build-support/fetchurl/default.nix       |    4 +-
+ pkgs/by-name/_1/_1password-gui/sources.json   |   30 +-
+ pkgs/by-name/ad/adios2/package.nix            |   20 +-
+ pkgs/by-name/af/affine/package.nix            |    8 +-
+ pkgs/by-name/ai/airwin2rack/package.nix       |    6 +-
+ .../an/ananicy-rules-cachyos/package.nix      |    6 +-
+ pkgs/by-name/an/ansel/package.nix             |    6 +-
+ pkgs/by-name/ap/app2unit/package.nix          |    4 +-
+ pkgs/by-name/as/asleap/package.nix            |   12 +-
+ pkgs/by-name/ba/basedpyright/package.nix      |    6 +-
+ pkgs/by-name/be/beeper/package.nix            |    4 +-
+ pkgs/by-name/bi/bitwarden-desktop/package.nix |    8 +-
+ pkgs/by-name/bo/boogie/package.nix            |    4 +-
+ pkgs/by-name/bp/bpftrace/package.nix          |   13 +-
+ pkgs/by-name/br/brave/package.nix             |   10 +-
+ pkgs/by-name/bu/burpsuite/package.nix         |    6 +-
+ pkgs/by-name/ca/cables/package.nix            |    7 +-
+ pkgs/by-name/ca/capacities/package.nix        |    1 +
+ pkgs/by-name/ca/cargo-leptos/package.nix      |    6 +-
+ pkgs/by-name/ch/chameleos/package.nix         |   60 -
+ pkgs/by-name/ch/chirp/package.nix             |    6 +-
+ pkgs/by-name/ch/chkbit/package.nix            |   43 -
+ pkgs/by-name/ci/cinnamon-session/package.nix  |    4 +-
+ .../ci/cinnamon-settings-daemon/package.nix   |    4 +-
+ pkgs/by-name/cl/clj-kondo/package.nix         |    4 +-
+ pkgs/by-name/cl/cloudlog/package.nix          |    4 +-
+ pkgs/by-name/cl/clutter-gtk/package.nix       |    7 +-
+ pkgs/by-name/cl/clutter/package.nix           |   10 +-
+ pkgs/by-name/co/codebuff/package-lock.json    |    8 +-
+ pkgs/by-name/co/codebuff/package.nix          |    6 +-
+ pkgs/by-name/co/codex/package.nix             |    6 +-
+ pkgs/by-name/co/corefonts/package.nix         |   18 +-
+ pkgs/by-name/ct/ctagdrc/package.nix           |    7 +-
+ pkgs/by-name/da/davinci-resolve/package.nix   |    6 +-
+ pkgs/by-name/de/deltachat-desktop/package.nix |   26 +-
+ pkgs/by-name/de/desync/package.nix            |    6 +-
+ pkgs/by-name/dg/dgop/package.nix              |    2 +-
+ pkgs/by-name/di/disktui/package.nix           |   25 -
+ pkgs/by-name/dm/dms-shell/package.nix         |  154 +-
+ pkgs/by-name/dr/drupal/package.nix            |    6 +-
+ pkgs/by-name/ds/dsearch/package.nix           |    2 +-
+ pkgs/by-name/ea/eaglemode/package.nix         |   32 +-
+ pkgs/by-name/ea/easyeffects/package.nix       |   16 +-
+ pkgs/by-name/ea/easyrsa/package.nix           |    4 +-
+ pkgs/by-name/ec/ecapture/package.nix          |    6 +-
+ pkgs/by-name/ed/edukai/package.nix            |    1 +
+ pkgs/by-name/ed/eduli/package.nix             |    3 +-
+ pkgs/by-name/el/elegant-sddm/package.nix      |   43 +-
+ pkgs/by-name/er/ersatztv/nuget-deps.json      |  214 ++-
+ pkgs/by-name/fa/fabric-ai/package.nix         |   10 -
+ pkgs/by-name/fa/faust2/package.nix            |   33 +-
+ .../fc/fcitx5-pinyin-moegirl/package.nix      |    4 +-
+ pkgs/by-name/fd/fdt-viewer/package.nix        |   41 -
+ pkgs/by-name/fi/fira/package.nix              |    3 +-
+ pkgs/by-name/fi/fittrackee/package.nix        |   10 -
+ pkgs/by-name/fl/flexoptix-app/package.nix     |    4 +-
+ pkgs/by-name/fl/flirt/package.nix             |    6 +-
+ pkgs/by-name/fl/flyspray/package.nix          |   65 -
+ .../fo/folder-color-switcher/package.nix      |    6 +-
+ pkgs/by-name/fo/fosrl-gerbil/package.nix      |    6 +-
+ pkgs/by-name/fo/fosrl-newt/package.nix        |   16 +-
+ pkgs/by-name/fo/fosrl-olm/package.nix         |    6 +-
+ .../0001-NIXOS-don-t-ignore-PYTHONPATH.patch  |   29 +-
+ pkgs/by-name/ga/gallia/package.nix            |    6 +-
+ pkgs/by-name/ga/garmindb/package.nix          |    4 +-
+ pkgs/by-name/gd/gdevelop/darwin.nix           |    2 +-
+ pkgs/by-name/gd/gdevelop/linux.nix            |    2 +-
+ pkgs/by-name/gd/gdevelop/package.nix          |    2 +-
+ pkgs/by-name/gh/gh-gei/package.nix            |    4 +-
+ pkgs/by-name/gh/ghstack/package.nix           |    4 +-
+ pkgs/by-name/gi/git/docbook2texi.patch        |   38 -
+ .../gi/git/git-send-email-honor-PATH.patch    |   36 -
+ pkgs/by-name/gi/git/git-sh-i18n.patch         |   23 -
+ pkgs/by-name/gi/git/installCheck-path.patch   |   13 -
+ pkgs/by-name/gi/git/package.nix               |  581 -------
+ pkgs/by-name/gi/git/ssh-path.patch            |   26 -
+ pkgs/by-name/gi/git/update.sh                 |   19 -
+ pkgs/by-name/gl/glaze/package.nix             |    4 +-
+ .../gn/gnome-kra-ora-thumbnailer/package.nix  |   47 -
+ pkgs/by-name/go/go-sendxmpp/package.nix       |    8 +-
+ pkgs/by-name/go/google-chrome/package.nix     |   11 +-
+ pkgs/by-name/go/google-chrome/update.sh       |    6 +-
+ pkgs/by-name/go/gopls/package.nix             |    6 +-
+ pkgs/by-name/gp/gpxsee/package.nix            |    4 +-
+ pkgs/by-name/ha/hacompanion/package.nix       |    4 +-
+ pkgs/by-name/ha/harper/package.nix            |    6 +-
+ pkgs/by-name/hi/hifile/package.nix            |    4 +-
+ pkgs/by-name/ho/hol/package.nix               |    2 +-
+ pkgs/by-name/hu/hunspell/dictionaries.nix     |   38 +-
+ pkgs/by-name/hy/hyprland/package.nix          |   50 +-
+ pkgs/by-name/is/istat-menus/package.nix       |    4 +-
+ pkgs/by-name/iw/iwe/package.nix               |    6 +-
+ pkgs/by-name/jn/jnr-posix/package.nix         |    4 +-
+ pkgs/by-name/ko/komikku/package.nix           |    4 +-
+ pkgs/by-name/ko/komodo/package.nix            |    8 +-
+ pkgs/by-name/le/leanify/package.nix           |    3 -
+ pkgs/by-name/lg/lguf-brightness/package.nix   |    2 +-
+ pkgs/by-name/li/libdeltachat/package.nix      |    6 +-
+ pkgs/by-name/li/libfaketime/package.nix       |   29 +-
+ .../li/lightdm-slick-greeter/package.nix      |    4 +-
+ pkgs/by-name/ll/llama-cpp/package.nix         |    6 -
+ pkgs/by-name/lm/lmstudio/package.nix          |    8 +-
+ pkgs/by-name/lu/luau/package.nix              |    4 +-
+ pkgs/by-name/lu/lunatask/package.nix          |    4 +-
+ pkgs/by-name/lu/lux-cli/package.nix           |    6 +-
+ pkgs/by-name/lx/lx-music-desktop/package.nix  |   12 +-
+ pkgs/by-name/ma/mangowc/package.nix           |    4 +-
+ pkgs/by-name/ma/marvin/package.nix            |   26 +-
+ pkgs/by-name/ma/mattermostLatest/package.nix  |    8 +-
+ pkgs/by-name/me/meshlab/no-plist.patch        |   11 +-
+ pkgs/by-name/me/meshlab/package.nix           |    3 +-
+ pkgs/by-name/me/meslo-lg/package.nix          |   11 +-
+ pkgs/by-name/mi/microsoft-edge/package.nix    |    4 +-
+ pkgs/by-name/mi/mint-l-theme/package.nix      |   10 +-
+ pkgs/by-name/mi/mint-themes/package.nix       |    4 +-
+ pkgs/by-name/mi/mint-y-icons/package.nix      |    4 +-
+ pkgs/by-name/mi/mise/package.nix              |    6 +-
+ pkgs/by-name/mo/monosat/package.nix           |    8 +-
+ .../mo/morewaita-icon-theme/package.nix       |    4 +-
+ pkgs/by-name/ms/msr/package.nix               |    2 +-
+ pkgs/by-name/mu/musescore/package.nix         |   18 +-
+ pkgs/by-name/my/mycli/package.nix             |    7 +-
+ pkgs/by-name/n8/n8n/package.nix               |    6 +-
+ pkgs/by-name/na/nailgun/package.nix           |    1 +
+ pkgs/by-name/ne/nemo/package.nix              |    4 +-
+ pkgs/by-name/ne/neovim-unwrapped/package.nix  |    4 +-
+ pkgs/by-name/ne/neowall/package.nix           |   16 +-
+ pkgs/by-name/ne/nerdctl/package.nix           |   42 +-
+ pkgs/by-name/ne/nero-umu/package.nix          |    6 +-
+ pkgs/by-name/ne/netbox_4_4/package.nix        |    4 +-
+ pkgs/by-name/ne/nexttrace/package.nix         |    3 -
+ pkgs/by-name/ni/niff/package.nix              |    4 +-
+ pkgs/by-name/ni/nix-update/package.nix        |    6 +-
+ pkgs/by-name/nu/numr/package.nix              |    6 +-
+ pkgs/by-name/oc/oci-cli/package.nix           |    4 +-
+ pkgs/by-name/od/odhcp6c/package.nix           |    2 +-
+ pkgs/by-name/od/odiff/build.zig.zon.nix       |  168 --
+ pkgs/by-name/od/odiff/package.nix             |   50 -
+ pkgs/by-name/on/onlykey-agent/package.nix     |    6 +-
+ pkgs/by-name/op/opencloud-desktop/package.nix |    4 +-
+ pkgs/by-name/op/openobserve/package.nix       |    2 -
+ pkgs/by-name/op/optnix/package.nix            |    4 +-
+ ...ondition-when-installing-ovn-detrace.patch |   64 +
+ pkgs/by-name/ox/oxwm/package.nix              |   58 -
+ pkgs/by-name/pa/part-db/package.nix           |    2 +-
+ pkgs/by-name/pg/pgadmin4/missing-hashes.json  |   46 +-
+ pkgs/by-name/pg/pgadmin4/package.nix          |    6 +-
+ pkgs/by-name/ph/photoprism/backend.nix        |    2 +-
+ pkgs/by-name/ph/photoprism/frontend.nix       |    2 +-
+ pkgs/by-name/ph/photoprism/package.nix        |    4 +-
+ pkgs/by-name/pl/playwright-mcp/package.nix    |   13 +-
+ .../po/postgres-language-server/package.nix   |    6 +-
+ pkgs/by-name/pr/prisma-engines/package.nix    |    6 +-
+ pkgs/by-name/pr/prisma/package.nix            |    6 +-
+ pkgs/by-name/pr/prmers/package.nix            |   60 -
+ .../pr/prometheus-chrony-exporter/package.nix |    2 +-
+ .../by-name/pr/protonmail-desktop/package.nix |    6 +-
+ pkgs/by-name/pu/pulseaudio-ctl/package.nix    |    7 +-
+ pkgs/by-name/qq/qq/package.nix                |  132 +-
+ .../by-name/qu/quartus-prime-lite/quartus.nix |   18 +-
+ pkgs/by-name/qu/quint/package.nix             |   42 +-
+ pkgs/by-name/qu/quivira/package.nix           |    2 +-
+ pkgs/by-name/ra/racket/manifest.json          |   10 +-
+ pkgs/by-name/ra/ramalama/package.nix          |    4 +-
+ pkgs/by-name/ra/ratman/package.nix            |    3 +-
+ pkgs/by-name/ra/rattler-build/package.nix     |    6 +-
+ pkgs/by-name/re/remarshal_0_17/package.nix    |    4 +-
+ pkgs/by-name/re/reposurgeon/package.nix       |   20 +-
+ pkgs/by-name/re/resilio-sync/package.nix      |   22 +-
+ pkgs/by-name/re/restate/package.nix           |    6 +-
+ pkgs/by-name/ro/roam-research/common.nix      |    8 +-
+ pkgs/by-name/ro/roboto-mono/package.nix       |    2 +-
+ pkgs/by-name/ro/roboto-slab/package.nix       |    2 +-
+ .../ro/rocketchat-desktop/missing-hashes.json |   17 -
+ .../by-name/ro/rocketchat-desktop/package.nix |  188 +--
+ pkgs/by-name/ro/roon-server/package.nix       |    4 +-
+ pkgs/by-name/ro/rover/package.nix             |   19 +-
+ pkgs/by-name/ro/rover/update.sh               |   51 +
+ pkgs/by-name/ru/rumdl/package.nix             |    6 +-
+ pkgs/by-name/ru/rune/package.nix              |   19 +-
+ pkgs/by-name/ru/runelite/package.nix          |    1 -
+ .../s3/s3backer/fix-darwin-builds.patch       |   25 +
+ pkgs/by-name/s3/s3backer/package.nix          |   24 +-
+ pkgs/by-name/sc/sc-controller/package.nix     |    4 +-
+ pkgs/by-name/sc/scala-cli/sources.json        |   10 +-
+ pkgs/by-name/sc/scalafmt/package.nix          |    4 +-
+ pkgs/by-name/sc/scmccid/package.nix           |   31 +-
+ pkgs/by-name/sc/scummvm/games.nix             |    2 +-
+ pkgs/by-name/se/segger-ozone/package.nix      |   75 +-
+ pkgs/by-name/se/sentencepiece/package.nix     |    9 +-
+ .../serial-studio/0001-CMake-Deploy-Fix.patch |   38 +-
+ .../0002-Connect-Button-Fix.patch             |   16 +
+ pkgs/by-name/se/serial-studio/package.nix     |   27 +-
+ pkgs/by-name/si/sipp/package.nix              |   12 +-
+ pkgs/by-name/sk/skhd/package.nix              |    1 +
+ pkgs/by-name/sm/smtp4dev/deps.json            |   33 +-
+ pkgs/by-name/sm/smtp4dev/package.nix          |    6 +-
+ pkgs/by-name/so/sof-tools/package.nix         |   22 +-
+ pkgs/by-name/so/solana-cli/package.nix        |   21 +-
+ pkgs/by-name/so/solidtime-desktop/package.nix |   67 -
+ pkgs/by-name/sq/sql-formatter/package.nix     |    4 +-
+ pkgs/by-name/st/stats/package.nix             |    5 +-
+ .../st/stevenblack-blocklist/package.nix      |    4 +-
+ pkgs/by-name/st/sticky/package.nix            |    4 +-
+ pkgs/by-name/sv/svt-vp9/package.nix           |   51 -
+ pkgs/by-name/sw/sway/package.nix              |    5 +-
+ pkgs/by-name/sw/swayfx-unwrapped/package.nix  |    2 -
+ pkgs/by-name/sw/switchfin/package.nix         |    4 +-
+ pkgs/by-name/sy/syshud/package.nix            |    6 +-
+ pkgs/by-name/ta/tailwindcss_4/package.nix     |   10 +-
+ pkgs/by-name/ta/talkfilters/package.nix       |    2 +-
+ pkgs/by-name/te/teamspeak6-client/package.nix |    6 +-
+ pkgs/by-name/te/teamspeak6-client/update.sh   |    4 +-
+ pkgs/by-name/ti/timbl/package.nix             |    4 +-
+ pkgs/by-name/tr/tracee/integration-tests.nix  |   10 +-
+ pkgs/by-name/tr/trufflehog/package.nix        |    4 +-
+ pkgs/by-name/tu/tuliprox/package.nix          |    7 +-
+ pkgs/by-name/ty/ty/package.nix                |    6 +-
+ pkgs/by-name/ty/typescript-go/package.nix     |    8 +-
+ pkgs/by-name/ub/ubpm/package.nix              |   64 -
+ pkgs/by-name/um/umami/package.nix             |   20 +-
+ pkgs/by-name/um/umami/sources.json            |    6 +-
+ pkgs/by-name/un/unicode-idna/package.nix      |    6 +-
+ pkgs/by-name/va/vagrant/package.nix           |    1 +
+ pkgs/by-name/va/vault-bin/package.nix         |   12 +-
+ pkgs/by-name/va/vault/package.nix             |    6 +-
+ pkgs/by-name/ve/vencord/fix-deps.patch        |    8 +-
+ pkgs/by-name/ve/vencord/package.nix           |    6 +-
+ pkgs/by-name/vu/vulkan-cts/package.nix        |   19 +-
+ pkgs/by-name/vu/vulkan-cts/sources.nix        |   38 +-
+ pkgs/by-name/vu/vuls/package.nix              |   10 +-
+ .../wa/wasm-bindgen-cli_0_2_105/package.nix   |   19 -
+ pkgs/by-name/wa/wavelog/package.nix           |    4 +-
+ pkgs/by-name/wa/wayscriber/package.nix        |    6 +-
+ pkgs/by-name/wi/wike/package.nix              |   11 +-
+ pkgs/by-name/wi/windmill/package.nix          |    8 +-
+ pkgs/by-name/wi/windsurf/info.json            |   24 +-
+ pkgs/by-name/wr/wrangler/package.nix          |    6 +-
+ .../xa/xapp-symbolic-icons/package.nix        |    4 +-
+ pkgs/by-name/xe/xed-editor/package.nix        |   13 +-
+ pkgs/by-name/xe/xenia-canary/package.nix      |    6 +-
+ pkgs/by-name/xf/xf86-input-cmt/package.nix    |   48 -
+ pkgs/by-name/xf/xf86-input-wacom/package.nix  |   69 -
+ pkgs/by-name/xf/xf86_input_cmt/package.nix    |   48 +
+ pkgs/by-name/xf/xf86_input_wacom/package.nix  |   69 +
+ pkgs/by-name/xv/xviewer/package.nix           |    4 +-
+ .../by-name/ya/yarn-berry/fetcher/default.nix |    8 +-
+ pkgs/by-name/ya/yatas/package.nix             |    6 +-
+ pkgs/by-name/yq/yq-go/package.nix             |    6 +-
+ pkgs/by-name/za/zapret/package.nix            |    4 +-
+ pkgs/by-name/ze/zed-editor/package.nix        |    6 +-
+ pkgs/by-name/zi/zigpy-cli/package.nix         |    4 +-
+ pkgs/by-name/zl/zlcompressor/package.nix      |    6 +-
+ pkgs/by-name/zl/zlsplitter/package.nix        |    6 +-
+ pkgs/by-name/zv/zvm/package.nix               |    6 +-
+ .../gnome/extensions/extensionOverrides.nix   |   15 -
+ .../ding_at_rastersoft.com.patch              |   93 --
+ .../gnome/extensions/icon-hider/default.nix   |   39 +
+ .../lomiri-system-settings/default.nix        |    6 -
+ .../lomiri/applications/teleports/default.nix |   38 +-
+ pkgs/desktops/lomiri/default.nix              |    1 -
+ .../development/gsettings-qt/default.nix      |  102 --
+ .../development/libusermetrics/default.nix    |    4 -
+ .../services/lomiri-content-hub/default.nix   |   19 +-
+ .../compilers/corretto/mk-corretto.nix        |    1 +
+ .../compilers/dotnet/10/bootstrap-sdk.nix     |  420 ++---
+ .../development/compilers/dotnet/10/deps.json |   48 +-
+ .../compilers/dotnet/10/release-info.json     |    6 +-
+ .../compilers/dotnet/10/release.json          |   14 +-
+ .../compilers/dotnet/versions/10.0.nix        |  420 ++---
+ pkgs/development/compilers/dotnet/vmr.nix     |    6 +-
+ .../compilers/jetbrains-jdk/default.nix       |   10 +-
+ pkgs/development/compilers/mozart/default.nix |   17 +-
+ .../coq-modules/smtcoq/default.nix            |    4 +-
+ .../gnuradio-modules/gr-difi/default.nix      |   53 -
+ .../haskell-modules/configuration-nix.nix     |    6 +-
+ .../interpreters/lua-5/tests/default.nix      |    4 +-
+ .../libraries/gsettings-qt/default.nix        |   77 +
+ .../libraries/intel-oneapi/base.nix           |    4 +-
+ .../libraries/intel-oneapi/default.nix        |    4 +-
+ .../libraries/intel-oneapi/hpc.nix            |    4 +-
+ .../libraries/qt-5/modules/qtbase.nix         |    1 +
+ .../libraries/qt-5/modules/qtmacextras.nix    |    2 +-
+ .../libraries/qt-5/modules/qtwebkit.nix       |    4 +-
+ pkgs/development/libraries/qt-5/qtModule.nix  |    1 +
+ pkgs/development/lisp-modules/packages.nix    |   10 +-
+ pkgs/development/lua-modules/overrides.nix    |  149 +-
+ .../php-packages/xdebug/default.nix           |    4 +-
+ .../python-modules/aioairzone/default.nix     |    4 +-
+ .../python-modules/aioasuswrt/default.nix     |    6 +-
+ .../python-modules/alexapy/default.nix        |    4 +-
+ .../alibabacloud-credentials-api/default.nix  |   31 -
+ .../alibabacloud-credentials/default.nix      |   43 -
+ .../alibabacloud-endpoint-util/default.nix    |   32 -
+ .../alibabacloud-gateway-spi/default.nix      |   35 -
+ .../alibabacloud-openapi-util/default.nix     |   39 -
+ .../alibabacloud-tea-util/default.nix         |   35 -
+ .../alibabacloud-tea/default.nix              |   38 -
+ .../python-modules/awscrt/default.nix         |    4 +-
+ .../python-modules/awsiotsdk/default.nix      |    4 +-
+ .../python-modules/bloodyad/default.nix       |    4 +-
+ .../python-modules/boto3-stubs/default.nix    |    4 +-
+ .../python-modules/botocore-stubs/default.nix |    4 +-
+ .../python-modules/censys/default.nix         |    7 +-
+ .../python-modules/chatlas/default.nix        |    6 -
+ .../python-modules/chromadb/default.nix       |   13 +-
+ .../python-modules/coiled/default.nix         |    4 +-
+ .../coinmetrics-api-client/default.nix        |    4 +-
+ .../python-modules/columnize/default.nix      |    3 -
+ .../python-modules/dask/default.nix           |    6 +-
+ .../dataclass-wizard/default.nix              |    4 +-
+ .../python-modules/eq3btsmart/default.nix     |    4 +-
+ .../fast-query-parsers/default.nix            |    3 +-
+ .../python-modules/geodatasets/default.nix    |    8 +-
+ .../python-modules/gguf/default.nix           |    7 +-
+ .../python-modules/google-genai/default.nix   |    4 +-
+ .../python-modules/graph-tool/default.nix     |   86 +-
+ .../python-modules/hypothesis/default.nix     |    4 +-
+ .../python-modules/iamdata/default.nix        |    4 +-
+ .../python-modules/ical/default.nix           |    4 +-
+ .../python-modules/instructor/default.nix     |    3 +-
+ .../python-modules/jinja2/default.nix         |    4 +-
+ .../jupyter-collaboration-ui/default.nix      |    4 +-
+ .../python-modules/jupyter-ydoc/default.nix   |    4 +-
+ .../python-modules/jupyterhub/default.nix     |    4 +-
+ .../python-modules/langchain-aws/default.nix  |    8 +-
+ .../python-modules/langchain-core/default.nix |    6 +-
+ .../langchain-experimental/default.nix        |    4 +-
+ .../langchain-google-genai/default.nix        |   12 +-
+ .../langchain-mistralai/default.nix           |    4 +-
+ .../langchain-mongodb/default.nix             |    7 +-
+ .../langchain-ollama/default.nix              |    4 +-
+ .../langchain-openai/default.nix              |    4 +-
+ .../python-modules/langchain/default.nix      |    8 +-
+ .../langgraph-checkpoint-postgres/default.nix |    4 +-
+ .../langgraph-checkpoint-sqlite/default.nix   |    4 +-
+ .../python-modules/langgraph-sdk/default.nix  |    4 +-
+ .../python-modules/langsmith/default.nix      |    6 +-
+ .../python-modules/lastversion/default.nix    |    7 +-
+ .../llama-index-llms-openai/default.nix       |    4 +-
+ .../python-modules/llm/default.nix            |    4 +-
+ .../python-modules/miniflux/default.nix       |   34 -
+ .../python-modules/mistral-common/default.nix |   24 +-
+ .../mkdocs-swagger-ui-tag/default.nix         |   29 +-
+ .../python-modules/msmart-ng/default.nix      |    4 +-
+ .../python-modules/mypy-boto3/default.nix     |   12 +-
+ .../development/python-modules/napalm/ros.nix |    2 +-
+ .../netbox-attachments/default.nix            |    2 +-
+ .../python-modules/netbox-bgp/default.nix     |    2 +-
+ .../netbox-contextmenus/default.nix           |    2 +-
+ .../netbox-contract/default.nix               |    2 +-
+ .../python-modules/netbox-dns/default.nix     |    2 +-
+ .../default.nix                               |    2 +-
+ .../netbox-napalm-plugin/default.nix          |    2 +-
+ .../python-modules/netbox-qrcode/default.nix  |    2 +-
+ .../netbox-topology-views/default.nix         |    2 +-
+ .../python-modules/nitrokey/default.nix       |    4 +-
+ .../python-modules/nocasedict/default.nix     |   12 +-
+ .../python-modules/nvidia-ml-py/default.nix   |    4 +-
+ .../python-modules/ome-zarr/default.nix       |    5 -
+ .../python-modules/openai/default.nix         |    4 +-
+ .../python-modules/optimum-onnx/default.nix   |    4 +-
+ .../peakrdl-cheader/default.nix               |   45 -
+ .../python-modules/peakrdl-ipxact/default.nix |   43 -
+ .../peakrdl-markdown/default.nix              |   39 -
+ .../peakrdl-regblock/default.nix              |   45 -
+ .../python-modules/peakrdl-rust/default.nix   |   40 -
+ .../python-modules/peakrdl/default.nix        |   45 -
+ .../python-modules/playwright/default.nix     |    4 +-
+ .../python-modules/psd-tools/default.nix      |    7 +-
+ .../py-markdown-table/default.nix             |   29 -
+ .../python-modules/pyexploitdb/default.nix    |    4 +-
+ .../python-modules/pyfritzhome/default.nix    |    7 +-
+ .../python-modules/pylamarzocco/default.nix   |    4 +-
+ .../pymongo-search-utils/default.nix          |   43 -
+ .../python-modules/pyoverkiz/default.nix      |    4 +-
+ .../python-modules/pypck/default.nix          |    4 +-
+ .../python-modules/pypng/default.nix          |    2 +-
+ .../python-modules/pysmartthings/default.nix  |    4 +-
+ .../python-modules/pysmlight/default.nix      |    4 +-
+ .../python-overseerr/default.nix              |    9 +-
+ .../python-roborock/default.nix               |    4 +-
+ .../pytorch-tokenizers/default.nix            |    5 +
+ .../python-modules/qdrant-client/default.nix  |    7 +-
+ .../python-modules/qtile/default.nix          |   49 +-
+ .../python-modules/qtile/fix-restart.patch    |   22 +
+ .../python-modules/rank-bm25/default.nix      |    4 +-
+ .../python-modules/ripser/default.nix         |    4 +-
+ .../python-modules/rtfde/default.nix          |    7 +-
+ .../python-modules/ruff-api/default.nix       |    6 +-
+ .../python-modules/sentencepiece/default.nix  |    2 -
+ .../python-modules/speechbrain/default.nix    |    4 +
+ .../python-modules/ssort/default.nix          |    4 +-
+ .../systemrdl-compiler/default.nix            |   45 -
+ .../python-modules/tantivy/default.nix        |   69 -
+ .../tencentcloud-sdk-python/default.nix       |    4 +-
+ .../python-modules/tensorflow/default.nix     |    8 +-
+ .../tesla-fleet-api/default.nix               |    6 +-
+ .../python-modules/textual/default.nix        |   26 +-
+ .../python-modules/torchtune/default.nix      |    5 +
+ .../python-modules/touying/default.nix        |    7 +-
+ .../types-aiobotocore/default.nix             |    4 +-
+ .../python-modules/unstructured/default.nix   |    4 +-
+ .../python-modules/uuid-utils/default.nix     |   57 -
+ .../vl-convert-python/default.nix             |    3 +-
+ .../volkswagencarnet/default.nix              |    4 +-
+ .../python-modules/vxi11/default.nix          |   47 +
+ .../python-modules/withings-sync/default.nix  |   19 +-
+ pkgs/development/tools/kustomize/4.nix        |    1 +
+ pkgs/development/tools/kustomize/default.nix  |    1 +
+ pkgs/development/tools/ocaml/cppo/default.nix |    3 +-
+ pkgs/development/web/playwright/browsers.json |   14 +-
+ .../playwright/chromium-headless-shell.nix    |    8 +-
+ pkgs/development/web/playwright/chromium.nix  |    8 +-
+ pkgs/development/web/playwright/driver.nix    |    8 +-
+ pkgs/development/web/playwright/firefox.nix   |    8 +-
+ pkgs/development/web/playwright/webkit.nix    |    8 +-
+ pkgs/kde/frameworks/kirigami/default.nix      |    4 -
+ .../frameworks/kirigami/rb-templates.patch    |   52 -
+ .../plasma/plasma-vault/0001-encfs-path.patch |   31 +
+ .../plasma/plasma-vault/0002-cryfs-path.patch |   25 +
+ .../plasma-vault/0003-fusermount-path.patch   |   13 +
+ .../plasma-vault/0004-gocryptfs-path.patch    |   13 +
+ pkgs/kde/plasma/plasma-vault/default.nix      |   26 +-
+ .../plasma/plasma-vault/hardcode-paths.patch  |   93 --
+ pkgs/kde/plasma/powerdevil/default.nix        |    4 -
+ .../kde/plasma/powerdevil/rb-brightness.patch |   24 -
+ pkgs/kde/plasma/wacomtablet/default.nix       |    4 +-
+ pkgs/os-specific/bsd/netbsd/pkgs/libc.nix     |    3 +-
+ pkgs/os-specific/bsd/openbsd/pkgs/libc.nix    |    3 +-
+ pkgs/os-specific/linux/acpi-call/default.nix  |    8 +-
+ .../linux/kernel/xanmod-kernels.nix           |    8 +-
+ .../linux/minimal-bootstrap/bash/default.nix  |    4 +-
+ .../linux/minimal-bootstrap/default.nix       |   19 +-
+ .../minimal-bootstrap/gnugrep/default.nix     |    9 +-
+ .../linux/minimal-bootstrap/gnugrep/main.mk   |   39 -
+ .../minimal-bootstrap/gnupatch/default.nix    |    1 -
+ .../linux/minimal-bootstrap/heirloom/stubs.h  |   19 +-
+ .../linux/minimal-bootstrap/mes/default.nix   |  153 +-
+ .../minimal-bootstrap/mes/gen-sources.sh      |    2 +-
+ .../linux/minimal-bootstrap/mes/libc.nix      |   33 +-
+ .../linux/minimal-bootstrap/mes/nyacc.nix     |    9 +-
+ .../minimal-bootstrap/mes/setjmp_x86_64.c     |   48 -
+ .../linux/minimal-bootstrap/mes/sources.nix   | 1152 --------------
+ .../linux/minimal-bootstrap/musl/1.1.nix      |   18 +-
+ .../musl/avoid_pthread_x86_64.patch           |   16 -
+ .../tinycc/bootstrappable.nix                 |   76 +-
+ .../linux/minimal-bootstrap/tinycc/common.nix |   50 +-
+ .../linux/minimal-bootstrap/tinycc/mes.nix    |   37 +-
+ .../linux/minimal-bootstrap/tinycc/musl.nix   |   40 +-
+ .../linux/minimal-bootstrap/xz/default.nix    |    4 -
+ pkgs/servers/diod/default.nix                 |   27 +-
+ .../home-assistant/component-packages.nix     |    2 +-
+ .../calendar_export/package.nix               |    8 +-
+ .../daikin_onecta/package.nix                 |    4 +-
+ .../home_connect_alt/package.nix              |    4 +-
+ .../custom-components/midea_ac/package.nix    |    4 +-
+ .../custom-components/sensi/package.nix       |    4 +-
+ .../custom-components/systemair/package.nix   |    4 +-
+ .../versatile_thermostat/package.nix          |    4 +-
+ .../volkswagencarnet/package.nix              |    4 +-
+ pkgs/servers/home-assistant/default.nix       |    6 +-
+ pkgs/servers/home-assistant/stubs.nix         |    4 +-
+ .../apache-modules/mod_python/default.nix     |    4 +-
+ .../web-apps/pingvin-share/backend.nix        |   50 +
+ .../web-apps/pingvin-share/default.nix        |   21 +
+ .../web-apps/pingvin-share/frontend.nix       |   42 +
+ pkgs/servers/web-apps/szurubooru/default.nix  |    3 +-
+ pkgs/servers/web-apps/szurubooru/server.nix   |   21 +-
+ pkgs/servers/x11/xorg/default.nix             |  184 +++
+ pkgs/servers/x11/xorg/overrides.nix           |   57 +-
+ pkgs/servers/x11/xorg/tarballs.list           |    5 +
+ pkgs/stdenv/generic/make-derivation.nix       |   36 +-
+ pkgs/test/stdenv/default.nix                  |   65 -
+ pkgs/tools/misc/html-proofer/default.nix      |    1 +
+ .../nix-prefetch-scripts/default.nix          |   19 +-
+ pkgs/top-level/aliases.nix                    |    6 +-
+ pkgs/top-level/all-packages.nix               |   24 +-
+ pkgs/top-level/gnuradio-packages.nix          |    1 -
+ pkgs/top-level/python-aliases.nix             |    1 -
+ pkgs/top-level/python-packages.nix            |   48 +-
+ 571 files changed, 5939 insertions(+), 9327 deletions(-)
+ delete mode 100644 nixos/modules/services/admin/komodo-periphery.nix
+ create mode 100644 nixos/modules/services/web-apps/pingvin-share.md
+ create mode 100644 nixos/modules/services/web-apps/pingvin-share.nix
+ delete mode 100644 nixos/modules/services/x11/window-managers/oxwm.nix
+ delete mode 100644 nixos/tests/komodo-periphery.nix
+ create mode 100644 nixos/tests/pingvin-share.nix
+ create mode 100644 pkgs/applications/misc/ubpm/default.nix
+ create mode 100644 pkgs/applications/version-management/git/default.nix
+ create mode 100644 pkgs/applications/version-management/git/docbook2texi.patch
+ create mode 100644 pkgs/applications/version-management/git/git-send-email-honor-PATH.patch
+ create mode 100644 pkgs/applications/version-management/git/git-sh-i18n.patch
+ create mode 100644 pkgs/applications/version-management/git/installCheck-path.patch
+ create mode 100644 pkgs/applications/version-management/git/ssh-path.patch
+ create mode 100755 pkgs/applications/version-management/git/update.sh
+ create mode 100644 pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch
+ create mode 100644 pkgs/applications/video/jellyfin-media-player/fix-web-path.patch
+ delete mode 100644 pkgs/applications/video/mpv/scripts/mpv-gallery-view.nix
+ delete mode 100644 pkgs/applications/virtualization/docker/cli-system-plugin-dir-from-env.patch
+ delete mode 100644 pkgs/by-name/ch/chameleos/package.nix
+ delete mode 100644 pkgs/by-name/ch/chkbit/package.nix
+ delete mode 100644 pkgs/by-name/di/disktui/package.nix
+ delete mode 100644 pkgs/by-name/fd/fdt-viewer/package.nix
+ delete mode 100644 pkgs/by-name/fl/flyspray/package.nix
+ delete mode 100644 pkgs/by-name/gi/git/docbook2texi.patch
+ delete mode 100644 pkgs/by-name/gi/git/git-send-email-honor-PATH.patch
+ delete mode 100644 pkgs/by-name/gi/git/git-sh-i18n.patch
+ delete mode 100644 pkgs/by-name/gi/git/installCheck-path.patch
+ delete mode 100644 pkgs/by-name/gi/git/package.nix
+ delete mode 100644 pkgs/by-name/gi/git/ssh-path.patch
+ delete mode 100755 pkgs/by-name/gi/git/update.sh
+ delete mode 100644 pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix
+ delete mode 100644 pkgs/by-name/od/odiff/build.zig.zon.nix
+ delete mode 100644 pkgs/by-name/od/odiff/package.nix
+ create mode 100644 pkgs/by-name/ov/ovn/0001-build-Fix-race-condition-when-installing-ovn-detrace.patch
+ delete mode 100644 pkgs/by-name/ox/oxwm/package.nix
+ delete mode 100644 pkgs/by-name/pr/prmers/package.nix
+ delete mode 100644 pkgs/by-name/ro/rocketchat-desktop/missing-hashes.json
+ create mode 100755 pkgs/by-name/ro/rover/update.sh
+ create mode 100644 pkgs/by-name/s3/s3backer/fix-darwin-builds.patch
+ create mode 100644 pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch
+ delete mode 100644 pkgs/by-name/so/solidtime-desktop/package.nix
+ delete mode 100644 pkgs/by-name/sv/svt-vp9/package.nix
+ delete mode 100644 pkgs/by-name/ub/ubpm/package.nix
+ delete mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_105/package.nix
+ delete mode 100644 pkgs/by-name/xf/xf86-input-cmt/package.nix
+ delete mode 100644 pkgs/by-name/xf/xf86-input-wacom/package.nix
+ create mode 100644 pkgs/by-name/xf/xf86_input_cmt/package.nix
+ create mode 100644 pkgs/by-name/xf/xf86_input_wacom/package.nix
+ delete mode 100644 pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch
+ create mode 100644 pkgs/desktops/gnome/extensions/icon-hider/default.nix
+ delete mode 100644 pkgs/desktops/lomiri/development/gsettings-qt/default.nix
+ delete mode 100644 pkgs/development/gnuradio-modules/gr-difi/default.nix
+ create mode 100644 pkgs/development/libraries/gsettings-qt/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-credentials-api/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-credentials/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-endpoint-util/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-gateway-spi/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-openapi-util/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-tea-util/default.nix
+ delete mode 100644 pkgs/development/python-modules/alibabacloud-tea/default.nix
+ delete mode 100644 pkgs/development/python-modules/miniflux/default.nix
+ delete mode 100644 pkgs/development/python-modules/peakrdl-cheader/default.nix
+ delete mode 100644 pkgs/development/python-modules/peakrdl-ipxact/default.nix
+ delete mode 100644 pkgs/development/python-modules/peakrdl-markdown/default.nix
+ delete mode 100644 pkgs/development/python-modules/peakrdl-regblock/default.nix
+ delete mode 100644 pkgs/development/python-modules/peakrdl-rust/default.nix
+ delete mode 100644 pkgs/development/python-modules/peakrdl/default.nix
+ delete mode 100644 pkgs/development/python-modules/py-markdown-table/default.nix
+ delete mode 100644 pkgs/development/python-modules/pymongo-search-utils/default.nix
+ create mode 100644 pkgs/development/python-modules/qtile/fix-restart.patch
+ delete mode 100644 pkgs/development/python-modules/systemrdl-compiler/default.nix
+ delete mode 100644 pkgs/development/python-modules/tantivy/default.nix
+ delete mode 100644 pkgs/development/python-modules/uuid-utils/default.nix
+ create mode 100644 pkgs/development/python-modules/vxi11/default.nix
+ delete mode 100644 pkgs/kde/frameworks/kirigami/rb-templates.patch
+ create mode 100644 pkgs/kde/plasma/plasma-vault/0001-encfs-path.patch
+ create mode 100644 pkgs/kde/plasma/plasma-vault/0002-cryfs-path.patch
+ create mode 100644 pkgs/kde/plasma/plasma-vault/0003-fusermount-path.patch
+ create mode 100644 pkgs/kde/plasma/plasma-vault/0004-gocryptfs-path.patch
+ delete mode 100644 pkgs/kde/plasma/plasma-vault/hardcode-paths.patch
+ delete mode 100644 pkgs/kde/plasma/powerdevil/rb-brightness.patch
+ delete mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk
+ delete mode 100644 pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c
+ delete mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
+ create mode 100644 pkgs/servers/web-apps/pingvin-share/backend.nix
+ create mode 100644 pkgs/servers/web-apps/pingvin-share/default.nix
+ create mode 100644 pkgs/servers/web-apps/pingvin-share/frontend.nix
+
+[nixlore: this patch is 1137238 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/programs/dsearch.nix b/nixos/modules/programs/dsearch.nix
+diff --git a/nixos/modules/programs/wayland/dms-shell.nix b/nixos/modules/programs/wayland/dms-shell.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+diff --git a/nixos/modules/services/admin/komodo-periphery.nix b/nixos/modules/services/admin/komodo-periphery.nix
+diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+diff --git a/nixos/modules/services/network-filesystems/diod.nix b/nixos/modules/services/network-filesystems/diod.nix
+diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
+diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+diff --git a/nixos/modules/services/web-apps/part-db.nix b/nixos/modules/services/web-apps/part-db.nix
+diff --git a/nixos/modules/services/web-apps/pingvin-share.md b/nixos/modules/services/web-apps/pingvin-share.md
+diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
+diff --git a/nixos/modules/services/web-apps/szurubooru.nix b/nixos/modules/services/web-apps/szurubooru.nix
+diff --git a/nixos/modules/services/x11/hardware/cmt.nix b/nixos/modules/services/x11/hardware/cmt.nix
+diff --git a/nixos/modules/services/x11/hardware/wacom.nix b/nixos/modules/services/x11/hardware/wacom.nix
+diff --git a/nixos/modules/services/x11/window-managers/oxwm.nix b/nixos/modules/services/x11/window-managers/oxwm.nix
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+diff --git a/nixos/tests/cosmic.nix b/nixos/tests/cosmic.nix
+diff --git a/nixos/tests/komodo-periphery.nix b/nixos/tests/komodo-periphery.nix
+diff --git a/nixos/tests/lomiri-calculator-app.nix b/nixos/tests/lomiri-calculator-app.nix
+diff --git a/nixos/tests/lomiri-calendar-app.nix b/nixos/tests/lomiri-calendar-app.nix
+diff --git a/nixos/tests/lomiri-clock-app.nix b/nixos/tests/lomiri-clock-app.nix
+diff --git a/nixos/tests/lomiri-docviewer-app.nix b/nixos/tests/lomiri-docviewer-app.nix
+diff --git a/nixos/tests/lomiri-mediaplayer-app.nix b/nixos/tests/lomiri-mediaplayer-app.nix
+diff --git a/nixos/tests/lomiri-music-app.nix b/nixos/tests/lomiri-music-app.nix
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+diff --git a/nixos/tests/mysql/mysql-autobackup.nix b/nixos/tests/mysql/mysql-autobackup.nix
+diff --git a/nixos/tests/nebula/connectivity.nix b/nixos/tests/nebula/connectivity.nix
+diff --git a/nixos/tests/nebula/reload.nix b/nixos/tests/nebula/reload.nix
+diff --git a/nixos/tests/pingvin-share.nix b/nixos/tests/pingvin-share.nix
+diff --git a/nixos/tests/suricata.nix b/nixos/tests/suricata.nix
+diff --git a/nixos/tests/szurubooru.nix b/nixos/tests/szurubooru.nix
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
+diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+diff --git a/pkgs/applications/editors/neovim/build-neovim-plugin.nix b/pkgs/applications/editors/neovim/build-neovim-plugin.nix
+diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/sonarlint-nvim/default.nix
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/llvm-vs-code-extensions.lldb-dap/default.nix b/pkgs/applications/editors/vscode/extensions/llvm-vs-code-extensions.lldb-dap/default.nix
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix b/pkgs/applications/emulators/libretro/cores/fbalpha2012.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix b/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
+diff --git a/pkgs/applications/emulators/libretro/cores/play.nix b/pkgs/applications/emulators/libretro/cores/play.nix
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+diff --git a/pkgs/applications/misc/ubpm/default.nix b/pkgs/applications/misc/ubpm/default.nix
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
+diff --git a/pkgs/applications/version-management/git/docbook2texi.patch b/pkgs/applications/version-management/git/docbook2texi.patch
+diff --git a/pkgs/applications/version-management/git/git-send-email-honor-PATH.patch b/pkgs/applications/version-management/git/git-send-email-honor-PATH.patch
+diff --git a/pkgs/applications/version-management/git/git-sh-i18n.patch b/pkgs/applications/version-management/git/git-sh-i18n.patch
+diff --git a/pkgs/applications/version-management/git/installCheck-path.patch b/pkgs/applications/version-management/git/installCheck-path.patch
+diff --git a/pkgs/applications/version-management/git/ssh-path.patch b/pkgs/applications/version-management/git/ssh-path.patch
+diff --git a/pkgs/applications/version-management/git/update.sh b/pkgs/applications/version-management/git/update.sh
+diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
+diff --git a/pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch b/pkgs/applications/video/jellyfin-media-player/disable-update-notifications.patch
+diff --git a/pkgs/applications/video/jellyfin-media-player/fix-web-path.patch b/pkgs/applications/video/jellyfin-media-player/fix-web-path.patch
+diff --git a/pkgs/applications/video/kodi/addons/youtube/default.nix b/pkgs/applications/video/kodi/addons/youtube/default.nix
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-gallery-view.nix b/pkgs/applications/video/mpv/scripts/mpv-gallery-view.nix
+diff --git a/pkgs/applications/virtualization/docker/cli-system-plugin-dir-from-env.patch b/pkgs/applications/virtualization/docker/cli-system-plugin-dir-from-env.patch
+diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
+diff --git a/pkgs/by-name/ad/adios2/package.nix b/pkgs/by-name/ad/adios2/package.nix
+diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
+diff --git a/pkgs/by-name/ai/airwin2rack/package.nix b/pkgs/by-name/ai/airwin2rack/package.nix
+diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
+diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
+diff --git a/pkgs/by-name/ap/app2unit/package.nix b/pkgs/by-name/ap/app2unit/package.nix
+diff --git a/pkgs/by-name/as/asleap/package.nix b/pkgs/by-name/as/asleap/package.nix
+diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
+diff --git a/pkgs/by-name/bp/bpftrace/package.nix b/pkgs/by-name/bp/bpftrace/package.nix
+diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
+diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
+diff --git a/pkgs/by-name/ca/cables/package.nix b/pkgs/by-name/ca/cables/package.nix
+diff --git a/pkgs/by-name/ca/capacities/package.nix b/pkgs/by-name/ca/capacities/package.nix
+diff --git a/pkgs/by-name/ca/cargo-leptos/package.nix b/pkgs/by-name/ca/cargo-leptos/package.nix
+diff --git a/pkgs/by-name/ch/chameleos/package.nix b/pkgs/by-name/ch/chameleos/package.nix
+diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
+diff --git a/pkgs/by-name/ch/chkbit/package.nix b/pkgs/by-name/ch/chkbit/package.nix
+diff --git a/pkgs/by-name/ci/cinnamon-session/package.nix b/pkgs/by-name/ci/cinnamon-session/package.nix
+diff --git a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
+diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
+diff --git a/pkgs/by-name/cl/cloudlog/package.nix b/pkgs/by-name/cl/cloudlog/package.nix
+diff --git a/pkgs/by-name/cl/clutter-gtk/package.nix b/pkgs/by-name/cl/clutter-gtk/package.nix
+diff --git a/pkgs/by-name/cl/clutter/package.nix b/pkgs/by-name/cl/clutter/package.nix
+diff --git a/pkgs/by-name/co/codebuff/package-lock.json b/pkgs/by-name/co/codebuff/package-lock.json
+diff --git a/pkgs/by-name/co/codebuff/package.nix b/pkgs/by-name/co/codebuff/package.nix
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+diff --git a/pkgs/by-name/co/corefonts/package.nix b/pkgs/by-name/co/corefonts/package.nix
+diff --git a/pkgs/by-name/ct/ctagdrc/package.nix b/pkgs/by-name/ct/ctagdrc/package.nix
+diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
+diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+diff --git a/pkgs/by-name/de/desync/package.nix b/pkgs/by-name/de/desync/package.nix
+diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
+diff --git a/pkgs/by-name/di/disktui/package.nix b/pkgs/by-name/di/disktui/package.nix
+diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
+diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+diff --git a/pkgs/by-name/ds/dsearch/package.nix b/pkgs/by-name/ds/dsearch/package.nix
+diff --git a/pkgs/by-name/ea/eaglemode/package.nix b/pkgs/by-name/ea/eaglemode/package.nix
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+diff --git a/pkgs/by-name/ea/easyrsa/package.nix b/pkgs/by-name/ea/easyrsa/package.nix
+diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
+diff --git a/pkgs/by-name/ed/edukai/package.nix b/pkgs/by-name/ed/edukai/package.nix
+diff --git a/pkgs/by-name/ed/eduli/package.nix b/pkgs/by-name/ed/eduli/package.nix
+diff --git a/pkgs/by-name/el/elegant-sddm/package.nix b/pkgs/by-name/el/elegant-sddm/package.nix
+diff --git a/pkgs/by-name/er/ersatztv/nuget-deps.json b/pkgs/by-name/er/ersatztv/nuget-deps.json
+diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
+diff --git a/pkgs/by-name/fa/faust2/package.nix b/pkgs/by-name/fa/faust2/package.nix
+diff --git a/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix b/pkgs/by-name/fc/fcitx5-pinyin-moegirl/package.nix
+diff --git a/pkgs/by-name/fd/fdt-viewer/package.nix b/pkgs/by-name/fd/fdt-viewer/package.nix
+diff --git a/pkgs/by-name/fi/fira/package.nix b/pkgs/by-name/fi/fira/package.nix
+diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
+diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
+diff --git a/pkgs/by-name/fl/flirt/package.nix b/pkgs/by-name/fl/flirt/package.nix
+diff --git a/pkgs/by-name/fl/flyspray/package.nix b/pkgs/by-name/fl/flyspray/package.nix
+diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
+diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
+diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
+diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
+diff --git a/pkgs/by-name/fr/freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch b/pkgs/by-name/fr/freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
+diff --git a/pkgs/by-name/ga/gallia/package.nix b/pkgs/by-name/ga/gallia/package.nix
+diff --git a/pkgs/by-name/ga/garmindb/package.nix b/pkgs/by-name/ga/garmindb/package.nix
+diff --git a/pkgs/by-name/gd/gdevelop/darwin.nix b/pkgs/by-name/gd/gdevelop/darwin.nix
+diff --git a/pkgs/by-name/gd/gdevelop/linux.nix b/pkgs/by-name/gd/gdevelop/linux.nix
+diff --git a/pkgs/by-name/gd/gdevelop/package.nix b/pkgs/by-name/gd/gdevelop/package.nix
+diff --git a/pkgs/by-name/gh/gh-gei/package.nix b/pkgs/by-name/gh/gh-gei/package.nix
+diff --git a/pkgs/by-name/gh/ghstack/package.nix b/pkgs/by-name/gh/ghstack/package.nix
+diff --git a/pkgs/by-name/gi/git/docbook2texi.patch b/pkgs/by-name/gi/git/docbook2texi.patch
+diff --git a/pkgs/by-name/gi/git/git-send-email-honor-PATH.patch b/pkgs/by-name/gi/git/git-send-email-honor-PATH.patch
+diff --git a/pkgs/by-name/gi/git/git-sh-i18n.patch b/pkgs/by-name/gi/git/git-sh-i18n.patch
+diff --git a/pkgs/by-name/gi/git/installCheck-path.patch b/pkgs/by-name/gi/git/installCheck-path.patch
+diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+diff --git a/pkgs/by-name/gi/git/ssh-path.patch b/pkgs/by-name/gi/git/ssh-path.patch
+diff --git a/pkgs/by-name/gi/git/update.sh b/pkgs/by-name/gi/git/update.sh
+diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
+diff --git a/pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix b/pkgs/by-name/gn/gnome-kra-ora-thumbnailer/package.nix
+diff --git a/pkgs/by-name/go/go-sendxmpp/package.nix b/pkgs/by-name/go/go-sendxmpp/package.nix
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+diff --git a/pkgs/by-name/go/google-chrome/update.sh b/pkgs/by-name/go/google-chrome/update.sh
+diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
+diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
+diff --git a/pkgs/by-name/ha/hacompanion/package.nix b/pkgs/by-name/ha/hacompanion/package.nix
+diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
+diff --git a/pkgs/by-name/hi/hifile/package.nix b/pkgs/by-name/hi/hifile/package.nix
+diff --git a/pkgs/by-name/ho/hol/package.nix b/pkgs/by-name/ho/hol/package.nix
+diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
+diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+diff --git a/pkgs/by-name/is/istat-menus/package.nix b/pkgs/by-name/is/istat-menus/package.nix
+diff --git a/pkgs/by-name/iw/iwe/package.nix b/pkgs/by-name/iw/iwe/package.nix
+diff --git a/pkgs/by-name/jn/jnr-posix/package.nix b/pkgs/by-name/jn/jnr-posix/package.nix
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+diff --git a/pkgs/by-name/ko/komodo/package.nix b/pkgs/by-name/ko/komodo/package.nix
+diff --git a/pkgs/by-name/le/leanify/package.nix b/pkgs/by-name/le/leanify/package.nix
+diff --git a/pkgs/by-name/lg/lguf-brightness/package.nix b/pkgs/by-name/lg/lguf-brightness/package.nix
+diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
+diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
+diff --git a/pkgs/by-name/li/lightdm-slick-greeter/package.nix b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
+diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
+diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
+diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
+diff --git a/pkgs/by-name/ma/marvin/package.nix b/pkgs/by-name/ma/marvin/package.nix
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+diff --git a/pkgs/by-name/me/meshlab/no-plist.patch b/pkgs/by-name/me/meshlab/no-plist.patch
+diff --git a/pkgs/by-name/me/meshlab/package.nix b/pkgs/by-name/me/meshlab/package.nix
+diff --git a/pkgs/by-name/me/meslo-lg/package.nix b/pkgs/by-name/me/meslo-lg/package.nix
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+diff --git a/pkgs/by-name/mi/mint-l-theme/package.nix b/pkgs/by-name/mi/mint-l-theme/package.nix
+diff --git a/pkgs/by-name/mi/mint-themes/package.nix b/pkgs/by-name/mi/mint-themes/package.nix
+diff --git a/pkgs/by-name/mi/mint-y-icons/package.nix b/pkgs/by-name/mi/mint-y-icons/package.nix
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+diff --git a/pkgs/by-name/mo/monosat/package.nix b/pkgs/by-name/mo/monosat/package.nix
+diff --git a/pkgs/by-name/mo/morewaita-icon-theme/package.nix b/pkgs/by-name/mo/morewaita-icon-theme/package.nix
+diff --git a/pkgs/by-name/ms/msr/package.nix b/pkgs/by-name/ms/msr/package.nix
+diff --git a/pkgs/by-name/mu/musescore/package.nix b/pkgs/by-name/mu/musescore/package.nix
+diff --git a/pkgs/by-name/my/mycli/package.nix b/pkgs/by-name/my/mycli/package.nix
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+diff --git a/pkgs/by-name/na/nailgun/package.nix b/pkgs/by-name/na/nailgun/package.nix
+diff --git a/pkgs/by-name/ne/nemo/package.nix b/pkgs/by-name/ne/nemo/package.nix
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+diff --git a/pkgs/by-name/ne/neowall/package.nix b/pkgs/by-name/ne/neowall/package.nix
+diff --git a/pkgs/by-name/ne/nerdctl/package.nix b/pkgs/by-name/ne/nerdctl/package.nix
+diff --git a/pkgs/by-name/ne/nero-umu/package.nix b/pkgs/by-name/ne/nero-umu/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_4/package.nix b/pkgs/by-name/ne/netbox_4_4/package.nix
+diff --git a/pkgs/by-name/ne/nexttrace/package.nix b/pkgs/by-name/ne/nexttrace/package.nix
+diff --git a/pkgs/by-name/ni/niff/package.nix b/pkgs/by-name/ni/niff/package.nix
+diff --git a/pkgs/by-name/ni/nix-update/package.nix b/pkgs/by-name/ni/nix-update/package.nix
+diff --git a/pkgs/by-name/nu/numr/package.nix b/pkgs/by-name/nu/numr/package.nix
+diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
+diff --git a/pkgs/by-name/od/odhcp6c/package.nix b/pkgs/by-name/od/odhcp6c/package.nix
+diff --git a/pkgs/by-name/od/odiff/build.zig.zon.nix b/pkgs/by-name/od/odiff/build.zig.zon.nix
+diff --git a/pkgs/by-name/od/odiff/package.nix b/pkgs/by-name/od/odiff/package.nix
+diff --git a/pkgs/by-name/on/onlykey-agent/package.nix b/pkgs/by-name/on/onlykey-agent/package.nix
+diff --git a/pkgs/by-name/op/opencloud-desktop/package.nix b/pkgs/by-name/op/opencloud-desktop/package.nix
+diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
+diff --git a/pkgs/by-name/op/optnix/package.nix b/pkgs/by-name/op/optnix/package.nix
+diff --git a/pkgs/by-name/ov/ovn/0001-build-Fix-race-condition-when-installing-ovn-detrace.patch b/pkgs/by-name/ov/ovn/0001-build-Fix-race-condition-when-installing-ovn-detrace.patch
+diff --git a/pkgs/by-name/ox/oxwm/package.nix b/pkgs/by-name/ox/oxwm/package.nix
+diff --git a/pkgs/by-name/pa/part-db/package.nix b/pkgs/by-name/pa/part-db/package.nix
+diff --git a/pkgs/by-name/pg/pgadmin4/missing-hashes.json b/pkgs/by-name/pg/pgadmin4/missing-hashes.json
+diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
+diff --git a/pkgs/by-name/ph/photoprism/backend.nix b/pkgs/by-name/ph/photoprism/backend.nix
+diff --git a/pkgs/by-name/ph/photoprism/frontend.nix b/pkgs/by-name/ph/photoprism/frontend.nix
+diff --git a/pkgs/by-name/ph/photoprism/package.nix b/pkgs/by-name/ph/photoprism/package.nix
+diff --git a/pkgs/by-name/pl/playwright-mcp/package.nix b/pkgs/by-name/pl/playwright-mcp/package.nix
+diff --git a/pkgs/by-name/po/postgres-language-server/package.nix b/pkgs/by-name/po/postgres-language-server/package.nix
+diff --git a/pkgs/by-name/pr/prisma-engines/package.nix b/pkgs/by-name/pr/prisma-engines/package.nix
+diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
+diff --git a/pkgs/by-name/pr/prmers/package.nix b/pkgs/by-name/pr/prmers/package.nix
+diff --git a/pkgs/by-name/pr/prometheus-chrony-exporter/package.nix b/pkgs/by-name/pr/prometheus-chrony-exporter/package.nix
+diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
+diff --git a/pkgs/by-name/pu/pulseaudio-ctl/package.nix b/pkgs/by-name/pu/pulseaudio-ctl/package.nix
+diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
+diff --git a/pkgs/by-name/qu/quartus-prime-lite/quartus.nix b/pkgs/by-name/qu/quartus-prime-lite/quartus.nix
+diff --git a/pkgs/by-name/qu/quint/package.nix b/pkgs/by-name/qu/quint/package.nix
+diff --git a/pkgs/by-name/qu/quivira/package.nix b/pkgs/by-name/qu/quivira/package.nix
+diff --git a/pkgs/by-name/ra/racket/manifest.json b/pkgs/by-name/ra/racket/manifest.json
+diff --git a/pkgs/by-name/ra/ramalama/package.nix b/pkgs/by-name/ra/ramalama/package.nix
+diff --git a/pkgs/by-name/ra/ratman/package.nix b/pkgs/by-name/ra/ratman/package.nix
+diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
+diff --git a/pkgs/by-name/re/remarshal_0_17/package.nix b/pkgs/by-name/re/remarshal_0_17/package.nix
+diff --git a/pkgs/by-name/re/reposurgeon/package.nix b/pkgs/by-name/re/reposurgeon/package.nix
+diff --git a/pkgs/by-name/re/resilio-sync/package.nix b/pkgs/by-name/re/resilio-sync/package.nix
+diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
+diff --git a/pkgs/by-name/ro/roam-research/common.nix b/pkgs/by-name/ro/roam-research/common.nix
+diff --git a/pkgs/by-name/ro/roboto-mono/package.nix b/pkgs/by-name/ro/roboto-mono/package.nix
+diff --git a/pkgs/by-name/ro/roboto-slab/package.nix b/pkgs/by-name/ro/roboto-slab/package.nix
+diff --git a/pkgs/by-name/ro/rocketchat-desktop/missing-hashes.json b/pkgs/by-name/ro/rocketchat-desktop/missing-hashes.json
+diff --git a/pkgs/by-name/ro/rocketchat-desktop/package.nix b/pkgs/by-name/ro/rocketchat-desktop/package.nix
+diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
+diff --git a/pkgs/by-name/ro/rover/package.nix b/pkgs/by-name/ro/rover/package.nix
+diff --git a/pkgs/by-name/ro/rover/update.sh b/pkgs/by-name/ro/rover/update.sh
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+diff --git a/pkgs/by-name/ru/rune/package.nix b/pkgs/by-name/ru/rune/package.nix
+diff --git a/pkgs/by-name/ru/runelite/package.nix b/pkgs/by-name/ru/runelite/package.nix
+diff --git a/pkgs/by-name/s3/s3backer/fix-darwin-builds.patch b/pkgs/by-name/s3/s3backer/fix-darwin-builds.patch
+diff --git a/pkgs/by-name/s3/s3backer/package.nix b/pkgs/by-name/s3/s3backer/package.nix
+diff --git a/pkgs/by-name/sc/sc-controller/package.nix b/pkgs/by-name/sc/sc-controller/package.nix
+diff --git a/pkgs/by-name/sc/scala-cli/sources.json b/pkgs/by-name/sc/scala-cli/sources.json
+diff --git a/pkgs/by-name/sc/scalafmt/package.nix b/pkgs/by-name/sc/scalafmt/package.nix
+diff --git a/pkgs/by-name/sc/scmccid/package.nix b/pkgs/by-name/sc/scmccid/package.nix
+diff --git a/pkgs/by-name/sc/scummvm/games.nix b/pkgs/by-name/sc/scummvm/games.nix
+diff --git a/pkgs/by-name/se/segger-ozone/package.nix b/pkgs/by-name/se/segger-ozone/package.nix
+diff --git a/pkgs/by-name/se/sentencepiece/package.nix b/pkgs/by-name/se/sentencepiece/package.nix
+diff --git a/pkgs/by-name/se/serial-studio/0001-CMake-Deploy-Fix.patch b/pkgs/by-name/se/serial-studio/0001-CMake-Deploy-Fix.patch
+diff --git a/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch b/pkgs/by-name/se/serial-studio/0002-Connect-Button-Fix.patch
+diff --git a/pkgs/by-name/se/serial-studio/package.nix b/pkgs/by-name/se/serial-studio/package.nix
+diff --git a/pkgs/by-name/si/sipp/package.nix b/pkgs/by-name/si/sipp/package.nix
+diff --git a/pkgs/by-name/sk/skhd/package.nix b/pkgs/by-name/sk/skhd/package.nix
+diff --git a/pkgs/by-name/sm/smtp4dev/deps.json b/pkgs/by-name/sm/smtp4dev/deps.json
+diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+diff --git a/pkgs/by-name/so/sof-tools/package.nix b/pkgs/by-name/so/sof-tools/package.nix
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+diff --git a/pkgs/by-name/so/solidtime-desktop/package.nix b/pkgs/by-name/so/solidtime-desktop/package.nix
+diff --git a/pkgs/by-name/sq/sql-formatter/package.nix b/pkgs/by-name/sq/sql-formatter/package.nix
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
+diff --git a/pkgs/by-name/st/sticky/package.nix b/pkgs/by-name/st/sticky/package.nix
+diff --git a/pkgs/by-name/sv/svt-vp9/package.nix b/pkgs/by-name/sv/svt-vp9/package.nix
+diff --git a/pkgs/by-name/sw/sway/package.nix b/pkgs/by-name/sw/sway/package.nix
+diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+diff --git a/pkgs/by-name/sw/switchfin/package.nix b/pkgs/by-name/sw/switchfin/package.nix
+diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
+diff --git a/pkgs/by-name/ta/tailwindcss_4/package.nix b/pkgs/by-name/ta/tailwindcss_4/package.nix
+diff --git a/pkgs/by-name/ta/talkfilters/package.nix b/pkgs/by-name/ta/talkfilters/package.nix
+diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
+diff --git a/pkgs/by-name/te/teamspeak6-client/update.sh b/pkgs/by-name/te/teamspeak6-client/update.sh
+diff --git a/pkgs/by-name/ti/timbl/package.nix b/pkgs/by-name/ti/timbl/package.nix
+diff --git a/pkgs/by-name/tr/tracee/integration-tests.nix b/pkgs/by-name/tr/tracee/integration-tests.nix
+diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
+diff --git a/pkgs/by-name/tu/tuliprox/package.nix b/pkgs/by-name/tu/tuliprox/package.nix
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
+diff --git a/pkgs/by-name/ub/ubpm/package.nix b/pkgs/by-name/ub/ubpm/package.nix
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+diff --git a/pkgs/by-name/um/umami/sources.json b/pkgs/by-name/um/umami/sources.json
+diff --git a/pkgs/by-name/un/unicode-idna/package.nix b/pkgs/by-name/un/unicode-idna/package.nix
+diff --git a/pkgs/by-name/va/vagrant/package.nix b/pkgs/by-name/va/vagrant/package.nix
+diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
+diff --git a/pkgs/by-name/va/vault/package.nix b/pkgs/by-name/va/vault/package.nix
+diff --git a/pkgs/by-name/ve/vencord/fix-deps.patch b/pkgs/by-name/ve/vencord/fix-deps.patch
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+diff --git a/pkgs/by-name/vu/vulkan-cts/package.nix b/pkgs/by-name/vu/vulkan-cts/package.nix
+diff --git a/pkgs/by-name/vu/vulkan-cts/sources.nix b/pkgs/by-name/vu/vulkan-cts/sources.nix
+diff --git a/pkgs/by-name/vu/vuls/package.nix b/pkgs/by-name/vu/vuls/package.nix
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_105/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_105/package.nix
+diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
+diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
+diff --git a/pkgs/by-name/wi/wike/package.nix b/pkgs/by-name/wi/wike/package.nix
+diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
+diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
+diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+diff --git a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+diff --git a/pkgs/by-name/xe/xed-editor/package.nix b/pkgs/by-name/xe/xed-editor/package.nix
+diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
+diff --git a/pkgs/by-name/xf/xf86-input-cmt/package.nix b/pkgs/by-name/xf/xf86-input-cmt/package.nix
+diff --git a/pkgs/by-name/xf/xf86-input-wacom/package.nix b/pkgs/by-name/xf/xf86-input-wacom/package.nix
+diff --git a/pkgs/by-name/xf/xf86_input_cmt/package.nix b/pkgs/by-name/xf/xf86_input_cmt/package.nix
+diff --git a/pkgs/by-name/xf/xf86_input_wacom/package.nix b/pkgs/by-name/xf/xf86_input_wacom/package.nix
+diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/default.nix b/pkgs/by-name/ya/yarn-berry/fetcher/default.nix
+diff --git a/pkgs/by-name/ya/yatas/package.nix b/pkgs/by-name/ya/yatas/package.nix
+diff --git a/pkgs/by-name/yq/yq-go/package.nix b/pkgs/by-name/yq/yq-go/package.nix
+diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+diff --git a/pkgs/by-name/zi/zigpy-cli/package.nix b/pkgs/by-name/zi/zigpy-cli/package.nix
+diff --git a/pkgs/by-name/zl/zlcompressor/package.nix b/pkgs/by-name/zl/zlcompressor/package.nix
+diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
+diff --git a/pkgs/by-name/zv/zvm/package.nix b/pkgs/by-name/zv/zvm/package.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/ding_at_rastersoft.com.patch
+diff --git a/pkgs/desktops/gnome/extensions/icon-hider/default.nix b/pkgs/desktops/gnome/extensions/icon-hider/default.nix
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
+diff --git a/pkgs/desktops/lomiri/applications/teleports/default.nix b/pkgs/desktops/lomiri/applications/teleports/default.nix
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+diff --git a/pkgs/desktops/lomiri/development/gsettings-qt/default.nix b/pkgs/desktops/lomiri/development/gsettings-qt/default.nix
+diff --git a/pkgs/desktops/lomiri/development/libusermetrics/default.nix b/pkgs/desktops/lomiri/development/libusermetrics/default.nix
+diff --git a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
+diff --git a/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/10/deps.json b/pkgs/development/compilers/dotnet/10/deps.json
+diff --git a/pkgs/development/compilers/dotnet/10/release-info.json b/pkgs/development/compilers/dotnet/10/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/10/release.json b/pkgs/development/compilers/dotnet/10/release.json
+diff --git a/pkgs/development/compilers/dotnet/versions/10.0.nix b/pkgs/development/compilers/dotnet/versions/10.0.nix
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+diff --git a/pkgs/development/compilers/mozart/default.nix b/pkgs/development/compilers/mozart/default.nix
+diff --git a/pkgs/development/coq-modules/smtcoq/default.nix b/pkgs/development/coq-modules/smtcoq/default.nix
+diff --git a/pkgs/development/gnuradio-modules/gr-difi/default.nix b/pkgs/development/gnuradio-modules/gr-difi/default.nix
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+diff --git a/pkgs/development/interpreters/lua-5/tests/default.nix b/pkgs/development/interpreters/lua-5/tests/default.nix
+diff --git a/pkgs/development/libraries/gsettings-qt/default.nix b/pkgs/development/libraries/gsettings-qt/default.nix
+diff --git a/pkgs/development/libraries/intel-oneapi/base.nix b/pkgs/development/libraries/intel-oneapi/base.nix
+diff --git a/pkgs/development/libraries/intel-oneapi/default.nix b/pkgs/development/libraries/intel-oneapi/default.nix
+diff --git a/pkgs/development/libraries/intel-oneapi/hpc.nix b/pkgs/development/libraries/intel-oneapi/hpc.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmacextras.nix b/pkgs/development/libraries/qt-5/modules/qtmacextras.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
+diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
+diff --git a/pkgs/development/python-modules/aioasuswrt/default.nix b/pkgs/development/python-modules/aioasuswrt/default.nix
+diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-credentials-api/default.nix b/pkgs/development/python-modules/alibabacloud-credentials-api/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-credentials/default.nix b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-endpoint-util/default.nix b/pkgs/development/python-modules/alibabacloud-endpoint-util/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-gateway-spi/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-spi/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-openapi-util/default.nix b/pkgs/development/python-modules/alibabacloud-openapi-util/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-tea-util/default.nix b/pkgs/development/python-modules/alibabacloud-tea-util/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-tea/default.nix b/pkgs/development/python-modules/alibabacloud-tea/default.nix
+diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
+diff --git a/pkgs/development/python-modules/awsiotsdk/default.nix b/pkgs/development/python-modules/awsiotsdk/default.nix
+diff --git a/pkgs/development/python-modules/bloodyad/default.nix b/pkgs/development/python-modules/bloodyad/default.nix
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+diff --git a/pkgs/development/python-modules/chatlas/default.nix b/pkgs/development/python-modules/chatlas/default.nix
+diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+diff --git a/pkgs/development/python-modules/coiled/default.nix b/pkgs/development/python-modules/coiled/default.nix
+diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
+diff --git a/pkgs/development/python-modules/columnize/default.nix b/pkgs/development/python-modules/columnize/default.nix
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+diff --git a/pkgs/development/python-modules/dataclass-wizard/default.nix b/pkgs/development/python-modules/dataclass-wizard/default.nix
+diff --git a/pkgs/development/python-modules/eq3btsmart/default.nix b/pkgs/development/python-modules/eq3btsmart/default.nix
+diff --git a/pkgs/development/python-modules/fast-query-parsers/default.nix b/pkgs/development/python-modules/fast-query-parsers/default.nix
+diff --git a/pkgs/development/python-modules/geodatasets/default.nix b/pkgs/development/python-modules/geodatasets/default.nix
+diff --git a/pkgs/development/python-modules/gguf/default.nix b/pkgs/development/python-modules/gguf/default.nix
+diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
+diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+diff --git a/pkgs/development/python-modules/instructor/default.nix b/pkgs/development/python-modules/instructor/default.nix
+diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+diff --git a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
+diff --git a/pkgs/development/python-modules/jupyter-ydoc/default.nix b/pkgs/development/python-modules/jupyter-ydoc/default.nix
+diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+diff --git a/pkgs/development/python-modules/langchain-experimental/default.nix b/pkgs/development/python-modules/langchain-experimental/default.nix
+diff --git a/pkgs/development/python-modules/langchain-google-genai/default.nix b/pkgs/development/python-modules/langchain-google-genai/default.nix
+diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
+diff --git a/pkgs/development/python-modules/langchain-mongodb/default.nix b/pkgs/development/python-modules/langchain-mongodb/default.nix
+diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+diff --git a/pkgs/development/python-modules/lastversion/default.nix b/pkgs/development/python-modules/lastversion/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+diff --git a/pkgs/development/python-modules/miniflux/default.nix b/pkgs/development/python-modules/miniflux/default.nix
+diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
+diff --git a/pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix b/pkgs/development/python-modules/mkdocs-swagger-ui-tag/default.nix
+diff --git a/pkgs/development/python-modules/msmart-ng/default.nix b/pkgs/development/python-modules/msmart-ng/default.nix
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+diff --git a/pkgs/development/python-modules/napalm/ros.nix b/pkgs/development/python-modules/napalm/ros.nix
+diff --git a/pkgs/development/python-modules/netbox-attachments/default.nix b/pkgs/development/python-modules/netbox-attachments/default.nix
+diff --git a/pkgs/development/python-modules/netbox-bgp/default.nix b/pkgs/development/python-modules/netbox-bgp/default.nix
+diff --git a/pkgs/development/python-modules/netbox-contextmenus/default.nix b/pkgs/development/python-modules/netbox-contextmenus/default.nix
+diff --git a/pkgs/development/python-modules/netbox-contract/default.nix b/pkgs/development/python-modules/netbox-contract/default.nix
+diff --git a/pkgs/development/python-modules/netbox-dns/default.nix b/pkgs/development/python-modules/netbox-dns/default.nix
+diff --git a/pkgs/development/python-modules/netbox-interface-synchronization/default.nix b/pkgs/development/python-modules/netbox-interface-synchronization/default.nix
+diff --git a/pkgs/development/python-modules/netbox-napalm-plugin/default.nix b/pkgs/development/python-modules/netbox-napalm-plugin/default.nix
+diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
+diff --git a/pkgs/development/python-modules/netbox-topology-views/default.nix b/pkgs/development/python-modules/netbox-topology-views/default.nix
+diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
+diff --git a/pkgs/development/python-modules/nocasedict/default.nix b/pkgs/development/python-modules/nocasedict/default.nix
+diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
+diff --git a/pkgs/development/python-modules/ome-zarr/default.nix b/pkgs/development/python-modules/ome-zarr/default.nix
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+diff --git a/pkgs/development/python-modules/optimum-onnx/default.nix b/pkgs/development/python-modules/optimum-onnx/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl-cheader/default.nix b/pkgs/development/python-modules/peakrdl-cheader/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl-ipxact/default.nix b/pkgs/development/python-modules/peakrdl-ipxact/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl-markdown/default.nix b/pkgs/development/python-modules/peakrdl-markdown/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl-regblock/default.nix b/pkgs/development/python-modules/peakrdl-regblock/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl-rust/default.nix b/pkgs/development/python-modules/peakrdl-rust/default.nix
+diff --git a/pkgs/development/python-modules/peakrdl/default.nix b/pkgs/development/python-modules/peakrdl/default.nix
+diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
+diff --git a/pkgs/development/python-modules/py-markdown-table/default.nix b/pkgs/development/python-modules/py-markdown-table/default.nix
+diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
+diff --git a/pkgs/development/python-modules/pyfritzhome/default.nix b/pkgs/development/python-modules/pyfritzhome/default.nix
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+diff --git a/pkgs/development/python-modules/pymongo-search-utils/default.nix b/pkgs/development/python-modules/pymongo-search-utils/default.nix
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
+diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
+diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
+diff --git a/pkgs/development/python-modules/pysmlight/default.nix b/pkgs/development/python-modules/pysmlight/default.nix
+diff --git a/pkgs/development/python-modules/python-overseerr/default.nix b/pkgs/development/python-modules/python-overseerr/default.nix
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+diff --git a/pkgs/development/python-modules/pytorch-tokenizers/default.nix b/pkgs/development/python-modules/pytorch-tokenizers/default.nix
+diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
+diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+diff --git a/pkgs/development/python-modules/qtile/fix-restart.patch b/pkgs/development/python-modules/qtile/fix-restart.patch
+diff --git a/pkgs/development/python-modules/rank-bm25/default.nix b/pkgs/development/python-modules/rank-bm25/default.nix
+diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
+diff --git a/pkgs/development/python-modules/rtfde/default.nix b/pkgs/development/python-modules/rtfde/default.nix
+diff --git a/pkgs/development/python-modules/ruff-api/default.nix b/pkgs/development/python-modules/ruff-api/default.nix
+diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
+diff --git a/pkgs/development/python-modules/speechbrain/default.nix b/pkgs/development/python-modules/speechbrain/default.nix
+diff --git a/pkgs/development/python-modules/ssort/default.nix b/pkgs/development/python-modules/ssort/default.nix
+diff --git a/pkgs/development/python-modules/systemrdl-compiler/default.nix b/pkgs/development/python-modules/systemrdl-compiler/default.nix
+diff --git a/pkgs/development/python-modules/tantivy/default.nix b/pkgs/development/python-modules/tantivy/default.nix
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
+diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
+diff --git a/pkgs/development/python-modules/touying/default.nix b/pkgs/development/python-modules/touying/default.nix
+diff --git a/pkgs/development/python-modules/types-aiobotocore/default.nix b/pkgs/development/python-modules/types-aiobotocore/default.nix
+diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
+diff --git a/pkgs/development/python-modules/uuid-utils/default.nix b/pkgs/development/python-modules/uuid-utils/default.nix
+diff --git a/pkgs/development/python-modules/vl-convert-python/default.nix b/pkgs/development/python-modules/vl-convert-python/default.nix
+diff --git a/pkgs/development/python-modules/volkswagencarnet/default.nix b/pkgs/development/python-modules/volkswagencarnet/default.nix
+diff --git a/pkgs/development/python-modules/vxi11/default.nix b/pkgs/development/python-modules/vxi11/default.nix
+diff --git a/pkgs/development/python-modules/withings-sync/default.nix b/pkgs/development/python-modules/withings-sync/default.nix
+diff --git a/pkgs/development/tools/kustomize/4.nix b/pkgs/development/tools/kustomize/4.nix
+diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+diff --git a/pkgs/development/tools/ocaml/cppo/default.nix b/pkgs/development/tools/ocaml/cppo/default.nix
+diff --git a/pkgs/development/web/playwright/browsers.json b/pkgs/development/web/playwright/browsers.json
+diff --git a/pkgs/development/web/playwright/chromium-headless-shell.nix b/pkgs/development/web/playwright/chromium-headless-shell.nix
+diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+diff --git a/pkgs/development/web/playwright/firefox.nix b/pkgs/development/web/playwright/firefox.nix
+diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
+diff --git a/pkgs/kde/frameworks/kirigami/default.nix b/pkgs/kde/frameworks/kirigami/default.nix
+diff --git a/pkgs/kde/frameworks/kirigami/rb-templates.patch b/pkgs/kde/frameworks/kirigami/rb-templates.patch
+diff --git a/pkgs/kde/plasma/plasma-vault/0001-encfs-path.patch b/pkgs/kde/plasma/plasma-vault/0001-encfs-path.patch
+diff --git a/pkgs/kde/plasma/plasma-vault/0002-cryfs-path.patch b/pkgs/kde/plasma/plasma-vault/0002-cryfs-path.patch
+diff --git a/pkgs/kde/plasma/plasma-vault/0003-fusermount-path.patch b/pkgs/kde/plasma/plasma-vault/0003-fusermount-path.patch
+diff --git a/pkgs/kde/plasma/plasma-vault/0004-gocryptfs-path.patch b/pkgs/kde/plasma/plasma-vault/0004-gocryptfs-path.patch
+diff --git a/pkgs/kde/plasma/plasma-vault/default.nix b/pkgs/kde/plasma/plasma-vault/default.nix
+diff --git a/pkgs/kde/plasma/plasma-vault/hardcode-paths.patch b/pkgs/kde/plasma/plasma-vault/hardcode-paths.patch
+diff --git a/pkgs/kde/plasma/powerdevil/default.nix b/pkgs/kde/plasma/powerdevil/default.nix
+diff --git a/pkgs/kde/plasma/powerdevil/rb-brightness.patch b/pkgs/kde/plasma/powerdevil/rb-brightness.patch
+diff --git a/pkgs/kde/plasma/wacomtablet/default.nix b/pkgs/kde/plasma/wacomtablet/default.nix
+diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/libc.nix b/pkgs/os-specific/bsd/netbsd/pkgs/libc.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/libc.nix b/pkgs/os-specific/bsd/openbsd/pkgs/libc.nix
+diff --git a/pkgs/os-specific/linux/acpi-call/default.nix b/pkgs/os-specific/linux/acpi-call/default.nix
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk b/pkgs/os-specific/linux/minimal-bootstrap/gnugrep/main.mk
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnupatch/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/heirloom/stubs.h b/pkgs/os-specific/linux/minimal-bootstrap/heirloom/stubs.h
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/default.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/gen-sources.sh b/pkgs/os-specific/linux/minimal-bootstrap/mes/gen-sources.sh
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/libc.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/nyacc.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c b/pkgs/os-specific/linux/minimal-bootstrap/mes/setjmp_x86_64.c
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/mes/sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/mes/sources.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/1.1.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch b/pkgs/os-specific/linux/minimal-bootstrap/musl/avoid_pthread_x86_64.patch
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/bootstrappable.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/common.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/mes.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/tinycc/musl.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/default.nix
+diff --git a/pkgs/servers/diod/default.nix b/pkgs/servers/diod/default.nix
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/calendar_export/package.nix b/pkgs/servers/home-assistant/custom-components/calendar_export/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix b/pkgs/servers/home-assistant/custom-components/home_connect_alt/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/sensi/package.nix b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/systemair/package.nix b/pkgs/servers/home-assistant/custom-components/systemair/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
+diff --git a/pkgs/servers/web-apps/pingvin-share/backend.nix b/pkgs/servers/web-apps/pingvin-share/backend.nix
+diff --git a/pkgs/servers/web-apps/pingvin-share/default.nix b/pkgs/servers/web-apps/pingvin-share/default.nix
+diff --git a/pkgs/servers/web-apps/pingvin-share/frontend.nix b/pkgs/servers/web-apps/pingvin-share/frontend.nix
+diff --git a/pkgs/servers/web-apps/szurubooru/default.nix b/pkgs/servers/web-apps/szurubooru/default.nix
+diff --git a/pkgs/servers/web-apps/szurubooru/server.nix b/pkgs/servers/web-apps/szurubooru/server.nix
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+diff --git a/pkgs/tools/misc/html-proofer/default.nix b/pkgs/tools/misc/html-proofer/default.nix
+diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e384c78e97208b1085f0015eb3134bf48489fb49.patch
