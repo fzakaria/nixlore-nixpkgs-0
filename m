@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] megasync: fetch patches from GitHub
-Date: Sat, 13 Dec 2025 14:04:51 +0000
-Message-ID: <469781.merged.1765634691@nixpkgs.nixlore.dev>
-In-Reply-To: <469781@nixpkgs.nixlore.dev>
-References: <469781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.86.1 -> 2.86.2
+Date: Sat, 13 Dec 2025 14:05:23 +0000
+Message-ID: <469765.c3649463920@nixpkgs.nixlore.dev>
+In-Reply-To: <469765@nixpkgs.nixlore.dev>
+References: <469765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469781
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469765#issuecomment-3649463920
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as abb7d3436a991b74518cf058e7bdabcb9617f073.
+I was sure I double-checked this wasn’t already in, but apparently I was wrong. Sorry for the noise.
