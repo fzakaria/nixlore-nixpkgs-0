@@ -1,42 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ovn: 25.09.0 -> 25.09.1
-Date: Sat, 13 Dec 2025 03:26:47 +0000
-Message-ID: <470037.c3648855635@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 03:26:57 +0000
+Message-ID: <470037.c3648855805@nixpkgs.nixlore.dev>
 In-Reply-To: <470037@nixpkgs.nixlore.dev>
 References: <470037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470037#issuecomment-3648855635
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470037#issuecomment-3648855805
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Honestly I don't care that much, I think the risk is low and the patch here will only live for a short time in nixpkgs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470037`
-Commit: `6ea552c4567a8f69e64aa079b3c9a88c48038a13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ovn
-- ovn.dev
-- ovn.lib
-- ovn.man
-- ovn.tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ovn
-- ovn.dev
-- ovn.lib
-- ovn.man
-- ovn.tools
+That said, it seems pretty clear to me the published guidance is to use full SHA diffs, which require full_index=1 on GitHub. https://github.com/NixOS/nixpkgs/tree/master/pkgs#fetching-patches
