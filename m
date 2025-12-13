@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Redlonghead" <Redlonghead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reportlab: 4.4.5 -> 4.4.7
-Date: Sat, 13 Dec 2025 06:47:45 +0000
-Message-ID: <470363.patch.80c0444d140b@nixpkgs.nixlore.dev>
-In-Reply-To: <470363@nixpkgs.nixlore.dev>
-References: <470363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urdf-viz: init at 0.46.1
+Date: Sat, 13 Dec 2025 06:48:11 +0000
+Message-ID: <470290.rc2616134004@nixpkgs.nixlore.dev>
+In-Reply-To: <470290.patch.661472f81c45@nixpkgs.nixlore.dev>
+References: <470290@nixpkgs.nixlore.dev> <470290.patch.661472f81c45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470363/commits/80c0444d140be7b82daed712cec7858e1f024b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470290#discussion_r2616134004
+X-GitHub-Login: Redlonghead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reportlab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ur/urdf-viz/package.nix b/pkgs/by-name/ur/urdf-viz/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  '';
+> +  cargoLock =
+> +    let
+> +      fixupLockFile = path: (builtins.readFile path);
+> +    in
+> +    {
+> +      lockFileContents = fixupLockFile ./Cargo.lock;
+> +    };
 
-diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-index c7a71e56e046..40782b57d4a3 100644
---- a/pkgs/development/python-modules/reportlab/default.nix
-+++ b/pkgs/development/python-modules/reportlab/default.nix
-@@ -17,7 +17,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "reportlab";
--  version = "4.4.5";
-+  version = "4.4.7";
-   pyproject = true;
- 
-   # See https://bitbucket.org/pypy/compatibility/wiki/reportlab%20toolkit
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BFfWQqp233s2sCNTSZBMWNj5xgaockVu0EQ2qvrcFRA=";
-+    hash = "sha256-Qegoevll5ZlnZJM/PnXn82PDtvJSuhcvlCnoFljXsXA=";
-   };
- 
-   postPatch = ''
+I would add the cargo.lock through `cargoPatches` instead but both are in the docs so however you want to maintain it.
