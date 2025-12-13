@@ -1,28 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] zapret: 72.2 -> 72.3
-Date: Sat, 13 Dec 2025 20:03:30 +0000
-Message-ID: <470533.c3649761268@nixpkgs.nixlore.dev>
-In-Reply-To: <470533@nixpkgs.nixlore.dev>
-References: <470533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.7.2 -> 0.8.1
+Date: Sat, 13 Dec 2025 20:05:17 +0000
+Message-ID: <470531.c3649762599@nixpkgs.nixlore.dev>
+In-Reply-To: <470531@nixpkgs.nixlore.dev>
+References: <470531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470533#issuecomment-3649761268
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470531#issuecomment-3649762599
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nishimara wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Nishimara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Nishimara is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 470531 -p apacheHttpdPackages.mod_tile -p apacheHttpdPackages_2_4.mod_tile`
+Commit: [`c7bbd4462d336cef91ab86319acc5dedf0fa36f3`](https://github.com/NixOS/nixpkgs/commit/c7bbd4462d336cef91ab86319acc5dedf0fa36f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7bbd4462d336cef91ab86319acc5dedf0fa36f3..pull/470531/head))
+Merge: [`6b8074fdeff4d38a90f186ef9837790e97396290`](https://github.com/NixOS/nixpkgs/commit/6b8074fdeff4d38a90f186ef9837790e97396290)
+
+Logs: https://github.com/thesn10/nixpkgs-review-gha/actions/runs/20197114621
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apacheHttpdPackages.mod_tile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apacheHttpdPackages.mod_tile
