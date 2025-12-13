@@ -1,55 +1,65 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2: fix paths for structuredAttrs
-Date: Sat, 13 Dec 2025 23:54:55 +0000
-Message-ID: <470566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2: fix paths for structuredAttrs
+Date: Sat, 13 Dec 2025 23:54:56 +0000
+Message-ID: <470566.patch.b9195a7fb6dc@nixpkgs.nixlore.dev>
+In-Reply-To: <470566@nixpkgs.nixlore.dev>
+References: <470566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470566/commits/b9195a7fb6dcadebb999858556c2d9881df42784
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without this, things like zlib are not found.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python/cpython/2.7/default.nix            | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470566
-base-commit: ca5a44d3a4dc44021325f935d3c9f1fb4786cee2
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index e75fb0b193c0..5f735c1dc4ea 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -296,7 +296,7 @@ let
+ 
+   # Python 2.7 needs this
+   crossCompileEnv = lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+-    _PYTHON_HOST_PLATFORM = stdenv.hostPlatform.config;
++    env._PYTHON_HOST_PLATFORM = stdenv.hostPlatform.config;
+   };
+ 
+   # Build the basic Python interpreter without modules that have
+@@ -318,14 +318,15 @@ stdenv.mkDerivation (
+       configureFlags
+       ;
+ 
+-    LDFLAGS = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-lgcc_s";
+-    inherit (mkPaths buildInputs) C_INCLUDE_PATH LIBRARY_PATH;
+-
+-    env.NIX_CFLAGS_COMPILE =
+-      lib.optionalString (stdenv.targetPlatform.system == "x86_64-darwin") "-msse2"
+-      + lib.optionalString stdenv.hostPlatform.isMusl " -DTHREAD_STACK_SIZE=0x100000"
+-      + " -std=gnu17";
+-    DETERMINISTIC_BUILD = 1;
++    env = {
++      LDFLAGS = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-lgcc_s";
++      inherit (mkPaths buildInputs) C_INCLUDE_PATH LIBRARY_PATH;
++      NIX_CFLAGS_COMPILE =
++        lib.optionalString (stdenv.targetPlatform.system == "x86_64-darwin") "-msse2"
++        + lib.optionalString stdenv.hostPlatform.isMusl " -DTHREAD_STACK_SIZE=0x100000"
++        + " -std=gnu17";
++      DETERMINISTIC_BUILD = 1;
++    };
+ 
+     setupHook = python-setup-hook sitePackages;
+ 
+@@ -398,6 +399,8 @@ stdenv.mkDerivation (
+ 
+     doCheck = false; # expensive, and fails
+ 
++    __structuredAttrs = true;
++
+     meta = {
+       homepage = "http://python.org";
+       description = "High-level dynamically-typed programming language";
