@@ -1,46 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-es: 2.10.1 -> 2.10.2
-Date: Sat, 13 Dec 2025 14:11:22 +0000
-Message-ID: <470440.patch.f75c657a3b41@nixpkgs.nixlore.dev>
-In-Reply-To: <470440@nixpkgs.nixlore.dev>
-References: <470440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vintagestory_1.21.5_=E2=86=92_1.21.6?=
+Date: Sat, 13 Dec 2025 14:12:52 +0000
+Message-ID: <470441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470440/commits/f75c657a3b4147698152aca4e1156a21067691df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470441
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protoc-gen-es/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pr/protoc-gen-es/package.nix b/pkgs/by-name/pr/protoc-gen-es/package.nix
-index 7e7a19adfd53..8c9fb09788c6 100644
---- a/pkgs/by-name/pr/protoc-gen-es/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-es/package.nix
-@@ -7,20 +7,20 @@
- 
- buildNpmPackage rec {
-   pname = "protoc-gen-es";
--  version = "2.10.1";
-+  version = "2.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "protobuf-es";
-     tag = "v${version}";
--    hash = "sha256-Eo6+CjFATJhlEc5xGRS/VwC1RuuJ1Ezb2czon9+qSAI=";
-+    hash = "sha256-6YzxDf8NbBWn3sWqdeQLIUiKQa0DIvBWfigV7hKv+p0=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
--  npmDepsHash = "sha256-YCqxK2wdW29Jfx+sBGz9UcuIqCFglt2bpQ5e2xFZKQ0=";
-+  npmDepsHash = "sha256-nS2PFNwZUrHk6onEV2I9O7ZoN/c9bRIQ+D3oXnFd7dU=";
- 
-   npmWorkspace = "packages/protoc-gen-es";
- 
+- Unstable (26.05)
+
+### Package name
+
+vintagestory
+
+### Upstream version
+
+1.21.6
+
+### Nixpkgs version
+
+1.21.5
+
+### Changelog
+
+https://www.vintagestory.at/forums/topic/18759-v1216-story-chapter-2-redux-maintenance-patch-2/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@Artturin @GiggleSquid @niraethm @dtomvan
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/470441
