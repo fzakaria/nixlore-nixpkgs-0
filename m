@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.{langchain,langgraph,langsmith}*: update
-Date: Sat, 13 Dec 2025 11:26:09 +0000
-Message-ID: <469718.c3649235616@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 11:33:51 +0000
+Message-ID: <469718.c3649240326@nixpkgs.nixlore.dev>
 In-Reply-To: <469718@nixpkgs.nixlore.dev>
 References: <469718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718#issuecomment-3649235616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469718#issuecomment-3649240326
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -464,14 +464,7 @@ Commit: `f37ddcd136946da5fbaf0831e32f63394de7d0e4`
 ---
 ### `x86_64-darwin`
 
-  :x: 4 packages failed to build:
-
-- python312Packages.chatlas
-- python312Packages.chatlas.dist
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-
-  :white_check_mark: 180 packages built:
+  :white_check_mark: 184 packages built:
 
 - gpt-cli
 - gpt-cli.dist
@@ -481,6 +474,8 @@ Commit: `f37ddcd136946da5fbaf0831e32f63394de7d0e4`
 - mlflow-server.dist
 - pentestgpt
 - pentestgpt.dist
+- python312Packages.chatlas
+- python312Packages.chatlas.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
 - python312Packages.google-genai
@@ -567,6 +562,8 @@ Commit: `f37ddcd136946da5fbaf0831e32f63394de7d0e4`
 - python312Packages.shiny.dist
 - python312Packages.uuid-utils
 - python312Packages.uuid-utils.dist
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
 - python313Packages.google-genai
@@ -657,14 +654,7 @@ Commit: `f37ddcd136946da5fbaf0831e32f63394de7d0e4`
 ---
 ### `aarch64-darwin`
 
-  :x: 4 packages failed to build:
-
-- python312Packages.chatlas
-- python312Packages.chatlas.dist
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-
-  :white_check_mark: 184 packages built:
+  :white_check_mark: 188 packages built:
 
 - gpt-cli
 - gpt-cli.dist
@@ -674,6 +664,8 @@ Commit: `f37ddcd136946da5fbaf0831e32f63394de7d0e4`
 - mlflow-server.dist
 - pentestgpt
 - pentestgpt.dist
+- python312Packages.chatlas
+- python312Packages.chatlas.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
 - python312Packages.google-genai
@@ -762,6 +754,8 @@ Commit: `f37ddcd136946da5fbaf0831e32f63394de7d0e4`
 - python312Packages.shiny.dist
 - python312Packages.uuid-utils
 - python312Packages.uuid-utils.dist
+- python313Packages.chatlas
+- python313Packages.chatlas.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
 - python313Packages.google-genai
@@ -875,126 +869,30 @@ tests/components/google_generative_ai_conversation/test_diagnostics.py::test_dia
 Re-run pytest with --snapshot-update to delete unused snapshots.
 =========================== short test summary info ============================
 FAILED tests/components/google_generative_ai_conversation/test_conversation.py::test_function_call - AssertionError: assert {&#x27;code_execut...l&#x27;: None, ...} == {&#x27;code_execut...l&#x27;...
-================== 1 failed, 104 passed, 1 warning in 13.22s ===================</pre>
+================== 1 failed, 104 passed, 1 warning in 18.22s ===================</pre>
 
 ---
 
 Error logs: `aarch64-linux`
 
 home-assistant-component-tests.google_generative_ai_conversation
-<pre>2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.tts:entity_platform.py:436 Setting up google_generative_ai_conversation.tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1076 Registered new tts.google_generative_ai_conversation entity: tts.google_ai_tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.ai_task:entity_platform.py:436 Setting up google_generative_ai_conversation.ai_task
+<pre>2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up intent
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up conversation
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up google_generative_ai_conversation
+2024-05-24 12:00:00.000 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded ai_task from homeassistant.components.ai_task
 2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.conversation:entity_platform.py:436 Setting up google_generative_ai_conversation.conversation
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1076 Registered new conversation.google_generative_ai_conversation entity: conversation.google_ai_conversation
+2024-05-24 12:00:00.000 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded stt from homeassistant.components.stt
+2024-05-24 12:00:00.000 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded tts from homeassistant.components.tts
+2024-05-24 12:00:00.000 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded media_source from homeassistant.components.media_source
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up stt
 2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.stt:entity_platform.py:436 Setting up google_generative_ai_conversation.stt
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.tts:entity_platform.py:436 Setting up google_generative_ai_conversation.tts
-=============================== warnings summary ===============================
-tests/components/google_generative_ai_conversation/test_diagnostics.py::test_diagnostics
-  /nix/store/prbg8fn00767dp55fipgwj34siwrhn17-python3.13-google-genai-1.54.0/lib/python3.13/site-packages/google/genai/_api_client.py:744: DeprecationWarning: Inheritance class AiohttpClientSession from ClientSession is discouraged
-    class AiohttpClientSession(aiohttp.ClientSession):  # type: ignore[misc]
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-6 snapshots passed. 1 snapshot unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/google_generative_ai_conversation/test_conversation.py::test_function_call - AssertionError: assert {&#x27;code_execut...l&#x27;: None, ...} == {&#x27;code_execut...l&#x27;...
-================== 1 failed, 104 passed, 1 warning in 28.12s ===================</pre>
-
----
-
-Error logs: `x86_64-darwin`
-
-python312Packages.chatlas
-<pre>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/v0jyvq72m6riqxxls14pfjm7mx7agyqb-python3.12-matplotlib-3.10.5/lib/python3.12/site-packages/matplotlib/backend_bases.py:2656: in create_with_canvas
-    return cls(canvas_class(figure), num)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = FigureManager object 0x113376550 wrapping NSWindow 0x7f88f4b65430
-canvas = FigureCanvas object 0x113375550 wrapping NSView 0x7f88f4f53fd0, num = 1
-
-    def __init__(self, canvas, num):
-        self._shown = False
-        _macosx.FigureManager.__init__(self, canvas)
-        icon_path = str(cbook._get_data_path(&#x27;images/matplotlib.pdf&#x27;))
-&gt;       _macosx.FigureManager.set_icon(icon_path)
-E       RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-
-/nix/store/v0jyvq72m6riqxxls14pfjm7mx7agyqb-python3.12-matplotlib-3.10.5/lib/python3.12/site-packages/matplotlib/backends/backend_macosx.py:155: RuntimeError
-=========================== short test summary info ============================
-FAILED tests/test_content_image.py::test_can_create_image_from_plot - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt t...
-=========== 1 failed, 88 passed, 14 skipped, 75 deselected in 8.53s ============</pre>
-
-python313Packages.chatlas
-<pre>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/cmj0rycpx8327bc7gmbgnzgq3y5wqyqy-python3.13-matplotlib-3.10.5/lib/python3.13/site-packages/matplotlib/backend_bases.py:2656: in create_with_canvas
-    return cls(canvas_class(figure), num)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = FigureManager object 0x116133690 wrapping NSWindow 0x7f9b4dd16e30
-canvas = FigureCanvas object 0x116132750 wrapping NSView 0x7f9b4e659250, num = 1
-
-    def __init__(self, canvas, num):
-        self._shown = False
-        _macosx.FigureManager.__init__(self, canvas)
-        icon_path = str(cbook._get_data_path(&#x27;images/matplotlib.pdf&#x27;))
-&gt;       _macosx.FigureManager.set_icon(icon_path)
-E       RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-
-/nix/store/cmj0rycpx8327bc7gmbgnzgq3y5wqyqy-python3.13-matplotlib-3.10.5/lib/python3.13/site-packages/matplotlib/backends/backend_macosx.py:155: RuntimeError
-=========================== short test summary info ============================
-FAILED tests/test_content_image.py::test_can_create_image_from_plot - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt t...
-=========== 1 failed, 88 passed, 14 skipped, 75 deselected in 4.26s ============</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.chatlas
-<pre>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/sr7fnm4xp5fr856yh7i2jifxah42aaps-python3.12-matplotlib-3.10.5/lib/python3.12/site-packages/matplotlib/backend_bases.py:2656: in create_with_canvas
-    return cls(canvas_class(figure), num)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = FigureManager object 0x10bfeb5d0 wrapping NSWindow 0x1179e0080
-canvas = FigureCanvas object 0x10bfea750 wrapping NSView 0x1233f3560, num = 1
-
-    def __init__(self, canvas, num):
-        self._shown = False
-        _macosx.FigureManager.__init__(self, canvas)
-        icon_path = str(cbook._get_data_path(&#x27;images/matplotlib.pdf&#x27;))
-&gt;       _macosx.FigureManager.set_icon(icon_path)
-E       RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-
-/nix/store/sr7fnm4xp5fr856yh7i2jifxah42aaps-python3.12-matplotlib-3.10.5/lib/python3.12/site-packages/matplotlib/backends/backend_macosx.py:155: RuntimeError
-=========================== short test summary info ============================
-FAILED tests/test_content_image.py::test_can_create_image_from_plot - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt t...
-=========== 1 failed, 88 passed, 14 skipped, 75 deselected in 3.62s ============</pre>
-
-python313Packages.chatlas
-<pre>           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/6gkgklj8bddkkfxd4vlq0qqmb29xxq2j-python3.13-matplotlib-3.10.5/lib/python3.13/site-packages/matplotlib/backend_bases.py:2656: in create_with_canvas
-    return cls(canvas_class(figure), num)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-
-self = FigureManager object 0x10841c990 wrapping NSWindow 0x11daeace0
-canvas = FigureCanvas object 0x108417990 wrapping NSView 0x10d449330, num = 1
-
-    def __init__(self, canvas, num):
-        self._shown = False
-        _macosx.FigureManager.__init__(self, canvas)
-        icon_path = str(cbook._get_data_path(&#x27;images/matplotlib.pdf&#x27;))
-&gt;       _macosx.FigureManager.set_icon(icon_path)
-E       RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[1]
-
-/nix/store/6gkgklj8bddkkfxd4vlq0qqmb29xxq2j-python3.13-matplotlib-3.10.5/lib/python3.13/site-packages/matplotlib/backends/backend_macosx.py:155: RuntimeError
-=========================== short test summary info ============================
-FAILED tests/test_content_image.py::test_can_create_image_from_plot - RuntimeError: *** -[__NSPlaceholderArray initWithObjects:count:]: attempt t...
-=========== 1 failed, 88 passed, 14 skipped, 75 deselected in 4.83s ============</pre>
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1076 Registered new stt.google_generative_ai_conversation entity: stt.google_ai_stt
+2024-05-24 12:00:00.000 INFO     SyncWorker_0 homeassistant.loader:loader.py:784 Loaded ffmpeg from homeassistant.components.ffmpeg
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up media_source
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up ai_task
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.ai_task:entity_platform.py:436 Setting up google_generative_ai_conversation.ai_task
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1076 Registered new ai_task.google_generative_ai_conversation entity: ai_task.google_ai_task
+2024-05-24 12:00:00.000 INFO     MainThread homeassistant.setup:setup.py:393 Setting up ffmpeg
+2024-05-24 12:00:00.000 INFO     MainThread asyncio:base_events.py:1806 execute program &#x27;/nix/store/q40in20262wsqighghxvrwyyp6553r9h-ffmpeg-headless-8.0-bin/bin/ffmpeg&#x27;: &lt;_UnixSubprocessTransport pid=361 running stdin=&lt;_UnixWritePipeTransport fd=26 idle bufsize=0&gt; stdout=&lt;_UnixReadPipeTransport fd=27 polling&gt;&gt;
+2024-05-24 12:00:00.000 INFO     MainThread asyncio:unix_events.py:570 &lt;_UnixReadPipeTransport fd=27 polling&gt; was closed by </pre>
