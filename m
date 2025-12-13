@@ -1,119 +1,136 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: Document utility functions used in existing tests
-Date: Sat, 13 Dec 2025 16:37:33 +0000
-Message-ID: <470481.patch.2228e7837e8d@nixpkgs.nixlore.dev>
-In-Reply-To: <470481@nixpkgs.nixlore.dev>
-References: <470481@nixpkgs.nixlore.dev>
+Subject: translateLocally: binary does not access language packages
+Date: Sat, 13 Dec 2025 16:39:18 +0000
+Message-ID: <470482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470481/commits/2228e7837e8df94645fd859bb51a1a7d95a82a0a
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470482
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jacek Galowicz <jacek@galowicz.de>
----
- .../src/test_driver/machine/__init__.py       | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
+### Nixpkgs version
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 31ea0d1364ae..2440fed2242e 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -292,12 +292,18 @@ class Machine:
-         return self.booted and self.connected
- 
-     def log(self, msg: str) -> None:
-+        """
-+        Log a message to console.
-+        """
-         self.logger.log(msg, {"machine": self.name})
- 
-     def log_serial(self, msg: str) -> None:
-         self.logger.log_serial(msg, self.name)
- 
-     def nested(self, msg: str, attrs: dict[str, str] = {}) -> _GeneratorContextManager:
-+        """
-+        Get nested logger, optionally with extra attributes.
-+        """
-         my_attrs = {"machine": self.name}
-         my_attrs.update(attrs)
-         return self.logger.nested(msg, my_attrs)
-@@ -357,6 +363,9 @@ class Machine:
-             retry(check_active, timeout)
- 
-     def get_unit_info(self, unit: str, user: str | None = None) -> dict[str, str]:
-+        """
-+        Get a dictionary of systemd unit properties, as obtained via `systemctl show`.
-+        """
-         status, lines = self.systemctl(f'--no-pager show "{unit}"', user)
-         if status != 0:
-             raise RequestedAssertionFailed(
-@@ -384,6 +393,9 @@ class Machine:
-         property: str,
-         user: str | None = None,
-     ) -> str:
-+        """
-+        Get the string value of a single systemd unit property
-+        """
-         status, lines = self.systemctl(
-             f'--no-pager show "{unit}" --property="{property}"',
-             user,
-@@ -431,6 +443,9 @@ class Machine:
-         return self.execute(f"systemctl {q}")
- 
-     def require_unit_state(self, unit: str, require_state: str = "active") -> None:
-+        """
-+        Assert that the current state of a unit has a specific value. The default state is "active".
-+        """
-         with self.nested(
-             f"checking if unit '{unit}' has reached state '{require_state}'"
-         ):
-@@ -648,6 +663,10 @@ class Machine:
-             return output
- 
-     def wait_for_shutdown(self) -> None:
-+        """
-+        Wait for the VM to power off. This does *not* initiate a shutdown;
-+        that's usually done via `shutdown()`.
-+        """
-         if not self.booted:
-             return
- 
-@@ -687,6 +706,9 @@ class Machine:
-                 raise TimeoutError
- 
-     def get_tty_text(self, tty: str) -> str:
-+        """
-+        Get the output printed to a given TTY.
-+        """
-         status, output = self.execute(
-             f"fold -w$(stty -F /dev/tty{tty} size | awk '{{print $2}}') /dev/vcs{tty}"
-         )
-@@ -785,15 +807,25 @@ class Machine:
-             retry(port_is_closed, timeout)
- 
-     def start_job(self, jobname: str, user: str | None = None) -> tuple[int, str]:
-+        """
-+        Start systemd service.
-+        """
-         return self.systemctl(f"start {jobname}", user)
- 
-     def stop_job(self, jobname: str, user: str | None = None) -> tuple[int, str]:
-+        """
-+        Stop systemd service.
-+        """
-         return self.systemctl(f"stop {jobname}", user)
- 
-     def wait_for_job(self, jobname: str) -> None:
-         self.wait_for_unit(jobname)
- 
-     def connect(self) -> None:
-+        """
-+        Wait for a connection to the guest root shell
-+        """
-+
-         def shell_ready(timeout_secs: int) -> bool:
-             """We sent some data from the backdoor service running on the guest
-             to indicate that the backdoor shell is ready.
+- Stable (25.11)
+
+### Describe the bug
+
+Besides the binary package `translateLocally` several language packs are available, e.g.: `translatelocally-models.fr-en-tiny`. The packages install without problem:
+
+```nix
+  environment.systemPackages = with pkgs; [
+    translatelocally # Translate locally
+    translatelocally-models.en-de-base
+    translatelocally-models.de-en-base
+    translatelocally-models.et-en-tiny
+    translatelocally-models.en-et-tiny
+    translatelocally-models.fr-en-tiny
+    translatelocally-models.en-fr-tiny
+  ];
+```
+
+Unfortunately, when you launch the application `translateLocally` it does does not find the languages.
+
+### Steps to reproduce
+
+ When you launch the application `translateLocally` it does does not find the languages.
+
+### Expected behaviour
+
+It finds the installed languages.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Workaround `configuration.nix`:
+
+```nix
+{ config, pkgs,  ... }:
+
+let
+  # Collect all modells in one dir in store.
+  translatelocallyModels = pkgs.symlinkJoin {
+    name = "translatelocally-models";
+    paths = with pkgs.translatelocally-models; [
+      en-de-base
+      de-en-base
+      et-en-tiny
+      en-et-tiny
+      fr-en-tiny
+      en-fr-tiny
+    ];
+  };
+in
+{
+  environment.systemPackages = with pkgs; [
+    translatelocally # Translate locally
+    translatelocally-models.en-de-base
+    translatelocally-models.de-en-base
+    translatelocally-models.et-en-tiny
+    translatelocally-models.en-et-tiny
+    translatelocally-models.fr-en-tiny
+    translatelocally-models.en-fr-tiny
+  ];
+
+  # Append the models directory to `XDG_DATA_DIRS`.
+  environment.sessionVariables = {
+    XDG_DATA_DIRS = [
+      "${translatelocallyModels}/share"
+    ];
+  };
+}
+```
+
+It seems one must reinstall the boot loader. I do it with:
+
+     sudo nixos-rebuild --install-bootloader --flake .
+
+
+
+### System metadata
+
+```sh
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.61, NixOS, 25.11 (Xantusia), 25.11.20251209.09eb77e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/wdqrnd6fkxdsf4xn2kkfa8f42shfw0i3-source`
+```
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/470482
