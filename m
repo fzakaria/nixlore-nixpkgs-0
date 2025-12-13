@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aalib: fix build with structuredAttrs
-Date: Sat, 13 Dec 2025 12:40:56 +0000
-Message-ID: <470423.closed.1765629656@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 12:40:58 +0000
+Message-ID: <470423.reopened.1765629658@nixpkgs.nixlore.dev>
 In-Reply-To: <470423@nixpkgs.nixlore.dev>
 References: <470423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
