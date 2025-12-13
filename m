@@ -1,53 +1,56 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "qxrein" <manavrj.07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helium: init at 0.7.3.1
-Date: Sat, 13 Dec 2025 08:58:19 +0000
-Message-ID: <470387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helix: init at 0.7.3.1
+Date: Sat, 13 Dec 2025 08:58:20 +0000
+Message-ID: <470387.patch.02e6106046f5@nixpkgs.nixlore.dev>
+In-Reply-To: <470387@nixpkgs.nixlore.dev>
+References: <470387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470387/commits/02e6106046f561041448f49322b7baadcf0878b1
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../networking/browsers/default.nix           | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470387
-base-commit: 8b7992dc36bf0184d2164685b909efdb02ef46f4
+diff --git a/pkgs/applications/networking/browsers/default.nix b/pkgs/applications/networking/browsers/default.nix
+new file mode 100644
+index 000000000000..29091dec4435
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchurl,
++  appimageTools,
++}:
++let
++  pname = "helium";
++  version = "0.7.3.1";
++  src = fetchurl {
++    url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64.AppImage";
++    sha256 = "sha256-rYxAOGgjEP7/LZS3z3C3XodsV+TkDl3p3VbdSozHFfY=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in appimageTools.wrapType2 {
++  inherit pname version src;
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/helium.desktop $out/share/applications/helium.desktop
++    install -m 444 -D ${appimageContents}/helium.png $out/share/pixmaps/helium.png
++    substituteInPlace $out/share/applications/helium.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++  meta = with lib; {
++    description = "Privacy-focused Chromium-based browser with ad-blocking by default";
++    homepage = "https://helium.computer/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ qxrein ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "helium";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}
