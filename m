@@ -1,45 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/dovecot: remove option for unit name introspection
-Date: Sat, 13 Dec 2025 15:31:16 +0000
-Message-ID: <470461.patch.065b90ec5d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/dovecot: remove dovecot2 alias
+Date: Sat, 13 Dec 2025 15:31:17 +0000
+Message-ID: <470461.patch.e323a8264448@nixpkgs.nixlore.dev>
 In-Reply-To: <470461@nixpkgs.nixlore.dev>
 References: <470461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470461/commits/065b90ec5d70a6a4e9d198a238ec9f743f6f8d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470461/commits/e323a8264448bc1b21ed5b0f321e9a695602d207
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was required for downstream projects during the 25.11 development
-period and can now safely be retired.
+This was here to ease the migration and can be retired for 26.05.
 ---
- nixos/modules/services/mail/dovecot.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ nixos/modules/services/mail/dovecot.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index 80397c9fd23c..fd6972283884 100644
+index fd6972283884..94e92d233786 100644
 --- a/nixos/modules/services/mail/dovecot.nix
 +++ b/nixos/modules/services/mail/dovecot.nix
-@@ -295,20 +295,6 @@ in
+@@ -691,7 +691,6 @@ in
+     environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
  
-     enableLmtp = mkEnableOption "starting the LMTP listener (when Dovecot is enabled)";
- 
--    hasNewUnitName = mkOption {
--      type = types.bool;
--      default = true;
--      readOnly = true;
--      internal = true;
--      description = ''
--        Inspectable option to confirm that the dovecot module uses the new
--        `dovecot.service` name, instead of `dovecot2.service`.
--
--        This is a helper added for the nixos-mailserver project and can be
--        removed after branching off nixos-25.11.
--      '';
--    };
--
-     protocols = mkOption {
-       type = types.listOf types.str;
-       default = [ ];
+     systemd.services.dovecot = {
+-      aliases = [ "dovecot2.service" ];
+       description = "Dovecot IMAP/POP3 server";
+       documentation = [
+         "man:dovecot(1)"
