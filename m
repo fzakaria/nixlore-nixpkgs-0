@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfaketime: fix build with structuredAttrs
-Date: Sat, 13 Dec 2025 09:31:44 +0000
-Message-ID: <470395.r3574289583@nixpkgs.nixlore.dev>
-In-Reply-To: <470395@nixpkgs.nixlore.dev>
-References: <470395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: update patch to fix darwin build
+Date: Sat, 13 Dec 2025 09:31:51 +0000
+Message-ID: <470285.merged.1765618311@nixpkgs.nixlore.dev>
+In-Reply-To: <470285@nixpkgs.nixlore.dev>
+References: <470285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470395#pullrequestreview-3574289583
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470285
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 52242c672f4c3e788eb218162155b6fe7ece4cc6.
