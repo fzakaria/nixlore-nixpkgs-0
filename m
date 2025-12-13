@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arthurrump" <arthurrump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: december 2025 updates
-Date: Sat, 13 Dec 2025 18:26:38 +0000
-Message-ID: <469483.c3649688928@nixpkgs.nixlore.dev>
-In-Reply-To: <469483@nixpkgs.nixlore.dev>
-References: <469483@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardware.opentabletdriver: Stuck on "Connecting to OpenTabletDriver Daemon" after upgrade to 25.11
+Date: Sat, 13 Dec 2025 18:36:59 +0000
+Message-ID: <469340.c3649695490@nixpkgs.nixlore.dev>
+In-Reply-To: <469340@nixpkgs.nixlore.dev>
+References: <469340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469483#issuecomment-3649688928
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469340#issuecomment-3649695490
+X-GitHub-Login: arthurrump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+The pipe that is left behind (probably due to https://github.com/OpenTabletDriver/OpenTabletDriver/issues/3804) is owned by `gdm-greeter`:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-469483-to-release-25.11 origin/release-25.11
-cd .worktree/backport-469483-to-release-25.11
-git switch --create backport-469483-to-release-25.11
-git cherry-pick -x 4209b59ab1516b82e62f8348118adbd6a999ad7e 723a7b8c5ec99cb2275aadf2fd83f65d2c6dd6ec d5020fb2463f7ba2e7cdf7cebb298bdf564a9ac5
+```
+> l /tmp
+...
+srwxr-xr-x  1 gdm-greeter gdm      0 13 dec 17:04 CoreFxPipe_OpenTabletDriver.Daemon
+```
+
+I don't know if the service is supposed to be started for GDM, especially since the normal user service seems to want to start before the GDM-owned service is stopped:
+
+```
+> journalctl -b 0 | grep 'tablet driver\|otd-daemon'
+dec 13 17:04:53 blipa systemd[2331]: Started Open source, cross-platform, user-mode tablet driver.
+dec 13 17:04:55 blipa otd-daemon[2507]: [Detect:Info]        Searching for tablets...
+dec 13 17:04:55 blipa otd-daemon[2507]: [Detect:Debug]        Searching for tablet 'Acepen AP1060'
+...
+dec 13 17:04:55 blipa otd-daemon[2507]: [Detect:Debug]        Searching for tablet 'XP-Pen Star G960S'
+dec 13 17:04:55 blipa otd-daemon[2507]: [Detect:Info]        No tablets were detected.
+dec 13 17:06:41 blipa systemd[3297]: Started Open source, cross-platform, user-mode tablet driver.
+dec 13 17:06:41 blipa otd-daemon[3431]: OpenTabletDriver Daemon is already running.
+dec 13 17:06:51 blipa systemd[2331]: Stopping Open source, cross-platform, user-mode tablet driver...
+dec 13 17:06:51 blipa systemd[2331]: Stopped Open source, cross-platform, user-mode tablet driver.
 ```
