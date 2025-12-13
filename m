@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Saiv46" <Saiv46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/treefmt: remove K3s test exclusion from yamlfmt
-Date: Sat, 13 Dec 2025 12:24:10 +0000
-Message-ID: <470279.reopened.1765628650@nixpkgs.nixlore.dev>
-In-Reply-To: <470279@nixpkgs.nixlore.dev>
-References: <470279@nixpkgs.nixlore.dev>
+Subject: Re: megasync: fails to build
+Date: Sat, 13 Dec 2025 12:28:22 +0000
+Message-ID: <470381.c3649348866@nixpkgs.nixlore.dev>
+In-Reply-To: <470381@nixpkgs.nixlore.dev>
+References: <470381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470279
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470381#issuecomment-3649348866
+X-GitHub-Login: Saiv46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I've been wondering if this problem was from being on deprecated `25.05` branch, but nope - it was whole AUR that is unavailable to nix builder. Fur-malware strikes again!
