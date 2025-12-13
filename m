@@ -1,55 +1,132 @@
-From: "prauscher" <prauscher@users.noreply.github.com>
+From: "Patrick Rauscher" <prauscher@prauscher.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wmbusmeters: init at 3.0.0
-Date: Sat, 13 Dec 2025 11:36:51 +0000
-Message-ID: <470414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wmbusmeters: init at 3.0.0
+Date: Sat, 13 Dec 2025 11:36:52 +0000
+Message-ID: <470414.patch.abe288b72130@nixpkgs.nixlore.dev>
+In-Reply-To: <470414@nixpkgs.nixlore.dev>
+References: <470414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470414/commits/abe288b72130a5448b79b17180ff7b3e7f3dd067
 X-GitHub-Login: prauscher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `wmbusmeters` (v3.0.0) which is used to translate wireless M-bus messages read from the air using various drivers and send them to an external programm, e.g. mosquitto-pub. Their website can be found at https://wmbusmeters.org/ and the code is hosted at https://github.com/wmbusmeters/wmbusmeters .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wm/wmbusmeters/package.nix | 107 ++++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
+ create mode 100644 pkgs/by-name/wm/wmbusmeters/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470414
-base-commit: 618246dfb304470e70f75e97be729123665de4e0
+diff --git a/pkgs/by-name/wm/wmbusmeters/package.nix b/pkgs/by-name/wm/wmbusmeters/package.nix
+new file mode 100644
+index 000000000000..4c1f6f9da580
+--- /dev/null
++++ b/pkgs/by-name/wm/wmbusmeters/package.nix
+@@ -0,0 +1,107 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rtl-sdr,
++  rtl_wmbus,
++  rtl_433,
++  libxml2,
++  pkg-config,
++  netcat,
++  jq,
++  unixtools,
++  versionCheckHook,
++  nix-update-script,
++  installShellFiles,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  pname = "wmbusmeters";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "wmbusmeters";
++    repo = "wmbusmeters";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-kguAEWFRzdjsqgiXC7wrAkkR8qvE2ksOOhT7VrDzqc4=";
++
++    # need to fetch revision from git
++    leaveDotGit = true;
++    postFetch = ''
++      # avoid having the whole .git-folder
++      substituteInPlace $out/Makefile --replace-fail "COMMIT_HASH?=\$(shell \$(SUPRE) git log --pretty=format:'%H' -n 1 \$(SUPOST))" "COMMIT_HASH:=$(git -C $out log --pretty=format:'%H' -n 1)"
++
++      rm -rf $out/.git
++    '';
++  };
++
++  buildInputs = [
++    rtl-sdr
++    rtl_wmbus
++    rtl_433
++    libxml2
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++    libxml2.dev # for xml2-config
++  ];
++
++  nativeCheckInputs = [
++    netcat
++    jq
++    unixtools.xxd
++  ];
++
++  # avoid reading the version from git to avoid fetching all tags
++  makeFlags = [
++    "TAG=${finalAttrs.version}"
++    "BRANCH="
++    "CHANGES="
++  ];
++
++  postPatch = ''
++    # avoid building of xmq and skip these tests
++    substituteInPlace Makefile --replace-fail "test: build/xmq" "test:"
++
++    patchShebangs \
++      scripts/{generate_authors,generate_short_manual}.sh \
++      test.sh tests/*.sh
++  '';
++
++  # avoid install.sh
++  installPhase = ''
++    mkdir -p $out/bin
++    cp build/wmbusmeters $out/bin
++    cp build/wmbusmetersd $out/bin
++
++    # wmbusmeters will look in its own directory for these executables
++    ln -s ${rtl-sdr}/bin/rtl_sdr $out/bin
++    ln -s ${rtl_wmbus}/bin/rtl_wmbus $out/bin
++    ln -s ${rtl_433}/bin/rtl_433 $out/bin
++
++    installManPage wmbusmeters.1
++  '';
++
++  doCheck = true;
++  checkTarget = "test";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Read the wired or wireless mbus protocol to acquire utility meter readings";
++    downloadPage = "https://github.com/wmbusmeters/wmbusmeters";
++    homepage = "https://wmbusmeters.org/";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "wmbusmeters";
++    maintainers = with lib.maintainers; [ prauscher ];
++    platforms = with lib.platforms; linux;
++  };
++})
