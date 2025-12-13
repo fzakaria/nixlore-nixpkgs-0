@@ -1,31 +1,15 @@
-From: "Shivashis Padhi" <shivashispadhi@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Change NixOS version 25.05 -> 25.11, to match the command afterwards
-Date: Sat, 13 Dec 2025 14:16:49 +0000
-Message-ID: <470443.patch.60e32e2021a6@nixpkgs.nixlore.dev>
-In-Reply-To: <470443@nixpkgs.nixlore.dev>
-References: <470443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-pinyin-moegirl: 20251109 -> 20251210
+Date: Sat, 13 Dec 2025 14:17:27 +0000
+Message-ID: <470383.merged.1765635447@nixpkgs.nixlore.dev>
+In-Reply-To: <470383@nixpkgs.nixlore.dev>
+References: <470383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470443/commits/60e32e2021a68b86de9416a0b4e78615226d002c
-X-GitHub-Login: plant99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470383
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/installation/upgrading.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/doc/manual/installation/upgrading.chapter.md b/nixos/doc/manual/installation/upgrading.chapter.md
-index 9bb391f0d26e..52bfd8ecd886 100644
---- a/nixos/doc/manual/installation/upgrading.chapter.md
-+++ b/nixos/doc/manual/installation/upgrading.chapter.md
-@@ -56,7 +56,7 @@ To switch to a different NixOS channel, do
- ```
- 
- (Be sure to include the `nixos` parameter at the end.) For instance, to
--use the NixOS 25.05 stable channel:
-+use the NixOS 25.11 stable channel:
- 
- ```ShellSession
- # nix-channel --add https://channels.nixos.org/nixos-25.11 nixos
+Merged into master as a8a2eded2f81dd95dee56ffb6d11c7c5927271f0.
