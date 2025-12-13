@@ -1,12 +1,12 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serial-studio: 3.0.6 -> 3.1.10-unstable-2025-12-12
-Date: Sat, 13 Dec 2025 01:54:48 +0000
-Message-ID: <446514.c3648733589@nixpkgs.nixlore.dev>
-In-Reply-To: <446514@nixpkgs.nixlore.dev>
-References: <446514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: 3.7.3-unstable-2025-01-22 -> 3.7.5
+Date: Sat, 13 Dec 2025 02:03:21 +0000
+Message-ID: <446257.c3648740854@nixpkgs.nixlore.dev>
+In-Reply-To: <446257@nixpkgs.nixlore.dev>
+References: <446257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446514#issuecomment-3648733589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446257#issuecomment-3648740854
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,33 +17,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 446514`
-Commit: `17de5ae9991696bf6c12eb072b36bc2897b5f8b7`
+Command: `nixpkgs-review pr 446257`
+Commit: `a93b59337726b47d416e604529cee6bf2269a56d`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- serial-studio
+- sipp
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- serial-studio
+- sipp
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- serial-studio
+- sipp
 
 ---
 ### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- serial-studio
+- sipp
