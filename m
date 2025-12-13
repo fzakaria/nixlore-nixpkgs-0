@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgroonga: 4.0.4 -> 4.0.5
-Date: Sat, 13 Dec 2025 21:21:10 +0000
-Message-ID: <470547.patch.2e2939ae6c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <470547@nixpkgs.nixlore.dev>
-References: <470547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {workflows/lint,ci/github-script}: lint commit messages
+Date: Sat, 13 Dec 2025 21:24:52 +0000
+Message-ID: <470523.rc2616537841@nixpkgs.nixlore.dev>
+In-Reply-To: <470523.rc2616531628@nixpkgs.nixlore.dev>
+References: <470523@nixpkgs.nixlore.dev> <470523.rc2616531628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470547/commits/2e2939ae6c0d0720b1b4c258cf6be2cad9e6c411
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470523#discussion_r2616537841
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+> @@ -0,0 +1,92 @@
+> [...]
+> +  if (failures.size !== 0) {
+> +    core.error(
+> +      'Please review the guidelines at ' +
+> +        'https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions, ' +
+> +        'as well as the applicable area-specific guidelines linked there.',
+> +    )
+> +    core.setFailed(
+> +      'Committers: merging is discouraged, but would not break the base branch.',
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index d82800e576aa..1c5831aaac3e 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -11,13 +11,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgroonga";
--  version = "4.0.4";
-+  version = "4.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "pgroonga";
-     repo = "pgroonga";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-SXQH+L7FKhu+2+9QyQTNi+3nFYtkE7WXv2A5LdvjG2w=";
-+    hash = "sha256-PwUnjwqnmoWQ9kKZuKsAVzVBRyKvT+aexrm5eeRiRIQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+I'm not opposed to this, but if we do so, for consistency we should also change nixpkgs-vet (from whom I stole this wording) accordingly (e.g. https://github.com/NixOS/nixpkgs-vet/blob/186a3bdd52a2693ae246937e065dca4fa950ab2e/tests/move-to-non-by-name/expected#L13).
