@@ -1,60 +1,31 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_tpnote_1.25.16_=E2=86=92_1.25.17?=
-Date: Sat, 13 Dec 2025 16:50:15 +0000
-Message-ID: <470485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
+Date: Sat, 13 Dec 2025 16:50:53 +0000
+Message-ID: <470251.rc2616409508@nixpkgs.nixlore.dev>
+In-Reply-To: <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
+References: <470251@nixpkgs.nixlore.dev> <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470485
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2616409508
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -125,6 +130,42 @@ def latest_commit(self) -> tuple[str, datetime]:
+> [...]
+> +    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
+> +    def get_latest_tag(self) -> str | None:
+> +        try:
+> +            cmd = [
+> +                "git", "ls-remote", "--tags", "--refs",
+> +                "--sort=-version:refname",
+> +                self.uri
+> +            ]
 
-- Stable (25.11)
+Q: Will this list _all_ tags on the remote, or all tags that are _ancestors_ of `self`?
 
-### Package name
+Ideally, we want to ignore unrelated tags on other branches, e.g. releases on long-term maintenance branches.
 
-tpnote
-
-### Upstream version
-
-1.25.17
-
-### Nixpkgs version
-
-1.25.16
-
-### Changelog
-
-https://github.com/getreu/tp-note/releases/tag/v1.25.17
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/470485
+We only care about tags that are in the specified commit's actual history.
