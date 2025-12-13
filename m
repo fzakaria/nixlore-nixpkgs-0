@@ -1,55 +1,95 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.printers: patch hardcoded binary paths
-Date: Sat, 13 Dec 2025 16:17:17 +0000
-Message-ID: <470476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.printers: patch hardcoded binary paths
+Date: Sat, 13 Dec 2025 16:17:18 +0000
+Message-ID: <470476.patch.2508214c3c4e@nixpkgs.nixlore.dev>
+In-Reply-To: <470476@nixpkgs.nixlore.dev>
+References: <470476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470476/commits/2508214c3c4e601a52145503121bd50e1e4eddcf
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using this patch locally for some time now, thought I'd upstream.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../gnome/extensions/extensionOverrides.nix   |  9 ++++
+ .../printers_at_linux-man.org.patch           | 42 +++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/extensions/extensionOverridesPatches/printers_at_linux-man.org.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470476
-base-commit: cb8c34a49da5ace82df79d85febc4cd9202d406e
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index c9938f2c9015..89c9e772041d 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitLab,
+   cpio,
++  cups,
+   ddcutil,
+   easyeffects,
+   gjs,
+@@ -169,6 +170,14 @@ lib.trivial.pipe super [
+     }
+   ))
+ 
++  (patchExtension "printers@linux-man.org" (old: {
++    patches = [
++      (replaceVars ./extensionOverridesPatches/printers_at_linux-man.org.patch {
++        inherit cups;
++      })
++    ];
++  }))
++
+   (patchExtension "system-monitor@gnome-shell-extensions.gcampax.github.com" (old: {
+     patches = [
+       (replaceVars
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/printers_at_linux-man.org.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/printers_at_linux-man.org.patch
+new file mode 100644
+index 000000000000..ed13f99e7ef3
+--- /dev/null
++++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/printers_at_linux-man.org.patch
+@@ -0,0 +1,42 @@
++diff --git a/extension.js b/extension.js
++index 91b81dc..e4a2552 100755
++--- a/extension.js
+++++ b/extension.js
++@@ -122,8 +122,8 @@ const PrintersManager = GObject.registerClass(class PrintersManager extends Pane
++         this.menu.addMenuItem(printers);
++ //Add Printers
++         this.printers = [];
++-        let p_list = await exec_async(['/usr/bin/lpstat', '-a']);
++-        let p_default = await exec_async(['/usr/bin/lpstat', '-d']);
+++        let p_list = await exec_async(['@cups@/bin/lpstat', '-a']);
+++        let p_default = await exec_async(['@cups@/bin/lpstat', '-d']);
++         if(p_default.split(': ')[1] != undefined) p_default = p_default.split(': ')[1].trim();
++         else p_default = 'no default';
++         p_list = p_list.split('\n');
++@@ -143,7 +143,7 @@ const PrintersManager = GObject.registerClass(class PrintersManager extends Pane
++             }
++         }
++ //Jobs
++-        let p_jobs = await exec_async(['/usr/bin/lpstat', '-o']);
+++        let p_jobs = await exec_async(['@cups@/bin/lpstat', '-o']);
++ //Cancel all Jobs
++         if(p_jobs.length > 0) {
++             this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
++@@ -154,7 +154,7 @@ const PrintersManager = GObject.registerClass(class PrintersManager extends Pane
++ //Add Jobs
++         p_jobs = p_jobs.split(/\n/);
++         this.jobsCount = p_jobs.length - 1
++-        let p_jobs2 = await exec_async(['/usr/bin/lpq', '-a']);
+++        let p_jobs2 = await exec_async(['@cups@/bin/lpq', '-a']);
++         p_jobs2 = p_jobs2.replace(/\n/g, ' ').split(/\s+/);
++         let sendJobs = [];
++         for(var n = 0; n < p_jobs.length - 1; n++) {
++@@ -194,7 +194,7 @@ const PrintersManager = GObject.registerClass(class PrintersManager extends Pane
++         this.show();
++         if(this.show_icon == 0 || (this.show_icon == 1 && this.printersCount > 0) || (this.show_icon == 2 && this.jobsCount > 0)) {
++ 			this.show();
++-			let p_error = await exec_async(['/usr/bin/lpstat', '-l']);
+++			let p_error = await exec_async(['@cups@/bin/lpstat', '-l']);
++ 			this.printError = p_error.indexOf('Unable') >= 0 || p_error.indexOf(' not ') >= 0 || p_error.indexOf(' failed') >= 0;
++ 			if(this.printWarning) this._icon.icon_name = warningIcon;
++ 			else if(this.show_error && this.printError) this._icon.icon_name = errorIcon;
