@@ -1,23 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.05] cachix: 1.7.9 -> 1.9.1
-Date: Sat, 13 Dec 2025 22:33:25 +0000
-Message-ID: <454831.c3649877834@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 23:52:06 +0000
+Message-ID: <454831.c3649939245@nixpkgs.nixlore.dev>
 In-Reply-To: <454831@nixpkgs.nixlore.dev>
 References: <454831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454831#issuecomment-3649877834
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454831#issuecomment-3649939245
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, you are suggesting what exactly for backports then?
+> > So, you are suggesting what exactly for backports then?
+> 
+> Security fixes, serious bugfixes.
+> 
+> If a project is, themselves, signifying that a change isn't the most minor change they can make through the version number, that is often the first clue.
 
-Security fixes, serious bugfixes.
+Unfortunately this interpretation does not align with our contribution guidelines, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases. The contribution guidelines specifically allow minor updates - they even allow *major* version updates for some packages, which depend on, for example, a hosted service. I'd argue that cachix is that, because eventually the CLI will have to work with whatever cachix is running in production.
 
-If a project is, themselves, signifying that a change isn't the most minor change they can make through the version number, that is often the first clue. People using a stable branch need to have confidence that they can track the stable branch with only minimal testing and they won't wake up in the morning with their production systems broken. Otherwise they will simply stop updating and not get security updates. Or just stop using NixOS for important systems at all.
-
-> What kind of error do you get? Maybe we can help :)
-
-There is either some change in the auto-detection of watch-exec watch modes or the post-build-hook method has stopped working on the official nix docker image - that should make it pretty easy to reproduce. I can work around it just fine by explicitly setting `--watch-mode store` now I noticed this, but I wasted a day bisecting an irrelevant branch because it hadn't entered my mind that this could have been introduced in the stable branch. Then I had a flashback to the last time this happened with cachix.
+If you think these guidelines should be changed, feel free to open a PR to them - but please don't yell at me when I'm doing a perfectly fine backport according to the contribution guidelines. It *seems*, although there is not much detail yet, that there is something that you could report upstream for cachix, if you're unhappy with how it changed its behavior. It doesn't seem like here is the right place, though. Thank you.
