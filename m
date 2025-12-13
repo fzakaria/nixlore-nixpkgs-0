@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm: 0.27.1 -> 0.28
-Date: Sat, 13 Dec 2025 00:54:32 +0000
-Message-ID: <470309.r3573999973@nixpkgs.nixlore.dev>
-In-Reply-To: <470309@nixpkgs.nixlore.dev>
-References: <470309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: update patch to fix darwin build
+Date: Sat, 13 Dec 2025 00:56:55 +0000
+Message-ID: <470285.r3574002999@nixpkgs.nixlore.dev>
+In-Reply-To: <470285@nixpkgs.nixlore.dev>
+References: <470285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470309#pullrequestreview-3573999973
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470285#pullrequestreview-3574002999
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Let's make this patch apply unconditionally so this does not happen again?
