@@ -1,15 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] buildPython*: simplify overrideStdenvCompat and add nested-override support
-Date: Sat, 13 Dec 2025 19:18:29 +0000
-Message-ID: <470197.merged.1765653509@nixpkgs.nixlore.dev>
-In-Reply-To: <470197@nixpkgs.nixlore.dev>
-References: <470197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: prefer standard name for old and final Attrs
+Date: Sat, 13 Dec 2025 21:17:19 +0000
+Message-ID: <470081.rc2616534585@nixpkgs.nixlore.dev>
+In-Reply-To: <470081.rc2613338609@nixpkgs.nixlore.dev>
+References: <470081@nixpkgs.nixlore.dev> <470081.rc2613338609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470197
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470081#discussion_r2616534585
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 60b3fc19c5a5a6264c32cf42bcc8a26b5f178b7c.
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+> @@ -27,19 +27,19 @@ let
+> [...]
+>      pname = "bash${lib.optionalString interactive "-interactive"}";
+> -    version = "5.3${fa.patch_suffix}";
+> -    patch_suffix = "p${toString (builtins.length upstreamPatches)}";
+> +    version = "5.3${patch_suffix}";
+>  
+>      src = fetchurl {
+> -      url = "mirror://gnu/bash/bash-${lib.removeSuffix fa.patch_suffix fa.version}.tar.gz";
+> +      url = "mirror://gnu/bash/bash-${lib.removeSuffix patch_suffix finalAttrs.version}.tar.gz";
+
+Dropped this change, will add to #470079
