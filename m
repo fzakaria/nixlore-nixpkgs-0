@@ -1,15 +1,15 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.86.1 -> 2.86.2
-Date: Sat, 13 Dec 2025 14:05:23 +0000
-Message-ID: <469765.c3649463920@nixpkgs.nixlore.dev>
-In-Reply-To: <469765@nixpkgs.nixlore.dev>
-References: <469765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: extend documentation on package maintenance
+Date: Sat, 13 Dec 2025 14:14:43 +0000
+Message-ID: <469653.c3649473042@nixpkgs.nixlore.dev>
+In-Reply-To: <469653@nixpkgs.nixlore.dev>
+References: <469653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469765#issuecomment-3649463920
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469653#issuecomment-3649473042
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was sure I double-checked this wasn’t already in, but apparently I was wrong. Sorry for the noise.
+Thanks for your reviews, I addressed all comments
