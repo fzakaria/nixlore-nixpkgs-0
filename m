@@ -1,34 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.krb5: relax cython constraint
-Date: Sat, 13 Dec 2025 22:11:43 +0000
-Message-ID: <470554.patch.394ec73e0ef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.dateparser: fix ruamel.yaml 0.19 compat
+Date: Sat, 13 Dec 2025 22:11:44 +0000
+Message-ID: <470554.patch.8075b73c2969@nixpkgs.nixlore.dev>
 In-Reply-To: <470554@nixpkgs.nixlore.dev>
 References: <470554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/394ec73e0ef1c10dfc5f5e93460e3308c8a2cb77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554/commits/8075b73c29699bb07e05fc9dd7436fad5250fe0a
 X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/krb5/default.nix | 5 +++++
+ pkgs/development/python-modules/dateparser/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/krb5/default.nix b/pkgs/development/python-modules/krb5/default.nix
-index f587c629664c..163b0763cd48 100644
---- a/pkgs/development/python-modules/krb5/default.nix
-+++ b/pkgs/development/python-modules/krb5/default.nix
-@@ -20,6 +20,11 @@ buildPythonPackage rec {
-     hash = "sha256-TN0shf9HcBCO2vSP7fGYiM+Vb/N04ul+QPhBKwSMruY=";
-   };
+diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+index e88eb4d03c5b..abc30320ad11 100644
+--- a/pkgs/development/python-modules/dateparser/default.nix
++++ b/pkgs/development/python-modules/dateparser/default.nix
+@@ -39,6 +39,11 @@ buildPythonPackage rec {
+       url = "https://github.com/scrapinghub/dateparser/commit/6b23348b9367d43bebc9a40b00dda3363eb2acd5.patch";
+       hash = "sha256-LriRbGdYxF51Nwrm7Dp4kivyMikzmhytNQo0txMGsVI=";
+     })
++    (fetchpatch {
++      url = "https://github.com/scrapinghub/dateparser/commit/cbe29797c463c7939234df2923af310ed10aeb4f.patch";
++      includes = [ "dateparser_scripts/write_complete_data.py" ];
++      hash = "sha256-mDHDZlWU2G/NU2W+dxSRb6rRb/bp2PoTbgz8wXhaNCo=";
++    })
+   ];
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "Cython ==" "Cython >="
-+  '';
-+
-   build-system = [
-     cython
-     setuptools
+   nativeBuildInputs = [ setuptools ];
