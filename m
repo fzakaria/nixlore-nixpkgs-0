@@ -1,12 +1,12 @@
 From: "spacedentist" <spacedentist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noctalia-shell: init at 3.7.5
-Date: Sat, 13 Dec 2025 09:10:00 +0000
-Message-ID: <470084.rc2616188628@nixpkgs.nixlore.dev>
-In-Reply-To: <470084.rc2615392904@nixpkgs.nixlore.dev>
-References: <470084@nixpkgs.nixlore.dev> <470084.rc2615392904@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 09:11:12 +0000
+Message-ID: <470084.rc2616189113@nixpkgs.nixlore.dev>
+In-Reply-To: <470084.rc2615394422@nixpkgs.nixlore.dev>
+References: <470084@nixpkgs.nixlore.dev> <470084.rc2615394422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084#discussion_r2616188628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084#discussion_r2616189113
 X-GitHub-Login: spacedentist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
 > @@ -0,0 +1,92 @@
 > [...]
-> +
-> +  meta = {
-> +    description = "A sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell.";
-> +    homepage = "https://github.com/noctalia-dev/noctalia-shell";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "noctalia-shell";
-> +    maintainers = with lib.maintainers; [ spacedentist ];
-> +  };
+> +    wget
+> +    python3
+> +  ]
+> +  ++ lib.optionals (stdenvNoCC.hostPlatform.system == "x86_64-linux") [
+> +    gpu-screen-recorder
+> +  ];
+> +in
+> +stdenvNoCC.mkDerivation rec {
 
 :+1:
