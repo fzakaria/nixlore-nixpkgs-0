@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dask: 2025.11.0 -> 2025.12.0
-Date: Sat, 13 Dec 2025 08:43:59 +0000
-Message-ID: <470257.c3649121778@nixpkgs.nixlore.dev>
-In-Reply-To: <470257@nixpkgs.nixlore.dev>
-References: <470257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.71.0 -> 0.72.0
+Date: Sat, 13 Dec 2025 08:44:09 +0000
+Message-ID: <470377.c3649121884@nixpkgs.nixlore.dev>
+In-Reply-To: <470377@nixpkgs.nixlore.dev>
+References: <470377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470257#issuecomment-3649121778
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470377#issuecomment-3649121884
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 470257 --package python313Packages.dask --package python312Packages.dask`
-Commit: `283e45d8e730e0e8cfa425c4a02079eb7d325e97`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dask
-- python312Packages.dask.dist (python312Packages.dask.dist.dist)
-- python313Packages.dask
-- python313Packages.dask.dist (python313Packages.dask.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dask
-- python312Packages.dask.dist (python312Packages.dask.dist.dist)
-- python313Packages.dask
-- python313Packages.dask.dist (python313Packages.dask.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dask
-- python312Packages.dask.dist (python312Packages.dask.dist.dist)
-- python313Packages.dask
-- python313Packages.dask.dist (python313Packages.dask.dist.dist)
+Command: `nixpkgs-review pr 470377`
+Commit: `dfe85305a2815f628551d7c8a4c74aea56ba1f62`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.dask
-- python312Packages.dask.dist (python312Packages.dask.dist.dist)
-- python313Packages.dask
-- python313Packages.dask.dist (python313Packages.dask.dist.dist)
+- codex
