@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202512121 -> 0.1.202512131
-Date: Sat, 13 Dec 2025 09:30:32 +0000
-Message-ID: <470396.patch.38fe7cfb0a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <470396@nixpkgs.nixlore.dev>
-References: <470396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallia: 2.0.0b2 -> 2.0.0b3
+Date: Sat, 13 Dec 2025 09:31:29 +0000
+Message-ID: <470392.c3649152320@nixpkgs.nixlore.dev>
+In-Reply-To: <470392@nixpkgs.nixlore.dev>
+References: <470392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470396/commits/38fe7cfb0a1a5a3622fcb46dcd934b5373f81442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470392#issuecomment-3649152320
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512121...v0.1.202512131
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512131
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470392`
+Commit: `785d467df35119f42424dfeb2805f34d1e00977e`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 94855464e96b..aca2f327abe4 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512121";
-+  version = "0.1.202512131";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-/HgCdJ7iB/PiJl5StCKiH5tSjkQBGNuId6KaOG0DSIU=";
-+    hash = "sha256-aHdEzPCXhg4DhvHPyph82NAMHm4wJvxQcgyc8d0Spq8=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  :white_check_mark: 2 packages built:
+
+- gallia
+- gallia.dist
