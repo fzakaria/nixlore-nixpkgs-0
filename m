@@ -1,33 +1,21 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchurl: export SSL_CERT_FILE
-Date: Sat, 13 Dec 2025 17:37:04 +0000
-Message-ID: <470503.patch.d2e1157729a0@nixpkgs.nixlore.dev>
-In-Reply-To: <470503@nixpkgs.nixlore.dev>
-References: <470503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
+Date: Sat, 13 Dec 2025 17:37:28 +0000
+Message-ID: <470251.r3574477840@nixpkgs.nixlore.dev>
+In-Reply-To: <470251@nixpkgs.nixlore.dev>
+References: <470251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470503/commits/d2e1157729a08ba7c24df87f4d0c1444c25b7079
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#pullrequestreview-3574477840
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `fetchurl` when supplied an empty hash.
----
- pkgs/build-support/fetchurl/builder.sh | 3 +++
- 1 file changed, 3 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index 44ac80737bc0..cdff02460bb9 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -1,6 +1,9 @@
- source "$NIX_ATTRS_SH_FILE"
- source $mirrorsFile
- 
-+# Export SSL_CERT_FILE so curl can see it
-+export SSL_CERT_FILE="$SSL_CERT_FILE"
-+
- curlVersion=$(curl -V | head -1 | cut -d' ' -f2)
- 
- # Curl flags to handle redirects, not use EPSV, handle cookies for
+I do appreciate your effort, but the whole system with urllib, threading, mixing 3-5 different ways to get the information about a plugin (including usage of undocumented, probably deprecated, XML API) is doomed to fail. This code is really not sustainable
+
+Any efforts to improve this script will only drive the code more insane. We should really start looking at #380691.
+
+(But that doesn't mean I block this, or any other, PR)
