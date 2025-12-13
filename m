@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2025-11-25
-Date: Fri, 12 Dec 2025 21:31:21 +0000
-Message-ID: <465075.closed.1765575081@nixpkgs.nixlore.dev>
-In-Reply-To: <465075@nixpkgs.nixlore.dev>
-References: <465075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: make auto-deploy-charts test standalone
+Date: Sat, 13 Dec 2025 00:05:07 +0000
+Message-ID: <465406.c3648559277@nixpkgs.nixlore.dev>
+In-Reply-To: <465406@nixpkgs.nixlore.dev>
+References: <465406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465075
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465406#issuecomment-3648559277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.05`:
+- #470296
