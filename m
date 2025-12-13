@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: make auto-deploy-charts test standalone
-Date: Sat, 13 Dec 2025 00:05:24 +0000
-Message-ID: <465406.c3648559720@nixpkgs.nixlore.dev>
-In-Reply-To: <465406@nixpkgs.nixlore.dev>
-References: <465406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangowc: 0.10.5 -> 0.10.7
+Date: Sat, 13 Dec 2025 06:25:00 +0000
+Message-ID: <465175.merged.1765607100@nixpkgs.nixlore.dev>
+In-Reply-To: <465175@nixpkgs.nixlore.dev>
+References: <465175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465406#issuecomment-3648559720
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465175
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #470297
+Merged into master as 422b60d1f4dad6f0cba6dad9f439cc545899832d.
