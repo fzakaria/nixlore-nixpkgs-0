@@ -1,75 +1,74 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib.concatAttrValues: init
-Date: Sat, 13 Dec 2025 00:25:13 +0000
-Message-ID: <470306.patch.fb38428296f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.django-lasuite: 0.0.18 -> 0.0.22
+Date: Sat, 13 Dec 2025 00:25:14 +0000
+Message-ID: <470306.patch.dd70aac7b363@nixpkgs.nixlore.dev>
 In-Reply-To: <470306@nixpkgs.nixlore.dev>
 References: <470306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470306/commits/fb38428296f66cc7db9afa2525b47eb8cdad5640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470306/commits/dd70aac7b363c67bc33acb37a18400f96a2ae392
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for adding all optional-dependencies to the
-nativeCheckInputs of Python packages.
-
-(cherry picked from commit fafebf715da9e947c58177613b077e03cc8bbaae)
+https://github.com/suitenumerique/django-lasuite/blob/v0.0.22/CHANGELOG.md
+(cherry picked from commit 62db788bac60650f38f5022624e51ca1bd036d1e)
 ---
- lib/default.nix |  1 +
- lib/lists.nix   | 24 +++++++++++++++++++++++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
+ .../python-modules/django-lasuite/default.nix  | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index e10332ca58dd..044277fa24f5 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -303,6 +303,7 @@ let
-         elem
-         elemAt
-         isList
-+        concatAttrValues
-         ;
-       inherit (self.strings)
-         concatStrings
-diff --git a/lib/lists.nix b/lib/lists.nix
-index a59613f06ef3..c2ddf22ba026 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -11,7 +11,7 @@ let
-     warn
-     pipe
-     ;
--  inherit (lib.attrsets) mapAttrs attrNames;
-+  inherit (lib.attrsets) mapAttrs attrNames attrValues;
-   inherit (lib) max;
- in
- rec {
-@@ -1995,4 +1995,26 @@ rec {
-   */
-   mutuallyExclusive = a: b: length a == 0 || !(any (x: elem x a) b);
+diff --git a/pkgs/development/python-modules/django-lasuite/default.nix b/pkgs/development/python-modules/django-lasuite/default.nix
+index 753eceb4ce50..e571f8b42ac2 100644
+--- a/pkgs/development/python-modules/django-lasuite/default.nix
++++ b/pkgs/development/python-modules/django-lasuite/default.nix
+@@ -15,20 +15,21 @@
+   pytest-django,
+   responses,
+   celery,
++  freezegun,
+   pytestCheckHook,
+   nixosTests,
+ }:
  
-+  /**
-+    Concatenate all attributes of an attribute set.
-+    This assumes that every attribute of the set is a list.
+ buildPythonPackage rec {
+   pname = "django-lasuite";
+-  version = "0.0.18";
++  version = "0.0.22";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "django-lasuite";
+     tag = "v${version}";
+-    hash = "sha256-kXRaoVOyabGPCnO8uyWHbpE0zOIYZkHcqmWNSz0BHZY=";
++    hash = "sha256-T9FLxgWePifYIiD2Ivbfir2dlpUvZl2jj8y86VbxVDk=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -44,15 +45,22 @@ buildPythonPackage rec {
+     requests-toolbelt
+   ];
+ 
++  optional-dependencies = lib.fix (self: {
++    all = with self; configuration ++ malware_detection;
++    configuration = [ django-configurations ];
++    malware_detection = [ celery ];
++  });
 +
-+    # Inputs
-+
-+    `set`
-+
-+    : Attribute set with attributes that are lists
-+
-+    # Examples
-+    :::{.example}
-+    ## `lib.concatAttrValues` usage example
-+
-+    ```nix
-+    concatAttrValues { a = [ 1 2 ]; b = [ 3 ]; }
-+    => [ 1 2 3 ]
-+    ```
-+
-+    :::
-+  */
-+  concatAttrValues = set: concatLists (attrValues set);
- }
+   pythonRelaxDeps = true;
+ 
+   nativeCheckInputs = [
+-    celery
++    factory-boy
++    freezegun
+     pytestCheckHook
+     pytest-django
+-    factory-boy
+     responses
+-  ];
++  ]
++  ++ lib.concatAttrValues optional-dependencies;
+ 
+   preCheck = ''
+     export PYTHONPATH=tests:$PYTHONPATH
