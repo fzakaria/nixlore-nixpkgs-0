@@ -1,15 +1,28 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] xorg.xf86video{glide,glint,newport,tga,wsfb}: remove broken xorg video drivers packages && xorg.xf86video{ark,geode,i128,s3virge,v4l,vodoo}: don't mark as broken anymore
-Date: Sat, 13 Dec 2025 02:08:51 +0000
-Message-ID: <470311.c3648746104@nixpkgs.nixlore.dev>
-In-Reply-To: <470311@nixpkgs.nixlore.dev>
-References: <470311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xf86-input-{cmt,wacom}: rename from xf86_input_{cmt,wacom} to fit package naming conventions
+Date: Sat, 13 Dec 2025 02:13:22 +0000
+Message-ID: <470275.c3648753056@nixpkgs.nixlore.dev>
+In-Reply-To: <470275@nixpkgs.nixlore.dev>
+References: <470275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470311#issuecomment-3648746104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470275#issuecomment-3648753056
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xorg.xf86videoark xorg.xf86videogeode xorg.xf86videoi128 xorg.xf86videos3virge xorg.xf86videov4l xorg.xf86videovodoo
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470275`
+Commit: `20956b3a27a1975f8faeb83c6497cb4c380ab877`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
