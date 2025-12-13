@@ -1,32 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.psd-tools: 1.11.0 -> 1.12.1
-Date: Sat, 13 Dec 2025 09:57:55 +0000
-Message-ID: <470368.c3649171117@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 09:58:24 +0000
+Message-ID: <470368.r3574297936@nixpkgs.nixlore.dev>
 In-Reply-To: <470368@nixpkgs.nixlore.dev>
 References: <470368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470368#issuecomment-3649171117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470368#pullrequestreview-3574297936
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 470368`
-Commit: `78983cd3419f8bd8f7b3b75d8974fe1a5f6ece7b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- hydrus
-- hydrus.doc
-- python312Packages.psd-tools
-- python312Packages.psd-tools.dist
-- python313Packages.psd-tools
-- python313Packages.psd-tools.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
