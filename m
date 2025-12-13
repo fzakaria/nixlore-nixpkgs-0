@@ -1,30 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "hrrs01" <hrrs01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nero-umu: 1.1.4 -> 1.2.0
-Date: Sat, 13 Dec 2025 12:19:21 +0000
-Message-ID: <470422.c3649330273@nixpkgs.nixlore.dev>
-In-Reply-To: <470422@nixpkgs.nixlore.dev>
-References: <470422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urdf-viz: init at 0.46.1
+Date: Sat, 13 Dec 2025 12:20:17 +0000
+Message-ID: <470290.c3649331953@nixpkgs.nixlore.dev>
+In-Reply-To: <470290@nixpkgs.nixlore.dev>
+References: <470290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470422#issuecomment-3649330273
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470290#issuecomment-3649331953
+X-GitHub-Login: hrrs01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 470422`
-Commit: [`49fc9f98a379a097e1dc033a391c72c1e6c7ecb7`](https://github.com/NixOS/nixpkgs/commit/49fc9f98a379a097e1dc033a391c72c1e6c7ecb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49fc9f98a379a097e1dc033a391c72c1e6c7ecb7..pull/470422/head))
-Merge: [`53e1b5cf233e325ba8f54951aa5bb947707ea738`](https://github.com/NixOS/nixpkgs/commit/53e1b5cf233e325ba8f54951aa5bb947707ea738)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/20191875503
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nero-umu
+Thanks for the detailed comments, I'll make sure to keep them in mind for next time!
+I believe all of the comments should be resolved, and I also removed the leftover `pkgs` references. 
+Program still builds and runs properly, and I am able to both show and move the urdf model with the binary in the `result` symlink.
