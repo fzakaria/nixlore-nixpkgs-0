@@ -1,32 +1,24 @@
-From: "JollyDevelopment" <jolly.development@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tribler: fix missing ui png
-Date: Sat, 13 Dec 2025 01:41:40 +0000
-Message-ID: <470319.patch.f883d6e79f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <470319@nixpkgs.nixlore.dev>
-References: <470319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] libnats-c: fix CMake _IMPORT_PREFIX
+Date: Sat, 13 Dec 2025 01:43:21 +0000
+Message-ID: <470320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470319/commits/f883d6e79f7ac1245e57fa48bcdea14cfa12fba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470320
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88aecc4e0c5aff884c95c4c5dc220bf0b25eac25)
----
- pkgs/by-name/tr/tribler/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470109.
 
-diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
-index 17cd26773c38..73dacfd98fb8 100644
---- a/pkgs/by-name/tr/tribler/package.nix
-+++ b/pkgs/by-name/tr/tribler/package.nix
-@@ -115,7 +115,7 @@ python3.pkgs.buildPythonApplication {
-   '';
- 
-   postInstall = ''
--    ln -s ${tribler-webui} $out/lib/python*/site-packages/tribler/ui
-+    ln -s ${tribler-webui} $out/${python312.sitePackages}/tribler/ui
-   '';
- 
-   preFixup = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470320
+base-commit: ac1673ffcc8608e8b628e5f309b5388f14064b84
