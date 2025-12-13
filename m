@@ -1,42 +1,24 @@
-From: "haennetz" <johannes.kress@hotmail.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cloudlog: add myself as maintainer
-Date: Sat, 13 Dec 2025 15:20:00 +0000
-Message-ID: <470457.patch.e0ea8265d82a@nixpkgs.nixlore.dev>
-In-Reply-To: <470457@nixpkgs.nixlore.dev>
-References: <470457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] home-assistant-custom-components.calendar_export: 0.1.0 -> 0.1.0-unstable-2025-12-13
+Date: Sat, 13 Dec 2025 15:20:32 +0000
+Message-ID: <470458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470457/commits/e0ea8265d82a8b542fb6b3f215ceef262a90988a
-X-GitHub-Login: Haennetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/cloudlog.nix | 1 +
- nixos/tests/collectd.nix                     | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470446.
 
-diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
-index 627c89b36768..bafe5420d7f7 100644
---- a/nixos/modules/services/web-apps/cloudlog.nix
-+++ b/nixos/modules/services/web-apps/cloudlog.nix
-@@ -518,4 +518,5 @@ in
-       group = config.services.nginx.group;
-     };
-   };
-+  meta.maintainers = pkgs.cloudlog.meta.maintainers;
- }
-diff --git a/nixos/tests/collectd.nix b/nixos/tests/collectd.nix
-index 7f99bff111e5..6f05ff280526 100644
---- a/nixos/tests/collectd.nix
-+++ b/nixos/tests/collectd.nix
-@@ -1,7 +1,7 @@
- { pkgs, ... }:
- {
-   name = "collectd";
--  meta = { };
-+  meta.maintainers = pkgs.cloudlog.meta.maintainers;
- 
-   nodes.machine =
-     { pkgs, lib, ... }:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470458
+base-commit: 74ff10c2e639433ff48d2e7d302b6a906ac5f739
