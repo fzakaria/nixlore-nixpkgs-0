@@ -1,17 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvBootstrapTools: fix build by fetching pie fix commit
-Date: Sat, 13 Dec 2025 03:50:55 +0000
-Message-ID: <448220.c3648880300@nixpkgs.nixlore.dev>
-In-Reply-To: <448220@nixpkgs.nixlore.dev>
-References: <448220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] eaglemode: 0.96.2 -> 0.96.3, modernise
+Date: Sat, 13 Dec 2025 14:56:50 +0000
+Message-ID: <448527.rc2616351524@nixpkgs.nixlore.dev>
+In-Reply-To: <448527.rc2575492944@nixpkgs.nixlore.dev>
+References: <448527@nixpkgs.nixlore.dev> <448527.rc2575492944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448220#issuecomment-3648880300
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448527#discussion_r2616351524
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out this patch did *not* land in 15, and the same breakage on [can be reproduced](https://gist.githubusercontent.com/dramforever/da232e8fd9b7741cf2d1db2e7a6e7350/raw/9ee0729daa829a6066fd858c639052db23b143f1/log.txt) on staging with gcc 15.2.0.  I think maybe we pick this into the "normal" gcc on staging?
+> diff --git a/pkgs/by-name/ea/eaglemode/package.nix b/pkgs/by-name/ea/eaglemode/package.nix
+> @@ -32,18 +32,22 @@
+> [...]
+>    # Fixes "Error: No time zones found." on the clock
+>    postPatch = ''
+> -    substituteInPlace src/emClock/emTimeZonesModel.cpp --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+> +    substituteInPlace src/emClock/emTimeZonesModel.cpp \
+> +      --replace-warn "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+> +
+> +    substituteInPlace makers/emPdf.maker.pm \
+> +      --replace-warn gtk+-2.0 gtk+-3.0
 
-*Probably* not needed for 25.11?
+The only gtk function it calls is [gtk_init_check](https://github.com/search?q=repo%3AOsndok%2Feaglemode%20gtk&type=code), which didn't change between GTK 2 and 3, so yeah, this works, funnily enough. Also tested, of course.
