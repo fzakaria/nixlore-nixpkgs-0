@@ -1,17 +1,15 @@
-From: "lierdakil" <lierdakil@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/anubis: default values for BIND and METRICS_BIND fail the module's own assertions
-Date: Sat, 13 Dec 2025 13:27:21 +0000
-Message-ID: <464783.c3649413853@nixpkgs.nixlore.dev>
-In-Reply-To: <464783@nixpkgs.nixlore.dev>
-References: <464783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] fladder: init at 0.8.0
+Date: Sat, 13 Dec 2025 14:53:09 +0000
+Message-ID: <465019.c3649505888@nixpkgs.nixlore.dev>
+In-Reply-To: <465019@nixpkgs.nixlore.dev>
+References: <465019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464783#issuecomment-3649413853
-X-GitHub-Login: lierdakil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465019#issuecomment-3649505888
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, the error message is entirely unhelpful. I.e. I don't care about metrics, the same as OP, and I also rely on the default `BIND` value. And the error message does not give me any actionable items, as I'm not setting either `BIND` or `METRICS_BIND`.
-
-Honestly, I'm 10 minutes in and still not sure what it wants with me. Frankly, this is arguably handled extremely poorly.
+@Aleksanaa, just wanted to ask for another review when you have some time, thanks :)
