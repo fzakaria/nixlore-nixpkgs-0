@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.1.16 -> 2.1.17
-Date: Sat, 13 Dec 2025 15:14:02 +0000
-Message-ID: <470336.c3649528304@nixpkgs.nixlore.dev>
-In-Reply-To: <470336@nixpkgs.nixlore.dev>
-References: <470336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iocaine_3: init at 3.0.1
+Date: Sat, 13 Dec 2025 15:16:35 +0000
+Message-ID: <470420.rc2616361103@nixpkgs.nixlore.dev>
+In-Reply-To: <470420.patch.f88637afcdbf@nixpkgs.nixlore.dev>
+References: <470420@nixpkgs.nixlore.dev> <470420.patch.f88637afcdbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470336#issuecomment-3649528304
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470420#discussion_r2616361103
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zi3m5f wants to merge this PR.
+> diff --git a/pkgs/by-name/io/iocaine_3/package.nix b/pkgs/by-name/io/iocaine_3/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    description = "Deadliest poison known to AI";
+> +    homepage = "https://iocaine.madhouse-project.org/";
+> +    changelog = "https://git.madhouse-project.org/iocaine/iocaine/src/tag/${src.tag}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ sugar700 ];
+> +    mainProgram = "iocaine";
+> +    # Lacking OS access to fix, and upstream doesn't support macOS.
+> +    broken = stdenv.hostPlatform.isDarwin;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: zi3m5f is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: zi3m5f is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+```
+Fix what? It builds, so it probably works.
