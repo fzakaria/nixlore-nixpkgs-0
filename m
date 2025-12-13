@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sof-tools: 2.10 -> 2.14
-Date: Sat, 13 Dec 2025 16:31:48 +0000
-Message-ID: <446214.r3574460120@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 16:37:09 +0000
+Message-ID: <446214.merged.1765643829@nixpkgs.nixlore.dev>
 In-Reply-To: <446214@nixpkgs.nixlore.dev>
 References: <446214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446214#pullrequestreview-3574460120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446214
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 16e00804e126c8aa4900ef1da76aeab74d7cd178.
