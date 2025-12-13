@@ -1,13 +1,13 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlequalizer: 1.0.0 -> 1.1.0
-Date: Sat, 13 Dec 2025 23:25:52 +0000
-Message-ID: <461805.rc2616591371@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 23:34:22 +0000
+Message-ID: <461805.rc2616595058@nixpkgs.nixlore.dev>
 In-Reply-To: <461805.rc2616555763@nixpkgs.nixlore.dev>
 References: <461805@nixpkgs.nixlore.dev> <461805.rc2616555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616591371
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616595058
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # We need the .git to get the commit hash in the settings screen
 > +    leaveDotGit = true;
 
-Looking at https://github.com/ZL-Audio/ZLEqualizer/blob/main/cmake-includes/GitVersion.cmake
-
-What if we just ignore all this Git stuff and define `FOOBAR_VERSION` and `FOOBAR_HASH` as CMake flags? Or remove this file and add the two C defines ourselves?
+So we just hard-code the variables in ``package.nix``?
+What value should we set them to?
+What happens when this package will be upgraded?
