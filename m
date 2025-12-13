@@ -1,167 +1,142 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xfd: refactor & move to pkgs/by-name from xorg namespace
-Date: Sat, 13 Dec 2025 14:43:03 +0000
-Message-ID: <470447.patch.6ffaf747f7e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xfs: refactor & move to pkgs/by-name from xorg namespace
+Date: Sat, 13 Dec 2025 14:43:04 +0000
+Message-ID: <470447.patch.2057140ae466@nixpkgs.nixlore.dev>
 In-Reply-To: <470447@nixpkgs.nixlore.dev>
 References: <470447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470447/commits/6ffaf747f7e9ec31676dba502b8e63cae0de6bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470447/commits/2057140ae46692b70faf2267c43c49caccc3c785
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 relevant changes:
-- switch to gitlab source instead of release tarball
+- mark broken on static (didn't build before this pr)
 ---
- pkgs/by-name/xf/xfd/package.nix               | 64 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 56 +---------------
+ pkgs/by-name/xf/xfs/package.nix               | 55 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
  pkgs/servers/x11/xorg/overrides.nix           |  1 -
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 68 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfd/package.nix
+ 5 files changed, 59 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfs/package.nix
 
-diff --git a/pkgs/by-name/xf/xfd/package.nix b/pkgs/by-name/xf/xfd/package.nix
+diff --git a/pkgs/by-name/xf/xfs/package.nix b/pkgs/by-name/xf/xfs/package.nix
 new file mode 100644
-index 000000000000..8c570195f841
+index 000000000000..36aa4ae898b5
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfd/package.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/by-name/xf/xfs/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitLab,
-+  autoreconfHook,
++  fetchurl,
 +  pkg-config,
-+  util-macros,
-+  wrapWithXFileSearchPathHook,
-+  fontconfig,
-+  libxaw,
-+  libxft,
-+  libxkbfile,
-+  libxmu,
-+  libxrender,
-+  libxt,
++  libxfont_2,
 +  xorgproto,
-+  nix-update-script,
++  xtrans,
++  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfd";
-+  version = "1.1.4";
++  pname = "xfs";
++  version = "1.2.2";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    group = "xorg";
-+    owner = "app";
-+    repo = "xfd";
-+    tag = "xfd-${finalAttrs.version}";
-+    hash = "sha256-8kkoJILNlVgDIV029mF3err6es5V001FQqUnTtD9/LQ=";
++  src = fetchurl {
++    url = "mirror://xorg/individual/app/xfs-${finalAttrs.version}.tar.xz";
++    hash = "sha256-twvUYzHiQbMOXgDb3C6rt/P4iAzUQkSs3hPXl20Jjsw=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    util-macros
-+    wrapWithXFileSearchPathHook
-+  ];
++  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [
-+    fontconfig
-+    libxaw
-+    libxft
-+    libxkbfile
-+    libxmu
-+    libxrender
-+    libxt
++    libxfont_2
 +    xorgproto
++    xtrans
 +  ];
 +
-+  installFlags = [ "appdefaultdir=$out/share/X11/app-defaults" ];
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=xfd-(.*)" ]; };
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/app/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
 +
 +  meta = {
-+    description = "X font display utility, using either the X11 core protocol or libXft2.";
-+    homepage = "https://gitlab.freedesktop.org/xorg/app/xfd";
-+    license = lib.licenses.mitOpenGroup;
-+    mainProgram = "xfd";
++    description = "X Font Server, for X11 core protocol fonts";
++    homepage = "https://gitlab.freedesktop.org/xorg/app/xfs";
++    license = with lib.licenses; [
++      mitOpenGroup
++      hpndSellVariant
++      x11
++      hpnd
++    ];
++    mainProgram = "xfs";
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
++    broken = stdenv.hostPlatform.isStatic;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ef688de14a5c..7216a958aa27 100644
+index 7216a958aa27..c4b3f6124381 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -127,6 +127,7 @@
-   xdriinfo,
-   xev,
+@@ -129,6 +129,7 @@
    xeyes,
-+  xfd,
+   xfd,
    xfontsel,
++  xfs,
    xfsinfo,
    xgamma,
-@@ -208,6 +209,7 @@ self: with self; {
-     xdriinfo
-     xev
+   xgc,
+@@ -211,6 +212,7 @@ self: with self; {
      xeyes
-+    xfd
+     xfd
      xfontsel
++    xfs
      xfsinfo
      xgamma
-@@ -2112,60 +2114,6 @@ self: with self; {
+     xgc
+@@ -2114,44 +2116,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xfd = callPackage (
+-  xfs = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
--      libxkbfile,
--      fontconfig,
--      libXaw,
--      libXft,
--      libXmu,
+-      libXfont2,
 -      xorgproto,
--      libXrender,
--      libXt,
--      gettext,
--      wrapWithXFileSearchPathHook,
+-      xtrans,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xfd";
--      version = "1.1.4";
+-      pname = "xfs";
+-      version = "1.2.2";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/app/xfd-1.1.4.tar.xz";
--        sha256 = "1zbnj0z28dx2rm2h7pjwcz7z1jnl28gz0v9xn3hs2igxcvxhyiym";
+-        url = "mirror://xorg/individual/app/xfs-1.2.2.tar.xz";
+-        sha256 = "1k4f15nrgmqkvsn48hnl1j4giwxpmcpdrnq0bq7b6hg265ix82xp";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
 -        "relro"
 -      ];
 -      strictDeps = true;
--      nativeBuildInputs = [
--        pkg-config
--        gettext
--        wrapWithXFileSearchPathHook
--      ];
+-      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
--        libxkbfile
--        fontconfig
--        libXaw
--        libXft
--        libXmu
+-        libXfont2
 -        xorgproto
--        libXrender
--        libXt
+-        xtrans
 -      ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
@@ -172,46 +147,46 @@ index ef688de14a5c..7216a958aa27 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xfs = callPackage (
+   xinit = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 9e728e367ba2..dad0c4c05a84 100755
+index dad0c4c05a84..87fd10ce233a 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -459,6 +459,7 @@ print OUT <<EOF;
-   xdriinfo,
-   xev,
+@@ -461,6 +461,7 @@ print OUT <<EOF;
    xeyes,
-+  xfd,
+   xfd,
    xfontsel,
++  xfs,
    xfsinfo,
    xgamma,
-@@ -540,6 +541,7 @@ self: with self; {
-     xdriinfo
-     xev
+   xgc,
+@@ -543,6 +544,7 @@ self: with self; {
      xeyes
-+    xfd
+     xfd
      xfontsel
++    xfs
      xfsinfo
      xgamma
+     xgc
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index b2e12c892a50..cf07fa30ca15 100644
+index cf07fa30ca15..c973f41c6e0d 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
 @@ -421,7 +421,6 @@ self: super:
      ];
    });
  
--  xfd = addMainProgram super.xfd { };
-   xfs = addMainProgram super.xfs { };
+-  xfs = addMainProgram super.xfs { };
    xinput = addMainProgram super.xinput { };
    xkbevd = addMainProgram super.xkbevd { };
+   xkbprint = addMainProgram super.xkbprint { };
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index b302284dabdc..b17dcf967987 100644
+index b17dcf967987..922f1297cf68 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -1,4 +1,3 @@
--mirror://xorg/individual/app/xfd-1.1.4.tar.xz
- mirror://xorg/individual/app/xfs-1.2.2.tar.xz
+-mirror://xorg/individual/app/xfs-1.2.2.tar.xz
  mirror://xorg/individual/app/xinit-1.4.4.tar.xz
  mirror://xorg/individual/app/xinput-1.6.4.tar.xz
+ mirror://xorg/individual/app/xkbcomp-1.5.0.tar.xz
