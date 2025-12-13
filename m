@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.DBDPg: fix build with gcc15
-Date: Sat, 13 Dec 2025 16:04:43 +0000
-Message-ID: <470467.closed.1765641883@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 16:04:45 +0000
+Message-ID: <470467.reopened.1765641885@nixpkgs.nixlore.dev>
 In-Reply-To: <470467@nixpkgs.nixlore.dev>
 References: <470467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
