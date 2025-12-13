@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google-beta: 7.12.0 -> 7.13.0
-Date: Sat, 13 Dec 2025 22:21:54 +0000
-Message-ID: <470493.merged.1765664514@nixpkgs.nixlore.dev>
-In-Reply-To: <470493@nixpkgs.nixlore.dev>
-References: <470493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl, fetchgitlab: fix curlOpts extension
+Date: Sat, 13 Dec 2025 22:23:23 +0000
+Message-ID: <470550.merged.1765664603@nixpkgs.nixlore.dev>
+In-Reply-To: <470550@nixpkgs.nixlore.dev>
+References: <470550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470493
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470550
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9a75c7b30edeb0857a74484084bb95a9b5d86d0.
+Merged into master as 55172e958322db8513dcf53007b43b7d9ea75735.
