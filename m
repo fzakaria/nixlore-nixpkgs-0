@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnats-c: fix CMake _IMPORT_PREFIX
-Date: Sat, 13 Dec 2025 01:43:22 +0000
-Message-ID: <470109.c3648724333@nixpkgs.nixlore.dev>
-In-Reply-To: <470109@nixpkgs.nixlore.dev>
-References: <470109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: fix FOD hash
+Date: Sat, 13 Dec 2025 01:44:19 +0000
+Message-ID: <470161.merged.1765590259@nixpkgs.nixlore.dev>
+In-Reply-To: <470161@nixpkgs.nixlore.dev>
+References: <470161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470109#issuecomment-3648724333
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470161
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #470320
+Merged into staging as 215fcb0f8e7a56b016a941db419362349f9d16c6.
