@@ -1,27 +1,22 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librepods: 0.1.0-unstable-2025-12-07 -> 0.2.0-alpha.2, nixos/librepods: init
-Date: Wed, 10 Dec 2025 06:01:41 +0000
-Message-ID: <444137.rc2605314158@nixpkgs.nixlore.dev>
-In-Reply-To: <444137.rc2605019662@nixpkgs.nixlore.dev>
-References: <444137@nixpkgs.nixlore.dev> <444137.rc2605019662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.79.3 -> 2.81.10
+Date: Sat, 13 Dec 2025 15:23:14 +0000
+Message-ID: <444337.rc2616364336@nixpkgs.nixlore.dev>
+In-Reply-To: <444337.patch.b5b7dd616506@nixpkgs.nixlore.dev>
+References: <444337@nixpkgs.nixlore.dev> <444337.patch.b5b7dd616506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444137#discussion_r2605314158
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444337#discussion_r2616364336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/librepods.nix b/nixos/modules/programs/librepods.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +          `users.users.alice.extraGroups = ["librepods"];`
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = with pkgs; [ librepods ] ++ cfg.extraPackages;
+> diff --git a/pkgs/by-name/fa/faust2/package.nix b/pkgs/by-name/fa/faust2/package.nix
+> @@ -70,6 +71,7 @@ let
+>          libmicrohttpd
+>          gnutls
+>          libtasn1
+> +        libtool
 
-Sorry, I just removed it.
+libtool should go to nativeBuildInputs
