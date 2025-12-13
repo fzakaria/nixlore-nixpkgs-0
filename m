@@ -1,17 +1,33 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixpkgs/robot-{mono,slab}: Update homepage URL
-Date: Sat, 13 Dec 2025 14:45:53 +0000
-Message-ID: <470216.c3649500306@nixpkgs.nixlore.dev>
-In-Reply-To: <470216@nixpkgs.nixlore.dev>
-References: <470216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umami: 3.0.2 -> 3.0.3
+Date: Sat, 13 Dec 2025 15:05:10 +0000
+Message-ID: <470116.r3574419500@nixpkgs.nixlore.dev>
+In-Reply-To: <470116@nixpkgs.nixlore.dev>
+References: <470116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470216#issuecomment-3649500306
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470116#pullrequestreview-3574419500
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please reword commit to `robot-mono: Update homepage URL` and `robot-slab: Update homepage URL`.
+Approved.
 
-done! is this better?
+Looks good and the test succeed.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470116`
+Commit: `18d4826508002d316fa791f40eb3049b6d2ad568`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- umami
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
