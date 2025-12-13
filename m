@@ -1,17 +1,48 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghstack: fix package build failure after Poetry to uv migration
-Date: Sat, 13 Dec 2025 02:48:31 +0000
-Message-ID: <470250.rc2616009164@nixpkgs.nixlore.dev>
-In-Reply-To: <470250.rc2615967248@nixpkgs.nixlore.dev>
-References: <470250@nixpkgs.nixlore.dev> <470250.rc2615967248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desync: 0.9.6 -> 1.0.0
+Date: Sat, 13 Dec 2025 02:49:23 +0000
+Message-ID: <470326.c3648794262@nixpkgs.nixlore.dev>
+In-Reply-To: <470326@nixpkgs.nixlore.dev>
+References: <470326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470250#discussion_r2616009164
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470326#issuecomment-3648794262
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghstack/package.nix b/pkgs/by-name/gh/ghstack/package.nix
+## `nixpkgs-review` result
 
-Sorry for the inconvenience and thank you for your fast reply 💜. I've just done it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470326`
+Commit: `058e2266e21ebec8b72117a0d7df9116c7dcc653`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- desync
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- desync
