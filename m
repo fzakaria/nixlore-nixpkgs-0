@@ -1,17 +1,31 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: remove all-packages.nix overrides of packages defined in by-name (H)
-Date: Sat, 13 Dec 2025 17:20:19 +0000
-Message-ID: <469776.c3649636466@nixpkgs.nixlore.dev>
-In-Reply-To: <469776@nixpkgs.nixlore.dev>
-References: <469776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setserial: undrop, adopt and fix build
+Date: Sat, 13 Dec 2025 17:46:13 +0000
+Message-ID: <469970.rc2616437640@nixpkgs.nixlore.dev>
+In-Reply-To: <469970.patch.f86e8a5dfabd@nixpkgs.nixlore.dev>
+References: <469970@nixpkgs.nixlore.dev> <469970.patch.f86e8a5dfabd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469776#issuecomment-3649636466
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469970#discussion_r2616437640
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM, but I also agree with @fufexan comment, so what's the good compromise here?
+> diff --git a/pkgs/by-name/se/setserial/package.nix b/pkgs/by-name/se/setserial/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  postConfigure = ''
+> +    substituteInPlace Makefile \
+> +      --replace-fail /usr/man/ /share/man/ \
+> +      --replace-fail DESTDIR out
+> +  '';
+> +
+> +  preInstall = ''mkdir -p "$out/bin" "$out/share/man/man8"'';
 
-Obviously, it's nice to not redundantly declare an override for something that doesn't override. But, hyprland packages are usually ahead of our defaults frequently and can respect the maintainer's desires to keep it simpler to maintain.
+```suggestion
+  preInstall = ''
+    mkdir -p "$out/bin" "$out/share/man/man8"
+  '';
+```
