@@ -1,72 +1,54 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "UndefProphet" <UndefProphet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: fix cross compilation build
-Date: Sat, 13 Dec 2025 05:09:52 +0000
-Message-ID: <470353.patch.0dd94f05b047@nixpkgs.nixlore.dev>
-In-Reply-To: <470353@nixpkgs.nixlore.dev>
-References: <470353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hatsune-miku-windows-linux-cursors: init at 1.2.6
+Date: Sat, 13 Dec 2025 05:10:02 +0000
+Message-ID: <470354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470353/commits/0dd94f05b04768c808d19c2e28dfae19105e5c2f
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470354
+X-GitHub-Login: UndefProphet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- See `Nixpkgs` issue 467994 for detailed build logs showing the
-  failure.
+This is a package for the Hatsune Miku linux cursors theme.
+https://github.com/supermariofps/hatsune-miku-windows-linux-cursors
 
-- `Podman` will use its vendored version of `go-md2man` when the
-  `GOMD2MAN` environment variable is unset.
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- When cross compiling from `x86_64-linux` to `aarch64-linux`, this
-  results in the tool being compiled with the `aarch64-linux` compiler
-  using `x86_64-linux` options. The compiler arch is wrong, so the build
-  fails.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- To circumvent this use `Nixpkgs` version of `go-md2man`.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-- The current vendored version matches `Nixpkgs` version (v2.0.7):
-  https://github.com/containers/podman/commit/7e14a0340922a03781f9f6238a914b04a749573f
-
-- The reason for the vendoring is detailed in this commit:
-  https://github.com/containers/podman/commit/dfec510b41b536d4a3afc810cab335d1d0feb3e0
 ---
- pkgs/by-name/po/podman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 6ec4a19e901c..a8ef71d47183 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   installShellFiles,
-   buildGoModule,
-+  buildPackages,
-   gpgme,
-   lvm2,
-   btrfs-progs,
-@@ -12,7 +13,6 @@
-   libseccomp,
-   libselinux,
-   systemdMinimal,
--  go-md2man,
-   nixosTests,
-   python3,
-   makeBinaryWrapper,
-@@ -71,7 +71,6 @@ buildGoModule (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
--    go-md2man
-     installShellFiles
-     makeBinaryWrapper
-     python3
-@@ -90,6 +89,7 @@ buildGoModule (finalAttrs: {
-   env = {
-     HELPER_BINARIES_DIR = "${placeholder "out"}/libexec/podman"; # used in buildPhase & installPhase
-     PREFIX = "${placeholder "out"}";
-+    GOMD2MAN = "${buildPackages.go-md2man}/bin/go-md2man";
-   };
- 
-   buildPhase = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470354
+base-commit: 1e50ef3b3c6aec15e5b3fcee8c5321102209f202
