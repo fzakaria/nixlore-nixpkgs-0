@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 0-unstable-2025-12-05 -> 0-unstable-2025-12-13
-Date: Sat, 13 Dec 2025 20:33:03 +0000
-Message-ID: <470542.patch.eacdcaad7d02@nixpkgs.nixlore.dev>
-In-Reply-To: <470542@nixpkgs.nixlore.dev>
-References: <470542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] touying: 0.13.2 -> 0.14.4
+Date: Sat, 13 Dec 2025 20:37:42 +0000
+Message-ID: <470539.c3649786737@nixpkgs.nixlore.dev>
+In-Reply-To: <470539@nixpkgs.nixlore.dev>
+References: <470539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470542/commits/eacdcaad7d020e9ff019623e11d50c342a415c83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470539#issuecomment-3649786737
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index a07bb0716c28..d2a0f2524d43 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2025-12-05";
-+  version = "0-unstable-2025-12-13";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "27a6182347ccae90a88231ae0dc5dfa7d15815bb";
--    hash = "sha256-fZatn/KLfHLDXnF0wy7JxXqGaZmGDTVufT4o/AOlj44=";
-+    rev = "d787ec69c3216ea33be1c0424fe65cb23aa8fb31";
-+    hash = "sha256-KOP4QnkiRwiD5KEOr6ceF67rfTP1OqPmCCft6xDC3k4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470539`
+Commit: `77fe8f6b2cb9ce8bfa1bd207692d3d00583dd4f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.touying
+- python312Packages.touying.dist
+- touying (python313Packages.touying)
+- touying.dist (python313Packages.touying.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.touying
+- python312Packages.touying.dist
+- touying (python313Packages.touying)
+- touying.dist (python313Packages.touying.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.touying
+- python312Packages.touying.dist
+- touying (python313Packages.touying)
+- touying.dist (python313Packages.touying.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.touying
+- python312Packages.touying.dist
+- touying (python313Packages.touying)
+- touying.dist (python313Packages.touying.dist)
