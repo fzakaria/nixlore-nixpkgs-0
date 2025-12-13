@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/n8n: add package option
-Date: Sat, 13 Dec 2025 01:08:51 +0000
-Message-ID: <470146.merged.1765588131@nixpkgs.nixlore.dev>
-In-Reply-To: <470146@nixpkgs.nixlore.dev>
-References: <470146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.221.0 -> 2.222.0
+Date: Sat, 13 Dec 2025 01:15:28 +0000
+Message-ID: <470145.r3574044716@nixpkgs.nixlore.dev>
+In-Reply-To: <470145@nixpkgs.nixlore.dev>
+References: <470145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470146
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470145#pullrequestreview-3574044716
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12210f23387914c0bbfdf796d0d57140d3b97b7c.
+Approved.
+
+LGTM
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
