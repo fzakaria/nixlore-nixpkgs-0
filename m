@@ -1,79 +1,29 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hoomd-blue: 2.3.4 -> 6.0.0, unbreak
-Date: Sat, 13 Dec 2025 21:18:54 +0000
-Message-ID: <448353.c3649821218@nixpkgs.nixlore.dev>
-In-Reply-To: <448353@nixpkgs.nixlore.dev>
-References: <448353@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2025 21:49:04 +0000
+Message-ID: <448353.rc2616548442@nixpkgs.nixlore.dev>
+In-Reply-To: <448353.patch.126d5152ba43@nixpkgs.nixlore.dev>
+References: <448353@nixpkgs.nixlore.dev> <448353.patch.126d5152ba43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448353#issuecomment-3649821218
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448353#discussion_r2616548442
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/hoomd-blue/default.nix b/pkgs/development/python-modules/hoomd-blue/default.nix
+> @@ -1,69 +1,70 @@
+> [...]
+> -  checkTarget = "test";
+> +  # Tests are performed as part of the installPhase when -DBUILD_TESTING=TRUE,
+> +  # not the checkPhase or installCheckPhase.
+> +  # But leave doCheck here so people can override it as they may expect.
+> +  doCheck = true;
+>  
+>    meta = {
+>      homepage = "http://glotzerlab.engin.umich.edu/hoomd-blue/";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 448353`
-Commit: [`9daee619f69693298e2054fd84fa95448f9e95d0`](https://github.com/NixOS/nixpkgs/commit/9daee619f69693298e2054fd84fa95448f9e95d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9daee619f69693298e2054fd84fa95448f9e95d0..pull/448353/head))
-Merge: [`46cad917c593bd1f14a2477708920f8691fb2e37`](https://github.com/NixOS/nixpkgs/commit/46cad917c593bd1f14a2477708920f8691fb2e37)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20197369400
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-448353-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/kadilzwm1jj07m52a2jrghbzrl5nr76b-python3.12-hoomd-blue-6.0.0 \
-  /nix/store/y60kgmkxsybmjcpprf3c1ssqap9xk6ja-python3.13-hoomd-blue-6.0.0
+```suggestion
+    homepage = "https://glotzerlab.engin.umich.edu/hoomd-blue/";
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-448353-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/dajrkwpf5a08yxmmrpa9f50sgp8kxsqj-python3.12-hoomd-blue-6.0.0 \
-  /nix/store/bxvcsd69f3vrjy3fig0qcp4p7iq0kvh3-python3.13-hoomd-blue-6.0.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
