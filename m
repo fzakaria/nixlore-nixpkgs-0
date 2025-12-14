@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages: pin mini_magick to 5.2.0
-Date: Sun, 14 Dec 2025 04:46:53 +0000
-Message-ID: <464673.closed.1765687613@nixpkgs.nixlore.dev>
-In-Reply-To: <464673@nixpkgs.nixlore.dev>
-References: <464673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] glaze: add a few missing build-time options
+Date: Sun, 14 Dec 2025 05:36:35 +0000
+Message-ID: <464820.c3650253281@nixpkgs.nixlore.dev>
+In-Reply-To: <464820@nixpkgs.nixlore.dev>
+References: <464820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464673
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464820#issuecomment-3650253281
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can this be merged?
