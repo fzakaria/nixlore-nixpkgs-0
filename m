@@ -1,51 +1,55 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-create-agent: use go 1.24
-Date: Sun, 14 Dec 2025 12:32:12 +0000
-Message-ID: <470717.c3650882994@nixpkgs.nixlore.dev>
-In-Reply-To: <470717@nixpkgs.nixlore.dev>
-References: <470717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yq-go: 4.49.2 -> 4.50.1
+Date: Sun, 14 Dec 2025 12:33:41 +0000
+Message-ID: <470721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470717#issuecomment-3650882994
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470721
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release notes: https://github.com/mikefarah/yq/releases/tag/v4.50.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 470717`
-Commit: [`59d0d515359151a4a61b84ecd6bffb2d47fef4a5`](https://github.com/NixOS/nixpkgs/commit/59d0d515359151a4a61b84ecd6bffb2d47fef4a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59d0d515359151a4a61b84ecd6bffb2d47fef4a5..pull/470717/head))
-Merge: [`3b7cce8e068179090e4809ec4be762693438da79`](https://github.com/NixOS/nixpkgs/commit/3b7cce8e068179090e4809ec4be762693438da79)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/thesn10/nixpkgs-review-gha/actions/runs/20207883118
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- arduino-create-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arduino-create-agent
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- arduino-create-agent
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- arduino-create-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/470721
+base-commit: b63f21d0b9c06d36bfc66f47b69fd3049075ee82
