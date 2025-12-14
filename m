@@ -1,37 +1,24 @@
-From: "7karni" <7karni@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] istat-menus: 7.10.4 -> 7.20
-Date: Sun, 14 Dec 2025 03:48:21 +0000
-Message-ID: <470610.patch.20c8f6b34b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <470610@nixpkgs.nixlore.dev>
-References: <470610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] istat-menus: 7.10.4 -> 7.20
+Date: Sun, 14 Dec 2025 03:48:34 +0000
+Message-ID: <470611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470610/commits/20c8f6b34b1be4d9c6147341018a2387735e0ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470611
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 139fb487b6cf73d16fd26f49a01df541245977f8)
----
- pkgs/by-name/is/istat-menus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #465229.
 
-diff --git a/pkgs/by-name/is/istat-menus/package.nix b/pkgs/by-name/is/istat-menus/package.nix
-index b01cbd3a3755..8f1a1391409d 100644
---- a/pkgs/by-name/is/istat-menus/package.nix
-+++ b/pkgs/by-name/is/istat-menus/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "istat-menus";
--  version = "7.10.4";
-+  version = "7.20";
- 
-   src = fetchurl {
-     url = "https://cdn.istatmenus.app/files/istatmenus${lib.versions.major finalAttrs.version}/versions/iStatMenus${finalAttrs.version}.zip";
--    hash = "sha256-9fw0J492ywzuKXGR47WAjL6IROCRByCn7KsbQecUU+w=";
-+    hash = "sha256-oJApYp7ejtcMrm7CyeohV/euXYkJJ0yCRBW2i5AgcEE=";
-   };
- 
-   sourceRoot = ".";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470611
+base-commit: 6fc6c1ff42e7229629c4638f3f1efdef789529f8
