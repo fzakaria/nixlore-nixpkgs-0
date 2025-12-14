@@ -1,39 +1,81 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] web-archives: 0.5.0 -> 0.5.1
-Date: Sun, 14 Dec 2025 03:01:33 +0000
-Message-ID: <470595.patch.86bcec6c084f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] lx-music-desktop: add desktop item and icons
+Date: Sun, 14 Dec 2025 03:01:34 +0000
+Message-ID: <470595.patch.fe6705cbce4a@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/86bcec6c084fd351f763e403d8db429739c07c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/fe6705cbce4a2c107fdb13d7defd33016fa8934f
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/web-archives/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lx/lx-music-desktop/package.nix | 30 ++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/pkgs/by-name/we/web-archives/package.nix b/pkgs/by-name/we/web-archives/package.nix
-index d59c456cc2c9..3809f569baea 100644
---- a/pkgs/by-name/we/web-archives/package.nix
-+++ b/pkgs/by-name/we/web-archives/package.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
+index 6dfb17d1c8e2..cf45e52ae796 100644
+--- a/pkgs/by-name/lx/lx-music-desktop/package.nix
++++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
+@@ -6,7 +6,9 @@
+   fetchFromGitHub,
+   replaceVars,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "web-archives";
--  version = "0.5.0";
-+  version = "0.5.1";
++  copyDesktopItems,
+   makeWrapper,
++  makeDesktopItem,
  
-   src = fetchFromGitHub {
-     owner = "birros";
-     repo = "web-archives";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-EYHChI+4tpjRp4KveHTB+5BSLtw0YLp5z2JJmA0xTlM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aP42WiSmpkAw7FtxUftIsHKDztt60xKcL8Zq2iTSRn8=";
+   electron_37,
+   commandLineArgs ? "",
+@@ -26,6 +28,28 @@ buildNpmPackage rec {
+     hash = "sha256-g4QVpymzoRKIq70aRLXGFmUmIpSiXIZThrp8fumBKTQ=";
    };
  
-   web-archive-darkreader = fetchurl {
++  desktopItems = [
++    (makeDesktopItem {
++      categories = [
++        "Utility"
++        "AudioVideo"
++        "Audio"
++        "Player"
++        "Music"
++      ];
++      desktopName = "LX Music Desktop";
++      exec = "lx-music-desktop";
++      genericName = "Music Player";
++      icon = "lx-music-desktop";
++      mimeTypes = [ "x-scheme-handler/lxmusic" ];
++      name = "lx-music-desktop";
++      startupNotify = false;
++      startupWMClass = "lx-music-desktop";
++      terminal = false;
++      type = "Application";
++    })
++  ];
++
+   patches = [
+     # set electron version and dist dir
+     # disable before-pack: it would copy prebuilt libraries
+@@ -36,6 +60,7 @@ buildNpmPackage rec {
+ 
+   nativeBuildInputs = [
+     makeWrapper
++    copyDesktopItems
+   ];
+ 
+   npmDepsHash = "sha256-t6I8ch36Yh6N+qZy4/yr/gSyJ3qdyMWss5LbsagEFMQ=";
+@@ -75,6 +100,11 @@ buildNpmPackage rec {
+     cp -r build/*-unpacked/{locales,resources{,.pak}} "$out/opt/lx-music-desktop"
+     rm "$out/opt/lx-music-desktop/resources/app-update.yml"
+ 
++    for size in 16 32 48 64 128 256 512; do
++      install -D -m 444 resources/icons/"$size"x"$size".png \
++        $out/share/icons/hicolor/"$size"x"$size"/apps/lx-music-desktop.png
++    done
++
+     runHook postInstall
+   '';
+ 
