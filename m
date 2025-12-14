@@ -1,68 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 4.0.4 -> 4.0.5
-Date: Sun, 14 Dec 2025 14:06:47 +0000
-Message-ID: <470547.r3575368605@nixpkgs.nixlore.dev>
-In-Reply-To: <470547@nixpkgs.nixlore.dev>
-References: <470547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cow: add homepage
+Date: Sun, 14 Dec 2025 14:07:33 +0000
+Message-ID: <470479.rc2617148905@nixpkgs.nixlore.dev>
+In-Reply-To: <470479.rc2617121341@nixpkgs.nixlore.dev>
+References: <470479@nixpkgs.nixlore.dev> <470479.rc2617121341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470547#pullrequestreview-3575368605
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470479#discussion_r2617148905
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/cow/default.nix b/pkgs/development/ocaml-modules/cow/default.nix
+> @@ -36,6 +36,7 @@ buildDunePackage rec {
+>        Markdown, to name but a few! This library provides OCaml combinators
+>        for these web formats.
+>      '';
+> +    homepage = "https://mirage.github.io/ocaml-cow/";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470547`
-Commit: `2e2939ae6c0d0720b1b4c258cf6be2cad9e6c411`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pgroonga
-- postgresql15Packages.pgroonga
-- postgresql16Packages.pgroonga
-- postgresqlPackages.pgroonga (postgresql17Packages.pgroonga)
-- postgresql18Packages.pgroonga
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pgroonga
-- postgresql15Packages.pgroonga
-- postgresql16Packages.pgroonga
-- postgresqlPackages.pgroonga (postgresql17Packages.pgroonga)
-- postgresql18Packages.pgroonga
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pgroonga
-- postgresql15Packages.pgroonga
-- postgresql16Packages.pgroonga
-- postgresqlPackages.pgroonga (postgresql17Packages.pgroonga)
-- postgresql18Packages.pgroonga
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pgroonga
-- postgresql15Packages.pgroonga
-- postgresql16Packages.pgroonga
-- postgresqlPackages.pgroonga (postgresql17Packages.pgroonga)
-- postgresql18Packages.pgroonga
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+But https://mirage.github.io/ocaml-cow/ barely has any information, the only one being https://mirage.github.io/ocaml-cow/cow/index.html, and still barely has any information...
