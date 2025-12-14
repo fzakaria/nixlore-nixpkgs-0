@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flirt: 0.4 -> 0.4.1
-Date: Sun, 14 Dec 2025 08:48:43 +0000
-Message-ID: <470658.patch.263407a0fbe7@nixpkgs.nixlore.dev>
-In-Reply-To: <470658@nixpkgs.nixlore.dev>
-References: <470658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sc-controller: 0.5.4 -> 0.5.5
+Date: Sun, 14 Dec 2025 08:49:33 +0000
+Message-ID: <470659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470658/commits/263407a0fbe7aa6379e1b746d425d246ef879454
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flirt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470545.
 
-diff --git a/pkgs/by-name/fl/flirt/package.nix b/pkgs/by-name/fl/flirt/package.nix
-index 9ed8058c41c1..38614215dea0 100644
---- a/pkgs/by-name/fl/flirt/package.nix
-+++ b/pkgs/by-name/fl/flirt/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "flirt";
--  version = "0.4";
-+  version = "0.4.1";
- 
-   src = fetchFromSourcehut {
-     owner = "~hadronized";
-     repo = "flirt";
-     rev = "v${version}";
--    hash = "sha256-wH6WLLUqUj5YrrudNbGkzZ4i15xRPDBE3UKwyhkQSxg=";
-+    hash = "sha256-L7BiNA/cG7e1GX9sOxwwLS5+2/Tpb1PeA/2rPz8ALf8=";
-   };
- 
--  cargoHash = "sha256-m1aLJFa6C5X9HwNweezoUcFnpG09AuYf9ooet8GUGFE=";
-+  cargoHash = "sha256-roPPL9zR8JBr3Ya2IhkvIOfnKxuRSXdxxaJ80ZUK87M=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470659
+base-commit: e5add46606f4da3b0fc2b7bbaa06aab05c1f8110
