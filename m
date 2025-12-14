@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: 143.0.3650.66 -> 143.0.3650.80
-Date: Sun, 14 Dec 2025 12:39:59 +0000
-Message-ID: <470303.merged.1765715999@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 12:40:39 +0000
+Message-ID: <470303.c3650898673@nixpkgs.nixlore.dev>
 In-Reply-To: <470303@nixpkgs.nixlore.dev>
 References: <470303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470303#issuecomment-3650898673
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b7fba7d48dd10dd5111155f59c93bb21eeb2c14.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-470303-to-release-25.05 origin/release-25.05
+cd .worktree/backport-470303-to-release-25.05
+git switch --create backport-470303-to-release-25.05
+git cherry-pick -x e2395cd63edaf78d5d1ad8c1f9c7743449e5cbbe
+```
