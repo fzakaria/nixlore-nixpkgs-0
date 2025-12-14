@@ -1,15 +1,15 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sioyek: Couldn't load pipewire
-Date: Sun, 14 Dec 2025 08:44:37 +0000
-Message-ID: <432137.c3650489193@nixpkgs.nixlore.dev>
-In-Reply-To: <432137@nixpkgs.nixlore.dev>
-References: <432137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.time-machine: 2.16.0 -> 2.17.0
+Date: Sun, 14 Dec 2025 14:46:43 +0000
+Message-ID: <432222.closed.1765723603@nixpkgs.nixlore.dev>
+In-Reply-To: <432222@nixpkgs.nixlore.dev>
+References: <432222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432137#issuecomment-3650489193
-X-GitHub-Login: nektro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-melonDS was previously affected by this issue in #409850
+Closed without merging.
