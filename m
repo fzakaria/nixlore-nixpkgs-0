@@ -1,58 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.geodatasets: 2024.8.0 -> 2025.12.0
-Date: Sun, 14 Dec 2025 11:52:37 +0000
-Message-ID: <470571.c3650774131@nixpkgs.nixlore.dev>
-In-Reply-To: <470571@nixpkgs.nixlore.dev>
-References: <470571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: fix GOFLAGS for structuredAttrs
+Date: Sun, 14 Dec 2025 11:54:29 +0000
+Message-ID: <470709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470571#issuecomment-3650774131
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470709
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Related: https://github.com/NixOS/nixpkgs/pull/470403
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 470571`
-Commit: `a62eb5dcfafa129579707c24869cb49a2a5d88eb`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 32 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-- python312Packages.msticpy
-- python312Packages.msticpy.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python313Packages.folium
-- python313Packages.folium.dist
-- python313Packages.geodatasets
-- python313Packages.geodatasets.dist
-- python313Packages.inequality
-- python313Packages.inequality.dist
-- python313Packages.libpysal
-- python313Packages.libpysal.dist
-- python313Packages.mapclassify
-- python313Packages.mapclassify.dist
-- python313Packages.momepy
-- python313Packages.momepy.dist
-- python313Packages.msticpy
-- python313Packages.msticpy.dist
-- python313Packages.osmnx
-- python313Packages.osmnx.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470709
+base-commit: 97f6e6fd6007f8925a797cbc463c9cbf1708a02a
