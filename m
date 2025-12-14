@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optnix: 0.3.0 -> 0.3.1
-Date: Sun, 14 Dec 2025 10:19:46 +0000
-Message-ID: <470673.c3650665000@nixpkgs.nixlore.dev>
-In-Reply-To: <470673@nixpkgs.nixlore.dev>
-References: <470673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awsiotsdk: 1.26.0 -> 1.27.0
+Date: Sun, 14 Dec 2025 10:20:17 +0000
+Message-ID: <470649.c3650665455@nixpkgs.nixlore.dev>
+In-Reply-To: <470649@nixpkgs.nixlore.dev>
+References: <470649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470673#issuecomment-3650665000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470649#issuecomment-3650665455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-470673-to-release-25.11 origin/release-25.11
-cd .worktree/backport-470673-to-release-25.11
-git switch --create backport-470673-to-release-25.11
-git cherry-pick -x 35ac3d59c758d1098ef5ac8b292298fa1a6a14ea
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470649`
+Commit: `0ccff7667856d99fac55ada2d386f773e9843b7a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- home-assistant-component-tests.lg_thinq
+- python312Packages.awsiotsdk
+- python312Packages.awsiotsdk.dist
+- python312Packages.pyworxcloud
+- python312Packages.pyworxcloud.dist
+- python312Packages.thinqconnect
+- python312Packages.thinqconnect.dist
+- python313Packages.awsiotsdk
+- python313Packages.awsiotsdk.dist
+- python313Packages.pyworxcloud
+- python313Packages.pyworxcloud.dist
+- python313Packages.thinqconnect
+- python313Packages.thinqconnect.dist
