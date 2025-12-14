@@ -1,23 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylance: 0.39.0 -> 1.0.0
-Date: Sun, 14 Dec 2025 02:04:30 +0000
-Message-ID: <470252.c3650057445@nixpkgs.nixlore.dev>
-In-Reply-To: <470252@nixpkgs.nixlore.dev>
-References: <470252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.12 -> 1.12.13
+Date: Sun, 14 Dec 2025 02:05:03 +0000
+Message-ID: <470489.c3650057748@nixpkgs.nixlore.dev>
+In-Reply-To: <470489@nixpkgs.nixlore.dev>
+References: <470489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470252#issuecomment-3650057445
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470489#issuecomment-3650057748
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Polars changed the path
-They changed this to nest under runtime
-So this has to be updated to be py-polars/runtime
+## `nixpkgs-review` result
 
-https://github.com/pola-rs/polars/commit/d3aa828eebe029e73a33b6e247cae95f03206666
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Let me check the exact path (verify that there hasn't been changes since then).
+Command: `nixpkgs-review pr 470489 --package nixosTests.sing-box --package sing-box`
+Commit: `648e433bb49a685ca81a73eb9fe7556904ece4e0`
 
-I would force push myself, but I recently had a daughter so I'm stuck on my phone for a while)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
