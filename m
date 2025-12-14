@@ -1,20 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.smtml: 0.17.0 -> 0.18.0
-Date: Sun, 14 Dec 2025 01:49:51 +0000
-Message-ID: <467671.r3574671669@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 02:11:18 +0000
+Message-ID: <467671.c3650062446@nixpkgs.nixlore.dev>
 In-Reply-To: <467671@nixpkgs.nixlore.dev>
 References: <467671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467671#pullrequestreview-3574671669
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467671#issuecomment-3650062446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ethancedwards8 wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
