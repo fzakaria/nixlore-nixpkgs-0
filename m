@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/nebula: short-circuit connectivity checks
-Date: Sun, 14 Dec 2025 00:18:48 +0000
-Message-ID: <469058.c3649967215@nixpkgs.nixlore.dev>
-In-Reply-To: <469058@nixpkgs.nixlore.dev>
-References: <469058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szurubooru: wrap szuru-admin with the required ffmpeg version
+Date: Sun, 14 Dec 2025 00:19:16 +0000
+Message-ID: <469517.merged.1765671556@nixpkgs.nixlore.dev>
+In-Reply-To: <469517@nixpkgs.nixlore.dev>
+References: <469517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469058#issuecomment-3649967215
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469517
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #470568
+Merged into master as 25bc031dcec4760e7f1e3333772b2d3b922ffdb8.
