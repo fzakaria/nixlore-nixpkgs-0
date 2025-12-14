@@ -1,16 +1,26 @@
-From: "enpassant" <enpassant@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: megasync: fails to build
-Date: Sun, 14 Dec 2025 07:54:26 +0000
-Message-ID: <470381.c3650445128@nixpkgs.nixlore.dev>
-In-Reply-To: <470381@nixpkgs.nixlore.dev>
-References: <470381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rank-bm25: fix src.repo, replace src.rev with src.tag
+Date: Sun, 14 Dec 2025 07:57:43 +0000
+Message-ID: <470475.rc2616815753@nixpkgs.nixlore.dev>
+In-Reply-To: <470475.rc2616683422@nixpkgs.nixlore.dev>
+References: <470475@nixpkgs.nixlore.dev> <470475.rc2616683422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470381#issuecomment-3650445128
-X-GitHub-Login: enpassant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470475#discussion_r2616815753
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exact same problem in home-manager:
-` services.megasync.enable = true`
+> diff --git a/pkgs/development/python-modules/rank-bm25/default.nix b/pkgs/development/python-modules/rank-bm25/default.nix
+> @@ -16,8 +16,8 @@ buildPythonPackage {
+>    # Pypi source package doesn't contain tests
+>    src = fetchFromGitHub {
+>      owner = "dorianbrown";
+> -    repo = "rank-bm25";
+> -    rev = version;
+> +    repo = "rank_bm25";
+> +    tag = version;
+>      hash = "sha256-+BxQBflMm2AvCLAFFj52Jpkqn+KErwYXU1wztintgOg=";
+
+I typoed, sorry!
