@@ -1,40 +1,40 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] python3Packages.pylion: update src to use github
-Date: Sun, 14 Dec 2025 16:01:12 +0000
-Message-ID: <470777.patch.664d606d162b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] python3Packages.pyls-flake8: correct typo in src.version
+Date: Sun, 14 Dec 2025 16:01:13 +0000
+Message-ID: <470777.patch.c6931e6c9d98@nixpkgs.nixlore.dev>
 In-Reply-To: <470777@nixpkgs.nixlore.dev>
 References: <470777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/664d606d162b314d70147034b83dda81e5a1c1c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/c6931e6c9d981f8e24204c9ea309aea04b106cdb
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylion/default.nix | 4 ++--
+ pkgs/development/python-modules/pyls-flake8/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylion/default.nix b/pkgs/development/python-modules/pylion/default.nix
-index f93a6078a364..1e2a0e5e768a 100644
---- a/pkgs/development/python-modules/pylion/default.nix
-+++ b/pkgs/development/python-modules/pylion/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromBitbucket,
-+  fetchFromGitHub,
-   h5py,
-   termcolor,
-   pexpect,
-@@ -15,7 +15,7 @@ buildPythonPackage {
-   version = "0.5.3";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/pyls-flake8/default.nix b/pkgs/development/python-modules/pyls-flake8/default.nix
+index 02a8af9b187c..166d1513fa50 100644
+--- a/pkgs/development/python-modules/pyls-flake8/default.nix
++++ b/pkgs/development/python-modules/pyls-flake8/default.nix
+@@ -7,7 +7,7 @@
+   pythonOlder,
+ }:
  
--  src = fetchFromBitbucket {
-+  src = fetchFromGitHub {
-     owner = "dtrypogeorgos";
-     repo = "pylion";
-     # Version is set in setup.cfg, but not in a git tag / bitbucket release
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "pyls-flake8";
+   version = "0.4.0";
+   format = "setuptools";
+@@ -16,7 +16,7 @@ buildPythonPackage {
+   src = fetchFromGitHub {
+     owner = "emanspeaks";
+     repo = "pyls-flake8";
+-    rev = "v{version}";
++    rev = "v${version}";
+     sha256 = "14wkmwh8mqr826vdzxhvhdwrnx2akzmnbv3ar391qs4imwqfjx3l";
+   };
+ 
