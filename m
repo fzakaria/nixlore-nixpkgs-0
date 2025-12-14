@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] komikku: 1.96.0 -> 1.97.0
-Date: Sun, 14 Dec 2025 13:18:06 +0000
-Message-ID: <470713.c3650995228@nixpkgs.nixlore.dev>
-In-Reply-To: <470713@nixpkgs.nixlore.dev>
-References: <470713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vencord: 1.13.6 -> 1.13.8
+Date: Sun, 14 Dec 2025 13:18:08 +0000
+Message-ID: <470679.c3650995299@nixpkgs.nixlore.dev>
+In-Reply-To: <470679@nixpkgs.nixlore.dev>
+References: <470679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470713#issuecomment-3650995228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470679#issuecomment-3650995299
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
