@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.decorator: fix build with structuredAttrs
-Date: Sun, 14 Dec 2025 11:26:03 +0000
-Message-ID: <470696.closed.1765711563@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 11:26:04 +0000
+Message-ID: <470696.reopened.1765711564@nixpkgs.nixlore.dev>
 In-Reply-To: <470696@nixpkgs.nixlore.dev>
 References: <470696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
