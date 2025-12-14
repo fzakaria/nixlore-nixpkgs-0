@@ -1,19 +1,19 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.20.3 -> 2.20.4
-Date: Sun, 14 Dec 2025 09:03:19 +0000
-Message-ID: <469988.r3574902074@nixpkgs.nixlore.dev>
-In-Reply-To: <469988@nixpkgs.nixlore.dev>
-References: <469988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: 24.1std.0.1077 -> 25.1std.0.1129
+Date: Sun, 14 Dec 2025 09:05:53 +0000
+Message-ID: <469684.r3574904226@nixpkgs.nixlore.dev>
+In-Reply-To: <469684@nixpkgs.nixlore.dev>
+References: <469684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469988#pullrequestreview-3574902074
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469684#pullrequestreview-3574904226
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Builds and runs (GUI opens). And tests pass. Thanks!
 
-Reviewed-by: robsliwi <robsliwi@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
