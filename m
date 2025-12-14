@@ -1,55 +1,71 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vencord: 1.13.6 -> 1.13.8
-Date: Sun, 14 Dec 2025 07:41:56 +0000
-Message-ID: <470647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.13.6 -> 1.13.8
+Date: Sun, 14 Dec 2025 07:41:57 +0000
+Message-ID: <470647.patch.2a3c746451fb@nixpkgs.nixlore.dev>
+In-Reply-To: <470647@nixpkgs.nixlore.dev>
+References: <470647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470647/commits/2a3c746451fbc4a59f84f4aedabec9b513232824
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Vendicated/Vencord/compare/v1.13.6...v1.13.8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ve/vencord/fix-deps.patch | 8 +++++---
+ pkgs/by-name/ve/vencord/package.nix    | 6 +++---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470647
-base-commit: 0b7f9782007bce4a7a7adc4c22999582dddc60d1
+diff --git a/pkgs/by-name/ve/vencord/fix-deps.patch b/pkgs/by-name/ve/vencord/fix-deps.patch
+index 7e9757080b5e..01ce29da97bb 100644
+--- a/pkgs/by-name/ve/vencord/fix-deps.patch
++++ b/pkgs/by-name/ve/vencord/fix-deps.patch
+@@ -1,13 +1,15 @@
+ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+-index 2ba2d317..9758074b 100644
++index 92c50e4e..67a306eb 100644
+ --- a/pnpm-lock.yaml
+ +++ b/pnpm-lock.yaml
+-@@ -162,7 +162,7 @@ importers:
++@@ -156,8 +156,8 @@ importers:
+          specifier: ^22.13.4
+          version: 22.13.13
+        '@types/react':
+ -        specifier: 18.3.1
++-        version: 18.3.1
+ +        specifier: 19.0.12
+-         version: 19.0.12
+++        version: 19.0.12
+        '@types/react-dom':
+          specifier: 18.3.1
++         version: 18.3.1
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 1f376455f16a..6a5d5dd1c4c7 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.13.6";
++  version = "1.13.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QY23r5URr0yDuZXamnW7Nrp+GAJOZ2Q+yZiyEHB8+o8=";
++    hash = "sha256-qVR5LcRWuh5KUoK0VRTpjEK3Er8VNjb71NP5G3RSDQM=";
+   };
+ 
+   patches = [ ./fix-deps.patch ];
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (pnpm_10.fetchDeps {
+       inherit (finalAttrs) pname src;
+       fetcherVersion = 2;
+-      hash = "sha256-5MjxEs+jbowJJbJ9+Z+vppFImpB+PZzEhntwRAgv+xM=";
++      hash = "sha256-M9yZxBtuZg5KwG2Sli+f6Ionwccq7F7tI8/FnP1iObA=";
+     }).overrideAttrs
+       { inherit (finalAttrs) patches postPatch; };
+ 
