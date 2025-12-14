@@ -1,93 +1,152 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.85.111 -> 1.85.116
-Date: Sun, 14 Dec 2025 18:45:20 +0000
-Message-ID: <470811.c3651803733@nixpkgs.nixlore.dev>
-In-Reply-To: <470811@nixpkgs.nixlore.dev>
-References: <470811@nixpkgs.nixlore.dev>
+Subject: nixos/fcitx5: Bug referencing Qt5 package (libsForQt5.fcitx5-with-addons does not exist)
+Date: Sun, 14 Dec 2025 18:45:43 +0000
+Message-ID: <470817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470811#issuecomment-3651803733
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470817
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#470811](https://github.com/NixOS/nixpkgs/pull/470811)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 470811`
-Commit: [`dc552fc4e56fcba97860070701b19ae62f29d275`](https://github.com/NixOS/nixpkgs/commit/dc552fc4e56fcba97860070701b19ae62f29d275) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc552fc4e56fcba97860070701b19ae62f29d275..pull/470811/head))
-Merge: [`81f18ae700180fdff83c819e41d8ba542cb98505`](https://github.com/NixOS/nixpkgs/commit/81f18ae700180fdff83c819e41d8ba542cb98505)
+### Describe the bug
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20212414070
+In `nixos/modules/i18n/input-method/fcitx5.nix`, the Qt5 variant of fcitx5 is referenced as `libsForQt5.fcitx5-with-addons`, but this attribute does not exist. As a result, when plasma6Support is set to false, package resolution for fcitx5 fails.
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-470811-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/dq9mda992s56ny7jpq30dmp1dbkfm2z3-brave-1.85.116
+Relevant section (as of 2024-12-14, commit 11cb3517b3af6af300dd6c055aeda73c9bf52c48):
+```nix
+  fcitx5Package =
+    if cfg.plasma6Support then
+      pkgs.qt6Packages.fcitx5-with-addons.override { inherit (cfg) addons; }
+    else
+      pkgs.libsForQt5.fcitx5-with-addons.override { inherit (cfg) addons; };
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-470811-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/3p5iiqa927zg0b7292b1c8i1lmvg5bay-brave-1.85.116
+
+Since `pkgs.libsForQt5.fcitx5-with-addons` does not exist, this causes an error with nixos-rebuild and similar operations.
+
+### Steps to reproduce
+
+1. Enable fcitx5 with `services.desktopManager.plasma6.enable = false`.
+2. Run the system rebuild (e.g., `nixos-rebuild switch`).
+3. Package resolution fails with an error.
+
+### Expected behaviour
+
+The Qt5 fcitx5 addon package should resolve and install correctly. The relevant code should reference an existing package (e.g., `pkgs.fcitx5-with-addons`).
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+> Building NixOS configuration
+fetching git input 'git+file:///etc/dotfiles'
+warning: Git tree '/etc/dotfiles' is dirty
+error:
+       … while calling the 'head' builtin
+         at /nix/store/qzm4sksyx1q1g872xxkr1160hhqlk9nm-source/lib/attrsets.nix:1696:13:
+         1695|           if length values == 1 || pred here (elemAt values 1) (head values) then
+         1696|             head values
+             |             ^
+         1697|           else
+
+       … while evaluating the attribute 'value'
+         at /nix/store/qzm4sksyx1q1g872xxkr1160hhqlk9nm-source/lib/modules.nix:1118:7:
+         1117|     // {
+         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |       ^
+         1119|       inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attribute 'fcitx5-with-addons' missing
+       at /nix/store/j9vi4cb7v9g8bsvwxz2v26gxhypr1isr-source/modules/i18n/input-method/fcitx5.nix:19:19:
+           18|         type = lib.types.package;
+           19|         default = pkgs.libsForQt5.fcitx5-with-addons;
+             |                   ^
+           20|         example = lib.literalExpression "pkgs.kdePackages.fcitx5-with-addons";
+┏━ 1 Errors:
+┃ error:
+┃        … while calling the 'head' builtin
+┃          at /nix/store/qzm4sksyx1q1g872xxkr1160hhqlk9nm-source/lib/attrsets.nix:1696:13:
+┃          1695|           if length values == 1 || pred here (elemAt values 1) (head values) then
+┃          1696|             head values
+┃              |             ^
+┃          1697|           else
+┃
+┃        … while evaluating the attribute 'value'
+┃          at /nix/store/qzm4sksyx1q1g872xxkr1160hhqlk9nm-source/lib/modules.nix:1118:7:
+┃          1117|     // {
+┃          1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+┃              |       ^
+┃          1119|       inherit (res.defsFinal') highestPrio;
+┃
+┃        (stack trace truncated; use '--show-trace' to show the full trace)
+┃
+┃        error: attribute 'fcitx5-with-addons' missing
+┃        at /nix/store/j9vi4cb7v9g8bsvwxz2v26gxhypr1isr-source/modules/i18n/input-method/fcitx5.nix:19:19:
+┃            18|         type = lib.types.package;
+┃            19|         default = pkgs.libsForQt5.fcitx5-with-addons;
+┃              |                   ^
+┃            20|         example = lib.literalExpression "pkgs.kdePackages.fcitx5-with-addons";
+┣━━━
+┗━ ∑ ⚠ Exited with 1 errors reported by nix at 03:31:14 after 9s
+Error:
+   0: Command exited with status Exited(1)
+
+Location:
+   src/commands.rs:217
 ```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-470811-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/vjjgjk0jg58554cklay04xw9hairb715-brave-1.85.116
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-470811-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/9fxjdfcwrbxq9z2qrsfygv9aivjywgzf-brave-1.85.116
-```
----
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+### Additional context
 
-- brave
+Reference: https://github.com/NixOS/nixpkgs/blob/11cb3517b3af6af300dd6c055aeda73c9bf52c48/nixos/modules/i18n/input-method/fcitx5.nix
 
----
-### `aarch64-linux`
+The attribute `libsForQt5.fcitx5-with-addons` does not exist in `pkgs` nor in `libsForQt5`.
 
-  :white_check_mark: 1 package built:
+### System metadata
 
-- brave
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.30, NixOS, 25.05 (Warbler), 25.05.20250523.11cb351`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/sei40kr/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/sei40kr/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/sei40kr/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/sei40kr/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/wb91j9c6gm6fqn30jxc4jf2nfs4mb4s8-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/5j5y90a6m6jssvg2xybf86xgkjfa4zab-source`
+
+### Notify maintainers
+
+@poscat0x04
 
 ---
-### `x86_64-darwin` (sandbox = true)
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-  :white_check_mark: 1 package built:
+### I assert that this issue is relevant for Nixpkgs
 
-- brave
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- brave
+GitHub: https://github.com/NixOS/nixpkgs/issues/470817
