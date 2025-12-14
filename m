@@ -1,32 +1,34 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xf86-video-nouveau: 3ee7cbc... -> 1.0.18, refactor, move to pkgs/by-name & rename from xorg.xf86videonouveau
-Date: Sun, 14 Dec 2025 04:20:31 +0000
-Message-ID: <470613.patch.b565132d52c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xf86-video-s3virge: refactor, move to pkgs/by-name & rename from xorg.xf86videos3virge
+Date: Sun, 14 Dec 2025 04:20:32 +0000
+Message-ID: <470613.patch.580c18b275ee@nixpkgs.nixlore.dev>
 In-Reply-To: <470613@nixpkgs.nixlore.dev>
 References: <470613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470613/commits/b565132d52c9d551ffb95e9c6cfac3f449bc036b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470613/commits/580c18b275eefabb630894c14e87fc481d341cd1
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+relevant changes:
+- switch to GitLab source instead of release tarball
 ---
- .../by-name/xf/xf86-video-nouveau/package.nix | 62 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 44 +------------
+ .../by-name/xf/xf86-video-s3virge/package.nix | 57 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 10 ---
+ pkgs/servers/x11/xorg/overrides.nix           |  6 --
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 66 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/xf/xf86-video-nouveau/package.nix
+ 5 files changed, 61 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xf86-video-s3virge/package.nix
 
-diff --git a/pkgs/by-name/xf/xf86-video-nouveau/package.nix b/pkgs/by-name/xf/xf86-video-nouveau/package.nix
+diff --git a/pkgs/by-name/xf/xf86-video-s3virge/package.nix b/pkgs/by-name/xf/xf86-video-s3virge/package.nix
 new file mode 100644
-index 000000000000..7763c58ed1bb
+index 000000000000..c36de3ad4838
 --- /dev/null
-+++ b/pkgs/by-name/xf/xf86-video-nouveau/package.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/xf/xf86-video-s3virge/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  stdenv,
@@ -36,22 +38,20 @@ index 000000000000..7763c58ed1bb
 +  util-macros,
 +  xorg-server,
 +  xorgproto,
-+  libdrm,
 +  libpciaccess,
-+  udev,
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xf86-video-nouveau";
-+  version = "1.0.18";
++  pname = "xf86-video-s3virge";
++  version = "1.11.1";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
 +    owner = "driver";
-+    repo = "xf86-video-nouveau";
-+    tag = "xf86-video-nouveau-${finalAttrs.version}";
-+    hash = "sha256-gsrq32h0EKesivMoNbe1Thlc7FfubmS6zdwQmMxHsOk=";
++    repo = "xf86-video-s3virge";
++    tag = "xf86-video-s3virge-${finalAttrs.version}";
++    hash = "sha256-UxAzsevKIMA3p6Q5cKjRPOku4cfbXiLmcJQWNEjpu7s=";
 +  };
 +
 +  strictDeps = true;
@@ -66,73 +66,68 @@ index 000000000000..7763c58ed1bb
 +  buildInputs = [
 +    xorg-server
 +    xorgproto
-+    libdrm
 +    libpciaccess
-+    udev
 +  ];
 +
 +  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-nouveau-(.*)" ]; };
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-s3virge-(.*)" ]; };
 +  };
 +
 +  meta = {
-+    description = "Xorg X server driver for NVIDIA video cards";
-+    homepage = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-nouveau";
++    description = "S3 ViRGE video driver for the Xorg X server";
++    homepage = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-s3virge";
 +    license = with lib.licenses; [
++      x11
++      free # unknown free license TODO add to spdx
 +      mit
-+      hpndSellVariant
-+      # possibly unfree code according to the manpage in the repo
-+      # https://gitlab.freedesktop.org/xorg/driver/xf86-video-nouveau/-/merge_requests/17
-+      # unfree
 +    ];
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
++    badPlatforms = lib.platforms.aarch64;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index de0b8fd1a972..bec8cbc83b3f 100644
+index bec8cbc83b3f..e7a7357ab29b 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -134,6 +134,7 @@
-   xf86-input-void,
+@@ -135,6 +135,7 @@
    xf86-video-ark,
    xf86-video-geode,
-+  xf86-video-nouveau,
+   xf86-video-nouveau,
++  xf86-video-s3virge,
    xfd,
    xfontsel,
    xfs,
-@@ -346,6 +347,7 @@ self: with self; {
-   xf86inputvoid = xf86-input-void;
+@@ -348,6 +349,7 @@ self: with self; {
    xf86videoark = xf86-video-ark;
    xf86videogeode = xf86-video-geode;
-+  xf86videonouveau = xf86-video-nouveau;
+   xf86videonouveau = xf86-video-nouveau;
++  xf86videos3virge = xf86-video-s3virge;
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
    xorgdocs = xorg-docs;
-@@ -1084,48 +1086,6 @@ self: with self; {
+@@ -1292,44 +1294,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xf86videonouveau = callPackage (
+-  xf86videos3virge = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
 -      fetchurl,
 -      xorgproto,
--      libdrm,
--      udev,
 -      libpciaccess,
 -      xorgserver,
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xf86-video-nouveau";
--      version = "3ee7cbca8f9144a3bb5be7f71ce70558f548d268";
+-      pname = "xf86-video-s3virge";
+-      version = "1.11.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-nouveau/-/archive/3ee7cbca8f9144a3bb5be7f71ce70558f548d268/xf86-video-nouveau-3ee7cbca8f9144a3bb5be7f71ce70558f548d268.tar.bz2";
--        sha256 = "0rhs3z274jdzd82pcsl25xn8hmw6i4cxs2kwfnphpfhxbbkiq7wl";
+-        url = "mirror://xorg/individual/driver/xf86-video-s3virge-1.11.1.tar.xz";
+-        sha256 = "1qzfcq3rlpfdb6qxz8hrp9py1q11vyzl4iqxip1vpgfnfn83vl6f";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -142,8 +137,6 @@ index de0b8fd1a972..bec8cbc83b3f 100644
 -      nativeBuildInputs = [ pkg-config ];
 -      buildInputs = [
 -        xorgproto
--        libdrm
--        udev
 -        libpciaccess
 -        xorgserver
 -      ];
@@ -156,58 +149,54 @@ index de0b8fd1a972..bec8cbc83b3f 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xf86videonv = callPackage (
+   xf86videosavage = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 318650fff725..301bbef80990 100755
+index 301bbef80990..a7aa264a8e2f 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -466,6 +466,7 @@ print OUT <<EOF;
-   xf86-input-void,
+@@ -467,6 +467,7 @@ print OUT <<EOF;
    xf86-video-ark,
    xf86-video-geode,
-+  xf86-video-nouveau,
+   xf86-video-nouveau,
++  xf86-video-s3virge,
    xfd,
    xfontsel,
    xfs,
-@@ -678,6 +679,7 @@ self: with self; {
-   xf86inputvoid = xf86-input-void;
+@@ -680,6 +681,7 @@ self: with self; {
    xf86videoark = xf86-video-ark;
    xf86videogeode = xf86-video-geode;
-+  xf86videonouveau = xf86-video-nouveau;
+   xf86videonouveau = xf86-video-nouveau;
++  xf86videos3virge = xf86-video-s3virge;
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
    xorgdocs = xorg-docs;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index e9e1c4b134fb..a71027c2dd17 100644
+index a71027c2dd17..8ea7770c0999 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -146,16 +146,6 @@ self: super:
-     configureFlags = [ "--with-xorg-conf-dir=$(out)/share/X11/xorg.conf.d" ];
+@@ -126,12 +126,6 @@ self: super:
+     };
    });
  
--  xf86videonouveau = super.xf86videonouveau.overrideAttrs (attrs: {
--    nativeBuildInputs = attrs.nativeBuildInputs ++ [
--      autoreconfHook
--      buildPackages.xorg.utilmacros # For xorg-utils.m4 macros
--      buildPackages.xorg.xorgserver # For xorg-server.m4 macros
--    ];
--    # fixes `implicit declaration of function 'wfbScreenInit'; did you mean 'fbScreenInit'?
--    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+-  xf86videos3virge = super.xf86videos3virge.overrideAttrs (attrs: {
+-    meta = attrs.meta // {
+-      badPlatforms = lib.platforms.aarch64;
+-    };
 -  });
 -
-   xf86videosuncg6 = super.xf86videosuncg6.overrideAttrs (attrs: {
+   xf86videov4l = super.xf86videov4l.overrideAttrs (attrs: {
      meta = attrs.meta // {
-       broken = isDarwin;
+       platforms = lib.platforms.linux;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 061da8ce2be5..76747a5e9fcc 100644
+index 76747a5e9fcc..3ebc527364f3 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -20,7 +20,6 @@ mirror://xorg/individual/driver/xf86-video-i740-1.4.0.tar.bz2
- mirror://xorg/individual/driver/xf86-video-intel-2.99.917.tar.bz2
- mirror://xorg/individual/driver/xf86-video-mga-2.1.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-neomagic-1.3.1.tar.xz
--https://gitlab.freedesktop.org/xorg/driver/xf86-video-nouveau/-/archive/3ee7cbca8f9144a3bb5be7f71ce70558f548d268/xf86-video-nouveau-3ee7cbca8f9144a3bb5be7f71ce70558f548d268.tar.bz2
- mirror://xorg/individual/driver/xf86-video-nv-2.1.23.tar.xz
- mirror://xorg/individual/driver/xf86-video-omap-0.4.5.tar.bz2
+@@ -25,7 +25,6 @@ mirror://xorg/individual/driver/xf86-video-omap-0.4.5.tar.bz2
  mirror://xorg/individual/driver/xf86-video-openchrome-0.6.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-qxl-0.1.6.tar.xz
+ mirror://xorg/individual/driver/xf86-video-r128-6.13.0.tar.xz
+-mirror://xorg/individual/driver/xf86-video-s3virge-1.11.1.tar.xz
+ mirror://xorg/individual/driver/xf86-video-savage-2.4.1.tar.xz
+ mirror://xorg/individual/driver/xf86-video-siliconmotion-1.7.10.tar.xz
+ mirror://xorg/individual/driver/xf86-video-sis-0.12.0.tar.gz
