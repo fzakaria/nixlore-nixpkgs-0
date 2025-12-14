@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rorosen" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] monkeysAudio: 11.89 -> 11.90
-Date: Sun, 14 Dec 2025 03:01:07 +0000
-Message-ID: <470595.patch.e149db569bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] zeekstd: 0.4.2 -> 0.4.3
+Date: Sun, 14 Dec 2025 03:01:08 +0000
+Message-ID: <470595.patch.5545d8ffe5e1@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/e149db569bd391668b2178c7e16b4f393c13b3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/5545d8ffe5e1dafe778cf4a2d5e85fb085b9af10
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/rorosen/zeekstd/releases/tag/v0.4.3-cli
 ---
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ze/zeekstd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index 544f2291ffc5..b0bc66e9dfb9 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/by-name/ze/zeekstd/package.nix b/pkgs/by-name/ze/zeekstd/package.nix
+index a34b5b27cdb5..f249b05ed35b 100644
+--- a/pkgs/by-name/ze/zeekstd/package.nix
++++ b/pkgs/by-name/ze/zeekstd/package.nix
+@@ -5,16 +5,16 @@
  }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zeekstd";
+-  version = "0.4.2";
++  version = "0.4.3";
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.89";
-+  version = "11.90";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-oXMQUnmFepcaC2UjC7f2Ojd1gHc4dL5ZFnhtVdThIV8=";
-+    hash = "sha256-S1vByCnpZPX/lfaLCPY0Cj2YXRHVtT/FzXuxebQVdRo=";
-     stripRoot = false;
+   src = fetchFromGitHub {
+     owner = "rorosen";
+     repo = "zeekstd";
+     tag = "v${finalAttrs.version}-cli";
+-    hash = "sha256-aht+QUprnSdBxJajBPgzqWzzOpkyrtzvJ98nqYKDCdc=";
++    hash = "sha256-E8xOcc3gDCRSZUrnrAPOJGnx0YSK/1FxZZOgusESpeE=";
    };
  
+-  cargoHash = "sha256-GEWCR4EaNQkB9mYxcWjlqSt75ko68RIU/10M4+zB+to=";
++  cargoHash = "sha256-0wqRDhopbSfILABEpjuTLfOuwIH+5jzTVl9av7+7098=";
+ 
+   meta = {
+     description = "CLI tool that works with the zstd seekable format";
