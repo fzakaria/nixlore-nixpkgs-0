@@ -1,28 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] efibooteditor: 1.5.4 -> 1.5.5
-Date: Sun, 14 Dec 2025 11:02:44 +0000
-Message-ID: <470690.c3650714722@nixpkgs.nixlore.dev>
-In-Reply-To: <470690@nixpkgs.nixlore.dev>
-References: <470690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qdrant-client: 1.16.1 -> 1.16.2
+Date: Sun, 14 Dec 2025 11:03:03 +0000
+Message-ID: <470639.c3650715017@nixpkgs.nixlore.dev>
+In-Reply-To: <470639@nixpkgs.nixlore.dev>
+References: <470639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470690#issuecomment-3650714722
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470639#issuecomment-3650715017
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 470639`
+Commit: `1250c487ee4c51c782f3650e917d2682a89ce51e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python312Packages.crewai
+- python312Packages.crewai.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.qdrant-client
+- python312Packages.qdrant-client.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
+- python313Packages.qdrant-client
+- python313Packages.qdrant-client.dist
