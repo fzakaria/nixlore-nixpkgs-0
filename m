@@ -1,15 +1,21 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/tests/nebula: short-circuit connectivity checks
-Date: Sun, 14 Dec 2025 14:30:10 +0000
-Message-ID: <470568.merged.1765722610@nixpkgs.nixlore.dev>
-In-Reply-To: <470568@nixpkgs.nixlore.dev>
-References: <470568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: change type of extraStatic sources to types.pathInStore
+Date: Sun, 14 Dec 2025 14:30:44 +0000
+Message-ID: <470736.r3575435951@nixpkgs.nixlore.dev>
+In-Reply-To: <470736@nixpkgs.nixlore.dev>
+References: <470736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470568
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470736#pullrequestreview-3575435951
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e9a4becbcfd2e36c5f24fd0d23cbe9866b00f14a.
+Approved.
+
+`types.pathInStore` being a superset of `types.package` ensures that this change is fully backward‐compatible and breaks no existing configurations.
+
+There is no good reason to force the use of top‐level store paths in my opinion.
+
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>
