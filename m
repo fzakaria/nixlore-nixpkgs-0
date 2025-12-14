@@ -1,39 +1,24 @@
-From: "cyclopentane" <cyclopentane@aidoskyneen.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/akkoma: change type of extraStatic sources to types.pathInStore
-Date: Sun, 14 Dec 2025 13:48:02 +0000
-Message-ID: <470736.patch.8a6fb2722f77@nixpkgs.nixlore.dev>
-In-Reply-To: <470736@nixpkgs.nixlore.dev>
-References: <470736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/filesystem: fix doc by-id -> by-label
+Date: Sun, 14 Dec 2025 13:48:44 +0000
+Message-ID: <470737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470736/commits/8a6fb2722f77c94fb51f536b06b68eb3c739fb90
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470737
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change makes it possible to define `extraStatic` entries directly
-from files in the Nix source tree by setting e.g.
-`extraStatic."static/terms-of-service.html" = ./tos.html`. Previously,
-is was necessary to use hacks like `pkgs.writeText "tos.html"
-(builtins.readFile ./tos.html)` to do that.
----
- nixos/modules/services/web-apps/akkoma.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470509.
 
-diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-index f88e8db6fa5b..250f799718ab 100644
---- a/nixos/modules/services/web-apps/akkoma.nix
-+++ b/nixos/modules/services/web-apps/akkoma.nix
-@@ -675,9 +675,9 @@ in
-       };
- 
-       extraStatic = mkOption {
--        type = with types; nullOr (attrsOf package);
-+        type = with types; nullOr (attrsOf pathInStore);
-         description = ''
--          Attribute set of extra packages to add to the static files directory.
-+          Attribute set of extra paths to add to the static files directory.
- 
-           Do not add frontends here. These should be configured through
-           [{option}`services.akkoma.frontends`](#opt-services.akkoma.frontends).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470737
+base-commit: 5e1364834a6e8d7a5bbababf684bdce5c7205aad
