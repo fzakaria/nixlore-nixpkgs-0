@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/akkoma: change type of extraStatic sources to types.pathInStore
-Date: Sun, 14 Dec 2025 14:04:42 +0000
-Message-ID: <470736.c3651110272@nixpkgs.nixlore.dev>
-In-Reply-To: <470736@nixpkgs.nixlore.dev>
-References: <470736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tailwindcss_4: 4.1.17 -> 4.1.18
+Date: Sun, 14 Dec 2025 14:07:06 +0000
+Message-ID: <470734.merged.1765721226@nixpkgs.nixlore.dev>
+In-Reply-To: <470734@nixpkgs.nixlore.dev>
+References: <470734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470736#issuecomment-3651110272
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470734
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s a great idea!
-
-I suggest however to prefer `types.pathInStore` instead to prevent use of paths outside the store.
+Merged into release-25.11 as 312329e4e30f3ad711103003cc0582542d93b28f.
