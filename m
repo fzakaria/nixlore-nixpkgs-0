@@ -1,56 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] imake: use replaceVars
-Date: Sun, 14 Dec 2025 13:56:06 +0000
-Message-ID: <470742.patch.e274e608ca66@nixpkgs.nixlore.dev>
-In-Reply-To: <470742@nixpkgs.nixlore.dev>
-References: <470742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbalpha2012: 0-unstable-2024-10-21 -> 0-unstable-2025-12-12
+Date: Sun, 14 Dec 2025 13:56:12 +0000
+Message-ID: <470701.merged.1765720572@nixpkgs.nixlore.dev>
+In-Reply-To: <470701@nixpkgs.nixlore.dev>
+References: <470701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470742/commits/e274e608ca669bcb78591e979a01104f17cc73ab
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470701
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imake/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/im/imake/package.nix b/pkgs/by-name/im/imake/package.nix
-index bc69d73b09f7..94f2860963ad 100644
---- a/pkgs/by-name/im/imake/package.nix
-+++ b/pkgs/by-name/im/imake/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   fetchpatch,
-+  replaceVars,
-   tradcpp,
-   xorg-cf-files,
-   pkg-config,
-@@ -60,19 +61,18 @@ stdenv.mkDerivation (finalAttrs: {
-     "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"
-   ];
- 
--  env = {
--    CFLAGS = "-DIMAKE_COMPILETIME_CPP='\"${
--      if stdenv.hostPlatform.isDarwin then "${tradcpp}/bin/cpp" else "gcc"
--    }\"'";
--    inherit tradcpp;
--  };
-+  env.CFLAGS = "-DIMAKE_COMPILETIME_CPP='\"${
-+    if stdenv.hostPlatform.isDarwin then "${tradcpp}/bin/cpp" else "gcc"
-+  }\"'";
- 
-   preInstall = ''
-     mkdir -p $out/lib/X11/config
-     ln -s ${xorg-cf-files}/lib/X11/config/* $out/lib/X11/config
-   '';
- 
--  setupHook = ./setup-hook.sh;
-+  setupHook = replaceVars ./setup-hook.sh {
-+    inherit tradcpp;
-+  };
- 
-   passthru = {
-     updateScript = writeScript "update-${finalAttrs.pname}" ''
+Merged into master as d5132ef29be66b8125200f3e9c7dc1c48891765b.
