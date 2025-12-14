@@ -1,40 +1,99 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.zabbix-utils: 2.0.3 -> 2.0.4
-Date: Sun, 14 Dec 2025 03:00:48 +0000
-Message-ID: <470595.patch.5d9ea8caac0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.gradio: add updateScript
+Date: Sun, 14 Dec 2025 03:00:49 +0000
+Message-ID: <470595.patch.016457b94c62@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/5d9ea8caac0dda3bc216047d29943b8a59e431b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/016457b94c62ee6b924e331723475849530b8631
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zabbix-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gradio/default.nix         | 63 ++++++++++++-------
+ 1 file changed, 42 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zabbix-utils/default.nix b/pkgs/development/python-modules/zabbix-utils/default.nix
-index b140c45b0802..ae5a76062317 100644
---- a/pkgs/development/python-modules/zabbix-utils/default.nix
-+++ b/pkgs/development/python-modules/zabbix-utils/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index 03872f6ecd5f..1f250fa23a23 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  writeScript,
+   writeShellScriptBin,
+   gradio,
  
- buildPythonPackage rec {
-   pname = "zabbix-utils";
--  version = "2.0.3";
-+  version = "2.0.4";
-   pyproject = true;
+@@ -351,27 +352,47 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "zabbix";
-     repo = "python-zabbix-utils";
-     tag = "v${version}";
--    hash = "sha256-VEL7vAIodxFdw3XEjL0nSQL49RiaxfZdS+HcYUzxgho=";
-+    hash = "sha256-/9OTehMGELU70Y3ZU1ZB4/ODkI3UbfIXNQ7H/vTz6JE=";
-   };
+   # Cyclic dependencies are fun!
+   # This is gradio without gradio-client and gradio-pdf
+-  passthru.sans-reverse-dependencies =
+-    (gradio.override (old: {
+-      gradio-client = null;
+-      gradio-pdf = null;
+-    })).overridePythonAttrs
+-      (old: {
+-        pname = old.pname + "-sans-reverse-dependencies";
+-        pythonRemoveDeps = (old.pythonRemoveDeps or [ ]) ++ [ "gradio-client" ];
+-        doInstallCheck = false;
+-        doCheck = false;
+-        preCheck = "";
+-        postInstall = ''
+-          shopt -s globstar
+-          for f in $out/**/*.py; do
+-            cp $f "$f"i
+-          done
+-          shopt -u globstar
+-        '';
+-        pythonImportsCheck = null;
+-        dontCheckRuntimeDeps = true;
+-      });
++  passthru = {
++    sans-reverse-dependencies =
++      (gradio.override (old: {
++        gradio-client = null;
++        gradio-pdf = null;
++      })).overridePythonAttrs
++        (old: {
++          pname = old.pname + "-sans-reverse-dependencies";
++          pythonRemoveDeps = (old.pythonRemoveDeps or [ ]) ++ [ "gradio-client" ];
++          doInstallCheck = false;
++          doCheck = false;
++          preCheck = "";
++          postInstall = ''
++            shopt -s globstar
++            for f in $out/**/*.py; do
++              cp $f "$f"i
++            done
++            shopt -u globstar
++          '';
++          pythonImportsCheck = null;
++          dontCheckRuntimeDeps = true;
++        });
++
++    # We can't use gitUpdater, because we need to update the pnpm hash.
++    # And we can't just use nix-update-script, because it often does not fetch
++    # enough tags for the ones we're looking for to show up.
++    updateScript = writeScript "update-python3Packages.gradio" ''
++      #! /usr/bin/env nix-shell
++      #! nix-shell -i bash -p common-updater-scripts coreutils gnugrep gnused nix-update
++
++      tag=$(list-git-tags \
++            | grep "^gradio@" \
++            | sed -e "s,^gradio@,," \
++            | grep -v -E -e ".*-(beta|dev).*" \
++            | sort --reverse --version-sort \
++            | head -n 1 \
++            | tr -d '\n' \
++           )
++      nix-update --version="$tag"
++    '';
++  };
  
-   build-system = [ setuptools ];
+   meta = {
+     homepage = "https://www.gradio.app/";
