@@ -1,47 +1,31 @@
-From: "aleksana" <me@aleksana.moe>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/television: use pre-generated completions with keybindings
-Date: Sun, 14 Dec 2025 03:00:56 +0000
-Message-ID: <470595.patch.6d0f63344e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] waypipe: 0.10.6 -> 0.11.0
+Date: Sun, 14 Dec 2025 03:00:57 +0000
+Message-ID: <470595.patch.d9e139524246@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/6d0f63344e655c6c20f7cf2114c92fefdc23e84e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/d9e1395242466967ccb36809f29380e574492d90
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/television.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/wa/waypipe/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/television.nix b/nixos/modules/programs/television.nix
-index 1989df2b925b..51685f04d733 100644
---- a/nixos/modules/programs/television.nix
-+++ b/nixos/modules/programs/television.nix
-@@ -7,7 +7,6 @@
- let
-   inherit (lib.options) mkEnableOption mkPackageOption;
-   inherit (lib.modules) mkIf;
--  inherit (lib.meta) getExe;
+diff --git a/pkgs/by-name/wa/waypipe/package.nix b/pkgs/by-name/wa/waypipe/package.nix
+index eeb22ebfecde..b32e73714ff1 100644
+--- a/pkgs/by-name/wa/waypipe/package.nix
++++ b/pkgs/by-name/wa/waypipe/package.nix
+@@ -23,7 +23,7 @@
+ }:
+ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   pname = "waypipe";
+-  version = "0.10.6";
++  version = "0.11.0";
  
-   cfg = config.programs.television;
- in
-@@ -26,13 +25,13 @@ in
- 
-     programs = {
-       zsh.interactiveShellInit = mkIf cfg.enableZshIntegration ''
--        eval "$(${getExe cfg.package} init zsh)"
-+        source ${cfg.package}/share/television/completion.zsh
-       '';
-       bash.interactiveShellInit = mkIf cfg.enableBashIntegration ''
--        eval "$(${getExe cfg.package} init bash)"
-+        source ${cfg.package}/share/television/completion.bash
-       '';
-       fish.interactiveShellInit = mkIf cfg.enableFishIntegration ''
--        ${getExe cfg.package} init fish | source
-+        source ${cfg.package}/share/television/completion.fish
-       '';
-     };
- 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
