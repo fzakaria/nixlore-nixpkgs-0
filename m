@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] efibooteditor: 1.5.4 -> 1.5.5
-Date: Sun, 14 Dec 2025 11:07:54 +0000
-Message-ID: <470690.merged.1765710474@nixpkgs.nixlore.dev>
-In-Reply-To: <470690@nixpkgs.nixlore.dev>
-References: <470690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qdrant-client: 1.16.1 -> 1.16.2
+Date: Sun, 14 Dec 2025 11:08:55 +0000
+Message-ID: <470639.merged.1765710535@nixpkgs.nixlore.dev>
+In-Reply-To: <470639@nixpkgs.nixlore.dev>
+References: <470639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470639
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 73d6e3f16dd20f3d131350772e9c95c933ada3d2.
+Merged into master as 0b9bb8f8485c29b55d80fbff9c52a0dedf0f2248.
