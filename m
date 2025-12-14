@@ -1,67 +1,70 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/29] python3Packages.paypal-checkout-serversdk: update src to fetchPypi, disable tests
-Date: Sun, 14 Dec 2025 16:01:06 +0000
-Message-ID: <470777.patch.24014011c7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/29] python3Packages.polling: update src to fetchPypi, fix tests
+Date: Sun, 14 Dec 2025 16:01:07 +0000
+Message-ID: <470777.patch.40890c32b213@nixpkgs.nixlore.dev>
 In-Reply-To: <470777@nixpkgs.nixlore.dev>
 References: <470777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/24014011c7ce1fedc1f813d986ea935cc54f76d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/40890c32b213b2a6ed20e10de0429e6ebb80c89d
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../paypal-checkout-serversdk/default.nix     | 24 ++++++-------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ .../python-modules/polling/default.nix        | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix b/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix
-index 7db5b1a863ad..227cd1c85668 100644
---- a/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix
-+++ b/pkgs/development/python-modules/paypal-checkout-serversdk/default.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/development/python-modules/polling/default.nix b/pkgs/development/python-modules/polling/default.nix
+index c9bc91bdd0b6..c5c9cf35e7ab 100644
+--- a/pkgs/development/python-modules/polling/default.nix
++++ b/pkgs/development/python-modules/polling/default.nix
+@@ -1,11 +1,11 @@
  {
    lib,
    buildPythonPackage,
 -  fetchFromGitHub,
++  pytest,
 +  fetchPypi,
+   setuptools,
+   wheel,
+   mock,
+-  pytestCheckHook,
+ }:
  
-   # propagates
-   paypalhttp,
-@@ -16,11 +16,10 @@ buildPythonPackage rec {
-   version = "1.0.1";
-   format = "setuptools";
+ buildPythonPackage rec {
+@@ -13,11 +13,10 @@ buildPythonPackage rec {
+   version = "0.3.0";
+   pyproject = true;
  
 -  src = fetchFromGitHub {
--    owner = "paypal";
--    repo = "Checkout-Python-SDK";
--    tag = version;
--    hash = "sha256-04ojNJeqVMdhnGpeCD+wzgKGLI22tVvrMW3gF/SH7KU=";
+-    owner = "justiniso";
+-    repo = "polling";
+-    rev = "v${version}";
+-    hash = "sha256-Qy2QxCWzAjZMJ6yxZiDT/80I2+rLimoG8/SYxq960Tk=";
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "paypal-checkout-serversdk";
-+    hash = "sha256-gPYrotn+IrWMLOHzEBRqz2A3CISTOY26ixu2e0k67l4=";
++    pname = "polling";
++    hash = "sha256-wPH4BIQ/544J9vxt5vuLEfc74KzOnN4mKxjkp61ABaY=";
    };
  
-   postPatch = ''
-@@ -30,17 +29,8 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+@@ -25,13 +24,13 @@ buildPythonPackage rec {
+     wheel
+   ];
  
-   propagatedBuildInputs = [ paypalhttp ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--    responses
--  ];
+-  pythonImportsCheck = [ "polling" ];
 -
--  disabledTests = [
--    # network tests
--    "testOrdersPatchTest"
--    "testOrdersCreateTest"
--    "testOrderGetRequestTest"
--  ];
-+  # test_harness.py is missing
-+  doInstallCheck = false;
+-  nativeCheckInputs = [
++  propagatedBuildInputs = [
+     mock
+-    pytestCheckHook
++    pytest
+   ];
  
++  pythonImportsCheck = [ "polling" ];
++
    meta = {
-     changelog = "https://github.com/paypal/Checkout-Python-SDK/releases/tag/${version}";
+     description = "Powerful polling utility in Python";
+     homepage = "https://github.com/justiniso/polling";
