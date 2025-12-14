@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlequalizer: 1.0.0 -> 1.1.0
-Date: Sun, 14 Dec 2025 17:51:27 +0000
-Message-ID: <461805.rc2617362392@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 18:18:52 +0000
+Message-ID: <461805.rc2617379040@nixpkgs.nixlore.dev>
 In-Reply-To: <461805.rc2616555763@nixpkgs.nixlore.dev>
 References: <461805@nixpkgs.nixlore.dev> <461805.rc2616555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2617362392
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2617379040
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # We need the .git to get the commit hash in the settings screen
 > +    leaveDotGit = true;
 
-> If I remove git from the deps, the hash will be set to `0000000` [...] Would that be acceptable?
+OK, done:
 
-IMO yes.
+https://github.com/user-attachments/assets/4fa5893e-77f0-4c79-9191-55dc5932c4ce
