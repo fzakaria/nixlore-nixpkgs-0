@@ -1,28 +1,24 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghstack: 0.12.0 -> 0.13.0
-Date: Sun, 14 Dec 2025 18:34:11 +0000
-Message-ID: <470592.c3651794738@nixpkgs.nixlore.dev>
-In-Reply-To: <470592@nixpkgs.nixlore.dev>
-References: <470592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] prmers: init at 4.15.35-alpha
+Date: Sun, 14 Dec 2025 18:35:30 +0000
+Message-ID: <470814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470592#issuecomment-3651794738
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470814
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-25.11`, triggered by a label in #464328.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 470592`
-Commit: `307ce2d1fa553518bb155ad062e057d8fe52a676`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- ghstack
-- ghstack.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/470814
+base-commit: 887d6d5354944aef54119198b3f4c43aabd4877e
