@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] resholve: fix build with structuredAttrs
-Date: Sun, 14 Dec 2025 11:27:07 +0000
-Message-ID: <470700.closed.1765711627@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 11:27:08 +0000
+Message-ID: <470700.reopened.1765711628@nixpkgs.nixlore.dev>
 In-Reply-To: <470700@nixpkgs.nixlore.dev>
 References: <470700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
