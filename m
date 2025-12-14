@@ -1,42 +1,68 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] git-credential-gopass: 1.16.0 -> 1.16.1
-Date: Sun, 14 Dec 2025 02:56:13 +0000
-Message-ID: <470593.patch.6193e8abf674@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] git-credential-gopass: modernize
+Date: Sun, 14 Dec 2025 02:56:14 +0000
+Message-ID: <470593.patch.d1347ec90896@nixpkgs.nixlore.dev>
 In-Reply-To: <470593@nixpkgs.nixlore.dev>
 References: <470593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593/commits/6193e8abf674e2286c3bb54e16a9cd625db06a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593/commits/d1347ec90896878d892b7a83966ca4096642eaad
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gopass/git-credential.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/gopass/git-credential.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-index 47664681bbc8..a5a457f04a10 100644
+index a5a457f04a10..61e2751c1294 100644
 --- a/pkgs/tools/security/gopass/git-credential.nix
 +++ b/pkgs/tools/security/gopass/git-credential.nix
-@@ -8,16 +8,16 @@
+@@ -1,19 +1,19 @@
+ {
+   lib,
+-  makeWrapper,
+   buildGoModule,
+   fetchFromGitHub,
++  makeWrapper,
+   gopass,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "git-credential-gopass";
--  version = "1.16.0";
-+  version = "1.16.1";
+   version = "1.16.1";
  
    src = fetchFromGitHub {
      owner = "gopasspw";
      repo = "git-credential-gopass";
-     rev = "v${version}";
--    hash = "sha256-1045Ui8/WKNkAi6iSpJ1nsryA9J3U5KMAElYwN6Dho8=";
-+    hash = "sha256-IEur3Sw2zRYJxlwAhgpb2OnBt+FcC+OdeT7M/LzJwoY=";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-IEur3Sw2zRYJxlwAhgpb2OnBt+FcC+OdeT7M/LzJwoY=";
    };
  
--  vendorHash = "sha256-JDrC0h4+ltdMHOR36BDkVpcFDDaHGv6IDnW0O4QvWVI=";
-+  vendorHash = "sha256-mtJIm7dH3jP7p0R0KxN0Yf7mi9rkJ73u8biy2Ygvk3k=";
+@@ -26,8 +26,8 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=${version}"
+-    "-X main.commit=${src.rev}"
++    "-X main.version=${finalAttrs.version}"
++    "-X main.commit=${finalAttrs.src.rev}"
+   ];
  
-   subPackages = [ "." ];
- 
+   postFixup = ''
+@@ -38,9 +38,9 @@ buildGoModule rec {
+   meta = {
+     description = "Manage git credentials using gopass";
+     homepage = "https://github.com/gopasspw/git-credential-gopass";
+-    changelog = "https://github.com/gopasspw/git-credential-gopass/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/gopasspw/git-credential-gopass/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ benneti ];
+     mainProgram = "git-credential-gopass";
+   };
+-}
++})
