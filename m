@@ -1,27 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.prettier.prettier-vscode: init at 12.0.7
-Date: Sun, 14 Dec 2025 15:07:47 +0000
-Message-ID: <468193.rc2617226423@nixpkgs.nixlore.dev>
-In-Reply-To: <468193.rc2617204701@nixpkgs.nixlore.dev>
-References: <468193@nixpkgs.nixlore.dev> <468193.rc2617204701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.language-data: 1.3.0 -> 1.4.0
+Date: Sun, 14 Dec 2025 16:15:30 +0000
+Message-ID: <468145.closed.1765728930@nixpkgs.nixlore.dev>
+In-Reply-To: <468145@nixpkgs.nixlore.dev>
+References: <468145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468193#discussion_r2617226423
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    nativeBuildInputs = [
-> +      nodejs
-> +      nodejs.python
-> +      npmHooks.npmConfigHook
-> +    ]
-> +    ++ lib.optionals (!stdenv.isDarwin) [
-> +      pkg-config
-> +      libsecret
-
-The final product of this step will not contain any calls to libsecret. This is because the product is simply a .vsix package containing pure JavaScript code.
+Closed without merging.
