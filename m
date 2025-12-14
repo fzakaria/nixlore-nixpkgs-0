@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] vault: 1.20.4 -> 1.21.1, vault-bin: 1.20.4 -> 1.21.1
-Date: Sun, 14 Dec 2025 18:34:18 +0000
-Message-ID: <470450.merged.1765737258@nixpkgs.nixlore.dev>
-In-Reply-To: <470450@nixpkgs.nixlore.dev>
-References: <470450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckstation: 0.1-10193 -> 0.1-10339
+Date: Sun, 14 Dec 2025 18:52:59 +0000
+Message-ID: <470494.c3651809558@nixpkgs.nixlore.dev>
+In-Reply-To: <470494@nixpkgs.nixlore.dev>
+References: <470494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470450
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470494#issuecomment-3651809558
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 9d5e8c4c1be809ba6c101db0ab59c3a3a1f8b38f.
+Changelog: https://github.com/stenzek/duckstation/compare/v0.1-10193...v0.1-10339
