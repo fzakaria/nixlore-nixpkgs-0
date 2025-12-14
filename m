@@ -1,15 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modemmanager: can't find mobile modem - dumps core
-Date: Sun, 14 Dec 2025 08:41:39 +0000
-Message-ID: <469173.c3650486299@nixpkgs.nixlore.dev>
-In-Reply-To: <469173@nixpkgs.nixlore.dev>
-References: <469173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: init at 0.8.3
+Date: Sun, 14 Dec 2025 09:47:32 +0000
+Message-ID: <469257.rc2616881145@nixpkgs.nixlore.dev>
+In-Reply-To: <469257.patch.43d995beccc9@nixpkgs.nixlore.dev>
+References: <469257@nixpkgs.nixlore.dev> <469257.patch.43d995beccc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469173#issuecomment-3650486299
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469257#discussion_r2616881145
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attached comment here by mistake, intended to attach it to the pull request. Now fixed. See #470554.
+> diff --git a/pkgs/by-name/be/betteralign/package.nix b/pkgs/by-name/be/betteralign/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-Su0oXepXA17UAdDhIy8LCrSPxhlIDb5Fe4ZDgovrbLs=";
+> +
+> +  env.CGO_ENABLED = 0;
+> +
+> +  ldflags = [
+> +    "-s -w -extldflags '-static'"
+
+Is `-extldflags '-static'` necessary?
