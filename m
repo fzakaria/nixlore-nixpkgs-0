@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 143.0.7499.40 -> 143.0.7499.109
-Date: Sun, 14 Dec 2025 02:40:30 +0000
-Message-ID: <470564.c3650095540@nixpkgs.nixlore.dev>
-In-Reply-To: <470564@nixpkgs.nixlore.dev>
-References: <470564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: add mdaniels5757 as co-maintainer
+Date: Sun, 14 Dec 2025 02:40:43 +0000
+Message-ID: <470590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470564#issuecomment-3650095540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470590
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.11`, triggered by a label in #470572.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-470564-to-release-25.05 origin/release-25.05
-cd .worktree/backport-470564-to-release-25.05
-git switch --create backport-470564-to-release-25.05
-git cherry-pick -x 9b3cb302c62d0e18eaea755226844163f1ca8540 5a0fd9ed81ae63d4672e3ba3b2030e796aba292d
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470590
+base-commit: 54312a66d3a297aec5c994114a20dd8d56ae9360
