@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python313Packages.google-cloud-datastore: remove disabled
-Date: Sun, 14 Dec 2025 03:02:11 +0000
-Message-ID: <470595.patch.32184dd73bfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.soco: 0.30.12 -> 0.30.13 (#472871)
+Date: Sun, 14 Dec 2025 03:02:12 +0000
+Message-ID: <470595.patch.7fae8aa08bf1@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/32184dd73bfef495423637b07c226c7afe4c5482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/7fae8aa08bf11a7b6b8fecf97302336fb08d1a3d
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datastore/default.nix          | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index a54e3e3a157f..71644be67711 100644
---- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -11,7 +11,6 @@
-   protobuf,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -20,8 +19,6 @@ buildPythonPackage rec {
-   version = "2.23.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     pname = "google_cloud_datastore";
-     inherit version;
+[nixlore: commit 7fae8aa08bf11a7b6b8fecf97302336fb08d1a3d is a merge and has no patch of its own.]
