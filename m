@@ -1,15 +1,15 @@
-From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.36.1 -> 1.37.0
-Date: Sun, 14 Dec 2025 18:25:39 +0000
-Message-ID: <469979.c3651788025@nixpkgs.nixlore.dev>
-In-Reply-To: <469979@nixpkgs.nixlore.dev>
-References: <469979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.216.0 -> 0.216.1
+Date: Sun, 14 Dec 2025 18:33:09 +0000
+Message-ID: <470034.c3651793972@nixpkgs.nixlore.dev>
+In-Reply-To: <470034@nixpkgs.nixlore.dev>
+References: <470034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469979#issuecomment-3651788025
-X-GitHub-Login: mrdavidlaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470034#issuecomment-3651793972
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build busybox
+@niklaskorz will zed-editor updates be backported in 25.11?
