@@ -1,31 +1,15 @@
-From: "aoli-al" <aoli.al@hotmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains.jcef: add aoli-al to maintainers
-Date: Sun, 14 Dec 2025 20:53:44 +0000
-Message-ID: <470840.patch.6475dd20d874@nixpkgs.nixlore.dev>
-In-Reply-To: <470840@nixpkgs.nixlore.dev>
-References: <470840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.sentencepiece: fix segfault on import for darwin
+Date: Sun, 14 Dec 2025 20:54:44 +0000
+Message-ID: <470582.c3652105941@nixpkgs.nixlore.dev>
+In-Reply-To: <470582@nixpkgs.nixlore.dev>
+References: <470582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470840/commits/6475dd20d874dda1c676cda8624e9e9947116c14
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582#issuecomment-3652105941
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/jcef.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-index 489a300a5662..22904e925dc9 100644
---- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-@@ -206,5 +206,8 @@ stdenv.mkDerivation rec {
-       "aarch64-linux"
-       "x86_64-linux"
-     ];
-+    maintainers = with lib.maintainers; [
-+      aoli-al
-+    ];
-   };
- }
+@sarahec thank you for the clarification. I missed the `gdb` stacktrace in that comment (it was hidden and I wasn't paying attention). It makes sense, though I guess the proof is in the pudding and we'll see if the warning fix will be enough.
