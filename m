@@ -1,17 +1,16 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dovecot: remove option for unit name introspection
-Date: Sun, 14 Dec 2025 15:33:53 +0000
-Message-ID: <470461.r3575568681@nixpkgs.nixlore.dev>
-In-Reply-To: <470461@nixpkgs.nixlore.dev>
-References: <470461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: inline patch due to errors fetching from AUR
+Date: Sun, 14 Dec 2025 15:48:28 +0000
+Message-ID: <470480.c3651540613@nixpkgs.nixlore.dev>
+In-Reply-To: <470480@nixpkgs.nixlore.dev>
+References: <470480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470461#pullrequestreview-3575568681
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470480#issuecomment-3651540613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>
+Successfully created backport PR for `staging-25.11`:
+- #470773
