@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: 4.4.6 -> 4.4.7
-Date: Sun, 14 Dec 2025 17:44:28 +0000
-Message-ID: <466183.closed.1765734268@nixpkgs.nixlore.dev>
-In-Reply-To: <466183@nixpkgs.nixlore.dev>
-References: <466183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.2.7 -> 11.2.10
+Date: Sun, 14 Dec 2025 19:59:11 +0000
+Message-ID: <466396.c3651968630@nixpkgs.nixlore.dev>
+In-Reply-To: <466396@nixpkgs.nixlore.dev>
+References: <466396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466183
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466396#issuecomment-3651968630
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
