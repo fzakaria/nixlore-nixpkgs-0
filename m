@@ -1,54 +1,23 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edmarketconnector: 5.13.3 -> 6.0.0
-Date: Sun, 14 Dec 2025 22:05:10 +0000
-Message-ID: <470854.patch.600d320f2101@nixpkgs.nixlore.dev>
-In-Reply-To: <470854@nixpkgs.nixlore.dev>
-References: <470854@nixpkgs.nixlore.dev>
+Subject: `idmail` uses tailwind packages from `nodePackages`
+Date: Sun, 14 Dec 2025 22:09:08 +0000
+Message-ID: <470855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470854/commits/600d320f2101ee0ec372c2bb81094156454281dc
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470855
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edmarketconnector/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+`idmail` [uses `@tailwindcss` packages that are provided by `nodePackages`](https://github.com/NixOS/nixpkgs/blob/b1657a4bfd47abe42d8cc37f6059b78ef16d695c/pkgs/by-name/id/idmail/package.nix#L17-L20). Since `nodePackages` is on it's way out (#229475) it should probably be refactored to do one of two things:
 
-diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
-index acbf59605006..a69139a8f7db 100644
---- a/pkgs/by-name/ed/edmarketconnector/package.nix
-+++ b/pkgs/by-name/ed/edmarketconnector/package.nix
-@@ -18,19 +18,19 @@ let
-       })
-       semantic-version
-       psutil
-+      tomli-w
-     ];
--    ignoreCollisions = true;
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edmarketconnector";
--  version = "5.13.3";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "EDCD";
-     repo = "EDMarketConnector";
-     tag = "Release/${finalAttrs.version}";
--    hash = "sha256-bcfLPrAIGBB8S7GtEpWpawiP2KFEG0xHeKXZAzqOjuU=";
-+    hash = "sha256-FByD4JC/MZ++LcA6tWgvLpZs76Os8KZuv0quG8yW0kw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     longDescription = "Downloads commodity market and other station data from the game Elite: Dangerous for use with all popular online and offline trading tools.";
-     changelog = "https://github.com/EDCD/EDMarketConnector/releases/tag/Release%2F${finalAttrs.version}";
-     license = lib.licenses.gpl2Only;
--    platforms = lib.platforms.x86_64;
-+    platforms = lib.platforms.linux;
-     mainProgram = "edmarketconnector";
-     maintainers = with lib.maintainers; [
-       jiriks74
+* Install its packages using a `package.json`/`package-lock.json` provided by upstream (**ideal**, since this is the Tailwind-recommended way to use Tailwind plugins)
+* `@tailwindcss` packages should be repackaged outside of `nodePackages`
+
+## Maintainer pings
+
+@oddlama
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/470855
