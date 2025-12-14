@@ -1,17 +1,19 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Dan-Theriault" <Dan-Theriault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`
-Date: Sun, 14 Dec 2025 20:36:26 +0000
-Message-ID: <465497.c3652018852@nixpkgs.nixlore.dev>
-In-Reply-To: <465497@nixpkgs.nixlore.dev>
-References: <465497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/tailscale-services: init Tailscale Service configuration module
+Date: Sun, 14 Dec 2025 21:22:30 +0000
+Message-ID: <465512.c3652156523@nixpkgs.nixlore.dev>
+In-Reply-To: <465512@nixpkgs.nixlore.dev>
+References: <465512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#issuecomment-3652018852
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465512#issuecomment-3652156523
+X-GitHub-Login: Dan-Theriault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to merge in a day or two. Hopefully @me-and has a chance to review.
+Thank you for this module! I'm using it with no issues for about a dozen services (albeit all with more or less the same shape). 
 
-I should be able to take a look (and, more to the point, a think) in the next couple of days. If you want to merge before then, that's absolutely fine; if I have any feedback that really needs addressing we can iterate from that point.
+I have no comments on the implementation, but feel free to add me as a maintainer if you'd like. 
+
+It would be great to see this merged.
