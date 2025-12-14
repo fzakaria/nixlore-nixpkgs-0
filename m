@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "meator" <meator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-aiobotocore: 2.26.0.post2 -> 3.0.0
-Date: Sun, 14 Dec 2025 11:34:23 +0000
-Message-ID: <470577.r3574998995@nixpkgs.nixlore.dev>
-In-Reply-To: <470577@nixpkgs.nixlore.dev>
-References: <470577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libHX: 3.22 -> 5.2; pam_mount: 2.20 -> 2.22; hxtools: 20250309 -> 20251011
+Date: Sun, 14 Dec 2025 11:34:47 +0000
+Message-ID: <470640.r3574999141@nixpkgs.nixlore.dev>
+In-Reply-To: <470640@nixpkgs.nixlore.dev>
+References: <470640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470577#pullrequestreview-3574998995
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470640#pullrequestreview-3574999141
+X-GitHub-Login: meator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM. Feel free to replace me as the maintainer for relevant packages, these few packages were my attempt to get into the Nix world. It hasn't worked out much for me. Nix is pretty low on my list of priorities right now, you may be a better fit for a maintainer.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: meator <meator@users.noreply.github.com>
