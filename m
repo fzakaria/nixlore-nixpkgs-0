@@ -1,30 +1,15 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickemu: 4.9.7 -> 4.9.7-unstable-2025-12-10
-Date: Sun, 14 Dec 2025 15:12:22 +0000
-Message-ID: <470750.c3651441652@nixpkgs.nixlore.dev>
-In-Reply-To: <470750@nixpkgs.nixlore.dev>
-References: <470750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Minor `check-meta.nix` optimisations and cleanups"
+Date: Sun, 14 Dec 2025 15:13:30 +0000
+Message-ID: <470757.merged.1765725210@nixpkgs.nixlore.dev>
+In-Reply-To: <470757@nixpkgs.nixlore.dev>
+References: <470757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470750#issuecomment-3651441652
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470757
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470750`
-Commit: `c8c38df3cab4df4567235cbfe2e911175b29dfe7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- quickemu
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
+Merged into master as 8d00391ca7e219a5f339b4db95f1cb22dffaae76.
