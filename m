@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedifetcher: 7.1.16 -> 7.1.17
-Date: Sun, 14 Dec 2025 14:02:18 +0000
-Message-ID: <470743.patch.86eb74e422fb@nixpkgs.nixlore.dev>
-In-Reply-To: <470743@nixpkgs.nixlore.dev>
-References: <470743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: change type of extraStatic sources to types.pathInStore
+Date: Sun, 14 Dec 2025 14:04:42 +0000
+Message-ID: <470736.c3651110272@nixpkgs.nixlore.dev>
+In-Reply-To: <470736@nixpkgs.nixlore.dev>
+References: <470736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470743/commits/86eb74e422fb833bddcb1420d19df2f43b2cdaf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470736#issuecomment-3651110272
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fedifetcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That’s a great idea!
 
-diff --git a/pkgs/by-name/fe/fedifetcher/package.nix b/pkgs/by-name/fe/fedifetcher/package.nix
-index 1e35f0b6fe2e..06a664a60a39 100644
---- a/pkgs/by-name/fe/fedifetcher/package.nix
-+++ b/pkgs/by-name/fe/fedifetcher/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fedifetcher";
--  version = "7.1.16";
-+  version = "7.1.17";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "nanos";
-     repo = "FediFetcher";
-     tag = "v${version}";
--    hash = "sha256-8eSzXstOOEx+yzwjcSgQfv8c0d+1gsVemzGG/U1TWEo=";
-+    hash = "sha256-jFUT+s2tQ3gTYLbrEgKGrBI+Pi9n12drPCWIHmFZx14=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+I suggest however to prefer `types.pathInStore` instead to prevent use of paths outside the store.
