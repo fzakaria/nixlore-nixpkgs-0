@@ -1,55 +1,20 @@
-From: "Matt Burdan" <burdz@burdz.net>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codefresh: 0.89.2 -> 0.89.6
-Date: Sun, 14 Dec 2025 19:46:43 +0000
-Message-ID: <470826.patch.abece88eb3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <470826@nixpkgs.nixlore.dev>
-References: <470826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gpauth, gpclient: 2.4.6 -> 2.5.0; don't install .desktop on darwin; add booxter as maintainer
+Date: Sun, 14 Dec 2025 19:46:50 +0000
+Message-ID: <470816.c3651913507@nixpkgs.nixlore.dev>
+In-Reply-To: <470816@nixpkgs.nixlore.dev>
+References: <470816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470826/commits/abece88eb3cb016d0bd4e3863d25c80c7a2f432a
-X-GitHub-Login: burdzwastaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470816#issuecomment-3651913507
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codefresh/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+@booxter thank you for your interest in wanting to maintain this package. I am very appreciative.
+In order for the community to get comfortable with you, maybe we can do the following to ease you into the maintainership role.
 
-diff --git a/pkgs/by-name/co/codefresh/package.nix b/pkgs/by-name/co/codefresh/package.nix
-index f825c2b9f0d8..c0e52e55b5ae 100644
---- a/pkgs/by-name/co/codefresh/package.nix
-+++ b/pkgs/by-name/co/codefresh/package.nix
-@@ -11,18 +11,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "codefresh";
--  version = "0.89.2";
-+  version = "0.89.6";
- 
-   src = fetchFromGitHub {
-     owner = "codefresh-io";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Cf3I+w0rVsjsu+m+vE/pOcASYTmsRi0yAQVpJkYbzUU=";
-+    hash = "sha256-MlK+vWS2ylrWjnsNFP/FRr6YWXlpfE3Z6vMiNJvvdv0=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-wD3BmWjrFGkNqUhbo2TrWLwgo2o2MiQn7X3fyDYt5dw=";
-+    hash = "sha256-CZFS13UqPiJtLFCkeSTp2GSJw+QY48ob4zgfaPm057U=";
-   };
-   nativeBuildInputs = [
-     yarnConfigHook
-@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/codefresh-io/cli";
-     license = lib.licenses.mit;
-     mainProgram = "codefresh";
--    maintainers = [ lib.maintainers.takac ];
-+    maintainers = [
-+      lib.maintainers.burdzwastaken
-+      lib.maintainers.takac
-+    ];
-   };
- })
+1. Would you mind making a PR to bump `gpauth` and `gpclient` to the latest release? Right now, that is v2.5.0.
+2. Lets work together to better unify the `gpauth` and `gpclient` packages, so that automation like #461110 does not fail by updating `gpauth` without updating `gpclient`'s `cargoHash`.
+3. I suspect @jonringer 's suggestion here might help with achieving point 2, https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
