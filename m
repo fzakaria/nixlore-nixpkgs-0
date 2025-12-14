@@ -1,15 +1,27 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.53.0 -> 0.54.0
-Date: Sun, 14 Dec 2025 17:40:31 +0000
-Message-ID: <470623.c3651742761@nixpkgs.nixlore.dev>
-In-Reply-To: <470623@nixpkgs.nixlore.dev>
-References: <470623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
+Date: Sun, 14 Dec 2025 17:40:37 +0000
+Message-ID: <470593.rc2617355007@nixpkgs.nixlore.dev>
+In-Reply-To: <470593.patch.6420de020424@nixpkgs.nixlore.dev>
+References: <470593@nixpkgs.nixlore.dev> <470593.patch.6420de020424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470623#issuecomment-3651742761
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2617355007
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/gi/git-credential-gopass/package.nix b/pkgs/by-name/gi/git-credential-gopass/package.nix
+> @@ -21,7 +23,14 @@ buildGoModule (finalAttrs: {
+> [...]
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    gopass
+> +  ];
+
+What is this for?
