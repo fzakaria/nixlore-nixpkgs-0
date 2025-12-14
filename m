@@ -1,17 +1,24 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: fix handling of fallback URLs
-Date: Sun, 14 Dec 2025 08:25:41 +0000
-Message-ID: <470643.r3574877498@nixpkgs.nixlore.dev>
-In-Reply-To: <470643@nixpkgs.nixlore.dev>
-References: <470643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] playwright: 1.54.0 -> 1.56.1
+Date: Sun, 14 Dec 2025 08:28:32 +0000
+Message-ID: <470653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643#pullrequestreview-3574877498
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #460313.
 
-Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470653
+base-commit: e5add46606f4da3b0fc2b7bbaa06aab05c1f8110
