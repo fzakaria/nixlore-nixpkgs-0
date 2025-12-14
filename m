@@ -1,43 +1,28 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitrokey: relax hidapi python dep to fix build
-Date: Sun, 14 Dec 2025 11:01:47 +0000
-Message-ID: <470692.patch.d65d092d2f43@nixpkgs.nixlore.dev>
-In-Reply-To: <470692@nixpkgs.nixlore.dev>
-References: <470692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] efibooteditor: 1.5.4 -> 1.5.5
+Date: Sun, 14 Dec 2025 11:02:44 +0000
+Message-ID: <470690.c3650714722@nixpkgs.nixlore.dev>
+In-Reply-To: <470690@nixpkgs.nixlore.dev>
+References: <470690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470692/commits/d65d092d2f439b00fdbaa9cce5756e16fe62a492
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470690#issuecomment-3650714722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the functionality with my nitrokey 3 and everything seems to work well.
----
- pkgs/development/python-modules/nitrokey/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
-index 57c75076d633..493a29bece23 100644
---- a/pkgs/development/python-modules/nitrokey/default.nix
-+++ b/pkgs/development/python-modules/nitrokey/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-   fetchPypi,
-   poetry-core,
-   cryptography,
-@@ -25,7 +24,10 @@ buildPythonPackage rec {
-     hash = "sha256-m351pDLMuZaddbUqJz5r/ljz/vVq+RBDGk4xskc3HCk=";
-   };
- 
--  pythonRelaxDeps = [ "protobuf" ];
-+  pythonRelaxDeps = [
-+    "protobuf"
-+    "hidapi"
-+  ];
- 
-   build-system = [ poetry-core ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
