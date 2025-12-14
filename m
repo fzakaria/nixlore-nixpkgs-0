@@ -1,55 +1,50 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "Stzx" <silence.m@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udpspeeder: fix crash
-Date: Sun, 14 Dec 2025 04:58:56 +0000
-Message-ID: <470619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udpspeeder: fix crash
+Date: Sun, 14 Dec 2025 04:58:57 +0000
+Message-ID: <470619.patch.06a3aaa51cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <470619@nixpkgs.nixlore.dev>
+References: <470619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470619/commits/06a3aaa51cf280a73ab5dec7d791d2064a770db1
 X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #460858
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ud/udpspeeder/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470619
-base-commit: 15017315addbd2b8eb60d95fed487a7722c94218
+diff --git a/pkgs/by-name/ud/udpspeeder/package.nix b/pkgs/by-name/ud/udpspeeder/package.nix
+index c1be213d7195..1d1f08631254 100644
+--- a/pkgs/by-name/ud/udpspeeder/package.nix
++++ b/pkgs/by-name/ud/udpspeeder/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  cmake,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -18,15 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-hrwkPSxY1DTEXt9vxDECDEJaoTDzBUS7rVI609uZwdU=";
+   };
+ 
+-  preBuild = ''
+-    echo "const char *gitversion = \"${finalAttrs.version}\";" > git_version.h # From Makefile
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$PWD"
++  postPatch = ''
++    substituteInPlace makefile \
++      --replace-fail " -static " " " \
++      --replace-fail "\$(shell git rev-parse HEAD)" ${finalAttrs.version}
+   '';
+ 
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+   installPhase = ''
+     runHook preInstall
+ 
