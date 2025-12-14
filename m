@@ -1,42 +1,76 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual: 6.8.0 -> 6.9.0
-Date: Sun, 14 Dec 2025 23:21:14 +0000
-Message-ID: <470870.patch.5fe98c2a2d75@nixpkgs.nixlore.dev>
-In-Reply-To: <470870@nixpkgs.nixlore.dev>
-References: <470870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-server-ydoc: 2.1.2 -> 2.2.0
+Date: Sun, 14 Dec 2025 23:24:19 +0000
+Message-ID: <470868.c3652371681@nixpkgs.nixlore.dev>
+In-Reply-To: <470868@nixpkgs.nixlore.dev>
+References: <470868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470870/commits/5fe98c2a2d758548b43fec3009ab7f2c707cef55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470868#issuecomment-3652371681
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/v6.8.0...v6.9.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Textualize/textual/blob/v6.9.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470868`
+Commit: `d36622dc26b5abe5299a9653d500410fa4ab5e5f`
+
 ---
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index fdfd847f639e..0f389179a102 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "6.8.0";
-+  version = "6.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-2SIh7HeWQAd6bHVGzbIRDxkiQy5g0FFq0PjY21NcQEI=";
-+    hash = "sha256-ZuQFsxTYFjmPeSspjqElr+PNX77Gq5gC4dceKWIx0h0=";
-   };
- 
-   build-system = [ poetry-core ];
+  :white_check_mark: 8 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
