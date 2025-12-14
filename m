@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyspray: init at 1.0-rc11
-Date: Sat, 13 Dec 2025 21:59:09 +0000
-Message-ID: <467777.merged.1765663149@nixpkgs.nixlore.dev>
-In-Reply-To: <467777@nixpkgs.nixlore.dev>
-References: <467777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: 0.17.0 -> 0.18.0
+Date: Sun, 14 Dec 2025 01:07:23 +0000
+Message-ID: <467671.c3650012692@nixpkgs.nixlore.dev>
+In-Reply-To: <467671@nixpkgs.nixlore.dev>
+References: <467671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467777
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467671#issuecomment-3650012692
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61458a991e93224cecf413b18e682085fbcebf19.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467671`
+Commit: `3bc932721db58ac8f87c485e3d935912c44aaf5a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.smtml
