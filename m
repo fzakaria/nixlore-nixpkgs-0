@@ -1,17 +1,15 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openobserve: require +aes,+sse2 to fix build error
-Date: Sun, 14 Dec 2025 21:13:47 +0000
-Message-ID: <470838.r3575859032@nixpkgs.nixlore.dev>
-In-Reply-To: <470838@nixpkgs.nixlore.dev>
-References: <470838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 15.5 -> 15.6
+Date: Sun, 14 Dec 2025 21:18:49 +0000
+Message-ID: <470761.merged.1765747129@nixpkgs.nixlore.dev>
+In-Reply-To: <470761@nixpkgs.nixlore.dev>
+References: <470761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470838#pullrequestreview-3575859032
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470761
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: brianmay <brianmay@users.noreply.github.com>
+Merged into master as 1e50ef3b3c6aec15e5b3fcee8c5321102209f202.
