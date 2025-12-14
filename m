@@ -1,55 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resholve: fix build with structuredAttrs
-Date: Sun, 14 Dec 2025 11:26:44 +0000
-Message-ID: <470700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resholve: fix build with structuredAttrs
+Date: Sun, 14 Dec 2025 11:26:45 +0000
+Message-ID: <470700.patch.c16e8406a025@nixpkgs.nixlore.dev>
+In-Reply-To: <470700@nixpkgs.nixlore.dev>
+References: <470700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470700/commits/c16e8406a025108f7b6f1206619d9d271deae571
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/470566
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/misc/resholve/resholve.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470700
-base-commit: e9944e6d8b999bed976dc58b6387ec89876c3cdd
+diff --git a/pkgs/development/misc/resholve/resholve.nix b/pkgs/development/misc/resholve/resholve.nix
+index eccb1c7cf7d3..16c9924510e3 100644
+--- a/pkgs/development/misc/resholve/resholve.nix
++++ b/pkgs/development/misc/resholve/resholve.nix
+@@ -42,7 +42,10 @@ python27.pkgs.buildPythonApplication {
+   ];
+ 
+   makeWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [ gawk ]}"
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ gawk ])
+   ];
+ 
+   postPatch = ''
+@@ -78,6 +81,8 @@ python27.pkgs.buildPythonApplication {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Resolve external shell-script dependencies";
+     homepage = "https://github.com/abathur/resholve";
