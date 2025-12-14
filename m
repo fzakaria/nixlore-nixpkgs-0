@@ -1,31 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.19.4 -> 0.20.2
-Date: Sun, 14 Dec 2025 23:51:18 +0000
-Message-ID: <470614.c3652395064@nixpkgs.nixlore.dev>
-In-Reply-To: <470614@nixpkgs.nixlore.dev>
-References: <470614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sqop: update homepage
+Date: Sun, 14 Dec 2025 23:52:04 +0000
+Message-ID: <470878.r3575979929@nixpkgs.nixlore.dev>
+In-Reply-To: <470878@nixpkgs.nixlore.dev>
+References: <470878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470614#issuecomment-3652395064
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470878#pullrequestreview-3575979929
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ljxfstorm wants to merge this PR.
+## Pull request overview
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
+This PR updates the homepage URL for the sequoia-sqop package from the Sequoia PGP documentation site to a docs.rs page. The change replaces a potentially outdated documentation link with a reference to Rust crate documentation.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+**Key Changes:**
+- Updated homepage URL from `https://docs.sequoia-pgp.org/sqop/` to `https://docs.rs/sequoia-sop`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
