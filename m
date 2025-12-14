@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dms-shell: 0.6.2 -> 1.0.2, add danklinux team
+Subject: Re: [PATCH 0/1] easyeffects: 8.0.6 -> 8.0.8
 Date: Sun, 14 Dec 2025 12:19:37 +0000
-Message-ID: <470576.merged.1765714777@nixpkgs.nixlore.dev>
-In-Reply-To: <470576@nixpkgs.nixlore.dev>
-References: <470576@nixpkgs.nixlore.dev>
+Message-ID: <470642.merged.1765714777@nixpkgs.nixlore.dev>
+In-Reply-To: <470642@nixpkgs.nixlore.dev>
+References: <470642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470576
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470642
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41014f92467fe1ef3325c5592049aa0fa3ed6975.
+Merged into master as 2024feec41e7b6e6917f5119d8bd072613e2e8f5.
