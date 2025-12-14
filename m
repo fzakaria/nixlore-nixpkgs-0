@@ -1,15 +1,41 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox_4_4: 4.4.6 -> 4.4.8
-Date: Sun, 14 Dec 2025 17:49:31 +0000
-Message-ID: <469674.merged.1765734571@nixpkgs.nixlore.dev>
-In-Reply-To: <469674@nixpkgs.nixlore.dev>
-References: <469674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Sun, 14 Dec 2025 17:58:51 +0000
+Message-ID: <469950.rc2617367261@nixpkgs.nixlore.dev>
+In-Reply-To: <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
+References: <469950@nixpkgs.nixlore.dev> <469950.patch.1f37f0809175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469674
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2617367261
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f4f04e00e97e25436df25643c1206736a144250.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/serve.nix b/pkgs/development/tools/pnpm/fetch-deps/serve.nix
+> @@ -2,18 +2,25 @@
+> [...]
+>  
+>    text = ''
+>      storePath=$(mktemp -d)
+>  
+> +    fetcherVersion=1
+> +    if [[ -e "${pnpmDeps}/.fetcher-version" ]]; then
+> +      fetcherVersion=$(cat "${pnpmDeps}/.fetcher-version")
+> +    fi
+
+Nit: Personal style that fits better functional programming languages environment:
+
+```suggestion
+    if [[ -e "${pnpmDeps}/.fetcher-version" ]]; then
+      fetcherVersion=$(cat "${pnpmDeps}/.fetcher-version")
+    else
+      fetcherVersion=1
+    fi
+```
+
+Or perhaps even:
+
+```suggestion
+   fetcherVersion=$(cat "${pnpmDeps}/.fetcher-version" || echo 1)
+```
