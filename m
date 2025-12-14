@@ -1,17 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/akkoma: change type of extraStatic sources to types.pathInStore
-Date: Sun, 14 Dec 2025 21:46:07 +0000
-Message-ID: <470736.c3652231097@nixpkgs.nixlore.dev>
-In-Reply-To: <470736@nixpkgs.nixlore.dev>
-References: <470736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.16.3 -> 1.16.4
+Date: Sun, 14 Dec 2025 21:51:56 +0000
+Message-ID: <470848.c3652234964@nixpkgs.nixlore.dev>
+In-Reply-To: <470848@nixpkgs.nixlore.dev>
+References: <470848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470736#issuecomment-3652231097
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470848#issuecomment-3652234964
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message may need amending as well to reflect the change.
-
-Oops, sorry. Fixed that just now.
+Tested on x86_64-linux, just waiting for nixpkgs-review.
