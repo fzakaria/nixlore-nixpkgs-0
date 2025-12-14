@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] surfer: 0.4.0 -> 0.5.0
-Date: Sun, 14 Dec 2025 03:01:30 +0000
-Message-ID: <470595.patch.5748f0bed706@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] gpxsee: 15.6 -> 15.7
+Date: Sun, 14 Dec 2025 03:01:31 +0000
+Message-ID: <470595.patch.d5061c0725c1@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/5748f0bed706173f46f534af96f52e89f64e807c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/d5061c0725c16a29a8d0a1101df7fe83e89db39e
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/surfer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gp/gpxsee/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
-index dc598907aa79..feb160382471 100644
---- a/pkgs/by-name/su/surfer/package.nix
-+++ b/pkgs/by-name/su/surfer/package.nix
-@@ -17,13 +17,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "surfer";
--  version = "0.4.0";
-+  version = "0.5.0";
+diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
+index cd33bdb4ce87..57f38ce8372e 100644
+--- a/pkgs/by-name/gp/gpxsee/package.nix
++++ b/pkgs/by-name/gp/gpxsee/package.nix
+@@ -9,13 +9,13 @@
  
-   src = fetchFromGitLab {
-     owner = "surfer-project";
-     repo = "surfer";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rNJIe6FlAQI2B3lsRYHKMIGgJ1Q5EFX7kWgml+sXxtc=";
-+    hash = "sha256-2ikeG4K1CpyHgAZZfPzEFRXRoEh2PnOIf+8OREO6xug=";
-     fetchSubmodules = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpxsee";
+-  version = "15.6";
++  version = "15.7";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     tag = finalAttrs.version;
+-    hash = "sha256-3g9NIk6l6ilvrJAg3OvQrlVAuX+hjm1Snw6Qs/fpy00=";
++    hash = "sha256-RaKffCdC3H6+qtj7BZiyhl5ublY3LEEwekfCwKuUMPg=";
    };
  
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libXi
-   ];
- 
--  cargoHash = "sha256-Q4SyuBNR7FnBe3h1rUo48Sxk2COdQbECiXXrGpwXhPk=";
-+  cargoHash = "sha256-E+9u7t6bLzORL2HiG4iT5pT4nGftyOgO2/eXHuQK4pQ=";
- 
-   # Avoid the network attempt from skia. See: https://github.com/cargo2nix/cargo2nix/issues/318
-   doCheck = false;
+   buildInputs = [
