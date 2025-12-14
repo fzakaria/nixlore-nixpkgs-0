@@ -1,38 +1,41 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] virtualbox: patch high cpu usage with NAT networking
-Date: Sun, 14 Dec 2025 03:01:01 +0000
-Message-ID: <470595.patch.17f18f4fd578@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] github/labeler: auto-tag backports for labeler
+Date: Sun, 14 Dec 2025 03:01:02 +0000
+Message-ID: <470595.patch.20ab35ae0cf1@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/17f18f4fd578c68c2feff493c873b853acaed639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/20ab35ae0cf1517124e9d490c1d25838e31483c7
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/VirtualBox/virtualbox/issues/356
+The labeler reads its config from the PR's base branch. Therefore, its
+config files need to be kept in sync across development branches, like
+other CI files.
 ---
- pkgs/applications/virtualization/virtualbox/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .github/labeler-no-sync.yml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 108a7f3de00e..6df788ff7567 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -231,6 +231,14 @@ stdenv.mkDerivation (finalAttrs: {
-         url = "https://salsa.debian.org/pkg-virtualbox-team/virtualbox/-/raw/8028d88e6876ca5977de13c58b54e243229efe98/debian/patches/16-no-update.patch";
-         hash = "sha256-AGtFsRjwd8Yw296eqX3NC2TUptAhpFTRaOMutiheQ6Y=";
-       })
-+      # NAT network shouldn't fully saturate one CPU
-+      # https://github.com/VirtualBox/virtualbox/issues/356
-+      (fetchpatch {
-+        name = "vbox-nat-cpu.patch";
-+        url = "https://github.com/VirtualBox/virtualbox/commit/efa378dadd192af8fbce331e9ec66fb36d65ad3d.diff";
-+        hash = "sha256-7u3kSszv77leZdMs911TzAchU5mBqmNpgvuZDQaY9To=";
-+        hunks = [ "2-" ];
-+      })
-     ]
-     ++ [ ./extra_symbols.patch ]
-     # When hardening is enabled, we cannot use wrapQtApp to ensure that VirtualBoxVM sees
+diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
+index e79bcade7820..b0bee8d48a72 100644
+--- a/.github/labeler-no-sync.yml
++++ b/.github/labeler-no-sync.yml
+@@ -28,6 +28,7 @@
+           - any-glob-to-any-file:
+               - .github/actions/*
+               - .github/workflows/*
++              - .github/labeler*.yml
+               - ci/**/*.*
+               - maintainers/github-teams.json
+       - base-branch: ['master']
+@@ -38,6 +39,7 @@
+           - any-glob-to-any-file:
+               - .github/actions/*
+               - .github/workflows/*
++              - .github/labeler*.yml
+               - ci/**/*.*
+               - maintainers/github-teams.json
+       - base-branch: ['master']
