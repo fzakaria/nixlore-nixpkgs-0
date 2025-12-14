@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] commix: 4.0 -> 4.1
-Date: Sun, 14 Dec 2025 03:01:11 +0000
-Message-ID: <470595.patch.558496678d5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.s3-credentials: 0.16.1 -> 0.17
+Date: Sun, 14 Dec 2025 03:01:12 +0000
+Message-ID: <470595.patch.439839b2d073@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/558496678d5cd1073856fbdab4e79a2b50ea520c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/439839b2d073403efe85543d06fb9d3ab99f5b31
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/commix/package.nix | 4 ++--
+ pkgs/development/python-modules/s3-credentials/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/commix/package.nix b/pkgs/by-name/co/commix/package.nix
-index c3e6502e1e90..036a796ca2f2 100644
---- a/pkgs/by-name/co/commix/package.nix
-+++ b/pkgs/by-name/co/commix/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/s3-credentials/default.nix b/pkgs/development/python-modules/s3-credentials/default.nix
+index a8eac52ca3dc..95a1a78b4f81 100644
+--- a/pkgs/development/python-modules/s3-credentials/default.nix
++++ b/pkgs/development/python-modules/s3-credentials/default.nix
+@@ -15,7 +15,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "commix";
--  version = "4.0";
-+  version = "4.1";
+ buildPythonPackage rec {
+   pname = "s3-credentials";
+-  version = "0.16.1";
++  version = "0.17";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "commixproject";
-     repo = "commix";
-     tag = "v${version}";
--    hash = "sha256-AikhXMacsJ7AZyKWcmu+ngs9KeiwQE60cpM2CV8ej1Y=";
-+    hash = "sha256-X2AJIE/Uk6w5bcgCELfmy9+Nzoma96yBva9Aj+sKE3k=";
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "simonw";
+     repo = "s3-credentials";
+     tag = version;
+-    hash = "sha256-TuGrKSfnn0CSMpRxdCM6C446z+y9d2ZLB7+wSCxSqP4=";
++    hash = "sha256-zDolFoil/oTmvFDGVF+cLTgCpfigvvEW2UuVdIN2pYM=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
