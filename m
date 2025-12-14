@@ -1,31 +1,24 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optnix: 0.3.0 -> 0.3.1
-Date: Sun, 14 Dec 2025 10:08:20 +0000
-Message-ID: <470673.r3574947194@nixpkgs.nixlore.dev>
-In-Reply-To: <470673@nixpkgs.nixlore.dev>
-References: <470673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vencord: 1.13.6 -> 1.13.8
+Date: Sun, 14 Dec 2025 10:08:31 +0000
+Message-ID: <470679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470673#pullrequestreview-3574947194
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #470647.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 470673`
-Commit: `35ac3d59c758d1098ef5ac8b292298fa1a6a14ea`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- optnix
-
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/470679
+base-commit: 8549720d77cf4e08622c230ebc1cdcd1f49a3104
