@@ -1,73 +1,38 @@
-From: "loner" <2788892716@qq.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] resterm: init at 0.12.0
-Date: Sun, 14 Dec 2025 03:01:00 +0000
-Message-ID: <470595.patch.bfe8aa34fe27@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] virtualbox: patch high cpu usage with NAT networking
+Date: Sun, 14 Dec 2025 03:01:01 +0000
+Message-ID: <470595.patch.17f18f4fd578@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/bfe8aa34fe2730a30efff6295c767b746cd5a197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/17f18f4fd578c68c2feff493c873b853acaed639
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/VirtualBox/virtualbox/issues/356
 ---
- pkgs/by-name/re/resterm/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/re/resterm/package.nix
+ pkgs/applications/virtualization/virtualbox/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-new file mode 100644
-index 000000000000..c15bd6080c82
---- /dev/null
-+++ b/pkgs/by-name/re/resterm/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "resterm";
-+  version = "0.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "unkn0wn-root";
-+    repo = "resterm";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-fqCJXWmmvgGpdJ+mAP2rizQUX3gQdN6rYW5dqkvWFns=";
-+  };
-+
-+  vendorHash = "sha256-Kj60MkxqRYORANalbJnjgtHMDgxOUOeaF1opqcYnVww=";
-+
-+  subPackages = [ "cmd/resterm" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+    "-X main.commit=${finalAttrs.version}"
-+    "-X main.date=1970-01-01_00:00:00_UTC"
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal-based REST client";
-+    homepage = "https://github.com/unkn0wn-root/resterm";
-+    mainProgram = "resterm";
-+    license = lib.licenses.asl20;
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-+    maintainers = with lib.maintainers; [ lonerOrz ];
-+  };
-+})
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 108a7f3de00e..6df788ff7567 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -231,6 +231,14 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://salsa.debian.org/pkg-virtualbox-team/virtualbox/-/raw/8028d88e6876ca5977de13c58b54e243229efe98/debian/patches/16-no-update.patch";
+         hash = "sha256-AGtFsRjwd8Yw296eqX3NC2TUptAhpFTRaOMutiheQ6Y=";
+       })
++      # NAT network shouldn't fully saturate one CPU
++      # https://github.com/VirtualBox/virtualbox/issues/356
++      (fetchpatch {
++        name = "vbox-nat-cpu.patch";
++        url = "https://github.com/VirtualBox/virtualbox/commit/efa378dadd192af8fbce331e9ec66fb36d65ad3d.diff";
++        hash = "sha256-7u3kSszv77leZdMs911TzAchU5mBqmNpgvuZDQaY9To=";
++        hunks = [ "2-" ];
++      })
+     ]
+     ++ [ ./extra_symbols.patch ]
+     # When hardening is enabled, we cannot use wrapQtApp to ensure that VirtualBoxVM sees
