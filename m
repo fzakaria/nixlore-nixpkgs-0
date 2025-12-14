@@ -1,93 +1,42 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Zeor-Xain" <Zeor-Xain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogogadget: init at 0.1.0
-Date: Sun, 14 Dec 2025 17:39:12 +0000
-Message-ID: <466733.c3651741818@nixpkgs.nixlore.dev>
-In-Reply-To: <466733@nixpkgs.nixlore.dev>
-References: <466733@nixpkgs.nixlore.dev>
+Subject: Re: davinci-resolve: Don't launch after installed
+Date: Sun, 14 Dec 2025 17:53:35 +0000
+Message-ID: <466962.c3651756766@nixpkgs.nixlore.dev>
+In-Reply-To: <466962@nixpkgs.nixlore.dev>
+References: <466962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466733#issuecomment-3651741818
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466962#issuecomment-3651756766
+X-GitHub-Login: Zeor-Xain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Though resolve still does not work because of [#448456](https://github.com/NixOS/nixpkgs/issues/448456).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Thank you for this information; I really appreciate it.
 
-Command: `nixpkgs-review pr 466733`
-Commit: [`580d42f965fa53fd68843a8a2e5035b83ee5c72f`](https://github.com/NixOS/nixpkgs/commit/580d42f965fa53fd68843a8a2e5035b83ee5c72f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/580d42f965fa53fd68843a8a2e5035b83ee5c72f..pull/466733/head))
-Merge: [`6454fc3ddc1dd87b6bf82f31c4447f74e17235c5`](https://github.com/NixOS/nixpkgs/commit/6454fc3ddc1dd87b6bf82f31c4447f74e17235c5)
+> cannot reproduce this on NixOS with current stable. May be ubuntu related then..? Since bwrap throws an error here, it probably has nothing to do with mesa and the GPU drivers. Though, some more information about your system is probably still really helpful to locate the issue.
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/20211598822
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-466733-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/i9a254sng0fn14g4mhn1lsqfbfvalmd6-gogogadget-0.1.0
+Thank you for your feedback. The [original post](https://github.com/NixOS/nixpkgs/issues/466962#issue-3683162384) included `nix-shell -p nix-info --run "nix-info -m"`.
+Some additional information:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-466733-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/igxj29c11jc5r88frykijrrcwqmdsjkv-gogogadget-0.1.0
+❯ cat -pp /etc/os-*
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+❯ nix-build '<nixpkgs>' -A davinci-resolve --show-trace
+/nix/store/mglg8809kg0pyijwsidjlwzmkm3f9ak6-davinci-resolve-20.2.3
 ```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-466733-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/3qvy2cpin4qcvlhy9f77yf29cynz1f2d-gogogadget-0.1.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-466733-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/2y49k14d8gqfqydcchzbjwj8v3ws1786-gogogadget-0.1.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gogogadget
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gogogadget
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gogogadget
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gogogadget
+Could you indicate anything else that might be relevant?
