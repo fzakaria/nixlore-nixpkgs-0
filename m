@@ -1,77 +1,28 @@
-From: "RJGhugo" <RJGhugo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnome Evolution - IPv6 only
-Date: Sun, 14 Dec 2025 10:13:43 +0000
-Message-ID: <470681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optnix: 0.3.0 -> 0.3.1
+Date: Sun, 14 Dec 2025 10:14:00 +0000
+Message-ID: <470673.c3650660640@nixpkgs.nixlore.dev>
+In-Reply-To: <470673@nixpkgs.nixlore.dev>
+References: <470673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470681
-X-GitHub-Login: RJGhugo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470673#issuecomment-3650660640
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+@water-sucks wants to merge this PR.
 
-- Stable (25.11)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: water-sucks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: water-sucks is a maintainer of all touched packages.
 
-### Describe the bug
-
-"Gnome Evolution" can not connect to the E-Mail-Server with IPv6 only network.
-
-### Steps to reproduce
-
-Restart "Gnome Evolution"
-
-### Expected behaviour
-
-Connect to the E-Mail-Server
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-IPv6 only: **no** connection
-dual stack: working
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.12.61, NixOS, 25.11 (Xantusia), 25.11.20251209.09eb77e`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.31.2`
-- channels(root): `"nixos-25.11"`
-- nixpkgs: `/nix/store/wdqrnd6fkxdsf4xn2kkfa8f42shfw0i3-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/470681
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
