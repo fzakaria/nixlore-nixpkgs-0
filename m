@@ -1,36 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/nspawn-container: init a new nspawn-container profile
-Date: Sun, 14 Dec 2025 08:25:46 +0000
-Message-ID: <470248.rc2616830859@nixpkgs.nixlore.dev>
-In-Reply-To: <470248.patch.1e3c78f75d1c@nixpkgs.nixlore.dev>
-References: <470248@nixpkgs.nixlore.dev> <470248.patch.1e3c78f75d1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numr: 0.1.8 -> 0.2.0
+Date: Sun, 14 Dec 2025 08:32:17 +0000
+Message-ID: <470409.c3650476099@nixpkgs.nixlore.dev>
+In-Reply-To: <470409@nixpkgs.nixlore.dev>
+References: <470409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248#discussion_r2616830859
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470409#issuecomment-3650476099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-> @@ -0,0 +1,206 @@
-> [...]
-> +from pathlib import Path
-> +
-> +logger = logging.getLogger()
-> +
-> +
-> +# Install a SIGTERM handler so all our context managers get a chance to
-> +# clean up.
-> +signal.signal(signal.SIGTERM, lambda _signum, _frame: sys.exit(0))
+@matthiasbeyer wants to merge this PR.
 
-This python package looks a lot like a library because of how it's used and for the lack of a `__name__ == "main"` condition.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-However, this particular call is application-level concern that's not appropriate for a library to just go ahead and do.
-
-We could either
-- clarify the role of this file ("It's a script exclusive to the nspawn-container module")
-- factor out a separate file for purely-library stuff (ie the rest)
-- move the signal handler to the main script.
-
-Alternatively, I may hold python code to standards that are not pythonic, in which case I should be told not to be ridiculous.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
