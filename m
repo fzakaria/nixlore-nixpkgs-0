@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/vaultwarden: add configureNginx+configurePostgres options
-Date: Sun, 14 Dec 2025 02:26:44 +0000
-Message-ID: <469132.c3650078909@nixpkgs.nixlore.dev>
-In-Reply-To: <469132@nixpkgs.nixlore.dev>
-References: <469132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] minimal-bootstrap: Support x86_64-linux
+Date: Sun, 14 Dec 2025 02:57:12 +0000
+Message-ID: <469294.r3574700437@nixpkgs.nixlore.dev>
+In-Reply-To: <469294@nixpkgs.nixlore.dev>
+References: <469294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469132#issuecomment-3650078909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469294#pullrequestreview-3574700437
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #470584
+Approved.
+
+good to go!
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
