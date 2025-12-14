@@ -1,56 +1,71 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] steampipe: 2.3.2 -> 2.3.4
-Date: Sun, 14 Dec 2025 03:01:09 +0000
-Message-ID: <470595.patch.712221688f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] zabbix-cli: 3.5.3 -> 3.6.2
+Date: Sun, 14 Dec 2025 03:01:10 +0000
+Message-ID: <470595.patch.451d1eba63dc@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/712221688f95afebe49bf12046e1fb4ba913a50d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/451d1eba63dc8cebc19aab9d79fe3f275279ed95
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/turbot/steampipe/compare/v2.3.2...v2.3.4
+Diff: https://github.com/unioslo/zabbix-cli/compare/3.5.3...3.6.2
 ---
- pkgs/by-name/st/steampipe/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/za/zabbix-cli/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
-index 2cff268a1dcb..1793037c0815 100644
---- a/pkgs/by-name/st/steampipe/package.nix
-+++ b/pkgs/by-name/st/steampipe/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/za/zabbix-cli/package.nix b/pkgs/by-name/za/zabbix-cli/package.nix
+index f21176fb6f8a..507bf295a541 100644
+--- a/pkgs/by-name/za/zabbix-cli/package.nix
++++ b/pkgs/by-name/za/zabbix-cli/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   python3Packages,
+   testers,
+@@ -8,14 +9,14 @@
  
- buildGoModule rec {
-   pname = "steampipe";
--  version = "2.3.2";
-+  version = "2.3.4";
+ python3Packages.buildPythonApplication rec {
+   pname = "zabbix-cli";
+-  version = "3.5.3";
++  version = "3.6.2";
+   pyproject = true;
  
-   env.CGO_ENABLED = 0;
- 
-@@ -19,10 +19,10 @@ buildGoModule rec {
-     owner = "turbot";
-     repo = "steampipe";
-     tag = "v${version}";
--    hash = "sha256-RAMCbajhXzJDeDuNy0rE6jJDkw3NOw0dC4jLafkNmJc=";
-+    hash = "sha256-6p3GbPQ60DK4V565ipZq3OZDB6Tu/5tynhka8EQQUf4=";
+   src = fetchFromGitHub {
+     owner = "unioslo";
+     repo = "zabbix-cli";
+     tag = version;
+-    hash = "sha256-Fk3o0+cNCX/ixqNd9oldY6JJ+wQWlMjBAEwuAWCLURQ=";
++    hash = "sha256-Y4IR/le+7X3MYmrVnZMr+Gu59LkCB5UfMJ2s9ovSjLM=";
    };
  
--  vendorHash = "sha256-1o7ANCyz19WSIkYYoA0DpYzkY2qBXHHSfAGrAG2+k88=";
-+  vendorHash = "sha256-A4STD+EaUoYNgLwvD8B6IySE+wu+OsTydTukEnvWKjw=";
-   proxyVendor = true;
+   build-system = with python3Packages; [
+@@ -33,6 +34,7 @@ python3Packages.buildPythonApplication rec {
+       pydantic
+       requests
+       rich
++      shellingham
+       strenum
+       tomli
+       tomli-w
+@@ -59,6 +61,15 @@ python3Packages.buildPythonApplication rec {
+   disabledTests = [
+     # Disable failing test with Click >= v8.2.0
+     "test_patch_get_click_type"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Requires network access
++    "test_authenticator_login_with_any"
++    "test_client_auth_method"
++    "test_client_logout"
++    # PermissionError: [Errno 1] Operation not permitted: 'ps'
++    "test_is_headless_map"
++    "test_is_headless_set_false"
+   ];
  
-   postPatch = ''
-@@ -53,6 +53,10 @@ buildGoModule rec {
-       skippedTests = [
-         # panic: could not create backups directory: mkdir /var/empty/.steampipe: operation not permitted
-         "TestTrimBackups"
-+        # Requires network access
-+        "TestVersionCheckerBodyReadFailure"
-+        "TestVersionCheckerNetworkFailures"
-+        "TestVersionCheckerTimeout"
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+   pythonImportsCheck = [ "zabbix_cli" ];
