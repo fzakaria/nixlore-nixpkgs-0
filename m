@@ -1,19 +1,20 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: pycharm/idea unified builds; deprecate writerside & aqua
-Date: Sun, 14 Dec 2025 13:08:30 +0000
-Message-ID: <466331.r3575211905@nixpkgs.nixlore.dev>
-In-Reply-To: <466331@nixpkgs.nixlore.dev>
-References: <466331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.21 -> LTS 24.23
+Date: Sun, 14 Dec 2025 13:22:23 +0000
+Message-ID: <466258.c3651009828@nixpkgs.nixlore.dev>
+In-Reply-To: <466258@nixpkgs.nixlore.dev>
+References: <466258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466331#pullrequestreview-3575211905
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466258#issuecomment-3651009828
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ghcjs seems to be broken right now:
+> 
+> [[🐧❌]](https://hydra.nixos.org/build/316128266) [pkgsCross.ghcjs.haskell.packages.ghc912](https://hydra.nixos.org/eval/1820993?filter=pkgsCross.ghcjs.haskell.packages.ghc912.ghc)
+> [[🐧❌]](https://hydra.nixos.org/build/316128269) [pkgsCross.ghcjs.haskellPackages](https://hydra.nixos.org/eval/1820993?filter=pkgsCross.ghcjs.haskellPackages.ghc)
 
-This looks good to me. Thank you very much :)
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+This seems to already happen on master, so should not be a blocker here.
