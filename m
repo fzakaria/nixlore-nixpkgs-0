@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/filesystem: fix doc by-id -> by-label
-Date: Sun, 14 Dec 2025 13:48:44 +0000
-Message-ID: <470737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/filesystem: fix doc by-id -> by-label
+Date: Sun, 14 Dec 2025 13:48:45 +0000
+Message-ID: <470737.patch.6548a6b406c8@nixpkgs.nixlore.dev>
+In-Reply-To: <470737@nixpkgs.nixlore.dev>
+References: <470737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470737/commits/6548a6b406c87546e25a8fffcd71dad7c6acd953
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470509.
+Documentation was wrong, implementation already correct.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d27e8def02bdbd98218653bb1ca80a253c71d5d9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470737
-base-commit: 5e1364834a6e8d7a5bbababf684bdce5c7205aad
+ nixos/modules/tasks/filesystems.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index 74b3b83f09f7..108c1b495c9e 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -185,7 +185,7 @@ let
+           type = types.nullOr nonEmptyStr;
+           description = ''
+             Label of the device. This simply sets {option}`device` to
+-            `/dev/disk/by-id/''${label}`. Note that devices will not
++            `/dev/disk/by-label/''${label}`. Note that devices will not
+             have a label unless they contain a filesystem which
+             supports labels, such as ext4 or fat32.
+           '';
