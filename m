@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.29.11 -> 1.29.12
-Date: Sun, 14 Dec 2025 09:40:33 +0000
-Message-ID: <470454.merged.1765705233@nixpkgs.nixlore.dev>
-In-Reply-To: <470454@nixpkgs.nixlore.dev>
-References: <470454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.7.2 -> 0.8.1
+Date: Sun, 14 Dec 2025 09:41:02 +0000
+Message-ID: <470531.c3650627101@nixpkgs.nixlore.dev>
+In-Reply-To: <470531@nixpkgs.nixlore.dev>
+References: <470531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470454
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470531#issuecomment-3650627101
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a525a11eb406856b1ffb6d5b001b2a569061133c.
+@anthonyroussel @hummeltech can you review?
