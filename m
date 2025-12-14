@@ -1,27 +1,15 @@
-From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dyalog: 19.0.50027 -> 20.0.52753
-Date: Sun, 14 Dec 2025 22:10:00 +0000
-Message-ID: <469934.rc2617541306@nixpkgs.nixlore.dev>
-In-Reply-To: <469934.rc2617072929@nixpkgs.nixlore.dev>
-References: <469934@nixpkgs.nixlore.dev> <469934.rc2617072929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: remove all-packages.nix overrides of packages defined in by-name (H)
+Date: Sun, 14 Dec 2025 22:58:57 +0000
+Message-ID: <469776.c3652350640@nixpkgs.nixlore.dev>
+In-Reply-To: <469776@nixpkgs.nixlore.dev>
+References: <469776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469934#discussion_r2617541306
-X-GitHub-Login: MaxCan-Code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469776#issuecomment-3652350640
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
-> @@ -49,18 +49,50 @@ let
-> [...]
->    '';
-> +
-> +  inherit (stdenv.hostPlatform) system isAarch;
-> +
-> +  htmlRendererNotOnAarch = ''
-> +    The HTMLRenderer is not currently supported on ${system}.
-> +    https://docs.dyalog.com/20.0/release-notes/announcements/#new-linux-platform
-> +    See HTMLRenderer User Guide on https://www.dyalog.com/documentation_200.htm#TOOLS for more.
-
-I like linking users to relevant documentation when possible. If you insist I can remove it.
+hm, fair enough
