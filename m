@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.85.111 -> 1.85.116
-Date: Sun, 14 Dec 2025 19:16:46 +0000
-Message-ID: <470812.r3575733961@nixpkgs.nixlore.dev>
-In-Reply-To: <470812@nixpkgs.nixlore.dev>
-References: <470812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.85.111 -> 1.85.116
+Date: Sun, 14 Dec 2025 19:18:44 +0000
+Message-ID: <470811.r3575734960@nixpkgs.nixlore.dev>
+In-Reply-To: <470811@nixpkgs.nixlore.dev>
+References: <470811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470812#pullrequestreview-3575733961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470811#pullrequestreview-3575734960
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-No visible after a quick functional tests.
+Functional test seems good.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 470812`
-Commit: `660e8b9fb0a09babeb4831a7f2d809d6849693fd`
+Command: `nixpkgs-review pr 470811`
+Commit: `dc552fc4e56fcba97860070701b19ae62f29d275`
 
 ---
 ### `x86_64-linux`
