@@ -1,88 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python313Packages.cyclopts: 4.3.0 -> 4.4.0
-Date: Sun, 14 Dec 2025 03:01:05 +0000
-Message-ID: <470595.patch.b8b7d0c862f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python313Packages.iamdata: 0.1.202512191 -> 0.1.202512201
+Date: Sun, 14 Dec 2025 03:01:06 +0000
+Message-ID: <470595.patch.2425aa0e088f@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/b8b7d0c862f3cfb765542981723bf847b78a0184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/2425aa0e088fde598909dfe2ee97e2a60a1863b1
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.4.0
----
- .../python-modules/cyclopts/default.nix       | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512191...v0.1.202512201
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index b480b0c4da75..6bda8b4ce559 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -4,27 +4,32 @@
-   buildPythonPackage,
-   docstring-parser,
-   fetchFromGitHub,
--  hatchling,
-   hatch-vcs,
-+  hatchling,
-+  markdown,
-+  mkdocs,
-   pydantic,
-+  pymdown-extensions,
-   pytest-mock,
-   pytestCheckHook,
-   pyyaml,
-   rich-rst,
-   rich,
-+  sphinx,
-+  syrupy,
-   trio,
- }:
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512201
+---
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index fc0f452219d5..a44495c26bf4 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "cyclopts";
--  version = "4.3.0";
-+  version = "4.4.0";
+   pname = "iamdata";
+-  version = "0.1.202512191";
++  version = "0.1.202512201";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "BrianPugh";
-     repo = "cyclopts";
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
      tag = "v${version}";
--    hash = "sha256-BicM/mUdzHqGOTshO01dzofnquFavQiUWR/wugX+Ars=";
-+    hash = "sha256-D9luX6h1gkfjHk4Y/JakpLBF+KY58qDKDhpWKmiVS2Y=";
+-    hash = "sha256-HW6xdGLAVuziYwR5NWkjfc4S0LPJ5wjIhnnUtvrrtwk=";
++    hash = "sha256-iByhDqvNbWfSC8b/3stGjGDPjd1bX7SerPfqG+VxHlw=";
    };
  
-   build-system = [
-@@ -42,12 +47,19 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     trio = [ trio ];
-     yaml = [ pyyaml ];
-+    docs = [ sphinx ];
-+    mkdocs = [
-+      mkdocs
-+      markdown
-+      pymdown-extensions
-+    ];
-   };
- 
-   nativeCheckInputs = [
-     pydantic
-     pytest-mock
-     pytestCheckHook
-+    syrupy
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
- 
-@@ -56,6 +68,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Test requires bash
-     "test_positional_not_treated_as_command"
-+    # Building docs
-+    "build_succeeds"
-   ];
- 
-   disabledTestPaths = [
+   __darwinAllowLocalNetworking = true;
