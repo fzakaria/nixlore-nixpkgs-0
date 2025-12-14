@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuls: 0.36.2 -> 0.37.0
-Date: Sun, 14 Dec 2025 15:58:45 +0000
-Message-ID: <470762.c3651556345@nixpkgs.nixlore.dev>
-In-Reply-To: <470762@nixpkgs.nixlore.dev>
-References: <470762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.sentencepiece: fix segfault on import for darwin
+Date: Sun, 14 Dec 2025 15:59:12 +0000
+Message-ID: <470582.c3651558089@nixpkgs.nixlore.dev>
+In-Reply-To: <470582@nixpkgs.nixlore.dev>
+References: <470582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470762#issuecomment-3651556345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582#issuecomment-3651558089
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> A note for other reviewers: set SPM_ENABLE_SHARED=OFF disables building shared libraries. We may be able to revert this once the upstream error is fixed: https://github.com/google/sentencepiece/issues/1145 and https://github.com/google/sentencepiece/issues/1150
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470762`
-Commit: `16e3b562dc3362fbb7ac1c5626a14856c8f2a7ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vuls
+@sarahec Yesterday I was trying to understand how you link these two bugs with the segmentation fault here and I couldn't. I am not at the moment convinced these are related. Could you please clarify why you think they are?
