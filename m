@@ -1,27 +1,23 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Lcchy" <Lcchy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/temporal: tests: Lower `temporal` command timeout to 1 minute
-Date: Sun, 14 Dec 2025 20:23:39 +0000
-Message-ID: <462916.rc2617458767@nixpkgs.nixlore.dev>
-In-Reply-To: <462916.rc2542834372@nixpkgs.nixlore.dev>
-References: <462916@nixpkgs.nixlore.dev> <462916.rc2542834372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] megacmd-bin: init at 2.4.0
+Date: Sun, 14 Dec 2025 22:45:28 +0000
+Message-ID: <463022.c3652333281@nixpkgs.nixlore.dev>
+In-Reply-To: <463022@nixpkgs.nixlore.dev>
+References: <463022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462916#discussion_r2617458767
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463022#issuecomment-3652333281
+X-GitHub-Login: Lcchy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/temporal.nix b/nixos/tests/temporal.nix
-> @@ -274,32 +274,32 @@
-> [...]
->        assert len(workflow_json) == 0
->  
-> -      out = temporal.wait_until_succeeds("temporal-hello-workflow.py")
-> +      out = temporal.wait_until_succeeds("temporal-hello-workflow.py", timeout=60)
->        assert "Result: Hello, World!" in out
->  
-> -      workflow_json = json.loads(temporal.wait_until_succeeds("temporal workflow list --output json"))
-> +      workflow_json = json.loads(temporal.wait_until_succeeds("temporal workflow list --output json", timeout=60))
+I haven't looked into any details but this seems to work for me.
 
-Looks like it's #470809
+FYI megacmd seems to still think its 1.7.0 internally? Probably on Mega's side.
+
+```
+$ nix build github:lunik1/nixpkgs/megacmd-bin#megacmd-bin && ./result/bin/mega-version
+
+MEGAcmd version: 1.7.0.0: code 1070000
+```
