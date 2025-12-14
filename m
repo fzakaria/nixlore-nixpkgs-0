@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] efibooteditor: 1.5.4 -> 1.5.5
-Date: Sun, 14 Dec 2025 10:52:24 +0000
-Message-ID: <470690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efibooteditor: 1.5.4 -> 1.5.5
+Date: Sun, 14 Dec 2025 10:52:25 +0000
+Message-ID: <470690.patch.cc4f3e7b0208@nixpkgs.nixlore.dev>
+In-Reply-To: <470690@nixpkgs.nixlore.dev>
+References: <470690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470690/commits/cc4f3e7b0208d12094480f6d93a6787bcf344bb4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468610.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c2d18f4fc6ab7a0676668b75c485fa8f8a20a85e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470690
-base-commit: 04ee19deb15e1087a4a0fe4cf1e727458578017d
+ pkgs/by-name/ef/efibooteditor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ef/efibooteditor/package.nix b/pkgs/by-name/ef/efibooteditor/package.nix
+index 80e0ea1a9d0a..83988283f46a 100644
+--- a/pkgs/by-name/ef/efibooteditor/package.nix
++++ b/pkgs/by-name/ef/efibooteditor/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "efibooteditor";
+-  version = "1.5.4";
++  version = "1.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Neverous";
+     repo = "efibooteditor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tufB90EhO/jdCnQfeuibcJu5C7RfCjIxBYp+8uR0Zv0=";
++    hash = "sha256-OtNZA2K6Kr4IHnTw0i+evHJmBx9oAGKuU90XtUfXKy0=";
+   };
+ 
+   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isLinux efivar;
