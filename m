@@ -1,17 +1,15 @@
-From: "koralowiec" <koralowiec@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-explore: 0.14.0 -> 0.14.1
-Date: Sun, 14 Dec 2025 12:37:59 +0000
-Message-ID: <460276.r3575135016@nixpkgs.nixlore.dev>
-In-Reply-To: <460276@nixpkgs.nixlore.dev>
-References: <460276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use pname and version
+Date: Sun, 14 Dec 2025 15:42:24 +0000
+Message-ID: <460481.merged.1765726944@nixpkgs.nixlore.dev>
+In-Reply-To: <460481@nixpkgs.nixlore.dev>
+References: <460481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460276#pullrequestreview-3575135016
-X-GitHub-Login: koralowiec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460481
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: koralowiec <koralowiec@users.noreply.github.com>
+Merged into master as cda22db97c04d05fe7f27295c0ada72b6b4852af.
