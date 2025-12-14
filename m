@@ -1,17 +1,17 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ivpn*: 3.14.34 -> 3.15.0
-Date: Sun, 14 Dec 2025 21:49:06 +0000
-Message-ID: <467943.rc2617518349@nixpkgs.nixlore.dev>
-In-Reply-To: <467943.patch.c958628e418f@nixpkgs.nixlore.dev>
-References: <467943@nixpkgs.nixlore.dev> <467943.patch.c958628e418f@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 21:50:14 +0000
+Message-ID: <467943.r3575888356@nixpkgs.nixlore.dev>
+In-Reply-To: <467943@nixpkgs.nixlore.dev>
+References: <467943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467943#discussion_r2617518349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467943#pullrequestreview-3575888356
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
+Changes requested.
 
-Please use finalAttrs and remove the let statement for this file.
+Honestly there is changes in here that I don't agree with pushing as it's not needed and finalAttrs is used for having the override ability.
