@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.switchbot-api: 2.8.0 -> 2.9.0
-Date: Sun, 14 Dec 2025 03:01:20 +0000
-Message-ID: <470595.patch.653d20e72dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.cma: 4.4.0 -> 4.4.1
+Date: Sun, 14 Dec 2025 03:01:21 +0000
+Message-ID: <470595.patch.a4b138f16002@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/653d20e72dcaf7699f2180020b31432fe62c80d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/a4b138f160027e8d8399563131896c0e88b73807
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CHANGELOG: https://github.com/CMA-ES/pycma/releases/tag/r4.4.1
+DIFF: https://github.com/CMA-ES/pycma/compare/r4.4.0...r4.4.1
 ---
- pkgs/development/python-modules/switchbot-api/default.nix | 4 ++--
+ pkgs/development/python-modules/cma/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/switchbot-api/default.nix b/pkgs/development/python-modules/switchbot-api/default.nix
-index ec5742d9e370..dc1594338e5e 100644
---- a/pkgs/development/python-modules/switchbot-api/default.nix
-+++ b/pkgs/development/python-modules/switchbot-api/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/cma/default.nix b/pkgs/development/python-modules/cma/default.nix
+index 829d15efad6b..23e532bee108 100644
+--- a/pkgs/development/python-modules/cma/default.nix
++++ b/pkgs/development/python-modules/cma/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "switchbot-api";
--  version = "2.8.0";
-+  version = "2.9.0";
+   pname = "cma";
+-  version = "4.4.0";
++  version = "4.4.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "SeraphicCorp";
-     repo = "py-switchbot-api";
-     tag = "v${version}";
--    hash = "sha256-xalIVkmzflUVkw/DFOLas6T/jUXSs3gZhEa3IJWtEaw=";
-+    hash = "sha256-G5cUpX89KC6C4295wbvyeYWvUob4LdHiJjcN0UbVJnY=";
+   src = fetchFromGitHub {
+     owner = "CMA-ES";
+     repo = "pycma";
+     tag = "r${version}";
+-    hash = "sha256-2uCn5CZma9RLK8zaaPhiQCqnK+2dWgLNr5+Ck2cV6vI=";
++    hash = "sha256-06QPs2hbrIbrPRWidlZYf0jcMGdcDYfg89Ad+4IX/Co=";
    };
  
-   build-system = [ poetry-core ];
+   # setuptools.errors.PackageDiscoveryError:
