@@ -1,17 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fix cygwin build
-Date: Sun, 14 Dec 2025 03:13:01 +0000
-Message-ID: <467538.c3650129530@nixpkgs.nixlore.dev>
-In-Reply-To: <467538@nixpkgs.nixlore.dev>
-References: <467538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-vp9: init at 0.3.1
+Date: Sun, 14 Dec 2025 09:55:24 +0000
+Message-ID: <467448.rc2616886131@nixpkgs.nixlore.dev>
+In-Reply-To: <467448.patch.89d7403e6128@nixpkgs.nixlore.dev>
+References: <467448@nixpkgs.nixlore.dev> <467448.patch.89d7403e6128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467538#issuecomment-3650129530
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467448#discussion_r2616886131
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the difference between the last cygwin pr: #447520 and this?
+> diff --git a/pkgs/by-name/sv/svt-vp9/package.nix b/pkgs/by-name/sv/svt-vp9/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [ "--version=branch" ];
+> +  };
+> +
+> +  meta = {
+> +    mainProgram = "SvtVp9EncApp";
 
-This one is specifically for getting a cross-build of nix working.  It's a subset of the other one.
+No description?
