@@ -1,43 +1,43 @@
 From: "Jack Rosenberg" <github@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-olm: 1.1.5 -> 1.2.0
+Subject: [PATCH 1/1] fosrl-gerbil: 1.2.1 -> 1.3.0
 Date: Sun, 14 Dec 2025 06:10:25 +0000
-Message-ID: <470631.patch.35bc82fd724f@nixpkgs.nixlore.dev>
-In-Reply-To: <470631@nixpkgs.nixlore.dev>
-References: <470631@nixpkgs.nixlore.dev>
+Message-ID: <470632.patch.964869de2628@nixpkgs.nixlore.dev>
+In-Reply-To: <470632@nixpkgs.nixlore.dev>
+References: <470632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470631/commits/35bc82fd724f5e05180aaa7baa141932f0e827a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470632/commits/964869de2628d640c886ecd1f8badbd168bb6212
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 408b1bdb83a2670cccb8d1f15b50b1438b626173)
+(cherry picked from commit ad87e3909505b1bca9c4919ce944eafea82de520)
 ---
- pkgs/by-name/fo/fosrl-olm/package.nix | 6 +++---
+ pkgs/by-name/fo/fosrl-gerbil/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-index b76871fdcabc..5bf3a2eb27ca 100644
---- a/pkgs/by-name/fo/fosrl-olm/package.nix
-+++ b/pkgs/by-name/fo/fosrl-olm/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
+index 61f7eb74a256..dd0e9120a9c9 100644
+--- a/pkgs/by-name/fo/fosrl-gerbil/package.nix
++++ b/pkgs/by-name/fo/fosrl-gerbil/package.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "olm";
--  version = "1.1.5";
-+  version = "1.2.0";
+   pname = "gerbil";
+-  version = "1.2.1";
++  version = "1.3.0";
  
    src = fetchFromGitHub {
      owner = "fosrl";
-     repo = "olm";
+     repo = "gerbil";
      tag = version;
--    hash = "sha256-zUqKfrtNx6XmMSJHAfc1/ht3nPR5xy1BIijMT6u2+s8=";
-+    hash = "sha256-NVd0kPfP9JzCOBoBtz+9MPmuoX353XyOx4L/m9q8zY0=";
+-    hash = "sha256-Pnti0agkohRBWQ42cqNOA5TnnSLP9JbOK1eyGf88cao=";
++    hash = "sha256-A3ehUYR5dM2No0AXxOCXZi83Lh/NXo6vMSFtYpvSAJo=";
    };
  
--  vendorHash = "sha256-mY/JE26/nug9cg4hPp7hgIoKf8ORnVlDDzVw3ioBj2s=";
-+  vendorHash = "sha256-BhMJ7x4WDOC6pSi9nW4F2H3cumOeoHkbrQ6Xq9njkog=";
+-  vendorHash = "sha256-Sz+49ViQUwJCy7wXDrQf7c76rOZbSGBCgB+Du8T6ug0=";
++  vendorHash = "sha256-FZuIDHAQtqEuxE1W4yYRnr4Kj8YedNi0Z1NeuWrgnRc=";
  
-   ldflags = [
-     "-s"
+   # patch out the /usr/sbin/iptables
+   postPatch = ''
