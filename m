@@ -1,15 +1,25 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] flirt: 0.4 -> 0.4.1
-Date: Sun, 14 Dec 2025 17:37:53 +0000
-Message-ID: <470794.c3651740750@nixpkgs.nixlore.dev>
-In-Reply-To: <470794@nixpkgs.nixlore.dev>
-References: <470794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
+Date: Sun, 14 Dec 2025 17:38:11 +0000
+Message-ID: <470593.rc2617353714@nixpkgs.nixlore.dev>
+In-Reply-To: <470593.patch.e12dccdc36a0@nixpkgs.nixlore.dev>
+References: <470593@nixpkgs.nixlore.dev> <470593.patch.e12dccdc36a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470794#issuecomment-3651740750
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2617353714
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/tools/security/gopass/hibp.nix b/pkgs/tools/security/gopass/hibp.nix
+> @@ -21,7 +23,14 @@ buildGoModule (finalAttrs: {
+>  
+>    subPackages = [ "." ];
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    writableTmpDirAsHomeHook
+
+I'd add this one to `nativeInstallCheckInputs`.
