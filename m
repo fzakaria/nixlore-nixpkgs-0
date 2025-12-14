@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.11 -> 3.1.12
-Date: Sun, 14 Dec 2025 16:00:06 +0000
-Message-ID: <470763.c3651560535@nixpkgs.nixlore.dev>
-In-Reply-To: <470763@nixpkgs.nixlore.dev>
-References: <470763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tesla-fleet-api: 1.2.5 -> 1.2.7
+Date: Sun, 14 Dec 2025 16:00:52 +0000
+Message-ID: <470770.c3651562635@nixpkgs.nixlore.dev>
+In-Reply-To: <470770@nixpkgs.nixlore.dev>
+References: <470770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470763#issuecomment-3651560535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470770#issuecomment-3651562635
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 470763`
-Commit: `f0e00460b2211dac939362b15dc2aaefd93a0d6c`
+Command: `nixpkgs-review pr 470770`
+Commit: `a6bc76d559acc9e7dcfecab2ca8e871d8b4436e6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 7 packages built:
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- home-assistant-component-tests.tesla_fleet
+- home-assistant-component-tests.teslemetry
+- home-assistant-component-tests.tessie
+- python312Packages.tesla-fleet-api
+- python312Packages.tesla-fleet-api.dist
+- python313Packages.tesla-fleet-api
+- python313Packages.tesla-fleet-api.dist
