@@ -1,31 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: 2.1.0.5 -> 2.2.0.1, build from source, add update script
-Date: Sun, 14 Dec 2025 20:52:03 +0000
-Message-ID: <467649.rc2617478141@nixpkgs.nixlore.dev>
-In-Reply-To: <467649.patch.9c3b835d6cee@nixpkgs.nixlore.dev>
-References: <467649@nixpkgs.nixlore.dev> <467649.patch.9c3b835d6cee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ivpn*: 3.14.34 -> 3.15.0
+Date: Sun, 14 Dec 2025 21:45:19 +0000
+Message-ID: <467943.rc2617516528@nixpkgs.nixlore.dev>
+In-Reply-To: <467943.patch.c958628e418f@nixpkgs.nixlore.dev>
+References: <467943@nixpkgs.nixlore.dev> <467943.patch.c958628e418f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467649#discussion_r2617478141
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467943#discussion_r2617516528
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
-> @@ -1,82 +1,104 @@
+> diff --git a/pkgs/by-name/iv/ivpn/package.nix b/pkgs/by-name/iv/ivpn/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+> +  lib,
+> +  wirelesstools,
+> +  nix-update-script,
+> +}:
 > +
-> +  enableParallelBuilding = false;
-> +
->    nativeBuildInputs = [
->      autoPatchelfHook
-> -    makeBinaryWrapper
->    ];
-
-patchelf doesn't work on Darwin, because Darwin doesn't use ELF.
+> +let
+> +  version = "3.15.0";
+> +in
 
 ```suggestion
-nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 ```
+
+Why is this needed?
