@@ -1,44 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] clouddrive2: 0.9.16 -> 0.9.17
-Date: Sun, 14 Dec 2025 03:00:41 +0000
-Message-ID: <470595.patch.1f3a8a25f263@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] drupal: 11.2.10 -> 11.3.1
+Date: Sun, 14 Dec 2025 03:00:42 +0000
+Message-ID: <470595.patch.b097b8460205@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/1f3a8a25f26387677099101262595b4a54a29cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/b097b84602051dd9d0512af686f3b89e94f1310a
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clouddrive2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/dr/drupal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clouddrive2/package.nix b/pkgs/by-name/cl/clouddrive2/package.nix
-index bfe1dd452202..b58ee9a5bfd1 100644
---- a/pkgs/by-name/cl/clouddrive2/package.nix
-+++ b/pkgs/by-name/cl/clouddrive2/package.nix
-@@ -11,16 +11,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clouddrive2";
--  version = "0.9.16";
-+  version = "0.9.17";
+diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+index e13387311404..031fbb6c9c15 100644
+--- a/pkgs/by-name/dr/drupal/package.nix
++++ b/pkgs/by-name/dr/drupal/package.nix
+@@ -8,17 +8,17 @@
  
-   src = fetchurl {
-     url = "https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v${finalAttrs.version}/clouddrive-2-${os}-${arch}-${finalAttrs.version}.tgz";
-     hash =
-       {
--        x86_64-linux = "sha256-CNB0nUMWpCFy/44meHZ9q4wqaQOK3KgV4cwlZeku+o4=";
--        aarch64-linux = "sha256-OOpLh0VPycfEcmaYLlayirgQohZQx1f6LBJgRZRaLTk=";
--        x86_64-darwin = "sha256-ijdUxs9cc9M4WRn0T8oWrThO/irD4ZT5d5TRlgrddzs=";
--        aarch64-darwin = "sha256-/xu6Q7TteqwEvMKc5VMYfz7wQAUjBc8qH3SCP+YbugY=";
-+        x86_64-linux = "sha256-AAGgtofApbyW/4TiqmC5tAPsiBIz1G2nYkbcvoKMO6k=";
-+        aarch64-linux = "sha256-r0Bx0sf4chVBbxZsg3AoaF+CmTjFniIFb3Fa4BNpk4E=";
-+        x86_64-darwin = "sha256-MtmYWGmv7+LimuWBlXdtBy1utkaDrjCjMrqtxlLSb/o=";
-+        aarch64-darwin = "sha256-/tfkjWXpzE8cxx665KHR4T+VAbymd0loEGLNK206Yag=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "drupal";
+-  version = "11.2.10";
++  version = "11.3.1";
+ 
+   src = fetchFromGitLab {
+     domain = "git.drupalcode.org";
+     owner = "project";
+     repo = "drupal";
+     tag = finalAttrs.version;
+-    hash = "sha256-qGJmlVC+4fzLjySD95Kq4rDTzohwbmb9mN7YJo/eoK8=";
++    hash = "sha256-dVCDIKqLbYHlVwv5wveXG0oHc2g3Zl6J6LG1/e8IIZw=";
    };
+ 
+-  vendorHash = "sha256-UluxvOoks8U11HVM5ufm7ESMWwZE1oaaLfOy4czoTWY=";
++  vendorHash = "sha256-cGSOsASv3UlzSXDP2KgrlzBIMWLB25j9LFkJZsEbTTQ=";
+   composerNoPlugins = false;
+ 
+   passthru = {
