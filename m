@@ -1,52 +1,37 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hoomd-blue: 2.3.4 -> 6.0.0, unbreak
-Date: Sat, 13 Dec 2025 23:34:09 +0000
-Message-ID: <448353.c3649926437@nixpkgs.nixlore.dev>
-In-Reply-To: <448353@nixpkgs.nixlore.dev>
-References: <448353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] eaglemode: 0.96.2 -> 0.96.3, modernise
+Date: Sun, 14 Dec 2025 03:37:25 +0000
+Message-ID: <448527.c3650155718@nixpkgs.nixlore.dev>
+In-Reply-To: <448527@nixpkgs.nixlore.dev>
+References: <448527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448353#issuecomment-3649926437
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448527#issuecomment-3650155718
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 448353`
-Commit: `126d5152ba4356b8653ad065ebe268a787474937`
+Command: `nixpkgs-review pr 448527`
+Commit: [`682274cb0c396106009d4bdaccd15b2922e762d1`](https://github.com/NixOS/nixpkgs/commit/682274cb0c396106009d4bdaccd15b2922e762d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/682274cb0c396106009d4bdaccd15b2922e762d1..pull/448527/head))
+Merge: [`811663d54b4202d7329cbd5e7e9a731c86f9227f`](https://github.com/NixOS/nixpkgs/commit/811663d54b4202d7329cbd5e7e9a731c86f9227f)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20202044052
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
+- eaglemode
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.hoomd-blue
-- python313Packages.hoomd-blue
+- eaglemode
