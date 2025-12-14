@@ -1,49 +1,31 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] python3Packages.onnxslim: move src to pypi
-Date: Sun, 14 Dec 2025 16:01:02 +0000
-Message-ID: <470777.patch.400588dd5872@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] python3Packages.ossapi: update src.owner
+Date: Sun, 14 Dec 2025 16:01:03 +0000
+Message-ID: <470777.patch.bf7851741284@nixpkgs.nixlore.dev>
 In-Reply-To: <470777@nixpkgs.nixlore.dev>
 References: <470777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/400588dd5872a1d6265bce87ed0db19ea02d75f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/bf78517412843ea9804c311a1432018811051b2a
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/onnxslim/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/ossapi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
-index 3a05d26fff97..f972d4b5321c 100644
---- a/pkgs/development/python-modules/onnxslim/default.nix
-+++ b/pkgs/development/python-modules/onnxslim/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchPypi,
- 
-   # build-system
-   setuptools,
-@@ -18,11 +18,12 @@ buildPythonPackage rec {
-   version = "0.1.78";
+diff --git a/pkgs/development/python-modules/ossapi/default.nix b/pkgs/development/python-modules/ossapi/default.nix
+index 0869a8af0601..01cebd308e89 100644
+--- a/pkgs/development/python-modules/ossapi/default.nix
++++ b/pkgs/development/python-modules/ossapi/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
    pyproject = true;
  
--  src = fetchFromGitHub {
--    owner = "inisis";
--    repo = "OnnxSlim";
--    tag = "v${version}";
--    hash = "sha256-xLT00z9zeO4o5JN9W+5AfpANjc2+qAtFNnncLJptCoA=";
-+  # moving to pypi due to missing github release
-+  # move back to github when upgrading
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "onnxslim";
-+    hash = "sha256-uOGdOyOKbB0/CdEhBjrS4BbtfIUjZkiwHOKAtSV56is=";
-   };
- 
-   build-system = [
+   src = fetchFromGitHub {
+-    owner = "tybug";
++    owner = "Liam-DeVoe";
+     repo = "ossapi";
+     tag = "v${version}";
+     hash = "sha256-sLzw/0RsA0PGxxQeVz4TGIpTMMlrZ0i4ZGolrz5S16E=";
