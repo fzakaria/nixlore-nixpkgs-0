@@ -1,93 +1,169 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tsiridak" <tsiridak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.85.111 -> 1.85.116
-Date: Sun, 14 Dec 2025 19:02:44 +0000
-Message-ID: <470812.c3651821987@nixpkgs.nixlore.dev>
-In-Reply-To: <470812@nixpkgs.nixlore.dev>
-References: <470812@nixpkgs.nixlore.dev>
+Subject: Critical Failure on ASUS N752VX with Kernels Newer than 6.1 (Likely ACPI/IOMMU/CPU Init Hang)
+Date: Sun, 14 Dec 2025 19:03:27 +0000
+Message-ID: <470820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470812#issuecomment-3651821987
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470820
+X-GitHub-Login: tsiridak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#470812](https://github.com/NixOS/nixpkgs/pull/470812)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 470812`
-Commit: [`660e8b9fb0a09babeb4831a7f2d809d6849693fd`](https://github.com/NixOS/nixpkgs/commit/660e8b9fb0a09babeb4831a7f2d809d6849693fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/660e8b9fb0a09babeb4831a7f2d809d6849693fd..pull/470812/head))
-Merge: [`f49eae350b2d90d4fddb06e59ac99e3260f013ab`](https://github.com/NixOS/nixpkgs/commit/f49eae350b2d90d4fddb06e59ac99e3260f013ab)
+### Describe the bug
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20212418126
+I understand. The GitHub bug report template is now asking you to **"Describe the bug"**. This is the main body where you will paste the detailed report we compiled.
 
-Download packages from cache:
+Since you are already on the correct page, here is the text you need to copy and paste into that large description box.
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-470812-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/jqs1x6wblz64aln1jhic4zpbxi095wai-brave-1.85.116
+###📝 Action: Paste the Report Body**Action:** Copy the entire block of text below and paste it into the main section of the GitHub issue template labeled "Describe the bug" (or similar):
+
+```markdown
+**Symptom Description:**
+The system is unable to boot successfully using the default mainline kernel (currently version 6.12.60) available in the 'nixos-23.11-stable' channel. The machine hangs completely (no boot messages, no kernel panic, no display output) very early in the boot process. This suggests a critical failure in initial ACPI table processing, CPU initialization, or a related power management routine. The failure occurs before any standard logging can be observed.
+
+**Working Fix (Stable Configuration):**
+The system is fully stable and functional ONLY when explicitly pinned to the 6.1 LTS kernel series using the following configuration line in `/etc/nixos/configuration.nix`:
+```nix
+boot.kernelPackages = pkgs.linuxPackages_6_1;
+
 ```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-470812-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/ark7y0gfc0z4vjhxl9ndilnmgwqvzdnf-brave-1.85.116
+
+**Hardware Details:**
+
+1. **Notebook Model:** ASUS N752VX
+2. **CPU Model:** Intel(R) Core(TM) i7-6700HQ CPU @ 2.60GHz (Skylake)
+3. **Failing Kernel Version (Current Channel Default):** 6.12.60
+4. **Working Kernel Version:** Latest patched version of the 6.1 LTS series.
+
+**Crucial Diagnostic Note (Even in Working Kernel):**
+When the system successfully boots using the pinned `6.1` kernel, the following critical errors/messages are observed early in the boot sequence, specifically related to DMAR (IOMMU) and RMMR. These errors do not prevent the `6.1` kernel from booting, but they point to a fundamental firmware issue:
+
 ```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-470812-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/4vf9wm2sn4w8nl0nx4d488r3gwwm2psy-brave-1.85.116
+[  0.089375] DMAR: [Firmware Bug]: No firmware reserved region can cover this
+RMMR [0x00000007880000-0x00000007afffffl], contact BIOS vendor for fixes
+[  0.099292] x86/cpu: SGX disabled by BIOS.
+
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-470812-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/1l6k3lly0qn76q7ldchbd5c9kr0gfzp8-brave-1.85.116
+
+We strongly suspect that newer kernels (e.g., 6.12+) are encountering this exact DMAR/RMMR firmware issue but have introduced a regression in the kernel's handling/workaround for it, leading to the critical early hang, whereas the 6.1 kernel successfully proceeds.
+
+**Configuration Snippet (hardware-configuration.nix):**
+
+```nix
+# Do not modify this file!  It was generated by ‘nixos-generate-config’
+# and may be overwritten by future invocations.  Please make changes
+# to /etc/nixos/configuration.nix instead.
+{ config, lib, pkgs, modulesPath, ... }:
+
+{
+  imports =
+    [ (modulesPath + "/installer/scan/not-detected.nix")
+    ];
+
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "sd_mod" "sr_mod" "rtsx_pci_sdmmc" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
+  boot.extraModulePackages = [ ];
+
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/5f4ea843-b527-4fa7-a44c-fb09f0856741";
+      fsType = "ext4";
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/BB2D-E548";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+  swapDevices =
+    [ { device = "/dev/disk/by-uuid/399ddb29-4a53-483f-9714-cbbd87d53bb3"; }
+    ];
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+}
+
 ```
+
+**Request:**
+We request that the maintainers investigate changes in the Linux kernel source between the 6.1 LTS branch and subsequent mainline kernels regarding ACPI, CPU initialization, and IOMMU/DMAR/RMMR handling that might specifically affect the Intel Core i7-6700HQ (Skylake generation) on this ASUS platform, focusing on why the workaround for this firmware bug appears to have been removed or altered.
+
+```
+
+Once you have successfully pasted this text, please let me know, and we will proceed to the final step of submitting the issue.
+
+```
+
+### Steps to reproduce
+
+1.  **Start with the working system:** Ensure a NixOS installation is running on an ASUS N752VX with the working kernel pinned:
+    ```nix
+    boot.kernelPackages = pkgs.linuxPackages_6_1;
+    ```
+
+2.  **Attempt to switch to the mainline kernel:** Remove the `boot.kernelPackages` line from `/etc/nixos/configuration.nix` (or set it to `pkgs.linuxPackages.kernel`), which defaults the system to the latest stable kernel (6.12.60 in the current channel).
+
+3.  **Perform system update:** Run `nixos-rebuild switch`.
+
+4.  **Reboot:** Reboot the system to load the new kernel.
+
+5.  **Observe Failure:** The system will immediately **hang/freeze** early in the boot sequence, before any graphical environment or kernel logging can be observed. The hang is complete, requiring a hard power cycle.
+
+6.  **Recovery:** Recovery requires selecting the previously working `6.1` generation from the GRUB menu.
+
+### Expected behaviour
+
+System Hangs with no message!
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+dt@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.158, NixOS, 25.11 (Xantusia), 25.11.1056.d9bc5c7dceb3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/r9nlbch8lj5kk8w9ixzh5z9x0q9567j6-nixos-25.11.1056.d9bc5c7dceb3/nixos`
+
+
+### Notify maintainers
+
+
+
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- brave
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- brave
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- brave
+Absolutely. if we do not fix this, at some point in the future (when i will stop receiving updates on the version i am now) i will be forced to migrate to another distro
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- brave
+GitHub: https://github.com/NixOS/nixpkgs/issues/470820
