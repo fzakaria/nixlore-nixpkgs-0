@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jjui: 0.9.7 -> 0.9.8
-Date: Sun, 14 Dec 2025 17:36:41 +0000
-Message-ID: <470792.c3651739808@nixpkgs.nixlore.dev>
-In-Reply-To: <470792@nixpkgs.nixlore.dev>
-References: <470792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
+Date: Sun, 14 Dec 2025 17:36:49 +0000
+Message-ID: <470593.rc2617352835@nixpkgs.nixlore.dev>
+In-Reply-To: <470593.patch.e12dccdc36a0@nixpkgs.nixlore.dev>
+References: <470593@nixpkgs.nixlore.dev> <470593.patch.e12dccdc36a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470792#issuecomment-3651739808
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2617352835
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Adda0 wants to merge this PR.
+> diff --git a/pkgs/tools/security/gopass/hibp.nix b/pkgs/tools/security/gopass/hibp.nix
+> @@ -32,7 +41,18 @@ buildGoModule (finalAttrs: {
+> [...]
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +    gopass
+> +  ];
+> +  versionCheckProgramArg = "--version";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Adda0 is a maintainer of all touched packages.
+This is the default nowadays, since:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+- https://github.com/NixOS/nixpkgs/pull/463218
