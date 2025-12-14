@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onlyhavecans" <onlyhavecans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-aiobotocore: 2.26.0.post2 -> 3.0.0
-Date: Sun, 14 Dec 2025 01:17:18 +0000
-Message-ID: <470577.patch.615e79f541b8@nixpkgs.nixlore.dev>
-In-Reply-To: <470577@nixpkgs.nixlore.dev>
-References: <470577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maid: 0.10.0 -> 0.11.2
+Date: Sun, 14 Dec 2025 01:19:15 +0000
+Message-ID: <470578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470577/commits/615e79f541b8d45d76c7c7c85e8a825c6189aa31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470578
+X-GitHub-Login: onlyhavecans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-aiobotocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/maid/maid/releases/tag/v0.11.2
 
-diff --git a/pkgs/development/python-modules/types-aiobotocore/default.nix b/pkgs/development/python-modules/types-aiobotocore/default.nix
-index dcc29346d115..ecaad13ae1ba 100644
---- a/pkgs/development/python-modules/types-aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/types-aiobotocore/default.nix
-@@ -364,13 +364,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-aiobotocore";
--  version = "2.26.0.post2";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_aiobotocore";
-     inherit version;
--    hash = "sha256-aOvl6d4yAUQuVjWa8YJJPi5kLoVakTOlkYNSy/WsTi0=";
-+    hash = "sha256-i5mMof92tnZ72hgKk7C1D8j24V5HzcmYZ6XvRMnXM1Q=";
-   };
- 
-   build-system = [ setuptools ];
+- 0.11.2 (2025-11-29)
+    - Logger: Provide default logger
+- 0.11.1 (2025-08-16)
+    - thor: Upgrade thor to fix vulnerability
+- 0.11.0 (2025-03-30)
+    - Drop support for ruby < 3.2 (EOL rubies)
+    - Update to Ruby 3.4
+
+CC Maintainer @alanpearce
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470578
+base-commit: c7f640ec9b690ab706b3247f21c94b6edcdc98ac
