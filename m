@@ -1,33 +1,28 @@
-From: "Brian May" <brian@linuxpenguins.xyz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openobserve: require +aes,+sse2 to fix build error
-Date: Sun, 14 Dec 2025 20:41:15 +0000
-Message-ID: <470838.patch.3b17744162df@nixpkgs.nixlore.dev>
-In-Reply-To: <470838@nixpkgs.nixlore.dev>
-References: <470838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.2.269 -> 4.2.330
+Date: Sun, 14 Dec 2025 20:42:57 +0000
+Message-ID: <470767.c3652046802@nixpkgs.nixlore.dev>
+In-Reply-To: <470767@nixpkgs.nixlore.dev>
+References: <470767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470838/commits/3b17744162dfa61d53103f53ebf16e2e5a6362d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470767#issuecomment-3652046802
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes: #466672
-(cherry picked from commit 26708d986254c4d2e0e736412cea1560ef143997)
----
- pkgs/by-name/op/openobserve/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@zh4ngx wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
-index 41eb24d79708..0da357e2fbef 100644
---- a/pkgs/by-name/op/openobserve/package.nix
-+++ b/pkgs/by-name/op/openobserve/package.nix
-@@ -89,6 +89,8 @@ rustPlatform.buildRustPackage {
-     GIT_VERSION = src.tag;
-     GIT_COMMIT_HASH = "builtByNix";
-     GIT_BUILD_DATE = "1970-01-01T00:00:00Z";
-+
-+    RUSTFLAGS = "-C target-feature=+aes,+sse2";
-   };
- 
-   # requires network access or filesystem mutations
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
