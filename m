@@ -1,60 +1,31 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_linux-rt=5Flatest_6.6.112_=E2=86=92_6.18.1?=
-Date: Sun, 14 Dec 2025 16:14:21 +0000
-Message-ID: <470782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.python-overseerr: 0.7.1 -> 0.8.0
+Date: Sun, 14 Dec 2025 16:17:10 +0000
+Message-ID: <470781.c3651588743@nixpkgs.nixlore.dev>
+In-Reply-To: <470781@nixpkgs.nixlore.dev>
+References: <470781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470782
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470781#issuecomment-3651588743
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-linux-rt_latest
-
-### Upstream version
-
-6.18.1
-
-### Nixpkgs version
-
-6.6.112
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-The `PREEMPT_RT` patches have been merged into mainline. So ideally we'd have preemptable versions of all the latest LTS releases and the latest version.
-
-### Notify maintainers
-
-@thoughtpolice @alyssais @K900 @Ma27 @NeQuissimus @TredwellGit
+Command: `nixpkgs-review pr 470781`
+Commit: `78e7395740f86bd7e57bf30e724f593179fbeb8f`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 5 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/470782
+- home-assistant-component-tests.overseerr
+- python312Packages.python-overseerr
+- python312Packages.python-overseerr.dist
+- python313Packages.python-overseerr
+- python313Packages.python-overseerr.dist
