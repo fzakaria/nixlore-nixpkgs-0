@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: 7.1.16 -> 7.1.17
-Date: Sun, 14 Dec 2025 21:35:28 +0000
-Message-ID: <470743.closed.1765748128@nixpkgs.nixlore.dev>
-In-Reply-To: <470743@nixpkgs.nixlore.dev>
-References: <470743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.16.3 -> 1.16.4
+Date: Sun, 14 Dec 2025 21:41:19 +0000
+Message-ID: <470848.r3575884085@nixpkgs.nixlore.dev>
+In-Reply-To: <470848@nixpkgs.nixlore.dev>
+References: <470848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470848#pullrequestreview-3575884085
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
