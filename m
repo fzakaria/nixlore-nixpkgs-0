@@ -1,27 +1,19 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: require +aes,+sse2 to fix build error
-Date: Sun, 14 Dec 2025 09:11:19 +0000
-Message-ID: <470004.c3650547688@nixpkgs.nixlore.dev>
-In-Reply-To: <470004@nixpkgs.nixlore.dev>
-References: <470004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anchor: 0.31.1 -> 0.32.1
+Date: Sun, 14 Dec 2025 09:13:09 +0000
+Message-ID: <470048.c3650556999@nixpkgs.nixlore.dev>
+In-Reply-To: <470048@nixpkgs.nixlore.dev>
+References: <470048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470004#issuecomment-3650547688
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470048#issuecomment-3650556999
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+greetings !
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+please update commit message to meet contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
 
-Command: `nixpkgs-review pr 470004`
-Commit: `26708d986254c4d2e0e736412cea1560ef143997`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openobserve
+also please remove merge commits from this PR
