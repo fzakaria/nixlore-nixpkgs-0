@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zl plugins: add version in settings screen
-Date: Sat, 13 Dec 2025 22:06:03 +0000
-Message-ID: <462066.rc2616556386@nixpkgs.nixlore.dev>
-In-Reply-To: <462066.patch.1dbbf443db66@nixpkgs.nixlore.dev>
-References: <462066@nixpkgs.nixlore.dev> <462066.patch.1dbbf443db66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] saber: 0.26.10 -> 1.29.1
+Date: Sun, 14 Dec 2025 17:49:45 +0000
+Message-ID: <462125.r3575687591@nixpkgs.nixlore.dev>
+In-Reply-To: <462125@nixpkgs.nixlore.dev>
+References: <462125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462066#discussion_r2616556386
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462125#pullrequestreview-3575687591
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zlsplitter/package.nix b/pkgs/by-name/zl/zlsplitter/package.nix
-> @@ -35,8 +36,10 @@ clangStdenv.mkDerivation (finalAttrs: {
->      owner = "ZL-Audio";
->      repo = "ZLSplitter";
->      tag = "${finalAttrs.version}";
-> -    hash = "sha256-8a/t1yJG5CUr4udnKIy80exQejDy0HzOi7uMjelPldg=";
-> +    hash = "sha256-TILhScqxJsHmXQAyVpKUZpxw93fMsuXeEyR1sHn2X9Y=";
->      fetchSubmodules = true;
-> +    # We need the .git to get the commit hash in the settings screen
+Changes requested.
 
-Same as in https://github.com/NixOS/nixpkgs/pull/461805/files#r2616555763
-
-I would suggest we merge first the other PR and then just copy and paste the methodology from there to here.
+Please split your commits to pdfium_flutter & pdfrx all commits are just saber: 0.26.10 -> 1.29.0
