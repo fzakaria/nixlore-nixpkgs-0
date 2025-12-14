@@ -1,424 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 6.8.0 -> 6.9.0
-Date: Sun, 14 Dec 2025 23:57:36 +0000
-Message-ID: <470870.c3652399655@nixpkgs.nixlore.dev>
-In-Reply-To: <470870@nixpkgs.nixlore.dev>
-References: <470870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariokart64recomp: 0.9.1-unstable-2025-10-02 -> 0.9.1-unstable-2025-10-15, fix fetching src
+Date: Sun, 14 Dec 2025 23:58:52 +0000
+Message-ID: <470879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470870#issuecomment-3652399655
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470879
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes: https://github.com/NixOS/nixpkgs/issues/473021
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/sonicdcer/MarioKart64Recomp/compare/6f5791b3f4eae60bd341502b7af71372a9d531a9..f019c3906d47cddbc8bcbea744948b9f4825f54d
 
-Command: `nixpkgs-review pr 470870`
-Commit: `5fe98c2a2d758548b43fec3009ab7f2c707cef55`
+Also rework the git -> https override since it fails with recent fetchgit changes
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 98 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- bagels
-- bagels.dist
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- jiratui
-- jiratui.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- nb-cli
-- nb-cli.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python312Packages.tt-flash
-- python312Packages.tt-flash.dist
-- python312Packages.tt-tools-common
-- python312Packages.tt-tools-common.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-autocomplete
-- python313Packages.textual-autocomplete.dist
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- python313Packages.tt-flash
-- python313Packages.tt-flash.dist
-- python313Packages.tt-tools-common
-- python313Packages.tt-tools-common.dist
-- rexi
-- rexi.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- tt-burnin
-- tt-burnin.dist
-- tt-smi
-- tt-smi.dist
-- tt-system-tools
-- tt-topology
-- tt-topology.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 98 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- bagels
-- bagels.dist
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isd
-- isd.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- jiratui
-- jiratui.dist
-- memray
-- memray.dist
-- mutmut
-- mutmut.dist
-- nb-cli
-- nb-cli.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python312Packages.tt-flash
-- python312Packages.tt-flash.dist
-- python312Packages.tt-tools-common
-- python312Packages.tt-tools-common.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-autocomplete
-- python313Packages.textual-autocomplete.dist
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- python313Packages.tt-flash
-- python313Packages.tt-flash.dist
-- python313Packages.tt-tools-common
-- python313Packages.tt-tools-common.dist
-- rexi
-- rexi.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- streamcontroller
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- tt-burnin
-- tt-burnin.dist
-- tt-smi
-- tt-smi.dist
-- tt-system-tools
-- tt-topology
-- tt-topology.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 92 packages built:
-
-- bagels
-- bagels.dist
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- jiratui
-- jiratui.dist
-- mutmut
-- mutmut.dist
-- nb-cli
-- nb-cli.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python312Packages.tt-flash
-- python312Packages.tt-flash.dist
-- python312Packages.tt-tools-common
-- python312Packages.tt-tools-common.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-autocomplete
-- python313Packages.textual-autocomplete.dist
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- python313Packages.tt-flash
-- python313Packages.tt-flash.dist
-- python313Packages.tt-tools-common
-- python313Packages.tt-tools-common.dist
-- rexi
-- rexi.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- tt-burnin
-- tt-burnin.dist
-- tt-smi
-- tt-smi.dist
-- tt-topology
-- tt-topology.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 92 packages built:
-
-- bagels
-- bagels.dist
-- browsr
-- browsr.dist
-- dooit
-- dooit-extras
-- dooit-extras.dist
-- dooit.dist
-- frogmouth
-- frogmouth.dist
-- harlequin
-- harlequin.dist
-- isponsorblocktv
-- isponsorblocktv.dist
-- jiratui
-- jiratui.dist
-- mutmut
-- mutmut.dist
-- nb-cli
-- nb-cli.dist
-- oterm
-- oterm.dist
-- posting
-- posting.dist
-- python312Packages.manifestoo
-- python312Packages.manifestoo.dist
-- python312Packages.pytest-textual-snapshot
-- python312Packages.pytest-textual-snapshot.dist
-- python312Packages.textual
-- python312Packages.textual-autocomplete
-- python312Packages.textual-autocomplete.dist
-- python312Packages.textual-dev
-- python312Packages.textual-dev.dist
-- python312Packages.textual-fastdatatable
-- python312Packages.textual-fastdatatable.dist
-- python312Packages.textual-serve
-- python312Packages.textual-serve.dist
-- python312Packages.textual-slider
-- python312Packages.textual-slider.dist
-- python312Packages.textual-textarea
-- python312Packages.textual-textarea.dist
-- python312Packages.textual-universal-directorytree
-- python312Packages.textual-universal-directorytree.dist
-- python312Packages.textual.dist
-- python312Packages.tt-flash
-- python312Packages.tt-flash.dist
-- python312Packages.tt-tools-common
-- python312Packages.tt-tools-common.dist
-- python313Packages.manifestoo
-- python313Packages.manifestoo.dist
-- python313Packages.pytest-textual-snapshot
-- python313Packages.pytest-textual-snapshot.dist
-- python313Packages.textual
-- python313Packages.textual-autocomplete
-- python313Packages.textual-autocomplete.dist
-- python313Packages.textual-dev
-- python313Packages.textual-dev.dist
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-fastdatatable.dist
-- python313Packages.textual-serve
-- python313Packages.textual-serve.dist
-- python313Packages.textual-slider
-- python313Packages.textual-slider.dist
-- python313Packages.textual-textarea
-- python313Packages.textual-textarea.dist
-- python313Packages.textual-universal-directorytree
-- python313Packages.textual-universal-directorytree.dist
-- python313Packages.textual.dist
-- python313Packages.tt-flash
-- python313Packages.tt-flash.dist
-- python313Packages.tt-tools-common
-- python313Packages.tt-tools-common.dist
-- rexi
-- rexi.dist
-- rich-cli
-- rich-cli.dist
-- smassh
-- smassh.dist
-- tftui
-- tftui.dist
-- toolong
-- toolong.dist
-- tt-burnin
-- tt-burnin.dist
-- tt-smi
-- tt-smi.dist
-- tt-topology
-- tt-topology.dist
-- upiano
-- upiano.dist
-- wsrepl
-- wsrepl.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/470879
+base-commit: 4420c74f96435aed92863b1d3ab693f6eaf51844
