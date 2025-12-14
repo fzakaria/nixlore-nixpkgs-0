@@ -1,23 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfsam-basic: build from source
-Date: Sun, 14 Dec 2025 18:14:23 +0000
-Message-ID: <469571.rc2617376120@nixpkgs.nixlore.dev>
-In-Reply-To: <469571.rc2617180163@nixpkgs.nixlore.dev>
-References: <469571@nixpkgs.nixlore.dev> <469571.rc2617180163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Sun, 14 Dec 2025 18:21:58 +0000
+Message-ID: <469950.rc2617380882@nixpkgs.nixlore.dev>
+In-Reply-To: <469950.rc2617367261@nixpkgs.nixlore.dev>
+References: <469950@nixpkgs.nixlore.dev> <469950.rc2617367261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469571#discussion_r2617376120
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469950#discussion_r2617380882
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfsam-basic/package.nix b/pkgs/by-name/pd/pdfsam-basic/package.nix
-> @@ -92,6 +111,9 @@ stdenv.mkDerivation (finalAttrs: {
->      ];
->      license = lib.licenses.agpl3Plus;
->      platforms = [ "x86_64-linux" ];
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/serve.nix b/pkgs/development/tools/pnpm/fetch-deps/serve.nix
+> @@ -2,18 +2,25 @@
+> [...]
+>  
+>    text = ''
+>      storePath=$(mktemp -d)
+>  
+> +    fetcherVersion=1
+> +    if [[ -e "${pnpmDeps}/.fetcher-version" ]]; then
+> +      fetcherVersion=$(cat "${pnpmDeps}/.fetcher-version")
+> +    fi
 
-> Can we lift this now?
-
-You mean to add `aarch64-linux` there? Or other platforms? With the same `mvnHash`, the build seems to fail...
+Thanks, I prefer this too. Also changed it where I copied it from.
