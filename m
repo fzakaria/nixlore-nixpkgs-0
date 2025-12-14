@@ -1,15 +1,18 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lx-music-desktop: 2.11.0 -> 2.12.0
-Date: Sun, 14 Dec 2025 19:06:05 +0000
-Message-ID: <469840.merged.1765739165@nixpkgs.nixlore.dev>
-In-Reply-To: <469840@nixpkgs.nixlore.dev>
-References: <469840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.{ghc902Binary,ghc984Binary}: don't expose
+Date: Sun, 14 Dec 2025 19:13:38 +0000
+Message-ID: <469851.c3651844338@nixpkgs.nixlore.dev>
+In-Reply-To: <469851@nixpkgs.nixlore.dev>
+References: <469851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469840
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469851#issuecomment-3651844338
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dcf080395ee207a546f79928520db47e6c68eba.
+Inlining things in this way is not a good solution in general.
+
+1. It makes downstream workarounds for certain things via overlays basically impossible or extremely brittle by forcing users to reimplement substantial parts of Nixpkgs in their overlay.
+2. It also can encourage adding a lot of ad hoc logic to these let bindings instead of solving the same problem with cleaner and simpler expressions that are composable in useful ways via some package set fix point.
