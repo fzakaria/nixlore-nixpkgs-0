@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
-Date: Sun, 14 Dec 2025 17:31:55 +0000
-Message-ID: <470593.c3651732508@nixpkgs.nixlore.dev>
-In-Reply-To: <470593@nixpkgs.nixlore.dev>
-References: <470593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "kdePackages.libplasma: fix build nondeterminism"
+Date: Sun, 14 Dec 2025 17:32:15 +0000
+Message-ID: <470795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#issuecomment-3651732508
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470795
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we move all of them to `by-name`,
+Reverts NixOS/nixpkgs#470710
 
-IMO yes.
+Breaks everything, badly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470795
+base-commit: da93c8de6ebdf9aa2bd2a6f4e32a231106a4ed34
