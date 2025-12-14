@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gruvbox-alabaster-nvim: init at 2025-12-08
-Date: Sun, 14 Dec 2025 15:11:12 +0000
-Message-ID: <470596.merged.1765725072@nixpkgs.nixlore.dev>
-In-Reply-To: <470596@nixpkgs.nixlore.dev>
-References: <470596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quickemu: 4.9.7 -> 4.9.7-unstable-2025-12-10
+Date: Sun, 14 Dec 2025 15:12:22 +0000
+Message-ID: <470750.c3651441652@nixpkgs.nixlore.dev>
+In-Reply-To: <470750@nixpkgs.nixlore.dev>
+References: <470750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470596
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470750#issuecomment-3651441652
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 666604c5758008508136bf3c6374e145029383bc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470750`
+Commit: `c8c38df3cab4df4567235cbfe2e911175b29dfe7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- quickemu
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
