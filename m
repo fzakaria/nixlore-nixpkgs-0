@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.home_connect_alt: 1.3.2 -> 1.3.4
-Date: Sat, 13 Dec 2025 12:12:32 +0000
-Message-ID: <461425.merged.1765627952@nixpkgs.nixlore.dev>
-In-Reply-To: <461425@nixpkgs.nixlore.dev>
-References: <461425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_playwright_1.54.1_=E2=86=92_1.56.1?=
+Date: Sun, 14 Dec 2025 08:25:18 +0000
+Message-ID: <461183.c3650471426@nixpkgs.nixlore.dev>
+In-Reply-To: <461183@nixpkgs.nixlore.dev>
+References: <461183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461183#issuecomment-3650471426
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a27806b1528b402d1f80a52923fd61ca7c09697.
+playwright update to 1.56.1 in https://github.com/NixOS/nixpkgs/pull/460313
