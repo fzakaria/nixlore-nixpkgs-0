@@ -1,19 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "tonybanters" <tonybanters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.54 -> 7.55
-Date: Sun, 14 Dec 2025 16:37:56 +0000
-Message-ID: <467114.r3575626733@nixpkgs.nixlore.dev>
-In-Reply-To: <467114@nixpkgs.nixlore.dev>
-References: <467114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] oxwm: init at 0.9.0
+Date: Sun, 14 Dec 2025 17:30:39 +0000
+Message-ID: <467382.c3651729569@nixpkgs.nixlore.dev>
+In-Reply-To: <467382@nixpkgs.nixlore.dev>
+References: <467382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467114#pullrequestreview-3575626733
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467382#issuecomment-3651729569
+X-GitHub-Login: tonybanters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fixed the crashing problem 👍
-
-Reviewed-by: mksafavi <mksafavi@users.noreply.github.com>
+Updated to 0.9.0 which includes bug fixes and a feature request released while waiting for review.
