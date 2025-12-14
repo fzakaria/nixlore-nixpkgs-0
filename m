@@ -1,15 +1,15 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: composeAndroidPackages fails to build when platformVersions set to latest
-Date: Sun, 14 Dec 2025 00:36:09 +0000
-Message-ID: <468525.c3649984712@nixpkgs.nixlore.dev>
-In-Reply-To: <468525@nixpkgs.nixlore.dev>
-References: <468525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nebula: test IPv6 connectivity
+Date: Sun, 14 Dec 2025 02:17:56 +0000
+Message-ID: <468305.c3650072669@nixpkgs.nixlore.dev>
+In-Reply-To: <468305@nixpkgs.nixlore.dev>
+References: <468305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468525#issuecomment-3649984712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468305#issuecomment-3650072669
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#470569 should fix it. We now pick the latest minor version of each platform when keying by the [API level](https://apilevels.com/).
+Merged #469058, this one should be good. :eyes:
