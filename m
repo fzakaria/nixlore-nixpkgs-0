@@ -1,31 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: add mdaniels5757 as co-maintainer
-Date: Sun, 14 Dec 2025 02:40:44 +0000
-Message-ID: <470590.patch.dc6a1eed83c9@nixpkgs.nixlore.dev>
-In-Reply-To: <470590@nixpkgs.nixlore.dev>
-References: <470590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] google-chrome: 143.0.7499.40 -> 143.0.7499.109
+Date: Sun, 14 Dec 2025 02:40:46 +0000
+Message-ID: <470591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470590/commits/dc6a1eed83c9ee049be4a23bab305970db2e85c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470591
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f77af5163def776f767e684c057fbcdb368fc348)
----
- pkgs/by-name/go/google-chrome/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #470564.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 84dc14752409..6ea3dcce95a7 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -316,6 +316,7 @@ let
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-       johnrtitor
-+      mdaniels5757
-     ];
-     platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470591
+base-commit: 54312a66d3a297aec5c994114a20dd8d56ae9360
