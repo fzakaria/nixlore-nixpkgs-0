@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.versatile_thermostat: 8.1.2 -> 8.3.0
-Date: Sun, 14 Dec 2025 00:05:07 +0000
-Message-ID: <468607.merged.1765670707@nixpkgs.nixlore.dev>
-In-Reply-To: <468607@nixpkgs.nixlore.dev>
-References: <468607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv.test-suite: 519227a6afa2773e -> aeb6a1bcc1fd6600
+Date: Sun, 14 Dec 2025 00:28:00 +0000
+Message-ID: <468761.c3649976031@nixpkgs.nixlore.dev>
+In-Reply-To: <468761@nixpkgs.nixlore.dev>
+References: <468761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468607
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468761#issuecomment-3649976031
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 866b1cc7cee28cabbba9dc87310c393f58864c28.
+Successfully created backport PR for `release-25.11`:
+- #470570
