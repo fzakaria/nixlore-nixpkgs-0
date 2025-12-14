@@ -1,19 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: require +aes,+sse2 to fix build error
-Date: Sun, 14 Dec 2025 12:53:08 +0000
-Message-ID: <470004.c3650932804@nixpkgs.nixlore.dev>
-In-Reply-To: <470004@nixpkgs.nixlore.dev>
-References: <470004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dyalog: 19.0.50027 -> 20.0.52753
+Date: Sun, 14 Dec 2025 13:10:01 +0000
+Message-ID: <469934.rc2617072929@nixpkgs.nixlore.dev>
+In-Reply-To: <469934.patch.40cb45d465d9@nixpkgs.nixlore.dev>
+References: <469934@nixpkgs.nixlore.dev> <469934.patch.40cb45d465d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470004#issuecomment-3650932804
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469934#discussion_r2617072929
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not at all, thank you for doing it !
+> diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
+> @@ -49,18 +49,50 @@ let
+> [...]
+>    '';
+> +
+> +  inherit (stdenv.hostPlatform) system isAarch;
+> +
+> +  htmlRendererNotOnAarch = ''
+> +    The HTMLRenderer is not currently supported on ${system}.
+> +    https://docs.dyalog.com/20.0/release-notes/announcements/#new-linux-platform
+> +    See HTMLRenderer User Guide on https://www.dyalog.com/documentation_200.htm#TOOLS for more.
 
-Either you have an env gar containing a github token or you pass a github token to the CLI
-
-Do you know about the backport tag ? If you tag it, the bot should make a PR for you. Let me know if you cant find it and I'll tag it for you.
+Do we need to link this here? It would only ever show up as part of the error on aarch64 where we can't even use it.
