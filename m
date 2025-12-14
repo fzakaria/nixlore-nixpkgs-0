@@ -1,22 +1,17 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netatalk: 4.2.4 -> 4.3.2
-Date: Sun, 14 Dec 2025 17:03:30 +0000
-Message-ID: <465304.rc2617327236@nixpkgs.nixlore.dev>
-In-Reply-To: <465304.rc2617293001@nixpkgs.nixlore.dev>
-References: <465304@nixpkgs.nixlore.dev> <465304.rc2617293001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`
+Date: Sun, 14 Dec 2025 20:36:26 +0000
+Message-ID: <465497.c3652018852@nixpkgs.nixlore.dev>
+In-Reply-To: <465497@nixpkgs.nixlore.dev>
+References: <465497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465304#discussion_r2617327236
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#issuecomment-3652018852
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-> @@ -18,6 +19,7 @@
->    file,
->    cracklib,
->    cups,
-> +  cmake,
+> I'd like to merge in a day or two. Hopefully @me-and has a chance to review.
 
-Removed.
+I should be able to take a look (and, more to the point, a think) in the next couple of days. If you want to merge before then, that's absolutely fine; if I have any feedback that really needs addressing we can iterate from that point.
