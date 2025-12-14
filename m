@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: add mdaniels5757 as co-maintainer
-Date: Sun, 14 Dec 2025 02:40:43 +0000
-Message-ID: <470590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: add mdaniels5757 as co-maintainer
+Date: Sun, 14 Dec 2025 02:40:44 +0000
+Message-ID: <470572.c3650095861@nixpkgs.nixlore.dev>
+In-Reply-To: <470572@nixpkgs.nixlore.dev>
+References: <470572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470572#issuecomment-3650095861
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470572.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470590
-base-commit: 54312a66d3a297aec5c994114a20dd8d56ae9360
+Successfully created backport PR for `release-25.11`:
+- #470590
