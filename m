@@ -1,15 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] androidenv.test-suite: 519227a6afa2773e -> aeb6a1bcc1fd6600
+Subject: [PATCH 0/1] [Backport release-25.11] easyrsa: 3.2.4 -> 3.2.5
 Date: Sun, 14 Dec 2025 02:02:28 +0000
-Message-ID: <470570.merged.1765677748@nixpkgs.nixlore.dev>
-In-Reply-To: <470570@nixpkgs.nixlore.dev>
-References: <470570@nixpkgs.nixlore.dev>
+Message-ID: <470580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470570
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470580
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 54312a66d3a297aec5c994114a20dd8d56ae9360.
+Bot-based backport to `release-25.11`, triggered by a label in #470574.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470580
+base-commit: 54312a66d3a297aec5c994114a20dd8d56ae9360
