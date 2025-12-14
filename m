@@ -1,34 +1,53 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] python3Packages.insteon-frontend-home-assistant: point pypi to correctly named version
-Date: Sun, 14 Dec 2025 16:00:59 +0000
-Message-ID: <470777.patch.a766c330c61a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] python3Packages.keyutils: switch to pypi, disable tests
+Date: Sun, 14 Dec 2025 16:01:00 +0000
+Message-ID: <470777.patch.d63698f4e277@nixpkgs.nixlore.dev>
 In-Reply-To: <470777@nixpkgs.nixlore.dev>
 References: <470777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/a766c330c61a12057c52f14c3d032780b40a3f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/d63698f4e277f8c9084c849606f7382fc5c9ccae
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../insteon-frontend-home-assistant/default.nix              | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/keyutils/default.nix           | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-index dae6d98f7650..8a5d3df28259 100644
---- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-+++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-@@ -14,8 +14,9 @@ buildPythonPackage rec {
-   disabled = pythonOlder "3.10";
+diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
+index a2829d8613ef..a990f2ac4048 100644
+--- a/pkgs/development/python-modules/keyutils/default.nix
++++ b/pkgs/development/python-modules/keyutils/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   cython,
+-  fetchFromGitHub,
++  fetchPypi,
+   keyutils,
+   pytestCheckHook,
+ }:
+@@ -13,13 +13,16 @@ buildPythonPackage rec {
+   format = "setuptools";
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-NZwnx8tlXnsVCk4nvNjOg3cjSr2CnjqWcZG7xFTC2wA=";
-+    inherit pname;
-+    version = "0.5.0.post1";
-+    hash = "sha256-tU4AcmYVaJ3qgiM/44SDRuoRJMFDQoN5FovrnDj2ZJA";
+   # github version comes bundled with tests
+-  src = fetchFromGitHub {
+-    owner = "sassoftware";
+-    repo = "python-keyutils";
+-    rev = version;
+-    sha256 = "0pfqfr5xqgsqkxzrmj8xl2glyl4nbq0irs0k6ik7iy3gd3mxf5g1";
++  # but github version now 404s
++  # use pypi instead and disable tests (tests are missing)
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-qc+6zDOlraFlUx/y1uEkHsk6nwyrxjIF1v9z+O/zN1I=";
    };
  
-   nativeBuildInputs = [ setuptools ];
++  doCheck = false;
++  pythonImportsCheck = [ "keyutils" ];
++
+   postPatch = ''
+     substituteInPlace setup.py --replace '"pytest-runner"' ""
+   '';
