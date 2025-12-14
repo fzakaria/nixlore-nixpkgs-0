@@ -1,27 +1,22 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cow: add homepage
-Date: Sun, 14 Dec 2025 13:44:44 +0000
-Message-ID: <470479.rc2617121341@nixpkgs.nixlore.dev>
-In-Reply-To: <470479.patch.d4f475250600@nixpkgs.nixlore.dev>
-References: <470479@nixpkgs.nixlore.dev> <470479.patch.d4f475250600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dovecot: remove option for unit name introspection
+Date: Sun, 14 Dec 2025 13:46:03 +0000
+Message-ID: <470461.rc2617122934@nixpkgs.nixlore.dev>
+In-Reply-To: <470461.patch.e323a8264448@nixpkgs.nixlore.dev>
+References: <470461@nixpkgs.nixlore.dev> <470461.patch.e323a8264448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470479#discussion_r2617121341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470461#discussion_r2617122934
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cow/default.nix b/pkgs/development/ocaml-modules/cow/default.nix
-> @@ -36,6 +36,7 @@ buildDunePackage rec {
->        Markdown, to name but a few! This library provides OCaml combinators
->        for these web formats.
->      '';
-> +    homepage = "https://mirage.github.io/ocaml-cow/";
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -295,20 +295,6 @@ in
+>  
+>      enableLmtp = mkEnableOption "starting the LMTP listener (when Dovecot is enabled)";
+>  
+> -    hasNewUnitName = mkOption {
 
-Maybe use
-```suggestion
-    homepage = "https://mirage.github.io/ocaml-cow/cow/Cow/index.html";
-```
-
-directly?
+Please add `mkRemovedOptionModule` above
