@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport 469483 to release 25.11
-Date: Sun, 14 Dec 2025 01:38:57 +0000
-Message-ID: <470516.merged.1765676337@nixpkgs.nixlore.dev>
-In-Reply-To: <470516@nixpkgs.nixlore.dev>
-References: <470516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.53.0 -> 4.54.0
+Date: Sun, 14 Dec 2025 01:41:58 +0000
+Message-ID: <470442.c3650036016@nixpkgs.nixlore.dev>
+In-Reply-To: <470442@nixpkgs.nixlore.dev>
+References: <470442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470516
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470442#issuecomment-3650036016
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 988649b2eac5c348b229ab340ba7e40382f77483.
+@NixOS/nixpkgs-merge-bot merge
