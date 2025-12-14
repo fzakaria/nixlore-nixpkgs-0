@@ -1,21 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pydo: 0.21.0 -> 0.22.0
-Date: Sun, 14 Dec 2025 17:00:20 +0000
-Message-ID: <470756.r3575644390@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 17:06:39 +0000
+Message-ID: <470756.c3651679782@nixpkgs.nixlore.dev>
 In-Reply-To: <470756@nixpkgs.nixlore.dev>
 References: <470756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470756#pullrequestreview-3575644390
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470756#issuecomment-3651679782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ethancedwards8 wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
