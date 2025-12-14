@@ -1,20 +1,28 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.24.1 -> 0.24.2
-Date: Sun, 14 Dec 2025 06:30:32 +0000
-Message-ID: <470635.r3574803167@nixpkgs.nixlore.dev>
-In-Reply-To: <470635@nixpkgs.nixlore.dev>
-References: <470635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.702 -> 0.703
+Date: Sun, 14 Dec 2025 06:40:16 +0000
+Message-ID: <470609.c3650335244@nixpkgs.nixlore.dev>
+In-Reply-To: <470609@nixpkgs.nixlore.dev>
+References: <470609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470635#pullrequestreview-3574803167
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470609#issuecomment-3650335244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@HeitorAugustoLN wants to merge this PR.
 
-Thanks!
-I keep forgetting autoupdate script can't remove such temporary patches on its own.. :p
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: HeitorAugustoLN is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HeitorAugustoLN is a maintainer of all touched packages.
 
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
