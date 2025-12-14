@@ -1,56 +1,103 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uutils-coreutils: 0.4.0 -> 0.5.0
-Date: Sun, 14 Dec 2025 14:14:53 +0000
-Message-ID: <470746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uutils-coreutils: 0.4.0 -> 0.5.0
+Date: Sun, 14 Dec 2025 14:14:54 +0000
+Message-ID: <470746.patch.eedd39441e3e@nixpkgs.nixlore.dev>
+In-Reply-To: <470746@nixpkgs.nixlore.dev>
+References: <470746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470746/commits/eedd39441e3ee3a36e71a8a4f8f987f7b4a0bccd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/uutils/coreutils/compare/0.4.0...0.5.0
+
 Changelog: https://github.com/uutils/coreutils/releases/tag/0.5.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/uu/uutils-coreutils/package.nix  | 13 +++----
+ .../selinux_no_auto_detect.diff               | 36 -------------------
+ 2 files changed, 4 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/by-name/uu/uutils-coreutils/selinux_no_auto_detect.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470746
-base-commit: f1b5fcb0ded5f76abb8f0be2681b4fc4fd11ec66
+diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
+index d7a865719001..1d9630d28651 100644
+--- a/pkgs/by-name/uu/uutils-coreutils/package.nix
++++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
+@@ -21,13 +21,13 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uutils-coreutils";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "uutils";
+     repo = "coreutils";
+     tag = finalAttrs.version;
+-    hash = "sha256-4C4i3oHw9WHwuq9DOufRvc/tOdwqHmYF/gUr2VkRmwM=";
++    hash = "sha256-U9godsxtyWOFhrE8CaQesWoeKWmitADp2jyJU/1fPKA=";
+   };
+ 
+   # error: linker `aarch64-linux-gnu-gcc` not found
+@@ -36,15 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) src;
+-    name = "uutils-coreutils-${finalAttrs.version}";
+-    hash = "sha256-Xei7FIcJr5lr8+uC6veE2hnLPr1UjC/ooZxW6TWKsT8=";
++    inherit (finalAttrs) pname src version;
++    hash = "sha256-V53qD7SujN8bEdNwcBshdkNeYdk+4Whr+XiYHO1iLXs=";
+   };
+ 
+-  patches = [
+-    ./selinux_no_auto_detect.diff
+-  ];
+-
+   buildInputs =
+     lib.optionals (lib.meta.availableOn stdenv.hostPlatform acl) [
+       acl
+diff --git a/pkgs/by-name/uu/uutils-coreutils/selinux_no_auto_detect.diff b/pkgs/by-name/uu/uutils-coreutils/selinux_no_auto_detect.diff
+deleted file mode 100644
+index 5257c07d8756..000000000000
+--- a/pkgs/by-name/uu/uutils-coreutils/selinux_no_auto_detect.diff
++++ /dev/null
+@@ -1,36 +0,0 @@
+-diff --git a/GNUmakefile b/GNUmakefile
+-index e4bc5f435..b677d119c 100644
+---- a/GNUmakefile
+-+++ b/GNUmakefile
+-@@ -76,19 +76,6 @@ ifeq ($(OS),Windows_NT)
+- endif
+- LN ?= ln -sf
+- 
+--ifdef SELINUX_ENABLED
+--	override SELINUX_ENABLED := 0
+--# Now check if we should enable it (only on non-Windows)
+--	ifneq ($(OS),Windows_NT)
+--		ifeq ($(shell if [ -x /sbin/selinuxenabled ] && /sbin/selinuxenabled 2>/dev/null; then echo 0; else echo 1; fi),0)
+--			override SELINUX_ENABLED := 1
+--$(info /sbin/selinuxenabled successful)
+--	    else
+--$(info SELINUX_ENABLED=1 but /sbin/selinuxenabled failed)
+--		endif
+--	endif
+--endif
+--
+- # Possible programs
+- PROGS       := \
+- 	arch \
+-@@ -224,8 +211,10 @@ endif
+- 
+- ifneq ($(OS),Windows_NT)
+- 	PROGS := $(PROGS) $(UNIX_PROGS)
+-+	ifeq ($(SELINUX_ENABLED),1)
+- # Build the selinux command even if not on the system
+--	PROGS := $(PROGS) $(SELINUX_PROGS)
+-+		PROGS := $(PROGS) $(SELINUX_PROGS)
+-+	endif
+- endif
+- 
+- UTILS ?= $(filter-out $(SKIP_UTILS),$(PROGS))
