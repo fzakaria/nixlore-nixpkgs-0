@@ -1,47 +1,33 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] kanri: 0.8.1 -> 0.8.2
-Date: Sun, 14 Dec 2025 03:01:18 +0000
-Message-ID: <470595.patch.68205b1f7037@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] vscode-extensions.augment.vscode-augment: 0.654.2 -> 0.654.3
+Date: Sun, 14 Dec 2025 03:01:19 +0000
+Message-ID: <470595.patch.a679f0e8ed26@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/68205b1f7037173fa8eacc5123479e802679c66e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/a679f0e8ed266db67d52639c674709c57f5bc4d4
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/ka/kanri/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../vscode/extensions/augment.vscode-augment/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kanri/package.nix b/pkgs/by-name/ka/kanri/package.nix
-index 53022bd47288..e879456f7f94 100644
---- a/pkgs/by-name/ka/kanri/package.nix
-+++ b/pkgs/by-name/ka/kanri/package.nix
-@@ -18,19 +18,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kanri";
--  version = "0.8.1";
-+  version = "0.8.2";
-   src = fetchFromGitHub {
-     owner = "kanriapp";
-     repo = "kanri";
-     tag = "app-v${finalAttrs.version}";
--    hash = "sha256-pP+q9AD2WATFYWHFitcrebN8y6iGCyXqmQYXCs9Ytf0=";
-+    hash = "sha256-HPwCU08cOkQre7ce9IxTbhwf3vi80VTpuLCoIT6b424=";
+diff --git a/pkgs/applications/editors/vscode/extensions/augment.vscode-augment/default.nix b/pkgs/applications/editors/vscode/extensions/augment.vscode-augment/default.nix
+index f908fddf7251..71b8f5f8a496 100644
+--- a/pkgs/applications/editors/vscode/extensions/augment.vscode-augment/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/augment.vscode-augment/default.nix
+@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "vscode-augment";
+     publisher = "augment";
+-    version = "0.654.2";
+-    hash = "sha256-Cfap8JB0krj1DpF6hoQamnbugdvjybWtO85vuxB7lcw=";
++    version = "0.654.3";
++    hash = "sha256-Vfa+U3BhnfbwKN7cgKGTk+8mO+c7HI3cPZ3Vyna7bb0=";
    };
  
--  cargoHash = "sha256-JLv4YC40VcRMQVgJnunLkFIEfLKUTEDBgNMV6NmMAzA=";
-+  cargoHash = "sha256-efzchVrdjcfwLtRd87S4bK6Kqrfcdwthw1F0s557u/Y=";
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-z0RLQ6n3hdsaBy3BiIOpuvpPBq3ST02r7lfsGfJypb8=";
-+    hash = "sha256-PBhn0VTt+6rf7YTuoVf3L4a6+AoXuad4E20dWiGVOOE=";
-   };
- 
-   nativeBuildInputs = [
+   meta = {
