@@ -1,43 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] mariadb-connector-java: 3.5.6 -> 3.5.7
-Date: Sun, 14 Dec 2025 03:01:04 +0000
-Message-ID: <470595.patch.ba822f7ebc2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python313Packages.cyclopts: 4.3.0 -> 4.4.0
+Date: Sun, 14 Dec 2025 03:01:05 +0000
+Message-ID: <470595.patch.b8b7d0c862f3@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/ba822f7ebc2ae2af014c9259a21afd316a50e180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/b8b7d0c862f3cfb765542981723bf847b78a0184
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mariadb-corporation/mariadb-connector-j/compare/3.5.6...3.5.7
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.4.0
 ---
- pkgs/by-name/ma/mariadb-connector-java/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/cyclopts/default.nix       | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mariadb-connector-java/package.nix b/pkgs/by-name/ma/mariadb-connector-java/package.nix
-index bd47c48aacd7..c354e2578df9 100644
---- a/pkgs/by-name/ma/mariadb-connector-java/package.nix
-+++ b/pkgs/by-name/ma/mariadb-connector-java/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
+index b480b0c4da75..6bda8b4ce559 100644
+--- a/pkgs/development/python-modules/cyclopts/default.nix
++++ b/pkgs/development/python-modules/cyclopts/default.nix
+@@ -4,27 +4,32 @@
+   buildPythonPackage,
+   docstring-parser,
+   fetchFromGitHub,
+-  hatchling,
+   hatch-vcs,
++  hatchling,
++  markdown,
++  mkdocs,
+   pydantic,
++  pymdown-extensions,
+   pytest-mock,
+   pytestCheckHook,
+   pyyaml,
+   rich-rst,
+   rich,
++  sphinx,
++  syrupy,
+   trio,
+ }:
  
- maven.buildMavenPackage rec {
-   pname = "mariadb-connector-java";
--  version = "3.5.6";
-+  version = "3.5.7";
+ buildPythonPackage rec {
+   pname = "cyclopts";
+-  version = "4.3.0";
++  version = "4.4.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mariadb-corporation";
-     repo = "mariadb-connector-j";
-     tag = version;
--    hash = "sha256-vBrXK8g+eAxD85iIEtJhTZ4sdohcdjhtzojS+JScLos=";
-+    hash = "sha256-ScdrBSJKbVyD/omPrxiZvuaa5uOo2d3SqX/ozalMWHk=";
+     owner = "BrianPugh";
+     repo = "cyclopts";
+     tag = "v${version}";
+-    hash = "sha256-BicM/mUdzHqGOTshO01dzofnquFavQiUWR/wugX+Ars=";
++    hash = "sha256-D9luX6h1gkfjHk4Y/JakpLBF+KY58qDKDhpWKmiVS2Y=";
    };
  
--  mvnHash = "sha256-q61OyBg84Zaf9prM6J3lUVsJXEnmoptcq2EuNs+faDc=";
-+  mvnHash = "sha256-pQYLMsxNVdby4WkO/dznIqqeu2dTtiBjrpJ/A3MuJ5Y=";
+   build-system = [
+@@ -42,12 +47,19 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     trio = [ trio ];
+     yaml = [ pyyaml ];
++    docs = [ sphinx ];
++    mkdocs = [
++      mkdocs
++      markdown
++      pymdown-extensions
++    ];
+   };
  
-   doCheck = false; # Requires networking
+   nativeCheckInputs = [
+     pydantic
+     pytest-mock
+     pytestCheckHook
++    syrupy
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
  
+@@ -56,6 +68,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Test requires bash
+     "test_positional_not_treated_as_command"
++    # Building docs
++    "build_succeeds"
+   ];
+ 
+   disabledTestPaths = [
