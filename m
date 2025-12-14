@@ -1,19 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] modemmanager: update to 1.24.2
-Date: Sun, 14 Dec 2025 00:48:33 +0000
-Message-ID: <470554.c3649997794@nixpkgs.nixlore.dev>
-In-Reply-To: <470554@nixpkgs.nixlore.dev>
-References: <470554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tantivy: init at 0.25.1
+Date: Sun, 14 Dec 2025 00:52:17 +0000
+Message-ID: <470444.rc2616622626@nixpkgs.nixlore.dev>
+In-Reply-To: <470444.patch.5432e1b39ca2@nixpkgs.nixlore.dev>
+References: <470444@nixpkgs.nixlore.dev> <470444.patch.5432e1b39ca2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554#issuecomment-3649997794
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470444#discussion_r2616622626
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My Internet connections seems to be acting up. Might explain the 206 errors.
+> diff --git a/pkgs/development/python-modules/tantivy/default.nix b/pkgs/development/python-modules/tantivy/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "tantivy";
+> +  version = "0.25.1";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-But nix also want to download 188748.2 MiB of files to test this. Which seems excessive...
-
-Can anybody else do a nixpkgs-review?
+any reasons not to fetch from github ? https://github.com/quickwit-oss/tantivy-py
