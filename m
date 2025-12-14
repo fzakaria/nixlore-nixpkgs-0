@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] xf86-video-ark: refactor, move to pkgs/by-name & rename from xorg.xf86videoark
-Date: Sun, 14 Dec 2025 04:20:29 +0000
-Message-ID: <470613.patch.d8c88a593b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] xf86-video-geode: refactor, move to pkgs/by-name & rename from xorg.xf86videogeode
+Date: Sun, 14 Dec 2025 04:20:30 +0000
+Message-ID: <470613.patch.6d88a2280101@nixpkgs.nixlore.dev>
 In-Reply-To: <470613@nixpkgs.nixlore.dev>
 References: <470613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470613/commits/d8c88a593b4fb2234672cc98a6e020901ce8d7be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470613/commits/6d88a2280101c1d4a8248041368474da60e41d7b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 relevant changes:
 - switch to GitLab source instead of release tarball
----
- pkgs/by-name/xf/xf86-video-ark/package.nix    | 53 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 40 +-------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  6 ---
- pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 5 files changed, 57 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/xf/xf86-video-ark/package.nix
 
-diff --git a/pkgs/by-name/xf/xf86-video-ark/package.nix b/pkgs/by-name/xf/xf86-video-ark/package.nix
+New license just dropped: Just put the third clause of BSD-3-Clause
+into the X11 license. I'm not gonna add this to spdx because geode
+is fucking old and probably deprecated in a few years anyway, maybe
+before Xorg. The package is not even listed on repology, despite being
+packaged in most distros.
+---
+ lib/licenses.nix                              |  5 ++
+ pkgs/by-name/xf/xf86-video-geode/package.nix  | 56 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 40 +------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           |  6 --
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 6 files changed, 65 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xf86-video-geode/package.nix
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index ce2e15951fc1..63fc954d50a6 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1542,6 +1542,11 @@ lib.mapAttrs mkLicense (
+       fullName = "X11 License";
+     };
+ 
++    x11BsdClause = {
++      fullName = "X11 License with third BSD clause";
++      url = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-geode/-/blob/d147c3f1b6907ae9db6f12853cedd450537d99d2/COPYING";
++    };
++
+     x11NoPermitPersons = {
+       spdxId = "X11-no-permit-persons";
+       fullName = "X11 no permit persons clause";
+diff --git a/pkgs/by-name/xf/xf86-video-geode/package.nix b/pkgs/by-name/xf/xf86-video-geode/package.nix
 new file mode 100644
-index 000000000000..8b3d6db048c4
+index 000000000000..dba6eaf99ee3
 --- /dev/null
-+++ b/pkgs/by-name/xf/xf86-video-ark/package.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/xf/xf86-video-geode/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  stdenv,
@@ -42,16 +65,16 @@ index 000000000000..8b3d6db048c4
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xf86-video-ark";
-+  version = "0.7.6";
++  pname = "xf86-video-geode";
++  version = "2.18.1";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    group = "xorg";
 +    owner = "driver";
-+    repo = "xf86-video-ark";
-+    tag = "xf86-video-ark-${finalAttrs.version}";
-+    hash = "sha256-IE35hEZVsfxjwrNxV/xtw8bdox9pwlO/Ra8vkcK19pM=";
++    repo = "xf86-video-geode";
++    tag = "xf86-video-geode-${finalAttrs.version}";
++    hash = "sha256-y9fQpMg6qKjaQvDfqYbWscFomtzmHQ1cvzMaa4anhOE=";
 +  };
 +
 +  strictDeps = true;
@@ -70,44 +93,47 @@ index 000000000000..8b3d6db048c4
 +  ];
 +
 +  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-ark-(.*)" ]; };
++    updateScript = nix-update-script { extraArgs = [ "--version-regex=xf86-video-geode-(.*)" ]; };
 +  };
 +
 +  meta = {
-+    description = "ARK Logic video driver for the Xorg X server";
-+    homepage = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-ark";
-+    license = lib.licenses.hpndSellVariant;
++    description = "AMD Geode GX and LX graphics driver for the Xorg X server";
++    homepage = "https://gitlab.freedesktop.org/xorg/driver/xf86-video-geode";
++    license = with lib.licenses; [
++      x11
++      x11BsdClause
++    ];
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +    badPlatforms = lib.platforms.aarch64;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index c450d989311e..3f202dc3db72 100644
+index 3f202dc3db72..de0b8fd1a972 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -132,6 +132,7 @@
-   xf86-input-synaptics,
+@@ -133,6 +133,7 @@
    xf86-input-vmmouse,
    xf86-input-void,
-+  xf86-video-ark,
+   xf86-video-ark,
++  xf86-video-geode,
    xfd,
    xfontsel,
    xfs,
-@@ -342,6 +343,7 @@ self: with self; {
-   xf86inputsynaptics = xf86-input-synaptics;
+@@ -344,6 +345,7 @@ self: with self; {
    xf86inputvmmouse = xf86-input-vmmouse;
    xf86inputvoid = xf86-input-void;
-+  xf86videoark = xf86-video-ark;
+   xf86videoark = xf86-video-ark;
++  xf86videogeode = xf86-video-geode;
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
    xorgdocs = xorg-docs;
-@@ -622,44 +624,6 @@ self: with self; {
+@@ -858,44 +860,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xf86videoark = callPackage (
+-  xf86videogeode = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -118,12 +144,12 @@ index c450d989311e..3f202dc3db72 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xf86-video-ark";
--      version = "0.7.6";
+-      pname = "xf86-video-geode";
+-      version = "2.18.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/driver/xf86-video-ark-0.7.6.tar.xz";
--        sha256 = "0p88blr3zgy47jc4aqivc6ypj4zq9pad1cl70wwz9xig29w9xk2s";
+-        url = "mirror://xorg/individual/driver/xf86-video-geode-2.18.1.tar.xz";
+-        sha256 = "0a8c6g3ndzf76rrrm3dwzmndcdy4y2qfai4324sdkmi8k9szicjr";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -145,54 +171,54 @@ index c450d989311e..3f202dc3db72 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xf86videoast = callPackage (
+   xf86videoi128 = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index a12a0f04a0aa..4d12e6b5f0b9 100755
+index 4d12e6b5f0b9..318650fff725 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -464,6 +464,7 @@ print OUT <<EOF;
-   xf86-input-synaptics,
+@@ -465,6 +465,7 @@ print OUT <<EOF;
    xf86-input-vmmouse,
    xf86-input-void,
-+  xf86-video-ark,
+   xf86-video-ark,
++  xf86-video-geode,
    xfd,
    xfontsel,
    xfs,
-@@ -674,6 +675,7 @@ self: with self; {
-   xf86inputsynaptics = xf86-input-synaptics;
+@@ -676,6 +677,7 @@ self: with self; {
    xf86inputvmmouse = xf86-input-vmmouse;
    xf86inputvoid = xf86-input-void;
-+  xf86videoark = xf86-video-ark;
+   xf86videoark = xf86-video-ark;
++  xf86videogeode = xf86-video-geode;
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
    xorgdocs = xorg-docs;
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 0a728f4843e5..f7463b4f8e99 100644
+index f7463b4f8e99..e9e1c4b134fb 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
 @@ -120,12 +120,6 @@ self: super:
  
    xf86videodummy = brokenOnDarwin super.xf86videodummy; # never worked: https://hydra.nixos.org/job/nixpkgs/trunk/xorg.xf86videodummy.x86_64-darwin
  
--  xf86videoark = super.xf86videoark.overrideAttrs (attrs: {
+-  xf86videogeode = super.xf86videogeode.overrideAttrs (attrs: {
 -    meta = attrs.meta // {
 -      badPlatforms = lib.platforms.aarch64;
 -    };
 -  });
 -
-   xf86videogeode = super.xf86videogeode.overrideAttrs (attrs: {
+   xf86videoi128 = super.xf86videoi128.overrideAttrs (attrs: {
      meta = attrs.meta // {
        badPlatforms = lib.platforms.aarch64;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index b180eb4e017f..4c48a185879e 100644
+index 4c48a185879e..061da8ce2be5 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -9,7 +9,6 @@ mirror://xorg/individual/driver/xf86-input-keyboard-2.1.0.tar.xz
- mirror://xorg/individual/driver/xf86-input-libinput-1.5.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-amdgpu-23.0.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-apm-1.3.0.tar.bz2
--mirror://xorg/individual/driver/xf86-video-ark-0.7.6.tar.xz
- mirror://xorg/individual/driver/xf86-video-ast-1.2.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-ati-22.0.0.tar.xz
- mirror://xorg/individual/driver/xf86-video-chips-1.5.0.tar.xz
+@@ -15,7 +15,6 @@ mirror://xorg/individual/driver/xf86-video-chips-1.5.0.tar.xz
+ mirror://xorg/individual/driver/xf86-video-cirrus-1.6.0.tar.xz
+ mirror://xorg/individual/driver/xf86-video-dummy-0.4.1.tar.xz
+ mirror://xorg/individual/driver/xf86-video-fbdev-0.5.1.tar.xz
+-mirror://xorg/individual/driver/xf86-video-geode-2.18.1.tar.xz
+ mirror://xorg/individual/driver/xf86-video-i128-1.4.1.tar.xz
+ mirror://xorg/individual/driver/xf86-video-i740-1.4.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-intel-2.99.917.tar.bz2
