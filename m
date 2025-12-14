@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.orftvthek: 1.0.2+matrix.1 -> 1.0.3+matrix.1
-Date: Sun, 14 Dec 2025 18:29:46 +0000
-Message-ID: <470810.patch.755c42f5e3a2@nixpkgs.nixlore.dev>
-In-Reply-To: <470810@nixpkgs.nixlore.dev>
-References: <470810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.sentencepiece: fix segfault on import for darwin
+Date: Sun, 14 Dec 2025 18:29:50 +0000
+Message-ID: <470582.c3651791495@nixpkgs.nixlore.dev>
+In-Reply-To: <470582@nixpkgs.nixlore.dev>
+References: <470582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470810/commits/755c42f5e3a2e8e60258132d0e22fc8f5400a406
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582#issuecomment-3651791495
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/orftvthek/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > A note for other reviewers: set SPM_ENABLE_SHARED=OFF disables building shared libraries. We may be able to revert this once the upstream error is fixed: [google/sentencepiece#1145](https://github.com/google/sentencepiece/issues/1145) and [google/sentencepiece#1150](https://github.com/google/sentencepiece/issues/1150)
+> 
+> @sarahec Yesterday I was trying to understand how you link these two bugs with the segmentation fault here and I couldn't. I am not at the moment convinced these are related. Could you please clarify why you think they are?
 
-diff --git a/pkgs/applications/video/kodi/addons/orftvthek/default.nix b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-index 0b99b1689e53..011b4a7062af 100644
---- a/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-+++ b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
-@@ -10,13 +10,13 @@
- buildKodiAddon rec {
-   pname = "orftvthek";
-   namespace = "plugin.video.orftvthek";
--  version = "1.0.2+matrix.1";
-+  version = "1.0.3+matrix.1";
- 
-   src = fetchFromGitHub {
-     owner = "s0faking";
-     repo = namespace;
-     rev = version;
--    sha256 = "sha256-bCVsR7lH0REJmG3OKU8mRRvw/PhSrLfhufmVBmw05+k=";
-+    sha256 = "sha256-HWx1Uj/yOJ5Tggyd8EJHyBfpUAbtfk89XpWTKzl6Ie0=";
-   };
- 
-   propagatedBuildInputs = [
+The failure modes are identical, not just on the surface but in the stack traces. (See the GDB trace in https://github.com/google/sentencepiece/issues/1145#issuecomment-3302094326 and the Console trace you shared. Both follow the same path to accessing address 0). The maintainer jumped on the warnings as the likely problem fairly quickly (https://github.com/google/sentencepiece/issues/1145#issuecomment-3303337817) and filed '1150.
+
+That all leads me to think that '1145 identifies the problem. It could still be wrong, or our environment adds a problem with dynamic linking. If the issue isn't the warning messages, '1150 will fail to fix the problem initially and would (hopefully) identify the actual issue.
+
+P.S. In any case, linking these two bugs gives us a trail back to whatever they discover. We can look back on the next update to see if we need to make additional changes.
