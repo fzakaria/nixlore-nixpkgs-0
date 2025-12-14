@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syshud: 0-unstable-2025-12-06 -> 0-unstable-2025-12-09
-Date: Sun, 14 Dec 2025 09:23:07 +0000
-Message-ID: <470656.merged.1765704187@nixpkgs.nixlore.dev>
-In-Reply-To: <470656@nixpkgs.nixlore.dev>
-References: <470656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacompanion: 1.0.23 -> 1.0.24
+Date: Sun, 14 Dec 2025 09:27:36 +0000
+Message-ID: <470662.c3650587456@nixpkgs.nixlore.dev>
+In-Reply-To: <470662@nixpkgs.nixlore.dev>
+References: <470662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470656
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470662#issuecomment-3650587456
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f25fe72f5bdc77b666ce7c771d0afd5f138f8cd9.
+@NixOS/nixpkgs-merge-bot merge
