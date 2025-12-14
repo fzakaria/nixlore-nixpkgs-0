@@ -1,31 +1,50 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] addDriverRunpath: fix for structuredAttrs
-Date: Sun, 14 Dec 2025 13:21:02 +0000
-Message-ID: <470731.patch.67d0a225c183@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] addDriverRunpath: rewrite using makeSetupHook
+Date: Sun, 14 Dec 2025 13:21:03 +0000
+Message-ID: <470731.patch.2cb85634454c@nixpkgs.nixlore.dev>
 In-Reply-To: <470731@nixpkgs.nixlore.dev>
 References: <470731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470731/commits/67d0a225c18342ca397ad12f02169fcb77f70a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470731/commits/2cb85634454cbbcf7ad155f0d8540d026d7a8432
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/addDriverRunpath/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ad/addDriverRunpath/package.nix | 26 ++++++++++----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/ad/addDriverRunpath/package.nix b/pkgs/by-name/ad/addDriverRunpath/package.nix
-index 56026b1fc908..7e31a396b463 100644
+index 7e31a396b463..29832b303ad6 100644
 --- a/pkgs/by-name/ad/addDriverRunpath/package.nix
 +++ b/pkgs/by-name/ad/addDriverRunpath/package.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation {
+@@ -1,14 +1,14 @@
+-{ lib, stdenv }:
++{
++  lib,
++  stdenv,
++  makeSetupHook,
++}:
++makeSetupHook {
++  name = "add-driver-runpath-hook";
  
-   # Named "opengl-driver" for legacy reasons, but it is the path to
-   # hardware drivers installed by NixOS
--  driverLink = "/run/opengl-driver" + lib.optionalString stdenv.hostPlatform.isi686 "-32";
-+  env.driverLink = "/run/opengl-driver" + lib.optionalString stdenv.hostPlatform.isi686 "-32";
- 
-   buildCommand = ''
-     mkdir -p $out/nix-support
+-stdenv.mkDerivation {
+-  name = "add-driver-runpath";
+-
+-  # Named "opengl-driver" for legacy reasons, but it is the path to
+-  # hardware drivers installed by NixOS
+-  env.driverLink = "/run/opengl-driver" + lib.optionalString stdenv.hostPlatform.isi686 "-32";
+-
+-  buildCommand = ''
+-    mkdir -p $out/nix-support
+-    substituteAll ${./setup-hook.sh} $out/nix-support/setup-hook
+-  '';
+-}
++  substitutions = {
++    # Named "opengl-driver" for legacy reasons, but it is the path to
++    # hardware drivers installed by NixOS
++    driverLink = "/run/opengl-driver" + lib.optionalString stdenv.hostPlatform.isi686 "-32";
++  };
++} ./setup-hook.sh
