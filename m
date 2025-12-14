@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odiff: init at 4.3.2
-Date: Sun, 14 Dec 2025 09:47:14 +0000
-Message-ID: <453180.merged.1765705634@nixpkgs.nixlore.dev>
-In-Reply-To: <453180@nixpkgs.nixlore.dev>
-References: <453180@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: appflowy 0.10.0 -> 0.10.1
+Date: Sun, 14 Dec 2025 09:53:27 +0000
+Message-ID: <453414.c3650644629@nixpkgs.nixlore.dev>
+In-Reply-To: <453414@nixpkgs.nixlore.dev>
+References: <453414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453180
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453414#issuecomment-3650644629
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cffd31ea9ac4e4b53d1835c1d36767c608a8c1e.
+#455478
