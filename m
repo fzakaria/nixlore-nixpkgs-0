@@ -1,43 +1,15 @@
-From: "Julien DAUPHANT (DINUM)" <julien.dauphant@numerique.gouv.fr>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] g3proxy: fix cargo build flags to restore g3proxy tools
-Date: Sun, 14 Dec 2025 22:28:07 +0000
-Message-ID: <470861.patch.7ec11bbe97e7@nixpkgs.nixlore.dev>
-In-Reply-To: <470861@nixpkgs.nixlore.dev>
-References: <470861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.42 -> 1.82.44
+Date: Sun, 14 Dec 2025 22:28:14 +0000
+Message-ID: <470705.merged.1765751294@nixpkgs.nixlore.dev>
+In-Reply-To: <470705@nixpkgs.nixlore.dev>
+References: <470705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470861/commits/7ec11bbe97e7167ce0cd036a81dd204bda7327c9
-X-GitHub-Login: jdauphant-dinum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470705
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/g3/g3proxy/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/by-name/g3/g3proxy/package.nix b/pkgs/by-name/g3/g3proxy/package.nix
-index c776135ffe49..0f1176e02b27 100644
---- a/pkgs/by-name/g3/g3proxy/package.nix
-+++ b/pkgs/by-name/g3/g3proxy/package.nix
-@@ -28,6 +28,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoBuildFlags = [
-     "-p"
-     "g3proxy"
-+    "-p"
-+    "g3proxy-ctl"
-+    "-p"
-+    "g3proxy-lua"
-+    "-p"
-+    "g3proxy-ftp"
-+    "-p"
-+    "g3mkcert"
-+    "-p"
-+    "g3fcgen"
-+    "-p"
-+    "g3iploc"
-+    "-p"
-+    "g3statsd"
-   ];
-   cargoTestFlags = finalAttrs.cargoBuildFlags;
- 
+Merged into master as 785bbdc5607f801196c734a1e560907d999d7cd3.
