@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdfried: 0.14.6 -> 0.15.0
-Date: Sun, 14 Dec 2025 18:21:39 +0000
-Message-ID: <470808.patch.94ee0ed5262e@nixpkgs.nixlore.dev>
-In-Reply-To: <470808@nixpkgs.nixlore.dev>
-References: <470808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.4.0 -> 0.5.0
+Date: Sun, 14 Dec 2025 18:24:03 +0000
+Message-ID: <470746.c3651786939@nixpkgs.nixlore.dev>
+In-Reply-To: <470746@nixpkgs.nixlore.dev>
+References: <470746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470808/commits/94ee0ed5262e6b3435d7f4f3c5e96e7de377465e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470746#issuecomment-3651786939
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdfried/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdfried/package.nix b/pkgs/by-name/md/mdfried/package.nix
-index 886f18c22817..28e7059e2cac 100644
---- a/pkgs/by-name/md/mdfried/package.nix
-+++ b/pkgs/by-name/md/mdfried/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdfried";
--  version = "0.14.6";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "benjajaja";
-     repo = "mdfried";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ys/CoyaIKVVRtQfmjc4XOABdrktZ1lIPNqw0V8jlY5I=";
-+    hash = "sha256-V++xkJBnTlqzcsw6BDkrqScIV+phzxyDqQXcV34L4ps=";
-   };
- 
--  cargoHash = "sha256-ipNhqxcc+Kfr6XtF3QtFh896YK5v1u4kXapiMUjC9n8=";
-+  cargoHash = "sha256-qnsJkwAmBcakYcoqGdYRqfN6e46PG5IH6SAXLvy3mM8=";
- 
-   doCheck = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470746`
+Commit: `eedd39441e3ee3a36e71a8a4f8f987f7b4a0bccd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- gleam
+- helix-gpt
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- bun
+- gleam
+- helix-gpt
+- home-assistant-custom-lovelace-modules.navbar-card
+- models-dev
+- opencode
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
