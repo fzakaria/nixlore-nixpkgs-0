@@ -1,53 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: fix GOFLAGS for structuredAttrs
-Date: Sun, 14 Dec 2025 11:54:30 +0000
-Message-ID: <470709.patch.83549e3ad281@nixpkgs.nixlore.dev>
-In-Reply-To: <470709@nixpkgs.nixlore.dev>
-References: <470709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey: relax hidapi python dep to fix build
+Date: Sun, 14 Dec 2025 11:56:04 +0000
+Message-ID: <470692.c3650779927@nixpkgs.nixlore.dev>
+In-Reply-To: <470692@nixpkgs.nixlore.dev>
+References: <470692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470709/commits/83549e3ad2816a4ac1fd94de654b0590bf634dda
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470692#issuecomment-3650779927
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/go/module.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+> If you don't run tests, the package may break at any time in case hidapi updates. Shipping a package with broken functionality is worse than failing to build.
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 30542b1d16c6..ea266422c6d8 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -223,18 +223,19 @@ lib.extendMkDerivation {
-         GOTOOLCHAIN = "local";
- 
-         CGO_ENABLED = args.env.CGO_ENABLED or go.CGO_ENABLED;
--      };
- 
--      GOFLAGS =
--        GOFLAGS
--        ++
--          lib.warnIf (lib.any (lib.hasPrefix "-mod=") GOFLAGS)
--            "use `proxyVendor` to control Go module/vendor behavior instead of setting `-mod=` in GOFLAGS"
--            (lib.optional (!finalAttrs.proxyVendor) "-mod=vendor")
--        ++
--          lib.warnIf (builtins.elem "-trimpath" GOFLAGS)
--            "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
--            (lib.optional (!finalAttrs.allowGoReference) "-trimpath");
-+        GOFLAGS = toString (
-+          GOFLAGS
-+          ++
-+            lib.warnIf (lib.any (lib.hasPrefix "-mod=") GOFLAGS)
-+              "use `proxyVendor` to control Go module/vendor behavior instead of setting `-mod=` in GOFLAGS"
-+              (lib.optional (!finalAttrs.proxyVendor) "-mod=vendor")
-+          ++
-+            lib.warnIf (builtins.elem "-trimpath" GOFLAGS)
-+              "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
-+              (lib.optional (!finalAttrs.allowGoReference) "-trimpath")
-+        );
-+      };
- 
-       inherit enableParallelBuilding;
- 
+I understand and agree with that in principle, but if you look at the actual tests that they run in CI, there is a single doctest that tests a method to pad a string to a given length, that seems to be the extent of the current tests that they have.
+
+So I really don't think it's worth blocking this PR on that, as it doesn't test any real functionality or dependencies.
