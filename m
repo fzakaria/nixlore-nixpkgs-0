@@ -1,67 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.4.0 -> 0.5.0
-Date: Sun, 14 Dec 2025 18:24:03 +0000
-Message-ID: <470746.c3651786939@nixpkgs.nixlore.dev>
-In-Reply-To: <470746@nixpkgs.nixlore.dev>
-References: <470746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.85.111 -> 1.85.116
+Date: Sun, 14 Dec 2025 18:26:18 +0000
+Message-ID: <470597.r3575708693@nixpkgs.nixlore.dev>
+In-Reply-To: <470597@nixpkgs.nixlore.dev>
+References: <470597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470746#issuecomment-3651786939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470597#pullrequestreview-3575708693
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+No issues after a quick a test.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 470746`
-Commit: `eedd39441e3ee3a36e71a8a4f8f987f7b4a0bccd`
+Command: `nixpkgs-review pr 470597`
+Commit: `097d76012651839052401f56bf82fe50b025fc2b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- rcodesign
-- uutils-coreutils
-- uutils-coreutils-noprefix
+- brave
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rcodesign
-- uutils-coreutils
-- uutils-coreutils-noprefix
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
-- rcodesign
-- uutils-coreutils
-- uutils-coreutils-noprefix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- bun
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
-- rcodesign
-- uutils-coreutils
-- uutils-coreutils-noprefix
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
