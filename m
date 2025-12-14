@@ -1,30 +1,106 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] _2ship2harkinian: enable fetchTags
-Date: Sun, 14 Dec 2025 03:01:47 +0000
-Message-ID: <470595.patch.c67f7a92e301@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] internalallthethings: init at unstable-2025-11-27
+Date: Sun, 14 Dec 2025 03:01:48 +0000
+Message-ID: <470595.patch.156b475138d7@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/c67f7a92e3013f15b0a67c61cc04621d5ad4fae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/156b475138d7c9108ffd5d0d0c3472d605ff40ac
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_2/_2ship2harkinian/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../in/internalallthethings/mkdocs.patch      | 17 ++++++
+ .../in/internalallthethings/package.nix       | 56 +++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/in/internalallthethings/mkdocs.patch
+ create mode 100644 pkgs/by-name/in/internalallthethings/package.nix
 
-diff --git a/pkgs/by-name/_2/_2ship2harkinian/package.nix b/pkgs/by-name/_2/_2ship2harkinian/package.nix
-index 074e8635fac4..8a64403ef504 100644
---- a/pkgs/by-name/_2/_2ship2harkinian/package.nix
-+++ b/pkgs/by-name/_2/_2ship2harkinian/package.nix
-@@ -114,6 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = finalAttrs.version;
-     hash = "sha256-EC8o5FIP/eXa+0LZt0C8EWHzKVAniv9SIXkZdbibcxg=";
-     fetchSubmodules = true;
-+    fetchTags = true;
-     deepClone = true;
-     postFetch = ''
-       cd $out
+diff --git a/pkgs/by-name/in/internalallthethings/mkdocs.patch b/pkgs/by-name/in/internalallthethings/mkdocs.patch
+new file mode 100644
+index 000000000000..e3e117f00018
+--- /dev/null
++++ b/pkgs/by-name/in/internalallthethings/mkdocs.patch
+@@ -0,0 +1,17 @@
++diff --git a/mkdocs.yml b/mkdocs.yml
++index 2f7f387..7ddfcf2 100644
++--- a/mkdocs.yml
+++++ b/mkdocs.yml
++@@ -53,11 +53,6 @@ markdown_extensions:
++   - pymdownx.inlinehilite
++   - pymdownx.snippets
++   - attr_list
++-  - pymdownx.emoji:
++-      emoji_index: !!python/name:material.extensions.emoji.twemoji
++-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
++ 
++ plugins:
++   - search
++-  - git-revision-date-localized
++-  - social
++\ No newline at end of file
+diff --git a/pkgs/by-name/in/internalallthethings/package.nix b/pkgs/by-name/in/internalallthethings/package.nix
+new file mode 100644
+index 000000000000..2a0ea15a2d81
+--- /dev/null
++++ b/pkgs/by-name/in/internalallthethings/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  python3Packages,
++}:
++let
++  inherit (python3Packages) mkdocs mkdocs-material;
++in
++stdenvNoCC.mkDerivation {
++  pname = "internalallthethings";
++  version = "0-unstable-2025-11-27";
++
++  src = fetchFromGitHub {
++    owner = "swisskyrepo";
++    repo = "InternalAllTheThings";
++    rev = "9a97b9d16e5f9834b4ef2276b6cd1b98a0748b6e";
++    hash = "sha256-NaQeRmO1JtKYZyTAhKXovDi7pZ9Zbu7Yi4iHORCU67A=";
++  };
++
++  patches = [ ./mkdocs.patch ];
++
++  nativeBuildInputs = [
++    mkdocs
++    mkdocs-material
++  ];
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  buildPhase = ''
++    mkdocs build
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $doc/share/internalallthethings
++    cp -r site/* $doc/share/internalallthethings
++
++    mkdir -p $out/share/internalallthethings
++    rm -r mkdocs.yml site
++    cp -r * $out/share/internalallthethings
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/swisskyrepo/InternalAllTheThings";
++    description = "Active Directory and Internal Pentest Cheatsheets";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ felbinger ];
++    platforms = mkdocs.meta.platforms;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++  };
++}
