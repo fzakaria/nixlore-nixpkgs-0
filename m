@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dms-shell: 0.6.2 -> 1.0.2, add danklinux team
-Date: Sun, 14 Dec 2025 12:14:19 +0000
-Message-ID: <470576.c3650845984@nixpkgs.nixlore.dev>
-In-Reply-To: <470576@nixpkgs.nixlore.dev>
-References: <470576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ripser: 0.6.13 -> 0.6.14
+Date: Sun, 14 Dec 2025 12:17:43 +0000
+Message-ID: <470565.merged.1765714663@nixpkgs.nixlore.dev>
+In-Reply-To: <470565@nixpkgs.nixlore.dev>
+References: <470565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470576#issuecomment-3650845984
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470565
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks good, and I've tested building a system against this branch as well as using the new plugin support.
+Merged into master as 60cfabff016f13bed866efc5acd061fab727589f.
