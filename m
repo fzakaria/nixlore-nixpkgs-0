@@ -1,61 +1,42 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Boris Nagaev" <bnagaev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] telegram-desktop: 6.3.4 -> 6.3.8, update forks
-Date: Sun, 14 Dec 2025 05:48:08 +0000
-Message-ID: <470629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] telegram-desktop: 6.3.4 -> 6.3.8
+Date: Sun, 14 Dec 2025 05:48:09 +0000
+Message-ID: <470629.patch.a39ff94aa2ed@nixpkgs.nixlore.dev>
+In-Reply-To: <470629@nixpkgs.nixlore.dev>
+References: <470629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470629/commits/a39ff94aa2ed429d06a625eb764f8eb91dec990c
 X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
- - https://github.com/telegramdesktop/tdesktop/releases/tag/v6.3.6
- - https://github.com/telegramdesktop/tdesktop/releases/tag/v6.3.7
- - https://github.com/telegramdesktop/tdesktop/releases/tag/v6.3.8
- - https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.1.89
-
-An important update in `telegram-desktop`: it got passkeys.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v6.3.6
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v6.3.7
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v6.3.8
 ---
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470629
-base-commit: c0e4ebee2b97e60168ac26a5dcbd6023eb0f56d8
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index c9cbd659aafc..fe7c7b469c72 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -42,14 +42,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "6.3.4";
++  version = "6.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-0d5PFo0tv8yayHqsd44gvodgbyRb1b5IPXtJahkWjHU=";
++    hash = "sha256-TnVZK+rvZ3gEHyhsyzyfxxx0j28Oh5lup/HtnKH1vOI=";
+   };
+ 
+   nativeBuildInputs = [
