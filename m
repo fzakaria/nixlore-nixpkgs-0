@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chawan: 0.3.0 -> 0.3.2
-Date: Sun, 14 Dec 2025 16:41:25 +0000
-Message-ID: <470786.patch.b7264b979e40@nixpkgs.nixlore.dev>
-In-Reply-To: <470786@nixpkgs.nixlore.dev>
-References: <470786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: fix handling of fallback URLs
+Date: Sun, 14 Dec 2025 16:45:22 +0000
+Message-ID: <470643.c3651634572@nixpkgs.nixlore.dev>
+In-Reply-To: <470643@nixpkgs.nixlore.dev>
+References: <470643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470786/commits/b7264b979e40a8d44a70861bbf267f032a18f9e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643#issuecomment-3651634572
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chawan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you for fixing (one of) the leftover of PR #464475!
 
-diff --git a/pkgs/by-name/ch/chawan/package.nix b/pkgs/by-name/ch/chawan/package.nix
-index 2d6b9feafd4f..47c4fe522f34 100644
---- a/pkgs/by-name/ch/chawan/package.nix
-+++ b/pkgs/by-name/ch/chawan/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "chawan";
--  version = "0.3.0";
-+  version = "0.3.2";
- 
-   src = fetchFromSourcehut {
-     owner = "~bptato";
-     repo = "chawan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y1z1MlwbKGpvtgt4OZtfvxvsOSE6RhnsWUeaRvu7etU=";
-+    hash = "sha256-JPFQsu5vLSesgpbX79Z5e0GGFIsC4PUJuZQS8a5Oq2c=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = toString (
+Could we add a test case to guard the use of `urls` and catch future failures? It could be something like `{ urls = [ "https://example.com/source" "<actual URL>" ]; }`
