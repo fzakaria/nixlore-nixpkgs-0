@@ -1,59 +1,71 @@
 From: "pinage404" <pinage404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] speechd: make more explicit python packages
-Date: Sun, 14 Dec 2025 17:35:00 +0000
-Message-ID: <470797.patch.bea958bc8539@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] speechd: actually disable options when disabling with override
+Date: Sun, 14 Dec 2025 17:35:01 +0000
+Message-ID: <470797.patch.3b86954bd03c@nixpkgs.nixlore.dev>
 In-Reply-To: <470797@nixpkgs.nixlore.dev>
 References: <470797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797/commits/bea958bc8539bdc46289d961877c497bd0b7222c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797/commits/3b86954bd03c3782b5083d5f8404f402bb0af6e6
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/speechd/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/sp/speechd/package.nix | 42 ++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
-index d7009095235b..2baabc453788 100644
+index 2baabc453788..8ef57afd19af 100644
 --- a/pkgs/by-name/sp/speechd/package.nix
 +++ b/pkgs/by-name/sp/speechd/package.nix
-@@ -36,9 +36,6 @@
-   nixosTests,
- }:
- 
--let
--  inherit (python3Packages) python pyxdg wrapPython;
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "speech-dispatcher";
-   version = "0.12.1";
-@@ -74,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libtool
-     itstool
-     texinfo
--    wrapPython
-+    python3Packages.wrapPython
+@@ -104,31 +104,23 @@ stdenv.mkDerivation (finalAttrs: {
+     python3Packages.pyxdg
    ];
  
-   buildInputs = [
-@@ -83,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libsndfile
-     libao
-     libpulseaudio
--    python
-+    python3Packages.python
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     systemdMinimal # libsystemd
-@@ -104,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+-  configureFlags = [
+-    "--sysconfdir=/etc"
+-    # Audio method falls back from left to right.
+-    "--with-default-audio-method=\"libao,pulse,alsa,oss\""
+-    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+-    "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
+-  ]
+-  ++ lib.optionals withPulse [
+-    "--with-pulse"
+-  ]
+-  ++ lib.optionals withAlsa [
+-    "--with-alsa"
+-  ]
+-  ++ lib.optionals withLibao [
+-    "--with-libao"
+-  ]
+-  ++ lib.optionals withOss [
+-    "--with-oss"
+-  ]
+-  ++ lib.optionals withEspeak [
+-    "--with-espeak-ng"
+-  ]
+-  ++ lib.optionals withPico [
+-    "--with-pico"
+-  ];
++  configureFlags =
++    let
++      inherit (lib) withFeature;
++    in
++    [
++      "--sysconfdir=/etc"
++      # Audio method falls back from left to right.
++      "--with-default-audio-method=\"libao,pulse,alsa,oss\""
++      "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
++      "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
++      (withFeature withPulse "pulse")
++      (withFeature withLibao "libao")
++      (withFeature withAlsa "alsa")
++      (withFeature withOss "oss")
++      (withFeature withEspeak "espeak-ng")
++      (withFeature withPico "pico")
++    ];
  
-   pythonPath = [
--    pyxdg
-+    python3Packages.pyxdg
-   ];
- 
-   configureFlags = [
+   postPatch = lib.optionalString withPico ''
+     substituteInPlace src/modules/pico.c --replace-fail "/usr/share/pico/lang" "${picotts}/share/pico/lang"
