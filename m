@@ -1,31 +1,24 @@
-From: "Varun Narravula" <varun@snare.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fosrl-newt: add water-sucks to maintainers
-Date: Sun, 14 Dec 2025 06:09:56 +0000
-Message-ID: <470630.patch.adf7b99402e7@nixpkgs.nixlore.dev>
-In-Reply-To: <470630@nixpkgs.nixlore.dev>
-References: <470630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fosrl-olm: 1.1.5 -> 1.2.0
+Date: Sun, 14 Dec 2025 06:10:24 +0000
+Message-ID: <470631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470630/commits/adf7b99402e73cffe56105c64fc667165cf11f2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470631
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0a6aaf0640a9a743184f788444ae088dee13011)
----
- pkgs/by-name/fo/fosrl-newt/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #470513.
 
-diff --git a/pkgs/by-name/fo/fosrl-newt/package.nix b/pkgs/by-name/fo/fosrl-newt/package.nix
-index e9c58ca6cbac..5cce3cb1d2c8 100644
---- a/pkgs/by-name/fo/fosrl-newt/package.nix
-+++ b/pkgs/by-name/fo/fosrl-newt/package.nix
-@@ -42,6 +42,7 @@ buildGoModule rec {
-       fab
-       jackr
-       sigmasquadron
-+      water-sucks
-     ];
-     mainProgram = "newt";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470631
+base-commit: e5add46606f4da3b0fc2b7bbaa06aab05c1f8110
