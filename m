@@ -1,22 +1,29 @@
-From: "clotodex" <clotodex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: Failed to install bootloader if /boot/loader/random-seed does not exist
-Date: Sun, 14 Dec 2025 12:36:08 +0000
-Message-ID: <461676.c3650890561@nixpkgs.nixlore.dev>
-In-Reply-To: <461676@nixpkgs.nixlore.dev>
-References: <461676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlequalizer: 1.0.0 -> 1.1.0
+Date: Sun, 14 Dec 2025 17:51:27 +0000
+Message-ID: <461805.rc2617362392@nixpkgs.nixlore.dev>
+In-Reply-To: <461805.rc2616555763@nixpkgs.nixlore.dev>
+References: <461805@nixpkgs.nixlore.dev> <461805.rc2616555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461676#issuecomment-3650890561
-X-GitHub-Login: clotodex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2617362392
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fully reproducible for me now:
-- reboot
-- nixos-rebuild switch to new versions
-- hibernate
-- nixos-rebuild switch <- this will fail
-If I reboot, nixos-rebuild switch will work again
+> diff --git a/pkgs/by-name/zl/zlequalizer/package.nix b/pkgs/by-name/zl/zlequalizer/package.nix
+> @@ -29,14 +30,16 @@
+> [...]
+>      owner = "ZL-Audio";
+>      repo = "ZLEqualizer";
+>      tag = "${finalAttrs.version}";
+> -    hash = "sha256-9TmvjBXTrvR0+qnGDFhCczanxiry3d43QVn/pJLUREY=";
+> +    hash = "sha256-c5Xg1rfe3Sgul+6dlg+G8QDAFk5t/Wq8tq7uweGsXEk=";
+>      fetchSubmodules = true;
+> +    # We need the .git to get the commit hash in the settings screen
+> +    leaveDotGit = true;
 
-So this is almost certainly a desync issue in systemd if hibernated after a hot-switch. I can't say if this might be fixed by the v259 release systemd is working on. That will be the next time I will check this.
+> If I remove git from the deps, the hash will be set to `0000000` [...] Would that be acceptable?
+
+IMO yes.
