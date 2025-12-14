@@ -1,31 +1,32 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] python3Packages.pomegranate: correct src.version
-Date: Sun, 14 Dec 2025 16:01:08 +0000
-Message-ID: <470777.patch.1a2dec1b4fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] python3Packages.pushbullet-py: correct src.pname
+Date: Sun, 14 Dec 2025 16:01:09 +0000
+Message-ID: <470777.patch.68da354aef7e@nixpkgs.nixlore.dev>
 In-Reply-To: <470777@nixpkgs.nixlore.dev>
 References: <470777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/1a2dec1b4fb733d924533a305ae8700e3422f727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777/commits/68da354aef7ed8814ee7d1436e296bc3217f5b59
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pomegranate/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pushbullet-py/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pomegranate/default.nix b/pkgs/development/python-modules/pomegranate/default.nix
-index 5c2fab375a15..c161e1553688 100644
---- a/pkgs/development/python-modules/pomegranate/default.nix
-+++ b/pkgs/development/python-modules/pomegranate/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pomegranate";
--  version = "1.1.2";
-+  version = "1.1.0";
+diff --git a/pkgs/development/python-modules/pushbullet-py/default.nix b/pkgs/development/python-modules/pushbullet-py/default.nix
+index 5051f503cf2a..9ba3ea89d405 100644
+--- a/pkgs/development/python-modules/pushbullet-py/default.nix
++++ b/pkgs/development/python-modules/pushbullet-py/default.nix
+@@ -17,7 +17,8 @@ buildPythonPackage rec {
    pyproject = true;
  
-   src = fetchFromGitHub {
+   src = fetchPypi {
+-    inherit pname version;
++    inherit version;
++    pname = "pushbullet.py";
+     sha256 = "917883e1af4a0c979ce46076b391e0243eb8fe0a81c086544bcfa10f53e5ae64";
+   };
+ 
