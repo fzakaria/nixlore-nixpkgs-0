@@ -1,39 +1,31 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] sentencepiece: set SPM_ENABLE_SHARED=OFF on darwin
-Date: Sun, 14 Dec 2025 02:07:09 +0000
-Message-ID: <470582.patch.563ed2d28f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.sentencepiece: add import check
+Date: Sun, 14 Dec 2025 02:07:10 +0000
+Message-ID: <470582.patch.bf009712f4d9@nixpkgs.nixlore.dev>
 In-Reply-To: <470582@nixpkgs.nixlore.dev>
 References: <470582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582/commits/563ed2d28f8630f94a4e6203bdbd3ebee637939e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582/commits/bf009712f4d97d923ac333779d7a4c45380e7269
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes segmentation faults on importing sentencepiece module, and it
-reflects how wheels for Darwin are built by upstream too.
-
-Fixes #466092
 ---
- pkgs/by-name/se/sentencepiece/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/sentencepiece/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/se/sentencepiece/package.nix b/pkgs/by-name/se/sentencepiece/package.nix
-index 81639b46879e..cb1fcc4c802d 100644
---- a/pkgs/by-name/se/sentencepiece/package.nix
-+++ b/pkgs/by-name/se/sentencepiece/package.nix
-@@ -36,6 +36,12 @@ stdenv.mkDerivation rec {
-       --replace '\$'{prefix}/'$'{CMAKE_INSTALL_INCLUDEDIR} '$'{CMAKE_INSTALL_FULL_INCLUDEDIR}
-   '';
+diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
+index c3ca94659e24..312f96b7cbcb 100644
+--- a/pkgs/development/python-modules/sentencepiece/default.nix
++++ b/pkgs/development/python-modules/sentencepiece/default.nix
+@@ -15,6 +15,8 @@ buildPythonPackage rec {
  
-+  # On Darwin, non-static build segfaults on python module import.
-+  # See: https://github.com/NixOS/nixpkgs/issues/466092
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "-DSPM_ENABLE_SHARED=OFF"
-+  ];
+   sourceRoot = "${src.name}/python";
+ 
++  pythonImportsCheck = [ "sentencepiece" ];
 +
-   meta = {
-     homepage = "https://github.com/google/sentencepiece";
-     description = "Unsupervised text tokenizer for Neural Network-based text generation";
+   # sentencepiece installs 'bin' output.
+   meta = removeAttrs sentencepiece.meta [ "outputsToInstall" ];
+ }
