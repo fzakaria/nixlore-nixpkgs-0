@@ -1,22 +1,50 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netatalk: 4.2.4 -> 4.3.2
-Date: Sun, 14 Dec 2025 15:17:05 +0000
-Message-ID: <465304.rc2617235680@nixpkgs.nixlore.dev>
-In-Reply-To: <465304.patch.fd504c7cee30@nixpkgs.nixlore.dev>
-References: <465304@nixpkgs.nixlore.dev> <465304.patch.fd504c7cee30@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 15:35:55 +0000
+Message-ID: <465304.c3651520555@nixpkgs.nixlore.dev>
+In-Reply-To: <465304@nixpkgs.nixlore.dev>
+References: <465304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465304#discussion_r2617235680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465304#issuecomment-3651520555
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-> @@ -53,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
->      pam
->      cracklib
->      cups
-> +    cmake
+## `nixpkgs-review` result
 
-`cmake` in `buildInputs`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 465304`
+Commit: `39dbff644c9b2b17756b9aaec37bfd650252c5d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bstring
+- netatalk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bstring
+- netatalk
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bstring
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bstring
