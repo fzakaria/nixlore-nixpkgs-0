@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shikanime" <shikanime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.powerapi: enable on darwin
-Date: Sun, 14 Dec 2025 19:38:05 +0000
-Message-ID: <470825.c3651881171@nixpkgs.nixlore.dev>
-In-Reply-To: <470825@nixpkgs.nixlore.dev>
-References: <470825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghstack: 0.12.0 -> 0.13.0
+Date: Sun, 14 Dec 2025 19:38:26 +0000
+Message-ID: <470592.c3651881444@nixpkgs.nixlore.dev>
+In-Reply-To: <470592@nixpkgs.nixlore.dev>
+References: <470592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470825#issuecomment-3651881171
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470592#issuecomment-3651881444
+X-GitHub-Login: shikanime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 470825`
-Commit: `870c51619a7b3498b8cee96764aa511cbc6611ba`
+Command: `nixpkgs-review pr 470592`
+Commit: `307ce2d1fa553518bb155ad062e057d8fe52a676`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.powerapi
-- python312Packages.powerapi.dist
-- python313Packages.powerapi
-- python313Packages.powerapi.dist
+- ghstack
+- ghstack.dist
