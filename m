@@ -1,37 +1,28 @@
-From: "daimond113" <contact@daimond113.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/oauth2-proxy: remove *secretFile requirement
-Date: Sun, 14 Dec 2025 16:24:30 +0000
-Message-ID: <470783.patch.0f7f3caa32a7@nixpkgs.nixlore.dev>
-In-Reply-To: <470783@nixpkgs.nixlore.dev>
-References: <470783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlcompressor: 0.2.1 -> 0.3.1
+Date: Sun, 14 Dec 2025 16:31:15 +0000
+Message-ID: <470779.c3651615065@nixpkgs.nixlore.dev>
+In-Reply-To: <470779@nixpkgs.nixlore.dev>
+References: <470779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470783/commits/0f7f3caa32a780eb25c265904b9d020e834bab08
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470779#issuecomment-3651615065
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/oauth2-proxy.nix | 8 --------
- 1 file changed, 8 deletions(-)
+@magnetophon wants to merge this PR.
 
-diff --git a/nixos/modules/services/security/oauth2-proxy.nix b/nixos/modules/services/security/oauth2-proxy.nix
-index f33c572c484a..a691bd03a77c 100644
---- a/nixos/modules/services/security/oauth2-proxy.nix
-+++ b/nixos/modules/services/security/oauth2-proxy.nix
-@@ -616,14 +616,6 @@ in
-         assertion = cfg.clientID != null || cfg.keyFile != null;
-         message = "Either services.oauth2-proxy.clientID or services.oauth2-proxy.keyFile must be specified.";
-       }
--      {
--        assertion = cfg.clientSecretFile != null || cfg.keyFile != null;
--        message = "Either services.oauth2-proxy.clientSecretFile or services.oauth2-proxy.keyFile must be specified.";
--      }
--      {
--        assertion = cfg.cookie.secretFile != null || cfg.keyFile != null;
--        message = "Either services.oauth2-proxy.cookie.secretFile or services.oauth2-proxy.keyFile must be specified.";
--      }
-     ];
- 
-     users.users.oauth2-proxy = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
