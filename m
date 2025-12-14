@@ -1,31 +1,32 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.sentencepiece: add import check
-Date: Sun, 14 Dec 2025 02:07:10 +0000
-Message-ID: <470582.patch.bf009712f4d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] Revert "sentencepiece: mark as broken on Darwin (can remove after 0.2.1 release)"
+Date: Sun, 14 Dec 2025 02:07:11 +0000
+Message-ID: <470582.patch.c60dec920f27@nixpkgs.nixlore.dev>
 In-Reply-To: <470582@nixpkgs.nixlore.dev>
 References: <470582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582/commits/bf009712f4d97d923ac333779d7a4c45380e7269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582/commits/c60dec920f27591c34bfe7ab669e0446273dd14b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 0daf5783734639a5e350ed2dc7afabca8194561e.
 ---
- pkgs/development/python-modules/sentencepiece/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/se/sentencepiece/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
-index c3ca94659e24..312f96b7cbcb 100644
---- a/pkgs/development/python-modules/sentencepiece/default.nix
-+++ b/pkgs/development/python-modules/sentencepiece/default.nix
-@@ -15,6 +15,8 @@ buildPythonPackage rec {
- 
-   sourceRoot = "${src.name}/python";
- 
-+  pythonImportsCheck = [ "sentencepiece" ];
-+
-   # sentencepiece installs 'bin' output.
-   meta = removeAttrs sentencepiece.meta [ "outputsToInstall" ];
+diff --git a/pkgs/by-name/se/sentencepiece/package.nix b/pkgs/by-name/se/sentencepiece/package.nix
+index cb1fcc4c802d..b6fbb72b18ee 100644
+--- a/pkgs/by-name/se/sentencepiece/package.nix
++++ b/pkgs/by-name/se/sentencepiece/package.nix
+@@ -48,8 +48,5 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ pashashocky ];
+-    # sentencepiece 0.2.1 segfaults on darwin when instantiated
+-    # See https://github.com/NixOS/nixpkgs/issues/466092
+-    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
+   };
  }
