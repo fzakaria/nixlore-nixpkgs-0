@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] timeshift: 25.12.0 -> 25.12.1
-Date: Sun, 14 Dec 2025 09:16:29 +0000
-Message-ID: <470666.patch.96ca26e50ae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] xed-editor: 3.8.6 -> 3.8.7
+Date: Sun, 14 Dec 2025 09:16:30 +0000
+Message-ID: <470666.patch.7f430ab73f72@nixpkgs.nixlore.dev>
 In-Reply-To: <470666@nixpkgs.nixlore.dev>
 References: <470666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470666/commits/96ca26e50ae0b763ea227106692bf90f70a0d8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470666/commits/7f430ab73f728d4d89b984d915415d8947225e67
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/25.12.0...25.12.1
+https://github.com/linuxmint/xed/compare/3.8.6...3.8.7
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
+ pkgs/by-name/xe/xed-editor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index 93f79f5c9192..00824f8840c5 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/xe/xed-editor/package.nix b/pkgs/by-name/xe/xed-editor/package.nix
+index 0c4846687d0a..50009b60595c 100644
+--- a/pkgs/by-name/xe/xed-editor/package.nix
++++ b/pkgs/by-name/xe/xed-editor/package.nix
+@@ -23,13 +23,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "timeshift";
--  version = "25.12.0";
-+  version = "25.12.1";
-   outputs = [
-     "out"
-     "man"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "xed-editor";
+-  version = "3.8.6";
++  version = "3.8.7";
+ 
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "timeshift";
-     tag = finalAttrs.version;
--    hash = "sha256-JAp1kZ8DBjhB6Xk4ZeL2ozJoTPPcu5gn7Fh+vbm+Zjg=";
-+    hash = "sha256-m+eSF+cALWSaNt/0V0XTrDZiocddsLqK1YDU7yBdXjw=";
+     repo = "xed";
+     rev = version;
+-    hash = "sha256-CeKgJg9pyQdnpatdlgqviLnzNv9JCVDm+bFv56trrT8=";
++    hash = "sha256-Vl2yf4PlREvyAY/lRP+nB47GEuuyYeLnBARKhDEfG4M=";
    };
  
-   postPatch = ''
+   patches = [
