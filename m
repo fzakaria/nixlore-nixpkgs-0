@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lumenights" <Lumenights@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeno: 2.0.18 -> 2.0.19
-Date: Sun, 14 Dec 2025 09:56:38 +0000
-Message-ID: <470674.patch.18dec0b82379@nixpkgs.nixlore.dev>
-In-Reply-To: <470674@nixpkgs.nixlore.dev>
-References: <470674@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_supermodel_0-unstable-2025-04-17_=E2=86=92_0.3a?= =?utf-8?q?-20251213-git-e6e71f3?=
+Date: Sun, 14 Dec 2025 09:57:50 +0000
+Message-ID: <470675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470674/commits/18dec0b8237908bc929a1599a83735654be54d82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470675
+X-GitHub-Login: Lumenights
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ze/zeno/package.nix b/pkgs/by-name/ze/zeno/package.nix
-index 7b1632617066..13d796348221 100644
---- a/pkgs/by-name/ze/zeno/package.nix
-+++ b/pkgs/by-name/ze/zeno/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "zeno";
--  version = "2.0.18";
-+  version = "2.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "internetarchive";
-     repo = "Zeno";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8SSQwJgKGMnGoorDunPmxQNxiBsE1b1R4OJAv85x3MM=";
-+    hash = "sha256-6Or+DREyqljXTUJn5+NrFH2YktOUafHMx5jAL02Tm+4=";
-   };
- 
--  vendorHash = "sha256-Zi7wmT72f8KJHkysGg8rWTUk8iMjlYDGeZUFvKmtQtk=";
-+  vendorHash = "sha256-J9ufthZuIULHXkgHj80fDa68fiFJkGSXkhyiPpDYPJU=";
- 
-   env.CGO_ENABLED = true;
-   ldFlags = [
+- Unstable (26.05)
+
+### Package name
+
+supermodel
+
+### Upstream version
+
+v0.3a-20251213-git-e6e71f3
+
+### Nixpkgs version
+
+0-unstable-2025-04-17
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+The nix package is very outdated. A big massive update of the emulator has been done recently
+
+### Notify maintainers
+
+
+@msanft 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/470675
