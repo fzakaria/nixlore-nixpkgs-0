@@ -1,17 +1,24 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hylafaxplus: doesn't expose faxsetup binary and tries to write to Nix store
-Date: Sun, 14 Dec 2025 13:29:04 +0000
-Message-ID: <470549.c3651028372@nixpkgs.nixlore.dev>
-In-Reply-To: <470549@nixpkgs.nixlore.dev>
-References: <470549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Turn Nginx pid directive into a NixOS config option
+Date: Sun, 14 Dec 2025 13:41:05 +0000
+Message-ID: <470541.rc2617116926@nixpkgs.nixlore.dev>
+In-Reply-To: <470541.patch.a6a395100d37@nixpkgs.nixlore.dev>
+References: <470541@nixpkgs.nixlore.dev> <470541.patch.a6a395100d37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470549#issuecomment-3651028372
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470541#discussion_r2617116926
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you use the NixOS hylafax module, i.e., the NixOS options under [`services.hylafax`](https://search.nixos.org/options?channel=unstable&query=hylafax) to configure you fax server?  That's the supported way of using hylafaxplus.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -805,6 +807,14 @@ in
+>          '';
+>        };
+>  
+> +      pid = mkOption {
 
-If -- for some reason -- you require to use `faxsetup`, you can try `faxsetup -with-DIR_SPOOL=...` to guide it to the intended spool directory.
+```suggestion
+      pidFile = mkOption {
+```
