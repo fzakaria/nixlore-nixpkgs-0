@@ -1,15 +1,15 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dms-shell: 0.6.2 -> 1.0.2, add danklinux team
-Date: Sun, 14 Dec 2025 01:43:09 +0000
-Message-ID: <470576.c3650036912@nixpkgs.nixlore.dev>
-In-Reply-To: <470576@nixpkgs.nixlore.dev>
-References: <470576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.589.3 -> 1.592.1
+Date: Sun, 14 Dec 2025 01:45:58 +0000
+Message-ID: <470559.merged.1765676758@nixpkgs.nixlore.dev>
+In-Reply-To: <470559@nixpkgs.nixlore.dev>
+References: <470559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470576#issuecomment-3650036912
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470559
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The force pushes were to fix mostly formatting issues. Everything seems to be ready for review now.
+Merged into master as a521a5dd5230208bc8dc51693e273db5ac0d39e2.
