@@ -1,43 +1,52 @@
 From: "Miroslav Valov" <91765698+mivalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] google-chrome: fix deprecation warnings in update.sh
-Date: Sun, 14 Dec 2025 02:40:47 +0000
-Message-ID: <470591.patch.3f7befd965eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] google-chrome: 143.0.7499.40 -> 143.0.7499.109
+Date: Sun, 14 Dec 2025 02:40:48 +0000
+Message-ID: <470591.patch.a3d8b796b400@nixpkgs.nixlore.dev>
 In-Reply-To: <470591@nixpkgs.nixlore.dev>
 References: <470591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470591/commits/3f7befd965eb1752dbf05f5a64bac5b3a159a418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470591/commits/a3d8b796b400a7caf0a19a3e986e5d6c5622b495
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b3cb302c62d0e18eaea755226844163f1ca8540)
+(cherry picked from commit 5a0fd9ed81ae63d4672e3ba3b2030e796aba292d)
 ---
- pkgs/by-name/go/google-chrome/update.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/update.sh b/pkgs/by-name/go/google-chrome/update.sh
-index d6428933d270..7889ac11eaf5 100755
---- a/pkgs/by-name/go/google-chrome/update.sh
-+++ b/pkgs/by-name/go/google-chrome/update.sh
-@@ -41,7 +41,7 @@ update_linux() {
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 84dc14752409..697ed09a8204 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -170,11 +170,11 @@ let
  
-     local download_url="https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${version}-1_amd64.deb"
-     new_hash="$(nix-prefetch-url "$download_url" 2>/dev/null)"
--    new_sri_hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$new_hash")"
-+    new_sri_hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$new_hash")"
+   linux = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "143.0.7499.40";
++    version = "143.0.7499.109";
  
-     sed -i "/^  linux = stdenvNoCC.mkDerivation/,/^  });/s/version = \".*\"/version = \"$version\"/" "$DEFAULT_NIX"
-     sed -i "/^  linux = stdenvNoCC.mkDerivation/,/^  });/s|hash = \".*\"|hash = \"$new_sri_hash\"|" "$DEFAULT_NIX"
-@@ -87,8 +87,8 @@ update_darwin() {
-     manifest_version="$(echo "$response" | xmllint --xpath "string(//manifest/@version)" -)"
+     src = fetchurl {
+       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
+-      hash = "sha256-rx5yfN8fD4bs2SRASJ65YFijfq9xknUDwZiXdgAagIU=";
++      hash = "sha256-36YeOTThfFzMQs+wxxFLwwUmp0uPBb0+b8TD7LG1e+0=";
+     };
  
-     local download_url="$url$pkg"
--    new_hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$(nix-prefetch-url "$download_url" 2>/dev/null)")"
--    new_sri_hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$new_hash")"
-+    new_hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url "$download_url" 2>/dev/null)")"
-+    new_sri_hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$new_hash")"
+     # With strictDeps on, some shebangs were not being patched correctly
+@@ -272,11 +272,11 @@ let
  
-     sed -i "/^  darwin = stdenvNoCC.mkDerivation/,/^  });/s/version = \".*\"/version = \"$manifest_version\"/" "$DEFAULT_NIX"
-     sed -i "/^  darwin = stdenvNoCC.mkDerivation/,/^  });/s|hash = \".*\"|hash = \"$new_sri_hash\"|" "$DEFAULT_NIX"
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "143.0.7499.41";
++    version = "143.0.7499.110";
+ 
+     src = fetchurl {
+-      url = "http://dl.google.com/release2/chrome/mn7icxthshss2p6fseuwaupjs4_143.0.7499.41/GoogleChrome-143.0.7499.41.dmg";
+-      hash = "sha256-L8Zl/hGDqWPQQ+dnaZw7QVifo+N81BCYNzawW+kcyDg=";
++      url = "http://dl.google.com/release2/chrome/p5xbkc3osahdfsgniofymq5nqq_143.0.7499.110/GoogleChrome-143.0.7499.110.dmg";
++      hash = "sha256-Ed0THsSrWWK0x/h+yhzQdU8PBrZkM/tLiqDEnWAtCMw=";
+     };
+ 
+     dontPatch = true;
