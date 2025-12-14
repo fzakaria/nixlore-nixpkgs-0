@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau: 0.702 -> 0.703
-Date: Sun, 14 Dec 2025 03:44:53 +0000
-Message-ID: <470609.patch.7e9a20b4def7@nixpkgs.nixlore.dev>
-In-Reply-To: <470609@nixpkgs.nixlore.dev>
-References: <470609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] istat-menus: 7.10.4 -> 7.20
+Date: Sun, 14 Dec 2025 03:48:18 +0000
+Message-ID: <470610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470609/commits/7e9a20b4def774fc8c9d5ae7722057792a30a9e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #465229.
 
-diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
-index 6fbd744e5e12..ec8a80bb4088 100644
---- a/pkgs/by-name/lu/luau/package.nix
-+++ b/pkgs/by-name/lu/luau/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau";
--  version = "0.702";
-+  version = "0.703";
- 
-   src = fetchFromGitHub {
-     owner = "luau-lang";
-     repo = "luau";
-     tag = finalAttrs.version;
--    hash = "sha256-XHktbCz70b3+o66vq1AKBKbZbmHIyT+1Usub82hSvc0=";
-+    hash = "sha256-guAHyy8sqncpMOa6VmbOB4Hg8vXJT121MaxQ+iWl25k=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470610
+base-commit: b9480e02c745bca550550ac6f759f6908406595a
