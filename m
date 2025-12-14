@@ -1,15 +1,30 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2025.11.2 -> 2025.12.0
-Date: Sun, 14 Dec 2025 19:37:14 +0000
-Message-ID: <470752.merged.1765741034@nixpkgs.nixlore.dev>
-In-Reply-To: <470752@nixpkgs.nixlore.dev>
-References: <470752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.powerapi: enable on darwin
+Date: Sun, 14 Dec 2025 19:38:05 +0000
+Message-ID: <470825.c3651881171@nixpkgs.nixlore.dev>
+In-Reply-To: <470825@nixpkgs.nixlore.dev>
+References: <470825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470752
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470825#issuecomment-3651881171
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a08ec8647bbbe69866c579af200fd59e3dccae1f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470825`
+Commit: `870c51619a7b3498b8cee96764aa511cbc6611ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.powerapi
+- python312Packages.powerapi.dist
+- python313Packages.powerapi
+- python313Packages.powerapi.dist
