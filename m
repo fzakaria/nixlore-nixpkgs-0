@@ -1,39 +1,32 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nexttrace: fix build on darwin
-Date: Sun, 14 Dec 2025 13:15:34 +0000
-Message-ID: <470730.patch.263a52ea8faa@nixpkgs.nixlore.dev>
-In-Reply-To: <470730@nixpkgs.nixlore.dev>
-References: <470730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] istat-menus: 7.10.4 -> 7.20
+Date: Sun, 14 Dec 2025 13:17:43 +0000
+Message-ID: <470610.c3650993374@nixpkgs.nixlore.dev>
+In-Reply-To: <470610@nixpkgs.nixlore.dev>
+References: <470610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470730/commits/263a52ea8faa3400e84aca1c0982c27fadb7adf3
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470610#issuecomment-3650993374
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nexttrace/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@mdaniels5757
 
-diff --git a/pkgs/by-name/ne/nexttrace/package.nix b/pkgs/by-name/ne/nexttrace/package.nix
-index 6204cd22246c..383fff3f8d92 100644
---- a/pkgs/by-name/ne/nexttrace/package.nix
-+++ b/pkgs/by-name/ne/nexttrace/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  libpcap,
- }:
- 
- buildGoModule rec {
-@@ -16,6 +17,8 @@ buildGoModule rec {
-   };
-   vendorHash = "sha256-8KxY3KYcaaZZjk+IIKdu8tzGhgGUlJ5nyMMSKhe41kg=";
- 
-+  buildInputs = [ libpcap ];
-+
-   doCheck = false; # Tests require a network connection.
- 
-   ldflags = [
+Build and functionality (version & correct stats visibility in menu bar) tested on:
+
+**1. darwin-aarch64:**
+https://github.com/user-attachments/assets/72999633-37c9-400c-87d1-5d68ecd6f123
+
+**2. darwin-x64:**
+https://github.com/user-attachments/assets/d316df2d-4587-46e8-9617-d17980d5683e
+
+Could we fix this erroneous older description in `release-25.05`?
+> "iStat Menus is set of nine separate and highly configurable menu items that let you know exactly what's going on inside your Mac"
+
+Current, correct version is:
+
+"Set of nine separate and highly configurable menu items that let you know exactly what's going on inside your Mac"
+
+I haven't yet looked up the protocol for backports but the maintainers list is also outdated (`iedame` was removed)
