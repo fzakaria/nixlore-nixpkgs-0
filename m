@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "joostn" <joostn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: showtime
-Date: Sun, 14 Dec 2025 12:34:36 +0000
-Message-ID: <469081.c3650888284@nixpkgs.nixlore.dev>
-In-Reply-To: <469081@nixpkgs.nixlore.dev>
-References: <469081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rocmPackages: 6.4.3 -> 7.0.2
+Date: Sun, 14 Dec 2025 12:53:55 +0000
+Message-ID: <469378.c3650934517@nixpkgs.nixlore.dev>
+In-Reply-To: <469378@nixpkgs.nixlore.dev>
+References: <469378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469081#issuecomment-3650888284
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378#issuecomment-3650934517
+X-GitHub-Login: joostn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interestingly this package's `__pycache__` is empty except for the file with the incorrect timestamp. Shouldn't the build phase be populating the pycache?
+Thank you for this! Just wanted to confirm that I was able to build a working environment with torch and rocm7 using your patches.
