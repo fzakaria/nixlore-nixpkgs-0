@@ -1,182 +1,213 @@
 From: "LuckShiba" <luckshiba@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] dms-shell: 0.6.2 -> 1.0.2
-Date: Sun, 14 Dec 2025 01:12:11 +0000
-Message-ID: <470576.patch.f2d16d941875@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/dms-shell: update to dms-shell 1.0.2
+Date: Sun, 14 Dec 2025 01:12:12 +0000
+Message-ID: <470576.patch.e9b36b8ab908@nixpkgs.nixlore.dev>
 In-Reply-To: <470576@nixpkgs.nixlore.dev>
 References: <470576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470576/commits/f2d16d9418755e83c0c234a29df6656dffb4638b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470576/commits/e9b36b8ab908f1431012c93756d206262112987a
 X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dm/dms-shell/package.nix | 154 +++++++++++++++-----------
- 1 file changed, 91 insertions(+), 63 deletions(-)
+ nixos/modules/programs/wayland/dms-shell.nix | 132 ++++++++++++-------
+ 1 file changed, 81 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/by-name/dm/dms-shell/package.nix b/pkgs/by-name/dm/dms-shell/package.nix
-index 5d49076a30c1..d317b77c9637 100644
---- a/pkgs/by-name/dm/dms-shell/package.nix
-+++ b/pkgs/by-name/dm/dms-shell/package.nix
-@@ -7,68 +7,96 @@
-   procps,
-   nix-update-script,
-   bashNonInteractive,
-+  fprintd,
-+  kdePackages,
-+  qt6,
- }:
+diff --git a/nixos/modules/programs/wayland/dms-shell.nix b/nixos/modules/programs/wayland/dms-shell.nix
+index 15a8c01d03e7..48d180dc50a0 100644
+--- a/nixos/modules/programs/wayland/dms-shell.nix
++++ b/nixos/modules/programs/wayland/dms-shell.nix
+@@ -14,10 +14,20 @@ let
+     types
+     optional
+     optionals
++    mapAttrs
++    mapAttrs'
++    filterAttrs
+     ;
  
--buildGoModule (finalAttrs: {
--  pname = "dms-shell";
--  version = "0.6.2";
--
--  src = fetchFromGitHub {
--    owner = "AvengeMedia";
--    repo = "DankMaterialShell";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-dLbiTWsKoF0if/Wqet/+L90ILdAaBqp+REGOou8uH3k=";
--  };
--
--  sourceRoot = "${finalAttrs.src.name}/core";
--
--  vendorHash = "sha256-nc4CvEPfJ6l16/zmhnXr1jqpi6BeSXd3g/51djbEfpQ=";
--
--  ldflags = [
--    "-w"
--    "-s"
--    "-X main.Version=${finalAttrs.version}"
--  ];
--
--  subPackages = [ "cmd/dms" ];
--
--  nativeBuildInputs = [
--    installShellFiles
--    makeWrapper
--  ];
--
--  postInstall = ''
--    mkdir -p $out/share/quickshell
--    cp -r ${finalAttrs.src}/quickshell $out/share/quickshell/dms
--
--    wrapProgram $out/bin/dms --add-flags "-c $out/share/quickshell/dms"
--
--    install -Dm644 ${finalAttrs.src}/quickshell/assets/systemd/dms.service \
--      $out/lib/systemd/user/dms.service
--    substituteInPlace $out/lib/systemd/user/dms.service \
--      --replace-fail /usr/bin/dms $out/bin/dms \
--      --replace-fail /usr/bin/pkill ${procps}/bin/pkill
--
--    substituteInPlace $out/share/quickshell/dms/Modules/Greetd/assets/dms-greeter \
--      --replace-fail /bin/bash ${bashNonInteractive}/bin/bash
--
--    installShellCompletion --cmd dms \
--      --bash <($out/bin/dms completion bash) \
--      --fish <($out/bin/dms completion fish) \
--      --zsh <($out/bin/dms completion zsh)
--  '';
--
--  passthru = {
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "Desktop shell for wayland compositors built with Quickshell & GO";
--    homepage = "https://danklinux.com";
--    changelog = "https://github.com/AvengeMedia/DankMaterialShell/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.mit;
--    teams = [ lib.teams.danklinux ];
--    mainProgram = "dms";
--    platforms = lib.platforms.linux;
--  };
--})
-+buildGoModule (
-+  finalAttrs:
-+  let
-+    qmlPkgs = with kdePackages; [
-+      kirigami.unwrapped
-+      sonnet
-+      qtmultimedia
-+    ];
+   cfg = config.programs.dms-shell;
+ 
++  path = [
++    "programs"
++    "dms-shell"
++  ];
 +
-+    qmlImportPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtQmlPrefix}") qmlPkgs);
-+    qtPluginPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtPluginPrefix}") qmlPkgs);
-+  in
-+  {
-+    pname = "dms-shell";
-+    version = "1.0.2";
++  builtInRemovedMsg = "This is now built-in in DMS and doesn't need additional dependencies.";
 +
-+    src = fetchFromGitHub {
-+      owner = "AvengeMedia";
-+      repo = "DankMaterialShell";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-rWjWYu5rs3ZOJ4YJpvIscBZSYu74thJHc0VYyYKJTUc=";
+   optionalPackages =
+     optionals cfg.enableSystemMonitoring [ pkgs.dgop ]
+     ++ optionals cfg.enableClipboard [
+@@ -28,20 +38,33 @@ let
+       pkgs.glib
+       pkgs.networkmanager
+     ]
+-    ++ optional cfg.enableBrightnessControl pkgs.brightnessctl
+-    ++ optional cfg.enableColorPicker pkgs.hyprpicker
+     ++ optional cfg.enableDynamicTheming pkgs.matugen
+     ++ optional cfg.enableAudioWavelength pkgs.cava
+-    ++ optional cfg.enableCalendarEvents pkgs.khal
+-    ++ optional cfg.enableSystemSound pkgs.kdePackages.qtmultimedia;
++    ++ optional cfg.enableCalendarEvents pkgs.khal;
+ in
+ {
++  imports = [
++    (lib.mkRemovedOptionModule (path ++ [ "enableBrightnessControl" ]) builtInRemovedMsg)
++    (lib.mkRemovedOptionModule (path ++ [ "enableColorPicker" ]) builtInRemovedMsg)
++    (lib.mkRemovedOptionModule (
++      path ++ [ "enableSystemSound" ]
++    ) "qtmultimedia is now included on dms-shell package.")
++  ];
++
+   options.programs.dms-shell = {
+     enable = mkEnableOption "DankMaterialShell, a complete desktop shell for Wayland compositors";
+ 
+     package = mkPackageOption pkgs "dms-shell" { };
+ 
+     systemd = {
++      enable = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to enable DankMaterialShell systemd startup service.
++        '';
++      };
++
+       target = mkOption {
+         type = types.str;
+         default = "graphical-session.target";
+@@ -98,28 +121,6 @@ in
+       '';
+     };
+ 
+-    enableBrightnessControl = mkOption {
+-      type = types.bool;
+-      default = true;
+-      description = ''
+-        Whether to install dependencies required for brightness and backlight control.
+-        This enables screen brightness adjustment widgets.
+-
+-        Requires: brightnessctl
+-      '';
+-    };
+-
+-    enableColorPicker = mkOption {
+-      type = types.bool;
+-      default = true;
+-      description = ''
+-        Whether to install dependencies required for color picking functionality.
+-        This enables on-screen color picker tools.
+-
+-        Requires: hyprpicker
+-      '';
+-    };
+-
+     enableDynamicTheming = mkOption {
+       type = types.bool;
+       default = true;
+@@ -153,48 +154,77 @@ in
+       '';
+     };
+ 
+-    enableSystemSound = mkOption {
+-      type = types.bool;
+-      default = true;
+-      description = ''
+-        Whether to install dependencies required for system sound support.
+-        This enables audio playback for system notifications and events.
+-
+-        Requires: qtmultimedia
+-      '';
+-    };
+-
+     quickshell = {
+       package = mkPackageOption pkgs "quickshell" { };
+     };
++
++    plugins = mkOption {
++      type = types.attrsOf (
++        types.submodule {
++          options = {
++            enable = mkOption {
++              type = types.bool;
++              default = true;
++              description = "Whether to enable this plugin";
++            };
++            src = mkOption {
++              type = types.either types.package types.path;
++              description = "Source of the plugin package or path";
++            };
++          };
++        }
++      );
++      default = { };
++      description = "DMS Plugins to install and enable";
++      example = lib.literalExpression ''
++        {
++          DockerManager = {
++            src = pkgs.fetchFromGitHub {
++              owner = "LuckShiba";
++              repo = "DmsDockerManager";
++              rev = "v1.2.0";
++              sha256 = "sha256-VoJCaygWnKpv0s0pqTOmzZnPM922qPDMHk4EPcgVnaU=";
++            };
++          };
++          AnotherPlugin = {
++            enable = true;
++            src = pkgs.another-plugin;
++          };
++        }
++      '';
 +    };
+   };
+ 
+   config = mkIf cfg.enable {
+-    environment.etc."xdg/quickshell/dms".source = "${cfg.package}/share/quickshell/dms";
++    systemd.packages = lib.mkIf cfg.systemd.enable [ cfg.package ];
+ 
+-    systemd.packages = [ cfg.package ];
+-
+-    systemd.user.services.dms = {
++    systemd.user.services.dms = lib.mkIf cfg.systemd.enable {
+       wantedBy = [ cfg.systemd.target ];
+-      restartTriggers = optional cfg.systemd.restartIfChanged "${cfg.package}/share/quickshell/dms";
++      restartIfChanged = cfg.systemd.restartIfChanged;
+       path = lib.mkForce [ ];
+     };
+ 
+     environment.systemPackages = [
+       cfg.package
+       cfg.quickshell.package
+-      pkgs.ddcutil
+-      pkgs.libsForQt5.qt5ct
+-      pkgs.kdePackages.qt6ct
+     ]
+     ++ optionalPackages;
+ 
+-    fonts.packages = with pkgs; [
+-      fira-code
+-      inter
+-      material-symbols
+-    ];
+-
++    environment.etc =
++      mapAttrs'
++        (name: value: {
++          name = "xdg/quickshell/dms-plugins/${name}";
++          inherit value;
++        })
++        (
++          mapAttrs (name: plugin: {
++            source = plugin.src;
++          }) (filterAttrs (n: v: v.enable) cfg.plugins)
++        );
 +
-+    sourceRoot = "${finalAttrs.src.name}/core";
-+
-+    vendorHash = "sha256-2PCqiW4frxME8IlmwWH5ktznhd/G1bah5Ae4dp0HPTQ=";
-+
-+    ldflags = [
-+      "-s"
-+      "-w"
-+      "-X main.Version=${finalAttrs.version}"
-+    ];
-+
-+    subPackages = [ "cmd/dms" ];
-+
-+    nativeBuildInputs = [
-+      installShellFiles
-+      makeWrapper
-+    ];
-+
-+    postInstall = ''
-+      mkdir -p $out/share/quickshell/dms
-+      cp -r ${finalAttrs.src}/quickshell/. $out/share/quickshell/dms/
-+
-+      install -D ${finalAttrs.src}/assets/dms-open.desktop \
-+        $out/share/applications/dms-open.desktop
-+      install -D ${finalAttrs.src}/core/assets/danklogo.svg \
-+        $out/share/hicolor/scalable/apps/danklogo.svg
-+
-+      wrapProgram $out/bin/dms \
-+        --add-flags "-c $out/share/quickshell/dms" \
-+        --prefix "NIXPKGS_QT6_QML_IMPORT_PATH" ":" "${qmlImportPath}" \
-+        --prefix "QT_PLUGIN_PATH" ":" "${qtPluginPath}"
-+
-+      install -Dm644 ${finalAttrs.src}/assets/systemd/dms.service \
-+        $out/lib/systemd/user/dms.service
-+
-+      substituteInPlace $out/lib/systemd/user/dms.service \
-+        --replace-fail /usr/bin/dms $out/bin/dms \
-+        --replace-fail /usr/bin/pkill ${procps}/bin/pkill
-+
-+      substituteInPlace $out/share/quickshell/dms/Modules/Greetd/assets/dms-greeter \
-+        --replace-fail /bin/bash ${bashNonInteractive}/bin/bash
-+
-+      substituteInPlace $out/share/quickshell/dms/assets/pam/fprint \
-+        --replace-fail pam_fprintd.so ${fprintd}/lib/security/pam_fprintd.so
-+
-+      installShellCompletion --cmd dms \
-+        --bash <($out/bin/dms completion bash) \
-+        --fish <($out/bin/dms completion fish) \
-+        --zsh <($out/bin/dms completion zsh)
-+    '';
-+
-+    passthru = {
-+      updateScript = nix-update-script { };
-+    };
-+
-+    meta = {
-+      description = "DankMaterialShell - Desktop shell for wayland compositors built with Quickshell & GO";
-+      homepage = "https://danklinux.com";
-+      changelog = "https://github.com/AvengeMedia/DankMaterialShell/releases/tag/v${finalAttrs.version}";
-+      license = lib.licenses.mit;
-+      teams = [ lib.teams.danklinux ];
-+      mainProgram = "dms";
-+      platforms = lib.platforms.linux;
-+    };
-+  }
-+)
++    services.power-profiles-daemon.enable = lib.mkDefault true;
++    services.accounts-daemon.enable = lib.mkDefault true;
++    hardware.i2c.enable = lib.mkDefault true;
+     hardware.graphics.enable = lib.mkDefault true;
+   };
+ 
