@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "chrispouliot" <chrispouliot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] kopia-ui: 0.22.0 -> 0.22.3
-Date: Sun, 14 Dec 2025 17:54:38 +0000
-Message-ID: <468756.merged.1765734878@nixpkgs.nixlore.dev>
-In-Reply-To: <468756@nixpkgs.nixlore.dev>
-References: <468756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 6.1.17 -> 6.2.0
+Date: Sun, 14 Dec 2025 18:33:12 +0000
+Message-ID: <468836.c3651794013@nixpkgs.nixlore.dev>
+In-Reply-To: <468836@nixpkgs.nixlore.dev>
+References: <468836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468756
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468836#issuecomment-3651794013
+X-GitHub-Login: chrispouliot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 70f03675432d8f57dd7e4d7973fd7b6d2f9c97da.
+Looks like 6.2.0 is out now, could this be updated for that one or would that need a new PR?
+
+https://gitlab.com/asus-linux/asusctl/-/releases/6.2.0
