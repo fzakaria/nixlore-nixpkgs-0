@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] python3Packages.mkdocs-swagger-ui-tag: cleanup, disable failing test
-Date: Sun, 14 Dec 2025 15:10:57 +0000
-Message-ID: <470751.merged.1765725057@nixpkgs.nixlore.dev>
-In-Reply-To: <470751@nixpkgs.nixlore.dev>
-References: <470751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gruvbox-alabaster-nvim: init at 2025-12-08
+Date: Sun, 14 Dec 2025 15:11:12 +0000
+Message-ID: <470596.merged.1765725072@nixpkgs.nixlore.dev>
+In-Reply-To: <470596@nixpkgs.nixlore.dev>
+References: <470596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470751
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470596
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as cd7c52f54c91574e434f797f347cc18190affbbd.
+Merged into master as 666604c5758008508136bf3c6374e145029383bc.
