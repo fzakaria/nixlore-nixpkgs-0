@@ -1,19 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-10193 -> 0.1-10339
-Date: Sun, 14 Dec 2025 19:10:44 +0000
-Message-ID: <470494.r3575730946@nixpkgs.nixlore.dev>
-In-Reply-To: <470494@nixpkgs.nixlore.dev>
-References: <470494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc-binary: fix build with structuredAttrs
+Date: Sun, 14 Dec 2025 19:14:32 +0000
+Message-ID: <470435.rc2617413418@nixpkgs.nixlore.dev>
+In-Reply-To: <470435.rc2616372897@nixpkgs.nixlore.dev>
+References: <470435@nixpkgs.nixlore.dev> <470435.rc2616372897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470494#pullrequestreview-3575730946
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470435#discussion_r2617413418
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+> @@ -509,6 +509,8 @@ stdenv.mkDerivation {
+>      hadrian = null;
+>    };
+>  
+> +  __structuredAttrs = true;
 
-No visible regressions when testing on my asahi macbook. Will call mergebot by end of day if no other issues arise.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Fine, removed that part.
