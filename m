@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] pix: 3.4.8 -> 3.4.9
-Date: Sun, 14 Dec 2025 09:16:22 +0000
-Message-ID: <470666.patch.8d2d3c605950@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] warpinator: 2.0.1 -> 2.0.2
+Date: Sun, 14 Dec 2025 09:16:23 +0000
+Message-ID: <470666.patch.a8b5b9bd548b@nixpkgs.nixlore.dev>
 In-Reply-To: <470666@nixpkgs.nixlore.dev>
 References: <470666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470666/commits/8d2d3c605950bca5a91681f35c096af90e2a5149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470666/commits/a8b5b9bd548bcbce2905b4cd77e8d408d8bb9b40
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/pix/compare/3.4.8...3.4.9
+https://github.com/linuxmint/warpinator/compare/2.0.1...2.0.2
 ---
- pkgs/by-name/pi/pix/package.nix | 4 ++--
+ pkgs/by-name/wa/warpinator/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pix/package.nix b/pkgs/by-name/pi/pix/package.nix
-index eb329ff5f84e..6df3eac91ba1 100644
---- a/pkgs/by-name/pi/pix/package.nix
-+++ b/pkgs/by-name/pi/pix/package.nix
-@@ -35,13 +35,13 @@
- 
+diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
+index 74e4dabf04db..6a17ab535df4 100644
+--- a/pkgs/by-name/wa/warpinator/package.nix
++++ b/pkgs/by-name/wa/warpinator/package.nix
+@@ -42,13 +42,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "pix";
--  version = "3.4.8";
-+  version = "3.4.9";
+   pname = "warpinator";
+-  version = "2.0.1";
++  version = "2.0.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "pix";
+     repo = "warpinator";
      rev = version;
--    hash = "sha256-zK02qhTGuYgZWHkJ6c3EVinUcojNEWwecvPjblECLkw=";
-+    hash = "sha256-cuNggVsNNqACWttPy1Tt8MfPFQKiuYhaMnh8TTHCi74=";
+-    hash = "sha256-HfOxEVzMmZ7lqT6M3sT5FxynqKFQHHmzvHA4Wu4NPr8=";
++    hash = "sha256-bVK60fSIWp02qrKCJ68awyPcZhMTW5bjRPI7YHmmScc=";
    };
  
    nativeBuildInputs = [
