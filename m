@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.71.0 -> 3.71.1
-Date: Sun, 14 Dec 2025 12:41:26 +0000
-Message-ID: <470315.merged.1765716086@nixpkgs.nixlore.dev>
-In-Reply-To: <470315@nixpkgs.nixlore.dev>
-References: <470315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: Remove single-use trivial utility method
+Date: Sun, 14 Dec 2025 13:14:30 +0000
+Message-ID: <470477.merged.1765718070@nixpkgs.nixlore.dev>
+In-Reply-To: <470477@nixpkgs.nixlore.dev>
+References: <470477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470315
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470477
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fcb88f8d381e14b523b92ce0d6d373a6933dc32.
+Merged into master as 1a3f1857d7acf3ac12dbf2ec8bb9467067e713b2.
