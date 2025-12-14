@@ -1,13 +1,13 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alglib -> 4.05.0 -> 4.06.0
-Date: Sun, 14 Dec 2025 14:36:55 +0000
-Message-ID: <470011.c3651242370@nixpkgs.nixlore.dev>
-In-Reply-To: <470011@nixpkgs.nixlore.dev>
-References: <470011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.216.0 -> 0.216.1
+Date: Sun, 14 Dec 2025 15:22:51 +0000
+Message-ID: <470034.c3651472868@nixpkgs.nixlore.dev>
+In-Reply-To: <470034@nixpkgs.nixlore.dev>
+References: <470034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470011#issuecomment-3651242370
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470034#issuecomment-3651472868
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 470011`
-Commit: `8bb5115c84210b164aaba60b21a54220f173ca97`
+Command: `nixpkgs-review pr 470034`
+Commit: `e665bffccb81e1d8659cd21d6c91ce99c999c623`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 3 packages built:
 
-- alglib
-- hdrmerge
-- qmapshack
+- zed-editor
+- zed-editor-fhs
+- zed-editor.remote_server
