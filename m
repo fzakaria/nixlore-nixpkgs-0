@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.llama-index-llms-openai: 0.6.11 -> 0.6.12
-Date: Sun, 14 Dec 2025 03:01:32 +0000
-Message-ID: <470595.patch.090f3b5e9e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] web-archives: 0.5.0 -> 0.5.1
+Date: Sun, 14 Dec 2025 03:01:33 +0000
+Message-ID: <470595.patch.86bcec6c084f@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/090f3b5e9e167598b5499ef7b67ea9e25ff371c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/86bcec6c084fd351f763e403d8db429739c07c74
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-llms-openai/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/web-archives/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-index d93b4ddaef9e..53465893fd40 100644
---- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/we/web-archives/package.nix b/pkgs/by-name/we/web-archives/package.nix
+index d59c456cc2c9..3809f569baea 100644
+--- a/pkgs/by-name/we/web-archives/package.nix
++++ b/pkgs/by-name/we/web-archives/package.nix
+@@ -20,13 +20,13 @@
  
- buildPythonPackage rec {
-   pname = "llama-index-llms-openai";
--  version = "0.6.11";
-+  version = "0.6.12";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "web-archives";
+-  version = "0.5.0";
++  version = "0.5.1";
  
-   src = fetchPypi {
-     pname = "llama_index_llms_openai";
-     inherit version;
--    hash = "sha256-7hk3FpHGzQD4V6Xa7a4DEBoBv01e+0cxudJYO2bDZEE=";
-+    hash = "sha256-m4sddDWYP5dPe0X3lCg2G/22jGIlQSBTkr+PD+oXm64=";
+   src = fetchFromGitHub {
+     owner = "birros";
+     repo = "web-archives";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-EYHChI+4tpjRp4KveHTB+5BSLtw0YLp5z2JJmA0xTlM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aP42WiSmpkAw7FtxUftIsHKDztt60xKcL8Zq2iTSRn8=";
    };
  
-   pythonRemoveDeps = [
+   web-archive-darkreader = fetchurl {
