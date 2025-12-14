@@ -1,28 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yek: 0.21.0 -> 0.25.0
-Date: Sat, 13 Dec 2025 23:28:08 +0000
-Message-ID: <446050.c3649921710@nixpkgs.nixlore.dev>
-In-Reply-To: <446050@nixpkgs.nixlore.dev>
-References: <446050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snowflake-cli: 3.11.0 -> 3.13.1
+Date: Sun, 14 Dec 2025 13:01:11 +0000
+Message-ID: <445841.rc2617061025@nixpkgs.nixlore.dev>
+In-Reply-To: <445841.patch.c0495c9f0c19@nixpkgs.nixlore.dev>
+References: <445841@nixpkgs.nixlore.dev> <445841.patch.c0495c9f0c19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446050#issuecomment-3649921710
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445841#discussion_r2617061025
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sn/snowflake-cli/package.nix b/pkgs/by-name/sn/snowflake-cli/package.nix
+> @@ -55,6 +61,8 @@ python3Packages.buildPythonApplication rec {
+>      pytest-httpserver
+>    ];
+>  
+> +  # Add `pip` as a runtime dependency.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 446050`
-Commit: `029c12edf391fd19ef3b93b630ed31f127feab59`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- yek
+```suggestion
+```
