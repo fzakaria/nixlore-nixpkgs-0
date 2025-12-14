@@ -1,61 +1,61 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: add parallel to allow use of '-j' flag
-Date: Sun, 14 Dec 2025 15:49:47 +0000
-Message-ID: <470747.c3651542040@nixpkgs.nixlore.dev>
-In-Reply-To: <470747@nixpkgs.nixlore.dev>
-References: <470747@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
+Date: Sun, 14 Dec 2025 15:51:52 +0000
+Message-ID: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470747#issuecomment-3651542040
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates `idea-oss` and `pycharm-oss` to the latest version. Fixes various build issues & also automates generating the jps & restarter hashes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The source build is now also always updated from the latest release info, instead of just using whatever the bin versions use. This means the build processes are now independent.
 
-Command: `nixpkgs-review pr 470747`
-Commit: [`f0270cd1a8c7ccc36fe0dd999ca5cc5a77c68ef5`](https://github.com/NixOS/nixpkgs/commit/f0270cd1a8c7ccc36fe0dd999ca5cc5a77c68ef5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0270cd1a8c7ccc36fe0dd999ca5cc5a77c68ef5..pull/470747/head))
-Merge: [`a5e67c22b1373bbfb7769d59b0f49ffc2fba7a27`](https://github.com/NixOS/nixpkgs/commit/a5e67c22b1373bbfb7769d59b0f49ffc2fba7a27)
+There's quite a bit of code duplication between the bin/source update scripts. I plan to refactor this eventually. After this PR I'll introduce support for `updateScript` if & when #470147 is also merged.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20210356641
+IMO we should exceptionally backport this to 25.11 since we haven't touched the source versions in a long time & to get the fixes onto the stable branch. Also since we are going to backport #466331 as well.
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-470747-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/qa8np0sdnw9kkrmr9dhj3j2x5kaszdp9-linux-firmware-20251125 \
-  /nix/store/b5n1n6rvbyp4q4prjd296b4lm95m5ygw-amd-ucode-20251125
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-470747-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/6440zqdnxbp5ry6kg1x3lk31mjjab2d3-linux-firmware-20251125
-```
----
-### `x86_64-linux`
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 2 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- linux-firmware
-- microcode-amd
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- linux-firmware
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470774
+base-commit: 2ddc88e48b1696768de34e9ff7a4f31061d97934
