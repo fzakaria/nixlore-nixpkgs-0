@@ -1,42 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python313Packages.iamdata: 0.1.202512191 -> 0.1.202512201
-Date: Sun, 14 Dec 2025 03:01:06 +0000
-Message-ID: <470595.patch.2425aa0e088f@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] monkeysAudio: 11.89 -> 11.90
+Date: Sun, 14 Dec 2025 03:01:07 +0000
+Message-ID: <470595.patch.e149db569bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/2425aa0e088fde598909dfe2ee97e2a60a1863b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/e149db569bd391668b2178c7e16b4f393c13b3a7
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512191...v0.1.202512201
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512201
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index fc0f452219d5..a44495c26bf4 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
+index 544f2291ffc5..b0bc66e9dfb9 100644
+--- a/pkgs/by-name/mo/monkeysAudio/package.nix
++++ b/pkgs/by-name/mo/monkeysAudio/package.nix
+@@ -6,12 +6,12 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512191";
-+  version = "0.1.202512201";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "11.89";
++  version = "11.90";
+   pname = "monkeys-audio";
  
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-HW6xdGLAVuziYwR5NWkjfc4S0LPJ5wjIhnnUtvrrtwk=";
-+    hash = "sha256-iByhDqvNbWfSC8b/3stGjGDPjd1bX7SerPfqG+VxHlw=";
+   src = fetchzip {
+     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
+-    hash = "sha256-oXMQUnmFepcaC2UjC7f2Ojd1gHc4dL5ZFnhtVdThIV8=";
++    hash = "sha256-S1vByCnpZPX/lfaLCPY0Cj2YXRHVtT/FzXuxebQVdRo=";
+     stripRoot = false;
    };
  
-   __darwinAllowLocalNetworking = true;
