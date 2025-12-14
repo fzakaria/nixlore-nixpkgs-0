@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlcompressor: 0.2.1 -> 0.3.1
-Date: Sun, 14 Dec 2025 16:31:15 +0000
-Message-ID: <470779.c3651615065@nixpkgs.nixlore.dev>
-In-Reply-To: <470779@nixpkgs.nixlore.dev>
-References: <470779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlsplitter: 0.2.0 -> 0.2.1
+Date: Sun, 14 Dec 2025 16:31:16 +0000
+Message-ID: <470780.c3651615131@nixpkgs.nixlore.dev>
+In-Reply-To: <470780@nixpkgs.nixlore.dev>
+References: <470780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470779#issuecomment-3651615065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470780#issuecomment-3651615131
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
