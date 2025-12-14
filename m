@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.python-overseerr: 0.7.1 -> 0.8.0
-Date: Sun, 14 Dec 2025 16:11:49 +0000
-Message-ID: <470781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.python-overseerr: 0.7.1 -> 0.8.0
+Date: Sun, 14 Dec 2025 16:11:50 +0000
+Message-ID: <470781.patch.780d637fe0a6@nixpkgs.nixlore.dev>
+In-Reply-To: <470781@nixpkgs.nixlore.dev>
+References: <470781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470781/commits/780d637fe0a6d81277f68f91ccc907fb2cad95f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/joostlek/python-overseerr/compare/v0.7.1...v0.8.0
 
 Changelog: https://github.com/joostlek/python-overseerr/releases/tag/v0.8.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/python-overseerr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470781
-base-commit: d20f09cdb993df7cb45268a6450cea5816974cc6
+diff --git a/pkgs/development/python-modules/python-overseerr/default.nix b/pkgs/development/python-modules/python-overseerr/default.nix
+index d108921473b7..de66fac245b3 100644
+--- a/pkgs/development/python-modules/python-overseerr/default.nix
++++ b/pkgs/development/python-modules/python-overseerr/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-overseerr";
+-  version = "0.7.1";
++  version = "0.8.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "joostlek";
+     repo = "python-overseerr";
+     tag = "v${version}";
+-    hash = "sha256-J0n3uMZaSWcnf3c1d4wdg+OgB9wPE2i/835M6Z3fMPw=";
++    hash = "sha256-izgUTgRG63FUjb8mH1W4yXFRvwPWIWPKsSiY9awq9SM=";
+   };
+ 
+   build-system = [ poetry-core ];
