@@ -1,62 +1,32 @@
 From: "axolord" <24368475+Axolord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] quickemu: 4.9.7 -> 4.9.7-unstable-2025-12-28
-Date: Sun, 14 Dec 2025 14:47:55 +0000
-Message-ID: <470750.patch.00bdc81d087d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] quickemu: fix version test
+Date: Sun, 14 Dec 2025 14:47:56 +0000
+Message-ID: <470750.patch.c4e1b8157eac@nixpkgs.nixlore.dev>
 In-Reply-To: <470750@nixpkgs.nixlore.dev>
 References: <470750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470750/commits/00bdc81d087d3fac7fc53a4980f8b07571fe8d31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470750/commits/c4e1b8157eace39fdcf4ae7852d5dbc81c05ef5a
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes many bugs, especially related to windows guests.
-quickemu has not tagged a new version in quite some time and guides
-users to "just use the current commit". See
-https://github.com/quickemu-project/quickemu/issues/1698 for more
-information.
 ---
- pkgs/by-name/qu/quickemu/package.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/by-name/qu/quickemu/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-index 7048dacba1f4..a9cd5bf9e163 100644
+index a9cd5bf9e163..b3d89964854b 100644
 --- a/pkgs/by-name/qu/quickemu/package.nix
 +++ b/pkgs/by-name/qu/quickemu/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   stdenv,
-   makeWrapper,
-   gitUpdater,
-@@ -58,23 +57,15 @@ in
+@@ -74,6 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
+       -e 's/Icon=.*qemu.svg/Icon=qemu/' \
+       -e 's,\[ -x "\$(command -v smbd)" \],true,' \
+       quickemu
++
++    substituteInPlace quickemu \
++      --replace-fail 'readonly VERSION="4.9.8"' 'readonly VERSION="${finalAttrs.version}"'
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quickemu";
--  version = "4.9.7";
-+  version = "4.9.7-unstable-2025-12-28";
- 
-   src = fetchFromGitHub {
-     owner = "quickemu-project";
-     repo = "quickemu";
--    rev = finalAttrs.version;
--    hash = "sha256-sCoCcN6950pH33bRZsLoLc1oSs5Qfpj9Bbywn/uA6Bc=";
-+    rev = "7ea4e95508a7898bc63c3b5e1588066184d4c79b";
-+    hash = "sha256-pj6YQc7e4I6XvGq/uGGq2z/UhAs3ZeKrsJd8oLWjauA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "correctly-handle-version-10.0.0-of-qemu.patch";
--      url = "https://github.com/quickemu-project/quickemu/commit/f25205f4513c4fa72be6940081c62e613d1fddc6.patch";
--      hash = "sha256-OAXGyhMVDwbUypEPj/eRnH0wZYaL9WLGjbyoobe20UY=";
--    })
--  ];
--
-   postPatch = ''
-     sed -i \
-       -e '/OVMF_CODE_4M.secboot.fd/s|ovmfs=(|ovmfs=("${OVMFFull.firmware}","${OVMFFull.variables}" |' \
+   nativeBuildInputs = [
