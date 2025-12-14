@@ -1,13 +1,13 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlequalizer: 1.0.0 -> 1.1.0
-Date: Sun, 14 Dec 2025 00:19:52 +0000
-Message-ID: <461805.rc2616611434@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 00:33:31 +0000
+Message-ID: <461805.rc2616616063@nixpkgs.nixlore.dev>
 In-Reply-To: <461805.rc2616555763@nixpkgs.nixlore.dev>
 References: <461805@nixpkgs.nixlore.dev> <461805.rc2616555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616611434
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461805#discussion_r2616616063
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +    # We need the .git to get the commit hash in the settings screen
 > +    leaveDotGit = true;
 
-Well, we already have the version in the Nix expression. As for the commit hash, I'm guessing it can be an arbitrary string, so it's probably alright to set it to something obvious like "nixpkgs".
+The version is already set this way:
+
+https://github.com/NixOS/nixpkgs/blob/c6935eb0ab3d4ed6b03037ee0d92892fa0fdcfa0/pkgs/by-name/zl/zlequalizer/package.nix#L95
+
+If I remove ``git `` from the deps, the hash will be set to ``0000000``: 
+
+https://github.com/ZL-Audio/ZLEqualizer/blob/main/cmake-includes/GitVersion.cmake#L32
+
+Would that be acceptable?
+
+@SuperSandro2000 @bandithedoge
