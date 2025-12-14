@@ -1,55 +1,103 @@
-From: "daimond113" <daimond113@users.noreply.github.com>
+From: "daimond113" <contact@daimond113.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/oauth2-proxy: require secrets be put in files
-Date: Sun, 14 Dec 2025 16:24:25 +0000
-Message-ID: <470783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/oauth2-proxy: add support for -file options
+Date: Sun, 14 Dec 2025 16:24:26 +0000
+Message-ID: <470783.patch.79bfd80c0cda@nixpkgs.nixlore.dev>
+In-Reply-To: <470783@nixpkgs.nixlore.dev>
+References: <470783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470783/commits/79bfd80c0cda9e79ab31a14a1a0e1aa4a29fef46
 X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes support for specifying the `clientSecret` and `cookie.secret` in Nix. Adds support for specifying files that will be `LoadCredential`ed instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/security/oauth2-proxy.nix        | 39 ++++++++++++++++---
+ 1 file changed, 34 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470783
-base-commit: 404e6438d4328b07227cc0f58a02adb08823f852
+diff --git a/nixos/modules/services/security/oauth2-proxy.nix b/nixos/modules/services/security/oauth2-proxy.nix
+index 658a356cc51c..954ba7485535 100644
+--- a/nixos/modules/services/security/oauth2-proxy.nix
++++ b/nixos/modules/services/security/oauth2-proxy.nix
+@@ -47,6 +47,7 @@ let
+       basic-auth-password = basicAuthPassword;
+       client-id = clientID;
+       client-secret = clientSecret;
++      client-secret-file = if clientSecretFile != null then "%d/client-secret" else null;
+       custom-templates-dir = customTemplatesDir;
+       email-domain = email.domains;
+       http-address = httpAddress;
+@@ -74,6 +75,7 @@ let
+           secret
+           refresh
+           ;
++        secret-file = if cookie.secretFile != null then "%d/cookie-secret" else null;
+         httponly = cookie.httpOnly;
+       };
+       set-xauthrequest = setXauthrequest;
+@@ -181,6 +183,15 @@ in
+       '';
+     };
+ 
++    clientSecretFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      description = ''
++        Alternative to `clientSecret`: path to a file containing the OAuth Client Secret.
++      '';
++      example = "/run/keys/oauth2-client-secret";
++    };
++
+     skipAuthRegexes = lib.mkOption {
+       type = lib.types.listOf lib.types.str;
+       default = [ ];
+@@ -430,6 +441,15 @@ in
+         '';
+       };
+ 
++      secretFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = ''
++          Alternative to `secret`: path to a file containing the cookie secret.
++        '';
++        example = "/run/keys/oauth2-cookie-secret";
++      };
++
+       secure = lib.mkOption {
+         type = lib.types.bool;
+         default = true;
+@@ -598,11 +618,17 @@ in
+   ];
+ 
+   config = lib.mkIf cfg.enable {
+-    services.oauth2-proxy = lib.mkIf (cfg.keyFile != null) {
+-      clientID = lib.mkDefault null;
+-      clientSecret = lib.mkDefault null;
+-      cookie.secret = lib.mkDefault null;
+-    };
++    services.oauth2-proxy = lib.mkMerge [
++      (lib.mkIf (cfg.keyFile != null || cfg.clientSecretFile != null) {
++        clientSecret = lib.mkDefault null;
++      })
++      (lib.mkIf (cfg.keyFile != null || cfg.cookie.secretFile != null) {
++        cookie.secret = lib.mkDefault null;
++      })
++      (lib.mkIf (cfg.keyFile != null) {
++        clientID = lib.mkDefault null;
++      })
++    ];
+ 
+     users.users.oauth2-proxy = {
+       description = "OAuth2 Proxy";
+@@ -633,6 +659,9 @@ in
+           Restart = "always";
+           ExecStart = "${lib.getExe cfg.package} ${configString}";
+           EnvironmentFile = lib.mkIf (cfg.keyFile != null) cfg.keyFile;
++          LoadCredential =
++            lib.optional (cfg.clientSecretFile != null) "client-secret:${cfg.clientSecretFile}"
++            ++ lib.optional (cfg.cookie.secretFile != null) "cookie-secret:${cfg.cookie.secretFile}";
+         };
+       };
+   };
