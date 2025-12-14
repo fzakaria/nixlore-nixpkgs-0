@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.geodatasets: 2024.8.0 -> 2025.12.0
-Date: Sun, 14 Dec 2025 12:13:07 +0000
-Message-ID: <470571.r3575079139@nixpkgs.nixlore.dev>
-In-Reply-To: <470571@nixpkgs.nixlore.dev>
-References: <470571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dms-shell: 0.6.2 -> 1.0.2, add danklinux team
+Date: Sun, 14 Dec 2025 12:14:19 +0000
+Message-ID: <470576.c3650845984@nixpkgs.nixlore.dev>
+In-Reply-To: <470576@nixpkgs.nixlore.dev>
+References: <470576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470571#pullrequestreview-3575079139
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470576#issuecomment-3650845984
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Diff looks good, and I've tested building a system against this branch as well as using the new plugin support.
