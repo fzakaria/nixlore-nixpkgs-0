@@ -1,41 +1,37 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chameleos: init at 0.1.2
-Date: Sun, 14 Dec 2025 10:11:36 +0000
-Message-ID: <468753.rc2616895006@nixpkgs.nixlore.dev>
-In-Reply-To: <468753.rc2616869885@nixpkgs.nixlore.dev>
-References: <468753@nixpkgs.nixlore.dev> <468753.rc2616869885@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 10:14:28 +0000
+Message-ID: <468753.c3650660969@nixpkgs.nixlore.dev>
+In-Reply-To: <468753@nixpkgs.nixlore.dev>
+References: <468753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468753#discussion_r2616895006
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468753#issuecomment-3650660969
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chameleos/package.nix b/pkgs/by-name/ch/chameleos/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    makeWrapper
-> +  ];
-> +
-> +  buildInputs = [
-> +    wayland
-> +    wayland-protocols
-> +    mesa
-> +    libglvnd
+## `nixpkgs-review` result
 
-> Sure, but what's the difference between the two?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-No much difference,
+Command: `nixpkgs-review pr 468753`
+Commit: [`10aecd295e58ae85e32653e067b2342624b7266d`](https://github.com/NixOS/nixpkgs/commit/10aecd295e58ae85e32653e067b2342624b7266d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10aecd295e58ae85e32653e067b2342624b7266d..pull/468753/head))
+Merge: [`1a47a620385c8513d7560ccf0be66aacc648ddb2`](https://github.com/NixOS/nixpkgs/commit/1a47a620385c8513d7560ccf0be66aacc648ddb2)
 
-```
-  libGL =
-    if stdenv.hostPlatform.useAndroidPrebuilt then
-      stdenv
-    else if stdenv.hostPlatform.isDarwin then
-      null
-    else
-      libglvnd;
-```
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/20206358669
 
-and the problem is mainly with `mesa`.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chameleos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chameleos
