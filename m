@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2025-11-03 -> 0-unstable-2025-12-10
-Date: Sun, 14 Dec 2025 13:53:06 +0000
-Message-ID: <468754.merged.1765720386@nixpkgs.nixlore.dev>
-In-Reply-To: <468754@nixpkgs.nixlore.dev>
-References: <468754@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: asleap
+Date: Sun, 14 Dec 2025 16:02:40 +0000
+Message-ID: <468666.closed.1765728160@nixpkgs.nixlore.dev>
+In-Reply-To: <468666@nixpkgs.nixlore.dev>
+References: <468666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468754
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468666
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f3140f6a45076ab274387c5e9971432fd53fc60.
+Closed.
