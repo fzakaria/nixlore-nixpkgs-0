@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] drupal: 11.2.10 -> 11.3.1
-Date: Sun, 14 Dec 2025 03:00:42 +0000
-Message-ID: <470595.patch.b097b8460205@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] lx-music-desktop: format
+Date: Sun, 14 Dec 2025 03:00:43 +0000
+Message-ID: <470595.patch.79591926321a@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/b097b84602051dd9d0512af686f3b89e94f1310a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/79591926321ae20892c52ecfaa4dd42360ae27ef
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dr/drupal/package.nix | 6 +++---
+ pkgs/by-name/lx/lx-music-desktop/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
-index e13387311404..031fbb6c9c15 100644
---- a/pkgs/by-name/dr/drupal/package.nix
-+++ b/pkgs/by-name/dr/drupal/package.nix
-@@ -8,17 +8,17 @@
+diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
+index a6539793f2b2..6dfb17d1c8e2 100644
+--- a/pkgs/by-name/lx/lx-music-desktop/package.nix
++++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
+@@ -80,9 +80,9 @@ buildNpmPackage rec {
  
- php.buildComposerProject2 (finalAttrs: {
-   pname = "drupal";
--  version = "11.2.10";
-+  version = "11.3.1";
+   postFixup = ''
+     makeWrapper ${lib.getExe electron} $out/bin/lx-music-desktop \
+-        --add-flags $out/opt/lx-music-desktop/resources/app.asar \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+-        --add-flags ${lib.escapeShellArg commandLineArgs}
++      --add-flags $out/opt/lx-music-desktop/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
+   '';
  
-   src = fetchFromGitLab {
-     domain = "git.drupalcode.org";
-     owner = "project";
-     repo = "drupal";
-     tag = finalAttrs.version;
--    hash = "sha256-qGJmlVC+4fzLjySD95Kq4rDTzohwbmb9mN7YJo/eoK8=";
-+    hash = "sha256-dVCDIKqLbYHlVwv5wveXG0oHc2g3Zl6J6LG1/e8IIZw=";
-   };
- 
--  vendorHash = "sha256-UluxvOoks8U11HVM5ufm7ESMWwZE1oaaLfOy4czoTWY=";
-+  vendorHash = "sha256-cGSOsASv3UlzSXDP2KgrlzBIMWLB25j9LFkJZsEbTTQ=";
-   composerNoPlugins = false;
- 
-   passthru = {
+   meta = {
