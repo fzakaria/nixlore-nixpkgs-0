@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: inline patch due to errors fetching from AUR
-Date: Sun, 14 Dec 2025 05:09:27 +0000
-Message-ID: <470480.closed.1765688967@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 05:09:28 +0000
+Message-ID: <470480.reopened.1765688968@nixpkgs.nixlore.dev>
 In-Reply-To: <470480@nixpkgs.nixlore.dev>
 References: <470480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
