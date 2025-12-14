@@ -1,61 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchurl: fix handling of fallback URLs
-Date: Sun, 14 Dec 2025 07:26:09 +0000
-Message-ID: <470643.patch.23236b331d06@nixpkgs.nixlore.dev>
-In-Reply-To: <470643@nixpkgs.nixlore.dev>
-References: <470643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libHX: 3.22 -> 5.2; pam_mount: 2.20 -> 2.22; hxtools: 20250309 -> 20251011
+Date: Sun, 14 Dec 2025 07:30:52 +0000
+Message-ID: <470640.c3650416721@nixpkgs.nixlore.dev>
+In-Reply-To: <470640@nixpkgs.nixlore.dev>
+References: <470640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643/commits/23236b331d061aa07dc328c706b1b22fd95b27db
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470640#issuecomment-3650416721
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change fallback to `urls = []` does not
-work as `$urls` evaluates on ony first entry. Use
-`${urls[@]}` instead.
+## `nixpkgs-review` result for [#470640](https://github.com/NixOS/nixpkgs/pull/470640)
 
-Example derivation that is fixed in `master` is
-`xterm.src`:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Before:
+Command: `nixpkgs-review pr 470640`
+Commit: [`b7b5bb2242cd3556ccf4547aff185c71ccfdc57f`](https://github.com/NixOS/nixpkgs/commit/b7b5bb2242cd3556ccf4547aff185c71ccfdc57f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7b5bb2242cd3556ccf4547aff185c71ccfdc57f..pull/470640/head))
+Merge: [`4407e4ddb4e603b8b98c60fcdad0382eb6425d9d`](https://github.com/NixOS/nixpkgs/commit/4407e4ddb4e603b8b98c60fcdad0382eb6425d9d)
 
-    $ nix build --no-link -f. xterm.src --rebuild -L
-    xterm> structuredAttrs is enabled
-    ...
-    xterm> trying ftp://ftp.invisible-island.net/xterm/xterm-403.tgz
-    ...
-    xterm> curl: (67) Access denied: 550
-    xterm> error: cannot download xterm-403.tgz from any mirror
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/20204373421
 
-After:
-
-    $ nix build --no-link -f. xterm.src --rebuild -L
-    xterm> structuredAttrs is enabled
-    ...
-    xterm> trying ftp://ftp.invisible-island.net/xterm/xterm-403.tgz
-    ...
-    xterm> curl: (67) Access denied: 550
-    ...
-    xterm> trying https://invisible-mirror.net/archives/xterm/xterm-403.tgz
-    xterm>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-    xterm>                                  Dload  Upload   Total   Spent    Left  Speed
-    xterm> 100  1577k 100  1577k   0     0 703670     0   0:00:02  0:00:02 --:--:-- 703866
 ---
- pkgs/build-support/fetchurl/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index 44ac80737bc0..ae6c372208e1 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -109,7 +109,7 @@ tryHashedMirrors() {
- set -o noglob
- 
- urls2=
--for url in $urls; do
-+for url in "${urls[@]}"; do
-     if test "${url:0:9}" != "mirror://"; then
-         urls2="$urls2 $url"
-     else
+  :white_check_mark: 3 packages built:
+
+- hxtools
+- libHX
+- pam_mount
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hxtools
+- libHX
+- pam_mount
