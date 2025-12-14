@@ -1,15 +1,24 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.sentencepiece: fix segfault on import for darwin
-Date: Sun, 14 Dec 2025 20:54:44 +0000
-Message-ID: <470582.c3652105941@nixpkgs.nixlore.dev>
-In-Reply-To: <470582@nixpkgs.nixlore.dev>
-References: <470582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] jetbrains: 2025.2.4 -> 2025.3.0.3
+Date: Sun, 14 Dec 2025 20:59:50 +0000
+Message-ID: <470841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582#issuecomment-3652105941
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470841
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec thank you for the clarification. I missed the `gdb` stacktrace in that comment (it was hidden and I wasn't paying attention). It makes sense, though I guess the proof is in the pudding and we'll see if the warning fix will be enough.
+Bot-based backport to `release-25.11`, triggered by a label in #463570.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470841
+base-commit: a7062f837c2326c700d5eff5a65923c65df46b12
