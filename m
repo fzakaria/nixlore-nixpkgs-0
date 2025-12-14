@@ -1,26 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
-Date: Sun, 14 Dec 2025 17:47:23 +0000
-Message-ID: <470593.rc2617359411@nixpkgs.nixlore.dev>
-In-Reply-To: <470593.patch.27a4bf22d187@nixpkgs.nixlore.dev>
-References: <470593@nixpkgs.nixlore.dev> <470593.patch.27a4bf22d187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] w3m: inline patch due to errors fetching from AUR
+Date: Sun, 14 Dec 2025 17:47:42 +0000
+Message-ID: <470697.merged.1765734462@nixpkgs.nixlore.dev>
+In-Reply-To: <470697@nixpkgs.nixlore.dev>
+References: <470697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2617359411
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470697
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gopass-jsonapi/package.nix b/pkgs/by-name/go/gopass-jsonapi/package.nix
-> @@ -93,6 +95,13 @@ buildGoModule (finalAttrs: {
->        --prefix PATH : "${gopass.wrapperPath}"
->    '';
->  
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  versionCheckProgramArg = "--version";
-
-Can be removed.
+Merged into staging as 7e091d7805a816e87d20534ea4a904b1307a5d13.
