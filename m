@@ -1,27 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imake: fix for structuredAttrs
-Date: Sun, 14 Dec 2025 15:00:53 +0000
-Message-ID: <470742.rc2617216255@nixpkgs.nixlore.dev>
-In-Reply-To: <470742.patch.e274e608ca66@nixpkgs.nixlore.dev>
-References: <470742@nixpkgs.nixlore.dev> <470742.patch.e274e608ca66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gruvbox-alabaster-nvim: init at 2025-12-08
+Date: Sun, 14 Dec 2025 15:01:08 +0000
+Message-ID: <470596.r3575519237@nixpkgs.nixlore.dev>
+In-Reply-To: <470596@nixpkgs.nixlore.dev>
+References: <470596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470742#discussion_r2617216255
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470596#pullrequestreview-3575519237
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imake/package.nix b/pkgs/by-name/im/imake/package.nix
-> @@ -64,14 +64,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    preInstall = ''
->      mkdir -p $out/lib/X11/config
->      ln -s ${xorg-cf-files}/lib/X11/config/* $out/lib/X11/config
->    '';
->  
-> -  inherit tradcpp xorg-cf-files;
-> +  inherit xorg-cf-files;
+Approved.
 
-Does the fact that `xorg-cf-files` does not need to be adjusted mean that it's actually unused, at least via `inherit`?
+Thanks for the contribution :)
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
