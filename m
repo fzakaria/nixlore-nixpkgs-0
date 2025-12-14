@@ -1,17 +1,19 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maid: 0.10.0 -> 0.11.2
-Date: Sun, 14 Dec 2025 13:37:37 +0000
-Message-ID: <470578.c3651046375@nixpkgs.nixlore.dev>
-In-Reply-To: <470578@nixpkgs.nixlore.dev>
-References: <470578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-ice: 2025.04.06 -> 2025.12.08
+Date: Sun, 14 Dec 2025 13:37:48 +0000
+Message-ID: <470622.r3575297913@nixpkgs.nixlore.dev>
+In-Reply-To: <470622@nixpkgs.nixlore.dev>
+References: <470622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470578#issuecomment-3651046375
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470622#pullrequestreview-3575297913
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
 
-Builds fine on aarch64-darwin and basic command-line features seem to work.
+Changelog from https://github.com/iDvel/rime-ice/blob/main/others/CHANGELOG.md#2025-04-06  to https://github.com/iDvel/rime-ice/blob/main/others/CHANGELOG.md#2025-12-08 LGTM
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
