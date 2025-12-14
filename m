@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey: relax hidapi python dep to fix build
-Date: Sun, 14 Dec 2025 11:06:21 +0000
-Message-ID: <470692.c3650718369@nixpkgs.nixlore.dev>
-In-Reply-To: <470692@nixpkgs.nixlore.dev>
-References: <470692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] efibooteditor: 1.5.4 -> 1.5.5
+Date: Sun, 14 Dec 2025 11:07:54 +0000
+Message-ID: <470690.merged.1765710474@nixpkgs.nixlore.dev>
+In-Reply-To: <470690@nixpkgs.nixlore.dev>
+References: <470690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470692#issuecomment-3650718369
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are tests now, could you try to run them?
+Merged into release-25.11 as 73d6e3f16dd20f3d131350772e9c95c933ada3d2.
