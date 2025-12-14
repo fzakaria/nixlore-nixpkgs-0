@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.google-cloud-datastore: 2.21.0 -> 2.23.0
-Date: Sun, 14 Dec 2025 03:01:13 +0000
-Message-ID: <470595.patch.98d559f95c80@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.soco: 0.30.12 -> 0.30.13
+Date: Sun, 14 Dec 2025 03:01:14 +0000
+Message-ID: <470595.patch.038a0c1a891e@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/98d559f95c80f8eb3320e0153dd9a641c072478e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/038a0c1a891e7c9399a5825304584ad4550f34bc
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-datastore/default.nix         | 4 ++--
+ pkgs/development/python-modules/soco/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index d545c499af3a..a54e3e3a157f 100644
---- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
+index 879d8bb26ab5..8749afd27c9c 100644
+--- a/pkgs/development/python-modules/soco/default.nix
++++ b/pkgs/development/python-modules/soco/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-datastore";
--  version = "2.21.0";
-+  version = "2.23.0";
+   pname = "soco";
+-  version = "0.30.12";
++  version = "0.30.13";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_datastore";
-     inherit version;
--    hash = "sha256-7uRU3UpV9bMn+fNEko/xoJpvd8I9Xj2QitMaE8wvQHM=";
-+    hash = "sha256-gASYg6Suko/cxmG6aAPsJnZl3A5vPOLakUQQeaa7Y4c=";
+   src = fetchFromGitHub {
+     owner = "SoCo";
+     repo = "SoCo";
+     tag = "v${version}";
+-    hash = "sha256-PczdR6lG4oKsg5eRIPSjRgYMERyvDeLnXpeOj/1aY24=";
++    hash = "sha256-AmkYEsvVEEzCJYZf0c9OQqb4EzoZT47Pn94n4dlVW1w=";
    };
  
    build-system = [ setuptools ];
