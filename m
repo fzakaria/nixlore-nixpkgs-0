@@ -1,68 +1,31 @@
 From: "aoli-al" <aoli.al@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] animeko: fix build after jetbrains.jdk ships cef_server
-Date: Sun, 14 Dec 2025 20:53:43 +0000
-Message-ID: <470840.patch.28da4e363a95@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jetbrains.jcef: add aoli-al to maintainers
+Date: Sun, 14 Dec 2025 20:53:44 +0000
+Message-ID: <470840.patch.6475dd20d874@nixpkgs.nixlore.dev>
 In-Reply-To: <470840@nixpkgs.nixlore.dev>
 References: <470840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470840/commits/28da4e363a95322e98970233258e2aaaf05f78f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470840/commits/6475dd20d874dda1c676cda8624e9e9947116c14
 X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/animeko/package.nix | 30 +++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ pkgs/development/compilers/jetbrains-jdk/jcef.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
-index 76d65d77c071..35a4d225876c 100644
---- a/pkgs/by-name/an/animeko/package.nix
-+++ b/pkgs/by-name/an/animeko/package.nix
-@@ -75,8 +75,31 @@
-   writeShellScript,
-   nix-update,
-   libxml2,
-+  boost,
-+  thrift,
-+  libGL,
-+  libX11,
-+  libXdamage,
-+  nss,
-+  nspr,
- }:
-+let
-+  thrift20 = thrift.overrideAttrs (old: {
-+    version = "0.20.0";
- 
-+    src = fetchFromGitHub {
-+      owner = "apache";
-+      repo = "thrift";
-+      tag = "v0.20.0";
-+      hash = "sha256-cwFTcaNHq8/JJcQxWSelwAGOLvZHoMmjGV3HBumgcWo=";
-+    };
-+
-+    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
-+      "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
+index 489a300a5662..22904e925dc9 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
+@@ -206,5 +206,8 @@ stdenv.mkDerivation rec {
+       "aarch64-linux"
+       "x86_64-linux"
+     ];
++    maintainers = with lib.maintainers; [
++      aoli-al
 +    ];
-+  });
-+
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "animeko";
-   version = "5.2.0";
-@@ -191,6 +214,13 @@ stdenv.mkDerivation (finalAttrs: {
-     libdvdnav
-     flac
-     libxml2
-+    boost
-+    thrift20
-+    nss
-+    nspr
-+    libGL
-+    libX11
-+    libXdamage
-   ];
- 
-   dontWrapQtApps = true;
+   };
+ }
