@@ -1,23 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: Document utility functions used in existing tests
-Date: Sun, 14 Dec 2025 13:17:50 +0000
-Message-ID: <470481.rc2617085996@nixpkgs.nixlore.dev>
-In-Reply-To: <470481.patch.2228e7837e8d@nixpkgs.nixlore.dev>
-References: <470481@nixpkgs.nixlore.dev> <470481.patch.2228e7837e8d@nixpkgs.nixlore.dev>
+Subject: Re: hylafaxplus: doesn't expose faxsetup binary and tries to write to Nix store
+Date: Sun, 14 Dec 2025 13:29:04 +0000
+Message-ID: <470549.c3651028372@nixpkgs.nixlore.dev>
+In-Reply-To: <470549@nixpkgs.nixlore.dev>
+References: <470549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470481#discussion_r2617085996
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470549#issuecomment-3651028372
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -648,6 +663,9 @@ def check_failure(_last_try: bool) -> bool:
->              return output
->  
->      def wait_for_shutdown(self) -> None:
-> +        """
-> +        Wait for the VM to power off
+Can you use the NixOS hylafax module, i.e., the NixOS options under [`services.hylafax`](https://search.nixos.org/options?channel=unstable&query=hylafax) to configure you fax server?  That's the supported way of using hylafaxplus.
 
-We should note here that the function is not shutting off the VM.
+If -- for some reason -- you require to use `faxsetup`, you can try `faxsetup -with-DIR_SPOOL=...` to guide it to the intended spool directory.
