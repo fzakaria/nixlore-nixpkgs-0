@@ -1,44 +1,93 @@
-From: "Quinn Edenfield" <quinn@qeden.dev>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krunkit: 1.0.0 -> 1.1.1
-Date: Sun, 14 Dec 2025 23:02:10 +0000
-Message-ID: <470867.patch.ad4d09cf5133@nixpkgs.nixlore.dev>
-In-Reply-To: <470867@nixpkgs.nixlore.dev>
-References: <470867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] dim: 0-unstable-2023-12-29 -> 0-unstable-2025-09-21
+Date: Sun, 14 Dec 2025 23:04:42 +0000
+Message-ID: <470850.c3652355557@nixpkgs.nixlore.dev>
+In-Reply-To: <470850@nixpkgs.nixlore.dev>
+References: <470850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470867/commits/ad4d09cf513314fbccd091a9c38cf39d0a06194d
-X-GitHub-Login: quinneden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470850#issuecomment-3652355557
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krunkit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kr/krunkit/package.nix b/pkgs/by-name/kr/krunkit/package.nix
-index 230317284893..fa0f6df93c4f 100644
---- a/pkgs/by-name/kr/krunkit/package.nix
-+++ b/pkgs/by-name/kr/krunkit/package.nix
-@@ -13,18 +13,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "krunkit";
--  version = "1.0.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "krunkit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dsEZZiLgHyd6xeXZCdDd4zsxzwQeIhAK+lewY2ZfvpY=";
-+    hash = "sha256-2O2v4etlXN61f8Goog+/e/6FTCtt7xSJnkq+w2KGxUM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-i0cC3aOEqcvOcwTPbM6AazMzd8Q+QLwuhnvPGv3ntsc=";
-+    hash = "sha256-ckUunlnyf5BXq/EzFYPF8fI996/NgQaXUuVdOgfj1yk=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 470850`
+Commit: [`ae50965a47db91912d9e90edc0d8848492806437`](https://github.com/NixOS/nixpkgs/commit/ae50965a47db91912d9e90edc0d8848492806437) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae50965a47db91912d9e90edc0d8848492806437..pull/470850/head))
+Merge: [`1353e559a62a27fa40619fca5fc00d8836bad261`](https://github.com/NixOS/nixpkgs/commit/1353e559a62a27fa40619fca5fc00d8836bad261)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20215288587
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-470850-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/8br4gakpsr64n47amxj0r2b4p5dzc6kh-dim-0-unstable-2025-09-21
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-470850-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/40x250c93j3ia8vj8hxqr23ab1dp0rk6-dim-0-unstable-2025-09-21
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-470850-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/8b0rlbk8q6pv50lfi55a6ldd2pln837r-dim-0-unstable-2025-09-21
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-470850-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/ypg5i3lmr98zsy8g5agqgw106v6kp2a3-dim-0-unstable-2025-09-21
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dim
