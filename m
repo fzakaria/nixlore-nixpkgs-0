@@ -1,17 +1,17 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desync: 0.9.6 -> 1.0.0
-Date: Sun, 14 Dec 2025 04:21:21 +0000
-Message-ID: <470326.r3574743709@nixpkgs.nixlore.dev>
-In-Reply-To: <470326@nixpkgs.nixlore.dev>
-References: <470326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: fix cross-compilation build
+Date: Sun, 14 Dec 2025 04:26:30 +0000
+Message-ID: <470353.c3650195014@nixpkgs.nixlore.dev>
+In-Reply-To: <470353@nixpkgs.nixlore.dev>
+References: <470353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470326#pullrequestreview-3574743709
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470353#issuecomment-3650195014
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We should always use out version of go-md2man and not the vendored version
 
-Reviewed-by: charles-dyfis-net <charles-dyfis-net@users.noreply.github.com>
+I have modified the PR to do this.
