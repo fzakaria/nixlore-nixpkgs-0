@@ -1,57 +1,34 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] Revert "python3Packages.mistral-common: use sentencepiece as an optional dependency"
-Date: Sun, 14 Dec 2025 02:07:15 +0000
-Message-ID: <470582.patch.bd8307f61791@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] Revert "python3Packages.pytorch-tokenizers: disable on Darwin due to broken sentencepiece"
+Date: Sun, 14 Dec 2025 02:07:16 +0000
+Message-ID: <470582.patch.e2bd70be210a@nixpkgs.nixlore.dev>
 In-Reply-To: <470582@nixpkgs.nixlore.dev>
 References: <470582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582/commits/bd8307f617919db6e1234e245986e8f9aff5283b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470582/commits/e2bd70be210a45fd8cbe2b6077be43b02a4e5ae6
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 3b186c2b36f5b2927e4288a303122bb2e5a89266.
+This reverts commit 210e2b9572b48ef517ce29d96d39b760f85fe53e.
 ---
- pkgs/development/python-modules/mistral-common/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pytorch-tokenizers/default.nix            | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
-index 08f977f055a9..2daf4cf77c13 100644
---- a/pkgs/development/python-modules/mistral-common/default.nix
-+++ b/pkgs/development/python-modules/mistral-common/default.nix
-@@ -14,6 +14,7 @@
-   pydantic,
-   pydantic-extra-types,
-   requests,
-+  sentencepiece,
-   tiktoken,
-   typing-extensions,
- 
-@@ -25,7 +26,6 @@
-   pycountry,
-   pydantic-settings,
-   pytestCheckHook,
--  sentencepiece,
-   soundfile,
-   soxr,
-   uvicorn,
-@@ -53,6 +53,7 @@ buildPythonPackage rec {
-     pydantic
-     pydantic-extra-types
-     requests
-+    sentencepiece
-     tiktoken
-     typing-extensions
-   ];
-@@ -96,8 +97,7 @@ buildPythonPackage rec {
-     soundfile
-     soxr
-     uvicorn
--  ]
--  ++ lib.flatten (lib.attrValues optional-dependencies);
-+  ];
- 
-   disabledTests = [
-     # Require internet
+diff --git a/pkgs/development/python-modules/pytorch-tokenizers/default.nix b/pkgs/development/python-modules/pytorch-tokenizers/default.nix
+index c8d04e185462..e87b613b887a 100644
+--- a/pkgs/development/python-modules/pytorch-tokenizers/default.nix
++++ b/pkgs/development/python-modules/pytorch-tokenizers/default.nix
+@@ -90,10 +90,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/meta-pytorch/tokenizers";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+-    badPlatforms = [
+-      # sentencepiece 0.21.0 segfaults when initialized on Darwin
+-      # See https://github.com/NixOS/nixpkgs/issues/466092
+-      lib.systems.inspect.patterns.isDarwin
+-    ];
+   };
+ }
