@@ -1,42 +1,17 @@
-From: "Zeor-Xain" <Zeor-Xain@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: Don't launch after installed
-Date: Sun, 14 Dec 2025 17:53:35 +0000
-Message-ID: <466962.c3651756766@nixpkgs.nixlore.dev>
-In-Reply-To: <466962@nixpkgs.nixlore.dev>
-References: <466962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
+Date: Sun, 14 Dec 2025 18:36:21 +0000
+Message-ID: <466573.c3651796543@nixpkgs.nixlore.dev>
+In-Reply-To: <466573@nixpkgs.nixlore.dev>
+References: <466573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466962#issuecomment-3651756766
-X-GitHub-Login: Zeor-Xain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#issuecomment-3651796543
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though resolve still does not work because of [#448456](https://github.com/NixOS/nixpkgs/issues/448456).
+> I don't have that much experience with nix on darwin, not really sure how to tackle this problem. From what I've read, xcode(build) is a bit of a hassle to get working through nix. Not sure if we can mark darwin as broken (for now) and _try_ to fix it in a follow up, or if someone has a good way to fix this right now - cuz I don't 😕
 
-Thank you for this information; I really appreciate it.
-
-> cannot reproduce this on NixOS with current stable. May be ubuntu related then..? Since bwrap throws an error here, it probably has nothing to do with mesa and the GPU drivers. Though, some more information about your system is probably still really helpful to locate the issue.
-
-Thank you for your feedback. The [original post](https://github.com/NixOS/nixpkgs/issues/466962#issue-3683162384) included `nix-shell -p nix-info --run "nix-info -m"`.
-Some additional information:
-```
-❯ cat -pp /etc/os-*
-PRETTY_NAME="Ubuntu 24.04.3 LTS"
-NAME="Ubuntu"
-VERSION_ID="24.04"
-VERSION="24.04.3 LTS (Noble Numbat)"
-VERSION_CODENAME=noble
-ID=ubuntu
-ID_LIKE=debian
-HOME_URL="https://www.ubuntu.com/"
-SUPPORT_URL="https://help.ubuntu.com/"
-BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
-PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
-UBUNTU_CODENAME=noble
-LOGO=ubuntu-logo
-
-❯ nix-build '<nixpkgs>' -A davinci-resolve --show-trace
-/nix/store/mglg8809kg0pyijwsidjlwzmkm3f9ak6-davinci-resolve-20.2.3
-```
-Could you indicate anything else that might be relevant?
+@Eveeifyeve  since you seem to have more experience on darwin than me, what is your opinion on this, because I'd like to get the update through, as it has been long overdue in my opinion.
