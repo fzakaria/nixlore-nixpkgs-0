@@ -1,17 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 6.8.0 -> 6.9.0
-Date: Sun, 14 Dec 2025 23:59:29 +0000
-Message-ID: <470870.r3575983800@nixpkgs.nixlore.dev>
-In-Reply-To: <470870@nixpkgs.nixlore.dev>
-References: <470870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_8: 1.8.4 -> 1.8.5
+Date: Sun, 14 Dec 2025 23:59:40 +0000
+Message-ID: <470873.c3652401052@nixpkgs.nixlore.dev>
+In-Reply-To: <470873@nixpkgs.nixlore.dev>
+References: <470873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470870#pullrequestreview-3575983800
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470873#issuecomment-3652401052
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470873 --additional-package kanidm_1_8.tests`
+Commit: `a0330ea90d93241cc62e4ab1c3233085fce11302`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kanidmWithSecretProvisioning_1_8
+- kanidm_1_8
+- kanidm_1_8.tests.kanidm
+- kanidm_1_8.tests.kanidm-provisioning
