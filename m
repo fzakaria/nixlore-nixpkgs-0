@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] folder-color-switcher: 1.6.9 -> 1.7.0
-Date: Sun, 14 Dec 2025 09:16:21 +0000
-Message-ID: <470666.patch.19898fd4e654@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] pix: 3.4.8 -> 3.4.9
+Date: Sun, 14 Dec 2025 09:16:22 +0000
+Message-ID: <470666.patch.8d2d3c605950@nixpkgs.nixlore.dev>
 In-Reply-To: <470666@nixpkgs.nixlore.dev>
 References: <470666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470666/commits/19898fd4e654e8205eb5e0e8935af2da647759ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470666/commits/8d2d3c605950bca5a91681f35c096af90e2a5149
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/folder-color-switcher/compare/fefe156e336d2a0bbfe1ca61cf4e6873c74ae405...c528788f05697d1e176df4f869d64bcebbab1528
+https://github.com/linuxmint/pix/compare/3.4.8...3.4.9
 ---
- pkgs/by-name/fo/folder-color-switcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
-index 722cd4f78dc4..d8615d606c93 100644
---- a/pkgs/by-name/fo/folder-color-switcher/package.nix
-+++ b/pkgs/by-name/fo/folder-color-switcher/package.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/pi/pix/package.nix b/pkgs/by-name/pi/pix/package.nix
+index eb329ff5f84e..6df3eac91ba1 100644
+--- a/pkgs/by-name/pi/pix/package.nix
++++ b/pkgs/by-name/pi/pix/package.nix
+@@ -35,13 +35,13 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "folder-color-switcher";
--  version = "1.6.9";
-+  version = "1.7.0";
+ stdenv.mkDerivation rec {
+   pname = "pix";
+-  version = "3.4.8";
++  version = "3.4.9";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "folder-color-switcher";
-     # They don't really do tags, this is just a named commit.
--    rev = "fefe156e336d2a0bbfe1ca61cf4e6873c74ae405";
--    hash = "sha256-KL3ipzZiHEj+jwAmbIOCeSBOwm3bMpJf4PVhGS+Xx24=";
-+    rev = "c528788f05697d1e176df4f869d64bcebbab1528";
-+    hash = "sha256-RSIiNjoU2Qk+0ACirUeo+VSfpjQ8NNJqmKKASD7RZXs=";
+     repo = "pix";
+     rev = version;
+-    hash = "sha256-zK02qhTGuYgZWHkJ6c3EVinUcojNEWwecvPjblECLkw=";
++    hash = "sha256-cuNggVsNNqACWttPy1Tt8MfPFQKiuYhaMnh8TTHCi74=";
    };
  
    nativeBuildInputs = [
