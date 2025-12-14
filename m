@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.securetar: 2025.2.1 -> 2025.12.0
-Date: Sun, 14 Dec 2025 15:40:02 +0000
-Message-ID: <470772.patch.2de366ca3dc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.securetar: remove disabled
+Date: Sun, 14 Dec 2025 15:40:03 +0000
+Message-ID: <470772.patch.10239ffff98c@nixpkgs.nixlore.dev>
 In-Reply-To: <470772@nixpkgs.nixlore.dev>
 References: <470772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470772/commits/2de366ca3dc40e6ce3ebfec34ff5ae9ebb5554f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470772/commits/10239ffff98c6eb92801f21375c49720d28c9fa7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pvizeli/securetar/compare/2025.2.1...2025.12.0
-
-Changelog: https://github.com/pvizeli/securetar/releases/tag/2025.12.0
 ---
- pkgs/development/python-modules/securetar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/securetar/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/securetar/default.nix b/pkgs/development/python-modules/securetar/default.nix
-index e69c7406abbc..a821638ad4ee 100644
+index a821638ad4ee..3f2953912eff 100644
 --- a/pkgs/development/python-modules/securetar/default.nix
 +++ b/pkgs/development/python-modules/securetar/default.nix
-@@ -10,7 +10,7 @@
+@@ -4,7 +4,6 @@
+   cryptography,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "securetar";
--  version = "2025.2.1";
-+  version = "2025.12.0";
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+   version = "2025.12.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
      owner = "pvizeli";
      repo = "securetar";
-     tag = version;
--    hash = "sha256-uVzyVgS8bWxS7jhwVyv7wTNF8REW+dJIhkRaS/8/FmY=";
-+    hash = "sha256-wCm4WBuzkqYWDGoyDyML1tdUyOdT2hy/qFk2DU4h/tQ=";
-   };
- 
-   build-system = [ setuptools ];
