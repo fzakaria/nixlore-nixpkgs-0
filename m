@@ -1,43 +1,38 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Revert "ly: Add session_log path to ly default config (#472717)"
-Date: Sun, 14 Dec 2025 03:01:40 +0000
-Message-ID: <470595.patch.d17149a02034@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] photoprism: fix LoadCredential syntax
+Date: Sun, 14 Dec 2025 03:01:41 +0000
+Message-ID: <470595.patch.03eacf6c968c@nixpkgs.nixlore.dev>
 In-Reply-To: <470595@nixpkgs.nixlore.dev>
 References: <470595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/d17149a0203488c5fa0bd9c02a7932d4d94518ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470595/commits/03eacf6c968c82ce3c540240acf4959cb6fb0a25
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 678f9ce5b7a5e126a6c63d23d661988c77fef95b, reversing
-changes made to 87cc2ba49137c70f8f3d8450c9eed36d4b08744e.
-
-Ly currently can't gracefully handle the missing parent directory of the
-log file. In the commit to be reverted, the session log path is set to
-`~/.local/state/ly-session.log`. If `~/.local/state` doesn't exist,
-which is common when a new user is created with an empty home directory,
-Ly can't automatically create the parent directory for the log file,
-instead it prints a rather vague `FileNotFound` error message,
-potentially confusing nost users.
-
-See also the issue in the upstream repository:
-<https://codeberg.org/fairyglade/ly/issues/896>.
+LoadCredential separates the name and path with `:` not `=`. Previously
+starting the service with a configured password file would emit a
+systemd warning that the credential is being ignored
 ---
- nixos/modules/services/display-managers/ly.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/modules/services/web-apps/photoprism.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
-index 87cb986f93d3..d9505c440a43 100644
---- a/nixos/modules/services/display-managers/ly.nix
-+++ b/nixos/modules/services/display-managers/ly.nix
-@@ -45,7 +45,6 @@ let
-     xauth_cmd = lib.optionalString xcfg.enable "${pkgs.xorg.xauth}/bin/xauth";
-     x_cmd = lib.optionalString xcfg.enable xserverWrapper;
-     setup_cmd = dmcfg.sessionData.wrapper;
--    session_log = ".local/state/ly-session.log";
-   };
+diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
+index fc61ba7b0439..0e2bc11de04e 100644
+--- a/nixos/modules/services/web-apps/photoprism.nix
++++ b/nixos/modules/services/web-apps/photoprism.nix
+@@ -135,10 +135,10 @@ in
+         ];
  
-   finalConfig = defaultConfig // cfg.settings;
+         LoadCredential = [
+-          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE=${cfg.passwordFile}")
++          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE:${cfg.passwordFile}")
+           (lib.optionalString (
+             cfg.databasePasswordFile != null
+-          ) "PHOTOPRISM_DATABASE_PASSWORD=${cfg.databasePasswordFile}")
++          ) "PHOTOPRISM_DATABASE_PASSWORD:${cfg.databasePasswordFile}")
+         ];
+ 
+         LockPersonality = true;
