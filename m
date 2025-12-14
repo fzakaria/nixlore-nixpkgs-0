@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] vencord: 1.13.6 -> 1.13.8
+Subject: Re: [PATCH 0/1] [Backport release-25.11] komikku: 1.96.0 -> 1.97.0
 Date: Sun, 14 Dec 2025 13:18:06 +0000
-Message-ID: <470678.c3650995174@nixpkgs.nixlore.dev>
-In-Reply-To: <470678@nixpkgs.nixlore.dev>
-References: <470678@nixpkgs.nixlore.dev>
+Message-ID: <470713.c3650995228@nixpkgs.nixlore.dev>
+In-Reply-To: <470713@nixpkgs.nixlore.dev>
+References: <470713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470678#issuecomment-3650995174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470713#issuecomment-3650995228
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: Gliczy is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
