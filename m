@@ -1,40 +1,39 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mdbook-cmdrun: use nodejs, not nodePackages.nodejs
-Date: Sun, 14 Dec 2025 22:34:20 +0000
-Message-ID: <470862.patch.8cc1e7887be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mealie: use nodejs, not nodePackages.nodejs
+Date: Sun, 14 Dec 2025 22:34:21 +0000
+Message-ID: <470862.patch.94c6a8236ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <470862@nixpkgs.nixlore.dev>
 References: <470862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470862/commits/8cc1e7887be75f69defe342869f4f28e9e32493a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470862/commits/94c6a8236ca536d236b1947f0e187acf56330439
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/md/mdbook-cmdrun/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/mealie/mealie-frontend.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdbook-cmdrun/package.nix b/pkgs/by-name/md/mdbook-cmdrun/package.nix
-index a82528518412..125056be57e0 100644
---- a/pkgs/by-name/md/mdbook-cmdrun/package.nix
-+++ b/pkgs/by-name/md/mdbook-cmdrun/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   mdbook,
--  nodePackages,
+diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
+index 5db17c2706ba..4b67cb496852 100644
+--- a/pkgs/by-name/me/mealie/mealie-frontend.nix
++++ b/pkgs/by-name/me/mealie/mealie-frontend.nix
+@@ -4,15 +4,12 @@ src: version:
+   fetchFromGitHub,
+   fetchYarnDeps,
+   dart-sass,
+-  nodePackages_latest,
 +  nodejs,
-   python3,
-   util-linux,
-   rustPlatform,
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage {
- 
-   nativeCheckInputs = [
-     mdbook # used by tests/book.rs
--    nodePackages.nodejs # used by tests/regression/inline_call/input.md
-+    nodejs # used by tests/regression/inline_call/input.md
-     python3 # used by tests/regression/py_*
-     util-linux # used by tests/regression/shell/input.md
-   ];
+   fixup-yarn-lock,
+   stdenv,
+   yarn,
+   writableTmpDirAsHomeHook,
+ }:
+-let
+-  nodejs = nodePackages_latest.nodejs;
+-in
+ stdenv.mkDerivation {
+   name = "mealie-frontend";
+   inherit version;
