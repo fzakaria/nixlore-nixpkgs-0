@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flirt: 0.4 -> 0.4.1
-Date: Sun, 14 Dec 2025 17:30:22 +0000
-Message-ID: <470658.merged.1765733422@nixpkgs.nixlore.dev>
-In-Reply-To: <470658@nixpkgs.nixlore.dev>
-References: <470658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jjui: 0.9.7 -> 0.9.8
+Date: Sun, 14 Dec 2025 17:30:42 +0000
+Message-ID: <470792.r3575675877@nixpkgs.nixlore.dev>
+In-Reply-To: <470792@nixpkgs.nixlore.dev>
+References: <470792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470658
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470792#pullrequestreview-3575675877
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da93c8de6ebdf9aa2bd2a6f4e32a231106a4ed34.
+Approved.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
