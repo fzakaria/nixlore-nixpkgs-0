@@ -1,57 +1,44 @@
-From: "jhrcek" <jhrcek@users.noreply.github.com>
+From: =?utf-8?q?Jan_Hr=C4=8Dek?= <honza.hrk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.elm-street: fix build, unmark broken
-Date: Mon, 15 Dec 2025 08:02:34 +0000
-Message-ID: <470951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.elm-street: fix build, unmark broken
+Date: Mon, 15 Dec 2025 08:02:35 +0000
+Message-ID: <470951.patch.c9e03a8f7076@nixpkgs.nixlore.dev>
+In-Reply-To: <470951@nixpkgs.nixlore.dev>
+References: <470951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470951/commits/c9e03a8f707662daecb79917a997f9da823910a8
 X-GitHub-Login: jhrcek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Released new version of elm-street to hackage with version bumps to make it build with ghc 9.10 and 9.12
-
-I'm new to this process, so let me read all the readmes before I mark this as ready for reveiw :smile_cat:
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470951
-base-commit: 6cfb065e3fe7a15f6818bbb3e5ba81cd529279ca
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index f789a2e6926f..8908b5b20609 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1620,7 +1620,6 @@ broken-packages:
+   - elm-reactor # Elm is no longer actively maintained on Hackage: https://github.com/NixOS/nixpkgs/pull/9233.
+   - elm-repl # Elm is no longer actively maintained on Hackage: https://github.com/NixOS/nixpkgs/pull/9233.
+   - elm-server # Elm is no longer actively maintained on Hackage: https://github.com/NixOS/nixpkgs/pull/9233.
+-  - elm-street # failure in job https://hydra.nixos.org/build/307610478 at 2025-09-19
+   - elm-websocket # failure in job https://hydra.nixos.org/build/233192201 at 2023-09-02
+   - elm-yesod # Elm is no longer actively maintained on Hackage: https://github.com/NixOS/nixpkgs/pull/9233.
+   - elminator # failure in job https://hydra.nixos.org/build/252729949 at 2024-03-16
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 3bf5e6969d6e..38a84ee59a03 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -214589,8 +214589,6 @@ self: {
+       doHaddock = false;
+       description = "Crossing the road between Haskell and Elm";
+       license = lib.licensesSpdx."MPL-2.0";
+-      hydraPlatforms = lib.platforms.none;
+-      broken = true;
+     }
+   ) { };
+ 
