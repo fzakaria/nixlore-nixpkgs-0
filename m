@@ -1,42 +1,64 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] python3Packages.ossapi: update src.owner
-Date: Mon, 15 Dec 2025 23:15:28 +0000
-Message-ID: <471180.patch.3eab1f8ecfe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] python3Packages.pandas-ta: use fetchurl, mark unfree
+Date: Mon, 15 Dec 2025 23:15:29 +0000
+Message-ID: <471180.patch.cbd852d6d86e@nixpkgs.nixlore.dev>
 In-Reply-To: <471180@nixpkgs.nixlore.dev>
 References: <471180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/3eab1f8ecfe481dfad9717b74dac92a9f5cc75bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/cbd852d6d86e3bfded37ac8467173e862b2f2c13
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ossapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pandas-ta/default.nix        | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ossapi/default.nix b/pkgs/development/python-modules/ossapi/default.nix
-index 0869a8af0601..15d0053d42d9 100644
---- a/pkgs/development/python-modules/ossapi/default.nix
-+++ b/pkgs/development/python-modules/ossapi/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pandas-ta/default.nix b/pkgs/development/python-modules/pandas-ta/default.nix
+index 1a047254dc49..654957d1431e 100644
+--- a/pkgs/development/python-modules/pandas-ta/default.nix
++++ b/pkgs/development/python-modules/pandas-ta/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchurl,
+   nix-update-script,
+   numpy,
+   pandas,
+@@ -14,16 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pandas-ta";
+-  version = "0.3.14";
++  version = "0.3.14b";
    pyproject = true;
  
-   src = fetchFromGitHub {
--    owner = "tybug";
-+    owner = "Liam-DeVoe";
-     repo = "ossapi";
-     tag = "v${version}";
-     hash = "sha256-sLzw/0RsA0PGxxQeVz4TGIpTMMlrZ0i4ZGolrz5S16E=";
-@@ -44,8 +44,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchFromGitHub {
+-    owner = "twopirllc";
+-    repo = "pandas-ta";
+-    tag = version;
+-    hash = "sha256-1s4/u0oN596VIJD94Tb0am3P+WGosRv9ihD+OIMdIBE=";
++  src = fetchurl {
++    url = "https://www.pandas-ta.dev/assets/zip/pandas_ta-${version}.tar.gz";
++    hash = "sha256-D6Na7IMdKBXqMLhxaIqNIKdrKIp74tJswAw1zYwJqZM=";
+   };
+ 
+   postPatch = ''
+@@ -51,9 +49,8 @@ buildPythonPackage rec {
  
    meta = {
-     description = "Python wrapper for the osu! API";
--    homepage = "https://github.com/tybug/ossapi";
--    changelog = "https://github.com/tybug/ossapi/releases/tag/${src.tag}";
-+    homepage = "https://github.com/Liam-DeVoe/ossapi";
-+    changelog = "https://github.com/Liam-DeVoe/ossapi/releases/tag/${src.tag}";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ wulpine ];
+     description = "Technical Analysis Indicators";
+-    homepage = "https://github.com/twopirllc/pandas-ta";
+-    changelog = "https://github.com/twopirllc/pandas-ta/blob/${version}";
+-    license = lib.licenses.mit;
++    homepage = "https://www.pandas-ta.dev/";
++    license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [ derdennisop ];
    };
+ }
