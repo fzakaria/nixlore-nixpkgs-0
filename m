@@ -1,49 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] saber: 0.26.10 -> 1.29.1
-Date: Sun, 14 Dec 2025 19:09:45 +0000
-Message-ID: <462125.c3651841235@nixpkgs.nixlore.dev>
-In-Reply-To: <462125@nixpkgs.nixlore.dev>
-References: <462125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/programs/xscreensaver: init
+Date: Mon, 15 Dec 2025 01:14:52 +0000
+Message-ID: <462242.c3652517611@nixpkgs.nixlore.dev>
+In-Reply-To: <462242@nixpkgs.nixlore.dev>
+References: <462242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462125#issuecomment-3651841235
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462242#issuecomment-3652517611
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tested using this PR as a flake input on my random raspberry pi in 3d printed case project with `programs.xscreensaver.sonar.enable = true`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`sonar` is on the path and the other utils are not in the `environment.systemPackages` as expected. Any other xscreensaver applications that require suid root or other system setup can now be implemented as nixos modules in this structure of `programs.xscreensaver.<name>.enable`
 
-Command: `nixpkgs-review pr 462125`
-Commit: [`19741cfd60815167c0e387def06d61d4050212de`](https://github.com/NixOS/nixpkgs/commit/19741cfd60815167c0e387def06d61d4050212de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19741cfd60815167c0e387def06d61d4050212de..pull/462125/head))
-Merge: [`41780db69f327e381572e73606153a43db93ee79`](https://github.com/NixOS/nixpkgs/commit/41780db69f327e381572e73606153a43db93ee79)
-
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/20212699556
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- saber
-- saber.debug
-- saber.pubcache
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- saber
-- saber.debug
-- saber.pubcache
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+https://github.com/user-attachments/assets/cff7a68a-d85f-4d10-8766-8b055442c5cf
