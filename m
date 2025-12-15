@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinygo: 0.39.0 -> 0.40.1
-Date: Mon, 15 Dec 2025 19:13:34 +0000
-Message-ID: <471107.patch.a6cef283555a@nixpkgs.nixlore.dev>
-In-Reply-To: <471107@nixpkgs.nixlore.dev>
-References: <471107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] teams/forgejo: init
+Date: Mon, 15 Dec 2025 19:14:29 +0000
+Message-ID: <471108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471107/commits/a6cef283555a4cb27979d4094508c6f9d677f93c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinygo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #458892.
 
-diff --git a/pkgs/by-name/ti/tinygo/package.nix b/pkgs/by-name/ti/tinygo/package.nix
-index f927e2da6c99..134fd6017fe6 100644
---- a/pkgs/by-name/ti/tinygo/package.nix
-+++ b/pkgs/by-name/ti/tinygo/package.nix
-@@ -36,13 +36,13 @@ in
- 
- buildGoModule rec {
-   pname = "tinygo";
--  version = "0.39.0";
-+  version = "0.40.1";
- 
-   src = fetchFromGitHub {
-     owner = "tinygo-org";
-     repo = "tinygo";
-     tag = "v${version}";
--    hash = "sha256-uooBZl4u9EHfs1DTI/dQ9Uz1uVOmRcIClEMB7D1q8Lk=";
-+    hash = "sha256-+dLdQdq47M+HKjiMQI1/NJZqiRFuR8rnv/osCbFTpQE=";
-     fetchSubmodules = true;
-     # The public hydra server on `hydra.nixos.org` is configured with
-     # `max_output_size` of 3GB. The purpose of this `postFetch` step
-@@ -53,7 +53,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-Vae7IFACioxH4E61GX/X7G19/ITbajp96VNUhliV8ls=";
-+  vendorHash = "sha256-+962anRjsh1N0QHgEQIL8Dqwwsbps+LLEDpqCFBHksM=";
- 
-   patches = [
-     ./0001-GNUmakefile.patch
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471108
+base-commit: a9a24caf9bc3a971b3dd1cd65eb3c8d7be7b2169
