@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iconic: 2025.3.2 -> 2025.9.1
-Date: Mon, 15 Dec 2025 16:00:40 +0000
-Message-ID: <461012.merged.1765814440@nixpkgs.nixlore.dev>
-In-Reply-To: <461012@nixpkgs.nixlore.dev>
-References: <461012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blocky: 0.27.0 -> 0.28.2
+Date: Mon, 15 Dec 2025 19:08:41 +0000
+Message-ID: <460912.r3579715677@nixpkgs.nixlore.dev>
+In-Reply-To: <460912@nixpkgs.nixlore.dev>
+References: <460912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461012
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460912#pullrequestreview-3579715677
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 491ec4ac6a00085656e673ad3114d7c878743b99.
+Approved.
+
+Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
