@@ -1,57 +1,33 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "Artem Leshchev" <matshch@avride.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.xarray: 2025.10.1 -> 2025.12.0
-Date: Mon, 15 Dec 2025 17:13:39 +0000
-Message-ID: <471078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xarray: fix src hash
+Date: Mon, 15 Dec 2025 17:13:40 +0000
+Message-ID: <471078.patch.9db703830331@nixpkgs.nixlore.dev>
+In-Reply-To: <471078@nixpkgs.nixlore.dev>
+References: <471078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471078/commits/9db703830331c6b71dd5cde909180abcb8285996
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like GitHub has updated the archive of 2025.10.1, and the old one is not on cache.nixos.org, so users cannot get it.
-
-While we are here, we've decided to update it to 2025.12.0.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It looks like GitHub has updated the archive, and the old one is not on
+cache.nixos.org, so users cannot get it.
 ---
+ pkgs/development/python-modules/xarray/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471078
-base-commit: 5512819c757cd872d4c47c6acb02e49bd75aa983
+diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+index c437b89e54b0..3eb8f37d3bca 100644
+--- a/pkgs/development/python-modules/xarray/default.nix
++++ b/pkgs/development/python-modules/xarray/default.nix
+@@ -47,7 +47,7 @@ buildPythonPackage rec {
+     owner = "pydata";
+     repo = "xarray";
+     tag = "v${version}";
+-    hash = "sha256-Yk1nZkCsb54Rynlr4x1BEjT4ldZXUA96w31MzULB+Yo=";
++    hash = "sha256-s69BMjglj8mSW4N1QlT6go4o7MEjk6Xs9s6wAc8hCBA=";
+   };
+ 
+   postPatch = ''
