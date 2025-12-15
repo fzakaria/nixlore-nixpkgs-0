@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bettercap: 2.41.4 -> 2.41.5
-Date: Mon, 15 Dec 2025 17:12:30 +0000
-Message-ID: <471055.merged.1765818750@nixpkgs.nixlore.dev>
-In-Reply-To: <471055@nixpkgs.nixlore.dev>
-References: <471055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xclim: init at 0.59.1
+Date: Mon, 15 Dec 2025 17:29:54 +0000
+Message-ID: <470973.r3579377486@nixpkgs.nixlore.dev>
+In-Reply-To: <470973@nixpkgs.nixlore.dev>
+References: <470973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471055
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470973#pullrequestreview-3579377486
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6b3df4613b75bb3a70b3969f791b91b82467ca6.
+Approved.
+
+Thanks, LGTM!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
