@@ -1,57 +1,31 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/woodpecker: use lib.getExe for server service
-Date: Mon, 15 Dec 2025 15:07:31 +0000
-Message-ID: <471052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/woodpecker: use lib.getExe for server service
+Date: Mon, 15 Dec 2025 15:07:32 +0000
+Message-ID: <471052.patch.410799870669@nixpkgs.nixlore.dev>
+In-Reply-To: <471052@nixpkgs.nixlore.dev>
+References: <471052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471052/commits/41079987066951f7e7bfc497bf90e0ae5608069d
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-simple refactor to make it easier for overwrite package
-
-the agent service already uses it
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/continuous-integration/woodpecker/server.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471052
-base-commit: 88b3c158c151e06b34b978b59eb8196df370ef83
+diff --git a/nixos/modules/services/continuous-integration/woodpecker/server.nix b/nixos/modules/services/continuous-integration/woodpecker/server.nix
+index 5825868e9fe1..3ab4d9070585 100644
+--- a/nixos/modules/services/continuous-integration/woodpecker/server.nix
++++ b/nixos/modules/services/continuous-integration/woodpecker/server.nix
+@@ -61,7 +61,7 @@ in
+           UMask = "0007";
+           ConfigurationDirectory = "woodpecker-server";
+           EnvironmentFile = cfg.environmentFile;
+-          ExecStart = "${cfg.package}/bin/woodpecker-server";
++          ExecStart = lib.getExe cfg.package;
+           Restart = "on-failure";
+           RestartSec = 15;
+           CapabilityBoundingSet = "";
