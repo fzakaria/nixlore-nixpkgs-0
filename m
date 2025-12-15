@@ -1,25 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dthelegend" <dthelegend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
-Date: Mon, 15 Dec 2025 00:21:13 +0000
-Message-ID: <470797.rc2617628031@nixpkgs.nixlore.dev>
-In-Reply-To: <470797.patch.e96fca22db96@nixpkgs.nixlore.dev>
-References: <470797@nixpkgs.nixlore.dev> <470797.patch.e96fca22db96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira: correct references from 'bboxtype' to 'carrois'
+Date: Mon, 15 Dec 2025 00:22:54 +0000
+Message-ID: <470694.rc2617629353@nixpkgs.nixlore.dev>
+In-Reply-To: <470694.rc2617574407@nixpkgs.nixlore.dev>
+References: <470694@nixpkgs.nixlore.dev> <470694.rc2617574407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#discussion_r2617628031
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470694#discussion_r2617629353
+X-GitHub-Login: dthelegend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
-> @@ -38,9 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
->    pname = "speech-dispatcher";
->    version = "0.12.1";
+> diff --git a/pkgs/by-name/fi/fira-go/package.nix b/pkgs/by-name/fi/fira-go/package.nix
+> @@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation {
+>    '';
 >  
-> -  src = fetchurl {
-> -    url = "https://github.com/brailcom/speechd/releases/download/${finalAttrs.version}/speech-dispatcher-${finalAttrs.version}.tar.gz";
-> -    sha256 = "sha256-sUpSONKH0tzOTdQrvWbKZfoijn5oNwgmf3s0A297pLQ=";
-> +  src = fetchFromGitHub {
+>    meta = {
+> -    homepage = "https://bboxtype.com/typefaces/FiraGO";
+> +    homepage = "https://carrois.com/typefaces/FiraGO";
 
-This is already built from source. Generally, I prefer using the official upstream distribution method since that is likely the most tested.
+Fixed this link. I also took the liberty to change fira-go's source to the carrois.com link.
