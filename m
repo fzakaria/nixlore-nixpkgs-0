@@ -1,17 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: 2.5.3 -> 2.5.4
-Date: Mon, 15 Dec 2025 15:42:57 +0000
-Message-ID: <470900.r3578898834@nixpkgs.nixlore.dev>
-In-Reply-To: <470900@nixpkgs.nixlore.dev>
-References: <470900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dbusmock: backport networkmanager 1.54.2 fix
+Date: Mon, 15 Dec 2025 15:45:56 +0000
+Message-ID: <471047.c3656344245@nixpkgs.nixlore.dev>
+In-Reply-To: <471047@nixpkgs.nixlore.dev>
+References: <471047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470900#pullrequestreview-3578898834
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471047#issuecomment-3656344245
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: benley <benley@users.noreply.github.com>
+I'm not aware of any such restriction at least.
