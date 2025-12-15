@@ -1,50 +1,59 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: replace `systemdMinimal` with `systemd`
-Date: Mon, 15 Dec 2025 17:54:17 +0000
-Message-ID: <471084.patch.317a105e1422@nixpkgs.nixlore.dev>
-In-Reply-To: <471084@nixpkgs.nixlore.dev>
-References: <471084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.awkward: 2.8.10 -> 2.8.11
+Date: Mon, 15 Dec 2025 17:56:26 +0000
+Message-ID: <471085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471084/commits/317a105e14225fa78648fefe4ba6a832a41f90ed
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471085
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index a8ef71d47183..5090d9dd84ac 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -12,7 +12,8 @@
-   libapparmor,
-   libseccomp,
-   libselinux,
--  systemdMinimal,
-+  # TODO: investigate why changing from `systemd` to `systemdMinimal` breaks `podman logs`
-+  systemd,
-   nixosTests,
-   python3,
-   makeBinaryWrapper,
-@@ -83,7 +84,7 @@ buildGoModule (finalAttrs: {
-     libseccomp
-     libselinux
-     lvm2
--    systemdMinimal
-+    systemd
-   ];
- 
-   env = {
-@@ -135,7 +136,7 @@ buildGoModule (finalAttrs: {
- 
-   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     RPATH=$(patchelf --print-rpath $out/bin/.podman-wrapped)
--    patchelf --set-rpath "${lib.makeLibraryPath [ systemdMinimal ]}":$RPATH $out/bin/.podman-wrapped
-+    patchelf --set-rpath "${lib.makeLibraryPath [ systemd ]}":$RPATH $out/bin/.podman-wrapped
-     substituteInPlace "$out/share/systemd/user/podman-user-wait-network-online.service" \
-       --replace-fail sleep '${coreutils}/bin/sleep' \
-       --replace-fail /bin/sh '${runtimeShell}'
+## Things done
+
+Diff: https://github.com/scikit-hep/awkward/compare/v2.8.10...v2.8.11
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.8.11
+
+cc @veprbl
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471085
+base-commit: 0ebe8d248e3b2d8b993fe437eccd9113e0261d9b
