@@ -1,23 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: showtime
-Date: Mon, 15 Dec 2025 11:54:04 +0000
-Message-ID: <469081.c3655220417@nixpkgs.nixlore.dev>
-In-Reply-To: <469081@nixpkgs.nixlore.dev>
-References: <469081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.12.0 -> 2.0.0, build with Qt6, clean up
+Date: Mon, 15 Dec 2025 12:23:53 +0000
+Message-ID: <469223.c3655337729@nixpkgs.nixlore.dev>
+In-Reply-To: <469223@nixpkgs.nixlore.dev>
+References: <469223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469081#issuecomment-3655220417
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469223#issuecomment-3655337729
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> learn how other projects do it
+> We might need https://github.com/NixOS/nixpkgs/pull/465340/files#diff-a5bf3c637391ac6e929275db8cb9d34ac2a32b4c7ed3d3cc9650848d22f241d0 for darwin. Not sure if it's still relevant, ping @mio-19
+> 
+> Edit: it seems so, see [#470865 (comment)](https://github.com/NixOS/nixpkgs/issues/470865#issuecomment-3652530378)
 
-This is not perfect but provides some candidates:
-
-    cat <(grep buildPythonApplication pkgs/by-name/*/*/* 2>/dev/null) <(grep meson pkgs/by-name/*/*/* 2>/dev/null) | cut -d : -f 1 | sort | uniq -c | grep 4
-
-interestingly just like the upstream flatpak, addwater, adwsteamgtk, alpaca and appeditor also all doesn't ship pyc files - so perhaps this is 'normal'? It's interesting that it's different from Debian, though.
-
-I would be OK with 'fixing' this by removing the stray `lib/python3.13/site-packages/showtime/__pycache__/__init__.cpython-313.pyc` created by `pythonImportsCheck`, though it does feel like a bit of a hack.
+see https://github.com/NixOS/nixpkgs/issues/470865#issuecomment-3655284915
+only need to change postInstall.
+I don't have a jellyfin server to test further. At least the interface asking for server address is working
