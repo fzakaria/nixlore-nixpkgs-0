@@ -1,27 +1,15 @@
-From: "prauscher" <prauscher@users.noreply.github.com>
+From: "TudbuT" <TudbuT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl_wmbus: init at 1.1.0
-Date: Mon, 15 Dec 2025 19:33:44 +0000
-Message-ID: <470684.rc2620591013@nixpkgs.nixlore.dev>
-In-Reply-To: <470684.rc2618479388@nixpkgs.nixlore.dev>
-References: <470684@nixpkgs.nixlore.dev> <470684.rc2618479388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edname: 1.0.1 -> 1.0.2
+Date: Mon, 15 Dec 2025 19:38:53 +0000
+Message-ID: <470954.c3657294019@nixpkgs.nixlore.dev>
+In-Reply-To: <470954@nixpkgs.nixlore.dev>
+References: <470954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470684#discussion_r2620591013
-X-GitHub-Login: prauscher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470954#issuecomment-3657294019
+X-GitHub-Login: TudbuT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtl_wmbus/package.nix b/pkgs/by-name/rt/rtl_wmbus/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  fetchgit,
-> +  versionCheckHook,
-> +  nix-update-script,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "rtl-wmbus";
-> +  version = "d2be82c";
-
-I prefixed `version` with a `0-`. I'm open for better ideas, right now I do not see any
+will squash when my laptop is fixed
