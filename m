@@ -1,44 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmsman: 4.0.1 -> 4.0.2
-Date: Mon, 15 Dec 2025 01:37:30 +0000
-Message-ID: <470891.patch.4c6943778c23@nixpkgs.nixlore.dev>
-In-Reply-To: <470891@nixpkgs.nixlore.dev>
-References: <470891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.prebuild-install: drop
+Date: Mon, 15 Dec 2025 01:38:45 +0000
+Message-ID: <470892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470891/commits/4c6943778c2374a899602d4e23cb4f20b5c1ac43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470892
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helmsman/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It appears to be unmaintained upstream, and it's definitely unmaintained in Nixpkgs. See [upstream's recommendations for alternatives](https://github.com/prebuild/prebuild-install#note).
 
-diff --git a/pkgs/by-name/he/helmsman/package.nix b/pkgs/by-name/he/helmsman/package.nix
-index 16c02badc7d3..5ebc69b14c4a 100644
---- a/pkgs/by-name/he/helmsman/package.nix
-+++ b/pkgs/by-name/he/helmsman/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "helmsman";
--  version = "4.0.1";
-+  version = "4.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "mkubaczyk";
-     repo = "helmsman";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-As0YjqMdPCgIzYWB1Wf3R11mwj6CglWZdvCRzlHDvkw=";
-+    sha256 = "sha256-URIJLt2LshtNwZ7xA/YAtYovL5FQJIIBs//P3JHSpA4=";
-   };
- 
-   subPackages = [ "cmd/helmsman" ];
- 
--  vendorHash = "sha256-A5wFoOvBbjBv4F5Ul91GF9/l+8QXh9Xmmvhk5qNmems=";
-+  vendorHash = "sha256-ToSZQ5sv7z7O8tyDFmEY+KWzAAvv8MXvacoem5K+0Fg=";
- 
-   doCheck = false;
- 
+Also looks like one of it's dependencies is an older version of `glob` that has a CVE (CVE-2025-59343), though it's unclear to me if prebuild-install is actually vulnerable. There are patches pending upstream that have not been merged: https://github.com/prebuild/prebuild-install/pull/214
+
+Part of https://github.com/NixOS/nixpkgs/issues/229475.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470892
+base-commit: a9ee09b026c301a0b7da8f9f54d6ee1d002eba8e
