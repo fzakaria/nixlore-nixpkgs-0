@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtorrent: add missing @chown in SystemCallFilter
-Date: Mon, 15 Dec 2025 11:23:39 +0000
-Message-ID: <470991.c3655112636@nixpkgs.nixlore.dev>
-In-Reply-To: <470991@nixpkgs.nixlore.dev>
-References: <470991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xclim: init at 0.59.1
+Date: Mon, 15 Dec 2025 11:30:33 +0000
+Message-ID: <470973.c3655139833@nixpkgs.nixlore.dev>
+In-Reply-To: <470973@nixpkgs.nixlore.dev>
+References: <470973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470991#issuecomment-3655112636
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470973#issuecomment-3655139833
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test rtorrent
+Added missing library `pooch`. 
+
+cc @GaetanLepage
