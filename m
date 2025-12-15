@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove remaining `meta = with .*lib;`
-Date: Mon, 15 Dec 2025 08:56:48 +0000
-Message-ID: <470830.c3654500731@nixpkgs.nixlore.dev>
-In-Reply-To: <470830@nixpkgs.nixlore.dev>
-References: <470830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leanify: unstable-2025-05-15 -> 0.4.3-unstable-2025-12-12
+Date: Mon, 15 Dec 2025 08:57:18 +0000
+Message-ID: <470882.c3654502261@nixpkgs.nixlore.dev>
+In-Reply-To: <470882@nixpkgs.nixlore.dev>
+References: <470882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470830#issuecomment-3654500731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470882#issuecomment-3654502261
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-470830-to-release-25.11 origin/release-25.11
-cd .worktree/backport-470830-to-release-25.11
-git switch --create backport-470830-to-release-25.11
-git cherry-pick -x 0ca80f625370827998e47ea541d53175d6fd53a3 a269d900c45327855b031274cb62dae58664e6e9 051d28ff161db33e577183a8e27efdd324f51dfa 375419f94cc8dc5df6f740d2fa00517a3d48f562
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 470882`
+Commit: [`5a28d9293ffc79ef6b0bfa36128506ce6d14c606`](https://github.com/NixOS/nixpkgs/commit/5a28d9293ffc79ef6b0bfa36128506ce6d14c606) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a28d9293ffc79ef6b0bfa36128506ce6d14c606..pull/470882/head))
+Merge: [`43b736d6ad27d0ce4bd89927046a4e051f52a9a4`](https://github.com/NixOS/nixpkgs/commit/43b736d6ad27d0ce4bd89927046a4e051f52a9a4)
+
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/20225930063
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leanify
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leanify
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- leanify
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- leanify
