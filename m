@@ -1,24 +1,75 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ocamlPackages.markdown: init at 0.2.1
-Date: Mon, 15 Dec 2025 11:40:54 +0000
-Message-ID: <471009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.markdown: init at 0.2.1
+Date: Mon, 15 Dec 2025 11:40:55 +0000
+Message-ID: <471009.patch.1fdae6814c08@nixpkgs.nixlore.dev>
+In-Reply-To: <471009@nixpkgs.nixlore.dev>
+References: <471009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471009/commits/1fdae6814c08e29389378f261dafa36b52dfd102
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470167.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7c474ba64f0dd8c148693d0b16e4c4402f5d5046)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471009
-base-commit: 06cb94448884497f8396e577d5cc62a02192d675
+ .../ocaml-modules/markdown/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/markdown/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/markdown/default.nix b/pkgs/development/ocaml-modules/markdown/default.nix
+new file mode 100644
+index 000000000000..728f23a58c8a
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/markdown/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildDunePackage,
++  fetchurl,
++  batteries,
++  tyxml,
++  ounit2,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "markdown";
++  version = "0.2.1";
++
++  src = fetchurl {
++    url = "https://github.com/gildor478/ocaml-markdown/releases/download/v${finalAttrs.version}/markdown-v${finalAttrs.version}.tbz";
++    hash = "sha256-nFdbdK0UIpqwiYGaNIoaj0UwI7/PHCDrxfxHNDYj3l4=";
++  };
++
++  propagatedBuildInputs = [
++    batteries
++    tyxml
++  ];
++
++  doCheck = true;
++
++  checkInputs = [ ounit2 ];
++
++  meta = {
++    homepage = "https://github.com/gildor478/ocaml-markdown";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++    description = "Markdown parser and printer";
++  };
++
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 93523d746c51..e88ff773a6ae 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1136,6 +1136,8 @@ let
+           inherit (pkgs) mariadb;
+         };
+ 
++        markdown = callPackage ../development/ocaml-modules/markdown { };
++
+         markup = callPackage ../development/ocaml-modules/markup { };
+ 
+         mccs = callPackage ../development/ocaml-modules/mccs { };
