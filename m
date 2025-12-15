@@ -1,19 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal16: 3.8.12 -> 3.8.13
-Date: Mon, 15 Dec 2025 05:27:37 +0000
-Message-ID: <470913.r3576428260@nixpkgs.nixlore.dev>
-In-Reply-To: <470913@nixpkgs.nixlore.dev>
-References: <470913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsearch: 0.0.7 -> 0.1.1
+Date: Mon, 15 Dec 2025 05:27:42 +0000
+Message-ID: <470644.c3653191246@nixpkgs.nixlore.dev>
+In-Reply-To: <470644@nixpkgs.nixlore.dev>
+References: <470644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470913#pullrequestreview-3576428260
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470644#issuecomment-3653191246
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Command: `nixpkgs-review pr 470644`
+Commit: `249dabc8795f737590eba70c481d2c2647c8f86b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dsearch
