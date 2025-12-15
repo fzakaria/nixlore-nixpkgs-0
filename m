@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl: 1.34.2 -> 1.34.3
-Date: Mon, 15 Dec 2025 22:02:05 +0000
-Message-ID: <471163.patch.771c08bfa8c7@nixpkgs.nixlore.dev>
-In-Reply-To: <471163@nixpkgs.nixlore.dev>
-References: <471163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 15 Dec 2025 22:02:55 +0000
+Message-ID: <471116.rc2621010982@nixpkgs.nixlore.dev>
+In-Reply-To: <471116.patch.b76f8b44bced@nixpkgs.nixlore.dev>
+References: <471116@nixpkgs.nixlore.dev> <471116.patch.b76f8b44bced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471163/commits/771c08bfa8c7da5ab251a1d0d56fb01948f45473
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471116#discussion_r2621010982
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9258e24d7ba027b203cea8c5fe4245ff756d7b9)
----
- pkgs/by-name/ku/kubernetes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+> @@ -60,6 +61,7 @@
+>        "happysalada": 5317234
+>      },
+>      "members": {
+> +      "Br1ght0ne": 12615679,
 
-diff --git a/pkgs/by-name/ku/kubernetes/package.nix b/pkgs/by-name/ku/kubernetes/package.nix
-index 8c00ff153b18..74453c2ab3b4 100644
---- a/pkgs/by-name/ku/kubernetes/package.nix
-+++ b/pkgs/by-name/ku/kubernetes/package.nix
-@@ -23,13 +23,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubernetes";
--  version = "1.34.2";
-+  version = "1.34.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3rQyoGt9zTeF8+PIhA5p+hHY1V5O8CawvKWscf/r9RM=";
-+    hash = "sha256-1X2kxUi7jNnyTNo+ZGZmhU5DHVl98eYOrJ4qpjzqqjE=";
-   };
- 
-   vendorHash = null;
+
+
+@Br1ght0ne Please add yourself to [maintainer-list.nix](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix), otherwise we can't sync `lib.teams` with the GitHub teams:
+
+```
+       error: lib.teams: No maintainer entry for GitHub user @Br1ght0ne who's part of the @NixOS/beam team
+```
