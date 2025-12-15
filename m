@@ -1,25 +1,39 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.krohnkite: moved to codeberg.org
-Date: Mon, 15 Dec 2025 14:24:50 +0000
-Message-ID: <471015.c3655918504@nixpkgs.nixlore.dev>
-In-Reply-To: <471015@nixpkgs.nixlore.dev>
-References: <471015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exfatprogs: 1.3.0 -> 1.3.1
+Date: Mon, 15 Dec 2025 14:27:43 +0000
+Message-ID: <470941.c3655935638@nixpkgs.nixlore.dev>
+In-Reply-To: <470941@nixpkgs.nixlore.dev>
+References: <470941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471015#issuecomment-3655918504
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470941#issuecomment-3655935638
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > you should really be testing locally before opening a PR
-> 
-> I tested it locally and it compiled. But sorry, I didn't actually run the program. I am new to it 😅 I saw that the developer of Polonium moved to Krohnkite. I wanted to test Krohnkite but saw that the project had moved to codeberg.org, so I updated nixpkgs using AI. The AI advised me to move from kpackage to kdePackages, since we are using KDE Plasma 6. I compiled it successfully. After submitting the PR, I am figuring out how Krohnkite works 😄 But I have reverted the other changes.
+## `nixpkgs-review` result
 
-Strange that it compiled on your machine to be honest, I can only assume it managed to pick up your local kwin install somehow. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I would strongly advise against using AI for something like this when you don't fully understand what it's doing. It was right to say that the correct thing to do is specify `kdePackages.kpackage` to avoid relying on an alias, but it also told you (I assume) to remove a key dependency of the package. A good rule of thumb that I use is, can I explain and justify this change myself without relying on the AI's own explanation? If not, then try to understand before submitting it and hoping for the best.
+Command: `nixpkgs-review pr 470941`
+Commit: `4459bd9844976447f4dbc23a1ce581ea44f084cd`
 
-Thanks for the changes regardless :)
+---
+### `x86_64-linux`
 
-In any case, it looks like the build is just failing because of `python313-dbusmock`, building locally seems fine. Opened an issue for that here #471037. Not sure of the correct steps now but one of the committers will.
+  :white_check_mark: 13 packages built:
+
+- calamares
+- calamares-nixos
+- calamares.debug
+- exfatprogs
+- kdePackages.kpmcore
+- kdePackages.kpmcore.debug
+- kdePackages.kpmcore.dev
+- kdePackages.kpmcore.devtools
+- kdePackages.partitionmanager
+- kdePackages.partitionmanager.debug
+- kdePackages.partitionmanager.dev
+- kdePackages.partitionmanager.devtools
+- tparted
