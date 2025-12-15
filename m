@@ -1,27 +1,27 @@
-From: "hummeltech" <hummeltech@users.noreply.github.com>
+From: "hrrs01" <hrrs01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.7.2 -> 0.8.1
-Date: Mon, 15 Dec 2025 18:32:37 +0000
-Message-ID: <470531.rc2620432746@nixpkgs.nixlore.dev>
-In-Reply-To: <470531.rc2617435080@nixpkgs.nixlore.dev>
-References: <470531@nixpkgs.nixlore.dev> <470531.rc2617435080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urdf-viz: init at 0.46.1
+Date: Mon, 15 Dec 2025 18:38:45 +0000
+Message-ID: <470290.rc2620447086@nixpkgs.nixlore.dev>
+In-Reply-To: <470290.rc2617402689@nixpkgs.nixlore.dev>
+References: <470290@nixpkgs.nixlore.dev> <470290.rc2617402689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470531#discussion_r2620432746
-X-GitHub-Login: hummeltech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470290#discussion_r2620447086
+X-GitHub-Login: hrrs01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-> @@ -48,6 +50,7 @@ stdenv.mkDerivation rec {
->      iniparser
->      libmemcached
->      mapnik
-> +    ps
+> diff --git a/pkgs/by-name/ur/urdf-viz/package.nix b/pkgs/by-name/ur/urdf-viz/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    {
+> +      lockFileContents = fixupLockFile ./Cargo.lock;
+> +    };
+> +
+> +  # Add all buildtime dependencies
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +  ];
 
-Yes, this is `required` for running the test suite:
-https://github.com/openstreetmap/mod_tile/blob/master/tests/CMakeLists.txt#L33
-
-There are also two `optional` binaries used during test runs (if present):
-- `memcached`
-- `jq`
+Thanks for the snippet, this is new to me, so I will bring it in as shown here. I am unable to verify this on a system running darwin however, so I guess the next nixpkgs-review will be the first test..
