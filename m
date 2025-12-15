@@ -1,53 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kirigami: backport patch recommended by upstream
-Date: Mon, 15 Dec 2025 16:34:18 +0000
-Message-ID: <471072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kirigami: backport patch recommended by upstream
+Date: Mon, 15 Dec 2025 16:34:19 +0000
+Message-ID: <471072.patch.3ef8c4d143fa@nixpkgs.nixlore.dev>
+In-Reply-To: <471072@nixpkgs.nixlore.dev>
+References: <471072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471072/commits/3ef8c4d143fa2b36453a7cc7f95bc0c1e764cc90
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/kde/frameworks/kirigami/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471072
-base-commit: d410af7881ae7cbda4499d12f582916349ae6c39
+diff --git a/pkgs/kde/frameworks/kirigami/default.nix b/pkgs/kde/frameworks/kirigami/default.nix
+index 8344d03c1dbb..39b7f8dca2db 100644
+--- a/pkgs/kde/frameworks/kirigami/default.nix
++++ b/pkgs/kde/frameworks/kirigami/default.nix
+@@ -6,6 +6,7 @@
+   qtdeclarative,
+   qt5compat,
+   qqc2-desktop-style,
++  fetchpatch,
+ }:
+ # Kirigami has a runtime dependency on qqc2-desktop-style,
+ # which has a build time dependency on Kirigami.
+@@ -19,6 +20,13 @@ let
+ 
+     patches = [
+       ./rb-templates.patch
++
++      # Fix rendering issues in some applications
++      # FIXME: remove in next update
++      (fetchpatch {
++        url = "https://invent.kde.org/frameworks/kirigami/-/commit/19127672cd812d177192cf84da4107f9abed2934.diff";
++        hash = "sha256-dh1OwMTksbVTEsEDw4vfBarR3fyBaulQa8SSHsddht0=";
++      })
+     ];
+ 
+     extraNativeBuildInputs = [
