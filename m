@@ -1,27 +1,20 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xclim: init at 0.59.1
-Date: Mon, 15 Dec 2025 10:39:45 +0000
-Message-ID: <470973.rc2618878043@nixpkgs.nixlore.dev>
-In-Reply-To: <470973.rc2618814808@nixpkgs.nixlore.dev>
-References: <470973@nixpkgs.nixlore.dev> <470973.rc2618814808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: fix handling of fallback URLs
+Date: Mon, 15 Dec 2025 10:44:23 +0000
+Message-ID: <470643.rc2618893091@nixpkgs.nixlore.dev>
+In-Reply-To: <470643.rc2617401278@nixpkgs.nixlore.dev>
+References: <470643@nixpkgs.nixlore.dev> <470643.rc2617401278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470973#discussion_r2618878043
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643#discussion_r2618893091
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xclim/default.nix b/pkgs/development/python-modules/xclim/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "xclim"
-> +    "xclim.ensembles"
-> +    "xclim.indices"
-> +  ];
-> +
-> +  meta = {
-> +    description = "An operational Python library supporting climate services, based on xarray";
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
 
-Thanks, I have update it.
+My main concern is how would users access `urls` in `postFetch`. This fix allows accessing it as `"$urls"`, which is compatible with pre-structured-attrs behavior, but
+- People and tools would expect `urls` be passed as a Bash array when `[[ -n "${__structuredAttes-}" ]]`.
+- `declare -p urls` will show it's a Bash array, but it cnnot be accessed as such.
+- If users try to access `urls` in `netrcPhase`, they need to Access it as a Bash array.
