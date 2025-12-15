@@ -1,16 +1,15 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] prmers: init at 4.15.35-alpha
-Date: Mon, 15 Dec 2025 22:44:28 +0000
-Message-ID: <470814.c3657916709@nixpkgs.nixlore.dev>
-In-Reply-To: <470814@nixpkgs.nixlore.dev>
-References: <470814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxemoji: 0.3.1 -> 0.3.2
+Date: Mon, 15 Dec 2025 22:47:58 +0000
+Message-ID: <471012.merged.1765838878@nixpkgs.nixlore.dev>
+In-Reply-To: <471012@nixpkgs.nixlore.dev>
+References: <471012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470814#issuecomment-3657916709
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471012
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3042d43db61a2d60ec5f4d83b3e23d69145c4cfb.
