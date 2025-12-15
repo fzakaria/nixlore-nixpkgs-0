@@ -1,117 +1,47 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.loky: init at 3.5.6
-Date: Mon, 15 Dec 2025 21:18:45 +0000
-Message-ID: <471154.patch.6f23d8e48fd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.vector: remove unused and broken dask-awkward test dependency
+Date: Mon, 15 Dec 2025 21:18:46 +0000
+Message-ID: <471154.patch.647a37f5f059@nixpkgs.nixlore.dev>
 In-Reply-To: <471154@nixpkgs.nixlore.dev>
 References: <471154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471154/commits/6f23d8e48fd118c3ed9c0a8c21e928b8d1ddbf71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471154/commits/647a37f5f0596f31b0c04480607dae4f5ce9436d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/loky/default.nix           | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/loky/default.nix
+ pkgs/development/python-modules/vector/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/loky/default.nix b/pkgs/development/python-modules/loky/default.nix
-new file mode 100644
-index 000000000000..896a33055df3
---- /dev/null
-+++ b/pkgs/development/python-modules/loky/default.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  procps,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  cloudpickle,
-+
-+  # tests
-+  packaging,
-+  psutil,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "loky";
-+  version = "3.6.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "joblib";
-+    repo = "loky";
-+    tag = finalAttrs.version;
-+    hash = "sha256-z5LVm+lRPbLn3m7vyAJqAEu90rERFpF108KSCEZ4d3k=";
-+  };
-+
-+  postPatch =
-+    # `pgrep` is only packaged for Linux: on darwin, `procps` is the `unixtools` stub which merely
-+    # provides `ps`, `sysctl`, `top` and `watch`.
-+    # There, leave the lookup to PATH so that the system `/usr/bin/pgrep` is used.
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      substituteInPlace loky/backend/utils.py \
-+        --replace-fail \
-+          '"pgrep"' \
-+          '"${lib.getExe' procps "pgrep"}"'
-+    '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    cloudpickle
-+  ];
-+
-+  pythonImportsCheck = [ "loky" ];
-+
-+  nativeCheckInputs = [
-+    packaging
-+    psutil
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # FileNotFoundError: [Errno 2] No such file or directory: ''
-+    "test_resource_tracker"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Exercises the `pgrep` fallback, which is unavailable in the darwin sandbox
-+    "test_kill_process_tree"
-+    # PermissionError: [Errno 13] Permission denied: '/tmp/foobar'
-+    "test_sync_object_handling"
-+  ];
-+
-+  meta = {
-+    description = "Robust and reusable Executor for joblib";
-+    homepage = "https://github.com/joblib/loky";
-+    changelog = "https://github.com/joblib/loky/blob/${finalAttrs.src.tag}/CHANGES.md";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f09f35370450..e7717aa096d5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10264,6 +10264,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/vector/default.nix b/pkgs/development/python-modules/vector/default.nix
+index 0f40dea6fa58..f051f65393ff 100644
+--- a/pkgs/development/python-modules/vector/default.nix
++++ b/pkgs/development/python-modules/vector/default.nix
+@@ -14,7 +14,6 @@
  
-   lojack-api = callPackage ../development/python-modules/lojack-api { };
+   # tests
+   awkward,
+-  dask-awkward,
+   notebook,
+   numba,
+   papermill,
+@@ -32,7 +31,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "scikit-hep";
+     repo = "vector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qQesB6xYzAHMEmscdzoBLJqj36NLd5K1EaPLJlkSFOU=";
++    hash = "sha256-hHoJ8GFauswG5XCsQ4+pDbVPJvzuSz6eGx8ykUUegWk=";
+   };
  
-+  loky = callPackage ../development/python-modules/loky { };
-+
-   lomond = callPackage ../development/python-modules/lomond { };
+   build-system = [
+@@ -47,7 +46,6 @@ buildPythonPackage (finalAttrs: {
  
-   london-tube-status = callPackage ../development/python-modules/london-tube-status { };
+   nativeCheckInputs = [
+     awkward
+-    dask-awkward
+     notebook
+     numba
+     papermill
