@@ -1,57 +1,120 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nicom50" <Nicom50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dart-sass: 1.95.0 -> 1.96.0
-Date: Mon, 15 Dec 2025 16:24:49 +0000
-Message-ID: <471070.patch.95ac9c0d841a@nixpkgs.nixlore.dev>
-In-Reply-To: <471070@nixpkgs.nixlore.dev>
-References: <471070@nixpkgs.nixlore.dev>
+Subject: nixos/modules/services/web-servers/traefik.nix: 'group' option not applied correctly
+Date: Mon, 15 Dec 2025 16:31:28 +0000
+Message-ID: <471071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471070/commits/95ac9c0d841a714df598d8aec8a37c1ecfd28cdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471071
+X-GitHub-Login: Nicom50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dart-sass/package.nix       | 4 ++--
- pkgs/by-name/da/dart-sass/pubspec.lock.json | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/da/dart-sass/package.nix b/pkgs/by-name/da/dart-sass/package.nix
-index e81363530dca..ff77cba111f4 100644
---- a/pkgs/by-name/da/dart-sass/package.nix
-+++ b/pkgs/by-name/da/dart-sass/package.nix
-@@ -23,13 +23,13 @@ let
- in
- buildDartApplication rec {
-   pname = "dart-sass";
--  version = "1.95.0";
-+  version = "1.96.0";
- 
-   src = fetchFromGitHub {
-     owner = "sass";
-     repo = "dart-sass";
-     tag = version;
--    hash = "sha256-riN4Tlf8XknoDA3/8rb4kDU2ybqsytDHeWgR2fPeYac=";
-+    hash = "sha256-ikNbYzZxWQrJ0PHZ2bEZtvQmFnqIsalnoEFc+YGHb4o=";
+- Stable (25.11)
+
+### Describe the bug
+
+The module option **group** appears not to be used correctly. As a beginner, I noticed the module hardcodes the "traefik" group in several places instead of using the configured cfg.group, so the configured group value is ignored.
+
+# Proposed patch
+I am a beginner — this change seemed logical to me but should be validated by maintainers.
+```
+@@ -119,7 +119,7 @@
    };
  
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-diff --git a/pkgs/by-name/da/dart-sass/pubspec.lock.json b/pkgs/by-name/da/dart-sass/pubspec.lock.json
-index 71558bba3f12..d315e1e85126 100644
---- a/pkgs/by-name/da/dart-sass/pubspec.lock.json
-+++ b/pkgs/by-name/da/dart-sass/pubspec.lock.json
-@@ -754,11 +754,11 @@
-       "dependency": "direct main",
-       "description": {
-         "name": "watcher",
--        "sha256": "592ab6e2892f67760543fb712ff0177f4ec76c031f02f5b4ff8d3fc5eb9fb61a",
-+        "sha256": "f52385d4f73589977c80797e60fe51014f7f2b957b5e9a62c3f6ada439889249",
-         "url": "https://pub.dev"
-       },
-       "source": "hosted",
--      "version": "1.1.4"
-+      "version": "1.2.0"
-     },
-     "web": {
-       "dependency": "transitive",
+   config = mkIf cfg.enable {
+-    systemd.tmpfiles.rules = [ "d '${cfg.dataDir}' 0700 traefik traefik - -" ];
++    systemd.tmpfiles.rules = [ "d '${cfg.dataDir}' 0700 traefik '${cfg.group}' - -" ];
+ 
+     systemd.services.traefik = {
+       description = "Traefik web server";
+@@ -157,12 +157,12 @@
+     };
+ 
+     users.users.traefik = {
+-      group = "traefik";
++      group = cfg.group;
+       home = cfg.dataDir;
+       createHome = true;
+       isSystemUser = true;
+     };
+ 
+-    users.groups.traefik = { };
++    users.groups.${cfg.group} = { };
+   };
+ }
+```
+
+### Steps to reproduce
+
+I don't have the ability to run tests, but here are steps to verify:
+
+Steps to reproduce:
+1. Configure the traefik module with a custom group:
+     - Set `services.traefik.group = "my-traefik"`
+ 2. Apply the configuration:
+     - Run: `nixos-rebuild switch`
+3. Verify traefik user group membership:
+     - Run: `groups traefik`
+        Expected: the traefik user is a member of "my-traefik"
+4. Verify dataDir ownership/permissions (default /var/lib/traefik):
+    - Run: `sudo ls -l /var/lib/traefik`
+       Expected: directory exists and is owned by `traefik:my-traefik` with correct permissions (0700)
+
+
+### Expected behaviour
+
+Setting the module option services.traefik.group should make the module use that group everywhere (systemd tmpfiles, traefik user membership, group creation).
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.18.1, NixOS, 25.11 (Xantusia), 25.11.20251215.c8cfcd6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/1pga6kbxmh6i8pylg4w7k88xksx3lwvx-source`
+
+
+### Notify maintainers
+
+@jackrosenberg @infinisil 
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471071
