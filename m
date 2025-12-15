@@ -1,17 +1,24 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/OWNERS: remove fricklerhandwerk from docs
-Date: Mon, 15 Dec 2025 08:59:06 +0000
-Message-ID: <470958.c3654507878@nixpkgs.nixlore.dev>
-In-Reply-To: <470958@nixpkgs.nixlore.dev>
-References: <470958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xen: mark versions older than 4.18 as EOL
+Date: Mon, 15 Dec 2025 09:01:05 +0000
+Message-ID: <470969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470958#issuecomment-3654507878
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi: I also wanted to remove myself from redirects.json in https://github.com/NixOS/nixpkgs/pull/470968
+Bot-based backport to `release-25.11`, triggered by a label in #470065.
 
-Not sure if we need a codeowner entry for the file? The noise in my inbox is getting to much due to that.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470969
+base-commit: c78759e301db969ea10c2479ee61bcd1e8feec6c
