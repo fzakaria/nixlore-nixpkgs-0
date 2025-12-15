@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2025-11-16_->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 15 Dec 2025 10:40:06 +0000
-Message-ID: <464518.merged.1765795206@nixpkgs.nixlore.dev>
-In-Reply-To: <464518@nixpkgs.nixlore.dev>
-References: <464518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add rule for `pam_umask`
+Date: Mon, 15 Dec 2025 12:16:26 +0000
+Message-ID: <464322.rc2619168202@nixpkgs.nixlore.dev>
+In-Reply-To: <464322.patch.9f7a1598dfc8@nixpkgs.nixlore.dev>
+References: <464322@nixpkgs.nixlore.dev> <464322.patch.9f7a1598dfc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464518
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464322#discussion_r2619168202
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 189210d164ffb20b04e171c778ce0eb5a2025cab.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -1292,6 +1292,12 @@ let
+>                    disable = cfg.ttyAudit.disablePattern;
+>                  };
+>                }
+> +              {
+> +                name = "umask";
+> +                enable = config.security.pam.enableUMask;
+
+```suggestion
+                enable = cfg.enableUMask;
+```
