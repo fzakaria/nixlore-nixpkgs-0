@@ -1,59 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bleak: 1.1.1 -> 2.0.0
-Date: Mon, 15 Dec 2025 21:50:23 +0000
-Message-ID: <471161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bleak: 1.1.1 -> 2.0.0
+Date: Mon, 15 Dec 2025 21:50:24 +0000
+Message-ID: <471161.patch.43b5d35720d8@nixpkgs.nixlore.dev>
+In-Reply-To: <471161@nixpkgs.nixlore.dev>
+References: <471161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471161/commits/43b5d35720d81b1d834f9300776aeed0a58d72c1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/hbldh/bleak/compare/v1.1.1...v2.0.0
+
 Changelog: https://github.com/hbldh/bleak/blob/v2.0.0/CHANGELOG.rst
-
-cc @oxzi
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/bleak/default.nix          | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471161
-base-commit: cf47a4aa920036281f7541ae44bbf607ce79e548
+diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
+index 3351fe872a8b..bcdbb0924452 100644
+--- a/pkgs/development/python-modules/bleak/default.nix
++++ b/pkgs/development/python-modules/bleak/default.nix
+@@ -1,40 +1,46 @@
+ {
+   lib,
+   stdenv,
+-  async-timeout,
+-  bluez,
+   buildPythonPackage,
+-  dbus-fast,
+   fetchFromGitHub,
+-  poetry-core,
+-  pytest-asyncio,
+-  pytestCheckHook,
++  bluez,
+   pythonOlder,
+-  typing-extensions,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  dbus-fast,
+   pyobjc-core,
+   pyobjc-framework-CoreBluetooth,
+   pyobjc-framework-libdispatch,
++  typing-extensions,
++  async-timeout,
++
++  pytest-asyncio,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "bleak";
+-  version = "1.1.1";
++  version = "2.0.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "hbldh";
+     repo = "bleak";
+     tag = "v${version}";
+-    hash = "sha256-z0Mxr1pUQWNEK01PKMV/CzpW+GeCRcv/+9BADts1FuU=";
++    hash = "sha256-UrKJoEyLa75HMCOgxmOqJi1z+32buMra+dwVe5qbBds=";
+   };
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++  postPatch =
+     # bleak checks BlueZ's version with a call to `bluetoothctl --version`
+-    substituteInPlace bleak/backends/bluezdbus/version.py \
+-      --replace-fail \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
+-  '';
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      substituteInPlace bleak/backends/bluezdbus/version.py \
++        --replace-fail \
++          '"bluetoothctl"' \
++          '"${lib.getExe' bluez "bluetoothctl"}"'
++    '';
+ 
+   build-system = [ poetry-core ];
+ 
