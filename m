@@ -1,10 +1,12 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python313Packages.libxml2: force rebuild for code signing issue"
-Date: Mon, 15 Dec 2025 21:44:35 +0000
-Message-ID: <471160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python313Packages.libxml2: force rebuild for code signing issue"
+Date: Mon, 15 Dec 2025 21:44:36 +0000
+Message-ID: <471160.patch.5f1358edfbed@nixpkgs.nixlore.dev>
+In-Reply-To: <471160@nixpkgs.nixlore.dev>
+References: <471160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471160/commits/5f1358edfbedf6f3f08dcbca6d3cf7d235451cb2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,25 @@ Content-Transfer-Encoding: 8bit
 Cleaning up on `staging-25.11`.
 
 This reverts commit 4256f8b82bf8f7756b2d867216440dc00abbd4b3.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/libxml2/common.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471160
-base-commit: fd50a836ddad6eb12fc2587079924a8b25b19016
+diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
+index 88751671c479..4b2f04bbc8f0 100644
+--- a/pkgs/development/libraries/libxml2/common.nix
++++ b/pkgs/development/libraries/libxml2/common.nix
+@@ -120,13 +120,6 @@ stdenv'.mkDerivation (finalAttrs: {
+     moveToOutput lib/libxml2.a "$static"
+   '';
+ 
+-  # TODO: Drop this; works around code signing issue on `staging-next-25.11`.
+-  rebuildHack =
+-    if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && pythonSupport then
+-      true
+-    else
+-      null;
+-
+   passthru = {
+     inherit pythonSupport;
+ 
