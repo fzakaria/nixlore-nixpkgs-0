@@ -1,15 +1,15 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ducker: 0.5.5 -> 0.5.6
-Date: Mon, 15 Dec 2025 21:14:56 +0000
-Message-ID: <471145.c3657636506@nixpkgs.nixlore.dev>
-In-Reply-To: <471145@nixpkgs.nixlore.dev>
-References: <471145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.libxml2: force rebuild for code signing issue
+Date: Mon, 15 Dec 2025 21:15:33 +0000
+Message-ID: <471151.c3657639295@nixpkgs.nixlore.dev>
+In-Reply-To: <471151@nixpkgs.nixlore.dev>
+References: <471151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471145#issuecomment-3657636506
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471151#issuecomment-3657639295
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Wait, the `tls_2_1_12` eval is still broken?  EDIT: pushed a462ae860c32a.
