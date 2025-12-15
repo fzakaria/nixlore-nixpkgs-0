@@ -1,78 +1,27 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sasview: 5.0.6 -> 6.1.1
-Date: Sat, 13 Dec 2025 22:17:15 +0000
-Message-ID: <449089.c3649863042@nixpkgs.nixlore.dev>
-In-Reply-To: <449089@nixpkgs.nixlore.dev>
-References: <449089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nail-parquet: init at 1.6.5
+Date: Mon, 15 Dec 2025 05:57:04 +0000
+Message-ID: <449066.rc2618056185@nixpkgs.nixlore.dev>
+In-Reply-To: <449066.patch.daf134463735@nixpkgs.nixlore.dev>
+References: <449066@nixpkgs.nixlore.dev> <449066.patch.daf134463735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449089#issuecomment-3649863042
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449066#discussion_r2618056185
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/na/nail-parquet/package.nix b/pkgs/by-name/na/nail-parquet/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "nail-parquet";
+> +  version = "1.6.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Vitruves";
+> +    repo = "nail-parquet";
+> +    tag = "v${version}";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 449089`
-Commit: `6b1ea5e808ab0117a364afe8339f9b6d21560b96`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- ausaxs
-- python312Packages.hatch-build-scripts
-- python312Packages.hatch-build-scripts.dist
-- python312Packages.sasdata
-- python312Packages.sasdata.dist
-- python312Packages.tccbox
-- python312Packages.tccbox.dist
-- python313Packages.hatch-build-scripts
-- python313Packages.hatch-build-scripts.dist
-- python313Packages.sasdata
-- python313Packages.sasdata.dist
-- python313Packages.tccbox
-- python313Packages.tccbox.dist
-- sasview
-- sasview.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- ausaxs
-- python312Packages.hatch-build-scripts
-- python312Packages.hatch-build-scripts.dist
-- python312Packages.sasdata
-- python312Packages.sasdata.dist
-- python312Packages.tccbox
-- python312Packages.tccbox.dist
-- python313Packages.hatch-build-scripts
-- python313Packages.hatch-build-scripts.dist
-- python313Packages.sasdata
-- python313Packages.sasdata.dist
-- python313Packages.tccbox
-- python313Packages.tccbox.dist
-- sasview
-- sasview.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- ausaxs
-- python312Packages.hatch-build-scripts
-- python312Packages.hatch-build-scripts.dist
-- python312Packages.sasdata
-- python312Packages.sasdata.dist
-- python313Packages.hatch-build-scripts
-- python313Packages.hatch-build-scripts.dist
-- python313Packages.sasdata
-- python313Packages.sasdata.dist
+For future reference, you can use finalAttrs.version instead of rec. (The former makes overrides of things work, whereas rec just shoves the version directly into the tag)
