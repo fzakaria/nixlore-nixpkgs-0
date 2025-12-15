@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] victoriametrics: 1.130.0 -> 1.131.0 & allow mincore syscall
-Date: Mon, 15 Dec 2025 07:52:39 +0000
-Message-ID: <468933.merged.1765785159@nixpkgs.nixlore.dev>
-In-Reply-To: <468933@nixpkgs.nixlore.dev>
-References: <468933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: move out of ocamlPackages
+Date: Mon, 15 Dec 2025 09:34:50 +0000
+Message-ID: <468883.merged.1765791290@nixpkgs.nixlore.dev>
+In-Reply-To: <468883@nixpkgs.nixlore.dev>
+References: <468883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468933
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468883
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f67c8e1ae484d0fb25be84bb7b5adae5db7054ac.
+Merged into master as cb123ab149a5cf2d86e1ae4f899939150ae61a72.
