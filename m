@@ -1,21 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm: refactor fetchDeps and configHook to top-level attributes
-Date: Mon, 15 Dec 2025 15:51:44 +0000
-Message-ID: <469437.r3578864200@nixpkgs.nixlore.dev>
-In-Reply-To: <469437@nixpkgs.nixlore.dev>
-References: <469437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
+Date: Mon, 15 Dec 2025 15:58:22 +0000
+Message-ID: <469082.rc2619986482@nixpkgs.nixlore.dev>
+In-Reply-To: <469082.rc2618512172@nixpkgs.nixlore.dev>
+References: <469082@nixpkgs.nixlore.dev> <469082.rc2618512172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437#pullrequestreview-3578864200
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#discussion_r2619986482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
 
-Diff looks good. I noticed a some cases of unpinning pnpm by changing `pnpm_10` to `pnpm`, and a few cases of pinning it. I don't have problems with it, we will deal with it when `pnpm_11` gets released.
-
-I built a few packages and probably there are no issues, but just to be sure I'll rebuild packages and pnpm deps soon.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Yes, please. The qt packages in kdePackages are just qt6Packages anyhow.
