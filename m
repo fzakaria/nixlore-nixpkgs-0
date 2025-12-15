@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
-Date: Mon, 15 Dec 2025 00:50:27 +0000
-Message-ID: <470797.r3575994473@nixpkgs.nixlore.dev>
-In-Reply-To: <470797@nixpkgs.nixlore.dev>
-References: <470797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Mon, 15 Dec 2025 00:55:32 +0000
+Message-ID: <470883.c3652486077@nixpkgs.nixlore.dev>
+In-Reply-To: <470883@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#pullrequestreview-3575994473
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3652486077
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+> This should only be merged after the next vimPlugins update, preferably right after, to avoid bug reports when it reaches unstable.
 
-Please note that the package is named `speechd` so the commits should start with that as a prefix.
+I was working on a PR for this but got distracted watching my Packers season pretty much end... Just bump the package in this PR instead of making a timing thing. Otherwise I can push the update to your branch.
