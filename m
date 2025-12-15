@@ -1,16 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/bot: skip mergeability checks temporarily
+Subject: [PATCH 1/1] ci/github-script/bot: skip mergeability checks temporarily
 Date: Mon, 15 Dec 2025 18:13:47 +0000
-Message-ID: <471082.c3656972756@nixpkgs.nixlore.dev>
-In-Reply-To: <471082@nixpkgs.nixlore.dev>
-References: <471082@nixpkgs.nixlore.dev>
+Message-ID: <471090.patch.43b0f2cc95f9@nixpkgs.nixlore.dev>
+In-Reply-To: <471090@nixpkgs.nixlore.dev>
+References: <471090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471082#issuecomment-3656972756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471090/commits/43b0f2cc95f90bba5fec88234b2c9cb5cf3b1cfa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471090
+This is an experiment and can be reverted a few days from now; if
+the results are positive on GitHub’s end, then we may want to make
+the merge conflict checks run less frequently than the rest of the
+labelling tasks.
+
+(cherry picked from commit 18b30c8ce1eed9ff2e86128036b674e9e3796aaa)
+---
+ ci/github-script/bot.js | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index f178b6028783..ffa71892c1e8 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -145,10 +145,22 @@ module.exports = async ({ github, context, core, dry }) => {
+ 
+     // This API request is important for the merge-conflict label, because it triggers the
+     // creation of a new test merge commit. This is needed to actually determine the state of a PR.
++    //
++    // NOTE (2025-12-15): Temporarily skipping mergeability checks here
++    // on GitHub’s request to measure the impact of the resulting ref
++    // writes on their internal metrics; merge conflicts resulting from
++    // changes to target branches will not have labels applied for the
++    // duration. The label should still be updated on pushes.
++    //
++    // TODO: Restore mergeability checks in some form after a few days
++    // or when we hear back from GitHub.
+     const pull_request = (
+       await github.rest.pulls.get({
+         ...context.repo,
+         pull_number,
++        // Undocumented parameter (as of 2025-12-15), added by GitHub
++        // for us; stability unclear.
++        skip_mergeability_checks: true,
+       })
+     ).data
+ 
