@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YvesStraten" <yves.straten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sigil: fix checkpoints
-Date: Mon, 15 Dec 2025 07:47:45 +0000
-Message-ID: <470947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigil: fix checkpoints
+Date: Mon, 15 Dec 2025 07:47:46 +0000
+Message-ID: <470947.patch.ba1c68d8f0d7@nixpkgs.nixlore.dev>
+In-Reply-To: <470947@nixpkgs.nixlore.dev>
+References: <470947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470947/commits/ba1c68d8f0d7e7cb7f321b57e2f4c5f14386d891
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469526.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9ff6488a7296cd8374c011b609d52273e5d96566)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470947
-base-commit: 52a9237a50f7335f054b8aa60e0b1bad7420bcf9
+ pkgs/by-name/si/sigil/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
+index 5e4cedcb7d21..c4621c07690c 100644
+--- a/pkgs/by-name/si/sigil/package.nix
++++ b/pkgs/by-name/si/sigil/package.nix
+@@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-cKnWAVLScPZYNAFOiXaoHSXMl3YNOh6zmEryILaOR4w=";
+   };
+ 
+-  pythonPath = with python3Packages; [ lxml ];
++  pythonPath = with python3Packages; [
++    lxml
++    dulwich
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -37,6 +40,7 @@ stdenv.mkDerivation rec {
+     qt6.qtwebengine
+     qt6.qtsvg
+     python3Packages.lxml
++    python3Packages.dulwich
+   ];
+ 
+   prePatch = ''
