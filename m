@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nm-file-secret-agent: v1.1.0 -> v1.2.0
-Date: Mon, 15 Dec 2025 20:08:49 +0000
-Message-ID: <469889.c3657389583@nixpkgs.nixlore.dev>
-In-Reply-To: <469889@nixpkgs.nixlore.dev>
-References: <469889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cachix: apply workaround to NixOS#461651 on darwin
+Date: Mon, 15 Dec 2025 20:22:36 +0000
+Message-ID: <469906.merged.1765830156@nixpkgs.nixlore.dev>
+In-Reply-To: <469906@nixpkgs.nixlore.dev>
+References: <469906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469889#issuecomment-3657389583
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469906
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471131
+Merged into master as 743dc8db307098ee5757d719d4de0b8e597164b3.
