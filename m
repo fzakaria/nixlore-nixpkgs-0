@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
-Date: Mon, 15 Dec 2025 14:11:20 +0000
-Message-ID: <470251.rc2619599975@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 14:13:24 +0000
+Message-ID: <470251.rc2619607780@nixpkgs.nixlore.dev>
 In-Reply-To: <470251.rc2618926674@nixpkgs.nixlore.dev>
 References: <470251@nixpkgs.nixlore.dev> <470251.rc2618926674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2619599975
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2619607780
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                    version = parse_version(tag_name)
 > +                    valid_versions.append((tag_name, version, commit_date))
 
-The variable itself is not used
+`version` or `valid_versions`? `version` is used in the very next line. `valid_versions` is used in `best_valid`
