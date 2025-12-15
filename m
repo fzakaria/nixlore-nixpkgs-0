@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] lx-music-desktop: 2.11.0 -> 2.12.0
-Date: Mon, 15 Dec 2025 01:31:23 +0000
-Message-ID: <470888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add starryreverie
+Date: Mon, 15 Dec 2025 01:31:24 +0000
+Message-ID: <470888.patch.54fdde5b918c@nixpkgs.nixlore.dev>
+In-Reply-To: <470888@nixpkgs.nixlore.dev>
+References: <470888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470888/commits/54fdde5b918c43469d9cefe0badfc34b1b1c4d2c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469840.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4c0834ee244d0d14f81c8f66e2282dbae152bcb9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470888
-base-commit: 8e8751ad07080fe4d5737a0430cd5c1d3ba5c005
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d31c7ddeb8cc..e7a0f3070129 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24917,6 +24917,12 @@
+     githubId = 2060836;
+     name = "Casey Stark";
+   };
++  starryreverie = {
++    email = "starryreverie@proton.me";
++    github = "StarryReverie";
++    githubId = 42143810;
++    name = "Justin Chen";
++  };
+   starsep = {
+     email = "nix@starsep.com";
+     github = "starsep";
