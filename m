@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.32 -> 0.0.1-alpha.34
-Date: Mon, 15 Dec 2025 10:39:39 +0000
-Message-ID: <470468.c3654946465@nixpkgs.nixlore.dev>
-In-Reply-To: <470468@nixpkgs.nixlore.dev>
-References: <470468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
+Date: Mon, 15 Dec 2025 10:39:45 +0000
+Message-ID: <470251.rc2618878059@nixpkgs.nixlore.dev>
+In-Reply-To: <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
+References: <470251@nixpkgs.nixlore.dev> <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470468#issuecomment-3654946465
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2618878059
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that because the flaky tests are still disabled? 😄 or did you reenable them locally
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -204,6 +263,104 @@ def latest_commit(self) -> tuple[str, datetime]:
+> [...]
+> +                      ... on Commit {
+> +                        committedDate
+> +                      }
+> +                      ... on Tag {
+> +                        target {
+> +                          ... on Commit {
+> +                            committedDate
+> +                          }
 
-Forgot we had disabled them... I just checked and they still fail :/
+This is so clever! I will definitely steal this into nupd
