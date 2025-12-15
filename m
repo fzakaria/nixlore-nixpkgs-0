@@ -1,51 +1,59 @@
-From: "Emily" <vcs@emily.moe>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: skip mergeability checks temporarily
-Date: Mon, 15 Dec 2025 18:13:47 +0000
-Message-ID: <471090.patch.43b0f2cc95f9@nixpkgs.nixlore.dev>
-In-Reply-To: <471090@nixpkgs.nixlore.dev>
-References: <471090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linuxKernel.kernels.linux_rt_{5_10, 5_15, 6_1, 6_6): drop; linuxKernel.kernels.linux_rt_{6_12, latest}: init; linuxKernel.kernels.linux_rt_latest: 6.6 -> 6.12
+Date: Mon, 15 Dec 2025 18:17:59 +0000
+Message-ID: <471091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471090/commits/43b0f2cc95f90bba5fec88234b2c9cb5cf3b1cfa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471091
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an experiment and can be reverted a few days from now; if
-the results are positive on GitHub’s end, then we may want to make
-the merge conflict checks run less frequently than the rest of the
-labelling tasks.
+Also adds realtimeKernelFor builder, and updates instructions for kernel additions.
 
-(cherry picked from commit 18b30c8ce1eed9ff2e86128036b674e9e3796aaa)
+Fixes https://github.com/NixOS/nixpkgs/issues/470782
+
+WIP, still needs testing
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/github-script/bot.js | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index f178b6028783..ffa71892c1e8 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -145,10 +145,22 @@ module.exports = async ({ github, context, core, dry }) => {
- 
-     // This API request is important for the merge-conflict label, because it triggers the
-     // creation of a new test merge commit. This is needed to actually determine the state of a PR.
-+    //
-+    // NOTE (2025-12-15): Temporarily skipping mergeability checks here
-+    // on GitHub’s request to measure the impact of the resulting ref
-+    // writes on their internal metrics; merge conflicts resulting from
-+    // changes to target branches will not have labels applied for the
-+    // duration. The label should still be updated on pushes.
-+    //
-+    // TODO: Restore mergeability checks in some form after a few days
-+    // or when we hear back from GitHub.
-     const pull_request = (
-       await github.rest.pulls.get({
-         ...context.repo,
-         pull_number,
-+        // Undocumented parameter (as of 2025-12-15), added by GitHub
-+        // for us; stability unclear.
-+        skip_mergeability_checks: true,
-       })
-     ).data
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471091
+base-commit: a5b0add984aa3a5606d98e8fdbbc5ffd189fb331
