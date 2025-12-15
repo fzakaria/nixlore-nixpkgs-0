@@ -1,44 +1,77 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] teams/forgejo: init
-Date: Mon, 15 Dec 2025 19:14:30 +0000
-Message-ID: <471108.patch.072391edc176@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/forgejo,forgejo{,-lts,-runner}: Adopt by Forgejo team
+Date: Mon, 15 Dec 2025 19:14:31 +0000
+Message-ID: <471108.patch.9700f8df35e1@nixpkgs.nixlore.dev>
 In-Reply-To: <471108@nixpkgs.nixlore.dev>
 References: <471108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471108/commits/072391edc176d6a37a41f2999bb41ebc70fac000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471108/commits/9700f8df35e13501361485886ab369eb3228c65c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cce959161fb43d736d137e2218a974a418be9fc0)
+(cherry picked from commit 271afff1c2bda34822c881b6bbb85c29e0661762)
 ---
- maintainers/team-list.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/modules/services/misc/forgejo.nix    |  6 +-----
+ pkgs/by-name/fo/forgejo-runner/package.nix |  9 ++-------
+ pkgs/by-name/fo/forgejo/generic.nix        | 10 +---------
+ 3 files changed, 4 insertions(+), 21 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 2b5bc5a6793d..290bf07f5dd3 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -361,6 +361,20 @@ with lib.maintainers;
-     shortName = "Flying Circus employees";
+diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
+index ceee3e080eb5..a005ef47faa2 100644
+--- a/nixos/modules/services/misc/forgejo.nix
++++ b/nixos/modules/services/misc/forgejo.nix
+@@ -849,9 +849,5 @@ in
    };
  
-+  forgejo = {
-+    members = [
-+      adamcstephens
-+      bendlas
-+      christoph-heiss
-+      emilylange
-+      marie
-+      pyrox0
-+      tebriel
-+    ];
-+    scope = "Maintain the Forgejo code forge, packages and modules.";
-+    shortName = "Forgejo";
-+  };
-+
-   formatter = {
-     github = "nix-formatting";
+   meta.doc = ./forgejo.md;
+-  meta.maintainers = with lib.maintainers; [
+-    bendlas
+-    emilylange
+-    pyrox0
+-  ];
++  meta.maintainers = lib.teams.forgejo.members;
+ }
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index c446d6245027..ca4b73b1cc57 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -100,13 +100,8 @@ buildGoModule rec {
+     homepage = "https://code.forgejo.org/forgejo/runner";
+     changelog = "https://code.forgejo.org/forgejo/runner/releases/tag/${src.rev}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      adamcstephens
+-      emilylange
+-      christoph-heiss
+-      tebriel
+-      nrabulinski
+-    ];
++    maintainers = with lib.maintainers; [ nrabulinski ];
++    teams = [ lib.teams.forgejo ];
+     mainProgram = "forgejo-runner";
+   };
+ }
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index 1db5124e8fd5..a2978255d517 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -192,15 +192,7 @@ buildGoModule rec {
+     homepage = "https://forgejo.org";
+     changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/v${version}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      emilylange
+-      urandom
+-      bendlas
+-      adamcstephens
+-      marie
+-      pyrox0
+-      tebriel
+-    ];
++    teams = [ lib.teams.forgejo ];
+     broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "forgejo";
    };
