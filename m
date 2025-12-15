@@ -1,28 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xclim: init at 0.59.1
-Date: Mon, 15 Dec 2025 10:23:50 +0000
-Message-ID: <470973.rc2618825244@nixpkgs.nixlore.dev>
-In-Reply-To: <470973.patch.c1fe6a13f1dd@nixpkgs.nixlore.dev>
-References: <470973@nixpkgs.nixlore.dev> <470973.patch.c1fe6a13f1dd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-12-07_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 15 Dec 2025 10:24:03 +0000
+Message-ID: <470934.c3654883759@nixpkgs.nixlore.dev>
+In-Reply-To: <470934@nixpkgs.nixlore.dev>
+References: <470934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470973#discussion_r2618825244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470934#issuecomment-3654883759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xclim/default.nix b/pkgs/development/python-modules/xclim/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "xclim";
-> +  version = "0.59.1";
-> +  pyproject = true;
-> +  # disable test as all tests seems to be relying on network data
-> +  # https://github.com/Ouranosinc/xclim/blob/e8ce9bf37083832517afb3375acc853191782d8f/tests/conftest.py#L314
-> +  doCheck = false;
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-This also disables the `versionCheckHook`.
-So, I would not disable the checks altogether. You can keep the comment and move it close to `nativeCheckInputs`.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-470934-to-release-25.11 origin/release-25.11
+cd .worktree/backport-470934-to-release-25.11
+git switch --create backport-470934-to-release-25.11
+git cherry-pick -x 71a1699adb7a72db2433c00bd7d818dd2d2a19da
+```
