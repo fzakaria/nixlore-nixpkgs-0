@@ -1,17 +1,22 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: add rule for `pam_umask`
-Date: Mon, 15 Dec 2025 12:16:50 +0000
-Message-ID: <464322.r3577849240@nixpkgs.nixlore.dev>
-In-Reply-To: <464322@nixpkgs.nixlore.dev>
-References: <464322@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 12:17:48 +0000
+Message-ID: <464322.rc2619172380@nixpkgs.nixlore.dev>
+In-Reply-To: <464322.rc2619169200@nixpkgs.nixlore.dev>
+References: <464322@nixpkgs.nixlore.dev> <464322.rc2619169200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464322#pullrequestreview-3577849240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464322#discussion_r2619172380
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what's the best way to restrict it to just `login`? Is it sufficient to add `&& cfg.name == "login"` to the default value of `enable`?
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -2208,6 +2214,8 @@ in
+>        };
+>      };
+>  
+> +    security.pam.enableUMask = lib.mkEnableOption "umask PAM module";
 
-The canonical way to do this is to add a config specific to the pam service, and then enable that specific config for login
+(you can still have a global config and default the per-service config to the value of the global config)
