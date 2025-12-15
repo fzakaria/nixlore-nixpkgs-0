@@ -1,23 +1,15 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memos: 0.25.2 -> 0.25.3
-Date: Mon, 15 Dec 2025 02:59:13 +0000
-Message-ID: <466674.rc2617797172@nixpkgs.nixlore.dev>
-In-Reply-To: <466674.rc2594780062@nixpkgs.nixlore.dev>
-References: <466674@nixpkgs.nixlore.dev> <466674.rc2594780062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: init at 4.6.5
+Date: Mon, 15 Dec 2025 08:53:54 +0000
+Message-ID: <466747.c3654491484@nixpkgs.nixlore.dev>
+In-Reply-To: <466747@nixpkgs.nixlore.dev>
+References: <466747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466674#discussion_r2617797172
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747#issuecomment-3654491484
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-> @@ -52,7 +52,7 @@ let
->  
->      outputHashMode = "recursive";
->      outputHashAlgo = "sha256";
-> -    outputHash = "sha256-j9jBxhDi1COowOh5sDjOuVJdHf2/RSwZ0cQUD/j2jt0=";
-> +    outputHash = "sha256-im9eVhsJ7sIxdYPugUP5Gi/ugr4I1c8aa3UzuArOxp8=";
-
-removed the protobuf generation!
+Changed to copy config instead of symlinking it. Also removed most of the config options.
