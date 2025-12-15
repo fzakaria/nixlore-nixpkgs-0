@@ -1,58 +1,68 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] fetchurl: move netrcPhase invokation into build.sh and stringify `curlOpts` early
-Date: Mon, 15 Dec 2025 22:50:45 +0000
-Message-ID: <471172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fetchurl: move netrcPhase invokation into build.sh
+Date: Mon, 15 Dec 2025 22:50:46 +0000
+Message-ID: <471172.patch.915b484681e8@nixpkgs.nixlore.dev>
+In-Reply-To: <471172@nixpkgs.nixlore.dev>
+References: <471172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172/commits/915b484681e81b19b0673fc6d98a57c59c83d734
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR cleans up the leftover of PR #464475 regarding `curlOpts` and `netrcPhase`.
-
-- Don't rely on the `postPhase` in `$stdenv/setup.sh` provided by `stdenv/generic/make-derivation.nix`'s realBuilder hack.
-- If `curlOpts` is passed as a Bash array from a Nix Language list (which we warned against at eval time), set it as a plain Bash variable after sourcing `$NIX_ATTRS_SH_FILE`, so that we don't have to handle such edge cases.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Don't rely on the `postPhase` in `$stdenv/setup.sh` provided by
+`stdenv/generic/make-derivation.nix`'s realBuilder hack.
 ---
+ pkgs/build-support/fetchurl/builder.sh  | 9 ++++++++-
+ pkgs/build-support/fetchurl/default.nix | 9 ---------
+ 2 files changed, 8 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471172
-base-commit: 532bd8d5e128623b41bef08bc7b66e9a0e5f0979
+diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+index ae6c372208e1..c7a6620ac145 100644
+--- a/pkgs/build-support/fetchurl/builder.sh
++++ b/pkgs/build-support/fetchurl/builder.sh
+@@ -23,6 +23,14 @@ if ! [ -f "$SSL_CERT_FILE" ]; then
+     curl+=(--insecure)
+ fi
+ 
++# NOTE:
++# `netrcPhase` should not attempt to access builder.sh implementation details (e.g., the `${curl[@]}` array),
++# The implementation detail could change in any Nixpkgs revision, including backports.
++if [[ -n "${netrcPhase-}" ]]; then
++    runPhase netrcPhase
++    curl+=(--netrc-file "$PWD/netrc")
++fi
++
+ curl+=("${curlOptsList[@]}")
+ 
+ curl+=(
+@@ -33,7 +41,6 @@ curl+=(
+ downloadedFile="$out"
+ if [ -n "$downloadToTemp" ]; then downloadedFile="$TMPDIR/file"; fi
+ 
+-
+ tryDownload() {
+     local url="$1"
+     local target="$2"
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 763bf5429cc1..7747a3a8f0fe 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -333,15 +333,6 @@ lib.extendMkDerivation {
+ 
+       inherit preferLocalBuild;
+ 
+-      postHook =
+-        if netrcPhase == null then
+-          null
+-        else
+-          ''
+-            ${netrcPhase}
+-            curlOpts="$curlOpts --netrc-file $PWD/netrc"
+-          '';
+-
+       inherit meta;
+       passthru = {
+         inherit url resolvedUrl;
