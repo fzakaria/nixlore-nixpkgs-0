@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.llama-index-workflows: 2.11.1 -> 2.11.5
-Date: Mon, 15 Dec 2025 10:07:50 +0000
-Message-ID: <470835.merged.1765793270@nixpkgs.nixlore.dev>
-In-Reply-To: <470835@nixpkgs.nixlore.dev>
-References: <470835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.powerapi: enable on darwin
+Date: Mon, 15 Dec 2025 10:08:06 +0000
+Message-ID: <470825.merged.1765793286@nixpkgs.nixlore.dev>
+In-Reply-To: <470825@nixpkgs.nixlore.dev>
+References: <470825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470825
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27a863ee80f69cada0111328d54e3a8e94c46b0e.
+Merged into master as 09c4657c1f7dc9282e23a956b731c1de194f0ae6.
