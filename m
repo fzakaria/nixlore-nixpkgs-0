@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.2.13 -> 1.2.14
-Date: Mon, 15 Dec 2025 22:10:57 +0000
-Message-ID: <471003.r3580389436@nixpkgs.nixlore.dev>
-In-Reply-To: <471003@nixpkgs.nixlore.dev>
-References: <471003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eliza: 0-unstable-2025-12-03 -> 0-unstable-2025-12-13
+Date: Mon, 15 Dec 2025 22:11:14 +0000
+Message-ID: <471004.r3580390483@nixpkgs.nixlore.dev>
+In-Reply-To: <471004@nixpkgs.nixlore.dev>
+References: <471004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471003#pullrequestreview-3580389436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471004#pullrequestreview-3580390483
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
