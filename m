@@ -1,25 +1,28 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchItchIo: init
-Date: Mon, 15 Dec 2025 01:54:47 +0000
-Message-ID: <470088.rc2617725522@nixpkgs.nixlore.dev>
-In-Reply-To: <470088.rc2617472817@nixpkgs.nixlore.dev>
-References: <470088@nixpkgs.nixlore.dev> <470088.rc2617472817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-06 -> 0.2.0-nightly-2025-12-12
+Date: Mon, 15 Dec 2025 02:11:21 +0000
+Message-ID: <470241.c3652608643@nixpkgs.nixlore.dev>
+In-Reply-To: <470241@nixpkgs.nixlore.dev>
+References: <470241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470088#discussion_r2617725522
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470241#issuecomment-3652608643
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -1005,3 +1005,24 @@ fetchtorrent {
->  
->  - `config`: When using `transmission` as the `backend`, a json configuration can
->    be supplied to transmission. Refer to the [upstream documentation](https://github.com/transmission/transmission/blob/main/docs/Editing-Configuration-Files.md) for information on how to configure.
-> +
-> +## `fetchItchIo` {#fetchitchio}
-> +
-> +`fetchItchIo` is a fetcher for downloading game assets from [itch.io](https://itch.io/). It requires an `upload` argument, which is the numerical ID of the asset to download, and a `hash` argument for the expected hash of the downloaded file. For this fetcher to work, the environment variable `NIXPKGS_ITCHIO_API_KEY` must be set, and it must belong to an account that has bought the asset to be downloaded if the asset is behind a paywall. Optionally, a `gameUrl` argument can be provided for a better error message when the API key is not provided.
+@normalcea wants to merge this PR.
 
-The way to obtain the upload ID is documented in the next paragraph.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: normalcea is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
