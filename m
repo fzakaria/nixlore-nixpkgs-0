@@ -1,19 +1,15 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libsoup-2.74.3: Can't get rid of it after upgrading to 25.11
-Date: Mon, 15 Dec 2025 12:53:41 +0000
-Message-ID: <471013.c3655482606@nixpkgs.nixlore.dev>
-In-Reply-To: <471013@nixpkgs.nixlore.dev>
-References: <471013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/moonraker: Fix permission issues on tmpfiles
+Date: Mon, 15 Dec 2025 12:55:13 +0000
+Message-ID: <471018.merged.1765803313@nixpkgs.nixlore.dev>
+In-Reply-To: <471018@nixpkgs.nixlore.dev>
+References: <471018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471013#issuecomment-3655482606
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471018
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can try the following: `nix why-depends /run/current-system nixpkgs#libsoup_2_4` (or `libsoup_2_4.dev`)
-
-I think you can also replace `/run/current-system` with the path to your config in your flake, e.g. `nix why-depends .#myhostname nixpkgs#libsoup_2_4`).
-
-There's also `nix-store --query --referrers` for showing all paths that depend on a given store path
+Merged into release-25.11 as 46df4637946f812ef73c301dac5f5bbb7bb31064.
