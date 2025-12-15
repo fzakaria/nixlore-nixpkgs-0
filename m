@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netatalk: 4.2.4 -> 4.3.2
-Date: Mon, 15 Dec 2025 15:45:10 +0000
-Message-ID: <465304.rc2619948020@nixpkgs.nixlore.dev>
-In-Reply-To: <465304.patch.d882a66eccb5@nixpkgs.nixlore.dev>
-References: <465304@nixpkgs.nixlore.dev> <465304.patch.d882a66eccb5@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 15:58:49 +0000
+Message-ID: <465304.rc2619987728@nixpkgs.nixlore.dev>
+In-Reply-To: <465304.rc2619948020@nixpkgs.nixlore.dev>
+References: <465304@nixpkgs.nixlore.dev> <465304.rc2619948020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465304#discussion_r2619948020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465304#discussion_r2619987728
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ninja
 > +    pkg-config
 
-It seems like we don't have libraries to be found, so pkg-config can probably be omited.
+Removed
