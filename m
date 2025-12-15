@@ -1,17 +1,17 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.106.3 -> 1.107.0
-Date: Mon, 15 Dec 2025 13:29:19 +0000
-Message-ID: <470361.c3655660433@nixpkgs.nixlore.dev>
-In-Reply-To: <470361@nixpkgs.nixlore.dev>
-References: <470361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renode: dotnet sdk 6 -> 9
+Date: Mon, 15 Dec 2025 13:33:47 +0000
+Message-ID: <470522.r3578222100@nixpkgs.nixlore.dev>
+In-Reply-To: <470522@nixpkgs.nixlore.dev>
+References: <470522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470361#issuecomment-3655660433
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470522#pullrequestreview-3578222100
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @codgician FYI, you inadvertently stepped on PR #469686. I find that searching for open PRs with a name and `in:title` reduces this risk.
+Approved.
 
-Thank you for the tip. I wasn't using `in:title` before, but I will going forward. Sorry about the overlap, @oenu.
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
