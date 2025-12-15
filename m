@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rtorrent: 0.16.4 -> 0.16.5
-Date: Mon, 15 Dec 2025 03:02:04 +0000
-Message-ID: <470912.patch.754d6a821c4b@nixpkgs.nixlore.dev>
-In-Reply-To: <470912@nixpkgs.nixlore.dev>
-References: <470912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Mon, 15 Dec 2025 03:02:59 +0000
+Message-ID: <470883.rc2617801784@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470912/commits/754d6a821c4b3d99616371dd5007a2aeed65f5f0
-X-GitHub-Login: half-duplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2617801784
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dede9619d0bb4905a5b1618c2a8c67d1b5c0d5af)
----
- pkgs/by-name/rt/rtorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -100,7 +117,7 @@ in
+>              ln -s ${withAllGrammars}/CONTRIBUTING.md .
+>              export ALLOWED_INSTALLATION_FAILURES=ipkg,norg,verilog
 
-diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index 295fcbc57c35..d74c1298fb9d 100644
---- a/pkgs/by-name/rt/rtorrent/package.nix
-+++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rtorrent";
--  version = "0.16.4";
-+  version = "0.16.5";
- 
-   src = fetchFromGitHub {
-     owner = "rakshasa";
-     repo = "rtorrent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ut1R73UfkpDk/Y5Fq8kSavxIB3Y2jbYEQ8J/559Ech0=";
-+    hash = "sha256-zncal17A4/+WGU3L8iJVSMJtKTKNmMHCXJ2O7Za2VOE=";
-   };
- 
-   outputs = [
+```suggestion
+```
+
+This was the part I was thinking about. We were skipping certain failures because the nvim version running the test expected them ( they were removed from main)
