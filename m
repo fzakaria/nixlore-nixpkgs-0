@@ -1,56 +1,103 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.category-encoders: init at 2.9.0
-Date: Mon, 15 Dec 2025 10:10:11 +0000
-Message-ID: <470980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.category-encoders: init at 2.9.0
+Date: Mon, 15 Dec 2025 10:10:12 +0000
+Message-ID: <470980.patch.cb802018626a@nixpkgs.nixlore.dev>
+In-Reply-To: <470980@nixpkgs.nixlore.dev>
+References: <470980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470980/commits/cb802018626a61c32e046becbf4f1dcaff75fda9
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-A library of sklearn compatible categorical variable encoders.
-Homepage: https://github.com/scikit-learn-contrib/category_encoders/tree/master
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../category-encoders/default.nix             | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/category-encoders/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470980
-base-commit: f264a85111c8abe8701f442d09a93b92934b0dde
+diff --git a/pkgs/development/python-modules/category-encoders/default.nix b/pkgs/development/python-modules/category-encoders/default.nix
+new file mode 100644
+index 000000000000..75de0a2cc65a
+--- /dev/null
++++ b/pkgs/development/python-modules/category-encoders/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++  setuptools,
++
++  # dependencies
++  importlib-resources,
++  numpy,
++  pandas,
++  patsy,
++  scikit-learn,
++  scipy,
++  statsmodels,
++
++  # test
++  pytestCheckHook,
++}:
++buildPythonPackage rec {
++  pname = "category-encoders";
++  version = "2.9.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "scikit-learn-contrib";
++    repo = "category_encoders";
++    tag = version;
++    hash = "sha256-OcQCEWxqH6b9adQk64fdnqFl5CGLb9Yyd7bSxSaGTvg=";
++  };
++
++  build-system = [
++    poetry-core
++    setuptools
++  ];
++
++  dependencies = [
++    importlib-resources
++    numpy
++    pandas
++    patsy
++    scikit-learn
++    scipy
++    statsmodels
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "category_encoders"
++  ];
++
++  meta = {
++    description = "Library for sklearn compatible categorical variable encoders";
++    homepage = "https://github.com/scikit-learn-contrib/category_encoders";
++    changelog = "https://github.com/scikit-learn-contrib/category_encoders/releases/tag/${src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ daspk04 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 434a4fc41ee5..65ca2f7f1b4f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2447,6 +2447,8 @@ self: super: with self; {
+ 
+   categorical-distance = callPackage ../development/python-modules/categorical-distance { };
+ 
++  category-encoders = callPackage ../development/python-modules/category-encoders { };
++
+   catkin-pkg = callPackage ../development/python-modules/catkin-pkg { };
+ 
+   catppuccin = callPackage ../development/python-modules/catppuccin { };
