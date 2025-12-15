@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.keyring: 25.6.0 -> 25.7.0
-Date: Mon, 15 Dec 2025 18:28:18 +0000
-Message-ID: <471005.closed.1765823298@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 18:28:19 +0000
+Message-ID: <471005.reopened.1765823299@nixpkgs.nixlore.dev>
 In-Reply-To: <471005@nixpkgs.nixlore.dev>
 References: <471005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
