@@ -1,15 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtorrent: add missing @chown in SystemCallFilter
-Date: Mon, 15 Dec 2025 10:26:32 +0000
-Message-ID: <470991.c3654894151@nixpkgs.nixlore.dev>
-In-Reply-To: <470991@nixpkgs.nixlore.dev>
-References: <470991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] rtorrent, libtorrent-rakshasa: 0.16.2 -> 0.16.5
+Date: Mon, 15 Dec 2025 10:27:00 +0000
+Message-ID: <470912.merged.1765794420@nixpkgs.nixlore.dev>
+In-Reply-To: <470912@nixpkgs.nixlore.dev>
+References: <470912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470991#issuecomment-3654894151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470912
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @tie-ling @half-duplex @ProxyVT for testing/review.
+Merged into release-25.11 as 2f3326ab66eac7795f468c2cc078865e023a0331.
