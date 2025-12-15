@@ -1,57 +1,38 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] treewide: fix typos in python3Packages srcs that prevent build from being found
-Date: Mon, 15 Dec 2025 23:15:22 +0000
-Message-ID: <471180@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] python3Packages.colanderalchemy: fix incorrect pname
+Date: Mon, 15 Dec 2025 23:15:23 +0000
+Message-ID: <471180.patch.9fec531b95e1@nixpkgs.nixlore.dev>
+In-Reply-To: <471180@nixpkgs.nixlore.dev>
+References: <471180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/9fec531b95e15382fef9b5c27537e5bed7d198bf
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-supercedes https://github.com/NixOS/nixpkgs/pull/470777 -- an attempt to address feedback and make the PR smaller
-
-I'd like to make this smaller, but I'm running out of time. Will try again tomorrow
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/colanderalchemy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471180
-base-commit: d0cff7468e49d640f92b6427d5042c1607602784
+diff --git a/pkgs/development/python-modules/colanderalchemy/default.nix b/pkgs/development/python-modules/colanderalchemy/default.nix
+index 089c1c506927..78dfa0330163 100644
+--- a/pkgs/development/python-modules/colanderalchemy/default.nix
++++ b/pkgs/development/python-modules/colanderalchemy/default.nix
+@@ -7,12 +7,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "colanderclchemy";
++  pname = "colanderalchemy";
+   version = "0.3.4";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit version;
++    pname = "ColanderAlchemy";
+     sha256 = "006wcfch2skwvma9bq3l06dyjnz309pa75h1rviq7i4pd9g463bl";
+   };
+ 
