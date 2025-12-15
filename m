@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ci/github-script/bot: skip mergeability checks temporarily
-Date: Mon, 15 Dec 2025 18:13:30 +0000
-Message-ID: <471089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/bot: skip mergeability checks temporarily
+Date: Mon, 15 Dec 2025 18:13:31 +0000
+Message-ID: <471089.patch.e07088a30523@nixpkgs.nixlore.dev>
+In-Reply-To: <471089@nixpkgs.nixlore.dev>
+References: <471089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471089/commits/e07088a305234ba7fa61345fa680da70c26a889c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #471082.
+This is an experiment and can be reverted a few days from now; if
+the results are positive on GitHub’s end, then we may want to make
+the merge conflict checks run less frequently than the rest of the
+labelling tasks.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 18b30c8ce1eed9ff2e86128036b674e9e3796aaa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471089
-base-commit: 74a8157d371967fae15517731789d9b01661d048
+ ci/github-script/bot.js | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index f178b6028783..ffa71892c1e8 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -145,10 +145,22 @@ module.exports = async ({ github, context, core, dry }) => {
+ 
+     // This API request is important for the merge-conflict label, because it triggers the
+     // creation of a new test merge commit. This is needed to actually determine the state of a PR.
++    //
++    // NOTE (2025-12-15): Temporarily skipping mergeability checks here
++    // on GitHub’s request to measure the impact of the resulting ref
++    // writes on their internal metrics; merge conflicts resulting from
++    // changes to target branches will not have labels applied for the
++    // duration. The label should still be updated on pushes.
++    //
++    // TODO: Restore mergeability checks in some form after a few days
++    // or when we hear back from GitHub.
+     const pull_request = (
+       await github.rest.pulls.get({
+         ...context.repo,
+         pull_number,
++        // Undocumented parameter (as of 2025-12-15), added by GitHub
++        // for us; stability unclear.
++        skip_mergeability_checks: true,
+       })
+     ).data
+ 
