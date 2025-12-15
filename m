@@ -1,15 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "fetchurl, fetchgitlab: fix curlOpts extension"
-Date: Mon, 15 Dec 2025 18:27:45 +0000
-Message-ID: <470831.merged.1765823265@nixpkgs.nixlore.dev>
-In-Reply-To: <470831@nixpkgs.nixlore.dev>
-References: <470831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Mon, 15 Dec 2025 18:27:49 +0000
+Message-ID: <470883.rc2620419980@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2618814912@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2618814912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470831
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2620419980
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cbd4c3667dcb2764d1436ea5e43f0d88116f046.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -57,17 +57,34 @@ let
+> [...]
+> +            fi
+> +          done
+> +
+> +          rmdir runtime/queries 2>/dev/null || true
+> +          rmdir runtime 2>/dev/null || true
+> +        fi
+> +      '';
+>      };
+
+> or default to just include everything.
+
+I don't think we should include everything by default. It makes the runtimepath quite large.
