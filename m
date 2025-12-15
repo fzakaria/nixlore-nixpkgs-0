@@ -1,39 +1,24 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.13.8 -> 1.13.9
-Date: Mon, 15 Dec 2025 13:50:00 +0000
-Message-ID: <471032.patch.69503cbdad31@nixpkgs.nixlore.dev>
-In-Reply-To: <471032@nixpkgs.nixlore.dev>
-References: <471032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vencord: 1.13.8 -> 1.13.9
+Date: Mon, 15 Dec 2025 13:50:15 +0000
+Message-ID: <471033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471032/commits/69503cbdad314ed40c3802984f8b95f629f4c538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471033
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 527bbae9f1eb88ccab2afccd87d5933a9e2c4a18)
----
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470990.
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index a13e5fb9e05e..c348500397c1 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.13.8";
-+  version = "1.13.9";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qVR5LcRWuh5KUoK0VRTpjEK3Er8VNjb71NP5G3RSDQM=";
-+    hash = "sha256-AvwYAsc/dozSfIGPcsySAqOa47jg6bXvHj53eVsjYiM=";
-   };
- 
-   patches = [ ./fix-deps.patch ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471033
+base-commit: cbd731c6378e07e393ad1bf16538814579fde674
