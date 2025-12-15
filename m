@@ -1,36 +1,25 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.krohnkite: moved to codeberg.org
-Date: Mon, 15 Dec 2025 13:19:17 +0000
-Message-ID: <471015.r3578157568@nixpkgs.nixlore.dev>
-In-Reply-To: <471015@nixpkgs.nixlore.dev>
-References: <471015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
+Date: Mon, 15 Dec 2025 13:19:25 +0000
+Message-ID: <470593.rc2619409974@nixpkgs.nixlore.dev>
+In-Reply-To: <470593.rc2617352671@nixpkgs.nixlore.dev>
+References: <470593@nixpkgs.nixlore.dev> <470593.rc2617352671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471015#pullrequestreview-3578157568
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2619409974
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/go/gopass-hibp/package.nix b/pkgs/by-name/go/gopass-hibp/package.nix
+> @@ -32,7 +41,18 @@ buildGoModule (finalAttrs: {
+>  
+>    postFixup = ''
+>      wrapProgram $out/bin/gopass-hibp \
+> -      --prefix PATH : "${lib.makeBinPath [ gopass ]}"
+> +      --prefix PATH : "${gopass.wrapperPath}"
 
-I assume you're also looking into the build failure? https://logs.ofborg.org/?key=nixos/nixpkgs.471015&attempt_id=345148c1-f10f-49e3-a774-cc0481320c0d
+> I noticed that `gopass-jsonapi` doesn’t wrap the gopass binary, so I followed the same approach. After removing it, the version check in gopass-hibp still works (it initializes the gopass API instance). However, keeping it there might not be a bad idea either.
 
-```
-       >   adding: pkg/contents/code/main.js (stored 0%)
-       >   adding: pkg/contents/code/script.js (deflated 84%)
-       >   adding: pkg/metadata.json (deflated 45%)
-       > Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
-       > Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
-       > If this causes problems, reconfigure your locale. See the locale(1) manual
-       > for more information.
-       > kf.package: Invalid metadata for package structure "KWin/Script"
-       > kf.package: Invalid metadata for package structure "KWin/Script"
-       > Package type "KWin/Script" not found
-       > kf.package: Invalid metadata for package structure "KWin/Script"
-       > Error: Installation of /build/source/krohnkite.kwinscript failed: Could not load package structure KWin/Script
-       For full logs, run:
-         nix log /nix/store/99s82zigwdgv6z2hs6gl3alwdz3m1arg-krohnkite-0.9.9.2.drv
-```
-
-Looks like the kwin dependency should be needed after all?
+I see, thanks for clarifying. I'd remove it. In general it is a good idea to make the build closure as small as possible. In this case I assume it is using `gopass`' as a Go library, and in that case there's no chance it will be used from our `buildInputs`, now or in the near future.
