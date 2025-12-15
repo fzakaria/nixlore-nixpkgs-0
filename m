@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.6.0 -> 0.6.3
+Subject: Re: [PATCH 0/1] pywal16: 3.8.12 -> 3.8.13
 Date: Mon, 15 Dec 2025 05:43:23 +0000
-Message-ID: <470863.merged.1765777403@nixpkgs.nixlore.dev>
-In-Reply-To: <470863@nixpkgs.nixlore.dev>
-References: <470863@nixpkgs.nixlore.dev>
+Message-ID: <470913.merged.1765777403@nixpkgs.nixlore.dev>
+In-Reply-To: <470913@nixpkgs.nixlore.dev>
+References: <470913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470913
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 492fdeacb1cef8cb2e532b8a12e78afb7a977c34.
+Merged into master as 9792f74fef4620ad0aa5142e8973374c697f106a.
