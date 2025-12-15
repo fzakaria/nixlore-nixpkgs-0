@@ -1,27 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Mon, 15 Dec 2025 12:55:21 +0000
-Message-ID: <470774.rc2619316404@nixpkgs.nixlore.dev>
-In-Reply-To: <470774.rc2619115272@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev> <470774.rc2619115272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.krohnkite: moved to codeberg.org
+Date: Mon, 15 Dec 2025 12:59:17 +0000
+Message-ID: <471015.rc2619328494@nixpkgs.nixlore.dev>
+In-Reply-To: <471015.patch.3009b7c3972a@nixpkgs.nixlore.dev>
+References: <471015@nixpkgs.nixlore.dev> <471015.patch.3009b7c3972a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#discussion_r2619316404
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471015#discussion_r2619328494
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
-> @@ -37,14 +37,14 @@
+> diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
+> @@ -2,20 +2,21 @@
 > [...]
->    kotlin' = kotlin.overrideAttrs (oldAttrs: {
-> -    version = "2.1.10";
-> +    version = "2.2.20";
->      src = fetchurl {
->        url = oldAttrs.src.url;
-> -      sha256 = "sha256-xuniY2iJgo4ZyIEdWriQhiU4yJ3CoxAZVt/uPCqLprE=";
-> +      hash = "sha256-gfAmTJBztcu9s/+EGM8sXawHaHn8FW+hpkYvWlrMRCA=";
->      };
+>    nix-update-script,
+>    buildNpmPackage,
+> -  fetchFromGitHub,
+> +  fetchFromGitea,
+>    nodejs_22,
+> -  kwin,
+> -  kpackage,
+> +  kdePackages,
 
-Ah, so this is more about overriding the `hash`. I see.
+nit: drive-by fixes are appreciated, but please separate out these changes into a separate code cleanup commit.
