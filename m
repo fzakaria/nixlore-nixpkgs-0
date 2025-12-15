@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 25.11.1-0 -> 25.11.2-0
-Date: Mon, 15 Dec 2025 10:00:53 +0000
-Message-ID: <470204.merged.1765792853@nixpkgs.nixlore.dev>
-In-Reply-To: <470204@nixpkgs.nixlore.dev>
-References: <470204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk-ciel: init at 2.3.1
+Date: Mon, 15 Dec 2025 10:47:13 +0000
+Message-ID: <470163.rc2618902084@nixpkgs.nixlore.dev>
+In-Reply-To: <470163.rc2616363592@nixpkgs.nixlore.dev>
+References: <470163@nixpkgs.nixlore.dev> <470163.rc2616363592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470163#discussion_r2618902084
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a34c3f03675debb706388a9b27b466384105546.
+> diff --git a/pkgs/by-name/py/python-ciel/package.nix b/pkgs/by-name/py/python-ciel/package.nix
+> @@ -0,0 +1,43 @@
+> +{ lib
+
+Done.
