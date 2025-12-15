@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/reaction: init
-Date: Mon, 15 Dec 2025 08:34:55 +0000
-Message-ID: <468019.r3576992727@nixpkgs.nixlore.dev>
-In-Reply-To: <468019@nixpkgs.nixlore.dev>
-References: <468019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.literalExpression: tag generated code blocks with `nix`, add usage example and describe function arg; lib.literalCode: init
+Date: Mon, 15 Dec 2025 09:42:21 +0000
+Message-ID: <467878.r3577283853@nixpkgs.nixlore.dev>
+In-Reply-To: <467878@nixpkgs.nixlore.dev>
+References: <467878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468019#pullrequestreview-3576992727
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467878#pullrequestreview-3577283853
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Great work Phani. I requested few small changes but otherwise looks OK to me. Thank you !
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
