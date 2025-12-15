@@ -1,31 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Minor `check-meta.nix` optimisations and cleanups
-Date: Mon, 15 Dec 2025 13:43:28 +0000
-Message-ID: <466947.rc2619493241@nixpkgs.nixlore.dev>
-In-Reply-To: <466947.patch.660cecdc16ce@nixpkgs.nixlore.dev>
-References: <466947@nixpkgs.nixlore.dev> <466947.patch.660cecdc16ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memos: 0.25.2 -> 0.25.3
+Date: Mon, 15 Dec 2025 14:13:40 +0000
+Message-ID: <466674.r3578412562@nixpkgs.nixlore.dev>
+In-Reply-To: <466674@nixpkgs.nixlore.dev>
+References: <466674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466947#discussion_r2619493241
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466674#pullrequestreview-3578412562
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -467,115 +420,116 @@ let
-> [...]
-> +        remediation = remediate_allowlist "NonSource" (remediate_predicate "allowNonSourcePredicate") attrs;
->        }
->      else if hasDeniedBroken attrs then
->        {
-> -        valid = "no";
->          reason = "broken";
->          errormsg = "is marked as broken";
-> +        remediation = remediate_allowlist "Broken" (x: "");
+Approved.
 
-```suggestion
-        remediation = remediate_allowlist "Broken" (x: "") attrs;
-```
+LGTM
 
-This was the problem/fix for reference
+Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
