@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.25.2 -> 1.26.1
-Date: Mon, 15 Dec 2025 21:57:22 +0000
-Message-ID: <460402.merged.1765835842@nixpkgs.nixlore.dev>
-In-Reply-To: <460402@nixpkgs.nixlore.dev>
-References: <460402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uniqtoo: init at 0.3.0
+Date: Mon, 15 Dec 2025 22:46:15 +0000
+Message-ID: <460431.rc2621104945@nixpkgs.nixlore.dev>
+In-Reply-To: <460431.patch.fba4c094c30c@nixpkgs.nixlore.dev>
+References: <460431@nixpkgs.nixlore.dev> <460431.patch.fba4c094c30c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460402
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460431#discussion_r2621104945
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47ed440963a4af3b5e7a25cdd41e3e0c7e19af86.
+> diff --git a/pkgs/by-name/un/uniqtoo/package.nix b/pkgs/by-name/un/uniqtoo/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-PwEplSiFw+MNY61V2q9EhyYARQuaHvZ74Iv41dTVWIY=";
+> +
+> +  meta = {
+> +    description = "A version of `sort | uniq -c` with output that updates in real-time as each line is parsed";
+> +    homepage = "https://github.com/JakeWharton/uniqtoo/";
+> +    license = lib.licenses.asl20;
+
+```suggestion
+    license = lib.licenses.asl20;
+    platforms = lib.platforms.unix;
+```
