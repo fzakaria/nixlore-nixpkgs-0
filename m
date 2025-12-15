@@ -1,28 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 19.5 -> 19.6
-Date: Mon, 15 Dec 2025 16:53:25 +0000
-Message-ID: <470778.c3656664640@nixpkgs.nixlore.dev>
-In-Reply-To: <470778@nixpkgs.nixlore.dev>
-References: <470778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-create-agent: use go 1.24
+Date: Mon, 15 Dec 2025 16:55:30 +0000
+Message-ID: <470717.merged.1765817730@nixpkgs.nixlore.dev>
+In-Reply-To: <470717@nixpkgs.nixlore.dev>
+References: <470717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470778#issuecomment-3656664640
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470778`
-Commit: `6fb563c61f9b772e7dbf21b894936fffe35b656d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ddnet
-- ddnet-server
+Merged into master as 9862b03dfde6329bea8fa547d798684b1c4d0ad5.
