@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.7.4 -> 0.7.7
-Date: Mon, 15 Dec 2025 09:19:15 +0000
-Message-ID: <470923.c3654589593@nixpkgs.nixlore.dev>
-In-Reply-To: <470923@nixpkgs.nixlore.dev>
-References: <470923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_8: 1.8.4 -> 1.8.5
+Date: Mon, 15 Dec 2025 09:24:20 +0000
+Message-ID: <470916.c3654610857@nixpkgs.nixlore.dev>
+In-Reply-To: <470916@nixpkgs.nixlore.dev>
+References: <470916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470923#issuecomment-3654589593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470916#issuecomment-3654610857
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@psibi wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: psibi is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 470916 --additional-package kanidm_1_8.tests`
+Commit: `15938197b148563a92feea6fe43f41fcf4436bc4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kanidmWithSecretProvisioning_1_8
+- kanidm_1_8
+- kanidm_1_8.tests.kanidm
+- kanidm_1_8.tests.kanidm-provisioning
