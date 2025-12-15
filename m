@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.libplasma: fix build nondeterminism
-Date: Mon, 15 Dec 2025 16:32:09 +0000
-Message-ID: <470994.merged.1765816329@nixpkgs.nixlore.dev>
-In-Reply-To: <470994@nixpkgs.nixlore.dev>
-References: <470994@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.nitrokey (and as a result pynitrokey)
+Date: Mon, 15 Dec 2025 16:34:17 +0000
+Message-ID: <470699.c3656571869@nixpkgs.nixlore.dev>
+In-Reply-To: <470699@nixpkgs.nixlore.dev>
+References: <470699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470994
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470699#issuecomment-3656571869
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abc60b5f8fc0040ea0ff6f633e0263336e5361c.
+Fixed by https://github.com/NixOS/nixpkgs/pull/470692.
