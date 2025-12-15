@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linphone: fix sdk hash
-Date: Mon, 15 Dec 2025 19:23:26 +0000
-Message-ID: <471087.c3657224325@nixpkgs.nixlore.dev>
-In-Reply-To: <471087@nixpkgs.nixlore.dev>
-References: <471087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xarray: 2025.10.1 -> 2025.12.0
+Date: Mon, 15 Dec 2025 19:26:39 +0000
+Message-ID: <471078.c3657240627@nixpkgs.nixlore.dev>
+In-Reply-To: <471078@nixpkgs.nixlore.dev>
+References: <471078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471087#issuecomment-3657224325
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471078#issuecomment-3657240627
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. Can you do some basic testing?
+Thanks for the patch. This can go straight to branch `master`. And, speaking of this package, we can simply update it to [v2025.12.0](https://github.com/pydata/xarray/releases/tag/v2025.12.0) which was released last week.
