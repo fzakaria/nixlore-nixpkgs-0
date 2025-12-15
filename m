@@ -1,17 +1,19 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-ice: 2025.04.06 -> 2025.12.08
-Date: Mon, 15 Dec 2025 10:49:05 +0000
-Message-ID: <470622.c3654984466@nixpkgs.nixlore.dev>
-In-Reply-To: <470622@nixpkgs.nixlore.dev>
-References: <470622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.91.1 -> 1.92.0
+Date: Mon, 15 Dec 2025 10:54:52 +0000
+Message-ID: <470993.r3577577711@nixpkgs.nixlore.dev>
+In-Reply-To: <470993@nixpkgs.nixlore.dev>
+References: <470993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470622#issuecomment-3654984466
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470993#pullrequestreview-3577577711
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @xddxdd @luochen1990 @wrvsrx Should we use `unstableGitUpdater` instead in this package since there are many daily updates to the dictionary (e.g. [iDvel/rime-ice@fa290a9](https://github.com/iDvel/rime-ice/commit/fa290a9c234377084b32ce148ba3056ac1bc1198))?
+Approved.
 
-I'm on the fence about this - both choices seem fine to me.
+Diff LGTM.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
