@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.bleak: 1.1.1 -> 2.0.0
-Date: Mon, 15 Dec 2025 22:17:44 +0000
-Message-ID: <471161.closed.1765837064@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 22:17:46 +0000
+Message-ID: <471161.reopened.1765837066@nixpkgs.nixlore.dev>
 In-Reply-To: <471161@nixpkgs.nixlore.dev>
 References: <471161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
