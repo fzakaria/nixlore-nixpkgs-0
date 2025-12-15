@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3packages.countryinfo: init at 1.0.0
-Date: Mon, 15 Dec 2025 14:02:59 +0000
-Message-ID: <462880.c3655804417@nixpkgs.nixlore.dev>
-In-Reply-To: <462880@nixpkgs.nixlore.dev>
-References: <462880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gdal: 3.11.4 -> 3.12.0
+Date: Mon, 15 Dec 2025 14:18:24 +0000
+Message-ID: <462971.c3655886222@nixpkgs.nixlore.dev>
+In-Reply-To: <462971@nixpkgs.nixlore.dev>
+References: <462971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462880#issuecomment-3655804417
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971#issuecomment-3655886222
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6165
+GDAL 3.12 issue reported in OTB - https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues/2525
