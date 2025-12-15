@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homerow: init at 1.5.3
-Date: Mon, 15 Dec 2025 06:18:49 +0000
-Message-ID: <470905.c3653569008@nixpkgs.nixlore.dev>
-In-Reply-To: <470905@nixpkgs.nixlore.dev>
-References: <470905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imake: fix for structuredAttrs
+Date: Mon, 15 Dec 2025 06:19:52 +0000
+Message-ID: <470742.r3576570321@nixpkgs.nixlore.dev>
+In-Reply-To: <470742@nixpkgs.nixlore.dev>
+References: <470742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470905#issuecomment-3653569008
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470742#pullrequestreview-3576570321
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
+Approved.
+
+lgtm
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
