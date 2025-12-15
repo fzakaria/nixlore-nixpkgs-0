@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uv-dynamic-versioning: 0.11.2 -> 0.12.0
-Date: Mon, 15 Dec 2025 12:32:11 +0000
-Message-ID: <471014.patch.f80691b3001e@nixpkgs.nixlore.dev>
-In-Reply-To: <471014@nixpkgs.nixlore.dev>
-References: <471014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.10.4 -> 0.10.6
+Date: Mon, 15 Dec 2025 12:36:13 +0000
+Message-ID: <470668.merged.1765802173@nixpkgs.nixlore.dev>
+In-Reply-To: <470668@nixpkgs.nixlore.dev>
+References: <470668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471014/commits/f80691b3001ec2cdd6edb08fb4137c3957379210
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470668
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/uv-dynamic-versioning/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-index 0c0d0ff317d7..7c7b85951e23 100644
---- a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-+++ b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "uv-dynamic-versioning";
--  version = "0.11.2";
-+  version = "0.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     tag = "v${version}";
-     # Tests perform mock operations on the local repo
-     leaveDotGit = true;
--    hash = "sha256-KB5EhXXQfaxAWM3DpkRxpBbelJc25btTtTppSn38b3o=";
-+    hash = "sha256-wa77MZnKa8Kvswli2cymUtpXRumnocaJ0xn4h3J/DAs=";
-   };
- 
-   build-system = [
+Merged into master as 53fd75151b5b49f6bf6bdf5f2b6958cb22482c48.
