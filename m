@@ -1,55 +1,56 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] treewide: fix missing python3Packages with those that live on pypi
-Date: Mon, 15 Dec 2025 23:14:06 +0000
-Message-ID: <471179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.e3-testsuite: move src from missing github release to pypi
+Date: Mon, 15 Dec 2025 23:14:07 +0000
+Message-ID: <471179.patch.b6b70ac424d2@nixpkgs.nixlore.dev>
+In-Reply-To: <471179@nixpkgs.nixlore.dev>
+References: <471179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179/commits/b6b70ac424d279c4517879b12bd4ede90ae5d4c4
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supercedes #470777 -- an attempt to address feedback and make the PR smaller
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/e3-testsuite/default.nix         | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471179
-base-commit: 0ebe8d248e3b2d8b993fe437eccd9113e0261d9b
+diff --git a/pkgs/development/python-modules/e3-testsuite/default.nix b/pkgs/development/python-modules/e3-testsuite/default.nix
+index f0a95773a889..2b160c180727 100644
+--- a/pkgs/development/python-modules/e3-testsuite/default.nix
++++ b/pkgs/development/python-modules/e3-testsuite/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   e3-core,
+-  fetchFromGitHub,
++  fetchPypi,
+   pythonOlder,
+   setuptools,
+ }:
+@@ -14,11 +14,10 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.9";
+ 
+-  src = fetchFromGitHub {
+-    owner = "AdaCore";
+-    repo = "e3-testsuite";
+-    tag = "v${version}";
+-    hash = "sha256-qG8SHwogBle3demgFJCqcfCh5ktLvOqh2XSwxPCANFk=";
++  src = fetchPypi {
++    inherit version;
++    pname = "e3_testsuite";
++    hash = "sha256-Vu43fIl2ZhmvtwPXPM3GIYojtgwv33zh/3tKNvlUw/Q=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -29,7 +28,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Generic testsuite framework in Python";
+-    changelog = "https://github.com/AdaCore/e3-testsuite/releases/tag/${src.tag}";
++    changelog = "https://github.com/AdaCore/e3-testsuite/releases/tag/${version}";
+     homepage = "https://github.com/AdaCore/e3-testsuite/";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ heijligen ];
