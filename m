@@ -1,27 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: 6.1.17 -> 6.2.0
-Date: Mon, 15 Dec 2025 12:26:48 +0000
-Message-ID: <468836.c3655350379@nixpkgs.nixlore.dev>
-In-Reply-To: <468836@nixpkgs.nixlore.dev>
-References: <468836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] rtl88x2bu: unstable-2025-05-29 -> unstable-2025-12-4
+Date: Mon, 15 Dec 2025 12:33:23 +0000
+Message-ID: <468993.closed.1765802003@nixpkgs.nixlore.dev>
+In-Reply-To: <468993@nixpkgs.nixlore.dev>
+References: <468993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468836#issuecomment-3655350379
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468993
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 468836`
-Commit: `36050605d9b42eafcc03606d7f6f7e82872ef6d8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- asusctl
+Closed without merging.
