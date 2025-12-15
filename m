@@ -1,40 +1,31 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] python3Packages.pyls-flake8: correct typo in src.version
-Date: Mon, 15 Dec 2025 23:15:36 +0000
-Message-ID: <471180.patch.846995b52985@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] python3Packages.pylxd: correct typo in src.owner
+Date: Mon, 15 Dec 2025 23:15:37 +0000
+Message-ID: <471180.patch.f249d7e99357@nixpkgs.nixlore.dev>
 In-Reply-To: <471180@nixpkgs.nixlore.dev>
 References: <471180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/846995b529852aed60993ee85e41e592434fc8f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/f249d7e99357dc8a120e1b314c8e3314382d2375
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyls-flake8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pylxd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyls-flake8/default.nix b/pkgs/development/python-modules/pyls-flake8/default.nix
-index 02a8af9b187c..166d1513fa50 100644
---- a/pkgs/development/python-modules/pyls-flake8/default.nix
-+++ b/pkgs/development/python-modules/pyls-flake8/default.nix
-@@ -7,7 +7,7 @@
-   pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/pylxd/default.nix b/pkgs/development/python-modules/pylxd/default.nix
+index 152b603bb80f..f85e83f37d7a 100644
+--- a/pkgs/development/python-modules/pylxd/default.nix
++++ b/pkgs/development/python-modules/pylxd/default.nix
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "pyls-flake8";
-   version = "0.4.0";
-   format = "setuptools";
-@@ -16,7 +16,7 @@ buildPythonPackage {
    src = fetchFromGitHub {
-     owner = "emanspeaks";
-     repo = "pyls-flake8";
--    rev = "v{version}";
-+    rev = "v${version}";
-     sha256 = "14wkmwh8mqr826vdzxhvhdwrnx2akzmnbv3ar391qs4imwqfjx3l";
-   };
- 
+-    owner = "canonica";
++    owner = "canonical";
+     repo = "pylxd";
+     tag = version;
+     hash = "sha256-Q4GMz7HFpJNPYlYgLhE0a7mVCwNpdbw4XVcUGQ2gUJ0=";
