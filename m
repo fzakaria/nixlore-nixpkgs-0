@@ -1,67 +1,57 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python3Packages.sacremoses: switch src to Pypi since github release missing, update homepage
-Date: Mon, 15 Dec 2025 23:14:14 +0000
-Message-ID: <471179.patch.f68e969c726f@nixpkgs.nixlore.dev>
-In-Reply-To: <471179@nixpkgs.nixlore.dev>
-References: <471179@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] treewide: fix typos in python3Packages srcs that prevent build from being found
+Date: Mon, 15 Dec 2025 23:15:22 +0000
+Message-ID: <471180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179/commits/f68e969c726f0af5fa0d0b69b68b7cebd8122769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sacremoses/default.nix     | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
-index 9bcfb97d989b..0c0002577169 100644
---- a/pkgs/development/python-modules/sacremoses/default.nix
-+++ b/pkgs/development/python-modules/sacremoses/default.nix
-@@ -1,7 +1,7 @@
- {
-   buildPythonPackage,
-   lib,
--  fetchFromGitHub,
-+  fetchPypi,
-   click,
-   six,
-   tqdm,
-@@ -14,11 +14,13 @@ buildPythonPackage rec {
-   version = "0.0.35";
-   format = "setuptools";
- 
--  src = fetchFromGitHub {
--    owner = "alvations";
--    repo = "sacremoses";
--    rev = version;
--    sha256 = "1gzr56w8yx82mn08wax5m0xyg15ym4ri5l80gmagp8r53443j770";
-+  # pypi does not include tests
-+  # new source is https://github.com/hplt-project/sacremoses
-+  # but lacks release 0.0.35
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "sacremoses";
-+    hash = "sha256-HoTalcvb/Iu8FIwP61pHN8XZdXBxt56MESnkSUEOQQo=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,14 +30,10 @@ buildPythonPackage rec {
-     joblib
-   ];
- 
--  nativeCheckInputs = [ pytest ];
--  # ignore tests which call to remote host
--  checkPhase = ''
--    pytest -k 'not truecase'
--  '';
-+  doInstallCheck = false;
- 
-   meta = {
--    homepage = "https://github.com/alvations/sacremoses";
-+    homepage = "https://github.com/hplt-project/sacremoses";
-     description = "Python port of Moses tokenizer, truecaser and normalizer";
-     mainProgram = "sacremoses";
-     license = lib.licenses.lgpl21Plus;
+supercedes https://github.com/NixOS/nixpkgs/pull/470777 -- an attempt to address feedback and make the PR smaller
+
+I'd like to make this smaller, but I'm running out of time. Will try again tomorrow
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471180
+base-commit: d0cff7468e49d640f92b6427d5042c1607602784
