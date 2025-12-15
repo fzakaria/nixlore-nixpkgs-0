@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eliza: 0-unstable-2025-12-03 -> 0-unstable-2025-12-13
-Date: Mon, 15 Dec 2025 22:11:14 +0000
-Message-ID: <471004.r3580390483@nixpkgs.nixlore.dev>
-In-Reply-To: <471004@nixpkgs.nixlore.dev>
-References: <471004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxemoji: 0.3.1 -> 0.3.2
+Date: Mon, 15 Dec 2025 22:12:32 +0000
+Message-ID: <471012.r3580393454@nixpkgs.nixlore.dev>
+In-Reply-To: <471012@nixpkgs.nixlore.dev>
+References: <471012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471004#pullrequestreview-3580390483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471012#pullrequestreview-3580393454
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
