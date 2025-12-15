@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal16: 3.8.12 -> 3.8.13
-Date: Mon, 15 Dec 2025 05:38:15 +0000
-Message-ID: <470913.c3653285536@nixpkgs.nixlore.dev>
-In-Reply-To: <470913@nixpkgs.nixlore.dev>
-References: <470913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.12 -> 1.12.13
+Date: Mon, 15 Dec 2025 05:42:55 +0000
+Message-ID: <470928.c3653321652@nixpkgs.nixlore.dev>
+In-Reply-To: <470928@nixpkgs.nixlore.dev>
+References: <470928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470913#issuecomment-3653285536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470928#issuecomment-3653321652
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 470928`
+Commit: [`12986408a1d0c3b8e7a3db32d8a213dc3d3d21b5`](https://github.com/NixOS/nixpkgs/commit/12986408a1d0c3b8e7a3db32d8a213dc3d3d21b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12986408a1d0c3b8e7a3db32d8a213dc3d3d21b5..pull/470928/head))
+Merge: [`ef1e482716aa66b0b0f210d23c3b16c1dcefaff1`](https://github.com/NixOS/nixpkgs/commit/ef1e482716aa66b0b0f210d23c3b16c1dcefaff1)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20221578050
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
