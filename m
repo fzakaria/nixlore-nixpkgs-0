@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] xen: mark versions older than 4.18 as EOL
-Date: Mon, 15 Dec 2025 09:01:05 +0000
-Message-ID: <470969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen: mark versions older than 4.18 as EOL
+Date: Mon, 15 Dec 2025 09:01:06 +0000
+Message-ID: <470969.patch.8e0a17069b20@nixpkgs.nixlore.dev>
+In-Reply-To: <470969@nixpkgs.nixlore.dev>
+References: <470969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470969/commits/8e0a17069b20b16229b03dde6f09dfa252ac2c70
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470065.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+(cherry picked from commit c4216b1d7ed539faf18d596a7899bd491aff00f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/470969
-base-commit: c78759e301db969ea10c2479ee61bcd1e8feec6c
+ pkgs/by-name/xe/xen/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 147c0847caa3..03c634a84b7a 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -89,7 +89,7 @@ let
+     ;
+ 
+   # Mark versions older than minSupportedVersion as EOL.
+-  minSupportedVersion = "4.17";
++  minSupportedVersion = "4.18";
+ 
+   scriptDeps =
+     let
