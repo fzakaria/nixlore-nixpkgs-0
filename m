@@ -1,10 +1,10 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: python3Packages.charset-normalizer 3.4.3 -> 3.4.4
-Date: Mon, 15 Dec 2025 23:19:57 +0000
-Message-ID: <471182@nixpkgs.nixlore.dev>
+Subject: Update Request: shaderc 2025.3 -> 2025.5
+Date: Mon, 15 Dec 2025 23:21:06 +0000
+Message-ID: <471183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471183
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-python3Packages.charset-normalizer
+shaderc
 
 ### Upstream version
 
-3.4.4
+2025.5
 
 ### Nixpkgs version
 
-3.4.3
+2025.3
 
 ### Changelog
 
-https://github.com/jawah/charset_normalizer/blob/3.4.4/CHANGELOG.md
+_No response_
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-@fabaff
+
 
 ---
 
@@ -57,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/471182
+GitHub: https://github.com/NixOS/nixpkgs/issues/471183
