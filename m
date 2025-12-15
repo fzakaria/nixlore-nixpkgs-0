@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/47] git-cliff: 2.10.1 -> 2.11.0
-Date: Mon, 15 Dec 2025 09:52:01 +0000
-Message-ID: <470977.patch.f06967250998@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/47] netdata: fix meta.changelog
+Date: Mon, 15 Dec 2025 09:52:02 +0000
+Message-ID: <470977.patch.0ca80f625370@nixpkgs.nixlore.dev>
 In-Reply-To: <470977@nixpkgs.nixlore.dev>
 References: <470977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470977/commits/f06967250998c4e5fd7bd12e16459f404e33f8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470977/commits/0ca80f625370827998e47ea541d53175d6fd53a3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-cliff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/system/netdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-cliff/package.nix b/pkgs/by-name/gi/git-cliff/package.nix
-index 36d11de597c9..a707879b85f9 100644
---- a/pkgs/by-name/gi/git-cliff/package.nix
-+++ b/pkgs/by-name/gi/git-cliff/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index a1ee8907459d..577602cfca9e 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -334,11 +334,11 @@ stdenv.mkDerivation (
+       tests.netdata = nixosTests.netdata;
+     };
  
- rustPlatform.buildRustPackage rec {
-   pname = "git-cliff";
--  version = "2.10.1";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "git-cliff";
-     rev = "v${version}";
--    hash = "sha256-AFNOnFX/U0HkVypzrt1LELMiXshgVJ6q52ga74V9J9w=";
-+    hash = "sha256-sXcDNt8aaruppH7rEn5EpVTkfKZVrFZdI8mnLrIxC44=";
-   };
- 
--  cargoHash = "sha256-6B65R/6VVUm7OZs/8UmJTEQ0htWBas1kxQj0qQ0QW+4=";
-+  cargoHash = "sha256-d7oEkoQB8+wbyYK4DE+pXIiiHzfU67UDpKbWrHMFyBQ=";
- 
-   # attempts to run the program on .git in src which is not deterministic
-   doCheck = false;
+-    meta = with lib; {
++    meta = {
+       broken = stdenv.buildPlatform != stdenv.hostPlatform || withEbpf;
+       description = "Real-time performance monitoring tool";
+       homepage = "https://www.netdata.cloud/";
+-      changelog = "https://github.com/netdata/netdata/releases/tag/v${version}";
++      changelog = "https://github.com/netdata/netdata/releases/tag/v${finalAttrs.version}";
+       license = [ lib.licenses.gpl3Plus ] ++ lib.optionals withCloudUi [ lib.licenses.ncul1 ];
+       mainProgram = "netdata";
+       platforms = lib.platforms.unix;
