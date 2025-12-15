@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solanum: 0-unstable-2025-10-23 -> 0-unstable-2025-12-10
-Date: Mon, 15 Dec 2025 16:48:03 +0000
-Message-ID: <471073.merged.1765817283@nixpkgs.nixlore.dev>
-In-Reply-To: <471073@nixpkgs.nixlore.dev>
-References: <471073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kirigami: backport patch recommended by upstream
+Date: Mon, 15 Dec 2025 16:53:33 +0000
+Message-ID: <471072.merged.1765817613@nixpkgs.nixlore.dev>
+In-Reply-To: <471072@nixpkgs.nixlore.dev>
+References: <471072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471072
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0c9e5ba7379bfc52b3ce7321bf5ba26a412dabe.
+Merged into master as 90c310bbb8be905f738999560b36b872904fd406.
