@@ -1,76 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.8 -> 1.2.9
-Date: Mon, 15 Dec 2025 22:13:26 +0000
-Message-ID: <471159.c3657829736@nixpkgs.nixlore.dev>
-In-Reply-To: <471159@nixpkgs.nixlore.dev>
-References: <471159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bleak: 1.1.1 -> 2.0.0
+Date: Mon, 15 Dec 2025 22:17:34 +0000
+Message-ID: <471161.r3580408049@nixpkgs.nixlore.dev>
+In-Reply-To: <471161@nixpkgs.nixlore.dev>
+References: <471161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471159#issuecomment-3657829736
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471161#pullrequestreview-3580408049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471159`
-Commit: `94ddadad23e90f1c8d59e9cb33ca9a4c5b53f747`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.oelint-data
-- python312Packages.oelint-data.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.oelint-data
-- python312Packages.oelint-data.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.oelint-data
-- python312Packages.oelint-data.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python312Packages.oelint-data
-- python312Packages.oelint-data.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
+The PR's base branch is set to `master`, but 978 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 780e81e5edf9f860c3a679fe5579d620396ce3f0 cf47a4aa920036281f7541ae44bbf607ce79e548
+  git push --force-with-lease
+  ```
