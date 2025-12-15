@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: fix handling of fallback URLs
-Date: Mon, 15 Dec 2025 09:03:35 +0000
-Message-ID: <470643.rc2618557418@nixpkgs.nixlore.dev>
-In-Reply-To: <470643.rc2617401278@nixpkgs.nixlore.dev>
-References: <470643@nixpkgs.nixlore.dev> <470643.rc2617401278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/OWNERS: remove fricklerhandwerk from docs
+Date: Mon, 15 Dec 2025 09:03:39 +0000
+Message-ID: <470958.c3654522813@nixpkgs.nixlore.dev>
+In-Reply-To: <470958@nixpkgs.nixlore.dev>
+References: <470958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643#discussion_r2618557418
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470958#issuecomment-3654522813
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-
-Since spaces are invalid in URLs, this should be OK in practice, right?
+To avoid merge conflicts, it would be best to include both removals in one PR.
