@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki,promtail: 3.6.2 -> 3.6.3
-Date: Mon, 15 Dec 2025 19:12:28 +0000
-Message-ID: <469952.c3657180361@nixpkgs.nixlore.dev>
-In-Reply-To: <469952@nixpkgs.nixlore.dev>
-References: <469952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Mon, 15 Dec 2025 19:29:42 +0000
+Message-ID: <469788.c3657252174@nixpkgs.nixlore.dev>
+In-Reply-To: <469788@nixpkgs.nixlore.dev>
+References: <469788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469952#issuecomment-3657180361
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3657252174
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471106
+Can merge when someone verified the tests.
