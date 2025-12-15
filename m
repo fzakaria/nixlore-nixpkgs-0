@@ -1,35 +1,23 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-treesitter: 0.10.0-unstable-2025-05-24 -> 0.10.0-unstable-2025-12-29
-Date: Mon, 15 Dec 2025 00:39:59 +0000
-Message-ID: <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
-In-Reply-To: <470883@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
+Date: Mon, 15 Dec 2025 00:41:55 +0000
+Message-ID: <470797.rc2617644673@nixpkgs.nixlore.dev>
+In-Reply-To: <470797.patch.e96fca22db96@nixpkgs.nixlore.dev>
+References: <470797@nixpkgs.nixlore.dev> <470797.patch.e96fca22db96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883/commits/71f1b82b973b6eb347fe9332099ab3cf14cd6e79
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#discussion_r2617644673
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2605.section.md          |    2 +
- pkgs/applications/editors/neovim/utils.nix    |  126 +-
- .../editors/vim/plugins/generated.nix         |    6 +-
- .../nvim-treesitter-parsers/default.nix       |    2 +-
- .../vim/plugins/nvim-treesitter/generated.nix | 8189 +++++++++--------
- .../vim/plugins/nvim-treesitter/overrides.nix |  132 +-
- .../plugins/utils/nvim-treesitter/update.py   |   64 +-
- 7 files changed, 4764 insertions(+), 3757 deletions(-)
+> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+> @@ -101,10 +115,13 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    configureFlags = [
+>      # Audio method falls back from left to right.
+> -    "--with-default-audio-method=\"libao,pulse,alsa,oss\""
+> +    "--with-default-audio-method=\"libao,pipewire,pulse,alsa,oss\""
 
-[nixlore: this patch is 308372 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-parsers/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/nvim-treesitter-parsers/default.nix
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/71f1b82b973b6eb347fe9332099ab3cf14cd6e79.patch
+The pipewire support is only initial according to [0.12 changelog](https://github.com/brailcom/speechd/releases/tag/0.12.0) and there have been [issues reported with it](https://github.com/brailcom/speechd/issues/884#issuecomment-3083838604) so I would only add it after `pulse`.
