@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nm-file-secret-agent: v1.1.0 -> v1.2.0
-Date: Mon, 15 Dec 2025 19:08:09 +0000
-Message-ID: <469889.merged.1765825689@nixpkgs.nixlore.dev>
-In-Reply-To: <469889@nixpkgs.nixlore.dev>
-References: <469889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki,promtail: 3.6.2 -> 3.6.3
+Date: Mon, 15 Dec 2025 19:11:51 +0000
+Message-ID: <469952.merged.1765825911@nixpkgs.nixlore.dev>
+In-Reply-To: <469952@nixpkgs.nixlore.dev>
+References: <469952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469889
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469952
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74b1eb801e91b03cb9f1243bce8ef53a5aefd8cf.
+Merged into master as 4a018685dd527f28d2cccc97a138c771c39c15ff.
