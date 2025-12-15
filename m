@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: drop
-Date: Mon, 15 Dec 2025 00:31:58 +0000
-Message-ID: <469036.merged.1765758718@nixpkgs.nixlore.dev>
-In-Reply-To: <469036@nixpkgs.nixlore.dev>
-References: <469036@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gale
+Date: Mon, 15 Dec 2025 02:43:09 +0000
+Message-ID: <468830.c3652663293@nixpkgs.nixlore.dev>
+In-Reply-To: <468830@nixpkgs.nixlore.dev>
+References: <468830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469036
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468830#issuecomment-3652663293
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db86f959e90b58008b01059d424a3364ca72e300.
+> this seems to be fixed by bumping to `1.11.1`, although after testing [#459342](https://github.com/NixOS/nixpkgs/pull/459342), i'm given a blank white screen on wayland
+> 
+> [@TomaSajt](https://github.com/TomaSajt) [@ToasterUwU](https://github.com/ToasterUwU) are either of you able to test `1.11.1` on wayland vs x11? im hesitant to merge otherwise
+
+This could be a gpu driver thing, I've had issues like this before.
