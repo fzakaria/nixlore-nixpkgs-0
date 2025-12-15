@@ -1,21 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faiss: optional builds for C API and shared libraries
-Date: Mon, 15 Dec 2025 17:09:24 +0000
-Message-ID: <466688.c3656735248@nixpkgs.nixlore.dev>
-In-Reply-To: <466688@nixpkgs.nixlore.dev>
-References: <466688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3Packages.fs: add missing required locale
+Date: Mon, 15 Dec 2025 22:24:23 +0000
+Message-ID: <466656.merged.1765837463@nixpkgs.nixlore.dev>
+In-Reply-To: <466656@nixpkgs.nixlore.dev>
+References: <466656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466688#issuecomment-3656735248
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466656
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes please! Thank you
-
-On December 15, 2025 4:50:15 PM UTC, Cameron ***@***.***> wrote:
->SkamDart left a comment (NixOS/nixpkgs#466688)
->
->@SomeoneSerge - Looks like darwin ci has been queued for almost a week now. I have access to an aarch64-darwin machine, if I ran nixpkgs-review on it and posted the results here, could we merge before waiting on CI?
->
+Merged into master as 99b5ef925777928ac35772e8f12b2c13baced818.
