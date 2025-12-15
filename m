@@ -1,15 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
-Date: Mon, 15 Dec 2025 06:25:48 +0000
-Message-ID: <470569.merged.1765779948@nixpkgs.nixlore.dev>
-In-Reply-To: <470569@nixpkgs.nixlore.dev>
-References: <470569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] androidenv: fix 'latest' where SDK level is not an int
+Date: Mon, 15 Dec 2025 06:26:24 +0000
+Message-ID: <470936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e23332c1c5fa1284e09c80836a86b8d2302ff7c2.
+Bot-based backport to `release-25.11`, triggered by a label in #470569.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470936
+base-commit: 52a9237a50f7335f054b8aa60e0b1bad7420bcf9
