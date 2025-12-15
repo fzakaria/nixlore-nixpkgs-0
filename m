@@ -1,32 +1,47 @@
 From: "Valentin Gagarin" <valentin@gagarin.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/doc: don't link to Nixpkgs devmode guide
-Date: Mon, 15 Dec 2025 08:51:06 +0000
-Message-ID: <470965.patch.2d66ed0c663c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: add note on updating existing content to one-sentence-one-line
+Date: Mon, 15 Dec 2025 08:51:07 +0000
+Message-ID: <470965.patch.308ca19afa39@nixpkgs.nixlore.dev>
 In-Reply-To: <470965@nixpkgs.nixlore.dev>
 References: <470965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470965/commits/2d66ed0c663c44db886d7cd4e2b39b4a937d943c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470965/commits/308ca19afa39d0c8023b549ae76b7142298ccc8a
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's an inline copy of the same instructions
 ---
- nixos/doc/manual/contributing-to-this-manual.chapter.md | 2 --
- 1 file changed, 2 deletions(-)
+ doc/README.md                                           | 4 ++++
+ nixos/doc/manual/contributing-to-this-manual.chapter.md | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
+diff --git a/doc/README.md b/doc/README.md
+index 889198bc9e35..6ac3edc8af62 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -213,6 +213,10 @@ Put each sentence in its own line.
+ This makes reviews and suggestions much easier, since GitHub's review system is based on lines.
+ It also helps identifying long sentences at a glance.
+ 
++Not everything has been migrated to this format yet.
++Please always use it for new content.
++When changing existing content, update formatting if possible, but avoid excessive diffs.
++
+ ### Writing Function Documentation
+ 
+ Function documentation is *reference documentation*, for which
 diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-index 3a7d9a4f61a5..778e707a1396 100644
+index 778e707a1396..bf8aea99efef 100644
 --- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
 +++ b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-@@ -13,8 +13,6 @@ $ nix-build nixos/release.nix -A manual.x86_64-linux
+@@ -1,7 +1,7 @@
+ # Contributing to this manual {#chap-contributing}
  
- If the build succeeds, the manual will be in `./result/share/doc/nixos/index.html`.
+ The sources of the NixOS manual are in the [nixos/doc/manual](https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual) subdirectory of the [Nixpkgs](https://github.com/NixOS/nixpkgs) repository.
+-This manual uses the [Nixpkgs manual syntax](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#syntax).
++This manual uses the [Nixpkgs manual syntax](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#syntax) and [stylistic conventions](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#documentation-conventions).
  
--There's also [a convenient development daemon](https://nixos.org/manual/nixpkgs/unstable/#sec-contributing-devmode).
--
- The above instructions don't deal with the appendix of available `configuration.nix` options, and the manual pages related to NixOS. These are built, and written in a different location and in a different format, as explained in the next sections.
+ You can quickly check your edits with the following:
  
- ## Development environment {#sec-contributing-development-env}
