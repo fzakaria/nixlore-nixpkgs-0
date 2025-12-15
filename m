@@ -1,27 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nix-scheduler-hook: init at 0.4.0
-Date: Mon, 15 Dec 2025 20:44:42 +0000
-Message-ID: <471136.c3657538868@nixpkgs.nixlore.dev>
-In-Reply-To: <471136@nixpkgs.nixlore.dev>
-References: <471136@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 20:45:43 +0000
+Message-ID: <471136.rc2620795521@nixpkgs.nixlore.dev>
+In-Reply-To: <471136.rc2620788204@nixpkgs.nixlore.dev>
+References: <471136@nixpkgs.nixlore.dev> <471136.rc2620788204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471136#issuecomment-3657538868
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471136#discussion_r2620795521
+X-GitHub-Login: lisanna-dettwyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lisanna-dettwyler wants to merge this PR.
+> diff --git a/pkgs/by-name/ni/nix-scheduler-hook/package.nix b/pkgs/by-name/ni/nix-scheduler-hook/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    curl
+> +  ];
+> +
+> +  buildInputs = [
+> +    nix.libs.nix-util
+> +    nix.libs.nix-store
+> +    nix.libs.nix-main
+> +  ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :x: lisanna-dettwyler is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+restclient-cpp in meson.build is imported as a cmake subproject, so cmake is required. pkg-config is used by meson for finding the nix libs.
