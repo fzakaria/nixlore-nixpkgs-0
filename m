@@ -1,35 +1,62 @@
 From: "Dietrich Daroch" <Dietrich@Daroch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add Dietr1ch
-Date: Mon, 15 Dec 2025 21:02:46 +0000
-Message-ID: <471146.patch.ec62a9683021@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ron-lsp: init at 0.1.1
+Date: Mon, 15 Dec 2025 21:02:47 +0000
+Message-ID: <471146.patch.92c64b53be58@nixpkgs.nixlore.dev>
 In-Reply-To: <471146@nixpkgs.nixlore.dev>
 References: <471146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471146/commits/ec62a9683021ce69800072e9721b9ebb9436ec2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471146/commits/92c64b53be586fbc576e19ad36089d2e6d4947b2
 X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ro/ron-lsp/package.nix | 37 +++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ro/ron-lsp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7a5a6b616b34..fc5157a6e0fd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6606,6 +6606,12 @@
-     github = "dietmarw";
-     githubId = 9332;
-   };
-+  Dietr1ch = {
-+    name = "Dietrich Daroch";
-+    github = "Dietr1ch";
-+    githubId = 2096594;
-+    email = "Dietrich@Daroch.me";
+diff --git a/pkgs/by-name/ro/ron-lsp/package.nix b/pkgs/by-name/ro/ron-lsp/package.nix
+new file mode 100644
+index 000000000000..ca2ad1d863db
+--- /dev/null
++++ b/pkgs/by-name/ro/ron-lsp/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ron-lsp";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "jasonjmcghee";
++    repo = "ron-lsp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-c+cJrXINuoK+NR1rMSrOeZqZzrEcg/brSTKSTu5mNr4=";
 +  };
-   different-name = {
-     name = "different-name";
-     email = "hello@different-name.dev";
++
++  cargoHash = "sha256-eEoxgnfc9s59b0SNozEIj/1wHv+OWDmd4bniBbGsgSQ=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "RON, Rusty Object Notation, Language Server";
++    longDescription = ''
++      An LSP and CLI for RON files that provides autocomplete,
++      diagnostics, go to definition, code actions, and hover support
++      based on Rust type annotations
++    '';
++    homepage = "https://github.com/jasonjmcghee/ron-lsp";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [
++      Dietr1ch
++    ];
++    mainProgram = "ron-lsp";
++  };
++})
