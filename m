@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: 0.30.2 -> 0.30.3
-Date: Mon, 15 Dec 2025 21:36:34 +0000
-Message-ID: <471158.patch.600a4610e383@nixpkgs.nixlore.dev>
-In-Reply-To: <471158@nixpkgs.nixlore.dev>
-References: <471158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycwd: init at 5676daf
+Date: Mon, 15 Dec 2025 21:37:30 +0000
+Message-ID: <471155.c3657713323@nixpkgs.nixlore.dev>
+In-Reply-To: <471155@nixpkgs.nixlore.dev>
+References: <471155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471158/commits/600a4610e3838a17e4340bca658272d713a70d62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471155#issuecomment-3657713323
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-dist/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-dist/package.nix b/pkgs/by-name/ca/cargo-dist/package.nix
-index b6a54c858b81..c90f1821912f 100644
---- a/pkgs/by-name/ca/cargo-dist/package.nix
-+++ b/pkgs/by-name/ca/cargo-dist/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.30.2";
-+  version = "0.30.3";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${version}";
--    hash = "sha256-1stUmm7rtNB2z2srOzDvQ9QaGsS0CySBOHt118vmJoM=";
-+    hash = "sha256-x59bUgd89XAwuHwGvREDqAS/cI4Ot7HGTONGbTOgzw8=";
-   };
- 
--  cargoHash = "sha256-Il5PVJHoNdifqUcXxKR+j+Lgga0kIsl7IJp9oGanZ+c=";
-+  cargoHash = "sha256-OTbUTYxqEzE3hyHq2hCbhigz5xJT2Bjd/pu6EI+0aWA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471155`
+Commit: `1d70caad31153c6c435be10036fd99bcbadf4fb5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ycwd
