@@ -1,17 +1,30 @@
-From: "adeci" <adeci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.67 -> 2.0.69
-Date: Mon, 15 Dec 2025 08:37:13 +0000
-Message-ID: <470802.r3577028107@nixpkgs.nixlore.dev>
-In-Reply-To: <470802@nixpkgs.nixlore.dev>
-References: <470802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl_wmbus: init at 1.1.0
+Date: Mon, 15 Dec 2025 08:39:03 +0000
+Message-ID: <470684.rc2618479388@nixpkgs.nixlore.dev>
+In-Reply-To: <470684.patch.a868c5fdc775@nixpkgs.nixlore.dev>
+References: <470684@nixpkgs.nixlore.dev> <470684.patch.a868c5fdc775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470802#pullrequestreview-3577028107
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470684#discussion_r2618479388
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rt/rtl_wmbus/package.nix b/pkgs/by-name/rt/rtl_wmbus/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  fetchgit,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "rtl-wmbus";
+> +  version = "d2be82c";
 
-Reviewed-by: adeci <adeci@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning:
+> the `version` attribute of a package must start with a digit.
+
+I'm not sure how to proceed though.
