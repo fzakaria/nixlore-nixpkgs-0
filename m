@@ -1,15 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renode: dotnet sdk 6 -> 9
-Date: Mon, 15 Dec 2025 13:39:07 +0000
-Message-ID: <470522.merged.1765805947@nixpkgs.nixlore.dev>
-In-Reply-To: <470522@nixpkgs.nixlore.dev>
-References: <470522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
+Date: Mon, 15 Dec 2025 14:00:25 +0000
+Message-ID: <470251.rc2619560437@nixpkgs.nixlore.dev>
+In-Reply-To: <470251.rc2618962434@nixpkgs.nixlore.dev>
+References: <470251@nixpkgs.nixlore.dev> <470251.rc2618962434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470522
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2619560437
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95937f9b1a577ea90201b5c7e987964cdd11d67f.
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -125,6 +131,59 @@ def latest_commit(self) -> tuple[str, datetime]:
+> [...]
+> +
+> +            log.debug("Found latest tag: %s", latest_tag)
+> +            return latest_tag
+> +        except subprocess.CalledProcessError as e:
+> +            log.debug("Failed to fetch tags for %s: %s", self.uri, e)
+> +            return None
+> +        except Exception as e:
+> +            log.warning("Unexpected error fetching tags for %s: %s", self.uri, e)
+
+I guess I'm not understanding the benefit here for a log message?
