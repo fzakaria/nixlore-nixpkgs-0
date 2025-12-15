@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "half-duplex" <half-duplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pip-audit: override cyclonedx-python-lib
-Date: Sun, 14 Dec 2025 19:01:11 +0000
-Message-ID: <445524.closed.1765738871@nixpkgs.nixlore.dev>
-In-Reply-To: <445524@nixpkgs.nixlore.dev>
-References: <445524@nixpkgs.nixlore.dev>
+Subject: Re: nixos/rtorrent: dump core
+Date: Mon, 15 Dec 2025 01:32:58 +0000
+Message-ID: <445186.c3652551595@nixpkgs.nixlore.dev>
+In-Reply-To: <445186@nixpkgs.nixlore.dev>
+References: <445186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445524
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445186#issuecomment-3652551595
+X-GitHub-Login: half-duplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For the chown in the default config to work, rtorrent.service needs `SystemCallFilter=@chown`
+```nix
+systemd.services.rtorrent.serviceConfig.SystemCallFilter = ["@chown" ];
+```
