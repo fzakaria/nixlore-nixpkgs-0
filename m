@@ -1,15 +1,60 @@
-From: "nixith" <nixith@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: systemd-vmspawn requires OVMF files to function
-Date: Mon, 15 Dec 2025 23:16:29 +0000
-Message-ID: <471178.c3657997085@nixpkgs.nixlore.dev>
-In-Reply-To: <471178@nixpkgs.nixlore.dev>
-References: <471178@nixpkgs.nixlore.dev>
+Subject: Update Request: python3Packages.charset-normalizer 3.4.3 -> 3.4.4
+Date: Mon, 15 Dec 2025 23:19:57 +0000
+Message-ID: <471182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471178#issuecomment-3657997085
-X-GitHub-Login: nixith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471182
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's nominally some other issues regarding this (I.e. virtiofsd isn't available to the package, so `--bind` fails.). I don't know if it's better to file more issues now, or wait until this is considered
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+python3Packages.charset-normalizer
+
+### Upstream version
+
+3.4.4
+
+### Nixpkgs version
+
+3.4.3
+
+### Changelog
+
+https://github.com/jawah/charset_normalizer/blob/3.4.4/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@fabaff
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471182
