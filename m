@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owi: 0.2-unstable-2025-12-08 -> 0.2-unstable-2025-12-13
-Date: Mon, 15 Dec 2025 05:18:40 +0000
-Message-ID: <470927.patch.e84852e5798c@nixpkgs.nixlore.dev>
-In-Reply-To: <470927@nixpkgs.nixlore.dev>
-References: <470927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.12 -> 1.12.13
+Date: Mon, 15 Dec 2025 05:18:56 +0000
+Message-ID: <470928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470927/commits/e84852e5798ce21425def15e4529607b320f303f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ow/owi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470489.
 
-diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
-index 696d58b7ad2b..83c2ae8f4d13 100644
---- a/pkgs/by-name/ow/owi/package.nix
-+++ b/pkgs/by-name/ow/owi/package.nix
-@@ -15,14 +15,14 @@ let
- in
- ocamlPackages.buildDunePackage {
-   pname = "owi";
--  version = "0.2-unstable-2025-12-08";
-+  version = "0.2-unstable-2025-12-13";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "owi";
--    rev = "b35dafd51853b40f6b403cc5c460bed8dd2c8027";
-+    rev = "0ce0a3136bfeaca01bbf9c596d79c093282cff3f";
-     fetchSubmodules = true;
--    hash = "sha256-qYSn47I6slnJ6brXGc5KcbR2rlSwuTyqdPyNKs1uTsQ=";
-+    hash = "sha256-2WrUbrwi3dSXf/eEdZCK1SnYzo52aJeTfqtN65bjW60=";
-   };
- 
-   nativeBuildInputs = with ocamlPackages; [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470928
+base-commit: 52a9237a50f7335f054b8aa60e0b1bad7420bcf9
