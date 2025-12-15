@@ -1,17 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ron-lsp: init at 0.1.1
-Date: Mon, 15 Dec 2025 17:13:20 +0000
-Message-ID: <471068.r3579273049@nixpkgs.nixlore.dev>
-In-Reply-To: <471068@nixpkgs.nixlore.dev>
-References: <471068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogl: fix build with gcc15
+Date: Mon, 15 Dec 2025 17:13:33 +0000
+Message-ID: <471076.closed.1765818813@nixpkgs.nixlore.dev>
+In-Reply-To: <471076@nixpkgs.nixlore.dev>
+References: <471076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471068#pullrequestreview-3579273049
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Haven't tested it because it doesn't build. Moreover I think that you should split this into two commits, one for the package and one where you add yourself to maintainers.
+Closed without merging.
