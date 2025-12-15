@@ -1,25 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] treewide: fix many missing srcs in python3Packages
-Date: Mon, 15 Dec 2025 21:17:35 +0000
-Message-ID: <470777.rc2620878168@nixpkgs.nixlore.dev>
-In-Reply-To: <470777.rc2620796261@nixpkgs.nixlore.dev>
-References: <470777@nixpkgs.nixlore.dev> <470777.rc2620796261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 33.3.5 -> 33.3.6
+Date: Mon, 15 Dec 2025 21:41:44 +0000
+Message-ID: <470563.r3580283289@nixpkgs.nixlore.dev>
+In-Reply-To: <470563@nixpkgs.nixlore.dev>
+References: <470563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777#discussion_r2620878168
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470563#pullrequestreview-3580283289
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colanderalchemy/default.nix b/pkgs/development/python-modules/colanderalchemy/default.nix
-> @@ -7,7 +7,7 @@
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "colanderclchemy";
-> +  pname = "ColanderAlchemy";
+Approved.
 
-Thank you, I missed this! A few of the fetchPypi break normalization in addition to this. I will push some fixes.
-
-edit: I misunderstood. Fixed this one, but I don't think there are multiple of these
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
