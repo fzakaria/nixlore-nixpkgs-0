@@ -1,27 +1,57 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jellyfin-media-player_1.12.0_=E2=86=92_jell?= =?utf-8?q?yfin-desktop_2.0.0?=
-Date: Mon, 15 Dec 2025 01:21:33 +0000
-Message-ID: <470865.c3652530378@nixpkgs.nixlore.dev>
-In-Reply-To: <470865@nixpkgs.nixlore.dev>
-References: <470865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cavasik: init at 3.2.0
+Date: Mon, 15 Dec 2025 01:29:49 +0000
+Message-ID: <470887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470865#issuecomment-3652530378
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470887
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alas - for me, the above PR for `2.0` is broken on darwin with:
-```
-[0/1] Install the project...
--- Install configuration: "Release"
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app/Contents
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app/Contents/MacOS
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app/Contents/MacOS/Jellyfin Desktop
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app/Contents/Resources
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app/Contents/Resources/jellyfin.icns
--- Installing: /nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/./Jellyfin Desktop.app/Contents/Info.plist
-mv: cannot stat '/nix/store/ndci9ygiw3rw4jz64f4imqm6984sz6b7-jellyfin-media-player-2.0.0/Jellyfin Media Player.app': No such file or directory
-```
+## Things done
+
+This PR adds `cavasik`, an audio visualizer based on CAVA with extended capabilities.
+
+Home page: <https://github.com/TheWisker/Cavasik>.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470887
+base-commit: af84f9d270d404c17699522fab95bbf928a2d92f
