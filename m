@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] kubectl: 1.34.2 -> 1.34.3
-Date: Mon, 15 Dec 2025 22:02:04 +0000
-Message-ID: <471163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubectl: 1.34.2 -> 1.34.3
+Date: Mon, 15 Dec 2025 22:02:05 +0000
+Message-ID: <471163.patch.771c08bfa8c7@nixpkgs.nixlore.dev>
+In-Reply-To: <471163@nixpkgs.nixlore.dev>
+References: <471163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471163/commits/771c08bfa8c7da5ab251a1d0d56fb01948f45473
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470428.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e9258e24d7ba027b203cea8c5fe4245ff756d7b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471163
-base-commit: 10bfcd9c4bdd7287bbbcfeee57e5806f168fedc3
+ pkgs/by-name/ku/kubernetes/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ku/kubernetes/package.nix b/pkgs/by-name/ku/kubernetes/package.nix
+index 8c00ff153b18..74453c2ab3b4 100644
+--- a/pkgs/by-name/ku/kubernetes/package.nix
++++ b/pkgs/by-name/ku/kubernetes/package.nix
+@@ -23,13 +23,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "kubernetes";
+-  version = "1.34.2";
++  version = "1.34.3";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3rQyoGt9zTeF8+PIhA5p+hHY1V5O8CawvKWscf/r9RM=";
++    hash = "sha256-1X2kxUi7jNnyTNo+ZGZmhU5DHVl98eYOrJ4qpjzqqjE=";
+   };
+ 
+   vendorHash = null;
