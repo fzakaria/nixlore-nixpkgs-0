@@ -1,19 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove remaining `meta = with .*lib;`
-Date: Mon, 15 Dec 2025 08:50:56 +0000
-Message-ID: <470830.r3577075838@nixpkgs.nixlore.dev>
-In-Reply-To: <470830@nixpkgs.nixlore.dev>
-References: <470830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] doc: update links, extend instructions on one-sentence-one-line
+Date: Mon, 15 Dec 2025 08:51:04 +0000
+Message-ID: <470965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470830#pullrequestreview-3577075838
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470965
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Diff LGTM, thank you!
+---
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470965
+base-commit: 6812bcfd614abedbdb3f68d7b6554eda6ca3e014
