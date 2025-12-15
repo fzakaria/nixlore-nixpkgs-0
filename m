@@ -1,17 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mantohtml: init at 2.0.1
-Date: Mon, 15 Dec 2025 08:31:33 +0000
-Message-ID: <470953.r3577002940@nixpkgs.nixlore.dev>
-In-Reply-To: <470953@nixpkgs.nixlore.dev>
-References: <470953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci/OWNERS: remove fricklerhandwerk from docs
+Date: Mon, 15 Dec 2025 08:33:15 +0000
+Message-ID: <470958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470953#pullrequestreview-3577002940
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470958
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm getting quite a few notifications that are hard to keep up with. It's a good tool to keep track of what's being added to NixOS, and helps to spot the occasional lack of care with the redirects mechanism. I'd be glad if someone keeps an eye on it.
 
-Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
+Closes #470968
+
+cc @GetPsyched @hsjobeki @philiptaron
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470958
+base-commit: f94969f3b6dce398cd760f8a1db435efe7eddc23
