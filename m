@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.lomiri-*-app: More fixing
-Date: Mon, 15 Dec 2025 12:41:03 +0000
-Message-ID: <470505.merged.1765802463@nixpkgs.nixlore.dev>
-In-Reply-To: <470505@nixpkgs.nixlore.dev>
-References: <470505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.printers: patch hardcoded binary paths
+Date: Mon, 15 Dec 2025 12:41:39 +0000
+Message-ID: <470476.c3655422528@nixpkgs.nixlore.dev>
+In-Reply-To: <470476@nixpkgs.nixlore.dev>
+References: <470476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470505
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470476#issuecomment-3655422528
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5b0da77afa2e1340d8b6a9f8c785e6d42a98789.
+Successfully created backport PR for `release-25.11`:
+- #471017
