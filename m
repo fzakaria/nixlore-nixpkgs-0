@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gdal: 3.11.4 -> 3.12.0
-Date: Mon, 15 Dec 2025 10:07:16 +0000
-Message-ID: <462971.c3654811190@nixpkgs.nixlore.dev>
-In-Reply-To: <462971@nixpkgs.nixlore.dev>
-References: <462971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3packages.countryinfo: init at 1.0.0
+Date: Mon, 15 Dec 2025 14:02:59 +0000
+Message-ID: <462880.c3655804417@nixpkgs.nixlore.dev>
+In-Reply-To: <462880@nixpkgs.nixlore.dev>
+References: <462880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462971#issuecomment-3654811190
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462880#issuecomment-3655804417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "python3Packages.rasterio: use non-Python gdal" is interesting fix. Can you please explain to me why it fixes rasterio issues
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It doesn't fix anything.
-But I noticed that rasterio doesn't do `import gdal` anywhere. It is compiled against the library.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6165
