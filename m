@@ -1,49 +1,145 @@
-From: "Aspen Smith" <root@gws.fyi>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.timegap: init
-Date: Mon, 15 Dec 2025 00:08:29 +0000
-Message-ID: <470880.patch.64349502d06c@nixpkgs.nixlore.dev>
-In-Reply-To: <470880@nixpkgs.nixlore.dev>
-References: <470880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.1.0 -> 5.2.0
+Date: Mon, 15 Dec 2025 00:11:34 +0000
+Message-ID: <470615.c3652418213@nixpkgs.nixlore.dev>
+In-Reply-To: <470615@nixpkgs.nixlore.dev>
+References: <470615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470880/commits/64349502d06cf53af10e93821c072f9b602754f3
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470615#issuecomment-3652418213
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/timegap/package.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
- create mode 100644 pkgs/by-name/ti/timegap/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/timegap/package.nix b/pkgs/by-name/ti/timegap/package.nix
-new file mode 100644
-index 000000000000..bf2ea4bcc09a
---- /dev/null
-+++ b/pkgs/by-name/ti/timegap/package.nix
-@@ -0,0 +1,24 @@
-+{ lib, stdenv, fetchurl, meson, ninja }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "timegap";
-+  version = "8a822d4c21";
-+
-+  src = fetchurl {
-+    url =
-+      "https://codeberg.org/sphi/timegap/archive/${finalAttrs.version}.tar.gz";
-+    hash = "sha256-aDLuxDWx5MIRJ7qIaJ5y4MYpToniy3xIvlISJtmBxUM=";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja ];
-+
-+  meta = {
-+    description = ''
-+      A tool to add timestamps to output lines of an arbitrary program and/or
-+      display the duration of gaps between output lines.'';
-+    license = lib.licenses.mit;
-+    homepage = "https://codeberg.org/sphi/timegap";
-+    mainProgram = "tg";
-+    maintainers = with lib.maintainers; [ glittershark ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470615 --additional-package python3Packages.pypdfium2.passthru.tests`
+Commit: `c58a6fb949d71ff665d1b9bb5a95881c25acb9f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python312Packages.crewai
+- python312Packages.crewai.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pypdfium2
+- python312Packages.pypdfium2.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.zebrafy
+- python312Packages.zebrafy.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2
+- python313Packages.pypdfium2.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python3Packages.pypdfium2.passthru.tests.cross
+- python3Packages.pypdfium2.passthru.tests.cross.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- python312Packages.crewai
+- python312Packages.crewai.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pypdfium2
+- python312Packages.pypdfium2.dist
+- python312Packages.zebrafy
+- python312Packages.zebrafy.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2 (python3Packages.pypdfium2.passthru.tests.cross)
+- python313Packages.pypdfium2.dist (python3Packages.pypdfium2.passthru.tests.cross.dist)
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- tocpdf
+- tocpdf.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 25 packages built:
+
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pypdfium2
+- python312Packages.pypdfium2.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.zebrafy
+- python312Packages.zebrafy.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2
+- python313Packages.pypdfium2.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python3Packages.pypdfium2.passthru.tests.cross
+- python3Packages.pypdfium2.passthru.tests.cross.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 25 packages built:
+
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pypdfium2
+- python312Packages.pypdfium2.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.zebrafy
+- python312Packages.zebrafy.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pypdfium2
+- python313Packages.pypdfium2.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.zebrafy
+- python313Packages.zebrafy.dist
+- python3Packages.pypdfium2.passthru.tests.cross
+- python3Packages.pypdfium2.passthru.tests.cross.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
