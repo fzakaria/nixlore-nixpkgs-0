@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain-bittorrent: 2.2.2 -> 2.2.3
-Date: Mon, 15 Dec 2025 19:11:19 +0000
-Message-ID: <471105.patch.1025755c3d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <471105@nixpkgs.nixlore.dev>
-References: <471105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] grafana-loki,promtail: 3.6.2 -> 3.6.3
+Date: Mon, 15 Dec 2025 19:12:26 +0000
+Message-ID: <471106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471105/commits/1025755c3d8dab67eefde3c90db146aca5664f29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471106
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rain-bittorrent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #469952.
 
-diff --git a/pkgs/by-name/ra/rain-bittorrent/package.nix b/pkgs/by-name/ra/rain-bittorrent/package.nix
-index 550bc064b0a3..ef75cb0545dc 100644
---- a/pkgs/by-name/ra/rain-bittorrent/package.nix
-+++ b/pkgs/by-name/ra/rain-bittorrent/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "rain";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "cenkalti";
-     repo = "rain";
-     tag = "v${version}";
--    hash = "sha256-FU0RjWT+ewM/13n/4zCdxLVrN8ikUJCtosXsx8L8vMk=";
-+    hash = "sha256-phBZ1hIH6o4q8CU6+dheZG78OcO+e7YvJoC6hyHHNb4=";
-   };
- 
--  vendorHash = "sha256-TFIrepXZPokVu9lW2V2s3seq58yQiHceu+zRHucB+0g=";
-+  vendorHash = "sha256-U4NZR3vJRLTrhE1CoCAB+7pkVnvxlJpbLmIGMFuZzWc=";
- 
-   meta = {
-     description = "BitTorrent client and library in Go";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471106
+base-commit: a9a24caf9bc3a971b3dd1cd65eb3c8d7be7b2169
