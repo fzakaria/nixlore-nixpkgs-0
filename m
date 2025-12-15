@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] converged-security-suite: 2.8.1 -> 2.8.2
-Date: Mon, 15 Dec 2025 19:02:46 +0000
-Message-ID: <471102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] converged-security-suite: 2.8.1 -> 2.8.2
+Date: Mon, 15 Dec 2025 19:02:47 +0000
+Message-ID: <471102.patch.08fbbf3b1670@nixpkgs.nixlore.dev>
+In-Reply-To: <471102@nixpkgs.nixlore.dev>
+References: <471102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471102/commits/08fbbf3b1670fa5131ab9f3cd331d5b810bb687b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471051.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 613729afee085a88fbd295173190d5f962a0f081)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471102
-base-commit: a9a24caf9bc3a971b3dd1cd65eb3c8d7be7b2169
+ pkgs/by-name/co/converged-security-suite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/converged-security-suite/package.nix b/pkgs/by-name/co/converged-security-suite/package.nix
+index 3a443b5ea733..4bac4109dd3c 100644
+--- a/pkgs/by-name/co/converged-security-suite/package.nix
++++ b/pkgs/by-name/co/converged-security-suite/package.nix
+@@ -7,16 +7,16 @@
+ buildGoModule (finalAttrs: {
+   pname = "converged-security-suite";
+ 
+-  version = "2.8.1";
++  version = "2.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "9elements";
+     repo = "converged-security-suite";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/TsKKBrwiwPVyfmDvzouVRyAPLVPsLZFmIIzl0gJWL4=";
++    hash = "sha256-Y/fSkOvTy2EuLBzVWd/U4wSnnCQrHsDr2G8Wf4EzmTk=";
+   };
+ 
+-  vendorHash = "sha256-p1r6LS0h5NbUdGUHEPtZydXNOjyz7jXegmbFBl38MEI=";
++  vendorHash = "sha256-KAtkvlldLb+1vVcec3Q34UNxu1Kj/37bjy8yjPoP5NM=";
+ 
+   subPackages = [
+     "cmd/core/bg-prov"
