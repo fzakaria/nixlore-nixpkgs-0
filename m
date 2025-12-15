@@ -1,19 +1,15 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.yojson:_2.2.2_=E2=86=92_3.0.0?=
-Date: Mon, 15 Dec 2025 18:01:39 +0000
-Message-ID: <470071.r3578346294@nixpkgs.nixlore.dev>
-In-Reply-To: <470071@nixpkgs.nixlore.dev>
-References: <470071@nixpkgs.nixlore.dev>
+Subject: Re: linphonePackages.linphone-desktop: build failure on linux-x86_64
+Date: Mon, 15 Dec 2025 18:26:31 +0000
+Message-ID: <470112.c3657019369@nixpkgs.nixlore.dev>
+In-Reply-To: <470112@nixpkgs.nixlore.dev>
+References: <470112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470071#pullrequestreview-3578346294
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470112#issuecomment-3657019369
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. `why3find` seems to have a flaky test
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+I think this issue was a transient upstream issue that has resolved itself, and the hash change has been merged. Backport PR is #471087
