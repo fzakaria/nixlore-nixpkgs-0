@@ -1,23 +1,15 @@
-From: "Lcchy" <Lcchy@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megacmd-bin: init at 2.4.0
-Date: Sun, 14 Dec 2025 22:45:28 +0000
-Message-ID: <463022.c3652333281@nixpkgs.nixlore.dev>
-In-Reply-To: <463022@nixpkgs.nixlore.dev>
-References: <463022@nixpkgs.nixlore.dev>
+Subject: Re: curl: c-ares support breaks darwin sandbox
+Date: Mon, 15 Dec 2025 03:23:45 +0000
+Message-ID: <462625.c3652726916@nixpkgs.nixlore.dev>
+In-Reply-To: <462625@nixpkgs.nixlore.dev>
+References: <462625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463022#issuecomment-3652333281
-X-GitHub-Login: Lcchy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462625#issuecomment-3652726916
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked into any details but this seems to work for me.
-
-FYI megacmd seems to still think its 1.7.0 internally? Probably on Mega's side.
-
-```
-$ nix build github:lunik1/nixpkgs/megacmd-bin#megacmd-bin && ./result/bin/mega-version
-
-MEGAcmd version: 1.7.0.0: code 1070000
-```
+I've created the PR https://github.com/NixOS/nix/pull/14792 to fix the builds within the sandbox on macOS :)
