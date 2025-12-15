@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.47.0 -> 2.48.0
-Date: Mon, 15 Dec 2025 02:43:28 +0000
-Message-ID: <470904.c3652663750@nixpkgs.nixlore.dev>
-In-Reply-To: <470904@nixpkgs.nixlore.dev>
-References: <470904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Mon, 15 Dec 2025 02:43:52 +0000
+Message-ID: <470883.c3652664305@nixpkgs.nixlore.dev>
+In-Reply-To: <470883@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470904#issuecomment-3652663750
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3652664305
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Only the first test required a fix, everything else built just fine
