@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ducker: 0.5.5 -> 0.5.6
-Date: Mon, 15 Dec 2025 20:58:50 +0000
-Message-ID: <471145.patch.691a0bf0197e@nixpkgs.nixlore.dev>
-In-Reply-To: <471145@nixpkgs.nixlore.dev>
-References: <471145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: fix vendor/modules.txt patching
+Date: Mon, 15 Dec 2025 20:59:52 +0000
+Message-ID: <471129.c3657583184@nixpkgs.nixlore.dev>
+In-Reply-To: <471129@nixpkgs.nixlore.dev>
+References: <471129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471145/commits/691a0bf0197e9bf2786985a8fd1bd2a8827adf59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471129#issuecomment-3657583184
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/ducker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/du/ducker/package.nix b/pkgs/by-name/du/ducker/package.nix
-index 05e67a49b7b2..8283887b7726 100644
---- a/pkgs/by-name/du/ducker/package.nix
-+++ b/pkgs/by-name/du/ducker/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "ducker";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "robertpsoane";
-     repo = "ducker";
-     tag = "v${version}";
--    sha256 = "sha256-NhHAEVxGMyHw0oZvRV/9G1WeOdpkLOv2WSE0N7iYelU=";
-+    sha256 = "sha256-aGqZlRIE4yjBzdHuONagQc7ePHcj1hOHszX6eKNxy+A=";
-   };
- 
--  cargoHash = "sha256-sw9bC4y5GzhPVaFnPi/mvjQ9UGzieUQxXefZSo/uyEU=";
-+  cargoHash = "sha256-gkckXyKPiJTbIVAfUyOrJPQcvU/Cu9OcRsf4NG7Ve/M=";
- 
-   meta = {
-     description = "Terminal app for managing docker containers, inspired by K9s";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471129`
+Commit: [`d871e8411c5e8b0b58760e6e2e4ef8a23ff802f1`](https://github.com/NixOS/nixpkgs/commit/d871e8411c5e8b0b58760e6e2e4ef8a23ff802f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d871e8411c5e8b0b58760e6e2e4ef8a23ff802f1..pull/471129/head))
+Merge: [`8421235350e4779353b5154ea4707e40fa3b501d`](https://github.com/NixOS/nixpkgs/commit/8421235350e4779353b5154ea4707e40fa3b501d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20246788256
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- victoriametrics
+- vmagent
