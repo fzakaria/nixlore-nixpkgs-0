@@ -1,49 +1,407 @@
 From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] treewide(python): replace invalid syntax substitutions
-Date: Mon, 15 Dec 2025 14:53:23 +0000
-Message-ID: <471048.patch.f27527804483@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] treewide(python): format using ruff
+Date: Mon, 15 Dec 2025 14:53:24 +0000
+Message-ID: <471048.patch.0137840114d1@nixpkgs.nixlore.dev>
 In-Reply-To: <471048@nixpkgs.nixlore.dev>
 References: <471048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471048/commits/f2752780448326fd950668810aed7a5add31d913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471048/commits/0137840114d1444c766db37c01e96258e4edf5fb
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/taskserver/helper-tool.py       | 2 +-
- .../python/tests/test_environments/test_python.py           | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ doc/tests/manpage-urls.py                     |   60 +-
+ maintainers/scripts/doc/escape-code-markup.py |   14 +-
+ .../doc/replace-xrefs-by-empty-links.py       |    4 +-
+ maintainers/scripts/hydra-eval-failures.py    |   96 +-
+ maintainers/scripts/kde/collect-metadata.py   |   14 +-
+ .../scripts/kde/collect-missing-deps.py       |   37 +-
+ maintainers/scripts/kde/generate-sources.py   |   41 +-
+ maintainers/scripts/kde/utils.py              |   35 +-
+ maintainers/scripts/remove-old-aliases.py     |    3 +-
+ maintainers/scripts/sha-to-sri.py             |   36 +-
+ maintainers/scripts/update.py                 |    2 +-
+ nixos/lib/make-options-doc/mergeJSON.py       |   61 +-
+ .../modules/image/assert_uki_repart_match.py  |   12 +-
+ .../services/misc/taskserver/helper-tool.py   |  117 +-
+ .../boot/loader/limine/limine-install.py      |  636 ++--
+ .../boot/loader/refind/refind-install.py      |  300 +-
+ .../systemd-boot/systemd-boot-builder.py      |  201 +-
+ nixos/tests/acme/python-utils.py              |   22 +-
+ nixos/tests/google-oslogin/server.py          |   65 +-
+ nixos/tests/pam/test_chfn.py                  |    4 +-
+ nixos/tests/spark/spark_sample.py             |   26 +-
+ nixos/tests/systemd-confinement/checkperms.py |   39 +-
+ .../systemd-confinement/concurrent-runner.py  |   65 +-
+ nixos/tests/ulogd/ulogd.py                    |   40 +-
+ nixos/tests/web-apps/netbox/testScript.py     |  118 +-
+ nixos/tests/windmill/api-integration.py       |   87 +-
+ .../editors/jetbrains/bin/update_bin.py       |   39 +-
+ .../jetbrains/plugins/update_plugins.py       |  124 +-
+ .../editors/jetbrains/source/build_maven.py   |   54 +-
+ .../editors/jetbrains/source/update.py        |  155 +-
+ .../editors/kakoune/plugins/update.py         |    4 +-
+ .../plugins/utils/nvim-treesitter/update.py   |    4 +-
+ .../editors/vim/plugins/utils/update.py       |   12 +-
+ pkgs/applications/gis/qgis/test.py            |    6 +-
+ .../browsers/chromium/depot_tools.py          |   30 +-
+ .../browsers/chromium/get-commit-message.py   |   42 +-
+ .../discord/disable-breaking-updates.py       |    9 +-
+ .../libreoffice/generate-libreoffice-srcs.py  |  217 +-
+ .../workspace-package-config.py               |   14 +-
+ .../dlang/dub-to-nix/dub-to-nix.py            |   53 +-
+ pkgs/build-support/docker/auto-layer.py       |   43 +-
+ pkgs/build-support/docker/detjson.py          |   14 +-
+ .../docker/stream_layered_image.py            |   16 +-
+ .../extract-licenses-from-nupkgs.py           |    4 +-
+ .../fetchpypilegacy/fetch-legacy.py           |   13 +-
+ .../references-by-popularity/closure-graph.py |  279 +-
+ .../replace-secret/replace-secret.py          |    5 +-
+ .../rust/fetch-cargo-vendor-util.py           |  108 +-
+ .../_1/_1password-gui/update-sources.py       |    5 +-
+ pkgs/by-name/an/anyk/patch_paths.py           |   48 +-
+ pkgs/by-name/an/anyk/update.py                |   25 +-
+ .../ap/apache-airflow/update-providers.py     |    4 +-
+ .../au/auto-patchelf/source/auto-patchelf.py  |  175 +-
+ .../ba/backgroundremover/test-script.py       |    6 +-
+ .../src/modules/nixos/main.py                 |   28 +-
+ .../dp/dprint/plugins/update-plugins.py       |    2 +-
+ pkgs/by-name/en/enpass/update_script.py       |   32 +-
+ pkgs/by-name/fe/fermyon-spin/update.py        |   70 +-
+ .../src/flatten_references_graph/__main__.py  |    6 +-
+ .../flatten_references_graph/__main___test.py |   14 +-
+ .../flatten_references_graph.py               |   25 +-
+ .../flatten_references_graph_test.py          |   46 +-
+ .../src/flatten_references_graph/lib.py       |  112 +-
+ .../src/flatten_references_graph/lib_test.py  |   88 +-
+ .../src/flatten_references_graph/pipe.py      |   26 +-
+ .../src/flatten_references_graph/pipe_test.py |   51 +-
+ .../popularity_contest.py                     |   33 +-
+ .../popularity_contest_test.py                |  295 +-
+ .../flatten_references_graph/split_paths.py   |   67 +-
+ .../split_paths_test.py                       |  107 +-
+ .../flatten_references_graph/subcomponent.py  |   25 +-
+ .../subcomponent_test.py                      |  123 +-
+ .../flatten_references_graph/test_helpers.py  |   21 +-
+ .../fl/flattenReferencesGraph/src/setup.py    |    7 +-
+ .../flet-client-flutter/update-lockfiles.py   |   32 +-
+ pkgs/by-name/gc/gclient2nix/gclient2nix.py    |   69 +-
+ pkgs/by-name/gi/gitlab/update.py              |   83 +-
+ .../go/google-cloud-sdk/alpha__init__.py      |    5 +-
+ .../go/google-cloud-sdk/beta__init__.py       |    5 +-
+ .../hunspell/update-chromium-dictionaries.py  |   67 +-
+ pkgs/by-name/jo/joplin-desktop/update.py      |   39 +-
+ .../lu/luarocks-packages-updater/updater.py   |    2 +-
+ pkgs/by-name/ma/maven/maven-proxy.py          |   26 +-
+ .../ne/nextcloud-talk-desktop/update.py       |   30 +-
+ .../nix_required_mounts.py                    |    6 +-
+ .../nixos_render_docs_redirects/__init__.py   |   38 +-
+ .../src/tests/test_redirects.py               |    9 +-
+ .../src/nixos_render_docs/__init__.py         |   18 +-
+ .../src/nixos_render_docs/asciidoc.py         |  110 +-
+ .../src/nixos_render_docs/commonmark.py       |   95 +-
+ .../src/nixos_render_docs/html.py             |  229 +-
+ .../src/nixos_render_docs/manpage.py          |  149 +-
+ .../src/nixos_render_docs/manual.py           |  649 ++--
+ .../src/nixos_render_docs/manual_structure.py |  127 +-
+ .../src/nixos_render_docs/md.py               |  369 ++-
+ .../src/nixos_render_docs/options.py          |  378 ++-
+ .../src/nixos_render_docs/parallel.py         |   26 +-
+ .../src/nixos_render_docs/redirects.py        |   69 +-
+ .../src/nixos_render_docs/types.py            |    3 +
+ .../src/nixos_render_docs/utils.py            |   15 +-
+ .../src/tests/test_asciidoc.py                |   17 +-
+ .../src/tests/test_auto_id_prefix.py          |   10 +-
+ .../src/tests/test_commonmark.py              |   19 +-
+ .../src/tests/test_headings.py                |  503 ++-
+ .../nixos-render-docs/src/tests/test_html.py  |   77 +-
+ .../nixos-render-docs/src/tests/test_lists.py | 1199 ++++++-
+ .../src/tests/test_manpage.py                 |   33 +-
+ .../src/tests/test_options.py                 |   36 +-
+ .../src/tests/test_plugins.py                 | 2828 ++++++++++++++---
+ .../src/tests/test_redirects.py               |  134 +-
+ pkgs/by-name/oc/ocis_5-bin/update.py          |    2 +
+ pkgs/by-name/os/osquery/update.py             |   81 +-
+ pkgs/by-name/pi/picoscope/update.py           |   28 +-
+ pkgs/by-name/pr/prowlarr/update.py            |  154 +-
+ .../pulumi-python/smoke-test/__main__.py      |    4 +-
+ pkgs/by-name/ra/racket/update.py              |   68 +-
+ pkgs/by-name/ra/radarr/update.py              |  154 +-
+ pkgs/by-name/re/recon-ng/setup.py             |   12 +-
+ pkgs/by-name/sa/sapling/gen-deps.py           |   28 +-
+ pkgs/by-name/se/segger-jlink/update.py        |   64 +-
+ .../si/signal-desktop-bin/copy-noto-emoji.py  |    4 +-
+ pkgs/by-name/so/sommelier/update.py           |   40 +-
+ pkgs/by-name/so/sonarr/update.py              |  154 +-
+ pkgs/by-name/st/stash/update.py               |   47 +-
+ pkgs/by-name/st/steam-unwrapped/update.py     |    4 +-
+ .../update-python-libraries.py                |   15 +-
+ .../vscode_extension_update.py                |  148 +-
+ pkgs/by-name/vu/vulkan-cts/vk-cts-sources.py  |   56 +-
+ pkgs/by-name/wi/widevine-cdm/update-x86_64.py |   19 +-
+ pkgs/by-name/xb/xborders/setup.py             |   12 +-
+ pkgs/by-name/xk/xkeysnail/emacs.py            |   76 +-
+ pkgs/by-name/ya/yandex-cloud/update.py        |   58 +-
+ pkgs/by-name/ya/yazi/plugins/update.py        |  166 +-
+ pkgs/data/fonts/maple-font/update.py          |   31 +-
+ pkgs/data/fonts/nerd-fonts/update.py          |   43 +-
+ .../gnome/extensions/update-extensions.py     |    9 +-
+ pkgs/desktops/gnome/find-latest-version.py    |   27 +-
+ pkgs/development/compilers/llvm/update-git.py |   82 +-
+ .../compilers/semeru-bin/generate-sources.py  |   81 +-
+ .../compilers/temurin-bin/generate-sources.py |   59 +-
+ .../python/catch_conflicts/catch_conflicts.py |   25 +-
+ .../catch_conflicts/catch_conflicts_py2.py    |    9 +-
+ .../hooks/python-runtime-deps-check-hook.py   |    1 -
+ .../interpreters/python/run_setup.py          |   11 +-
+ .../interpreters/python/sitecustomize.py      |   17 +-
+ .../tests/test_environments/test_python.py    |   14 +-
+ .../test_nix_pythonprefix/typeddep/setup.py   |   34 +-
+ pkgs/development/julia-modules/python/dag.py  |    8 +-
+ .../julia-modules/python/dedup_overrides.py   |    5 +-
+ .../julia-modules/python/extract_artifacts.py |  259 +-
+ .../python/find_package_implications.py       |   11 +-
+ .../julia-modules/python/format_overrides.py  |   14 +-
+ .../julia-modules/python/minimal_registry.py  |  188 +-
+ .../julia-modules/python/project.py           |  158 +-
+ .../julia-modules/python/sources_nix.py       |   71 +-
+ pkgs/development/julia-modules/python/util.py |   23 +-
+ .../julia-modules/tests/process_top_n.py      |   19 +-
+ .../libxcrypt/check_passthru_matches.py       |   12 +-
+ .../libraries/mesa/update-wraps.py            |   14 +-
+ pkgs/development/node-packages/remove-attr.py |   46 +-
+ .../cmake/stub/cmake/__init__.py              |   14 +-
+ .../gradio/conftest-skip-network-errors.py    |   13 +-
+ .../tests/python/decode.py                    |   14 +-
+ .../tests/python/encode.py                    |   12 +-
+ .../python-modules/kaleido/tests.py           |    2 +-
+ .../ninja/stub/ninja/__init__.py              |    8 +-
+ .../src/nixpkgs_plugin_update/__init__.py     |   14 +-
+ .../pytest-cov-stub/src/pytest_cov/plugin.py  |   69 +-
+ .../recursive-pth-loader/sitecustomize.py     |    4 +-
+ .../annotation-test/annotate.py               |   76 +-
+ .../spacy/annotation-test/annotate.py         |   76 +-
+ .../waitress-django/src/setup.py              |   15 +-
+ .../gradle/compress-deps-json.py              |    4 +-
+ .../tools/electron/binary/update.py           |   13 +-
+ pkgs/development/tools/electron/update.py     |   54 +-
+ .../development/tools/electron/update_util.py |   14 +-
+ .../tools/parsing/tree-sitter/update_impl.py  |   39 +-
+ pkgs/games/minecraft-servers/update.py        |    8 +-
+ pkgs/games/papermc/update.py                  |   31 +-
+ .../linux/device-tree/apply_overlays.py       |   32 +-
+ .../linux/kernel/hardened/update.py           |   55 +-
+ .../linux/kernel/update-mainline.py           |   12 +-
+ pkgs/os-specific/linux/kernel/update-zen.py   |   79 +-
+ pkgs/servers/asterisk/update.py               |   11 +-
+ .../servers/dict/wiktionary/latest_version.py |   31 +-
+ .../dict/wiktionary/wiktionary2dict.py        |  620 ++--
+ pkgs/servers/dict/wordnet_structures.py       |  608 ++--
+ .../update-component-packages.py              |   66 +-
+ pkgs/servers/home-assistant/update.py         |   83 +-
+ pkgs/servers/web-apps/discourse/update.py     |  279 +-
+ pkgs/servers/x11/xorg/update.py               |    6 +-
+ pkgs/tools/games/minecraft/optifine/update.py |   57 +-
+ pkgs/tools/inputmethods/fcitx5/update.py      |   54 +-
+ 193 files changed, 11530 insertions(+), 5933 deletions(-)
 
+[nixlore: this patch is 1102619 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/tests/manpage-urls.py b/doc/tests/manpage-urls.py
+diff --git a/maintainers/scripts/doc/escape-code-markup.py b/maintainers/scripts/doc/escape-code-markup.py
+diff --git a/maintainers/scripts/doc/replace-xrefs-by-empty-links.py b/maintainers/scripts/doc/replace-xrefs-by-empty-links.py
+diff --git a/maintainers/scripts/hydra-eval-failures.py b/maintainers/scripts/hydra-eval-failures.py
+diff --git a/maintainers/scripts/kde/collect-metadata.py b/maintainers/scripts/kde/collect-metadata.py
+diff --git a/maintainers/scripts/kde/collect-missing-deps.py b/maintainers/scripts/kde/collect-missing-deps.py
+diff --git a/maintainers/scripts/kde/generate-sources.py b/maintainers/scripts/kde/generate-sources.py
+diff --git a/maintainers/scripts/kde/utils.py b/maintainers/scripts/kde/utils.py
+diff --git a/maintainers/scripts/remove-old-aliases.py b/maintainers/scripts/remove-old-aliases.py
+diff --git a/maintainers/scripts/sha-to-sri.py b/maintainers/scripts/sha-to-sri.py
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
+diff --git a/nixos/modules/image/assert_uki_repart_match.py b/nixos/modules/image/assert_uki_repart_match.py
 diff --git a/nixos/modules/services/misc/taskserver/helper-tool.py b/nixos/modules/services/misc/taskserver/helper-tool.py
-index b1eebb07686b..23b5b1cb0a3c 100644
---- a/nixos/modules/services/misc/taskserver/helper-tool.py
-+++ b/nixos/modules/services/misc/taskserver/helper-tool.py
-@@ -13,7 +13,7 @@ from tempfile import NamedTemporaryFile
- 
- import click
- 
--IS_AUTO_CONFIG = @isAutoConfig@ # NOQA
-+IS_AUTO_CONFIG = "@isAutoConfig@" == "True"
- CERTTOOL_COMMAND = "@certtool@"
- CERT_BITS = "@certBits@"
- CLIENT_EXPIRATION = "@clientExpiration@"
+diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+diff --git a/nixos/modules/system/boot/loader/refind/refind-install.py b/nixos/modules/system/boot/loader/refind/refind-install.py
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+diff --git a/nixos/tests/acme/python-utils.py b/nixos/tests/acme/python-utils.py
+diff --git a/nixos/tests/google-oslogin/server.py b/nixos/tests/google-oslogin/server.py
+diff --git a/nixos/tests/pam/test_chfn.py b/nixos/tests/pam/test_chfn.py
+diff --git a/nixos/tests/spark/spark_sample.py b/nixos/tests/spark/spark_sample.py
+diff --git a/nixos/tests/systemd-confinement/checkperms.py b/nixos/tests/systemd-confinement/checkperms.py
+diff --git a/nixos/tests/systemd-confinement/concurrent-runner.py b/nixos/tests/systemd-confinement/concurrent-runner.py
+diff --git a/nixos/tests/ulogd/ulogd.py b/nixos/tests/ulogd/ulogd.py
+diff --git a/nixos/tests/web-apps/netbox/testScript.py b/nixos/tests/web-apps/netbox/testScript.py
+diff --git a/nixos/tests/windmill/api-integration.py b/nixos/tests/windmill/api-integration.py
+diff --git a/pkgs/applications/editors/jetbrains/bin/update_bin.py b/pkgs/applications/editors/jetbrains/bin/update_bin.py
+diff --git a/pkgs/applications/editors/jetbrains/plugins/update_plugins.py b/pkgs/applications/editors/jetbrains/plugins/update_plugins.py
+diff --git a/pkgs/applications/editors/jetbrains/source/build_maven.py b/pkgs/applications/editors/jetbrains/source/build_maven.py
+diff --git a/pkgs/applications/editors/jetbrains/source/update.py b/pkgs/applications/editors/jetbrains/source/update.py
+diff --git a/pkgs/applications/editors/kakoune/plugins/update.py b/pkgs/applications/editors/kakoune/plugins/update.py
+diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
+diff --git a/pkgs/applications/editors/vim/plugins/utils/update.py b/pkgs/applications/editors/vim/plugins/utils/update.py
+diff --git a/pkgs/applications/gis/qgis/test.py b/pkgs/applications/gis/qgis/test.py
+diff --git a/pkgs/applications/networking/browsers/chromium/depot_tools.py b/pkgs/applications/networking/browsers/chromium/depot_tools.py
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+diff --git a/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py b/pkgs/applications/office/libreoffice/generate-libreoffice-srcs.py
+diff --git a/pkgs/build-support/dart/build-dart-application/workspace-package-config.py b/pkgs/build-support/dart/build-dart-application/workspace-package-config.py
+diff --git a/pkgs/build-support/dlang/dub-to-nix/dub-to-nix.py b/pkgs/build-support/dlang/dub-to-nix/dub-to-nix.py
+diff --git a/pkgs/build-support/docker/auto-layer.py b/pkgs/build-support/docker/auto-layer.py
+diff --git a/pkgs/build-support/docker/detjson.py b/pkgs/build-support/docker/detjson.py
+diff --git a/pkgs/build-support/docker/stream_layered_image.py b/pkgs/build-support/docker/stream_layered_image.py
+diff --git a/pkgs/build-support/dotnet/make-nuget-source/extract-licenses-from-nupkgs.py b/pkgs/build-support/dotnet/make-nuget-source/extract-licenses-from-nupkgs.py
+diff --git a/pkgs/build-support/fetchpypilegacy/fetch-legacy.py b/pkgs/build-support/fetchpypilegacy/fetch-legacy.py
+diff --git a/pkgs/build-support/references-by-popularity/closure-graph.py b/pkgs/build-support/references-by-popularity/closure-graph.py
+diff --git a/pkgs/build-support/replace-secret/replace-secret.py b/pkgs/build-support/replace-secret/replace-secret.py
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+diff --git a/pkgs/by-name/_1/_1password-gui/update-sources.py b/pkgs/by-name/_1/_1password-gui/update-sources.py
+diff --git a/pkgs/by-name/an/anyk/patch_paths.py b/pkgs/by-name/an/anyk/patch_paths.py
+diff --git a/pkgs/by-name/an/anyk/update.py b/pkgs/by-name/an/anyk/update.py
+diff --git a/pkgs/by-name/ap/apache-airflow/update-providers.py b/pkgs/by-name/ap/apache-airflow/update-providers.py
+diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+diff --git a/pkgs/by-name/ba/backgroundremover/test-script.py b/pkgs/by-name/ba/backgroundremover/test-script.py
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+diff --git a/pkgs/by-name/dp/dprint/plugins/update-plugins.py b/pkgs/by-name/dp/dprint/plugins/update-plugins.py
+diff --git a/pkgs/by-name/en/enpass/update_script.py b/pkgs/by-name/en/enpass/update_script.py
+diff --git a/pkgs/by-name/fe/fermyon-spin/update.py b/pkgs/by-name/fe/fermyon-spin/update.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/__main__.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/__main__.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/__main___test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/__main___test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/flatten_references_graph.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/flatten_references_graph.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/flatten_references_graph_test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/flatten_references_graph_test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib_test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/lib_test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/pipe.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/pipe.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/pipe_test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/pipe_test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/popularity_contest.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/popularity_contest.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/popularity_contest_test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/popularity_contest_test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/split_paths.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/split_paths.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/split_paths_test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/split_paths_test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/subcomponent.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/subcomponent.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/subcomponent_test.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/subcomponent_test.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/test_helpers.py b/pkgs/by-name/fl/flattenReferencesGraph/src/flatten_references_graph/test_helpers.py
+diff --git a/pkgs/by-name/fl/flattenReferencesGraph/src/setup.py b/pkgs/by-name/fl/flattenReferencesGraph/src/setup.py
+diff --git a/pkgs/by-name/fl/flet-client-flutter/update-lockfiles.py b/pkgs/by-name/fl/flet-client-flutter/update-lockfiles.py
+diff --git a/pkgs/by-name/gc/gclient2nix/gclient2nix.py b/pkgs/by-name/gc/gclient2nix/gclient2nix.py
+diff --git a/pkgs/by-name/gi/gitlab/update.py b/pkgs/by-name/gi/gitlab/update.py
+diff --git a/pkgs/by-name/go/google-cloud-sdk/alpha__init__.py b/pkgs/by-name/go/google-cloud-sdk/alpha__init__.py
+diff --git a/pkgs/by-name/go/google-cloud-sdk/beta__init__.py b/pkgs/by-name/go/google-cloud-sdk/beta__init__.py
+diff --git a/pkgs/by-name/hu/hunspell/update-chromium-dictionaries.py b/pkgs/by-name/hu/hunspell/update-chromium-dictionaries.py
+diff --git a/pkgs/by-name/jo/joplin-desktop/update.py b/pkgs/by-name/jo/joplin-desktop/update.py
+diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+diff --git a/pkgs/by-name/ma/maven/maven-proxy.py b/pkgs/by-name/ma/maven/maven-proxy.py
+diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/update.py b/pkgs/by-name/ne/nextcloud-talk-desktop/update.py
+diff --git a/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py b/pkgs/by-name/ni/nix-required-mounts/nix_required_mounts.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/__init__.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/__init__.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/asciidoc.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/asciidoc.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/commonmark.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/commonmark.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/html.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/html.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manpage.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manpage.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual_structure.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual_structure.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/md.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/parallel.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/parallel.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/redirects.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/types.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/types.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/utils.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/utils.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_asciidoc.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_asciidoc.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_auto_id_prefix.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_auto_id_prefix.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_commonmark.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_commonmark.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_headings.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_headings.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_lists.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_lists.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_manpage.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_manpage.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_plugins.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_plugins.py
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_redirects.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_redirects.py
+diff --git a/pkgs/by-name/oc/ocis_5-bin/update.py b/pkgs/by-name/oc/ocis_5-bin/update.py
+diff --git a/pkgs/by-name/os/osquery/update.py b/pkgs/by-name/os/osquery/update.py
+diff --git a/pkgs/by-name/pi/picoscope/update.py b/pkgs/by-name/pi/picoscope/update.py
+diff --git a/pkgs/by-name/pr/prowlarr/update.py b/pkgs/by-name/pr/prowlarr/update.py
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-python/smoke-test/__main__.py b/pkgs/by-name/pu/pulumi/plugins/pulumi-python/smoke-test/__main__.py
+diff --git a/pkgs/by-name/ra/racket/update.py b/pkgs/by-name/ra/racket/update.py
+diff --git a/pkgs/by-name/ra/radarr/update.py b/pkgs/by-name/ra/radarr/update.py
+diff --git a/pkgs/by-name/re/recon-ng/setup.py b/pkgs/by-name/re/recon-ng/setup.py
+diff --git a/pkgs/by-name/sa/sapling/gen-deps.py b/pkgs/by-name/sa/sapling/gen-deps.py
+diff --git a/pkgs/by-name/se/segger-jlink/update.py b/pkgs/by-name/se/segger-jlink/update.py
+diff --git a/pkgs/by-name/si/signal-desktop-bin/copy-noto-emoji.py b/pkgs/by-name/si/signal-desktop-bin/copy-noto-emoji.py
+diff --git a/pkgs/by-name/so/sommelier/update.py b/pkgs/by-name/so/sommelier/update.py
+diff --git a/pkgs/by-name/so/sonarr/update.py b/pkgs/by-name/so/sonarr/update.py
+diff --git a/pkgs/by-name/st/stash/update.py b/pkgs/by-name/st/stash/update.py
+diff --git a/pkgs/by-name/st/steam-unwrapped/update.py b/pkgs/by-name/st/steam-unwrapped/update.py
+diff --git a/pkgs/by-name/up/update-python-libraries/update-python-libraries.py b/pkgs/by-name/up/update-python-libraries/update-python-libraries.py
+diff --git a/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py b/pkgs/by-name/vs/vscode-extension-update/vscode_extension_update.py
+diff --git a/pkgs/by-name/vu/vulkan-cts/vk-cts-sources.py b/pkgs/by-name/vu/vulkan-cts/vk-cts-sources.py
+diff --git a/pkgs/by-name/wi/widevine-cdm/update-x86_64.py b/pkgs/by-name/wi/widevine-cdm/update-x86_64.py
+diff --git a/pkgs/by-name/xb/xborders/setup.py b/pkgs/by-name/xb/xborders/setup.py
+diff --git a/pkgs/by-name/xk/xkeysnail/emacs.py b/pkgs/by-name/xk/xkeysnail/emacs.py
+diff --git a/pkgs/by-name/ya/yandex-cloud/update.py b/pkgs/by-name/ya/yandex-cloud/update.py
+diff --git a/pkgs/by-name/ya/yazi/plugins/update.py b/pkgs/by-name/ya/yazi/plugins/update.py
+diff --git a/pkgs/data/fonts/maple-font/update.py b/pkgs/data/fonts/maple-font/update.py
+diff --git a/pkgs/data/fonts/nerd-fonts/update.py b/pkgs/data/fonts/nerd-fonts/update.py
+diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+diff --git a/pkgs/desktops/gnome/find-latest-version.py b/pkgs/desktops/gnome/find-latest-version.py
+diff --git a/pkgs/development/compilers/llvm/update-git.py b/pkgs/development/compilers/llvm/update-git.py
+diff --git a/pkgs/development/compilers/semeru-bin/generate-sources.py b/pkgs/development/compilers/semeru-bin/generate-sources.py
+diff --git a/pkgs/development/compilers/temurin-bin/generate-sources.py b/pkgs/development/compilers/temurin-bin/generate-sources.py
+diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts_py2.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts_py2.py
+diff --git a/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.py b/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.py
+diff --git a/pkgs/development/interpreters/python/run_setup.py b/pkgs/development/interpreters/python/run_setup.py
+diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
 diff --git a/pkgs/development/interpreters/python/tests/test_environments/test_python.py b/pkgs/development/interpreters/python/tests/test_environments/test_python.py
-index 0302ae1a6f0b..a9537bafd0a7 100644
---- a/pkgs/development/interpreters/python/tests/test_environments/test_python.py
-+++ b/pkgs/development/interpreters/python/tests/test_environments/test_python.py
-@@ -17,9 +17,9 @@ ENV = "@environment@"
- INTERPRETER = "@interpreter@"
- PYTHON_VERSION = "@pythonVersion@"
- 
--IS_VIRTUALENV = @is_virtualenv@
--IS_VENV = @is_venv@
--IS_NIXENV = @is_nixenv@
-+IS_VIRTUALENV = "@is_virtualenv@" == "True"
-+IS_VENV = "@is_venv@" == "True"
-+IS_NIXENV = "@is_nixenv@" == "True"
- IS_PYPY = platform.python_implementation() == "PyPy"
- 
- 
+diff --git a/pkgs/development/interpreters/python/tests/test_nix_pythonprefix/typeddep/setup.py b/pkgs/development/interpreters/python/tests/test_nix_pythonprefix/typeddep/setup.py
+diff --git a/pkgs/development/julia-modules/python/dag.py b/pkgs/development/julia-modules/python/dag.py
+diff --git a/pkgs/development/julia-modules/python/dedup_overrides.py b/pkgs/development/julia-modules/python/dedup_overrides.py
+diff --git a/pkgs/development/julia-modules/python/extract_artifacts.py b/pkgs/development/julia-modules/python/extract_artifacts.py
+diff --git a/pkgs/development/julia-modules/python/find_package_implications.py b/pkgs/development/julia-modules/python/find_package_implications.py
+diff --git a/pkgs/development/julia-modules/python/format_overrides.py b/pkgs/development/julia-modules/python/format_overrides.py
+diff --git a/pkgs/development/julia-modules/python/minimal_registry.py b/pkgs/development/julia-modules/python/minimal_registry.py
+diff --git a/pkgs/development/julia-modules/python/project.py b/pkgs/development/julia-modules/python/project.py
+diff --git a/pkgs/development/julia-modules/python/sources_nix.py b/pkgs/development/julia-modules/python/sources_nix.py
+diff --git a/pkgs/development/julia-modules/python/util.py b/pkgs/development/julia-modules/python/util.py
+diff --git a/pkgs/development/julia-modules/tests/process_top_n.py b/pkgs/development/julia-modules/tests/process_top_n.py
+diff --git a/pkgs/development/libraries/libxcrypt/check_passthru_matches.py b/pkgs/development/libraries/libxcrypt/check_passthru_matches.py
+diff --git a/pkgs/development/libraries/mesa/update-wraps.py b/pkgs/development/libraries/mesa/update-wraps.py
+diff --git a/pkgs/development/node-packages/remove-attr.py b/pkgs/development/node-packages/remove-attr.py
+diff --git a/pkgs/development/python-modules/cmake/stub/cmake/__init__.py b/pkgs/development/python-modules/cmake/stub/cmake/__init__.py
+diff --git a/pkgs/development/python-modules/gradio/conftest-skip-network-errors.py b/pkgs/development/python-modules/gradio/conftest-skip-network-errors.py
+diff --git a/pkgs/development/python-modules/invisible-watermark/tests/python/decode.py b/pkgs/development/python-modules/invisible-watermark/tests/python/decode.py
+diff --git a/pkgs/development/python-modules/invisible-watermark/tests/python/encode.py b/pkgs/development/python-modules/invisible-watermark/tests/python/encode.py
+diff --git a/pkgs/development/python-modules/kaleido/tests.py b/pkgs/development/python-modules/kaleido/tests.py
+diff --git a/pkgs/development/python-modules/ninja/stub/ninja/__init__.py b/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
+diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+diff --git a/pkgs/development/python-modules/pytest-cov-stub/src/pytest_cov/plugin.py b/pkgs/development/python-modules/pytest-cov-stub/src/pytest_cov/plugin.py
+diff --git a/pkgs/development/python-modules/recursive-pth-loader/sitecustomize.py b/pkgs/development/python-modules/recursive-pth-loader/sitecustomize.py
+diff --git a/pkgs/development/python-modules/spacy-transformers/annotation-test/annotate.py b/pkgs/development/python-modules/spacy-transformers/annotation-test/annotate.py
+diff --git a/pkgs/development/python-modules/spacy/annotation-test/annotate.py b/pkgs/development/python-modules/spacy/annotation-test/annotate.py
+diff --git a/pkgs/development/python-modules/waitress-django/src/setup.py b/pkgs/development/python-modules/waitress-django/src/setup.py
+diff --git a/pkgs/development/tools/build-managers/gradle/compress-deps-json.py b/pkgs/development/tools/build-managers/gradle/compress-deps-json.py
+diff --git a/pkgs/development/tools/electron/binary/update.py b/pkgs/development/tools/electron/binary/update.py
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+diff --git a/pkgs/development/tools/electron/update_util.py b/pkgs/development/tools/electron/update_util.py
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
+diff --git a/pkgs/games/minecraft-servers/update.py b/pkgs/games/minecraft-servers/update.py
+diff --git a/pkgs/games/papermc/update.py b/pkgs/games/papermc/update.py
+diff --git a/pkgs/os-specific/linux/device-tree/apply_overlays.py b/pkgs/os-specific/linux/device-tree/apply_overlays.py
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
+diff --git a/pkgs/servers/asterisk/update.py b/pkgs/servers/asterisk/update.py
+diff --git a/pkgs/servers/dict/wiktionary/latest_version.py b/pkgs/servers/dict/wiktionary/latest_version.py
+diff --git a/pkgs/servers/dict/wiktionary/wiktionary2dict.py b/pkgs/servers/dict/wiktionary/wiktionary2dict.py
+diff --git a/pkgs/servers/dict/wordnet_structures.py b/pkgs/servers/dict/wordnet_structures.py
+diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
+diff --git a/pkgs/servers/home-assistant/update.py b/pkgs/servers/home-assistant/update.py
+diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
+diff --git a/pkgs/servers/x11/xorg/update.py b/pkgs/servers/x11/xorg/update.py
+diff --git a/pkgs/tools/games/minecraft/optifine/update.py b/pkgs/tools/games/minecraft/optifine/update.py
+diff --git a/pkgs/tools/inputmethods/fcitx5/update.py b/pkgs/tools/inputmethods/fcitx5/update.py
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0137840114d1444c766db37c01e96258e4edf5fb.patch
