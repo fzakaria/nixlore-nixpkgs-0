@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coredns: 1.13.1 -> 1.13.2
-Date: Mon, 15 Dec 2025 12:59:42 +0000
-Message-ID: <470118.c3655507614@nixpkgs.nixlore.dev>
-In-Reply-To: <470118@nixpkgs.nixlore.dev>
-References: <470118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.2.2 -> 2.2.3
+Date: Mon, 15 Dec 2025 13:00:03 +0000
+Message-ID: <470106.merged.1765803603@nixpkgs.nixlore.dev>
+In-Reply-To: <470106@nixpkgs.nixlore.dev>
+References: <470106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470118#issuecomment-3655507614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470106
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471020
+Merged into master as 56187a6785ef2fe948c34c744f81cd2a192dad20.
