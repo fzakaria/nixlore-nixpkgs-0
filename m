@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphone: fix sdk hash
-Date: Mon, 15 Dec 2025 20:51:22 +0000
-Message-ID: <470785.c3657559489@nixpkgs.nixlore.dev>
-In-Reply-To: <470785@nixpkgs.nixlore.dev>
-References: <470785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dbusmock: backport networkmanager 1.54.2 fix
+Date: Mon, 15 Dec 2025 20:53:59 +0000
+Message-ID: <471047.c3657566641@nixpkgs.nixlore.dev>
+In-Reply-To: <471047@nixpkgs.nixlore.dev>
+References: <471047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470785#issuecomment-3657559489
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471047#issuecomment-3657566641
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, so you probably checked the box (see https://github.com/NixOS/nixpkgs/issues/424273 for screenshots) because of ofborg. You don't need to do that, ofborg does not play into the mergeability. By checking the box you bypassed the merge queue, however - and that means that treefmt and eval etc. will not run against the merged result again and can potentially result in CI failure after merge. Also it means that this PR bypasses all other PRs, which then need to re-run the whole queue. In general, you only need to check this box *very* rarely, if ever. Certainly not for ofborg. See the above mentioned issue for more details.
+Perhaps somebody who has found this thread would also like to review the long term fix :)
+
+https://github.com/NixOS/nixpkgs/pull/471043
