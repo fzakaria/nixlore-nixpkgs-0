@@ -1,15 +1,15 @@
-From: "lambda-crime" <lambda-crime@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot image on nixos.org appears to be broken
-Date: Mon, 15 Dec 2025 15:31:58 +0000
-Message-ID: <469598.closed.1765812718@nixpkgs.nixlore.dev>
-In-Reply-To: <469598@nixpkgs.nixlore.dev>
-References: <469598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: extend documentation on package maintenance
+Date: Mon, 15 Dec 2025 15:43:54 +0000
+Message-ID: <469653.merged.1765813434@nixpkgs.nixlore.dev>
+In-Reply-To: <469653@nixpkgs.nixlore.dev>
+References: <469653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469598
-X-GitHub-Login: lambda-crime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469653
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 70d48ccc064bf24f689fd7b97796ef2eafe0dbcb.
