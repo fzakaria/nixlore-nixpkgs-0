@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.1-10193 -> 0.1-10339
-Date: Mon, 15 Dec 2025 00:48:04 +0000
-Message-ID: <470494.merged.1765759684@nixpkgs.nixlore.dev>
-In-Reply-To: <470494@nixpkgs.nixlore.dev>
-References: <470494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 2.20.1 -> 2.20.2
+Date: Mon, 15 Dec 2025 01:05:56 +0000
+Message-ID: <470544.merged.1765760756@nixpkgs.nixlore.dev>
+In-Reply-To: <470544@nixpkgs.nixlore.dev>
+References: <470544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470494
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470544
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1d12201fc1a41ca70346a788484d419486fb7a.
+Merged into master as 990013fa6314fe815cac67f5c54f3a60e20f02eb.
