@@ -1,57 +1,45 @@
-From: "masrlinu" <5259918+masrlinu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.krohnkite: moved to codeberg.org
-Date: Mon, 15 Dec 2025 12:36:41 +0000
-Message-ID: <471015.patch.3009b7c3972a@nixpkgs.nixlore.dev>
-In-Reply-To: <471015@nixpkgs.nixlore.dev>
-References: <471015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaca: 3.4.2 -> 3.5.3
+Date: Mon, 15 Dec 2025 12:37:34 +0000
+Message-ID: <470720.c3655399867@nixpkgs.nixlore.dev>
+In-Reply-To: <470720@nixpkgs.nixlore.dev>
+References: <470720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471015/commits/3009b7c3972a88cb08f8f6dbf575b765c84e4fa7
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470720#issuecomment-3655399867
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/third-party/krohnkite/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/kde/third-party/krohnkite/default.nix b/pkgs/kde/third-party/krohnkite/default.nix
-index 6c2ba0138b09..ee805e172f55 100644
---- a/pkgs/kde/third-party/krohnkite/default.nix
-+++ b/pkgs/kde/third-party/krohnkite/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   nix-update-script,
-   buildNpmPackage,
--  fetchFromGitHub,
-+  fetchFromGitea,
-   nodejs_22,
-   kwin,
-   kpackage,
-@@ -12,10 +12,11 @@ buildNpmPackage (finalAttrs: {
-   pname = "krohnkite";
-   version = "0.9.9.2";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-     owner = "anametologin";
--    repo = "krohnkite";
--    tag = finalAttrs.version;
-+    repo = "Krohnkite";
-+    rev = finalAttrs.version;
-     hash = "sha256-gulKg23BeWL270B2omRYJIuAHIsKu1cBVpimgButM9I=";
-   };
- 
-@@ -56,8 +57,8 @@ buildNpmPackage (finalAttrs: {
- 
-   meta = {
-     description = "Dynamic Tiling Extension for KWin 6";
--    homepage = "https://github.com/anametologin/krohnkite";
--    changelog = "https://github.com/anametologin/krohnkite/releases/tag/${finalAttrs.version}";
-+    homepage = "https://codeberg.org/anametologin/Krohnkite";
-+    changelog = "https://codeberg.org/anametologin/Krohnkite/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       ben9986
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 470720`
+Commit: [`b958eea3329f2cd719cadacf2b43ed20aeeca4ec`](https://github.com/NixOS/nixpkgs/commit/b958eea3329f2cd719cadacf2b43ed20aeeca4ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b958eea3329f2cd719cadacf2b43ed20aeeca4ec..pull/470720/head))
+Merge: [`eb1523ade4580102a8df8d94ecf9089da2db58b9`](https://github.com/NixOS/nixpkgs/commit/eb1523ade4580102a8df8d94ecf9089da2db58b9)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20232197024
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flaca
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flaca
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
