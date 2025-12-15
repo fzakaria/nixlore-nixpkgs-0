@@ -1,27 +1,27 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
-Date: Mon, 15 Dec 2025 14:00:25 +0000
-Message-ID: <470251.rc2619560437@nixpkgs.nixlore.dev>
-In-Reply-To: <470251.rc2618962434@nixpkgs.nixlore.dev>
-References: <470251@nixpkgs.nixlore.dev> <470251.rc2618962434@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 14:08:49 +0000
+Message-ID: <470251.rc2619590252@nixpkgs.nixlore.dev>
+In-Reply-To: <470251.rc2618926674@nixpkgs.nixlore.dev>
+References: <470251@nixpkgs.nixlore.dev> <470251.rc2618926674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2619560437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2619590252
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -125,6 +131,59 @@ def latest_commit(self) -> tuple[str, datetime]:
+> @@ -204,6 +263,104 @@ def latest_commit(self) -> tuple[str, datetime]:
 > [...]
+> +                tag_name = ref_node["name"]
+> +                commit_date = self._extract_commit_date(ref_node["target"])
+> +                if not commit_date:
+> +                    continue
 > +
-> +            log.debug("Found latest tag: %s", latest_tag)
-> +            return latest_tag
-> +        except subprocess.CalledProcessError as e:
-> +            log.debug("Failed to fetch tags for %s: %s", self.uri, e)
-> +            return None
-> +        except Exception as e:
-> +            log.warning("Unexpected error fetching tags for %s: %s", self.uri, e)
+> +                try:
+> +                    version = parse_version(tag_name)
+> +                    valid_versions.append((tag_name, version, commit_date))
 
-I guess I'm not understanding the benefit here for a log message?
+What do you mean? `version` is parsed, then used to append a list of valid versions.
