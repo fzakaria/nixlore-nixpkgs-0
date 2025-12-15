@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "prauscher" <prauscher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 1.9.2 -> 1.9.3
-Date: Mon, 15 Dec 2025 09:24:59 +0000
-Message-ID: <470963.merged.1765790699@nixpkgs.nixlore.dev>
-In-Reply-To: <470963@nixpkgs.nixlore.dev>
-References: <470963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl_wmbus: init at 1.1.0
+Date: Mon, 15 Dec 2025 09:27:41 +0000
+Message-ID: <470684.rc2618637355@nixpkgs.nixlore.dev>
+In-Reply-To: <470684.rc2618493434@nixpkgs.nixlore.dev>
+References: <470684@nixpkgs.nixlore.dev> <470684.rc2618493434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470963
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470684#discussion_r2618637355
+X-GitHub-Login: prauscher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94107c9d059ae4b128d89e4705b66c7188823a2c.
+> diff --git a/pkgs/by-name/rt/rtl_wmbus/package.nix b/pkgs/by-name/rt/rtl_wmbus/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "software defined receiver for Wireless-M-Bus with RTL-SDR";
+> +    downloadPage = "https://github.com/xaelsouth/rtl-wmbus";
+> +    license = lib.licenses.bsd2;
+> +    mainProgram = "rtl_wmbus";
+> +  };
+
+I'll add myself there once the PR is ready, as I need to add myself to maintainers.nix first I'd like to do this as late as possible to simplify rebasing
