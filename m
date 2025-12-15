@@ -1,15 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.90.9_=E2=86=92_1.92.2?=
-Date: Mon, 15 Dec 2025 08:02:55 +0000
-Message-ID: <470948.c3654310065@nixpkgs.nixlore.dev>
-In-Reply-To: <470948@nixpkgs.nixlore.dev>
-References: <470948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sigil: fix checkpoints
+Date: Mon, 15 Dec 2025 08:03:44 +0000
+Message-ID: <470947.merged.1765785824@nixpkgs.nixlore.dev>
+In-Reply-To: <470947@nixpkgs.nixlore.dev>
+References: <470947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470948#issuecomment-3654310065
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470947
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for the latest version of go to land in main.
+Merged into release-25.11 as a582a5e7228795e4ad78766a776ecd688c84d958.
