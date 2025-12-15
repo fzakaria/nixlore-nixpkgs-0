@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leanify: unstable-2025-05-15 -> 0.4.3-unstable-2025-12-12
-Date: Mon, 15 Dec 2025 09:03:32 +0000
-Message-ID: <470882.c3654522395@nixpkgs.nixlore.dev>
-In-Reply-To: <470882@nixpkgs.nixlore.dev>
-References: <470882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: fix handling of fallback URLs
+Date: Mon, 15 Dec 2025 09:03:35 +0000
+Message-ID: <470643.rc2618557418@nixpkgs.nixlore.dev>
+In-Reply-To: <470643.rc2617401278@nixpkgs.nixlore.dev>
+References: <470643@nixpkgs.nixlore.dev> <470643.rc2617401278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470882#issuecomment-3654522395
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643#discussion_r2618557418
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mynacol wants to merge this PR.
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Mynacol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Mynacol is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Since spaces are invalid in URLs, this should be OK in practice, right?
