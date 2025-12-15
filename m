@@ -1,19 +1,15 @@
-From: "anton-dessiatov" <anton-dessiatov@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.35.2 -> 0.36.0
-Date: Mon, 15 Dec 2025 13:34:35 +0000
-Message-ID: <471010.r3578225196@nixpkgs.nixlore.dev>
-In-Reply-To: <471010@nixpkgs.nixlore.dev>
-References: <471010@nixpkgs.nixlore.dev>
+Subject: Re: alsa-scarlett-gui: Firmware directory /usr/lib/firmware/scarlett2 does not exist
+Date: Mon, 15 Dec 2025 13:34:40 +0000
+Message-ID: <471026.c3655683414@nixpkgs.nixlore.dev>
+In-Reply-To: <471026@nixpkgs.nixlore.dev>
+References: <471026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471010#pullrequestreview-3578225196
-X-GitHub-Login: anton-dessiatov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471026#issuecomment-3655683414
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good and I've tested it on a project of mine that uses docker compose - works just fine! Thanks, approved.
-
-Reviewed-by: anton-dessiatov <anton-dessiatov@users.noreply.github.com>
+I guess this could be fixed by copying the firmware from https://github.com/geoffreybennett/scarlett2-firmware to some appropriate place
