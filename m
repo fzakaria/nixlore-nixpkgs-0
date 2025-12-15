@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expr: 1.17.6 -> 1.17.7
-Date: Mon, 15 Dec 2025 20:20:55 +0000
-Message-ID: <471139.patch.8804ef72f55d@nixpkgs.nixlore.dev>
-In-Reply-To: <471139@nixpkgs.nixlore.dev>
-References: <471139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.131.0 -> 1.132.0
+Date: Mon, 15 Dec 2025 20:25:36 +0000
+Message-ID: <471059.r3579996377@nixpkgs.nixlore.dev>
+In-Reply-To: <471059@nixpkgs.nixlore.dev>
+References: <471059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471139/commits/8804ef72f55d2c1f847b8a27946e5cbd9971ae19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471059#pullrequestreview-3579996377
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/expr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ex/expr/package.nix b/pkgs/by-name/ex/expr/package.nix
-index fb40213ba741..92ee00b8b45f 100644
---- a/pkgs/by-name/ex/expr/package.nix
-+++ b/pkgs/by-name/ex/expr/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "expr";
--  version = "1.17.6";
-+  version = "1.17.7";
- 
-   src = fetchFromGitHub {
-     owner = "expr-lang";
-     repo = "expr";
-     rev = "v${version}";
--    hash = "sha256-XYKdRIEXOVVXXYdgBKDDl1vzvzntHYtVeDFvMs8ECms=";
-+    hash = "sha256-OKKbEgJgQWL5jP+E8ZuxdVjZ89QjLy6AAPRepe4jWsk=";
-   };
- 
-   sourceRoot = "${src.name}/repl";
- 
--  vendorHash = "sha256-N23oxNppzsH4iD0g3IrOj43ZBb+lEm6BA/G7TUcoKbY=";
-+  vendorHash = "sha256-NIcHf9P2/1Me+LuWA3BEjA2mOgdSzXFQJPrhAT7uPoo=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
