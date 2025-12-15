@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] pnpm.fetchDeps: output a tarball from fetcherVersion 3
-Date: Mon, 15 Dec 2025 13:54:30 +0000
-Message-ID: <471028.merged.1765806870@nixpkgs.nixlore.dev>
-In-Reply-To: <471028@nixpkgs.nixlore.dev>
-References: <471028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widelands: add asio 1.36.0 compat patch
+Date: Mon, 15 Dec 2025 13:55:37 +0000
+Message-ID: <470832.c3655775053@nixpkgs.nixlore.dev>
+In-Reply-To: <470832@nixpkgs.nixlore.dev>
+References: <470832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471028
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470832#issuecomment-3655775053
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d32443f5e24edb33269cb71642367ecb719dae77.
+Please reword commit: `widelands: asio 1.36.0 compat patch`
