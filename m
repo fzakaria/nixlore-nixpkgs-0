@@ -1,27 +1,18 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
-Date: Mon, 15 Dec 2025 18:58:04 +0000
-Message-ID: <469082.rc2620494872@nixpkgs.nixlore.dev>
-In-Reply-To: <469082.rc2619995945@nixpkgs.nixlore.dev>
-References: <469082@nixpkgs.nixlore.dev> <469082.rc2619995945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: init at 1.21.1
+Date: Mon, 15 Dec 2025 19:10:23 +0000
+Message-ID: <469229.c3657173176@nixpkgs.nixlore.dev>
+In-Reply-To: <469229@nixpkgs.nixlore.dev>
+References: <469229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#discussion_r2620494872
-X-GitHub-Login: YongDo-Hyun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469229#issuecomment-3657173176
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projtlauncher/package.nix b/pkgs/by-name/pr/projtlauncher/package.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    kdePackages.qtbase
-> +    kdePackages.qtsvg
-> +  ]
-> +  ++ lib.optional (
-> +    lib.versionAtLeast kdePackages.qtbase.version "6" && stdenv.hostPlatform.isLinux
-> +  ) kdePackages.qtwayland;
+> @azey7f Are we good to merge this?
 
-i applied this thanks
+@Yethal Good to go from my side, but I'm not a committer so can't merge it myself. Also see:
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged
