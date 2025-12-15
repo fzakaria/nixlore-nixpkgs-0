@@ -1,59 +1,35 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "Dietrich Daroch" <Dietrich@Daroch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ron-lsp: init at 0.1.1
-Date: Mon, 15 Dec 2025 21:02:45 +0000
-Message-ID: <471146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Dietr1ch
+Date: Mon, 15 Dec 2025 21:02:46 +0000
+Message-ID: <471146.patch.ec62a9683021@nixpkgs.nixlore.dev>
+In-Reply-To: <471146@nixpkgs.nixlore.dev>
+References: <471146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471146/commits/ec62a9683021ce69800072e9721b9ebb9436ec2f
 X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-(Recreating https://github.com/NixOS/nixpkgs/pull/471068 after closing it by mistake.)
-
-Packaged [`ron-lsp`](https://github.com/jasonjmcghee/ron-lsp/) and added myself as the maintainer and into the maintainers list.
-
-@aciceri had reviewed it initially.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471146
-base-commit: e8d16d2186d6ed9f047eb30948e97e7e01886d10
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7a5a6b616b34..fc5157a6e0fd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6606,6 +6606,12 @@
+     github = "dietmarw";
+     githubId = 9332;
+   };
++  Dietr1ch = {
++    name = "Dietrich Daroch";
++    github = "Dietr1ch";
++    githubId = 2096594;
++    email = "Dietrich@Daroch.me";
++  };
+   different-name = {
+     name = "different-name";
+     email = "hello@different-name.dev";
