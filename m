@@ -1,57 +1,52 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "Dvd-Znf" <email@dvdznf.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.colorize: init at 1.1.0
-Date: Mon, 15 Dec 2025 23:38:25 +0000
-Message-ID: <471186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.colorize: init at 1.1.0
+Date: Mon, 15 Dec 2025 23:38:26 +0000
+Message-ID: <471186.patch.026523a4a8ec@nixpkgs.nixlore.dev>
+In-Reply-To: <471186@nixpkgs.nixlore.dev>
+References: <471186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471186/commits/026523a4a8ec1102ae23646beffdfc878a084d6e
 X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added colorize gem
-https://github.com/fazibear/colorize
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-(tested with `NIX_PATH=nixpkgs=$PWD nix-shell -p "ruby.withPackages (ps: with ps; [ colorize ])"`)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/ruby-modules/with-packages/Gemfile |  1 +
+ pkgs/top-level/ruby-packages.nix                    | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471186
-base-commit: e40ac75fc78ce355da33c545198c30dc5fccc9eb
+diff --git a/pkgs/development/ruby-modules/with-packages/Gemfile b/pkgs/development/ruby-modules/with-packages/Gemfile
+index 15beee6b0113..101ebf310d74 100644
+--- a/pkgs/development/ruby-modules/with-packages/Gemfile
++++ b/pkgs/development/ruby-modules/with-packages/Gemfile
+@@ -46,6 +46,7 @@ gem 'cocoapods-update-if-you-dare'
+ gem 'cocoapods-whitelist'
+ gem 'cocoapods-wholemodule'
+ gem 'coderay'
++gem 'colorize'
+ gem 'concurrent-ruby'
+ gem 'curb'
+ gem 'curses'
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index ab8da86f2c5c..3fecebde746a 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -899,6 +899,16 @@
+     };
+     version = "3.1.2";
+   };
++  colorize = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0dy8ryhcdzgmbvj7jpa1qq3bhhk1m7a2pz6ip0m6dxh30rzj7d9h";
++      type = "gem";
++    };
++    version = "1.1.0";
++  };
+   commonmarker = {
+     groups = [ "default" ];
+     platforms = [ ];
