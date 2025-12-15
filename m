@@ -1,49 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm: refactor fetchDeps and configHook to top-level attributes
-Date: Mon, 15 Dec 2025 18:19:55 +0000
-Message-ID: <469437.c3656994837@nixpkgs.nixlore.dev>
-In-Reply-To: <469437@nixpkgs.nixlore.dev>
-References: <469437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
+Date: Mon, 15 Dec 2025 18:56:51 +0000
+Message-ID: <469082.rc2620491899@nixpkgs.nixlore.dev>
+In-Reply-To: <469082.rc2618512172@nixpkgs.nixlore.dev>
+References: <469082@nixpkgs.nixlore.dev> <469082.rc2618512172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437#issuecomment-3656994837
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#discussion_r2620491899
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469437`
-Commit: `ddef6d63aca5afcaa1e7634432e89ff71d20e088`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 19 packages built:
-
-- claude-code-router
-- e-search
-- fedistar
-- homebox
-- immich
-- nixpkgs-manual
-- paperless-ngx
-- paperless-ngx.dist
-- pnpmConfigHook
-- satisfactorymodmanager
-- taler-challenger
-- taler-mdb
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- vscode-extensions.eamodio.gitlens
-- vscode-extensions.kilocode.kilo-code
-- vscode-extensions.rooveterinaryinc.roo-cline
-- zipline
+I resolved this and thanks reviewing for this pr.
