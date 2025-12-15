@@ -1,57 +1,25 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Mon, 15 Dec 2025 21:24:59 +0000
-Message-ID: <471156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: auto-update
+Date: Mon, 15 Dec 2025 21:25:00 +0000
+Message-ID: <471156.patch.49a2635eaaee@nixpkgs.nixlore.dev>
+In-Reply-To: <471156@nixpkgs.nixlore.dev>
+References: <471156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471156/commits/49a2635eaaee69b2c89301be953a6f63e2ddeb86
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran `update-extensions.py`.
-
-Changes to `collisions.json` are due to sorting only. I couldn't find `collisions.json` being used in any nix file, so I think it doesn't really matter; the important values are set in `extensionRenames.nix`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../desktops/gnome/extensions/collisions.json |    4 +-
+ .../desktops/gnome/extensions/extensions.json | 1461 ++++++++++-------
+ 2 files changed, 896 insertions(+), 569 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 1758875 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471156
-base-commit: 20bb5d462943a0f38eba2372db9f7a6d9fd22be2
+The whole patch: https://github.com/NixOS/nixpkgs/commit/49a2635eaaee69b2c89301be953a6f63e2ddeb86.patch
