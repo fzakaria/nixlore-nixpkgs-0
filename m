@@ -1,19 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chawan: 0.3.0 -> 0.3.2
-Date: Mon, 15 Dec 2025 06:52:22 +0000
-Message-ID: <470786.c3653792977@nixpkgs.nixlore.dev>
-In-Reply-To: <470786@nixpkgs.nixlore.dev>
-References: <470786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenwallet: 3.5.1 -> 3.5.3
+Date: Mon, 15 Dec 2025 06:54:10 +0000
+Message-ID: <470939.c3653804408@nixpkgs.nixlore.dev>
+In-Reply-To: <470939@nixpkgs.nixlore.dev>
+References: <470939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470786#issuecomment-3653792977
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470939#issuecomment-3653804408
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->backport release-25.11
+## `nixpkgs-review` result
 
-25.11 channel still remains on 0.2.2: https://github.com/NixOS/nixpkgs/blob/28bb483c11a1214a73f9fd2d9928a6e2ea86ec71/pkgs/by-name/ch/chawan/package.nix#L20
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/pull/464253
+Command: `nixpkgs-review pr 470939`
+Commit: `d3a68ba585f906f57af4b7d04dba6a33c2ba3136`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eigenwallet
