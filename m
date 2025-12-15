@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.local-audio-yomichan: 0-unstable-2025-08-07 -> 0-unstable-2025-12-10
-Date: Mon, 15 Dec 2025 02:58:15 +0000
-Message-ID: <470836.c3652683820@nixpkgs.nixlore.dev>
-In-Reply-To: <470836@nixpkgs.nixlore.dev>
-References: <470836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.47.0 -> 2.48.0
+Date: Mon, 15 Dec 2025 02:58:19 +0000
+Message-ID: <470904.c3652683906@nixpkgs.nixlore.dev>
+In-Reply-To: <470904@nixpkgs.nixlore.dev>
+References: <470904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470836#issuecomment-3652683820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470904#issuecomment-3652683906
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JuneStepp wants to merge this PR.
+@kashw2 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: JuneStepp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JuneStepp is a maintainer of all touched packages.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
