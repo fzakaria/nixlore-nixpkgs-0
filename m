@@ -1,37 +1,15 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] showtime: delete unreproducible __pycache__
-Date: Mon, 15 Dec 2025 22:35:47 +0000
-Message-ID: <471170.patch.e38446f1750f@nixpkgs.nixlore.dev>
-In-Reply-To: <471170@nixpkgs.nixlore.dev>
-References: <471170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta3.3 -> 6.0.0-beta3.4
+Date: Mon, 15 Dec 2025 22:47:58 +0000
+Message-ID: <471066.merged.1765838878@nixpkgs.nixlore.dev>
+In-Reply-To: <471066@nixpkgs.nixlore.dev>
+References: <471066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471170/commits/e38446f1750f9f7ae0ed4eb2558b30d1b49ed1f5
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471066
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #469081
----
- pkgs/by-name/sh/showtime/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/sh/showtime/package.nix b/pkgs/by-name/sh/showtime/package.nix
-index ad483746311d..8988fee92d3b 100644
---- a/pkgs/by-name/sh/showtime/package.nix
-+++ b/pkgs/by-name/sh/showtime/package.nix
-@@ -69,6 +69,13 @@ python3Packages.buildPythonApplication rec {
-     export HOME="$TEMPDIR"
-   '';
- 
-+  # HACK: To get rid of unreproducible __pycache__ created by pythonImportsCheck.
-+  # See https://github.com/NixOS/nixpkgs/issues/469081
-+  deletePycachePhase = ''
-+    find $out/lib -type d -name __pycache__ -prune -exec rm -vr {} \;
-+  '';
-+  postPhases = [ "deletePycachePhase" ];
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = "showtime";
+Merged into master as 0a7a9b6587e5300fbde67819d95b9284e28345c4.
