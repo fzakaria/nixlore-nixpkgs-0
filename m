@@ -1,27 +1,17 @@
-From: "prauscher" <prauscher@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl_wmbus: init at 1.1.0
-Date: Mon, 15 Dec 2025 09:58:33 +0000
-Message-ID: <470684.rc2618741873@nixpkgs.nixlore.dev>
-In-Reply-To: <470684.rc2618491261@nixpkgs.nixlore.dev>
-References: <470684@nixpkgs.nixlore.dev> <470684.rc2618491261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: fix handling of fallback URLs
+Date: Mon, 15 Dec 2025 09:58:50 +0000
+Message-ID: <470643.r3575365028@nixpkgs.nixlore.dev>
+In-Reply-To: <470643@nixpkgs.nixlore.dev>
+References: <470643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470684#discussion_r2618741873
-X-GitHub-Login: prauscher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470643#pullrequestreview-3575365028
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtl_wmbus/package.nix b/pkgs/by-name/rt/rtl_wmbus/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "software defined receiver for Wireless-M-Bus with RTL-SDR";
+Approved.
 
-Thanks, will change
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
