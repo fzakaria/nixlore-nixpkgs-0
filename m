@@ -1,108 +1,24 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cavasik: init at 3.2.0
-Date: Mon, 15 Dec 2025 01:29:50 +0000
-Message-ID: <470887.patch.4bdef930ac56@nixpkgs.nixlore.dev>
-In-Reply-To: <470887@nixpkgs.nixlore.dev>
-References: <470887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] lx-music-desktop: 2.11.0 -> 2.12.0
+Date: Mon, 15 Dec 2025 01:31:23 +0000
+Message-ID: <470888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470887/commits/4bdef930ac56394123db9a846a310397bac1df45
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470888
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cavasik/package.nix | 83 +++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/ca/cavasik/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #469840.
 
-diff --git a/pkgs/by-name/ca/cavasik/package.nix b/pkgs/by-name/ca/cavasik/package.nix
-new file mode 100644
-index 000000000000..6b28bd7753bb
---- /dev/null
-+++ b/pkgs/by-name/ca/cavasik/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  cava,
-+  desktop-file-utils,
-+  fetchFromGitHub,
-+  gobject-introspection,
-+  gst_all_1,
-+  gtk4,
-+  lib,
-+  libadwaita,
-+  meson,
-+  ninja,
-+  nix-update-script,
-+  pkg-config,
-+  python3Packages,
-+  wrapGAppsHook4,
-+}:
-+
-+let
-+  pname = "cavasik";
-+  version = "3.2.0";
-+in
-+python3Packages.buildPythonApplication {
-+  inherit pname version;
-+
-+  pyproject = false; # Built with meson
-+
-+  src = fetchFromGitHub {
-+    owner = "TheWisker";
-+    repo = "Cavasik";
-+    tag = "v${version}";
-+    hash = "sha256-O8rFtqzmDktXKF3219RAo1yxqjfPm1qkHhAyoT7N8AU=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/cava.py \
-+      --replace-fail '"cava"' '"${lib.getExe cava}"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    gobject-introspection
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gst_all_1.gstreamer
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pycairo
-+    pydbus
-+    pygobject3
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    meson test --print-errorlog
-+
-+    runHook postCheck
-+  '';
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(''${gappsWrapperArgs[@]})
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Audio visualizer based on CAVA with extended capabilities";
-+    mainProgram = "cavasik";
-+    homepage = "https://github.com/TheWisker/Cavasik";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ starryreverie ];
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/470888
+base-commit: 8e8751ad07080fe4d5737a0430cd5c1d3ba5c005
