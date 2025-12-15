@@ -1,27 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.1.0 -> 5.2.0
+Subject: [PATCH 1/1] mixxx: 2.5.3 -> 2.5.4
 Date: Mon, 15 Dec 2025 02:11:16 +0000
-Message-ID: <470615.c3652608532@nixpkgs.nixlore.dev>
-In-Reply-To: <470615@nixpkgs.nixlore.dev>
-References: <470615@nixpkgs.nixlore.dev>
+Message-ID: <470900.patch.aeef90172734@nixpkgs.nixlore.dev>
+In-Reply-To: <470900@nixpkgs.nixlore.dev>
+References: <470900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470615#issuecomment-3652608532
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470900/commits/aeef901727342bf84dd0159078d5e4a9ff56e0df
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter wants to merge this PR.
+---
+ pkgs/by-name/mi/mixxx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+diff --git a/pkgs/by-name/mi/mixxx/package.nix b/pkgs/by-name/mi/mixxx/package.nix
+index ee9cbed563a7..0eb52e3fb809 100644
+--- a/pkgs/by-name/mi/mixxx/package.nix
++++ b/pkgs/by-name/mi/mixxx/package.nix
+@@ -51,13 +51,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mixxx";
+-  version = "2.5.3";
++  version = "2.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mixxxdj";
+     repo = "mixxx";
+     rev = version;
+-    hash = "sha256-WmYoblIVygLnjNaFnRoEHmfnQcaBtIVOBZicEwD4NMw=";
++    hash = "sha256-D/+ys7VE2/xHUiDG80/voc1BFxwp9M0V89gPWy57XA0=";
+   };
+ 
+   # Should be removed when bumping to 2.6.x
