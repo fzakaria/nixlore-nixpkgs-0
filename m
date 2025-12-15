@@ -1,29 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
-Date: Mon, 15 Dec 2025 10:30:48 +0000
-Message-ID: <470251.rc2618847949@nixpkgs.nixlore.dev>
-In-Reply-To: <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
-References: <470251@nixpkgs.nixlore.dev> <470251.patch.4a660f857d4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.32 -> 0.0.1-alpha.34
+Date: Mon, 15 Dec 2025 10:39:39 +0000
+Message-ID: <470468.c3654946465@nixpkgs.nixlore.dev>
+In-Reply-To: <470468@nixpkgs.nixlore.dev>
+References: <470468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2618847949
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470468#issuecomment-3654946465
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -204,6 +263,104 @@ def latest_commit(self) -> tuple[str, datetime]:
-> [...]
->  
-> +    def _execute_graphql(self, query: str, variables: dict) -> dict:
-> +        graphql_url = "https://api.github.com/graphql"
-> +
-> +        payload = json.dumps({
-> +            "query": query,
-> +            "variables": variables
-> +        }).encode("utf-8")
+> Is that because the flaky tests are still disabled? 😄 or did you reenable them locally
 
-I see you didn't use a formatter here. Could you please run ruff? Here is a diff with the changes it made
-
-https://pastebin.com/crxJ55rG
+Forgot we had disabled them... I just checked and they still fail :/
