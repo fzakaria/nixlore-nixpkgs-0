@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kirigami: backport patch recommended by upstream
-Date: Mon, 15 Dec 2025 16:53:33 +0000
-Message-ID: <471072.merged.1765817613@nixpkgs.nixlore.dev>
-In-Reply-To: <471072@nixpkgs.nixlore.dev>
-References: <471072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] arduino-create-agent: use go 1.24
+Date: Mon, 15 Dec 2025 16:56:02 +0000
+Message-ID: <471075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471072
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471075
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c310bbb8be905f738999560b36b872904fd406.
+Bot-based backport to `release-25.11`, triggered by a label in #470717.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471075
+base-commit: a9a24caf9bc3a971b3dd1cd65eb3c8d7be7b2169
