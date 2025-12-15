@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.17.11 -> 6.17.12
-Date: Mon, 15 Dec 2025 10:39:04 +0000
-Message-ID: <470988.merged.1765795144@nixpkgs.nixlore.dev>
-In-Reply-To: <470988@nixpkgs.nixlore.dev>
-References: <470988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xclim: init at 0.59.1
+Date: Mon, 15 Dec 2025 10:39:33 +0000
+Message-ID: <470973.rc2618877402@nixpkgs.nixlore.dev>
+In-Reply-To: <470973.rc2618825244@nixpkgs.nixlore.dev>
+References: <470973@nixpkgs.nixlore.dev> <470973.rc2618825244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470988
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470973#discussion_r2618877402
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 29ad5260ed955ff983b92e16aea397db1a6fb457.
+> diff --git a/pkgs/development/python-modules/xclim/default.nix b/pkgs/development/python-modules/xclim/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "xclim";
+> +  version = "0.59.1";
+> +  pyproject = true;
+> +  # disable test as all tests seems to be relying on network data
+> +  # https://github.com/Ouranosinc/xclim/blob/e8ce9bf37083832517afb3375acc853191782d8f/tests/conftest.py#L314
+> +  doCheck = false;
+
+Thanks @GaetanLepage !
+
+I have updated it.
