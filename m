@@ -1,57 +1,45 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Valentin Gagarin" <valentin@gagarin.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix escaping in documentation helper shell
-Date: Mon, 15 Dec 2025 08:27:50 +0000
-Message-ID: <470957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix escaping in documentation helper shell
+Date: Mon, 15 Dec 2025 08:27:51 +0000
+Message-ID: <470957.patch.14699ab9b625@nixpkgs.nixlore.dev>
+In-Reply-To: <470957@nixpkgs.nixlore.dev>
+References: <470957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470957/commits/14699ab9b625543291c1eddb072726bebc7187c3
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #465609
-
-Thanks @Jayman2000 for the notification and the reproducer!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/doc-support/package.nix | 2 +-
+ nixos/doc/manual/shell.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/470957
-base-commit: e2377684e8e32b365dcca2aaf1d14b29bff04324
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 18830462b870..73d5ccaa1f04 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -157,7 +157,7 @@ stdenvNoCC.mkDerivation (
+             buildArgs = toString ../.;
+             open = "/share/doc/nixpkgs/index.html";
+           };
+-          nixos-render-docs-redirects' = writeShellScriptBin "redirects" "${lib.getExe nixos-render-docs-redirects} --file ${toString ../redirects.json} $@";
++          nixos-render-docs-redirects' = writeShellScriptBin "redirects" ''${lib.getExe nixos-render-docs-redirects} --file '${toString ../redirects.json}' "$@"'';
+         in
+         mkShellNoCC {
+           packages = [
+diff --git a/nixos/doc/manual/shell.nix b/nixos/doc/manual/shell.nix
+index 6e9d253e4718..d8bf715b5e51 100644
+--- a/nixos/doc/manual/shell.nix
++++ b/nixos/doc/manual/shell.nix
+@@ -10,7 +10,7 @@ let
+     buildArgs = ''${toString ../../release.nix} -A manualHTML.${builtins.currentSystem}'';
+     open = "/${outputPath}/${indexPath}";
+   };
+-  nixos-render-docs-redirects = pkgs.writeShellScriptBin "redirects" "${pkgs.lib.getExe pkgs.nixos-render-docs-redirects} --file ${toString ./redirects.json} $@";
++  nixos-render-docs-redirects = pkgs.writeShellScriptBin "redirects" ''${pkgs.lib.getExe pkgs.nixos-render-docs-redirects} --file '${toString ./redirects.json}' "$@"'';
+ in
+ pkgs.mkShellNoCC {
+   packages = [
