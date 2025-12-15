@@ -1,17 +1,60 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Mon, 15 Dec 2025 10:34:33 +0000
-Message-ID: <470883.rc2618860549@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2618812246@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2618812246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.py-improv-ble-client: 1.0.4 -> 2.0.1
+Date: Mon, 15 Dec 2025 10:35:11 +0000
+Message-ID: <470987.c3654929825@nixpkgs.nixlore.dev>
+In-Reply-To: <470987@nixpkgs.nixlore.dev>
+References: <470987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2618860549
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470987#issuecomment-3654929825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+## `nixpkgs-review` result
 
-That's basically what this PR does, the only difference is that we are doing it in the nix store
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470987`
+Commit: `67e4000e12a0a1988b9e76231f7a33d4114c8806`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.improv_ble
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.py-improv-ble-client
+- python312Packages.py-improv-ble-client.dist
+- python313Packages.py-improv-ble-client
+- python313Packages.py-improv-ble-client.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.improv_ble
+<pre>FAILED tests/components/improv_ble/test_config_flow.py::test_identify_fails[BleakError-cannot_connect] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.M...
+FAILED tests/components/improv_ble/test_config_flow.py::test_identify_fails[Exception-unknown] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.M...
+FAILED tests/components/improv_ble/test_config_flow.py::test_identify_fails[CharacteristicMissingError-characteristic_missing] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.M...
+FAILED tests/components/improv_ble/test_config_flow.py::test_need_authorization_fails[BleakError-cannot_connect] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_need_authorization_fails[Exception-unknown] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_need_authorization_fails[CharacteristicMissingError-characteristic_missing] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_authorize_fails[BleakError-cannot_connect] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_authorize_fails[Exception-unknown] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_authorize_fails[CharacteristicMissingError-characteristic_missing] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_provision_fails[BleakError-cannot_connect] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_provision_fails[Exception-unknown] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_provision_fails[CharacteristicMissingError-characteristic_missing] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_provision_fails[exc3-unknown] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_provision_not_authorized[exc0-unknown] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_provision_retry[exc0-unable_to_connect] - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_flow_chaining_with_next_flow - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_flow_chaining_timeout - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_flow_chaining_with_redirect_url - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+FAILED tests/components/improv_ble/test_config_flow.py::test_flow_chaining_future_already_done - AssertionError: assert &lt;FlowResultType.ABORT: &#x27;abort&#x27;&gt; is &lt;FlowResultType.F...
+========================= 30 failed, 8 passed in 3.51s =========================</pre>
