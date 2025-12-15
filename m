@@ -1,21 +1,24 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.krohnkite: moved to codeberg.org
-Date: Mon, 15 Dec 2025 13:35:48 +0000
-Message-ID: <471015.c3655689058@nixpkgs.nixlore.dev>
-In-Reply-To: <471015@nixpkgs.nixlore.dev>
-References: <471015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] pnpm.fetchDeps: output a tarball from fetcherVersion 3
+Date: Mon, 15 Dec 2025 13:36:02 +0000
+Message-ID: <471028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471015#issuecomment-3655689058
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the kwin dependency should be needed after all?
+Bot-based backport to `release-25.11`, triggered by a label in #469950.
 
-Yeh kwin is needed as a build dep, otherwise kpackage doesn't recognise it as a valid format. This only affects hydra build times as there are no runtime deps for krohnkite, its just a script file. 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Not sure why the build failure shows as a neutral check, should be failed check i would think
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-You can get away without building locally if you're only making metadata changes but if you're changing deps you should really be testing locally before opening a PR....
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471028
+base-commit: cbd731c6378e07e393ad1bf16538814579fde674
