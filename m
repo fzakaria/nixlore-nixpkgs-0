@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.71.2 -> 1.71.3
-Date: Mon, 15 Dec 2025 11:42:09 +0000
-Message-ID: <470856.c3655180654@nixpkgs.nixlore.dev>
-In-Reply-To: <470856@nixpkgs.nixlore.dev>
-References: <470856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.36.0 -> 1.36.1
+Date: Mon, 15 Dec 2025 11:44:14 +0000
+Message-ID: <471007.r3577742335@nixpkgs.nixlore.dev>
+In-Reply-To: <471007@nixpkgs.nixlore.dev>
+References: <471007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470856#issuecomment-3655180654
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471007#pullrequestreview-3577742335
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DavSanchez wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: DavSanchez is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DavSanchez is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>
