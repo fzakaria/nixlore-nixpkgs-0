@@ -1,55 +1,67 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.qnap-qsw: switch src to Pypi since github 404s
-Date: Mon, 15 Dec 2025 23:14:13 +0000
-Message-ID: <471179.patch.eed29c3a947b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.sacremoses: switch src to Pypi since github release missing, update homepage
+Date: Mon, 15 Dec 2025 23:14:14 +0000
+Message-ID: <471179.patch.f68e969c726f@nixpkgs.nixlore.dev>
 In-Reply-To: <471179@nixpkgs.nixlore.dev>
 References: <471179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179/commits/eed29c3a947b19c6d7d91589536e81345512035b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179/commits/f68e969c726f0af5fa0d0b69b68b7cebd8122769
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qnap-qsw/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../python-modules/sacremoses/default.nix     | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qnap-qsw/default.nix b/pkgs/development/python-modules/qnap-qsw/default.nix
-index 70a683335ed9..4df8e6f90716 100644
---- a/pkgs/development/python-modules/qnap-qsw/default.nix
-+++ b/pkgs/development/python-modules/qnap-qsw/default.nix
+diff --git a/pkgs/development/python-modules/sacremoses/default.nix b/pkgs/development/python-modules/sacremoses/default.nix
+index 9bcfb97d989b..0c0002577169 100644
+--- a/pkgs/development/python-modules/sacremoses/default.nix
++++ b/pkgs/development/python-modules/sacremoses/default.nix
 @@ -1,7 +1,7 @@
  {
-   lib,
    buildPythonPackage,
+   lib,
 -  fetchFromGitHub,
 +  fetchPypi,
-   pythonOlder,
-   requests,
- }:
-@@ -13,11 +13,10 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.9";
+   click,
+   six,
+   tqdm,
+@@ -14,11 +14,13 @@ buildPythonPackage rec {
+   version = "0.0.35";
+   format = "setuptools";
  
 -  src = fetchFromGitHub {
--    owner = "Noltari";
--    repo = "python-qnap-qsw";
+-    owner = "alvations";
+-    repo = "sacremoses";
 -    rev = version;
--    sha256 = "WP1bGt7aAtSVFOMJgPXKqVSbi5zj9K7qoIVrYCrPGqk=";
+-    sha256 = "1gzr56w8yx82mn08wax5m0xyg15ym4ri5l80gmagp8r53443j770";
++  # pypi does not include tests
++  # new source is https://github.com/hplt-project/sacremoses
++  # but lacks release 0.0.35
 +  src = fetchPypi {
 +    inherit version;
-+    pname = "qnap-qsw";
-+    hash = "sha256-A3yam3amuvk7LJrN3IPXWAca2oZAJMHLe2dx0sQEK3c=";
++    pname = "sacremoses";
++    hash = "sha256-HoTalcvb/Iu8FIwP61pHN8XZdXBxt56MESnkSUEOQQo=";
    };
  
-   propagatedBuildInputs = [ requests ];
-@@ -29,7 +28,6 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+@@ -28,14 +30,10 @@ buildPythonPackage rec {
+     joblib
+   ];
+ 
+-  nativeCheckInputs = [ pytest ];
+-  # ignore tests which call to remote host
+-  checkPhase = ''
+-    pytest -k 'not truecase'
+-  '';
++  doInstallCheck = false;
  
    meta = {
-     description = "Python library to interact with the QNAP QSW API";
--    homepage = "https://github.com/Noltari/python-qnap-qsw";
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+-    homepage = "https://github.com/alvations/sacremoses";
++    homepage = "https://github.com/hplt-project/sacremoses";
+     description = "Python port of Moses tokenizer, truecaser and normalizer";
+     mainProgram = "sacremoses";
+     license = lib.licenses.lgpl21Plus;
