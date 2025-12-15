@@ -1,17 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "elisaado" <elisaado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: don't build with gtk3 by default
-Date: Sun, 14 Dec 2025 15:21:53 +0000
-Message-ID: <459808.c3651471105@nixpkgs.nixlore.dev>
-In-Reply-To: <459808@nixpkgs.nixlore.dev>
-References: <459808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma: add mobile
+Date: Mon, 15 Dec 2025 14:26:50 +0000
+Message-ID: <459790.c3655930110@nixpkgs.nixlore.dev>
+In-Reply-To: <459790@nixpkgs.nixlore.dev>
+References: <459790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459808#issuecomment-3651471105
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459790#issuecomment-3655930110
+X-GitHub-Login: elisaado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That is _weird_, but shouldn't be caused by this PR. The small log excerpt you posted does not list gst at all, and CI is green suggesting no eval failures.
+Tested this using mobile-nixOS on a Oneplus 6... works! (except for the onscreen keyboard)
 
-Okay, it looks like a local issue. However I tried on another machine and this PR triggers 4746 rebuilds on x86_64 Linux... so I canceled the build because it would take a long time.
+Switching the "on-screen keyboard" option in settings to off, and then back to "maliit" causes the keyboard to work briefly, though notifications report that `maliit-keyboard-wrapped-wrapped` is crashing.
