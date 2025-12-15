@@ -1,24 +1,24 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vex-tui: init at 2.0.1
-Date: Mon, 15 Dec 2025 22:00:03 +0000
-Message-ID: <471120.rc2621003298@nixpkgs.nixlore.dev>
-In-Reply-To: <471120.patch.44751112653e@nixpkgs.nixlore.dev>
-References: <471120@nixpkgs.nixlore.dev> <471120.patch.44751112653e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kubectl: 1.34.2 -> 1.34.3
+Date: Mon, 15 Dec 2025 22:02:04 +0000
+Message-ID: <471163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471120#discussion_r2621003298
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471163
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vex-tui/package.nix b/pkgs/by-name/ve/vex-tui/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #470428.
 
-looks like github's suggestion preview is broken again :sob:
-please add a newline between `version` and `src` for readability
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-  version = "2.0.1";
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-  src = fetchFromGitHub {
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471163
+base-commit: 10bfcd9c4bdd7287bbbcfeee57e5806f168fedc3
