@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] androidenv: fix 'latest' where SDK level is not an int
-Date: Mon, 15 Dec 2025 16:09:40 +0000
-Message-ID: <470936.merged.1765814980@nixpkgs.nixlore.dev>
-In-Reply-To: <470936@nixpkgs.nixlore.dev>
-References: <470936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] folly: inline patch due to errors fetching from AUR
+Date: Mon, 15 Dec 2025 16:19:56 +0000
+Message-ID: <470773.r3579055799@nixpkgs.nixlore.dev>
+In-Reply-To: <470773@nixpkgs.nixlore.dev>
+References: <470773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470936
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470773#pullrequestreview-3579055799
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as a9a24caf9bc3a971b3dd1cd65eb3c8d7be7b2169.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
