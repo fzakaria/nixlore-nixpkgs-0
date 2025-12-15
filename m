@@ -1,79 +1,79 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.haishoku: init at 1.1.8
-Date: Mon, 15 Dec 2025 07:38:58 +0000
-Message-ID: <470945.patch.37db893943ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pywal16: allow build with backends
+Date: Mon, 15 Dec 2025 07:38:59 +0000
+Message-ID: <470945.patch.b1c8fe74ed07@nixpkgs.nixlore.dev>
 In-Reply-To: <470945@nixpkgs.nixlore.dev>
 References: <470945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470945/commits/37db893943ff3c21a3f2787284bd5de259cf0e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470945/commits/b1c8fe74ed07094407b8f0b0cd24561eb93a395c
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/haishoku/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/haishoku/default.nix
+ pkgs/by-name/py/pywal16/package.nix | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/haishoku/default.nix b/pkgs/development/python-modules/haishoku/default.nix
-new file mode 100644
-index 000000000000..d8f066185a25
---- /dev/null
-+++ b/pkgs/development/python-modules/haishoku/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  nix-update-script,
+diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
+index cfe36f447a51..b7a340e45819 100644
+--- a/pkgs/by-name/py/pywal16/package.nix
++++ b/pkgs/by-name/py/pywal16/package.nix
+@@ -2,9 +2,17 @@
+   lib,
+   python3,
+   fetchFromGitHub,
+-  imagemagick,
+   installShellFiles,
+   nix-update-script,
 +
-+  pillow,
-+}:
++  imagemagick,
++  colorz,
 +
-+buildPythonPackage rec {
-+  pname = "haishoku";
-+  version = "1.1.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "LanceGin";
-+    repo = "haishoku";
-+    tag = "v${version}";
-+    hash = "sha256-LSoZopCaM5vbknGS9gG13OZIgghgqJvPtktUkBCH04Q=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ pillow ];
-+
-+  # no test
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "haishoku" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Development tool for grabbing the dominant color or representative color palette from an image";
-+    homepage = "https://github.com/LanceGin/haishoku";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ moraxyc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f7d87b71b26..a9e85bf04b9c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6670,6 +6670,8 @@ self: super: with self; {
++  withColorthief ? false,
++  withColorz ? false,
++  withFastColorthief ? false,
++  withHaishoku ? false,
++  withModernColorthief ? false,
+ }:
  
-   hacking = callPackage ../development/python-modules/hacking { };
+ python3.pkgs.buildPythonApplication rec {
+@@ -23,12 +31,21 @@ python3.pkgs.buildPythonApplication rec {
  
-+  haishoku = callPackage ../development/python-modules/haishoku { };
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  dependencies =
++    lib.optionals withColorthief optional-dependencies.colorthief
++    ++ lib.optionals withColorz optional-dependencies.colorz
++    ++ lib.optionals withFastColorthief optional-dependencies.fast-colorthief
++    ++ lib.optionals withHaishoku optional-dependencies.haishoku
++    ++ lib.optionals withModernColorthief optional-dependencies.modern_colorthief;
 +
-   hakuin = callPackage ../development/python-modules/hakuin { };
+   nativeCheckInputs = [
+     python3.pkgs.pytestCheckHook
+     imagemagick
+   ];
  
-   halide =
+-  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ imagemagick ]}" ];
++  makeWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath ([ imagemagick ] ++ lib.optional withColorz colorz)}"
++  ];
+ 
+   postInstall = ''
+     installManPage data/man/man1/wal.1
+@@ -45,11 +62,13 @@ python3.pkgs.buildPythonApplication rec {
+     colorz = [ colorz ];
+     fast-colorthief = [ fast-colorthief ];
+     haishoku = [ haishoku ];
++    modern_colorthief = [ modern-colorthief ];
+     all = [
+       colorthief
+       colorz
+-      ast-colorthief
++      fast-colorthief
+       haishoku
++      modern-colorthief
+     ];
+   };
+ 
