@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ci/github-script/bot: skip mergeability checks temporarily
-Date: Mon, 15 Dec 2025 19:50:57 +0000
-Message-ID: <471089.c3657332525@nixpkgs.nixlore.dev>
-In-Reply-To: <471089@nixpkgs.nixlore.dev>
-References: <471089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump actions/upload-artifact from 5.0.0 to 6.0.0
+Date: Mon, 15 Dec 2025 19:51:08 +0000
+Message-ID: <471121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471089#issuecomment-3657332525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471121
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-25.05`, triggered by a label in #470995.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-471089-to-release-25.05 origin/release-25.05
-cd .worktree/backport-471089-to-release-25.05
-git switch --create backport-471089-to-release-25.05
-git cherry-pick -x e07088a305234ba7fa61345fa680da70c26a889c
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471121
+base-commit: 86681c5cde170ab72dcf8690d518fbbf8bea45d5
