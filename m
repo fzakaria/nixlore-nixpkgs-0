@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapweb: 0.9.2 -> 0.9.3
-Date: Mon, 15 Dec 2025 19:03:47 +0000
-Message-ID: <471103.patch.06f78986da9c@nixpkgs.nixlore.dev>
-In-Reply-To: <471103@nixpkgs.nixlore.dev>
-References: <471103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muzika: remove
+Date: Mon, 15 Dec 2025 19:04:56 +0000
+Message-ID: <471099.c3657155035@nixpkgs.nixlore.dev>
+In-Reply-To: <471099@nixpkgs.nixlore.dev>
+References: <471099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471103/commits/06f78986da9cb8c4e19f25b767e52760bf920bee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471099#issuecomment-3657155035
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snapweb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snapweb/package.nix b/pkgs/by-name/sn/snapweb/package.nix
-index 197e66bbfad6..8feb6bd8a41f 100644
---- a/pkgs/by-name/sn/snapweb/package.nix
-+++ b/pkgs/by-name/sn/snapweb/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "snapweb";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "snapcast";
-     repo = "snapweb";
-     rev = "v${version}";
--    hash = "sha256-7W7rvJPVcRtXcQt+wWAvrl0DOIh7zEfXZdFDcH23/ls=";
-+    hash = "sha256-ngtfmgaC+YioIqBXZ1dkNl3S7JqysdxxKNfi3qhYQAA=";
-   };
- 
--  npmDepsHash = "sha256-STZ/+vmiUAOZ8+yeaFg+428pZ/iZZXXUeGx6gLmnDQ8=";
-+  npmDepsHash = "sha256-bmCXbB0jQmsYLNlx92olYHudTNpKftbxEcFxtJIV9bQ=";
- 
-   # For 'sharp' dependency, otherwise it will try to build it
-   nativeBuildInputs = [ pkg-config ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471099`
+Commit: [`40ddc80561588ba0193427b5aa896be8b9c0e4ce`](https://github.com/NixOS/nixpkgs/commit/40ddc80561588ba0193427b5aa896be8b9c0e4ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40ddc80561588ba0193427b5aa896be8b9c0e4ce..pull/471099/head))
+Merge: [`5247b566b5bae1edce9dbf1cb0e0dbe7af5d75cc`](https://github.com/NixOS/nixpkgs/commit/5247b566b5bae1edce9dbf1cb0e0dbe7af5d75cc)
+
+Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/20243936019
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
