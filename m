@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/{k3s,rke2}: merge & cleanup
-Date: Mon, 15 Dec 2025 19:29:42 +0000
-Message-ID: <469788.c3657252174@nixpkgs.nixlore.dev>
-In-Reply-To: <469788@nixpkgs.nixlore.dev>
-References: <469788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nm-file-secret-agent: v1.1.0 -> v1.2.0
+Date: Mon, 15 Dec 2025 20:08:49 +0000
+Message-ID: <469889.c3657389583@nixpkgs.nixlore.dev>
+In-Reply-To: <469889@nixpkgs.nixlore.dev>
+References: <469889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469788#issuecomment-3657252174
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469889#issuecomment-3657389583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can merge when someone verified the tests.
+Successfully created backport PR for `release-25.11`:
+- #471131
