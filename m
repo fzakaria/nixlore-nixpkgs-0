@@ -1,17 +1,23 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-dbusmock: backport networkmanager 1.54.2 fix
-Date: Mon, 15 Dec 2025 20:35:35 +0000
-Message-ID: <471047.c3657494254@nixpkgs.nixlore.dev>
-In-Reply-To: <471047@nixpkgs.nixlore.dev>
-References: <471047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] treewide: fix many missing srcs in python3Packages
+Date: Mon, 15 Dec 2025 20:45:57 +0000
+Message-ID: <470777.rc2620796261@nixpkgs.nixlore.dev>
+In-Reply-To: <470777.patch.53d3c3925578@nixpkgs.nixlore.dev>
+References: <470777@nixpkgs.nixlore.dev> <470777.patch.53d3c3925578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471047#issuecomment-3657494254
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777#discussion_r2620796261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais, this PR creates problems here: #471037
+> diff --git a/pkgs/development/python-modules/colanderalchemy/default.nix b/pkgs/development/python-modules/colanderalchemy/default.nix
+> @@ -7,7 +7,7 @@
+>  }:
+>  
+>  buildPythonPackage rec {
+> -  pname = "colanderclchemy";
+> +  pname = "ColanderAlchemy";
 
-No, the build failure occured 2 hours before this was merged. This PR is the fix
+This is not a good fix as it breaks the normalistation we do. The correct way would be to change pname in fetchPypi to the uppercase string.
