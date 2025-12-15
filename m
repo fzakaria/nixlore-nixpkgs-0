@@ -1,17 +1,15 @@
 From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prmt: 0.1.7 -> 0.1.8
-Date: Mon, 15 Dec 2025 20:53:50 +0000
-Message-ID: <469025.r3580112667@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 20:59:57 +0000
+Message-ID: <469025.c3657583416@nixpkgs.nixlore.dev>
 In-Reply-To: <469025@nixpkgs.nixlore.dev>
 References: <469025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469025#pullrequestreview-3580112667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469025#issuecomment-3657583416
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
