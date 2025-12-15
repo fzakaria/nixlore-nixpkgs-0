@@ -1,53 +1,79 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-graphics-compiler: 2.22.2 -> 2.24.8
-Date: Mon, 15 Dec 2025 23:42:04 +0000
-Message-ID: <471187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-graphics-compiler: 2.22.2 -> 2.24.8
+Date: Mon, 15 Dec 2025 23:42:05 +0000
+Message-ID: <471187.patch.bef1ebc078ce@nixpkgs.nixlore.dev>
+In-Reply-To: <471187@nixpkgs.nixlore.dev>
+References: <471187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471187/commits/bef1ebc078ce39d9d02332f50de83c7993fd737c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/intel/intel-graphics-compiler/releases/tag/v2.24.8
 ---
+ .../in/intel-graphics-compiler/package.nix     | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471187
-base-commit: d0cff7468e49d640f92b6427d5042c1607602784
+diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+index e19335d5081f..d3d217f9591d 100644
+--- a/pkgs/by-name/in/intel-graphics-compiler/package.nix
++++ b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+@@ -19,7 +19,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "intel-graphics-compiler";
+-  version = "2.22.2";
++  version = "2.24.8";
+ 
+   # See the repository for expected versions:
+   # <https://github.com/intel/intel-graphics-compiler/blob/v2.16.0/documentation/build_ubuntu.md#revision-table>
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+       owner = "intel";
+       repo = "intel-graphics-compiler";
+       tag = "v${version}";
+-      hash = "sha256-4Tp9kY+Sbirf4kN/C5Q1ClcoUI/fhfUJpqL+/eO8a/o=";
++      hash = "sha256-h/YlZatUn61M5/F4msJljZDWcQyivgCAi1HC9CXvTts=";
+     })
+     (fetchFromGitHub {
+       name = "llvm-project";
+@@ -42,22 +42,22 @@ stdenv.mkDerivation rec {
+       name = "vc-intrinsics";
+       owner = "intel";
+       repo = "vc-intrinsics";
+-      tag = "v0.23.4";
+-      hash = "sha256-zorhOhBTcymnAlShJxJecXD+HIfScGouhSea/A3tBXE=";
++      tag = "v0.24.1";
++      hash = "sha256-IpScRc+sWEcD8ZH5TinMPVFq1++vIVp774TJsg8mUMY=";
+     })
+     (fetchFromGitHub {
+       name = "opencl-clang";
+       owner = "intel";
+       repo = "opencl-clang";
+-      tag = "v16.0.5";
+-      hash = "sha256-JfynEsCXltVdVY/LqWvZwzWfzEFUz6nI9Zub+bze1zE=";
++      tag = "v16.0.6";
++      hash = "sha256-qxMnKQWQ32yF2rZGGOel2ynZJKfbAlk9U+ttWuzYRog=";
+     })
+     (fetchFromGitHub {
+       name = "llvm-spirv";
+       owner = "KhronosGroup";
+       repo = "SPIRV-LLVM-Translator";
+-      tag = "v16.0.18";
+-      hash = "sha256-JwFwjHUv1tBC7KDWAhkse557R6QCaVjOekhndQlVetM=";
++      tag = "v16.0.19";
++      hash = "sha256-GTTEThCNPyq0CpD6Vp4L0ZEEqOZ7uLbt9sdgXLs7MUg=";
+     })
+   ];
+ 
+@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+     git -C llvm-project init
+     git -C llvm-project -c user.name=nixbld -c user.email= commit --allow-empty -m stub
+     substituteInPlace llvm-project/llvm/projects/opencl-clang/cmake/modules/CMakeFunctions.cmake \
+-      --replace-fail 'COMMAND ''${GIT_EXECUTABLE} am --3way --ignore-whitespace -C0 ' \
++      --replace-fail 'COMMAND ''${GIT_EXECUTABLE} am --3way --keep-non-patch --ignore-whitespace -C0 ' \
+                      'COMMAND patch -p1 --ignore-whitespace -i '
+ 
+     # match default LLVM version with our provided version to apply correct patches
