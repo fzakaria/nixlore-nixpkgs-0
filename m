@@ -1,21 +1,29 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zscaler-cacert: init at 2025-02-02
-Date: Mon, 15 Dec 2025 12:44:23 +0000
-Message-ID: <468122.c3655437267@nixpkgs.nixlore.dev>
-In-Reply-To: <468122@nixpkgs.nixlore.dev>
-References: <468122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hp-unified-linux-driver: init at 1.00.39.12_00.15
+Date: Mon, 15 Dec 2025 14:19:21 +0000
+Message-ID: <468537.rc2619628964@nixpkgs.nixlore.dev>
+In-Reply-To: <468537.rc2596209403@nixpkgs.nixlore.dev>
+References: <468537@nixpkgs.nixlore.dev> <468537.rc2596209403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468122#issuecomment-3655437267
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468537#discussion_r2619628964
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa I just saw, you merged the dn42 variant (#415051) in September.
+> diff --git a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +      mkdir -p $out/opt/smfp-common/scanner/.usedby/
+> +      cp -r . $out
+> +    '';
+> +  });
+> +
+> +  # Contains a fopen() wrapper for finding the firmware package
+> +  wrapperLibName = "libsane-smfp-wrapper.so";
+> +  wrapperLib = stdenv.mkDerivation {
 
-Would you mind reviewing this as well?
+> I'm notifying the maintainers of those packages that inspired you: @jokogr @RyanGibb : Maybe you can review the pull request at hand.
 
-~The only question I was previously unsure of is the license of the keyfile, which you already discussed in the PR.~
-**edit** License has been discussed and is CC0.
-https://github.com/NixOS/nixpkgs/pull/415051#issuecomment-2955514285
+I'm afraid I don't have time to do an in-depth review, but I ended up using the same style of wrapper for the same reason. More context is at https://discourse.nixos.org/t/writing-derivation-for-binary-driver-that-accesses-hard-coded-paths-in-the-fhs/22969/
