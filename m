@@ -1,17 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: add updateScript
-Date: Thu, 11 Dec 2025 23:52:33 +0000
-Message-ID: <450105.c3644276740@nixpkgs.nixlore.dev>
-In-Reply-To: <450105@nixpkgs.nixlore.dev>
-References: <450105@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mautrix-whatsapp: legacy config fails to migrate
+Date: Mon, 15 Dec 2025 16:35:01 +0000
+Message-ID: <450210.c3656575920@nixpkgs.nixlore.dev>
+In-Reply-To: <450210@nixpkgs.nixlore.dev>
+References: <450210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450105#issuecomment-3644276740
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450210#issuecomment-3656575920
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Throwing a ping at this since it's been a few months and it would be nice to have. Not particularly urgent anyhow.
-
-(P.S.: as far as the Darwin stuff goes, that's the main reason why I keep updating `ghidra-bin` too, though it would be nice to have the source build working more robustly on Darwin so people could manage their plugins in Nix.)
+Quick question: Is it intended that the modules generates a json config within the config.yaml?
+I'll get the same error on 25.11 and currently I have no idea how to get it up and running again.
+Does anyone of you has a working config?
