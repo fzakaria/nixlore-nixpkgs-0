@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "mattdale77" <mattdale77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stremio
-Date: Sun, 14 Dec 2025 18:53:34 +0000
-Message-ID: <437992.c3651810006@nixpkgs.nixlore.dev>
-In-Reply-To: <437992@nixpkgs.nixlore.dev>
-References: <437992@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jellyfin-media-player
+Date: Mon, 15 Dec 2025 12:25:21 +0000
+Message-ID: <437865.c3655344110@nixpkgs.nixlore.dev>
+In-Reply-To: <437865@nixpkgs.nixlore.dev>
+References: <437865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437992#issuecomment-3651810006
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437865#issuecomment-3655344110
+X-GitHub-Login: mattdale77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is now working on [yet another rewrite](https://github.com/Stremio/stremio-linux-shell/tree/refactor/gtk4), this time using gtk4 and libadwaita, but using CEF instead of webkitgtk.
-
-So talking about the different rewrites might get a little confusing from now on. To help keep track of them, I created a little overview in the description of #468728 which I'll try to keep updated as upstream continues working on the app. Hopefully this will make things a bit easier!
+There has been a new version now. Is it possible to build in 25.11 yet or will the version in unstable work?
