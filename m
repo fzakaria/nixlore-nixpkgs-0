@@ -1,15 +1,21 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyside6: wrong includedir in pc file
-Date: Sun, 14 Dec 2025 00:37:35 +0000
-Message-ID: <454545.c3649986059@nixpkgs.nixlore.dev>
-In-Reply-To: <454545@nixpkgs.nixlore.dev>
-References: <454545@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_netdata_2.6.3_=E2=86=92_2.7.2?=
+Date: Mon, 15 Dec 2025 08:15:52 +0000
+Message-ID: <454278.c3654351756@nixpkgs.nixlore.dev>
+In-Reply-To: <454278@nixpkgs.nixlore.dev>
+References: <454278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454545#issuecomment-3649986059
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454278#issuecomment-3654351756
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://qt-project.atlassian.net/browse/PYSIDE-3254
+Hello,
+
+I think you need to go to version 25.11.
+
+Sorry, I accidentally closed this issue thinking it was for the current stable version.
+
+Best Regards
