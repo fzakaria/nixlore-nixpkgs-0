@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaidan: 0.13.0-unstable-2025-12-09 -> 0.13.0-unstable-2025-12-13
-Date: Mon, 15 Dec 2025 11:14:17 +0000
-Message-ID: <470992.c3655076391@nixpkgs.nixlore.dev>
-In-Reply-To: <470992@nixpkgs.nixlore.dev>
-References: <470992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rtorrent: add missing @chown in SystemCallFilter
+Date: Mon, 15 Dec 2025 11:15:16 +0000
+Message-ID: <470991.r3577648026@nixpkgs.nixlore.dev>
+In-Reply-To: <470991@nixpkgs.nixlore.dev>
+References: <470991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470992#issuecomment-3655076391
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470991#pullrequestreview-3577648026
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
