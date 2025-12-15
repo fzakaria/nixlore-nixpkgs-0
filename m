@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] arduino-create-agent: use go 1.24
-Date: Mon, 15 Dec 2025 16:56:02 +0000
-Message-ID: <471075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arduino-create-agent: use go 1.24
+Date: Mon, 15 Dec 2025 16:56:03 +0000
+Message-ID: <471075.patch.e91de1fbbc6d@nixpkgs.nixlore.dev>
+In-Reply-To: <471075@nixpkgs.nixlore.dev>
+References: <471075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471075/commits/e91de1fbbc6d6d50e399baf42630c9894880269c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470717.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 59d0d515359151a4a61b84ecd6bffb2d47fef4a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471075
-base-commit: a9a24caf9bc3a971b3dd1cd65eb3c8d7be7b2169
+ pkgs/by-name/ar/arduino-create-agent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arduino-create-agent/package.nix b/pkgs/by-name/ar/arduino-create-agent/package.nix
+index 093eee137e65..4b5883ffc5d6 100644
+--- a/pkgs/by-name/ar/arduino-create-agent/package.nix
++++ b/pkgs/by-name/ar/arduino-create-agent/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   stdenv,
+-  buildGoModule,
++  buildGo124Module,
+   fetchFromGitHub,
+   go-task,
+ }:
+ 
+-buildGoModule rec {
++buildGo124Module rec {
+   pname = "arduino-create-agent";
+   version = "1.7.0";
+ 
