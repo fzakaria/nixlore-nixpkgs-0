@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hrrs01" <haavard.nygaard@motiontech.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-25.11] urdf-viz: init at 0.46.1
-Date: Mon, 15 Dec 2025 23:47:37 +0000
-Message-ID: <471189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hrrs01
+Date: Mon, 15 Dec 2025 23:47:38 +0000
+Message-ID: <471189.patch.a4a1a1ba09bf@nixpkgs.nixlore.dev>
+In-Reply-To: <471189@nixpkgs.nixlore.dev>
+References: <471189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471189/commits/a4a1a1ba09bfeea7d736bde2d2ac7604c53686b0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #470290.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bbdc0104e0f30ffbd36b6ab499aec97fd20be2c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471189
-base-commit: fd50a836ddad6eb12fc2587079924a8b25b19016
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d31c7ddeb8cc..02822baed28b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10659,6 +10659,12 @@
+     githubId = 28076058;
+     name = "Harrison Houghton";
+   };
++  hrrs01 = {
++    email = "haavard.hn@gmail.com";
++    github = "hrrs01";
++    githubId = 4662378;
++    name = "Håvard Nygård";
++  };
+   hschaeidt = {
+     email = "he.schaeidt@gmail.com";
+     github = "hschaeidt";
