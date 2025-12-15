@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.13.8 -> 1.13.9
-Date: Mon, 15 Dec 2025 13:49:18 +0000
-Message-ID: <470990.merged.1765806558@nixpkgs.nixlore.dev>
-In-Reply-To: <470990@nixpkgs.nixlore.dev>
-References: <470990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vencord: 1.13.8 -> 1.13.9
+Date: Mon, 15 Dec 2025 13:49:59 +0000
+Message-ID: <471032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470990
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9b6616268d80ed83ea0a9656bd37af0bcd95a5a.
+Bot-based backport to `release-25.05`, triggered by a label in #470990.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471032
+base-commit: 9e05e01c1c920ebd4e84b34d4366e5db29b484a1
