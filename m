@@ -1,15 +1,17 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leanify: unstable-2025-05-15 -> 0.4.3-unstable-2025-12-12
-Date: Mon, 15 Dec 2025 08:58:19 +0000
-Message-ID: <470882.c3654505371@nixpkgs.nixlore.dev>
-In-Reply-To: <470882@nixpkgs.nixlore.dev>
-References: <470882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/OWNERS: remove fricklerhandwerk from docs
+Date: Mon, 15 Dec 2025 08:59:06 +0000
+Message-ID: <470958.c3654507878@nixpkgs.nixlore.dev>
+In-Reply-To: <470958@nixpkgs.nixlore.dev>
+References: <470958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470882#issuecomment-3654505371
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470958#issuecomment-3654507878
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+fyi: I also wanted to remove myself from redirects.json in https://github.com/NixOS/nixpkgs/pull/470968
+
+Not sure if we need a codeowner entry for the file? The noise in my inbox is getting to much due to that.
