@@ -1,18 +1,29 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt-atlantis-config: init at 1.21.1
-Date: Mon, 15 Dec 2025 19:10:23 +0000
-Message-ID: <469229.c3657173176@nixpkgs.nixlore.dev>
-In-Reply-To: <469229@nixpkgs.nixlore.dev>
-References: <469229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
+Date: Mon, 15 Dec 2025 19:22:33 +0000
+Message-ID: <469082.rc2620556838@nixpkgs.nixlore.dev>
+In-Reply-To: <469082.rc2619988253@nixpkgs.nixlore.dev>
+References: <469082@nixpkgs.nixlore.dev> <469082.rc2619988253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469229#issuecomment-3657173176
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#discussion_r2620556838
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @azey7f Are we good to merge this?
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +  dontWrapQtApps = true;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "ProjT Launcher an free, open-source Minecraft launcher.";
 
-@Yethal Good to go from my side, but I'm not a committer so can't merge it myself. Also see:
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-opened-a-pr-how-do-i-get-it-merged
+```suggestion
+	description = "A free and open-source Minecraft Java launcher";
+```
