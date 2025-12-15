@@ -1,15 +1,15 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "MasonM" <MasonM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manticoresearch: 6.2.12 -> 15.1.0, add columnar
-Date: Sun, 14 Dec 2025 16:20:54 +0000
-Message-ID: <451922.c3651595949@nixpkgs.nixlore.dev>
-In-Reply-To: <451922@nixpkgs.nixlore.dev>
-References: <451922@nixpkgs.nixlore.dev>
+Subject: Re: docker: docker-in-docker fails on Linux Kernel (6.17)
+Date: Mon, 15 Dec 2025 02:57:35 +0000
+Message-ID: <451967.c3652682927@nixpkgs.nixlore.dev>
+In-Reply-To: <451967@nixpkgs.nixlore.dev>
+References: <451967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451922#issuecomment-3651595949
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451967#issuecomment-3652682927
+X-GitHub-Login: MasonM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 do you have a preference if I just fix those comments & do a second PR to bump manticore to 15, vs just doing it all in this PR?
+I ran into this too on NixOS 25.11 and kernel 6.18. This fixed it for me: https://github.com/MasonM/dotfiles/commit/9aaa17694544f57eb00a6dea8ca79ea37d0f5846
