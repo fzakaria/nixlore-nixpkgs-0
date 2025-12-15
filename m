@@ -1,27 +1,41 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-plugin-update: updated plugin versioning; vimPlugins: update on 2025-12-15
-Date: Mon, 15 Dec 2025 17:41:12 +0000
-Message-ID: <470251.rc2620294599@nixpkgs.nixlore.dev>
-In-Reply-To: <470251.rc2616409508@nixpkgs.nixlore.dev>
-References: <470251@nixpkgs.nixlore.dev> <470251.rc2616409508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.done: 1.20.1 -> 1.21.1
+Date: Mon, 15 Dec 2025 18:05:41 +0000
+Message-ID: <470500.c3656940963@nixpkgs.nixlore.dev>
+In-Reply-To: <470500@nixpkgs.nixlore.dev>
+References: <470500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470251#discussion_r2620294599
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470500#issuecomment-3656940963
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-> @@ -125,6 +130,42 @@ def latest_commit(self) -> tuple[str, datetime]:
-> [...]
-> +    @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-> +    def get_latest_tag(self) -> str | None:
-> +        try:
-> +            cmd = [
-> +                "git", "ls-remote", "--tags", "--refs",
-> +                "--sort=-version:refname",
-> +                self.uri
-> +            ]
+## `nixpkgs-review` result
 
-added fixme
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470500`
+Commit: `aaf9ecf95f49aa3ae5b5d951cb753f62143715ba`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.done
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.done
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fishPlugins.done
