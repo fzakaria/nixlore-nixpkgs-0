@@ -1,60 +1,117 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.coffea: 2025.11.0 -> 2026.9.0
-Date: Mon, 15 Dec 2025 21:18:44 +0000
-Message-ID: <471154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.loky: init at 3.5.6
+Date: Mon, 15 Dec 2025 21:18:45 +0000
+Message-ID: <471154.patch.6f23d8e48fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <471154@nixpkgs.nixlore.dev>
+References: <471154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471154/commits/6f23d8e48fd118c3ed9c0a8c21e928b8d1ddbf71
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.loky: init at 3.5.6**
-- **python3Packages.vector: remove unused and broken dask-awkward test dependency**
-- **python3Packages.coffea: 2025.11.0 -> 2026.9.0** ([Diff](https://github.com/CoffeaTeam/coffea/compare/v2025.11.0...v2026.9.0), [Changelog](https://github.com/CoffeaTeam/coffea/releases/tag/v2026.9.0))
-- **fastjet: 3.4.3 -> 3.5.1** ([Diff](https://gitlab.com/fastjet/fastjet/-/compare/fastjet-3.4.3...fastjet-3.5.1), [Changelog](https://gitlab.com/fastjet/fastjet/-/blob/fastjet-3.5.1/NEWS))
-- **python3Packages.fastjet: 3.5.1.2 -> 3.5.1.4** ([Diff](https://github.com/scikit-hep/fastjet/compare/v3.5.1.2...v3.5.1.4), [Changelog](https://github.com/scikit-hep/fastjet/releases/tag/v3.5.1.4))
-
-cc @veprbl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/loky/default.nix           | 78 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/loky/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471154
-base-commit: afb66c0bdb9b2d0acf62baef2bfac66166983e22
+diff --git a/pkgs/development/python-modules/loky/default.nix b/pkgs/development/python-modules/loky/default.nix
+new file mode 100644
+index 000000000000..896a33055df3
+--- /dev/null
++++ b/pkgs/development/python-modules/loky/default.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  procps,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  cloudpickle,
++
++  # tests
++  packaging,
++  psutil,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "loky";
++  version = "3.6.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "joblib";
++    repo = "loky";
++    tag = finalAttrs.version;
++    hash = "sha256-z5LVm+lRPbLn3m7vyAJqAEu90rERFpF108KSCEZ4d3k=";
++  };
++
++  postPatch =
++    # `pgrep` is only packaged for Linux: on darwin, `procps` is the `unixtools` stub which merely
++    # provides `ps`, `sysctl`, `top` and `watch`.
++    # There, leave the lookup to PATH so that the system `/usr/bin/pgrep` is used.
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      substituteInPlace loky/backend/utils.py \
++        --replace-fail \
++          '"pgrep"' \
++          '"${lib.getExe' procps "pgrep"}"'
++    '';
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    cloudpickle
++  ];
++
++  pythonImportsCheck = [ "loky" ];
++
++  nativeCheckInputs = [
++    packaging
++    psutil
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # FileNotFoundError: [Errno 2] No such file or directory: ''
++    "test_resource_tracker"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Exercises the `pgrep` fallback, which is unavailable in the darwin sandbox
++    "test_kill_process_tree"
++    # PermissionError: [Errno 13] Permission denied: '/tmp/foobar'
++    "test_sync_object_handling"
++  ];
++
++  meta = {
++    description = "Robust and reusable Executor for joblib";
++    homepage = "https://github.com/joblib/loky";
++    changelog = "https://github.com/joblib/loky/blob/${finalAttrs.src.tag}/CHANGES.md";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f09f35370450..e7717aa096d5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10264,6 +10264,8 @@ self: super: with self; {
+ 
+   lojack-api = callPackage ../development/python-modules/lojack-api { };
+ 
++  loky = callPackage ../development/python-modules/loky { };
++
+   lomond = callPackage ../development/python-modules/lomond { };
+ 
+   london-tube-status = callPackage ../development/python-modules/london-tube-status { };
