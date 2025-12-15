@@ -1,40 +1,42 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] python3Packages.threadpool: update src.extension, src.hash, remove homepage
-Date: Mon, 15 Dec 2025 23:15:39 +0000
-Message-ID: <471180.patch.1c22cb1ea4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] python3Packages.tracing: switch src to debian.mcc.ac.uk, remove 404 homepage
+Date: Mon, 15 Dec 2025 23:15:40 +0000
+Message-ID: <471180.patch.579de9cba9a4@nixpkgs.nixlore.dev>
 In-Reply-To: <471180@nixpkgs.nixlore.dev>
 References: <471180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/1c22cb1ea4c4eea9b5f3802a6641c109ec57df14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180/commits/579de9cba9a4a95a3913d6915d2eca3c10720a82
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/threadpool/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tracing/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/threadpool/default.nix b/pkgs/development/python-modules/threadpool/default.nix
-index e14ee1d3ba3b..b6c071c72f82 100644
---- a/pkgs/development/python-modules/threadpool/default.nix
-+++ b/pkgs/development/python-modules/threadpool/default.nix
-@@ -10,12 +10,14 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/tracing/default.nix b/pkgs/development/python-modules/tracing/default.nix
+index 5628f0cfd5a6..5f9ebdba19bf 100644
+--- a/pkgs/development/python-modules/tracing/default.nix
++++ b/pkgs/development/python-modules/tracing/default.nix
+@@ -11,8 +11,8 @@ buildPythonPackage rec {
    format = "setuptools";
  
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "197gzrxn9lbk0q1v079814c6s05cr4rwzyl6c1m6inkyif4yzr6c";
-+    inherit version;
-+    pname = "threadpool";
-+    extension = "zip";
-+    hash = "sha256-aju7DA584m/08kGTwVRkWVdUvUb4fYQSanwnc923uco=";
+   src = fetchurl {
+-    url = "http://code.liw.fi/debian/pool/main/p/python-tracing/python-tracing_${version}.orig.tar.gz";
+-    sha256 = "1l4ybj5rvrrcxf8csyq7qx52izybd502pmx70zxp46gxqm60d2l0";
++    url = "http://archive.debian.org/debian/pool/main/p/python-tracing/python-tracing_${version}.orig.tar.gz";
++    hash = "sha256-Mx8pvaE/HgLYfjcX9BeiRqUKdHNRjt57ZC/Zm35vhW4";
    };
  
+   buildInputs = [ sphinx ];
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
    meta = {
--    homepage = "https://chrisarndt.de/projects/threadpool/";
-+    # homepage was "https://chrisarndt.de/projects/threadpool/" but this is now a 404
-     description = "Easy to use object-oriented thread pool framework";
-     license = lib.licenses.mit;
-   };
+-    homepage = "https://liw.fi/tracing/";
++    # homepage was "https://liw.fi/tracing/", but is now a 404
+     description = "Python debug logging helper";
+     license = lib.licenses.gpl3;
+     maintainers = [ ];
