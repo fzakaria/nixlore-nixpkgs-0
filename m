@@ -1,147 +1,295 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] check-meta.nix: More performance optimisations
-Date: Mon, 15 Dec 2025 13:36:17 +0000
-Message-ID: <471029.patch.0aadcd773d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] check-meta.nix: Optimise
+Date: Mon, 15 Dec 2025 13:36:18 +0000
+Message-ID: <471029.patch.0870cfcd7aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <471029@nixpkgs.nixlore.dev>
 References: <471029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471029/commits/0aadcd773d500e2b27ff0b5f4bf30b1903671a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471029/commits/0870cfcd7aa7e5d5a2b34ac121b4b3b80214434b
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Boolean operator short-circuit optimisation
-- Eta-reduction and make some allow/blocklist-dependend functions more cachable
-- Inline functions that are only used once
-- Make getEnv cached
+- Remove the internal conditioning on the result of `valid`, we can know
+  exactly when which value is produced
+- Faster success path for checkMeta, also avoiding an environment
+- Inline handlers
 
-Reapplying f7486d2a6383acfa883f672febdaaa1380624de6
+Reapplying 660cecdc16cea8d195eba9fb6c6b0b3cbe0aa717
 after reversal in 0b90ed8913d1bcdad80d99e1568e2139794efb08
 ---
- pkgs/stdenv/generic/check-meta.nix | 64 +++++++++++++++---------------
- 1 file changed, 33 insertions(+), 31 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 161 +++++++++++------------------
+ 1 file changed, 62 insertions(+), 99 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index f8f0b87e1723..e27986025e8f 100644
+index e27986025e8f..6a3c8837846a 100644
 --- a/pkgs/stdenv/generic/check-meta.nix
 +++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -79,23 +79,24 @@ let
-     else
-       throw "allowlistedLicenses and blocklistedLicenses are not mutually exclusive.";
+@@ -305,50 +305,6 @@ let
+       ${concatStrings (map (output: "  - ${output}\n") missingOutputs)}
+     '';
  
--  hasLicense = attrs: attrs ? meta.license;
+-  handleEvalIssue =
+-    {
+-      meta,
+-      attrs,
+-      reason,
+-      errormsg ? "",
+-      remediation,
+-    }:
+-    let
+-      msg =
+-        if inHydra then
+-          "Failed to evaluate ${getNameWithVersion attrs}: «${reason}»: ${errormsg}"
+-        else
+-          ''
+-            Package ‘${getNameWithVersion attrs}’ in ${pos_str meta} ${errormsg}, refusing to evaluate.
 -
-   hasListedLicense =
-     assert areLicenseListsValid;
--    list: attrs:
--    length list > 0
--    && hasLicense attrs
--    && (
--      if isList attrs.meta.license then
--        any (l: elem l list) attrs.meta.license
--      else
--        elem attrs.meta.license list
--    );
-+    list:
-+    if list == [ ] then
-+      attrs: false
-+    else
-+      attrs:
-+      attrs ? meta.license
-+      && (
-+        if isList attrs.meta.license then
-+          any (l: elem l list) attrs.meta.license
-+        else
-+          elem attrs.meta.license list
-+      );
- 
--  hasAllowlistedLicense = attrs: hasListedLicense allowlist attrs;
-+  hasAllowlistedLicense = hasListedLicense allowlist;
- 
--  hasBlocklistedLicense = attrs: hasListedLicense blocklist attrs;
-+  hasBlocklistedLicense = hasListedLicense blocklist;
- 
-   allowBroken = config.allowBroken || getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
- 
-@@ -115,7 +116,7 @@ let
-     else
-       any (l: !(l.free or true)) licenses;
- 
--  hasUnfreeLicense = attrs: hasLicense attrs && isUnfree attrs.meta.license;
-+  hasUnfreeLicense = attrs: attrs ? meta.license && isUnfree attrs.meta.license;
- 
-   hasNoMaintainers =
-     # To get usable output, we want to avoid flagging "internal" derivations.
-@@ -169,14 +170,10 @@ let
-     x: elem (getNameWithVersion x) (config.permittedInsecurePackages or [ ]);
-   allowInsecurePredicate = config.allowInsecurePredicate or allowInsecureDefaultPredicate;
- 
--  hasAllowedInsecure =
--    attrs:
--    !(isMarkedInsecure attrs) || allowInsecurePredicate attrs || getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
+-          ''
+-          + remediation;
 -
--  isNonSource = sourceTypes: any (t: !t.isSource) sourceTypes;
-+  allowInsecure = getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
+-      handler = if config ? handleEvalIssue then config.handleEvalIssue reason else throw;
+-    in
+-    handler msg;
+-
+-  handleEvalWarning =
+-    {
+-      meta,
+-      attrs,
+-      reason,
+-      errormsg ? "",
+-      remediation,
+-    }:
+-    if elem reason showWarnings then
+-      let
+-        msg =
+-          if inHydra then
+-            "Warning while evaluating ${getNameWithVersion attrs}: «${reason}»: ${errormsg}"
+-          else
+-            "Package ${getNameWithVersion attrs} in ${pos_str meta} ${errormsg}, continuing anyway."
+-            + (optionalString (remediation != "") "\n${remediation}");
+-      in
+-      trace msg true
+-    else
+-      true;
+-
+   metaTypes =
+     let
+       types = import ./meta-types.nix { inherit lib; };
+@@ -444,11 +400,10 @@ let
+       identifiers = attrs;
+     };
  
--  hasNonSourceProvenance =
--    attrs: attrs ? meta.sourceProvenance && isNonSource attrs.meta.sourceProvenance;
-+  hasDisallowedInsecure =
-+    attrs: isMarkedInsecure attrs && !allowInsecure && !allowInsecurePredicate attrs;
- 
-   # Allow granular checks to allow only some non-source-built packages
-   # Example:
-@@ -191,7 +188,11 @@ let
-   # package has non-source provenance and is not explicitly allowed by the
-   # `allowNonSourcePredicate` function.
-   hasDeniedNonSourceProvenance =
--    attrs: hasNonSourceProvenance attrs && !allowNonSource && !allowNonSourcePredicate attrs;
-+    attrs:
-+    attrs ? meta.sourceProvenance
-+    && any (t: !t.isSource) attrs.meta.sourceProvenance
-+    && !allowNonSource
-+    && !allowNonSourcePredicate attrs;
- 
-   showLicenseOrSourceType =
-     value: toString (map (v: v.shortName or v.fullName or "unknown") (toList value));
-@@ -471,13 +472,14 @@ let
-       meta: [ ];
++  # Map attrs directly to the verify function for performance
++  metaTypes' = mapAttrs (_: t: t.verify) metaTypes;
++
+   checkMetaAttr =
+-    let
+-      # Map attrs directly to the verify function for performance
+-      metaTypes' = mapAttrs (_: t: t.verify) metaTypes;
+-    in
+     k: v:
+     if metaTypes ? ${k} then
+       if metaTypes'.${k} v then
+@@ -465,11 +420,14 @@ let
+           concatMapStringsSep ", " (x: "'${x}'") (attrNames metaTypes)
+         }]"
+       ];
+-  checkMeta =
++
++  checkMeta = meta: concatMap (attr: checkMetaAttr attr meta.${attr}) (attrNames meta);
++
++  metaInvalid =
+     if config.checkMeta then
+-      meta: concatMap (attr: checkMetaAttr attr meta.${attr}) (attrNames meta)
++      meta: !all (attr: metaTypes ? ${attr} && metaTypes'.${attr} meta.${attr}) (attrNames meta)
+     else
+-      meta: [ ];
++      meta: false;
  
    checkOutputsToInstall =
--    attrs:
+     if config.checkMeta then
+@@ -490,30 +448,21 @@ let
+   # !!! reason strings are hardcoded into OfBorg, make sure to keep them in sync
+   # Along with a boolean flag for each reason
+   checkValidity =
 -    let
--      expectedOutputs = attrs.meta.outputsToInstall or [ ];
--      actualOutputs = attrs.outputs or [ "out" ];
--      missingOutputs = filter (output: !elem output actualOutputs) expectedOutputs;
+-      validYes = {
+-        valid = "yes";
+-        handled = true;
+-      };
 -    in
--    if config.checkMeta then length missingOutputs > 0 else false;
-+    if config.checkMeta then
-+      attrs:
-+      let
-+        actualOutputs = attrs.outputs or [ "out" ];
-+      in
-+      any (output: !elem output actualOutputs) (attrs.meta.outputsToInstall or [ ])
-+    else
-+      attrs: false;
+     attrs:
+     # Check meta attribute types first, to make sure it is always called even when there are other issues
+     # Note that this is not a full type check and functions below still need to by careful about their inputs!
+-    let
+-      res = checkMeta (attrs.meta or { });
+-    in
+-    if res != [ ] then
++    if metaInvalid (attrs.meta or { }) then
+       {
+-        valid = "no";
+         reason = "unknown-meta";
+-        errormsg = "has an invalid meta attrset:${concatMapStrings (x: "\n  - " + x) res}\n";
++        errormsg = "has an invalid meta attrset:${
++          concatMapStrings (x: "\n  - " + x) (checkMeta attrs.meta)
++        }\n";
+         remediation = "";
+       }
  
-   # Check if a derivation is valid, that is whether it passes checks for
-   # e.g brokenness or license.
-@@ -546,7 +548,7 @@ let
+     # --- Put checks that cannot be ignored here ---
+     else if checkOutputsToInstall attrs then
+       {
+-        valid = "no";
+         reason = "broken-outputs";
+         errormsg = "has invalid meta.outputsToInstall";
+         remediation = remediateOutputsToInstall attrs;
+@@ -522,28 +471,24 @@ let
+     # --- Put checks that can be ignored here ---
+     else if hasDeniedUnfreeLicense attrs && !(hasAllowlistedLicense attrs) then
+       {
+-        valid = "no";
+         reason = "unfree";
+         errormsg = "has an unfree license (‘${showLicense attrs.meta.license}’)";
+         remediation = remediate_allowlist "Unfree" (remediate_predicate "allowUnfreePredicate") attrs;
+       }
+     else if hasBlocklistedLicense attrs then
+       {
+-        valid = "no";
+         reason = "blocklisted";
+         errormsg = "has a blocklisted license (‘${showLicense attrs.meta.license}’)";
+         remediation = "";
+       }
+     else if hasDeniedNonSourceProvenance attrs then
+       {
+-        valid = "no";
+         reason = "non-source";
+         errormsg = "contains elements not built from source (‘${showSourceType attrs.meta.sourceProvenance}’)";
+         remediation = remediate_allowlist "NonSource" (remediate_predicate "allowNonSourcePredicate") attrs;
+       }
+     else if hasDeniedBroken attrs then
+       {
+-        valid = "no";
+         reason = "broken";
          errormsg = "is marked as broken";
          remediation = remediate_allowlist "Broken" (x: "") attrs;
-       }
--    else if !allowUnsupportedSystem && hasUnsupportedPlatform attrs then
-+    else if hasUnsupportedPlatform attrs && !allowUnsupportedSystem then
-       let
-         toPretty' = toPretty {
-           allowPrettyValues = true;
-@@ -564,7 +566,7 @@ let
-         '';
-         remediation = remediate_allowlist "UnsupportedSystem" (x: "") attrs;
-       }
--    else if !(hasAllowedInsecure attrs) then
-+    else if hasDisallowedInsecure attrs then
+@@ -556,7 +501,6 @@ let
+         };
+       in
        {
-         valid = "no";
+-        valid = "no";
+         reason = "unsupported";
+         errormsg = ''
+           is not available on the requested hostPlatform:
+@@ -568,24 +512,24 @@ let
+       }
+     else if hasDisallowedInsecure attrs then
+       {
+-        valid = "no";
          reason = "insecure";
+         errormsg = "is marked as insecure";
+         remediation = remediate_insecure attrs;
+       }
++    else
++      null;
+ 
+-    # --- warnings ---
+-    # Please also update the type in /pkgs/top-level/config.nix alongside this.
+-    else if hasNoMaintainers attrs then
++  # Please also update the type in /pkgs/top-level/config.nix alongside this.
++  checkWarnings =
++    attrs:
++    if hasNoMaintainers attrs then
+       {
+-        valid = "warn";
+         reason = "maintainerless";
+         errormsg = "has no maintainers or teams";
+         remediation = "";
+       }
+-    # -----
+     else
+-      validYes;
++      null;
+ 
+   # Helper functions and declarations to handle identifiers, extracted to reduce allocations
+   hasAllCPEParts =
+@@ -743,35 +687,54 @@ let
+         && ((config.checkMetaRecursively or false) -> all (d: d.meta.available or true) references);
+     };
+ 
++  validYes = {
++    valid = "yes";
++    handled = true;
++  };
++
+   assertValidity =
+     { meta, attrs }:
+     let
+-      validity = checkValidity attrs;
+-      inherit (validity) valid;
++      invalid = checkValidity attrs;
++      warning = checkWarnings attrs;
+     in
+-    if validity ? handled then
+-      validity
++    if isNull invalid then
++      if isNull warning then
++        validYes
++      else
++        let
++          msg =
++            if inHydra then
++              "Warning while evaluating ${getNameWithVersion attrs}: «${warning.reason}»: ${warning.errormsg}"
++            else
++              "Package ${getNameWithVersion attrs} in ${pos_str meta} ${warning.errormsg}, continuing anyway."
++              + (optionalString (warning.remediation != "") "\n${warning.remediation}");
++
++          handled = if elem warning.reason showWarnings then trace msg true else true;
++        in
++        warning
++        // {
++          valid = "warn";
++          handled = handled;
++        }
+     else
+-      validity
+-      // {
+-        # Throw an error if trying to evaluate a non-valid derivation
+-        # or, alternatively, just output a warning message.
+-        handled = (
+-          if valid == "yes" then
+-            true
+-          else if valid == "no" then
+-            handleEvalIssue {
+-              inherit meta attrs;
+-              inherit (validity) reason errormsg remediation;
+-            }
+-          else if valid == "warn" then
+-            handleEvalWarning {
+-              inherit meta attrs;
+-              inherit (validity) reason errormsg remediation;
+-            }
++      let
++        msg =
++          if inHydra then
++            "Failed to evaluate ${getNameWithVersion attrs}: «${invalid.reason}»: ${invalid.errormsg}"
+           else
+-            throw "Unknown validity: '${valid}'"
+-        );
++            ''
++              Package ‘${getNameWithVersion attrs}’ in ${pos_str meta} ${invalid.errormsg}, refusing to evaluate.
++
++            ''
++            + invalid.remediation;
++
++        handled = if config ? handleEvalIssue then config.handleEvalIssue invalid.reason msg else throw msg;
++      in
++      invalid
++      // {
++        valid = "no";
++        handled = handled;
+       };
+ 
+ in
