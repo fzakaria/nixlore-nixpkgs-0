@@ -1,22 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duplicati: 2.1.0.5 -> 2.2.0.1, build from source, add update script
-Date: Mon, 15 Dec 2025 01:23:50 +0000
-Message-ID: <467649.c3652534264@nixpkgs.nixlore.dev>
-In-Reply-To: <467649@nixpkgs.nixlore.dev>
-References: <467649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ivpn*: 3.14.34 -> 3.15.0
+Date: Mon, 15 Dec 2025 03:03:56 +0000
+Message-ID: <467943.c3652691717@nixpkgs.nixlore.dev>
+In-Reply-To: <467943@nixpkgs.nixlore.dev>
+References: <467943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467649#issuecomment-3652534264
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467943#issuecomment-3652691717
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ### `x86_64-darwin` (sandbox = true)
-> > ❌ 1 package failed to build:
-> > ### `aarch64-darwin` (sandbox = true)
-> > ❌ 1 package failed to build:
+> The lets were inherited from the previous packaging. Changed it over to use `finalAttrs`
 > 
-> error: derivation '/nix/store/i45nk5ddbg8a6i6qkqx4g3vbk158fs7h-duplicati-2.2.0.1.drv' specifies a sandbox profile, but this is only allowed when 'sandbox' is 'relaxed'
+> What changes do you not agree with otherwise? Migrating will allow the merge-bot to work, meaning updates should be faster&easier now. Previously the bot couldn't merge, and also could produce invalid updates if the vendor hashes of `ivpn` and `ivpn-service` both had to be changed at once
 
-Oops, of course.
+It's was just those changes, because it's recommended if your referencing version in multiple places to use either finalAttrs or rec, but finalAttrs allows you to override. 
+
+I will run a nixpkgs review via actions to make sure this work it will automatically approve this pr upon a successful run.
