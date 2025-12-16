@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k0sctl: 0.27.1 -> 0.28.0
-Date: Tue, 16 Dec 2025 14:31:33 +0000
-Message-ID: <471366.patch.af41134965dd@nixpkgs.nixlore.dev>
-In-Reply-To: <471366@nixpkgs.nixlore.dev>
-References: <471366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] ykush: init at 1.2.5
+Date: Tue, 16 Dec 2025 14:32:01 +0000
+Message-ID: <471357.c3660857723@nixpkgs.nixlore.dev>
+In-Reply-To: <471357@nixpkgs.nixlore.dev>
+References: <471357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471366/commits/af41134965ddd58a6c95cba331276d4ac6e45fbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471357#issuecomment-3660857723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k0/k0sctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@AiyionPrime wants to merge this PR.
 
-diff --git a/pkgs/by-name/k0/k0sctl/package.nix b/pkgs/by-name/k0/k0sctl/package.nix
-index 635769448d2f..eccba34d81be 100644
---- a/pkgs/by-name/k0/k0sctl/package.nix
-+++ b/pkgs/by-name/k0/k0sctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "k0sctl";
--  version = "0.27.1";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "k0sproject";
-     repo = "k0sctl";
-     tag = "v${version}";
--    hash = "sha256-U9wrm/XHydO9BzVN0p1Gx6mz34k2rBknYRmqYkD+vR8=";
-+    hash = "sha256-gPGMOawC8SymiGp0Zcm/bk+sD8R4DWDCrJpi4LGcDnE=";
-   };
- 
--  vendorHash = "sha256-rNbnJmyh+97384s8Pse2ljTRPAtrl8jksbRwNxqqQUU=";
-+  vendorHash = "sha256-ixL1S60XOtqzadQTZsT5utfsSW2LE9/30xXujQvgpxI=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: AiyionPrime is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
