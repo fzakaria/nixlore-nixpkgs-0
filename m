@@ -1,48 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pgadmin: 9.10 -> 9.11
-Date: Tue, 16 Dec 2025 02:24:55 +0000
-Message-ID: <470462.c3658432583@nixpkgs.nixlore.dev>
-In-Reply-To: <470462@nixpkgs.nixlore.dev>
-References: <470462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.23.12 -> 0.23.12-unstable-2025-12-13
+Date: Tue, 16 Dec 2025 04:09:15 +0000
+Message-ID: <470386.c3658667167@nixpkgs.nixlore.dev>
+In-Reply-To: <470386@nixpkgs.nixlore.dev>
+References: <470386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470462#issuecomment-3658432583
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470386#issuecomment-3658667167
+X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I got this building on `x86_64-linux` by changing the `postUnpack` stage to symlink/copy to `source/electron-dist` rather than just `electron-dist`, e.g.:
+`ln -s ${electron.dist} source/electron-dist`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 470462 --additional-package nixosTests.pgadmin4`
-Commit: `e4ecdd321a21d75c1864c81129a7deca6177d8ec`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.pgadmin4
-
-  :white_check_mark: 4 packages built:
-
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.pgadmin4
-
-  :white_check_mark: 4 packages built:
-
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
+I imagine the Darwin condition needs similar changes but I'm not able to test that one.
