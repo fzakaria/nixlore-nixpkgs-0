@@ -1,56 +1,65 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tun2proxy: Move the library files to the lib output
-Date: Tue, 16 Dec 2025 14:15:47 +0000
-Message-ID: <471358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tun2proxy: Move the library files to the lib output
+Date: Tue, 16 Dec 2025 14:15:48 +0000
+Message-ID: <471358.patch.0363e8627973@nixpkgs.nixlore.dev>
+In-Reply-To: <471358@nixpkgs.nixlore.dev>
+References: <471358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358/commits/0363e862797361d3fbd1ac162126016d58af0589
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Removed libtun2proxy.a file that's not needed for runtime.
-Added the c binding header file based on the upstream build script. Didn't test it though.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/tu/tun2proxy/package.nix | 28 +++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471358
-base-commit: 4cdf0bc6bde52b4f185385a14f3c01972fb1f51e
+diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
+index dbe08f101647..3454f9bdedb0 100644
+--- a/pkgs/by-name/tu/tun2proxy/package.nix
++++ b/pkgs/by-name/tu/tun2proxy/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchCrate,
++  rust-cbindgen,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -18,6 +20,32 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
+ 
++  nativeBuildInputs = [ rust-cbindgen ];
++
++  outputs = [
++    "out"
++    "dev"
++    "lib"
++  ];
++
++  postBuild = ''
++    cbindgen --config cbindgen.toml -o target/tun2proxy.h
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/tun2proxy-bin -t $out/bin
++    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/udpgw-server -t $out/bin
++
++    install -D target/tun2proxy.h -t $dev/include
++
++    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/libtun2proxy.a -t $lib/lib
++    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/libtun2proxy${stdenv.hostPlatform.extensions.library} -t $lib/lib
++
++    runHook postInstall
++  '';
++
+   meta = {
+     homepage = "https://github.com/tun2proxy/tun2proxy";
+     description = "Tunnel (TUN) interface for SOCKS and HTTP proxies";
