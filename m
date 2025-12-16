@@ -1,50 +1,104 @@
-From: "yuannan" <brandon@emergence.ltd>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-devices-udev-rules: 1.0.0.61-unstable-2025-10-18 -> 1.0.0.61-unstable-2025-12-16
-Date: Tue, 16 Dec 2025 10:44:21 +0000
-Message-ID: <471320.patch.3c90b396c652@nixpkgs.nixlore.dev>
-In-Reply-To: <471320@nixpkgs.nixlore.dev>
-References: <471320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stringzilla: 4.4.2 -> 4.5.1
+Date: Tue, 16 Dec 2025 10:45:12 +0000
+Message-ID: <471315.c3659903115@nixpkgs.nixlore.dev>
+In-Reply-To: <471315@nixpkgs.nixlore.dev>
+References: <471315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471320/commits/3c90b396c6529bb601a953cc4a4dd972258a0e6e
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471315#issuecomment-3659903115
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam-devices-udev-rules/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-index 8cbada2aa9ef..7a6d61fb6892 100644
---- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-+++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "steam-devices-udev-rules";
--  version = "1.0.0.61-unstable-2025-10-18";
-+  version = "1.0.0.61-unstable-2025-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "steam-devices";
--    rev = "4d7e6c1d8c54ec10fdb29daca679307ac5194825";
--    hash = "sha256-KzDzZ03g1xil4G6yw67KGEHnWIWg6VZIkMy8n/kSgMs=";
-+    rev = "daf01bc7e1e3d65987ab0f6e2c93707170a686b3";
-+    hash = "sha256-3eYZzn4b4RMCa6r1a1fFQohNNb4+5HfRtz8AaLDcoHs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,6 +41,9 @@ stdenvNoCC.mkDerivation {
-     homepage = "https://github.com/ValveSoftware/steam-devices";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ azuwis ];
-+    maintainers = with lib.maintainers; [
-+      azuwis
-+      yuannan
-+    ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471315`
+Commit: `238f0f4276ef87a3d51d3fe2fbbea47be74ee79e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- immich-machine-learning
+- immich-machine-learning.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.stringzilla
+- python312Packages.stringzilla.dist
+- python313Packages.albucore
+- python313Packages.albucore.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.stringzilla
+- python313Packages.stringzilla.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- immich-machine-learning
+- immich-machine-learning.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.stringzilla
+- python312Packages.stringzilla.dist
+- python313Packages.albucore
+- python313Packages.albucore.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.stringzilla
+- python313Packages.stringzilla.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.stringzilla
+- python312Packages.stringzilla.dist
+- python313Packages.albucore
+- python313Packages.albucore.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.stringzilla
+- python313Packages.stringzilla.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.stringzilla
+- python312Packages.stringzilla.dist
+- python313Packages.albucore
+- python313Packages.albucore.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.stringzilla
+- python313Packages.stringzilla.dist
