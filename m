@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.libopenshot-audio: 0.4.0 -> 0.6.0
-Date: Tue, 16 Dec 2025 10:02:41 +0000
-Message-ID: <471310.patch.f93b919167d5@nixpkgs.nixlore.dev>
-In-Reply-To: <471310@nixpkgs.nixlore.dev>
-References: <471310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/moosefs: move to mfsgui
+Date: Tue, 16 Dec 2025 10:03:34 +0000
+Message-ID: <471308.c3659739931@nixpkgs.nixlore.dev>
+In-Reply-To: <471308@nixpkgs.nixlore.dev>
+References: <471308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471310/commits/f93b919167d53bf23ebece600055b3f54b5f4b87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471308#issuecomment-3659739931
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libopenshot-audio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libopenshot-audio/default.nix b/pkgs/development/libraries/libopenshot-audio/default.nix
-index 9d2cae53e425..b1d41c673c56 100644
---- a/pkgs/development/libraries/libopenshot-audio/default.nix
-+++ b/pkgs/development/libraries/libopenshot-audio/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libopenshot-audio";
--  version = "0.4.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "libopenshot-audio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-FTSITx6GoH1cGWeWNWtz1Ih+zozK8aA+u54Y4s0DylQ=";
-+    hash = "sha256-NfwjyX+9OiS4NoB4ubscNF52kF4i3GAVjb4Z/RwkaCI=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg test moosefs
