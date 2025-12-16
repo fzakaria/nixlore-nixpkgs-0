@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.1 -> 4.1.5
-Date: Tue, 16 Dec 2025 16:50:00 +0000
-Message-ID: <468624.c3661482834@nixpkgs.nixlore.dev>
-In-Reply-To: <468624@nixpkgs.nixlore.dev>
-References: <468624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: Move to by-name for easier maintenance
+Date: Tue, 16 Dec 2025 16:50:46 +0000
+Message-ID: <468897.merged.1765903846@nixpkgs.nixlore.dev>
+In-Reply-To: <468897@nixpkgs.nixlore.dev>
+References: <468897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468624#issuecomment-3661482834
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468897
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toast003 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: toast003 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: toast003 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 2d243803a889242ff0a89086306a25ab61e5abb9.
