@@ -1,26 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: remove explicit darwin minimum SDK
-Date: Tue, 16 Dec 2025 20:06:38 +0000
-Message-ID: <471446.rc2624583923@nixpkgs.nixlore.dev>
-In-Reply-To: <471446.patch.b92751652ea0@nixpkgs.nixlore.dev>
-References: <471446@nixpkgs.nixlore.dev> <471446.patch.b92751652ea0@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal-wlr: Depends on one of [wmenu, wofi, rofi, bemenu]
+Date: Tue, 16 Dec 2025 20:10:00 +0000
+Message-ID: <471244.c3662195382@nixpkgs.nixlore.dev>
+In-Reply-To: <471244@nixpkgs.nixlore.dev>
+References: <471244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471446#discussion_r2624583923
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471244#issuecomment-3662195382
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-> @@ -171,6 +171,11 @@ stdenv.mkDerivation rec {
->        inherit (sqlite) out dev;
->        libsqlite = "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}";
->      })
-> +
-> +    # PyPy sets an explicit minimum SDK version for darwin that is much older
-> +    # than what we we default to on nixpkgs.
+> It's not practical for us to ship a default file chooser application
 
-```suggestion
-    # than what we default to on nixpkgs.
-```
+Yeah, that makes sense. Like which one would we even choose...?
+
+> We could perhaps handle this by introducing a NixOS module that lets the user select a particular app, then automatically wrapping the portal derivation
+
+I wouldn't be opposed to this, ~~maybe like `programs.obs-studio.dmenu.package`~~
+
+Edit: that makes no sense as it's xdg-desktop-portal-wlr which launches dmenu
+
+so `xdg.portal.wlr.dmenu.package` maybe?
