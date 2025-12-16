@@ -1,47 +1,40 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`
-Date: Tue, 16 Dec 2025 14:28:59 +0000
-Message-ID: <465497.rc2623521088@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 14:53:11 +0000
+Message-ID: <465497.rc2623609401@nixpkgs.nixlore.dev>
 In-Reply-To: <465497.patch.7e085677f996@nixpkgs.nixlore.dev>
 References: <465497@nixpkgs.nixlore.dev> <465497.patch.7e085677f996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#discussion_r2623521088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#discussion_r2623609401
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-> @@ -181,9 +181,26 @@ checkout_hash(){
+> @@ -253,11 +270,24 @@ clone(){
 > [...]
-> +        # Git remotes using the "dumb" protocol does not support shallow fetch;
-> +        # fall back to deep fetch if shallow fetch failed.
-> +        # TODO(@ShamrockLee): Determine whether the transfer protocol is smart reliably.
-> +        if [[ -z "$deepClone" ]] || [[ -z "$fetchTags" ]]; then
-> +            echo "This might be due to the dumb transfer protocol not supporting shallow fetch or no-tag cloning. Trying with \`--deep-clone' and \`--fetch-tags'..." >&2
-> +            clean_git fetch --tags ${builder:+--progress} origin || return 1
-> +        fi
-> +    } || return 1
+> -    if test -n "$fetchTags"; then
+> +    # The fetched tags are potentially non-reproducible, as tags are mutable parts of the Git tree.
+> +    #
+> +    # `deepClone` used to effectively imply `fetchTags`.
+> +    # We avoid such behaviour to enhance the `postCheckout` reproducibility,
+> +    # while keeping the old behaviour for `.git` for backward compatibility purposes.
+> +    # In bash, `&&` doesn't take precedence over `||``, and they are evaluated left-to-right.
+> +    if [[ -n "$deepClone" ]] && [[ -n "$leaveDotGit" ]] || [[ -n "$fetchTags" ]]; then
 
-I think the nested `{ ... }` blocks here make this more difficult to read than it could be for no particular advantage. At least in my mind, the following would be clearer:
+If the precedence isn't sufficiently clear, rather than explaining it with a comment, just make it unambiguous:
 
-```bash
-if [[ -n "$deepClone" ]]; then
-    fetchTargetArgs=(origin)
-else
-    fetchTargetArgs=(--depth=1 origin "$hash")
-fi
+```
+[[ ( -n "$deepClone" && -n "$leaveDotGit" ) || -n "$fetchTags" ]]
+```
 
-if ! clean_git fetch "${fetchTagsFlags[@]}" ${builder:+--progress} "${fetchTargetArgs[@]}"; then
-    echo "ERROR: \`git fetch' failed." >&2
-    # Git remotes using the "dumb protocol do not support shallow fetch; fall back to deep fetch if shallow fetch failed.
-    # TODO(@ShamrockLee): Determine whether the transfer protocol is smart reliably.
-    if [[ -z "$deepClone" || -z "$fetchTags" ]]; then
-        echo "This might be due to the dumb transfer protocol not supporting shallow fetch or no-tag cloning..." >&2
-        clean_git fetch --tags ${builder:+--progress} origin || return 1
-    else
-        return 1
-    fi
+Although it might be even clearer to be more explicit about the behaviour, by adding something like the below immediately after parsing the command-line arguments:
+
+```
+# For backward compatibility purposes, fetch tags if both deepClone and leaveDotGit are specified.
+if [[ -z "$fetchTags" && -n "$deepClone" && -n "$leaveDotGit" ]]; then
+    fetchTags=true
 fi
 ```
