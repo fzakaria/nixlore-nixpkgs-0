@@ -1,42 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual: 6.9.0 -> 6.10.0
-Date: Tue, 16 Dec 2025 13:15:05 +0000
-Message-ID: <471339.patch.aa82a33dfa10@nixpkgs.nixlore.dev>
-In-Reply-To: <471339@nixpkgs.nixlore.dev>
-References: <471339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
+Date: Tue, 16 Dec 2025 13:16:02 +0000
+Message-ID: <471340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471339/commits/aa82a33dfa10a3ddb58208faaaadf20def1ca634
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/v6.9.0...v6.10.0
+## Things done
 
-Changelog: https://github.com/Textualize/textual/blob/v6.10.0/CHANGELOG.md
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] N/A Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index 0f389179a102..fbd09c8131c1 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "6.9.0";
-+  version = "6.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-ZuQFsxTYFjmPeSspjqElr+PNX77Gq5gC4dceKWIx0h0=";
-+    hash = "sha256-LtOlo3Pya+JCRxHJwo6NY8dcfhJP2O5MdD2DNEETvHE=";
-   };
- 
-   build-system = [ poetry-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471340
+base-commit: e92fd59d0d6933b61bec2e3bd88c80f44ab290e3
