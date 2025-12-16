@@ -1,39 +1,69 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mint-themes: 2.3.4 -> 2.3.5
-Date: Tue, 16 Dec 2025 15:53:32 +0000
-Message-ID: <471392.patch.314d3bd0eab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nemo: 6.6.1 -> 6.6.2
+Date: Tue, 16 Dec 2025 15:53:33 +0000
+Message-ID: <471392.patch.dde3aa7b2abc@nixpkgs.nixlore.dev>
 In-Reply-To: <471392@nixpkgs.nixlore.dev>
 References: <471392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471392/commits/314d3bd0eab5e4d70b26b649009cf8bcdf90ce8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471392/commits/dde3aa7b2abcb1dda268576fa3553a430ad50625
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-themes/compare/2.3.4...2.3.5
+https://github.com/linuxmint/nemo/compare/6.6.1...6.6.2
 ---
- pkgs/by-name/mi/mint-themes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/nemo/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint-themes/package.nix b/pkgs/by-name/mi/mint-themes/package.nix
-index 3cd8d52327c2..44797cc78cb5 100644
---- a/pkgs/by-name/mi/mint-themes/package.nix
-+++ b/pkgs/by-name/mi/mint-themes/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-themes";
--  version = "2.3.4";
-+  version = "2.3.5";
+diff --git a/pkgs/by-name/ne/nemo/package.nix b/pkgs/by-name/ne/nemo/package.nix
+index e39f7697da29..9098e2b6e052 100644
+--- a/pkgs/by-name/ne/nemo/package.nix
++++ b/pkgs/by-name/ne/nemo/package.nix
+@@ -14,6 +14,7 @@
+   cinnamon-desktop,
+   xapp,
+   xapp-symbolic-icons,
++  xdg-user-dirs,
+   libexif,
+   json-glib,
+   exempi,
+@@ -36,13 +37,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nemo";
+-  version = "6.6.1";
++  version = "6.6.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "mint-themes";
+     repo = "nemo";
      rev = version;
--    hash = "sha256-A4k9iy0d9pGPSYa4m3tAv2GKhFuJPrQODbv+LcP/YXU=";
-+    hash = "sha256-folnnA4By1Dd1amriGiTl5mOxpcnaFjdp/UsjacE8GA=";
+-    hash = "sha256-oJvGuPm6FOknSe+5TDLNf0eoE3xC+i78SkYdJUBY4PU=";
++    hash = "sha256-5jgD2C71sQkqnAGsnsjK8W9qaLtNtGeYLXsV2+7u2jU=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -95,13 +96,19 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(
+-       --prefix XDG_DATA_DIRS : ${
++       --prefix XDG_DATA_DIRS : "${
+          lib.makeSearchPath "share" [
+            # For non-fd.o icons.
+            xapp
+            xapp-symbolic-icons
+          ]
+-       }
++       }"
++       --prefix PATH : "${
++         lib.makeBinPath [
++           # For xdg-user-dirs-update.
++           xdg-user-dirs
++         ]
++       }"
+     )
+   '';
+ 
