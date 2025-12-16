@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxctl: 4.9.1 -> 4.9.2
-Date: Tue, 16 Dec 2025 19:30:36 +0000
-Message-ID: <471023.r3584643286@nixpkgs.nixlore.dev>
-In-Reply-To: <471023@nixpkgs.nixlore.dev>
-References: <471023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.34.0 -> 0.35.0
+Date: Tue, 16 Dec 2025 19:31:49 +0000
+Message-ID: <471036.r3584647057@nixpkgs.nixlore.dev>
+In-Reply-To: <471036@nixpkgs.nixlore.dev>
+References: <471036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471023#pullrequestreview-3584643286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471036#pullrequestreview-3584647057
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
