@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioslimproto: 3.1.1 -> 3.1.2
-Date: Tue, 16 Dec 2025 20:26:46 +0000
-Message-ID: <471213.r3584818562@nixpkgs.nixlore.dev>
-In-Reply-To: <471213@nixpkgs.nixlore.dev>
-References: <471213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0.1.0-unstable-2025-11-08 -> 0.1.0-unstable-2025-12-16
+Date: Tue, 16 Dec 2025 20:27:43 +0000
+Message-ID: <471311.r3584821451@nixpkgs.nixlore.dev>
+In-Reply-To: <471311@nixpkgs.nixlore.dev>
+References: <471311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471213#pullrequestreview-3584818562
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471311#pullrequestreview-3584821451
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+Diff LGTM.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
