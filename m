@@ -1,16 +1,28 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timidity: fix build with gcc15
-Date: Tue, 16 Dec 2025 07:12:58 +0000
-Message-ID: <470974.c3659144384@nixpkgs.nixlore.dev>
-In-Reply-To: <470974@nixpkgs.nixlore.dev>
-References: <470974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-12-08 -> 11.7-unstable-2025-12-12
+Date: Tue, 16 Dec 2025 07:14:40 +0000
+Message-ID: <470938.c3659148887@nixpkgs.nixlore.dev>
+In-Reply-To: <470938@nixpkgs.nixlore.dev>
+References: <470938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470974#issuecomment-3659144384
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470938#issuecomment-3659148887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It only affects staging (where gcc15 default is), `timidity` on master seems to build fine.
-I can change it back, if it will be better to go through master first.
+@rc-zb wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: rc-zb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rc-zb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
