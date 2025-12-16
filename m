@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.watermark: 2.5.0 -> 2.5.1
-Date: Tue, 16 Dec 2025 08:17:05 +0000
-Message-ID: <471283.patch.2dc608d83ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.watermark: modernize
+Date: Tue, 16 Dec 2025 08:17:06 +0000
+Message-ID: <471283.patch.3156c354d4b5@nixpkgs.nixlore.dev>
 In-Reply-To: <471283@nixpkgs.nixlore.dev>
 References: <471283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471283/commits/2dc608d83ac07a3e3568722cb1d7d2e4d4617431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471283/commits/3156c354d4b5ce23ef7266711ca29e04072a5d9f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/watermark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/watermark/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/watermark/default.nix b/pkgs/development/python-modules/watermark/default.nix
-index 4a0a67b95bc3..04e8859c39ac 100644
+index 04e8859c39ac..304404668496 100644
 --- a/pkgs/development/python-modules/watermark/default.nix
 +++ b/pkgs/development/python-modules/watermark/default.nix
-@@ -12,7 +12,7 @@
+@@ -6,7 +6,6 @@
+   ipython,
+   py3nvml,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "watermark";
--  version = "2.5.0";
-+  version = "2.5.1";
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "2.5.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "rasbt";
      repo = "watermark";
-     tag = "v${version}";
--    hash = "sha256-UR4kV6UoZ/JLO19on+qEH+M05QIsT0SXvXJtTMCKuZM=";
-+    hash = "sha256-vHnXPGHPQz6+y2ZvfmUouL/3JlATGo4fmZ8AIk+bNEU=";
+@@ -24,9 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-vHnXPGHPQz6+y2ZvfmUouL/3JlATGo4fmZ8AIk+bNEU=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     ipython
+     importlib-metadata
+   ];
+@@ -45,7 +42,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "IPython extension for printing date and timestamps, version numbers, and hardware information";
+     homepage = "https://github.com/rasbt/watermark";
+-    changelog = "https://github.com/rasbt/watermark/releases/tag/v${version}";
++    changelog = "https://github.com/rasbt/watermark/releases/tag/${src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ nphilou ];
+   };
