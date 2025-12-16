@@ -1,31 +1,31 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] python3Packages.python-designateclient: fix hash mismatch error
-Date: Tue, 16 Dec 2025 02:20:20 +0000
-Message-ID: <471221.patch.fd5efb70d65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/50] python3Packages.salmon-mail: fix hash mismatch error
+Date: Tue, 16 Dec 2025 02:20:21 +0000
+Message-ID: <471221.patch.d5cffdfe96b9@nixpkgs.nixlore.dev>
 In-Reply-To: <471221@nixpkgs.nixlore.dev>
 References: <471221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/fd5efb70d65ac40f04633376119b07224ca469e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/d5cffdfe96b9630e8fd22519aa4b15c238f189c2
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-designateclient/default.nix           | 2 +-
+ pkgs/development/python-modules/salmon-mail/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-designateclient/default.nix b/pkgs/development/python-modules/python-designateclient/default.nix
-index 0503854204b3..b1eee4ec795b 100644
---- a/pkgs/development/python-modules/python-designateclient/default.nix
-+++ b/pkgs/development/python-modules/python-designateclient/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "openstack";
-     repo = "python-designateclient";
+diff --git a/pkgs/development/python-modules/salmon-mail/default.nix b/pkgs/development/python-modules/salmon-mail/default.nix
+index 49e9a3fc2fae..129d1347fdbc 100644
+--- a/pkgs/development/python-modules/salmon-mail/default.nix
++++ b/pkgs/development/python-modules/salmon-mail/default.nix
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "moggers87";
+     repo = "salmon";
      tag = version;
--    hash = "sha256-Upfu6FDaCRXniJLacuIt6K0qi8aOvHU0t43F3uWvhG8=";
-+    hash = "sha256-m25WbU/GfUhul3bc6W6JRH+QSzZGri1iwiHMyyCL5Dk=";
+-    hash = "sha256-ysBO/ridfy7YPoTsVwAxar9UvfM/qxrx2dp0EtDNLvE=";
++    hash = "sha256-QKuXrwe0q14AcsCOEQqFNCzXBZgGvlUa5CtuAiYJEM0=";
    };
  
-   env.PBR_VERSION = version;
+   nativeCheckInputs = [
