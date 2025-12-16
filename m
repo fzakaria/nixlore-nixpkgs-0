@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
-Date: Tue, 16 Dec 2025 15:02:32 +0000
-Message-ID: <471094.closed.1765897352@nixpkgs.nixlore.dev>
-In-Reply-To: <471094@nixpkgs.nixlore.dev>
-References: <471094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0.0.2 -> 0.0.3
+Date: Tue, 16 Dec 2025 15:05:13 +0000
+Message-ID: <471370.merged.1765897513@nixpkgs.nixlore.dev>
+In-Reply-To: <471370@nixpkgs.nixlore.dev>
+References: <471370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471094
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471370
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fe89dd2e10fec13d4d847c46367e2e432283fd72.
