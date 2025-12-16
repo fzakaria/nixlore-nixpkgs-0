@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rgl: init at 0.17.0
-Date: Tue, 16 Dec 2025 04:16:20 +0000
-Message-ID: <469914.rc2621700154@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 04:29:21 +0000
+Message-ID: <469914.rc2621722651@nixpkgs.nixlore.dev>
 In-Reply-To: <469914.rc2621666273@nixpkgs.nixlore.dev>
 References: <469914@nixpkgs.nixlore.dev> <469914.rc2621666273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914#discussion_r2621700154
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914#discussion_r2621722651
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    mainProgram = "rgl";
 
-The rgl should have platform specific issues???? It should just work on all platforms no???
+yes but while platforms like windows theoretically *could* work, that doesnt mean the package should allow them.
+some of the reasons for that are:
+- lack of support in tooling (nixpkgs-review, ofborg, CI, caching)
+- no real way to check/test the package
+- possible runtime dependencies not being packaged and overall lack of support in nixpkgs
+- rebuild cost
+- and many more
 
-EDIT: I am going to mark this as resolved, because it seems it won't have issues on unsupported systems because buildRustPackage specifies any platform that works with rust targets in nixpkgs.
+on top of that, claiming support obviously implies you'll test the package on other platforms and maintain it
