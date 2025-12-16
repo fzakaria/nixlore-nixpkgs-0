@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.91.1 -> 1.92.0
-Date: Tue, 16 Dec 2025 06:54:45 +0000
-Message-ID: <470993.c3659097937@nixpkgs.nixlore.dev>
-In-Reply-To: <470993@nixpkgs.nixlore.dev>
-References: <470993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timidity: fix build with gcc15
+Date: Tue, 16 Dec 2025 06:55:01 +0000
+Message-ID: <470974.c3659098536@nixpkgs.nixlore.dev>
+In-Reply-To: <470974@nixpkgs.nixlore.dev>
+References: <470974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470993#issuecomment-3659097937
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470974#issuecomment-3659098536
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same build failure as above on `x86_64-linux`.
+Why did you change the base branch to staging?
