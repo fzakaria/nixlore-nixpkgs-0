@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake: build offline html documentation
-Date: Tue, 16 Dec 2025 15:58:28 +0000
-Message-ID: <471258.c3661263741@nixpkgs.nixlore.dev>
-In-Reply-To: <471258@nixpkgs.nixlore.dev>
-References: <471258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asleap: 0-unstable-2021-06-20 -> 0-unstable-2021-06-21
+Date: Tue, 16 Dec 2025 15:59:21 +0000
+Message-ID: <471295.merged.1765900761@nixpkgs.nixlore.dev>
+In-Reply-To: <471295@nixpkgs.nixlore.dev>
+References: <471295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471258#issuecomment-3661263741
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471295
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6174
+Merged into master as 1a5c95c9ddc7f52b944b40a57354f7b7cef9c28d.
