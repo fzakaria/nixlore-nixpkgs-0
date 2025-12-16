@@ -1,45 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feroxbuster: 2.13.0 -> 2.13.1
-Date: Tue, 16 Dec 2025 09:18:11 +0000
-Message-ID: <471300.patch.ffe90c2b0bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <471300@nixpkgs.nixlore.dev>
-References: <471300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512151 -> 0.1.202512161
+Date: Tue, 16 Dec 2025 09:19:16 +0000
+Message-ID: <471297.c3659564937@nixpkgs.nixlore.dev>
+In-Reply-To: <471297@nixpkgs.nixlore.dev>
+References: <471297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471300/commits/ffe90c2b0bfbb0ca48efe58afc6f9e0f3d3d7560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471297#issuecomment-3659564937
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/epi052/feroxbuster/compare/v2.13.0...v2.13.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/epi052/feroxbuster/releases/tag/v2.13.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471297`
+Commit: `ba73da29a298403217067342c0247bf545880702`
+
 ---
- pkgs/by-name/fe/feroxbuster/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fe/feroxbuster/package.nix b/pkgs/by-name/fe/feroxbuster/package.nix
-index 9aff91764dcb..2fc23fb8169e 100644
---- a/pkgs/by-name/fe/feroxbuster/package.nix
-+++ b/pkgs/by-name/fe/feroxbuster/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "feroxbuster";
--  version = "2.13.0";
-+  version = "2.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "epi052";
-     repo = "feroxbuster";
-     tag = "v${version}";
--    hash = "sha256-4YjZhBG+4Oo8mfEslNCNl0KFiqWsoreo9cPGYUoDJlk=";
-+    hash = "sha256-x0oNgDEuRIHDUUSAiIgcjmm6NadyBFuvz/hOcqquM3g=";
-   };
- 
--  cargoHash = "sha256-D5wiNzB83AWAy2N2ykzu6PNJPZ2PT/qtLPeiQzT2OxE=";
-+  cargoHash = "sha256-kWRODW1BsnifEqGZj8jK5tUK/5zK1AIRSq3JSo6YmkI=";
- 
-   OPENSSL_NO_VENDOR = true;
- 
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
