@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] badger: 4.8.0 -> 4.9.0
-Date: Tue, 16 Dec 2025 20:56:15 +0000
-Message-ID: <471459.patch.46a75b05a460@nixpkgs.nixlore.dev>
-In-Reply-To: <471459@nixpkgs.nixlore.dev>
-References: <471459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.2.2.3 -> 6.3.1.4
+Date: Tue, 16 Dec 2025 20:59:29 +0000
+Message-ID: <471212.c3662360907@nixpkgs.nixlore.dev>
+In-Reply-To: <471212@nixpkgs.nixlore.dev>
+References: <471212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471459/commits/46a75b05a4605a193a7f48e859a185a5a272b68e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471212#issuecomment-3662360907
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/badger/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/badger/package.nix b/pkgs/by-name/ba/badger/package.nix
-index 684269f6ea96..f649e6233a1e 100644
---- a/pkgs/by-name/ba/badger/package.nix
-+++ b/pkgs/by-name/ba/badger/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "badger";
--  version = "4.8.0";
-+  version = "4.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "dgraph-io";
-     repo = "badger";
-     rev = "v${version}";
--    hash = "sha256-LkJp0ixEJcD0mGeafjFoxjekeyep2nbZPXgVcMEofAU=";
-+    hash = "sha256-AmDfG4IOpptdH0/Un4V275UTTUXoV1LNKtbSj3O50rs=";
-   };
- 
--  vendorHash = "sha256-I7N85gdf4Bm/0zTcdFfbpah9veSpOzZcTvd7Ku5Xqpg=";
-+  vendorHash = "sha256-+rXXCVH2xuULPzdM0KVPwYht+tu0qyxPjLLaBMWVIuI=";
- 
-   subPackages = [ "badger" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471212`
+Commit: [`da4cf8220d1958bc3e8d0d46d79bd7609b040157`](https://github.com/NixOS/nixpkgs/commit/da4cf8220d1958bc3e8d0d46d79bd7609b040157) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da4cf8220d1958bc3e8d0d46d79bd7609b040157..pull/471212/head))
+Merge: [`9c68a0db72f74b3643721585a3d1243d7426c6b5`](https://github.com/NixOS/nixpkgs/commit/9c68a0db72f74b3643721585a3d1243d7426c6b5)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/20282100228
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ArchiSteamFarm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ArchiSteamFarm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ArchiSteamFarm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ArchiSteamFarm
