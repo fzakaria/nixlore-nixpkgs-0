@@ -1,17 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] urdf-viz: init at 0.46.1
-Date: Tue, 16 Dec 2025 00:06:11 +0000
-Message-ID: <471190.c3658110771@nixpkgs.nixlore.dev>
-In-Reply-To: <471190@nixpkgs.nixlore.dev>
-References: <471190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lockbook: 25.12.1 -> 25.12.15
+Date: Tue, 16 Dec 2025 00:06:33 +0000
+Message-ID: <471197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471190#issuecomment-3658110771
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That won't work, both because it looks for maintainers on the base branch (which this package doesn't have, as it doesn't exist there), and because you are not yet on the maintainers GitHub team (check your email for an invite; which may be there now, or may arrive in the next day or so).
+Bot-based backport to `release-25.11`, triggered by a label in #471123.
 
-But I can merge :)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471197
+base-commit: 2880b3cb73f3848f1b21cb8ab7b7abb92d738512
