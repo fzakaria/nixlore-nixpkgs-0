@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.1 -> 4.1.5
-Date: Tue, 16 Dec 2025 16:55:21 +0000
-Message-ID: <468624.merged.1765904121@nixpkgs.nixlore.dev>
-In-Reply-To: <468624@nixpkgs.nixlore.dev>
-References: <468624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipt: init at 0.1.0
+Date: Tue, 16 Dec 2025 16:59:53 +0000
+Message-ID: <468877.r3584093284@nixpkgs.nixlore.dev>
+In-Reply-To: <468877@nixpkgs.nixlore.dev>
+References: <468877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468624
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468877#pullrequestreview-3584093284
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8d16d2186d6ed9f047eb30948e97e7e01886d10.
+Approved.
+
+Reviewed-by: koibtw <koibtw@users.noreply.github.com>
