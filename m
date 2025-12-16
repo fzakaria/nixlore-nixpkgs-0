@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.2.1 -> 3.2.2
-Date: Tue, 16 Dec 2025 09:55:59 +0000
-Message-ID: <471309.patch.f0b76a025d03@nixpkgs.nixlore.dev>
-In-Reply-To: <471309@nixpkgs.nixlore.dev>
-References: <471309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-bug: enable package tests
+Date: Tue, 16 Dec 2025 09:58:12 +0000
+Message-ID: <471272.c3659717978@nixpkgs.nixlore.dev>
+In-Reply-To: <471272@nixpkgs.nixlore.dev>
+References: <471272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471309/commits/f0b76a025d036e90f9ecc052b78dc7ecbdf7687e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471272#issuecomment-3659717978
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index 8e3ac05c2334..42c3c350ba34 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${version}";
--    hash = "sha256-/fhR5LmRxE5U7Up73/bQs8rfoPynDn29C+hwTdR8Eu0=";
-+    hash = "sha256-MIVhESm/5UJxUyN4ZnFLmVKX+2VCBjT33dIbsae3yVA=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471272`
+Commit: [`b07524deaa62b1f62f418188bccdf87b313e5276`](https://github.com/NixOS/nixpkgs/commit/b07524deaa62b1f62f418188bccdf87b313e5276) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b07524deaa62b1f62f418188bccdf87b313e5276..pull/471272/head))
+Merge: [`342da08500a6e4595774328e49059e6d0c888a4b`](https://github.com/NixOS/nixpkgs/commit/342da08500a6e4595774328e49059e6d0c888a4b)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20263317573
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-bug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-bug
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- git-bug
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- git-bug
