@@ -1,17 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
-Date: Tue, 16 Dec 2025 13:25:32 +0000
-Message-ID: <471340.c3660513926@nixpkgs.nixlore.dev>
-In-Reply-To: <471340@nixpkgs.nixlore.dev>
-References: <471340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ir-lv2: use src from web.archive, remove mainProgram
+Date: Tue, 16 Dec 2025 13:25:59 +0000
+Message-ID: <471260.rc2623282716@nixpkgs.nixlore.dev>
+In-Reply-To: <471260.rc2622698727@nixpkgs.nixlore.dev>
+References: <471260@nixpkgs.nixlore.dev> <471260.rc2622698727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340#issuecomment-3660513926
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471260#discussion_r2623282716
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, nixfmt forcing a bit ugly format in one part here, but whatever.
+> diff --git a/pkgs/by-name/ir/ir-lv2/package.nix b/pkgs/by-name/ir/ir-lv2/package.nix
+> @@ -49,6 +49,5 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = lib.licenses.gpl2;
+>      maintainers = [ lib.maintainers.magnetophon ];
+>      platforms = lib.platforms.linux;
+> -    mainProgram = "convert4chan";
 
-I think this PR is a clear step forward.  After this we might consider e.g. about naming -manager vs. non-manager and/or making the non-manager derivation less prominent.  The reason is that with 6.x upstream expects everyone to use the `knot-resolver` + `kresctl` binaries from -manager, and the rest are considered internal implementation details really.
+Hm, the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes) say this:
+
+> meta.mainProgram must be set to the name of the executable which facilitates the primary function or purpose of the package
+
+It clearly is not the primary function, so that would support removal.
+
+Further down it says:
+
+> Packages which are not primarily used for a single executable do not need to set meta.mainProgram.
+
+I'd say removal is correct.
