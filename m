@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.2 -> 0.0.3
-Date: Tue, 16 Dec 2025 14:59:26 +0000
-Message-ID: <471373.closed.1765897166@nixpkgs.nixlore.dev>
-In-Reply-To: <471373@nixpkgs.nixlore.dev>
-References: <471373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tun2proxy: Move the library files to the lib output
+Date: Tue, 16 Dec 2025 14:59:46 +0000
+Message-ID: <471358.r3583543476@nixpkgs.nixlore.dev>
+In-Reply-To: <471358@nixpkgs.nixlore.dev>
+References: <471358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471373
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358#pullrequestreview-3583543476
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I may be wrong but I believe that you should declare a new output `dev` and then put
+
+- `tun2proxy.h` in `$dev/include`
+- `libtun2proxy.a` in `$dev/lib/`
+-  `libtun2proxy.so` in `$out/lib`
