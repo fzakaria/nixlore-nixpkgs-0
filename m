@@ -1,58 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-matter-server: take PAA certs from home-assistant-chip-wheels
-Date: Tue, 16 Dec 2025 10:13:51 +0000
-Message-ID: <471313.patch.edfb9ab51b3f@nixpkgs.nixlore.dev>
-In-Reply-To: <471313@nixpkgs.nixlore.dev>
-References: <471313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] espflash: 4.2.0 -> 4.3.0, fix build with structuredAttrs
+Date: Tue, 16 Dec 2025 10:20:29 +0000
+Message-ID: <471314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471313/commits/edfb9ab51b3f81b6f042f73b0f91a1d6390945cb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471314
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-matter-server/default.nix              | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+https://github.com/esp-rs/espflash/compare/v4.2.0...v4.3.0
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 25b8939309bf..e7115136791b 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -7,6 +7,7 @@
-   replaceVars,
-   buildNpmPackage,
-   python,
-+  home-assistant-chip-wheels,
- 
-   # build
-   setuptools,
-@@ -45,22 +46,18 @@ let
-     hash = "sha256-vnI57h/aesnaDYorq1PzcMCLmV0z0ZBJvMg4Nzh1Dtc=";
-   };
- 
--  paaCerts = stdenvNoCC.mkDerivation rec {
-+  paaCerts = stdenvNoCC.mkDerivation {
-     pname = "matter-server-paa-certificates";
--    version = "1.4.0.0";
-+    inherit (home-assistant-chip-wheels) version src;
- 
--    src = fetchFromGitHub {
--      owner = "project-chip";
--      repo = "connectedhomeip";
--      rev = "refs/tags/v${version}";
--      hash = "sha256-uJyStkwynPCm1B2ZdnDC6IAGlh+BKGfJW7tU4tULHFo=";
--    };
-+    dontConfigure = true;
-+    dontBuild = true;
- 
-     installPhase = ''
-       runHook preInstall
- 
-       mkdir -p $out
--      cp $src/credentials/development/paa-root-certs/* $out/
-+      cp connectedhomeip/credentials/development/paa-root-certs/* $out/
- 
-       runHook postInstall
-     '';
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471314
+base-commit: a0b7594dfd939635355aa50302b3957dff9441ef
