@@ -1,20 +1,17 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofdpi: 0.12.0 -> 1.1.3
-Date: Tue, 16 Dec 2025 10:53:45 +0000
-Message-ID: <464748.c3659934869@nixpkgs.nixlore.dev>
-In-Reply-To: <464748@nixpkgs.nixlore.dev>
-References: <464748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.90.8 -> 1.90.9
+Date: Tue, 16 Dec 2025 11:09:23 +0000
+Message-ID: <465025.c3659999102@nixpkgs.nixlore.dev>
+In-Reply-To: <465025@nixpkgs.nixlore.dev>
+References: <465025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464748#issuecomment-3659934869
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465025#issuecomment-3659999102
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > For better issue tracking, it is highly recommended to use `spoofdpi-${version}.tar.gz` instead of the one that we can get by using `fetchFromGitHub`. Here's an example package definition for the latest release `v1.2.0`.
-> 
-> i don't think this a good idea by any means since we are packaging this to `stable` branches too
+It looks like this update broke tests on hydra, for both aarch64- and x86_64-darwin
 
-
-Can you elaborate please? Does a policy prohibit using release URLs, especially for stable branches?
+I can confirm though that they do pass locally on aarch64-darwin...
