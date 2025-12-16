@@ -1,27 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-rail: init at 0.7.0
-Date: Tue, 16 Dec 2025 07:26:40 +0000
-Message-ID: <470950.c3659184404@nixpkgs.nixlore.dev>
-In-Reply-To: <470950@nixpkgs.nixlore.dev>
-References: <470950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guitarix: move to by-name and refactor
+Date: Tue, 16 Dec 2025 07:28:00 +0000
+Message-ID: <470920.rc2622120265@nixpkgs.nixlore.dev>
+In-Reply-To: <470920.patch.d304fa415953@nixpkgs.nixlore.dev>
+References: <470920@nixpkgs.nixlore.dev> <470920.patch.d304fa415953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470950#issuecomment-3659184404
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470920#discussion_r2622120265
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gu/guitarix/package.nix b/pkgs/by-name/gu/guitarix/package.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +    fetchSubmodules = true;
+> +    hash = "sha256-YQqcpdehfC9UE1OowC1/YUw2eWgbLWMbAJ3V5tVmtiU=";
+> +  };
+> +
+> +  sourceRoot = "${finalAttrs.src.name}/trunk";
+> +
+> +  nativeBuildInputs = [
+> +    gettext
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks like you've enabled NLS.  Does the program link to libintl?  If so, please also add this to `buildInputs`.
 
-Command: `nixpkgs-review pr 470950`
-Commit: `6e9d99ddd2089f2131afa817222067b8c72c9e33`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-rail
+https://nixos.org/manual/nixpkgs/unstable/#ssec-stdenv-dependencies-overview
