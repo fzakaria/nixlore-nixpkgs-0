@@ -1,15 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] build(deps): bump actions/download-artifact from 6.0.0 to 7.0.0
-Date: Tue, 16 Dec 2025 18:19:30 +0000
-Message-ID: <471420.merged.1765909170@nixpkgs.nixlore.dev>
-In-Reply-To: <471420@nixpkgs.nixlore.dev>
-References: <471420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] build(deps): bump korthout/backport-action from 3.4.1 to 4.0.0
+Date: Tue, 16 Dec 2025 18:19:48 +0000
+Message-ID: <471418.c3661828055@nixpkgs.nixlore.dev>
+In-Reply-To: <471418@nixpkgs.nixlore.dev>
+References: <471418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471420
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471418#issuecomment-3661828055
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 340db17feb9a3a4612a52ec1d8080f72a5fd26c3.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-471418-to-release-25.05 origin/release-25.05
+cd .worktree/backport-471418-to-release-25.05
+git switch --create backport-471418-to-release-25.05
+git cherry-pick -x d628d622fb20ce79ce083224cd27bc3c3ce29c9d
+```
