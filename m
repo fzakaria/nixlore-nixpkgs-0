@@ -1,10 +1,12 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium,chromedriver: 143.0.7499.109 -> 143.0.7499.146
-Date: Tue, 16 Dec 2025 20:52:33 +0000
-Message-ID: <471458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium,chromedriver: 143.0.7499.109 -> 143.0.7499.146
+Date: Tue, 16 Dec 2025 20:52:34 +0000
+Message-ID: <471458.patch.aff8ab531b7c@nixpkgs.nixlore.dev>
+In-Reply-To: <471458@nixpkgs.nixlore.dev>
+References: <471458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471458/commits/aff8ab531b7c2f2efd19f65f031d275b4fcf7206
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,38 +18,70 @@ This update includes 2 security fixes.
 
 CVEs:
 CVE-2025-14765 CVE-2025-14766
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471458
-base-commit: f2ef986d218c7c8d146232a66e6dff2c28fb80d8
+ .../networking/browsers/chromium/info.json    | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index c4ec5d483532..677226bac978 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -1,10 +1,10 @@
+ {
+   "chromium": {
+-    "version": "143.0.7499.109",
++    "version": "143.0.7499.146",
+     "chromedriver": {
+-      "version": "143.0.7499.110",
+-      "hash_darwin": "sha256-Yvq29D71/S1wlnG+7Dcd4IYuOcdSwxHSKLfdtitnmyQ=",
+-      "hash_darwin_aarch64": "sha256-adwfK1Iymjla6lSID08SyEqbnYjJLKfB92Yrh5/9LuQ="
++      "version": "143.0.7499.147",
++      "hash_darwin": "sha256-bsyTxvmiIDdV/ivUjbLk3K+Ve03DvVZG3HF/y4X9JUU=",
++      "hash_darwin_aarch64": "sha256-j5PbvqUsR+XlYZU7xB2MTPJncfSgCIy9tE298ww8Ux4="
+     },
+     "deps": {
+       "depot_tools": {
+@@ -21,8 +21,8 @@
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "71a0dbd6672e2ccb6d1008376cbb7acd315cb8d6",
+-        "hash": "sha256-K7HzC+M7WIMsyB4Wuy04WvGAX+QsTN5daOhkox1wxnA=",
++        "rev": "c1224fc40c96e7f17f0cdeb87a8f4c64b93c0d74",
++        "hash": "sha256-Sn4j7vs7g/D9GnL+BMCyg73iEeGn7Miq0k42mV6Z3hM=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -132,8 +132,8 @@
+       },
+       "src/third_party/dawn": {
+         "url": "https://dawn.googlesource.com/dawn.git",
+-        "rev": "e1ce227ebf75378c5f60a9d531579982bcdd93ee",
+-        "hash": "sha256-RqGCh/InZagPemqMRnR/ziaxDm3ruS4dtnj87mBmIjc="
++        "rev": "479f62d2194fd6e44c37d07654ca6e41c42bd332",
++        "hash": "sha256-rzZn9l0EFcir6k8Xv2svIrhRPwe/rq48H7CX/3yfgFE="
+       },
+       "src/third_party/dawn/third_party/glfw": {
+         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
+@@ -777,8 +777,8 @@
+       },
+       "src/third_party/webrtc": {
+         "url": "https://webrtc.googlesource.com/src.git",
+-        "rev": "1788a81407183acc98163a4e1507c5c63fb175cc",
+-        "hash": "sha256-7FIcH5MG7kNHmN2FE00Qyd1NlfYzb1xKmVDX7MCNyXQ="
++        "rev": "4e31d1a1ff41bb1b79609c83f998458a111a149c",
++        "hash": "sha256-3tfB6jNsTLYozYqBfAmYNmq94wQ3OFxBSlOfRaj6wxc="
+       },
+       "src/third_party/wuffs/src": {
+         "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
+@@ -807,8 +807,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "beee9f5cafde91bbd086077a11db16cb9768e62a",
+-        "hash": "sha256-q1gVbNGls2izSDb3KZmteZQvcc6M0JyPuZFPfG4FIAs="
++        "rev": "326f5f8cad3f0e436c8ea8f82a6894936a32e860",
++        "hash": "sha256-crTEZnN5iWTXOxpAkvIDPQ6hyfF54F1/ImoKrdmO2K4="
+       }
+     }
+   },
