@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2025-04-09 -> 0.14.0-unstable-2025-12-14
-Date: Tue, 16 Dec 2025 09:27:26 +0000
-Message-ID: <471296.merged.1765877246@nixpkgs.nixlore.dev>
-In-Reply-To: <471296@nixpkgs.nixlore.dev>
-References: <471296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feroxbuster: 2.13.0 -> 2.13.1
+Date: Tue, 16 Dec 2025 09:27:48 +0000
+Message-ID: <471300.c3659596685@nixpkgs.nixlore.dev>
+In-Reply-To: <471300@nixpkgs.nixlore.dev>
+References: <471300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471296
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471300#issuecomment-3659596685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a317f67419407233f6b5db7f19f2dc5dc6e9eafd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471300`
+Commit: `ffe90c2b0bfbb0ca48efe58afc6f9e0f3d3d7560`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feroxbuster
