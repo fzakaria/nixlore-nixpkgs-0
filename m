@@ -1,17 +1,15 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] update and fix `scipopt-*` packages
-Date: Tue, 16 Dec 2025 01:41:26 +0000
-Message-ID: <463827.r3580847064@nixpkgs.nixlore.dev>
-In-Reply-To: <463827@nixpkgs.nixlore.dev>
-References: <463827@nixpkgs.nixlore.dev>
+Subject: Re: rnp: CVE-2025-13470 + CVE-2025-13402
+Date: Tue, 16 Dec 2025 01:45:51 +0000
+Message-ID: <463801.c3658348719@nixpkgs.nixlore.dev>
+In-Reply-To: <463801@nixpkgs.nixlore.dev>
+References: <463801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463827#pullrequestreview-3580847064
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463801#issuecomment-3658348719
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mkannwischer <mkannwischer@users.noreply.github.com>
+Fixed in #463803 and #464757.
