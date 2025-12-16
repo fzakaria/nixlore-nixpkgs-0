@@ -1,28 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
-Date: Tue, 16 Dec 2025 19:06:12 +0000
-Message-ID: <471062.rc2624421124@nixpkgs.nixlore.dev>
-In-Reply-To: <471062.patch.b35c185fd2ee@nixpkgs.nixlore.dev>
-References: <471062@nixpkgs.nixlore.dev> <471062.patch.b35c185fd2ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak6-client: fix missing startupwmclass
+Date: Tue, 16 Dec 2025 19:07:39 +0000
+Message-ID: <471422.c3661986435@nixpkgs.nixlore.dev>
+In-Reply-To: <471422@nixpkgs.nixlore.dev>
+References: <471422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2624421124
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471422#issuecomment-3661986435
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-> @@ -134,17 +135,8 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    # https://github.com/YosysHQ/yosys/pull/5182
-> -    (fetchpatch2 {
-> -      name = "treat-zero-width-constant-as-zero.patch";
-> -      url = "https://github.com/YosysHQ/yosys/commit/478b6a2b3fbab0fd4097b841914cbe8bb9f67268.patch";
-> -      hash = "sha256-KeLoZfkXMk2KIPN9XBQdqWqohywQONlWUIvrGwgphKs=";
-> -    })
-> -    ./plugin-search-dirs.patch
-> -    ./fix-clang-build.patch
+## `nixpkgs-review` result
 
-- The `plugin-search-dirs.patch` is still necessary
-- You should remove the `fix-clang-build.patch` file since the change is included in the release
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471422`
+Commit: `8beed652267ff32a327112ff0cebf5ea19aa9d2f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- teamspeak6-client
