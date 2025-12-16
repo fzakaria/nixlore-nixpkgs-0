@@ -1,93 +1,29 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ratarmount: 1.1.2 -> 1.2.1
-Date: Mon, 15 Dec 2025 22:29:31 +0000
-Message-ID: <453694.c3657877055@nixpkgs.nixlore.dev>
-In-Reply-To: <453694@nixpkgs.nixlore.dev>
-References: <453694@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 15:39:40 +0000
+Message-ID: <453694.rc2623800029@nixpkgs.nixlore.dev>
+In-Reply-To: <453694.rc2617198047@nixpkgs.nixlore.dev>
+References: <453694@nixpkgs.nixlore.dev> <453694.rc2617198047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453694#issuecomment-3657877055
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453694#discussion_r2623800029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/python-modules/mfusepy/default.nix b/pkgs/development/python-modules/mfusepy/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    owner = "mxmlnkn";
+> +    repo = "mfusepy";
+> +    tag = "v${version}";
+> +    hash = "sha256-a0F8zcPfKwkYgbXMrLZZ3+kkMfn+ohqoBFa98yNr8uE=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace mfusepy.py \
 
-## `nixpkgs-review` result
+I mean that hardcoding .so. will not work on darwin as darwin uses dylib.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 453694`
-Commit: `8d159b1d17bbf2c991dea4cbcbbf0cf30fb1092b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.mfusepy
-- python312Packages.mfusepy.dist
-- python312Packages.ratarmount
-- python312Packages.ratarmount.dist
-- python312Packages.ratarmountcore
-- python312Packages.ratarmountcore.dist
-- python313Packages.mfusepy
-- python313Packages.mfusepy.dist
-- ratarmount (python313Packages.ratarmount)
-- ratarmount.dist (python313Packages.ratarmount.dist)
-- python313Packages.ratarmountcore
-- python313Packages.ratarmountcore.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.mfusepy
-- python312Packages.mfusepy.dist
-- python312Packages.ratarmount
-- python312Packages.ratarmount.dist
-- python312Packages.ratarmountcore
-- python312Packages.ratarmountcore.dist
-- python313Packages.mfusepy
-- python313Packages.mfusepy.dist
-- ratarmount (python313Packages.ratarmount)
-- ratarmount.dist (python313Packages.ratarmount.dist)
-- python313Packages.ratarmountcore
-- python313Packages.ratarmountcore.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.mfusepy
-- python312Packages.mfusepy.dist
-- python312Packages.ratarmount
-- python312Packages.ratarmount.dist
-- python312Packages.ratarmountcore
-- python312Packages.ratarmountcore.dist
-- python313Packages.mfusepy
-- python313Packages.mfusepy.dist
-- ratarmount (python313Packages.ratarmount)
-- ratarmount.dist (python313Packages.ratarmount.dist)
-- python313Packages.ratarmountcore
-- python313Packages.ratarmountcore.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.mfusepy
-- python312Packages.mfusepy.dist
-- python312Packages.ratarmount
-- python312Packages.ratarmount.dist
-- python312Packages.ratarmountcore
-- python312Packages.ratarmountcore.dist
-- python313Packages.mfusepy
-- python313Packages.mfusepy.dist
-- ratarmount (python313Packages.ratarmount)
-- ratarmount.dist (python313Packages.ratarmount.dist)
-- python313Packages.ratarmountcore
-- python313Packages.ratarmountcore.dist
+Also using LD_LIBRARY_PATH is quite dirty and should be avoided if possible.
