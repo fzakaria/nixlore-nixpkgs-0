@@ -1,17 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.qtile-extras: 0.33.0 -> 0.34.0
-Date: Tue, 16 Dec 2025 19:01:47 +0000
-Message-ID: <471435.c3661966893@nixpkgs.nixlore.dev>
-In-Reply-To: <471435@nixpkgs.nixlore.dev>
-References: <471435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
+Date: Tue, 16 Dec 2025 19:02:38 +0000
+Message-ID: <471062.rc2624411039@nixpkgs.nixlore.dev>
+In-Reply-To: <471062.patch.b35c185fd2ee@nixpkgs.nixlore.dev>
+References: <471062@nixpkgs.nixlore.dev> <471062.patch.b35c185fd2ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471435#issuecomment-3661966893
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2624411039
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`passthru.tests.qtile-extras`:
+> diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
+> @@ -134,17 +135,8 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      name = "treat-zero-width-constant-as-zero.patch";
+> -      url = "https://github.com/YosysHQ/yosys/commit/478b6a2b3fbab0fd4097b841914cbe8bb9f67268.patch";
+> -      hash = "sha256-KeLoZfkXMk2KIPN9XBQdqWqohywQONlWUIvrGwgphKs=";
+> -    })
+> -    ./plugin-search-dirs.patch
+> -    ./fix-clang-build.patch
+> +  buildInputs = [
+> +    pkgs.python3.pkgs.pybind11
 
-https://github.com/user-attachments/assets/8eb2f1f5-c28a-49a4-b80c-97beedad83fd
+Couldn't we just add this to the `python3.withPackages` in the `propagatedBuildInputs`
