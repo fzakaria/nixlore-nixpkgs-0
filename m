@@ -1,36 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beads: init at 0.27.2
-Date: Tue, 16 Dec 2025 04:34:29 +0000
-Message-ID: <464143.c3658762308@nixpkgs.nixlore.dev>
-In-Reply-To: <464143@nixpkgs.nixlore.dev>
-References: <464143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anchor: 0.31.1 -> 0.32.1
+Date: Tue, 16 Dec 2025 07:45:10 +0000
+Message-ID: <464324.c3659233787@nixpkgs.nixlore.dev>
+In-Reply-To: <464324@nixpkgs.nixlore.dev>
+References: <464324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464143#issuecomment-3658762308
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464324#issuecomment-3659233787
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing`. It's because the file is not available in sandbox. You may disable these tests on darwin (if you believe it should work on darwin)
-
-```
-beads> --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention (0.85s)
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/shell_metacharacter_semicolon (0.12s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/shell_metacharacter_ampersand (0.11s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/shell_variable_expansion (0.11s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/command_substitution_backticks (0.11s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/command_substitution_dollar-paren (0.11s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/normal_backup_file (0.11s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/backup_with_spaces (0.11s)
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-beads>     --- FAIL: TestCleanupMergeArtifacts_CommandInjectionPrevention/path_traversal_attempt (0.06s)
-beads>         merge_security_test.go:105: File "../../backup_etc_passwd" still exists after cleanup - this is OK if not tracked
-beads>         merge_security_test.go:117: Command injection may have occurred - /etc/passwd missing
-```
+similar PR https://github.com/NixOS/nixpkgs/pull/470048 but with some differences
