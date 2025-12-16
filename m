@@ -1,15 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlton: mlton20210117 -> mlton20241230
-Date: Tue, 16 Dec 2025 07:58:57 +0000
-Message-ID: <471128.merged.1765871937@nixpkgs.nixlore.dev>
-In-Reply-To: <471128@nixpkgs.nixlore.dev>
-References: <471128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] codefresh: 0.89.2 -> 0.89.6
+Date: Tue, 16 Dec 2025 07:59:48 +0000
+Message-ID: <471281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471128
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0391d270e868099d60b4795439d3c3c79d4f3c53.
+Bot-based backport to `release-25.11`, triggered by a label in #470826.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471281
+base-commit: afa50da0880644dc5145a733c93bdf333dd4bda7
