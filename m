@@ -1,49 +1,37 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity: 4.3.5 -> 4.3.6
-Date: Tue, 16 Dec 2025 18:35:01 +0000
-Message-ID: <471430.patch.fbc9400439e8@nixpkgs.nixlore.dev>
-In-Reply-To: <471430@nixpkgs.nixlore.dev>
-References: <471430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyfa: 2.65.1 -> 2.65.2
+Date: Tue, 16 Dec 2025 18:35:34 +0000
+Message-ID: <471414.c3661883669@nixpkgs.nixlore.dev>
+In-Reply-To: <471414@nixpkgs.nixlore.dev>
+References: <471414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471430/commits/fbc9400439e83756a26dcaed1fb9208bd113567c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471414#issuecomment-3661883669
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sylabs/singularity/compare/v4.3.5...v4.3.6
+## `nixpkgs-review` result
 
-Changelog: https://github.com/sylabs/singularity/releases/tag/v4.3.6
-(cherry picked from commit 7e78266d7f75159cfb421847cb12c6335b239958)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471414`
+Commit: [`6b6b58374d1d856bead126a14b8eca22a8b91f5e`](https://github.com/NixOS/nixpkgs/commit/6b6b58374d1d856bead126a14b8eca22a8b91f5e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b6b58374d1d856bead126a14b8eca22a8b91f5e..pull/471414/head))
+Merge: [`234c0947597cce2c61d28fa3ab00fc3e136c21cd`](https://github.com/NixOS/nixpkgs/commit/234c0947597cce2c61d28fa3ab00fc3e136c21cd)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/20278383083
+
 ---
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index c3e7383964fd..aeee45f0f4df 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -46,19 +46,19 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "singularity-ce";
--        version = "4.3.5";
-+        version = "4.3.6";
-         projectName = "singularity";
- 
-         src = fetchFromGitHub {
-           owner = "sylabs";
-           repo = "singularity";
-           tag = "v${version}";
--          hash = "sha256-CEOVtlfDyOPCg9CtShiQm+RFJUULosKtPkrOfd1vBuQ=";
-+          hash = "sha256-qIpKogLQAz5WVPYsUwldR4KZvrlEFuIO1Lxp9Dcs52U=";
-         };
- 
-         # Override vendorHash with overrideAttrs.
-         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
--        vendorHash = "sha256-/4jU2Za/1nNTXLy7+2NpGlr/fOJ4kMii0zxPJhytYpI=";
-+        vendorHash = "sha256-cFeX4zqTegK5oaT+P/4/EoS3161GPMvsZt2Jq2kmI7U=";
- 
-         extraConfigureFlags = [
-           # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
+  :white_check_mark: 1 package built:
+
+- pyfa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyfa
