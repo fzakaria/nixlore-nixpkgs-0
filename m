@@ -1,171 +1,55 @@
-From: "MCSeekeri" <mcseekeri@outlook.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gephgui-wry: init at 5.4.1
-Date: Tue, 16 Dec 2025 09:39:07 +0000
-Message-ID: <471304.patch.bd69ab7156ca@nixpkgs.nixlore.dev>
-In-Reply-To: <471304@nixpkgs.nixlore.dev>
-References: <471304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lctime: 0.0.26 -> 0.0.27
+Date: Tue, 16 Dec 2025 09:39:15 +0000
+Message-ID: <471226.c3659640516@nixpkgs.nixlore.dev>
+In-Reply-To: <471226@nixpkgs.nixlore.dev>
+References: <471226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304/commits/bd69ab7156ca09b763617299f9f83d6a1ce979a2
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471226#issuecomment-3659640516
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: penalty1083 <penalty1083@outlook.com>
-Co-authored-by: gepbird <gutyina.gergo.2@gmail.com>
----
- pkgs/by-name/ge/gephgui-wry/package.nix | 144 ++++++++++++++++++++++++
- 1 file changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/ge/gephgui-wry/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gephgui-wry/package.nix b/pkgs/by-name/ge/gephgui-wry/package.nix
-new file mode 100644
-index 000000000000..a47135d0c307
---- /dev/null
-+++ b/pkgs/by-name/ge/gephgui-wry/package.nix
-@@ -0,0 +1,144 @@
-+{
-+  lib,
-+  rustPlatform,
-+  webkitgtk_4_1,
-+  pkg-config,
-+  buildNpmPackage,
-+  makeDesktopItem,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  perl,
-+  stdenv,
-+  glib,
-+  copyDesktopItems,
-+  wrapGAppsHook4,
-+  nodejs_22,
-+}:
-+let
-+  pac-cmd = stdenv.mkDerivation {
-+    pname = "pac-cmd";
-+    version = "0-unstable-2020-01-07";
-+
-+    src = fetchFromGitHub {
-+      owner = "getlantern";
-+      repo = "pac-cmd";
-+      rev = "495bad48b8601385daa8205ec4db504166dff18b";
-+      hash = "sha256-T4g0FR20sOxJ20H4LTmhrA2EsRe8JYXj6MB2ImkbPsY=";
-+    };
-+
-+    postPatch = ''
-+      rm binaries/*/pac
-+      substituteInPlace Makefile --replace-fail 'uname -p' 'uname -m'
-+    '';
-+
-+    nativeBuildInputs = [ pkg-config ];
-+    buildInputs = [ glib ];
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 -t $out/bin binaries/*/pac
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "Change proxy auto-config settings of operation system";
-+      homepage = "https://github.com/getlantern/pac-cmd";
-+      license = lib.licenses.asl20;
-+      mainProgram = "pac";
-+      platforms = lib.platforms.all;
-+    };
-+  };
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "gephgui-wry";
-+  version = "5.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "geph-official";
-+    repo = "gephgui-pkg";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nlWFiEFraI4sUBTs/ZxiHpaeYHert78oPiyFc6LKV30=";
-+    fetchSubmodules = true;
-+  };
-+
-+  gephgui = buildNpmPackage {
-+    pname = "gephgui";
-+    inherit (finalAttrs) version src;
-+
-+    sourceRoot = "${finalAttrs.src.name}/gephgui-wry/gephgui";
-+    npmDepsHash = "sha256-dGzmdvzKp/JHCgDf3NJb0oolgW4Y/spagzpeVpMF28w=";
-+
-+    # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
-+    nodejs = nodejs_22;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -aR dist/* $out/
-+
-+      runHook postInstall
-+    '';
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/gephgui-wry";
-+  cargoHash = "sha256-7EJvcnltKlq94jahnMpvzdFJ8P12HjUGC6AOXirpcg4=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    perl
-+    copyDesktopItems
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [ webkitgtk_4_1 ];
-+
-+  preBuild = ''
-+    cp -r ${finalAttrs.gephgui}/ gephgui/dist/
-+  '';
-+
-+  postInstall = ''
-+    install -m 444 -D gephgui/public/gephlogo.png $out/share/icons/hicolor/512x512/apps/geph.png
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --suffix PATH : ${lib.makeBinPath [ pac-cmd ]}
-+    )
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Geph";
-+      desktopName = "Geph";
-+      icon = "geph";
-+      exec = "gephgui-wry";
-+      categories = [ "Network" ];
-+      comment = "Modular Internet censorship circumvention system designed specifically to deal with national filtering";
-+      startupWMClass = "geph";
-+    })
-+  ];
-+
-+  passthru = {
-+    inherit pac-cmd;
-+    inherit (finalAttrs) gephgui;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage=gephgui"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Modular Internet censorship circumvention system designed specifically to deal with national filtering";
-+    homepage = "https://github.com/geph-official/gephgui-wry";
-+    mainProgram = "gephgui-wry";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [
-+      penalty1083
-+      MCSeekeri
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471226`
+Commit: [`9d5c95c8ffc96e05705150cb5fc73d17ad2766f7`](https://github.com/NixOS/nixpkgs/commit/9d5c95c8ffc96e05705150cb5fc73d17ad2766f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d5c95c8ffc96e05705150cb5fc73d17ad2766f7..pull/471226/head))
+Merge: [`d00481512773786d5e3227a3639d24c9868a2655`](https://github.com/NixOS/nixpkgs/commit/d00481512773786d5e3227a3639d24c9868a2655)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20261719939
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lctime
+- lctime.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- lctime
+- lctime.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- lctime
+- lctime.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- lctime
+- lctime.dist
