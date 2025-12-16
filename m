@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: 0-unstable-2025-12-03 -> 0-unstable-2025-12-14
-Date: Tue, 16 Dec 2025 07:47:21 +0000
-Message-ID: <471279.patch.a43465bb3396@nixpkgs.nixlore.dev>
-In-Reply-To: <471279@nixpkgs.nixlore.dev>
-References: <471279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.0.150 -> 1.0.164
+Date: Tue, 16 Dec 2025 07:48:43 +0000
+Message-ID: <471274.c3659243619@nixpkgs.nixlore.dev>
+In-Reply-To: <471274@nixpkgs.nixlore.dev>
+References: <471274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471279/commits/a43465bb33965e85c637c44eef79eda766faf278
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471274#issuecomment-3659243619
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/stella.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/stella.nix b/pkgs/applications/emulators/libretro/cores/stella.nix
-index dc3e0b30b9c1..84b78ba461a8 100644
---- a/pkgs/applications/emulators/libretro/cores/stella.nix
-+++ b/pkgs/applications/emulators/libretro/cores/stella.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "stella";
--  version = "0-unstable-2025-12-03";
-+  version = "0-unstable-2025-12-14";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
--    rev = "cc938d2194290ce25c8fbd149a864705887b1692";
--    hash = "sha256-v4l7fgXvReMsqB7fbAzkY2vIfTGnMvSbeb8dPaK/KnA=";
-+    rev = "6d2e3783fde1d99773a57a1ff0c14bfaeec22f93";
-+    hash = "sha256-/1S09xhwvLg6fDgujWVpHb5jQUqydTVTtEjHk4leYUY=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471274`
+Commit: [`d42e8f94be30ed722fcb0c9cf9f8e388a2bd13e5`](https://github.com/NixOS/nixpkgs/commit/d42e8f94be30ed722fcb0c9cf9f8e388a2bd13e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d42e8f94be30ed722fcb0c9cf9f8e388a2bd13e5..pull/471274/head))
+Merge: [`a5032f9e7614f154e05ffe788293abd9fdb47603`](https://github.com/NixOS/nixpkgs/commit/a5032f9e7614f154e05ffe788293abd9fdb47603)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20260208254
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
