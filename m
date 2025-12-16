@@ -1,19 +1,19 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofdpi: 0.12.0 -> 1.2.0
-Date: Tue, 16 Dec 2025 12:38:16 +0000
-Message-ID: <471328.c3660331940@nixpkgs.nixlore.dev>
-In-Reply-To: <471328@nixpkgs.nixlore.dev>
-References: <471328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: fix hash
+Date: Tue, 16 Dec 2025 12:39:53 +0000
+Message-ID: <471200.c3660338236@nixpkgs.nixlore.dev>
+In-Reply-To: <471200@nixpkgs.nixlore.dev>
+References: <471200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471328#issuecomment-3660331940
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471200#issuecomment-3660338236
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Strangely there is still hash mismatch:
 
-https://github.com/user-attachments/assets/90dd6153-5399-4ba5-a99b-9e604ca01a70
-
-oops
+    error: hash mismatch in fixed-output derivation '/nix/store/lrpi07jaad7ff8d2i8yl3m7bln9g2agb-source.drv':
+         specified: sha256-39/f3ueXey6M9pxoChcUZhLxvmE6t/u113oU5wju+5Y=
+            got:    sha256-3vXJnLqQz60Sq1A8lLW0x6xAoN3DneFYVsaHAD0nzng=
