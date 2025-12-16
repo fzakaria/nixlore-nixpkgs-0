@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unstructured-client: 0.42.4 -> 0.42.5
-Date: Tue, 16 Dec 2025 23:51:42 +0000
-Message-ID: <471492.patch.abaad1ffbb58@nixpkgs.nixlore.dev>
-In-Reply-To: <471492@nixpkgs.nixlore.dev>
-References: <471492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] pam_pgsql: fix build; unstable-2020-05-05 -> 0-unstable-2025-01-24
+Date: Tue, 16 Dec 2025 23:54:10 +0000
+Message-ID: <471493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471492/commits/abaad1ffbb589b72ef4573f17d7671941401c37b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471493
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unstructured-client/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468735.
 
-diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
-index 90aeb49d74db..9779300c4200 100644
---- a/pkgs/development/python-modules/unstructured-client/default.nix
-+++ b/pkgs/development/python-modules/unstructured-client/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "unstructured-client";
--  version = "0.42.4";
-+  version = "0.42.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Unstructured-IO";
-     repo = "unstructured-python-client";
-     tag = "v${version}";
--    hash = "sha256-gSUjv6LghlrSkwFxUqrnFeSSL5V7ryxI0IPRWkEGZ84=";
-+    hash = "sha256-BLzWdiDLY4VTeaZnbaleUYSHR9bs62pnos6jJpzHzIg=";
-   };
- 
-   preBuild = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471493
+base-commit: 683f74d912a86e3584b311648cb40976a37d70b7
