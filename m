@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emem: 0.2.50 -> 0.2.51
-Date: Tue, 16 Dec 2025 00:43:55 +0000
-Message-ID: <471209.patch.ec01ccaf13f1@nixpkgs.nixlore.dev>
-In-Reply-To: <471209@nixpkgs.nixlore.dev>
-References: <471209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vscode-extensions.leonardssh.vscord: 5.3.8 -> 5.3.9
+Date: Tue, 16 Dec 2025 00:48:49 +0000
+Message-ID: <471210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471209/commits/ec01ccaf13f1d2c94166cf50fe0f179b88103784
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emem/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #471027.
 
-diff --git a/pkgs/by-name/em/emem/package.nix b/pkgs/by-name/em/emem/package.nix
-index f628f209a29d..ce4eb63470a0 100644
---- a/pkgs/by-name/em/emem/package.nix
-+++ b/pkgs/by-name/em/emem/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "emem";
--  version = "0.2.50";
-+  version = "0.2.51";
- 
-   inherit jdk;
- 
-   src = fetchurl {
-     url = "https://github.com/ebzzry/${pname}/releases/download/v${version}/${pname}.jar";
--    sha256 = "18x3s3jrph8k3pc75jgwkfqazygpsx93zjxx68zms58my17cybh1";
-+    sha256 = "sha256-5esdlQtA+Q+x4GDr1F1eedcuDkO1+EkTR/jLTC9P4c4=";
-   };
- 
-   dontUnpack = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471210
+base-commit: 0ce322ac5d36c2fd216c6d8f6a633b97ffee2330
