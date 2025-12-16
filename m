@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-network-displays: 0.97.0 -> 0.98.0
-Date: Tue, 16 Dec 2025 14:01:23 +0000
-Message-ID: <471355.patch.84403eaf5e06@nixpkgs.nixlore.dev>
-In-Reply-To: <471355@nixpkgs.nixlore.dev>
-References: <471355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ir-lv2: use src from web.archive, remove mainProgram
+Date: Tue, 16 Dec 2025 14:04:19 +0000
+Message-ID: <471260.c3660697841@nixpkgs.nixlore.dev>
+In-Reply-To: <471260@nixpkgs.nixlore.dev>
+References: <471260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471355/commits/84403eaf5e065f89194712758b3af3696031bf4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471260#issuecomment-3660697841
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-network-displays/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-network-displays/package.nix b/pkgs/by-name/gn/gnome-network-displays/package.nix
-index 43a85c04858a..e7af4af3334b 100644
---- a/pkgs/by-name/gn/gnome-network-displays/package.nix
-+++ b/pkgs/by-name/gn/gnome-network-displays/package.nix
-@@ -29,11 +29,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-network-displays";
--  version = "0.97.0";
-+  version = "0.98.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-network-displays/${lib.versions.majorMinor finalAttrs.version}/gnome-network-displays-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-zexoyPmzJrqu5UU3Sowrk8qRnkj0uKQkYcsOsjmNqyc=";
-+    sha256 = "sha256-3M42vuzgtTFFQJBswGn4KP5XtSWuv0LlhREFiHxiu2c=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471260`
+Commit: `abbc5dfdae6450bb4b5ee23b6d54c6c7b82b8076`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ir-lv2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ir-lv2
