@@ -1,15 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: 2.8.0 -> 2.8.4
-Date: Tue, 16 Dec 2025 02:22:04 +0000
-Message-ID: <463836.c3658427367@nixpkgs.nixlore.dev>
-In-Reply-To: <463836@nixpkgs.nixlore.dev>
-References: <463836@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sunshine: sunshine cannot launch any app
+Date: Tue, 16 Dec 2025 07:16:52 +0000
+Message-ID: <463989.c3659154762@nixpkgs.nixlore.dev>
+In-Reply-To: <463989@nixpkgs.nixlore.dev>
+References: <463989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463836#issuecomment-3658427367
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463989#issuecomment-3659154762
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated to `2.8.3` if someone wants to test.
+I haven't tried it in a few weeks and I tried reaching out to upstream's support channels and got nothing
