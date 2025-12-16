@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2proxy: Move the library files to the lib output
-Date: Tue, 16 Dec 2025 17:06:43 +0000
-Message-ID: <471358.c3661548016@nixpkgs.nixlore.dev>
-In-Reply-To: <471358@nixpkgs.nixlore.dev>
-References: <471358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ron-lsp: init at 0.1.1
+Date: Tue, 16 Dec 2025 17:09:26 +0000
+Message-ID: <471146.rc2624087027@nixpkgs.nixlore.dev>
+In-Reply-To: <471146.rc2623984573@nixpkgs.nixlore.dev>
+References: <471146@nixpkgs.nixlore.dev> <471146.rc2623984573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358#issuecomment-3661548016
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471146#discussion_r2624087027
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, have you considered putting libraries in `lib` output?
+> diff --git a/pkgs/by-name/ro/ron-lsp/package.nix b/pkgs/by-name/ro/ron-lsp/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  cargoHash = "sha256-eEoxgnfc9s59b0SNozEIj/1wHv+OWDmd4bniBbGsgSQ=";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "RON, Rusty Object Notation, Language Server";
+> +    longDescription = "An LSP and CLI for RON files that provides autocomplete, diagnostics, go to definition, code actions, and hover support based on Rust type annotations";
+
+Applied
