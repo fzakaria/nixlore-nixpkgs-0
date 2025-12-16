@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JonasFranke" <JonasFranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchdarcs: fix broken builder; remove set -u
-Date: Tue, 16 Dec 2025 09:39:48 +0000
-Message-ID: <471290.merged.1765877988@nixpkgs.nixlore.dev>
-In-Reply-To: <471290@nixpkgs.nixlore.dev>
-References: <471290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Valdi: init at 1.0.5
+Date: Tue, 16 Dec 2025 09:41:51 +0000
+Message-ID: <471299.c3659650266@nixpkgs.nixlore.dev>
+In-Reply-To: <471299@nixpkgs.nixlore.dev>
+References: <471299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471290
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471299#issuecomment-3659650266
+X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f38c9e669e3f16edc103e70dbeaff203391e9728.
+@JohnRTitor @SuperSandro2000  could you take a look at this
