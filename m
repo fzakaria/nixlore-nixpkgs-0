@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] networkmanager-ssh: init at 1.4.2
-Date: Tue, 16 Dec 2025 02:44:02 +0000
-Message-ID: <468695.merged.1765853042@nixpkgs.nixlore.dev>
-In-Reply-To: <468695@nixpkgs.nixlore.dev>
-References: <468695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mommy: 1.7.0 -> 1.8.0
+Date: Tue, 16 Dec 2025 05:07:49 +0000
+Message-ID: <468843.r3581333350@nixpkgs.nixlore.dev>
+In-Reply-To: <468843@nixpkgs.nixlore.dev>
+References: <468843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468695
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468843#pullrequestreview-3581333350
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e1fbbc943f3db82635d7fff61969344eaf5fe420.
+Approved.
+
+Reviewed-by: koibtw <koibtw@users.noreply.github.com>
