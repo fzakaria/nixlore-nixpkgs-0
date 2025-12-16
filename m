@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/moosefs: move to mfsgui
-Date: Tue, 16 Dec 2025 11:50:54 +0000
-Message-ID: <471308.merged.1765885854@nixpkgs.nixlore.dev>
-In-Reply-To: <471308@nixpkgs.nixlore.dev>
-References: <471308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sshd: add enableRecommendedAlgorithms option
+Date: Tue, 16 Dec 2025 11:51:05 +0000
+Message-ID: <471330.c3660142486@nixpkgs.nixlore.dev>
+In-Reply-To: <471330@nixpkgs.nixlore.dev>
+References: <471330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471308
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471330#issuecomment-3660142486
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d813eb317d8943113d8a1d1fe3a90b8bfe3171d1.
+@ofborg test openssh
