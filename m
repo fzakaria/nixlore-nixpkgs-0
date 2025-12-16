@@ -1,31 +1,31 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/50] python3Packages.pyrevolve: fix hash mismatch error
-Date: Tue, 16 Dec 2025 02:20:19 +0000
-Message-ID: <471221.patch.de501926ac7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/50] python3Packages.python-designateclient: fix hash mismatch error
+Date: Tue, 16 Dec 2025 02:20:20 +0000
+Message-ID: <471221.patch.fd5efb70d65a@nixpkgs.nixlore.dev>
 In-Reply-To: <471221@nixpkgs.nixlore.dev>
 References: <471221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/de501926ac7a7400d16a170d28cf8b77d5e4cb98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/fd5efb70d65ac40f04633376119b07224ca469e9
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrevolve/default.nix | 2 +-
+ .../python-modules/python-designateclient/default.nix           | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
-index c65e9f79718a..ef5ecbdd5239 100644
---- a/pkgs/development/python-modules/pyrevolve/default.nix
-+++ b/pkgs/development/python-modules/pyrevolve/default.nix
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "devitocodes";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-jjiFOlxXjaa4L4IEtojeeS0jx4GsftAeIGBpJLhUcY4=";
-+    hash = "sha256-gFYT/kQDWSjY1V+uqMPif5II2XG0LmBKujp06vljVF8=";
+diff --git a/pkgs/development/python-modules/python-designateclient/default.nix b/pkgs/development/python-modules/python-designateclient/default.nix
+index 0503854204b3..b1eee4ec795b 100644
+--- a/pkgs/development/python-modules/python-designateclient/default.nix
++++ b/pkgs/development/python-modules/python-designateclient/default.nix
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "openstack";
+     repo = "python-designateclient";
+     tag = version;
+-    hash = "sha256-Upfu6FDaCRXniJLacuIt6K0qi8aOvHU0t43F3uWvhG8=";
++    hash = "sha256-m25WbU/GfUhul3bc6W6JRH+QSzZGri1iwiHMyyCL5Dk=";
    };
  
-   postPatch = ''
+   env.PBR_VERSION = version;
