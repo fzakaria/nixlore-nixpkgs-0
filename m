@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] nixos/mpd: apply RFC 42
-Date: Mon, 15 Dec 2025 14:31:37 +0000
-Message-ID: <456989.merged.1765809097@nixpkgs.nixlore.dev>
-In-Reply-To: <456989@nixpkgs.nixlore.dev>
-References: <456989@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 06:55:23 +0000
+Message-ID: <456989.rc2622038916@nixpkgs.nixlore.dev>
+In-Reply-To: <456989.patch.53943b006f4a@nixpkgs.nixlore.dev>
+References: <456989@nixpkgs.nixlore.dev> <456989.patch.53943b006f4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2622038916
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86e14f6832d2e6f8f356e092494bdea6e30e81ae.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -235,8 +338,47 @@ in
+> [...]
+> +          !(builtins.elem cfg.bind_to_address [
+> +            "localhost"
+> +            "127.0.0.1"
+> +          ])
+> +          && !cfg.openFirewall
+> +        )
+> +        "Using '${cfg.bind_to_address}' as services.mpd.settings.bind_to_address without enabling services.mpd.openFirewall, might prevent you from accessing MPD from other clients.";
+> +
+
+This doesn't evaluate as `cfg.bind_to_address` doesn't exist, `bind_to_address` can also be a unix domain socket.
