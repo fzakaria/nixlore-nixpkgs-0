@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 4.2.5 -> 4.3.0
-Date: Tue, 16 Dec 2025 20:23:39 +0000
-Message-ID: <468135.merged.1765916619@nixpkgs.nixlore.dev>
-In-Reply-To: <468135@nixpkgs.nixlore.dev>
-References: <468135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.15.0 -> 3.16.0
+Date: Tue, 16 Dec 2025 22:54:40 +0000
+Message-ID: <468063.r3585292573@nixpkgs.nixlore.dev>
+In-Reply-To: <468063@nixpkgs.nixlore.dev>
+References: <468063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468135
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468063#pullrequestreview-3585292573
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2f9441420959bbfafa2bdacfb969956b558fa8e.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
