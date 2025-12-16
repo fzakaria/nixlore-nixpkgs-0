@@ -1,18 +1,24 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.23.12 -> 0.23.12-unstable-2025-12-13
-Date: Tue, 16 Dec 2025 04:09:15 +0000
-Message-ID: <470386.c3658667167@nixpkgs.nixlore.dev>
-In-Reply-To: <470386@nixpkgs.nixlore.dev>
-References: <470386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: fix cross-compilation build
+Date: Tue, 16 Dec 2025 04:22:24 +0000
+Message-ID: <470353.c3658717978@nixpkgs.nixlore.dev>
+In-Reply-To: <470353@nixpkgs.nixlore.dev>
+References: <470353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470386#issuecomment-3658667167
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470353#issuecomment-3658717978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got this building on `x86_64-linux` by changing the `postUnpack` stage to symlink/copy to `source/electron-dist` rather than just `electron-dist`, e.g.:
-`ln -s ${electron.dist} source/electron-dist`
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-I imagine the Darwin condition needs similar changes but I'm not able to test that one.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-470353-to-release-25.11 origin/release-25.11
+cd .worktree/backport-470353-to-release-25.11
+git switch --create backport-470353-to-release-25.11
+git cherry-pick -x 0dd94f05b04768c808d19c2e28dfae19105e5c2f
+```
