@@ -1,31 +1,31 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/50] python3Packages.simple-salesforce: fix hash mismatch error
-Date: Tue, 16 Dec 2025 02:20:22 +0000
-Message-ID: <471221.patch.6bcbc94256e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/50] python3Packages.specfile: fix hash mismatch error
+Date: Tue, 16 Dec 2025 02:20:23 +0000
+Message-ID: <471221.patch.14e79e01e189@nixpkgs.nixlore.dev>
 In-Reply-To: <471221@nixpkgs.nixlore.dev>
 References: <471221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/6bcbc94256e8830c607d746b02769157c932431d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/14e79e01e189bb70bfa54e238687f3c95002ea00
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simple-salesforce/default.nix | 2 +-
+ pkgs/development/python-modules/specfile/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/simple-salesforce/default.nix b/pkgs/development/python-modules/simple-salesforce/default.nix
-index c1fbf5107e25..9dc65fd83eab 100644
---- a/pkgs/development/python-modules/simple-salesforce/default.nix
-+++ b/pkgs/development/python-modules/simple-salesforce/default.nix
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "simple-salesforce";
-     repo = "simple-salesforce";
-     tag = "v${version}";
--    hash = "sha256-nrfIyXftS2X2HuuLFRZpWLz/IbRasqUzv+r/HvhxfAw=";
-+    hash = "sha256-Obr65WB8ARsJtFTtH9PsHUW/z09x2MjJWy5Fd2AJ9is=";
+diff --git a/pkgs/development/python-modules/specfile/default.nix b/pkgs/development/python-modules/specfile/default.nix
+index ce46f03eea0f..ac6f24396969 100644
+--- a/pkgs/development/python-modules/specfile/default.nix
++++ b/pkgs/development/python-modules/specfile/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "packit";
+     repo = "specfile";
+     tag = version;
+-    hash = "sha256-phzvQs49AC9SbmcQHWprfjHssF0ughDJ9KKVnUEB/gg=";
++    hash = "sha256-8/k9cMmOA7eMxW5dhUoDKcgD7KNo0AKrt4y5lBa167A=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [
