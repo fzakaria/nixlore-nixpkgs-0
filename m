@@ -1,45 +1,93 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: rename to jellyfin-desktop
-Date: Tue, 16 Dec 2025 00:12:40 +0000
-Message-ID: <470833.c3658124280@nixpkgs.nixlore.dev>
-In-Reply-To: <470833@nixpkgs.nixlore.dev>
-References: <470833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dim: 0-unstable-2023-12-29 -> 0-unstable-2025-09-21
+Date: Tue, 16 Dec 2025 00:15:44 +0000
+Message-ID: <470851.c3658130422@nixpkgs.nixlore.dev>
+In-Reply-To: <470851@nixpkgs.nixlore.dev>
+References: <470851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470833#issuecomment-3658124280
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470851#issuecomment-3658130422
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building the package works but launching it gives me a core dump
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 470851`
+Commit: [`98751ff52d15a8b1420fbf6c1407a0cd759ddb17`](https://github.com/NixOS/nixpkgs/commit/98751ff52d15a8b1420fbf6c1407a0cd759ddb17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98751ff52d15a8b1420fbf6c1407a0cd759ddb17..pull/470851/head))
+Merge: [`8dba0f5692cb6820f896df5ad61ce2ba94531d9f`](https://github.com/NixOS/nixpkgs/commit/8dba0f5692cb6820f896df5ad61ce2ba94531d9f)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20251514307
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-470851-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/n3nivbhr9cibw338rmbf46hngaqdza4y-dim-0-unstable-2025-09-21
 ```
-LIRC Socket Error :  QLocalSocket::ServerNotFoundError
-DisplayManager : unable to retrieve main display
-Unhandled FatalException: Failed to parse application engine script.
-Received signal 6
-#0 0x7fb874889595 base::debug::CollectStackTrace()
-#1 0x7fb87486e601 base::debug::StackTrace::StackTrace()
-#2 0x7fb874889c96 base::debug::(anonymous namespace)::StackDumpSignalHandler()
-#3 0x7fb86ae419c0 (/nix/store/xx7cm72qy2c0643cm1ipngd87aqwkcdp-glibc-2.40-66/lib/libc.so.6+0x419bf)
-#4 0x7fb86ae9caac __pthread_kill_implementation
-#5 0x7fb86ae4190e __GI_raise
-#6 0x7fb86ae28942 __GI_abort
-#7 0x562fa132c33e qtMessageOutput()
-#8 0x7fb86b72c0fb qt_message_print()
-#9 0x7fb86b72d58e qt_message()
-#10 0x7fb86b6d7d65 QMessageLogger::fatal()
-#11 0x562fa13221e6 main.cold
-#12 0x7fb86ae2a4d8 __libc_start_call_main
-#13 0x7fb86ae2a59b __libc_start_main_alias_2
-#14 0x562fa133eeb5 _start
-  r8: 0000000000000000  r9: 0000000000000000 r10: 0000000000000008 r11: 0000000000000246
- r12: 00007fb85dbb6380 r13: 00007ffdc6297450 r14: 0000000000000006 r15: 0000000000000000
-  di: 0000000000009a3d  si: 0000000000009a3d  bp: 00007ffdc6297300  bx: 0000000000009a3d
-  dx: 0000000000000006  ax: 0000000000000000  cx: 00007fb86ae9caac  sp: 00007ffdc62972c0
-  ip: 00007fb86ae9caac efl: 0000000000000246 cgf: 002b000000000033 erf: 0000000000000000
- trp: 0000000000000000 msk: 0000000000000000 cr2: 0000000000000000
-[end of stack trace]
-Aborted                    (core dumped) ./result/bin/jellyfin-desktop
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-470851-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/m5qf1a8ciyg4znqx3mzx736czdf8wnwm-dim-0-unstable-2025-09-21
 ```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-470851-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/b04g6a3jnhwjxlivma09kbfbaixm0xqf-dim-0-unstable-2025-09-21
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-470851-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/811nc24b2wc8d288018lw7gg96y6bk6v-dim-0-unstable-2025-09-21
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dim
