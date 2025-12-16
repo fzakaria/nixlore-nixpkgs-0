@@ -1,24 +1,28 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] build(deps): bump actions/upload-artifact from 5.0.0 to 6.0.0
-Date: Tue, 16 Dec 2025 17:51:47 +0000
-Message-ID: <471122.c3661729366@nixpkgs.nixlore.dev>
-In-Reply-To: <471122@nixpkgs.nixlore.dev>
-References: <471122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.65.1 -> 2.65.2
+Date: Tue, 16 Dec 2025 17:52:28 +0000
+Message-ID: <471267.c3661731475@nixpkgs.nixlore.dev>
+In-Reply-To: <471267@nixpkgs.nixlore.dev>
+References: <471267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471122#issuecomment-3661729366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471267#issuecomment-3661731475
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+@ToasterUwU wants to merge this PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-471122-to-release-25.11 origin/release-25.11
-cd .worktree/backport-471122-to-release-25.11
-git switch --create backport-471122-to-release-25.11
-git cherry-pick -x c13ebe9aa508ed7a63f8fa7cabf928239228a209
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
