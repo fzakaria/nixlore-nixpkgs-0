@@ -1,15 +1,15 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-matter-server: 8.1.1 -> 8.1.2
-Date: Tue, 16 Dec 2025 22:26:20 +0000
-Message-ID: <471313.c3662687773@nixpkgs.nixlore.dev>
-In-Reply-To: <471313@nixpkgs.nixlore.dev>
-References: <471313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 6.2.2.3 -> 6.3.1.4
+Date: Tue, 16 Dec 2025 22:28:28 +0000
+Message-ID: <471212.merged.1765924108@nixpkgs.nixlore.dev>
+In-Reply-To: <471212@nixpkgs.nixlore.dev>
+References: <471212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471313#issuecomment-3662687773
-X-GitHub-Login: leonm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471212
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this simple but impactful change to load PAA certs from the chip-wheels. This should help with https://github.com/NixOS/nixpkgs/issues/377136.
+Merged into master as 3ce8b9e8641a0f01f1b1344528153530a079b851.
