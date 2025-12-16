@@ -1,17 +1,23 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrun-efi: 1.15.1 -> 1.16.0
-Date: Tue, 16 Dec 2025 01:56:22 +0000
-Message-ID: <470866.c3658368459@nixpkgs.nixlore.dev>
-In-Reply-To: <470866@nixpkgs.nixlore.dev>
-References: <470866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
+Date: Tue, 16 Dec 2025 02:06:29 +0000
+Message-ID: <470593.rc2621494281@nixpkgs.nixlore.dev>
+In-Reply-To: <470593.rc2617352671@nixpkgs.nixlore.dev>
+References: <470593@nixpkgs.nixlore.dev> <470593.rc2617352671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470866#issuecomment-3658368459
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2621494281
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also reproduce the same build failure directly from your branch. Could you please confirm it builds for you?
+> diff --git a/pkgs/by-name/go/gopass-hibp/package.nix b/pkgs/by-name/go/gopass-hibp/package.nix
+> @@ -32,7 +41,18 @@ buildGoModule (finalAttrs: {
+>  
+>    postFixup = ''
+>      wrapProgram $out/bin/gopass-hibp \
+> -      --prefix PATH : "${lib.makeBinPath [ gopass ]}"
+> +      --prefix PATH : "${gopass.wrapperPath}"
 
-(FYI I also tried the tip of upstream main branch - `415e958463362229fa12a2f13b7d0118d8e2911c` - in hope it may fix the issue - there were some macos related fixes for `init` build - but it didn't help.)
+`gopass-api` imports `github.com/gopasspw/gopass/pkg/gopass/api` directly, which in turn uses `github.com/gopasspw/gopass/internal/*`. So I think it is used as a Go library and will likely be statically linked.
