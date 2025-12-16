@@ -1,26 +1,17 @@
-From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad: do not remove CLI for Darwin
-Date: Tue, 16 Dec 2025 01:09:26 +0000
-Message-ID: <471126.rc2621350407@nixpkgs.nixlore.dev>
-In-Reply-To: <471126.rc2621314529@nixpkgs.nixlore.dev>
-References: <471126@nixpkgs.nixlore.dev> <471126.rc2621314529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitui: 0.27.0 -> 0.28.0
+Date: Tue, 16 Dec 2025 01:13:13 +0000
+Message-ID: <471083.r3580769573@nixpkgs.nixlore.dev>
+In-Reply-To: <471083@nixpkgs.nixlore.dev>
+References: <471083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471126#discussion_r2621350407
-X-GitHub-Login: LoganBarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471083#pullrequestreview-3580769573
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscad/package.nix b/pkgs/by-name/op/openscad/package.nix
-> @@ -168,7 +168,10 @@ stdenv.mkDerivation rec {
->    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
->      mkdir $out/Applications
->      mv $out/bin/*.app $out/Applications
-> -    rmdir $out/bin || true
-> +    ln \
-> +      -s \
-> +      "$out/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD" \
-> +      "$out/bin/openscad"
+Approved.
 
-Addressed with amend commit.
+Reviewed-by: yanganto <yanganto@users.noreply.github.com>
