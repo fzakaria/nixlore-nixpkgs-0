@@ -1,45 +1,26 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet10: not possible to run dotnet9 projects (can't find net core app 9)
-Date: Tue, 16 Dec 2025 12:40:44 +0000
-Message-ID: <464575.c3660341299@nixpkgs.nixlore.dev>
-In-Reply-To: <464575@nixpkgs.nixlore.dev>
-References: <464575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add environmentFile option for secrets
+Date: Tue, 16 Dec 2025 22:42:10 +0000
+Message-ID: <464654.rc2624990358@nixpkgs.nixlore.dev>
+In-Reply-To: <464654.patch.b44c2a5758c3@nixpkgs.nixlore.dev>
+References: <464654@nixpkgs.nixlore.dev> <464654.patch.b44c2a5758c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464575#issuecomment-3660341299
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464654#discussion_r2624990358
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well actually, I can build and run, but calling dotnet tools is still broken.
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -68,6 +68,12 @@ in
+>            '';
+>          };
+>        };
+> +
+> +      environmentFile = lib.mkOption {
+> +        type = lib.types.nullOr lib.types.path;
+> +        default = null;
+> +        description = "Environment file, used to set any secret ATUIN_* environment variables, such as ATUIN_DB_URI containing a password.";
 
-When running a net9.0 dotnet tool on a net9.0 project with the above setup, I get:
-
-swagger:
-
-```
-You must install or update .NET to run this application.
-
-App: /home/gaj/.nuget/packages/swashbuckle.aspnetcore.cli/9.0.6/tools/net9.0/any/dotnet-swagger.dll
-Architecture: x64
-Framework: 'Microsoft.NETCore.App', version '9.0.0' (x64)
-.NET location: /nix/store/ykg62jcq8m0iwq2538mrjbin2gh094yd-dotnet-sdk-10.0.100/share/dotnet/
-
-The following frameworks were found:
-  10.0.0 at [/nix/store/ykg62jcq8m0iwq2538mrjbin2gh094yd-dotnet-sdk-10.0.100/share/dotnet/shared/Microsoft.NETCore.App]
-```
-
-dotnet-ef:
-
-```
-You must install or update .NET to run this application.
-
-App: /home/gaj/.nuget/packages/dotnet-ef/9.0.11/tools/net8.0/any/tools/netcoreapp2.0/any/ef.dll
-Architecture: x64
-Framework: 'Microsoft.NETCore.App', version '9.0.0' (x64)
-.NET location: /nix/store/ykg62jcq8m0iwq2538mrjbin2gh094yd-dotnet-sdk-10.0.100/share/dotnet/
-
-The following frameworks were found:
-  10.0.0 at [/nix/store/ykg62jcq8m0iwq2538mrjbin2gh094yd-dotnet-sdk-10.0.100/share/dotnet/shared/Microsoft.NETCore.App]
-```
+Should we add a link to [Atuin documentation](https://docs.atuin.sh/cli/self-hosting/server-setup/#configuration) to make it easier for users to find which other options are supported?
