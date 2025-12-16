@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.qtile{,-extras}: 0.34.0 -> 0.34.1
-Date: Tue, 16 Dec 2025 19:35:22 +0000
-Message-ID: <470821.c3662075360@nixpkgs.nixlore.dev>
-In-Reply-To: <470821@nixpkgs.nixlore.dev>
-References: <470821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxctl: 4.9.1 -> 4.9.2
+Date: Tue, 16 Dec 2025 19:36:20 +0000
+Message-ID: <471023.merged.1765913780@nixpkgs.nixlore.dev>
+In-Reply-To: <471023@nixpkgs.nixlore.dev>
+References: <471023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470821#issuecomment-3662075360
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471023
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- currently picking commit from https://github.com/NixOS/nixpkgs/pull/471435
+Merged into master as 5ba0e71fba1465f6c623f87db91414616f969d4f.
