@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: add missing dependency playwright
-Date: Tue, 16 Dec 2025 04:42:34 +0000
-Message-ID: <467379.c3658790082@nixpkgs.nixlore.dev>
-In-Reply-To: <467379@nixpkgs.nixlore.dev>
-References: <467379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renovate: 42.24.0 -> 42.57.1
+Date: Tue, 16 Dec 2025 15:03:01 +0000
+Message-ID: <467447.c3661005105@nixpkgs.nixlore.dev>
+In-Reply-To: <467447@nixpkgs.nixlore.dev>
+References: <467447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467379#issuecomment-3658790082
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467447#issuecomment-3661005105
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6172
+@NixOS/nixpkgs-merge-bot merge
