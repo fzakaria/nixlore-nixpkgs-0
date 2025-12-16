@@ -1,100 +1,238 @@
-From: "haku" <haku@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: karakeep: tries (and fails) to write to image cache directory in /nix/store/
-Date: Tue, 16 Dec 2025 15:47:40 +0000
-Message-ID: <471389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 1.4.5 -> 2.0.6
+Date: Tue, 16 Dec 2025 15:47:54 +0000
+Message-ID: <471385.c3661215676@nixpkgs.nixlore.dev>
+In-Reply-To: <471385@nixpkgs.nixlore.dev>
+References: <471385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471389
-X-GitHub-Login: haku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471385#issuecomment-3661215676
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Old Stable (25.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 471385`
+Commit: [`5c048a7598bb1d27349789c29a93b1fd57415360`](https://github.com/NixOS/nixpkgs/commit/5c048a7598bb1d27349789c29a93b1fd57415360) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c048a7598bb1d27349789c29a93b1fd57415360..pull/471385/head))
+Merge: [`c71bb1ea33850267904f92f6ff3aebed9196bafe`](https://github.com/NixOS/nixpkgs/commit/c71bb1ea33850267904f92f6ff3aebed9196bafe)
 
-Karakeep uses next/image, which tries to write cached images to a path like `/nix/store/HASH-karakeep-0.24.1/lib/karakeep/apps/web/.next/standalone/apps/web/.next/cache` which obviously fails with:
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/20273338717
 
-Failed to write image to cache evA89rbpJNk0+KMDvG89QmjtY1Mg6Y6JDEUl7njLnTI= Error: ENOENT: no such file or directory, mkdir...
+---
+### `x86_64-linux`
 
-this appears to be a long standing issue with the module:
-- https://github.com/vercel/next.js/discussions/38066
-- https://github.com/vercel/next.js/discussions/58864
-- https://github.com/vercel/next.js/issues/10111
+  :fast_forward: 2 packages marked as broken and skipped:
 
-I did find some precedence for fixing this issue: https://github.com/NixOS/nixpkgs/blob/c86ecd62d9ec163e4dc93e960ff7cd96f956ae9f/pkgs/by-name/ne/nextjs-ollama-llm-ui/package.nix#L68
+- apache-airflow
+- apache-airflow.dist
 
-This fix seems to work for me, though i did have to manually create and `chown` the `/var/cache/karakeep` directory.
+  :x: 11 packages failed to build:
 
-```
-nixpkgs.overlays = [(final: prev: {
-  karakeep = (prev.karakeep.overrideAttrs (old: {
-    postFixup = ''
-      ${old.postFixup}
-      ln -vs /var/cache/karakeep $out/lib/karakeep/apps/web/.next/standalone/apps/web/.next/cache
-    '';
-  }));
-})];
-```
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- weblate
+- weblate.dist
+- weblate.static
 
+  :white_check_mark: 8 packages built:
 
-### Steps to reproduce
-
-Nothing special, just enable the Karakeep module.
-
-### Expected behaviour
-
-Karakeep is able to write cached images without issue.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.57, NixOS, 25.05 (Warbler), 25.05.813613.d02bcc33948c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.5`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/6yh6nw78qg7ashbn08ci4n2jhmry5srl-nixos-25.05/nixos`
-
-### Notify maintainers
-
-@three 
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.cron-descriptor
+- python312Packages.cron-descriptor.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.cron-descriptor
+- python313Packages.cron-descriptor.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
+python312Packages.django-celery-beat
+<pre>                cron.human_readable,
+                f&quot;At 02:00 AM{expected} UTC&quot;,
+                day_day_of_week,
+            )
+E           AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Monday UTC&#x27;
+E           - At 02:00, only on Monday UTC
+E           + At 02:00 AM, only on Monday UTC
+E           ?         +++
+E            : 1
 
-### I assert that this issue is relevant for Nixpkgs
+t/unit/test_models.py:254: AssertionError
+=============================== warnings summary ===============================
+../../nix/store/xzz7abyryv0g6za4y3s0wrl81dyqvr8z-python3.12-django-4.2.26/lib/python3.12/site-packages/django/conf/__init__.py:267
+  /nix/store/xzz7abyryv0g6za4y3s0wrl81dyqvr8z-python3.12-django-4.2.26/lib/python3.12/site-packages/django/conf/__init__.py:267: RemovedInDjango50Warning: The USE_L10N setting is deprecated. Starting with Django 5.0, localized formatting of data will always be enabled. For example Django will display numbers and dates using the format of the current locale.
+    warnings.warn(USE_L10N_DEPRECATED_MSG, RemovedInDjango50Warning)
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED t/unit/test_models.py::HumanReadableTestCase::test_long_name - AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Mon...
+=================== 1 failed, 65 passed, 1 warning in 2.53s ====================</pre>
 
-### Is this issue important to you?
+python313Packages.django-celery-beat
+<pre>                cron.human_readable,
+                f&quot;At 02:00 AM{expected} UTC&quot;,
+                day_day_of_week,
+            )
+E           AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Monday UTC&#x27;
+E           - At 02:00, only on Monday UTC
+E           + At 02:00 AM, only on Monday UTC
+E           ?         +++
+E            : 1
 
-Add a :+1: [reaction] to [issues you find important].
+t/unit/test_models.py:254: AssertionError
+=============================== warnings summary ===============================
+../../nix/store/srkca4x6zfdw1dgl3h21i2lrcs4isl3w-python3.13-django-4.2.26/lib/python3.13/site-packages/django/conf/__init__.py:267
+  /nix/store/srkca4x6zfdw1dgl3h21i2lrcs4isl3w-python3.13-django-4.2.26/lib/python3.13/site-packages/django/conf/__init__.py:267: RemovedInDjango50Warning: The USE_L10N setting is deprecated. Starting with Django 5.0, localized formatting of data will always be enabled. For example Django will display numbers and dates using the format of the current locale.
+    warnings.warn(USE_L10N_DEPRECATED_MSG, RemovedInDjango50Warning)
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED t/unit/test_models.py::HumanReadableTestCase::test_long_name - AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Mon...
+=================== 1 failed, 65 passed, 1 warning in 1.73s ====================</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/471389
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+
+  :x: 11 packages failed to build:
+
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.cron-descriptor
+- python312Packages.cron-descriptor.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.cron-descriptor
+- python313Packages.cron-descriptor.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.django-celery-beat
+<pre>                cron.human_readable,
+                f&quot;At 02:00 AM{expected} UTC&quot;,
+                day_day_of_week,
+            )
+E           AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Monday UTC&#x27;
+E           - At 02:00, only on Monday UTC
+E           + At 02:00 AM, only on Monday UTC
+E           ?         +++
+E            : 1
+
+t/unit/test_models.py:254: AssertionError
+=============================== warnings summary ===============================
+../../nix/store/4pd2yr8xmpxx68sgwi705g3x5c3mbr83-python3.12-django-4.2.26/lib/python3.12/site-packages/django/conf/__init__.py:267
+  /nix/store/4pd2yr8xmpxx68sgwi705g3x5c3mbr83-python3.12-django-4.2.26/lib/python3.12/site-packages/django/conf/__init__.py:267: RemovedInDjango50Warning: The USE_L10N setting is deprecated. Starting with Django 5.0, localized formatting of data will always be enabled. For example Django will display numbers and dates using the format of the current locale.
+    warnings.warn(USE_L10N_DEPRECATED_MSG, RemovedInDjango50Warning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED t/unit/test_models.py::HumanReadableTestCase::test_long_name - AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Mon...
+=================== 1 failed, 65 passed, 1 warning in 1.71s ====================</pre>
+
+python313Packages.django-celery-beat
+<pre>                cron.human_readable,
+                f&quot;At 02:00 AM{expected} UTC&quot;,
+                day_day_of_week,
+            )
+E           AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Monday UTC&#x27;
+E           - At 02:00, only on Monday UTC
+E           + At 02:00 AM, only on Monday UTC
+E           ?         +++
+E            : 1
+
+t/unit/test_models.py:254: AssertionError
+=============================== warnings summary ===============================
+../../nix/store/qdrf3am3blz5z6yp7ps19d0ir0xp2zkm-python3.13-django-4.2.26/lib/python3.13/site-packages/django/conf/__init__.py:267
+  /nix/store/qdrf3am3blz5z6yp7ps19d0ir0xp2zkm-python3.13-django-4.2.26/lib/python3.13/site-packages/django/conf/__init__.py:267: RemovedInDjango50Warning: The USE_L10N setting is deprecated. Starting with Django 5.0, localized formatting of data will always be enabled. For example Django will display numbers and dates using the format of the current locale.
+    warnings.warn(USE_L10N_DEPRECATED_MSG, RemovedInDjango50Warning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED t/unit/test_models.py::HumanReadableTestCase::test_long_name - AssertionError: &#x27;At 02:00, only on Monday UTC&#x27; != &#x27;At 02:00 AM, only on Mon...
+=================== 1 failed, 65 passed, 1 warning in 1.06s ====================</pre>
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+
+  :white_check_mark: 14 packages built:
+
+- froide-govplan
+- froide-govplan.dist
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.cron-descriptor
+- python312Packages.cron-descriptor.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.cron-descriptor
+- python313Packages.cron-descriptor.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- apache-airflow
+- apache-airflow.dist
+
+  :x: 2 packages failed to build:
+
+- froide-govplan
+- froide-govplan.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.cron-descriptor
+- python312Packages.cron-descriptor.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.cron-descriptor
+- python313Packages.cron-descriptor.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
