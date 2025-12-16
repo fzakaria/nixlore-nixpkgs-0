@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jigmo: 20230816 -> 20250912
-Date: Tue, 16 Dec 2025 19:32:08 +0000
-Message-ID: <471008.merged.1765913528@nixpkgs.nixlore.dev>
-In-Reply-To: <471008@nixpkgs.nixlore.dev>
-References: <471008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataclass-wizard: 0.35.4 -> 0.36.0
+Date: Tue, 16 Dec 2025 19:33:49 +0000
+Message-ID: <470919.r3584652896@nixpkgs.nixlore.dev>
+In-Reply-To: <470919@nixpkgs.nixlore.dev>
+References: <470919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470919#pullrequestreview-3584652896
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c494092f5ec8b9ec31e7390f8b0a7ac8d6f398a8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
