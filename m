@@ -1,43 +1,17 @@
-From: "Dvd-Znf" <email@dvdznf.xyz>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] television: 0.13.12 -> 0.14.0
-Date: Tue, 16 Dec 2025 15:47:27 +0000
-Message-ID: <471388.patch.bffac418ffdd@nixpkgs.nixlore.dev>
-In-Reply-To: <471388@nixpkgs.nixlore.dev>
-References: <471388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linphone: fix sdk hash
+Date: Tue, 16 Dec 2025 15:47:36 +0000
+Message-ID: <471087.c3661214435@nixpkgs.nixlore.dev>
+In-Reply-To: <471087@nixpkgs.nixlore.dev>
+References: <471087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471388/commits/bffac418ffdd27375303a5eba396e0e4e9cc2880
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471087#issuecomment-3661214435
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Release notes: https://github.com/alexpasmantier/television/releases/tag/0.14.0
----
- pkgs/by-name/te/television/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+fwiw, I tried to build this like 20 times today and never had any luck (because of the error `Unable to checkout refs/tags/5.4.67`). I built it just now and it worked fine with this PR (i.e. the fix for the hash worked for me).
 
-diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-index 13c0ef10cebe..68d0801be970 100644
---- a/pkgs/by-name/te/television/package.nix
-+++ b/pkgs/by-name/te/television/package.nix
-@@ -19,16 +19,16 @@ let
-   television = rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "television";
- 
--    version = "0.13.12";
-+    version = "0.14.0";
- 
-     src = fetchFromGitHub {
-       owner = "alexpasmantier";
-       repo = "television";
-       tag = finalAttrs.version;
--      hash = "sha256-zAaTVKSE0OBcrpg/XKXC8aY3NXawe9RbC4i6pPJK1Nw=";
-+      hash = "sha256-3xzgLG4iHd4SvBgMu3MgpOPD0saVDaC8gXy+Y/wJ4q4=";
-     };
- 
--    cargoHash = "sha256-ZUaaVVGZzxVDPltZ4B5UHQFU7lyuzRzoQ/2upwS7njQ=";
-+    cargoHash = "sha256-3Ttar63EffTmU4pnwgZb/Zl9zIN9T9hAcV/uFUjypeQ=";
- 
-     strictDeps = true;
-     nativeBuildInputs = [
+So at least it seems to fix the problems in some cases. Should we still merge this then?
