@@ -1,32 +1,32 @@
 From: "Lord-Valen" <lord_valen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zita-resampler: update license
-Date: Tue, 16 Dec 2025 00:27:13 +0000
-Message-ID: <471202.patch.2c43555078ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zita-resampler: update homepage
+Date: Tue, 16 Dec 2025 00:27:14 +0000
+Message-ID: <471202.patch.baeb16a09067@nixpkgs.nixlore.dev>
 In-Reply-To: <471202@nixpkgs.nixlore.dev>
 References: <471202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471202/commits/2c43555078abd2473fe8a665fcacb51bfd9494ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471202/commits/baeb16a09067dcd4ce1beb6f6fb7ddefbc202448
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7f3e299b4391a1ccc095f387bdbaca27c727fba)
+(cherry picked from commit 8731bd1d365d5e76450de9b911f2c52bc9a8f08a)
 ---
  pkgs/by-name/zi/zita-resampler/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/zi/zita-resampler/package.nix b/pkgs/by-name/zi/zita-resampler/package.nix
-index 0779ee3f4428..1975fbcbc7fc 100644
+index 1975fbcbc7fc..8846955ab9fe 100644
 --- a/pkgs/by-name/zi/zita-resampler/package.nix
 +++ b/pkgs/by-name/zi/zita-resampler/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    meta = {
      description = "Resample library by Fons Adriaensen";
-     homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/index.html";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl3Only;
+-    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/index.html";
++    homepage = "https://kokkinizita.linuxaudio.org/linuxaudio/index.html";
+     license = lib.licenses.gpl3Only;
      maintainers = [ lib.maintainers.magnetophon ];
      platforms = lib.platforms.linux;
-   };
