@@ -1,17 +1,37 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldentests: init at 1.4.1
-Date: Tue, 16 Dec 2025 17:00:53 +0000
-Message-ID: <469410.r3584097370@nixpkgs.nixlore.dev>
-In-Reply-To: <469410@nixpkgs.nixlore.dev>
-References: <469410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
+Date: Tue, 16 Dec 2025 17:48:00 +0000
+Message-ID: <469082.c3661712707@nixpkgs.nixlore.dev>
+In-Reply-To: <469082@nixpkgs.nixlore.dev>
+References: <469082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469410#pullrequestreview-3584097370
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#issuecomment-3661712707
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
 
-Reviewed-by: koibtw <koibtw@users.noreply.github.com>
+okay im answering this questions 
+
+> Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+
+Yes my package for 0.0.3 and minimal patches are ready for general use
+
+> Does the project have a clear license statement? Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution. In case of doubt, ask upstream.
+
+My project license is GPL 3.0 Plus
+
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. 
+
+This question is unfortunately very vague, but yes, there will be people who use it, and there's also no specific metric.
+
+> Is the software actively maintained upstream? Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
+
+Yes, this software is actively maintained, and 66 PRs have been successfully merged.
+
+> Are you willing to maintain the package? You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle. 
+
+We, the Project Tick team, are absolutely ready to protect our package, our entire package.
