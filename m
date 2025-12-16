@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "rafa-dot-el" <rafa-dot-el@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-12-08 -> 1.21.1-unstable-2025-12-15
-Date: Tue, 16 Dec 2025 20:20:25 +0000
-Message-ID: <471431.merged.1765916425@nixpkgs.nixlore.dev>
-In-Reply-To: <471431@nixpkgs.nixlore.dev>
-References: <471431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zap: 2.16.1 -> 2.17.0
+Date: Tue, 16 Dec 2025 20:22:38 +0000
+Message-ID: <471095.r3584806036@nixpkgs.nixlore.dev>
+In-Reply-To: <471095@nixpkgs.nixlore.dev>
+References: <471095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471431
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471095#pullrequestreview-3584806036
+X-GitHub-Login: rafa-dot-el
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 650aac5a702767435521360f6eb0c67e5046297a.
+Approved.
+
+Reviewed-by: rafa-dot-el <rafa-dot-el@users.noreply.github.com>
