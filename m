@@ -1,28 +1,19 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.29.3 -> 1.29.4
-Date: Tue, 16 Dec 2025 06:31:40 +0000
-Message-ID: <469666.r3581525204@nixpkgs.nixlore.dev>
-In-Reply-To: <469666@nixpkgs.nixlore.dev>
-References: <469666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlegptracker: 1.4.2 -> 1.5.0
+Date: Tue, 16 Dec 2025 07:39:22 +0000
+Message-ID: <469958.r3581739675@nixpkgs.nixlore.dev>
+In-Reply-To: <469958@nixpkgs.nixlore.dev>
+References: <469958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469666#pullrequestreview-3581525204
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469958#pullrequestreview-3581739675
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works
 
-Command: `nixpkgs-review pr 469666`
-Commit: `be94a09dcbbcc83361a6746086f1c42752499ea8`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nginxMainline
-- nginxMainline.doc
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
