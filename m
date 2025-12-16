@@ -1,15 +1,267 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
-Date: Tue, 16 Dec 2025 17:31:56 +0000
-Message-ID: <471386.r3584140371@nixpkgs.nixlore.dev>
-In-Reply-To: <471386@nixpkgs.nixlore.dev>
-References: <471386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shine: 3.1.1 -> 3.1.1-unstable-2023-01-01
+Date: Tue, 16 Dec 2025 17:33:07 +0000
+Message-ID: <471362.c3661652317@nixpkgs.nixlore.dev>
+In-Reply-To: <471362@nixpkgs.nixlore.dev>
+References: <471362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386#pullrequestreview-3584140371
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471362#issuecomment-3661652317
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471362`
+Commit: `d45774a34c44dd9385f6e370e8cc49a62c524f0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 241 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
+- aider-chat-with-browser
+- aider-chat-with-browser.dist
+- aider-chat-with-help
+- aider-chat-with-help.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- aider-chat.dist
+- alpaca
+- animeko
+- audiobookshelf
+- escrotum
+- escrotum.dist
+- escrotum.man
+- ffcast
+- ffmpeg-full (ffmpeg_8-full)
+- ffmpeg-full.bin (ffmpeg_8-full.bin)
+- ffmpeg-full.data (ffmpeg_8-full.data)
+- ffmpeg-full.dev (ffmpeg_8-full.dev)
+- ffmpeg-full.doc (ffmpeg_8-full.doc)
+- ffmpeg-full.lib (ffmpeg_8-full.lib)
+- ffmpeg-full.man (ffmpeg_8-full.man)
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.doc
+- ffmpeg_4-full.lib
+- ffmpeg_4-full.man
+- ffmpeg_6-full
+- ffmpeg_6-full.bin
+- ffmpeg_6-full.data
+- ffmpeg_6-full.dev
+- ffmpeg_6-full.doc
+- ffmpeg_6-full.lib
+- ffmpeg_6-full.man
+- ffmpeg_7-full
+- ffmpeg_7-full.bin
+- ffmpeg_7-full.data
+- ffmpeg_7-full.dev
+- ffmpeg_7-full.doc
+- ffmpeg_7-full.lib
+- ffmpeg_7-full.man
+- ffsubsync
+- ffsubsync.dist
+- git-sim
+- git-sim.dist
+- gruut (python313Packages.gruut)
+- gruut.dist (python313Packages.gruut.dist)
+- handbrake
+- home-assistant-component-tests.tami4
+- imagination
+- immich
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- lacus
+- lacus.dist
+- liquidsoap
+- manim
+- manim-slides
+- manim-slides.dist
+- manim.dist
+- midivisualizer
+- mpvScripts.autosubsync-mpv
+- newelle
+- ocamlPackages.shine
+- open-webui
+- open-webui.dist
+- owncast
+- peek
+- printrun
+- printrun.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.clu
+- python312Packages.clu.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.encodec
+- python312Packages.encodec.dist
+- python312Packages.executorch
+- python312Packages.executorch.dist
+- python312Packages.gdsfactory
+- python312Packages.gdsfactory.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.gruut
+- python312Packages.gruut.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.manimgl
+- python312Packages.manimgl.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- python312Packages.pyglet
+- python312Packages.pyglet.dist
+- python312Packages.pypasser
+- python312Packages.pypasser.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.speechbrain
+- python312Packages.speechbrain.dist
+- python312Packages.tami4edgeapi
+- python312Packages.tami4edgeapi.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.torch-audiomentations
+- python312Packages.torch-audiomentations.dist
+- python312Packages.torch-pitch-shift
+- python312Packages.torch-pitch-shift.dist
+- python312Packages.torchaudio
+- python312Packages.torchaudio.dist
+- python312Packages.torchcrepe
+- python312Packages.torchcrepe.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python312Packages.vmas
+- python312Packages.vmas.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.aigpy
+- python313Packages.aigpy.dist
+- python313Packages.auditok
+- python313Packages.auditok.dist
+- python313Packages.clu
+- python313Packages.clu.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
+- python313Packages.encodec
+- python313Packages.encodec.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-client.dist
+- python313Packages.gradio-pdf
+- python313Packages.gradio-pdf.dist
+- python313Packages.gradio.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.manimgl
+- python313Packages.manimgl.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.moderngl-window
+- python313Packages.moderngl-window.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pydub
+- python313Packages.pydub.dist
+- python313Packages.pyglet
+- python313Packages.pyglet.dist
+- python313Packages.pypasser
+- python313Packages.pypasser.dist
+- python313Packages.pyrender
+- python313Packages.pyrender.dist
+- python313Packages.pytmx
+- python313Packages.pytmx.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.speechbrain
+- python313Packages.speechbrain.dist
+- python313Packages.tami4edgeapi
+- python313Packages.tami4edgeapi.dist
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-datasets.dist
+- python313Packages.torch-audiomentations
+- python313Packages.torch-audiomentations.dist
+- python313Packages.torch-pitch-shift
+- python313Packages.torch-pitch-shift.dist
+- python313Packages.torchaudio
+- python313Packages.torchaudio.dist
+- python313Packages.torchcrepe
+- python313Packages.torchcrepe.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- rembg
+- rembg.dist
+- restream
+- rofi-screenshot
+- shine
+- szurubooru.server
+- szurubooru.server.dist
+- tidal-dl
+- tidal-dl.dist
+- tone
+- tts
+- tts.dist
+- vokoscreen
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wlr-layout-ui
+- wlr-layout-ui.dist
