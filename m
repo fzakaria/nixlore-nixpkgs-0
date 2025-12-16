@@ -1,21 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: fix hash
-Date: Tue, 16 Dec 2025 13:02:08 +0000
-Message-ID: <471200.c3660422524@nixpkgs.nixlore.dev>
-In-Reply-To: <471200@nixpkgs.nixlore.dev>
-References: <471200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angrr: 0.1.5 -> 0.2.0
+Date: Tue, 16 Dec 2025 13:12:38 +0000
+Message-ID: <471312.rc2623237638@nixpkgs.nixlore.dev>
+In-Reply-To: <471312.patch.62ea5b9ae7d4@nixpkgs.nixlore.dev>
+References: <471312@nixpkgs.nixlore.dev> <471312.patch.62ea5b9ae7d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471200#issuecomment-3660422524
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471312#discussion_r2623237638
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've uploaded the 2 latest sources to `gepbird-nixpkgs-review-gha.cachix.org`.
+> diff --git a/nixos/modules/services/misc/angrr.nix b/nixos/modules/services/misc/angrr.nix
+> @@ -61,10 +267,28 @@ in
+>            Extra command-line arguments pass to angrr.
+>          '';
+>        };
+> +      config = lib.mkOption {
 
-Old source with hash `sha256-3vXJnLqQz60Sq1A8lLW0x6xAoN3DneFYVsaHAD0nzng=`: `/nix/store/ircrpm93rd2glbh74s94awfa6dp7mfph-source`.
+```suggestion
+      settings = lib.mkOption {
+```
 
-New source with hash `sha256-3vXJnLqQz60Sq1A8lLW0x6xAoN3DneFYVsaHAD0nzng=`: `/nix/store/ifkazb8fqh6wwsgsw9ja27rla77m7gwc-source`.
-
-From glancing at diffoscope, this looks like the tag was just moved with many source code changes including bumps to node packages. I've reached out about this upstream (see below).
+Per rfc42
