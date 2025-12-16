@@ -1,33 +1,20 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/console: replace `with` with `inherit` for clarity
-Date: Tue, 16 Dec 2025 19:11:13 +0000
-Message-ID: <471438.patch.6756ba9bcd0c@nixpkgs.nixlore.dev>
-In-Reply-To: <471438@nixpkgs.nixlore.dev>
-References: <471438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
+Date: Tue, 16 Dec 2025 19:11:18 +0000
+Message-ID: <471062.r3584542317@nixpkgs.nixlore.dev>
+In-Reply-To: <471062@nixpkgs.nixlore.dev>
+References: <471062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471438/commits/6756ba9bcd0c83a58f6fdc73a00faccdb9566d98
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#pullrequestreview-3584542317
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/console.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Aside from this PR, there are 2 others that attempt to bump `yosys`:
 
-diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-index 828a0499b617..d0672c792bf8 100644
---- a/nixos/modules/config/console.nix
-+++ b/nixos/modules/config/console.nix
-@@ -139,7 +139,9 @@ in
-   config = lib.mkMerge [
-     {
-       console.keyMap =
--        with config.services.xserver;
-+        let
-+          inherit (config.services.xserver) xkb;
-+        in
-         lib.mkIf cfg.useXkbConfig (
-           pkgs.runCommand "xkb-console-keymap" { preferLocalBuild = true; } ''
-             '${pkgs.buildPackages.ckbcomp}/bin/ckbcomp' \
+- https://github.com/NixOS/nixpkgs/pull/453562
+- https://github.com/NixOS/nixpkgs/pull/442072
+
+It would be great if the maintainers (@VShell @thoughtpolice @Luflosi) could have a look at either one of them so we don't end up duplicating effort.
