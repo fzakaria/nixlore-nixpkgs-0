@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxmenu-data: 0.1.6 -> 0.1.7
-Date: Tue, 16 Dec 2025 13:25:06 +0000
-Message-ID: <471344.patch.c3ac061787bc@nixpkgs.nixlore.dev>
-In-Reply-To: <471344@nixpkgs.nixlore.dev>
-References: <471344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
+Date: Tue, 16 Dec 2025 13:25:32 +0000
+Message-ID: <471340.c3660513926@nixpkgs.nixlore.dev>
+In-Reply-To: <471340@nixpkgs.nixlore.dev>
+References: <471340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471344/commits/c3ac061787bc4c40707e9c43991098f061767d46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340#issuecomment-3660513926
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxmenu-data/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm, nixfmt forcing a bit ugly format in one part here, but whatever.
 
-diff --git a/pkgs/by-name/lx/lxmenu-data/package.nix b/pkgs/by-name/lx/lxmenu-data/package.nix
-index a1679bd8a700..1a490cbab651 100644
---- a/pkgs/by-name/lx/lxmenu-data/package.nix
-+++ b/pkgs/by-name/lx/lxmenu-data/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lxmenu-data";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "lxde";
-     repo = "lxmenu-data";
-     tag = finalAttrs.version;
--    hash = "sha256-5QdQ+7nzj7wDrfdt4GT8VW4+sHgZdE7h3cReY2pmcak=";
-+    hash = "sha256-JwyJkZIJye8Mtx8yOcpxzOO1Gw0K5ZT00DGgXNqziJQ=";
-   };
- 
-   nativeBuildInputs = [
+I think this PR is a clear step forward.  After this we might consider e.g. about naming -manager vs. non-manager and/or making the non-manager derivation less prominent.  The reason is that with 6.x upstream expects everyone to use the `knot-resolver` + `kresctl` binaries from -manager, and the rest are considered internal implementation details really.
