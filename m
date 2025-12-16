@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitleaks: add gitleaks.toml configuration to package outputs
-Date: Tue, 16 Dec 2025 11:52:22 +0000
-Message-ID: <466763.merged.1765885942@nixpkgs.nixlore.dev>
-In-Reply-To: <466763@nixpkgs.nixlore.dev>
-References: <466763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mdbook: 0.4.52 -> 0.5.1
+Date: Tue, 16 Dec 2025 17:44:19 +0000
+Message-ID: <467009.r3584265059@nixpkgs.nixlore.dev>
+In-Reply-To: <467009@nixpkgs.nixlore.dev>
+References: <467009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466763
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467009#pullrequestreview-3584265059
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7329b92854dd3a05ef820ab055f74f6155fcf431.
+It's kind of messy, but I think this works. Doing a build.
