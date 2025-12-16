@@ -1,19 +1,40 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcan: init at 0.5.0
-Date: Tue, 16 Dec 2025 08:08:45 +0000
-Message-ID: <471049.c3659305057@nixpkgs.nixlore.dev>
-In-Reply-To: <471049@nixpkgs.nixlore.dev>
-References: <471049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widelands: add asio 1.36.0 compat patch
+Date: Tue, 16 Dec 2025 08:11:44 +0000
+Message-ID: <470832.c3659314325@nixpkgs.nixlore.dev>
+In-Reply-To: <470832@nixpkgs.nixlore.dev>
+References: <470832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471049#issuecomment-3659305057
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470832#issuecomment-3659314325
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe try adding `writableTmpDirAsHomeHook` to `nativeCheckInputs`. Otherwise, we will have to disable the sandbox.
+## `nixpkgs-review` result
 
-Thanks @GaetanLepage !
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I found the related issue https://github.com/NixOS/nixpkgs/issues/255262 for `pytest`,  and I have added `output` directory for pytest to `$HOME` and it seems to work.
+Command: `nixpkgs-review pr 470832`
+Commit: [`56663994e68bfd8af4db636703b5db08536fa35f`](https://github.com/NixOS/nixpkgs/commit/56663994e68bfd8af4db636703b5db08536fa35f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56663994e68bfd8af4db636703b5db08536fa35f..pull/470832/head))
+Merge: [`13ef0ad71307c23b4e9e8d14ca940af2cb9167bd`](https://github.com/NixOS/nixpkgs/commit/13ef0ad71307c23b4e9e8d14ca940af2cb9167bd)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20260666463
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
