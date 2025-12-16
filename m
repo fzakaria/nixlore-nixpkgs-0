@@ -1,27 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "xvzc" <xvzc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onlyoffice: Add NOTE to `securityNonceFile`
-Date: Tue, 16 Dec 2025 12:42:26 +0000
-Message-ID: <471335.rc2623135809@nixpkgs.nixlore.dev>
-In-Reply-To: <471335.patch.0f9e4925bd30@nixpkgs.nixlore.dev>
-References: <471335@nixpkgs.nixlore.dev> <471335.patch.0f9e4925bd30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoofdpi: 0.12.0 -> 1.2.0
+Date: Tue, 16 Dec 2025 12:50:23 +0000
+Message-ID: <471328.c3660377529@nixpkgs.nixlore.dev>
+In-Reply-To: <471328@nixpkgs.nixlore.dev>
+References: <471328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471335#discussion_r2623135809
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471328#issuecomment-3660377529
+X-GitHub-Login: xvzc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
-> @@ -34,6 +34,8 @@ in
->          This file must be readable both by nginx and by the onlyoffice
->          documentserver. Since nginx is added to the onlyoffice group,
->          you may want to make the file readable to the onlyoffice group.
-> +
-> +        NOTE: The secret must not contain `$` characters, as they will be interpreted as variables by nginx.
+> > `spoofdpi -v`
+>
+> with `ldflags` https://private-user-images.githubusercontent.com/117505144/527048625-55eae78e-9329-488c-beae-dac3be741a36.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjU4ODkyMTMsIm5iZiI6MTc2NTg4ODkxMywicGF0aCI6Ii8xMTc1MDUxNDQvNTI3MDQ4NjI1LTU1ZWFlNzhlLTkzMjktNDg4Yy1iZWFlLWRhYzNiZTc0MWEzNi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIxNlQxMjQxNTNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02NjBiZGUyMWIyZDA1ZDQ2NTJiNzQ0OWJlNjUxMjQ0NDRiMDI3NWY0MDVjNWFmY2JlOGRkZjQ3OTUxMDQzMGNkJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.p_GwJAfNnYIxuAHoux7JyPwheGK5rzesL6QyfsmK2b4
+>
+> without `ldflags` https://private-user-images.githubusercontent.com/117505144/527049185-9521a22a-ac92-4819-879c-652ceb2b7adf.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NjU4ODkyMTMsIm5iZiI6MTc2NTg4ODkxMywicGF0aCI6Ii8xMTc1MDUxNDQvNTI3MDQ5MTg1LTk1MjFhMjJhLWFjOTItNDgxOS04NzljLTY1MmNlYjJiN2FkZi5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjUxMjE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI1MTIxNlQxMjQxNTNaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT1jOWNiYjg0ODFkNThhNWY0MzFhNDRlMmFiNWVlOTkxN2RhOWYwZGMyNTIyZTJlNmZlNjQ0M2ZmMjQ4NzgyY2M2JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCJ9.TWUZcO59YLU4pG2gu1FMRNJBB9AtRGjE54tBjfDqNE8
 
-Thanks for taking the initiative to improve the documentation!
-
-https://stackoverflow.com/questions/57466554/how-do-i-escape-in-nginx-variables 🤯 
-
-Perhaps even clearer would be something like: "The file must be valid nginx configuration file format syntax. This means it is best to avoid `$` characters in your secret."
+The `unknown` string stands for the short commit hash, but it's fine to leave it as is since it's mainly for non-released manual builds. Thank you so much for your help!
