@@ -1,68 +1,413 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: fix missing python3Packages with those that live on pypi
-Date: Tue, 16 Dec 2025 12:26:57 +0000
-Message-ID: <471179.c3660280524@nixpkgs.nixlore.dev>
-In-Reply-To: <471179@nixpkgs.nixlore.dev>
-References: <471179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Tue, 16 Dec 2025 12:30:41 +0000
+Message-ID: <471156.c3660294395@nixpkgs.nixlore.dev>
+In-Reply-To: <471156@nixpkgs.nixlore.dev>
+References: <471156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179#issuecomment-3660280524
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471156#issuecomment-3660294395
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The insteon-panel should become a source build from git.
+## `nixpkgs-review` result
 
-WIP:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-```patch
-diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-index dae6d98f7650..1667b58da577 100644
---- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-+++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-@@ -1,8 +1,11 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  pythonOlder,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  nodejs,
-+  yarn-berry_4,
-   setuptools,
- }:
- 
-@@ -11,14 +14,25 @@ buildPythonPackage rec {
-   version = "0.5.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
-+  src = fetchFromGitHub {
-+    owner = "pyinsteon";
-+    repo = "insteon-panel";
-+    tag = version;
-+    hash = "sha256-Z2I8NOuMHd9YQwkc8OvGQZaN5oGEeYW1RUITIYJFRcs=";
-+    fetchSubmodules = true;
-+  };
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-NZwnx8tlXnsVCk4nvNjOg3cjSr2CnjqWcZG7xFTC2wA=";
-+  yarnOfflineCache = yarn-berry_4.fetchYarnBerryDeps {
-+    inherit src;
-+    hash = "sha256-eA1pmJPKNEOFGNUUtOIrEo9J531uTSwoTP/T/OfL0fo=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  nativeBuildInputs = [
-+    nodejs
-+    yarn-berry_4.yarnBerryConfigHook
-+  ];
-+
-+  build-system = [ setuptools ];
- 
-   # upstream has no tests
-   doCheck = false;
+Command: `nixpkgs-review pr 471156`
+Commit: [`49a2635eaaee69b2c89301be953a6f63e2ddeb86`](https://github.com/NixOS/nixpkgs/commit/49a2635eaaee69b2c89301be953a6f63e2ddeb86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49a2635eaaee69b2c89301be953a6f63e2ddeb86..pull/471156/head))
+Merge: [`4751788f398edb0dd3be56fa961f7059f43e2fd8`](https://github.com/NixOS/nixpkgs/commit/4751788f398edb0dd3be56fa961f7059f43e2fd8)
+
+Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/20267731030
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 182 packages built:
+
+- gnomeExtensions.activate_gnome
+- gnomeExtensions.activity-app-launcher
+- gnomeExtensions.adaptive-brightness
+- gnomeExtensions.add-custom-text-to-workspace-indicators
+- gnomeExtensions.add-username-to-top-panel
+- gnomeExtensions.all-in-one-clipboard
+- gnomeExtensions.always-show-workspace-thumbnails
+- gnomeExtensions.app-grid-page-rearrange
+- gnomeExtensions.app-grid-tuner
+- gnomeExtensions.appearance-keeper
+- gnomeExtensions.application-tabs
+- gnomeExtensions.asus-zenbook-duo-integration
+- gnomeExtensions.audio-switch-shortcuts
+- gnomeExtensions.auto-power-profile
+- gnomeExtensions.auto-synth-shell-colors
+- gnomeExtensions.autohide-battery-percentage
+- gnomeExtensions.automatic-theme-switcher
+- gnomeExtensions.aviationweather
+- gnomeExtensions.bastion
+- gnomeExtensions.battery-health-charging
+- gnomeExtensions.battery-icon
+- gnomeExtensions.battery-time
+- gnomeExtensions.battery-time-with-percentage
+- gnomeExtensions.bluetooth-battery
+- gnomeExtensions.bluetooth-battery-meter
+- gnomeExtensions.boatman-winboat-monitor
+- gnomeExtensions.brightness-control
+- gnomeExtensions.brightness-control-using-ddcutil
+- gnomeExtensions.browser-switcher
+- gnomeExtensions.caffeine
+- gnomeExtensions.classic-app-switcher
+- gnomeExtensions.clean-uptime
+- gnomeExtensions.clipflow-pro
+- gnomeExtensions.containers
+- gnomeExtensions.copyous
+- gnomeExtensions.cronomix
+- gnomeExtensions.crypto-price-tracker
+- gnomeExtensions.dash2dock-lite
+- gnomeExtensions.debian-linux-updates-indicator
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.dfx-currency-converter
+- gnomeExtensions.disable-lock-screen-media-controls
+- gnomeExtensions.disconnect-wifi
+- gnomeExtensions.dnd-on-time
+- gnomeExtensions.dock-express
+- gnomeExtensions.dockng
+- gnomeExtensions.dragntile
+- gnomeExtensions.draw-on-gnome
+- gnomeExtensions.dual-shock-4-battery-percentage
+- gnomeExtensions.essential-tweaks
+- gnomeExtensions.eur-usd
+- gnomeExtensions.eye-on-cursor
+- gnomeExtensions.eye-protector
+- gnomeExtensions.firefox-pip-always-on-top
+- gnomeExtensions.fixed-ime-list
+- gnomeExtensions.fly-pie
+- gnomeExtensions.focus-buddy
+- gnomeExtensions.focus-control
+- gnomeExtensions.focus-latest-window
+- gnomeExtensions.focus-lock
+- gnomeExtensions.force-quit
+- gnomeExtensions.foresight
+- gnomeExtensions.freon
+- gnomeExtensions.fuzzy-app-search
+- gnomeExtensions.gdeej
+- gnomeExtensions.generic-monitor
+- gnomeExtensions.gmeet
+- gnomeExtensions.gnome-cgm-panel
+- gnomeExtensions.gnoming-profiles
+- gnomeExtensions.gotify-notifications
+- gnomeExtensions.gp-gnome
+- gnomeExtensions.gspotify
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- gnomeExtensions.headsetcontrol
+- gnomeExtensions.highlight-focus
+- gnomeExtensions.hijri-date
+- gnomeExtensions.hijri-date-extension
+- gnomeExtensions.hotspot-toggle
+- gnomeExtensions.immich-wallpaper
+- gnomeExtensions.kando-integration
+- gnomeExtensions.keyboard-modifiers-status
+- gnomeExtensions.keyboard-reset
+- gnomeExtensions.kiwi-is-not-apple
+- gnomeExtensions.kiwi-menu
+- gnomeExtensions.kmonad-toggle
+- gnomeExtensions.libreview-glucose-monitor
+- gnomeExtensions.linakidasen-desk-controller
+- gnomeExtensions.lock-guard
+- gnomeExtensions.logo-activities
+- gnomeExtensions.logo-widget
+- gnomeExtensions.looking-glass-button
+- gnomeExtensions.maximize-window-into-new-workspace
+- gnomeExtensions.maximized-by-default-actually-reborn
+- gnomeExtensions.media-controls
+- gnomeExtensions.messaging-menu
+- gnomeExtensions.minimized-windows-buttons
+- gnomeExtensions.monkeybar
+- gnomeExtensions.mosaic
+- gnomeExtensions.mouse-follows-focus-2
+- gnomeExtensions.multi-monitor-bar
+- gnomeExtensions.multicore-system-monitor
+- gnomeExtensions.net-speed
+- gnomeExtensions.network-share-automount
+- gnomeExtensions.night-light-toggle
+- gnomeExtensions.notification-banner-reloaded
+- gnomeExtensions.notifications-alert-on-user-menu
+- gnomeExtensions.numeric-clock
+- gnomeExtensions.one-thing
+- gnomeExtensions.overview-on-empty-workspace
+- gnomeExtensions.panel-color
+- gnomeExtensions.panel-image
+- gnomeExtensions.panel-pill
+- gnomeExtensions.paste-presets
+- gnomeExtensions.peek-top-bar-on-fullscreen
+- gnomeExtensions.perfect-fit
+- gnomeExtensions.persian-calendar
+- gnomeExtensions.phases-of-moon
+- gnomeExtensions.ping
+- gnomeExtensions.ping-bot
+- gnomeExtensions.pip-alwaysontop-for-firefox
+- gnomeExtensions.power-off-options
+- gnomeExtensions.power-profile-indicator-2
+- gnomeExtensions.prayer-times
+- gnomeExtensions.preserve-battery-health
+- gnomeExtensions.privacy-indicators-accent-color
+- gnomeExtensions.quarter-windows
+- gnomeExtensions.quick-lofi
+- gnomeExtensions.quicksettings-focus-on-hover
+- gnomeExtensions.quran-player
+- gnomeExtensions.remmina-search-provider
+- gnomeExtensions.resolution-and-refresh-rate-in-quick-settings
+- gnomeExtensions.restore-geometry
+- gnomeExtensions.screen-rotate
+- gnomeExtensions.screen-word-translate
+- gnomeExtensions.screencast-extra-feature
+- gnomeExtensions.screentospace
+- gnomeExtensions.search-light
+- gnomeExtensions.sermon
+- gnomeExtensions.server-status-indicator
+- gnomeExtensions.settingscenter
+- gnomeExtensions.shortcuts
+- gnomeExtensions.shortcuts-popup
+- gnomeExtensions.show-desktop-button
+- gnomeExtensions.show-hostname-and-ip
+- gnomeExtensions.simple-net-speed
+- gnomeExtensions.simpleweather
+- gnomeExtensions.smart-auto-move
+- gnomeExtensions.smart-auto-move-ng
+- gnomeExtensions.smart-tiling
+- gnomeExtensions.soundbar
+- gnomeExtensions.start-overlay-in-application-view
+- gnomeExtensions.stopwatch-arvind
+- gnomeExtensions.strings
+- gnomeExtensions.switch-internalheadphone-audio
+- gnomeExtensions.system-monitor-3
+- gnomeExtensions.system-monitor-tray-indicator
+- gnomeExtensions.tasks-in-panel
+- gnomeExtensions.thinkpad-red-led
+- gnomeExtensions.tinted-shell
+- gnomeExtensions.top-panel-logo
+- gnomeExtensions.touchup
+- gnomeExtensions.transmission-daemon-indicator-ng
+- gnomeExtensions.upower-battery
+- gnomeExtensions.uptime-kuma-indicator
+- gnomeExtensions.useless-gaps
+- gnomeExtensions.user-avatar-in-quick-settings
+- gnomeExtensions.uxplay-control
+- gnomeExtensions.veil
+- gnomeExtensions.vertical-workspaces
+- gnomeExtensions.vibe-panel
+- gnomeExtensions.vibe-to-do
+- gnomeExtensions.volume-percent-display
+- gnomeExtensions.vpn-indicator
+- gnomeExtensions.vscode-search-provider
+- gnomeExtensions.wallpaper-slideshow
+- gnomeExtensions.wellbeing-widget
+- gnomeExtensions.what-watch
+- gnomeExtensions.wifi-qrcode
+- gnomeExtensions.wiggly
+- gnomeExtensions.window-tricks
+- gnomeExtensions.xremap
+- gnomeExtensions.yet-another-radio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 182 packages built:
+
+- gnomeExtensions.activate_gnome
+- gnomeExtensions.activity-app-launcher
+- gnomeExtensions.adaptive-brightness
+- gnomeExtensions.add-custom-text-to-workspace-indicators
+- gnomeExtensions.add-username-to-top-panel
+- gnomeExtensions.all-in-one-clipboard
+- gnomeExtensions.always-show-workspace-thumbnails
+- gnomeExtensions.app-grid-page-rearrange
+- gnomeExtensions.app-grid-tuner
+- gnomeExtensions.appearance-keeper
+- gnomeExtensions.application-tabs
+- gnomeExtensions.asus-zenbook-duo-integration
+- gnomeExtensions.audio-switch-shortcuts
+- gnomeExtensions.auto-power-profile
+- gnomeExtensions.auto-synth-shell-colors
+- gnomeExtensions.autohide-battery-percentage
+- gnomeExtensions.automatic-theme-switcher
+- gnomeExtensions.aviationweather
+- gnomeExtensions.bastion
+- gnomeExtensions.battery-health-charging
+- gnomeExtensions.battery-icon
+- gnomeExtensions.battery-time
+- gnomeExtensions.battery-time-with-percentage
+- gnomeExtensions.bluetooth-battery
+- gnomeExtensions.bluetooth-battery-meter
+- gnomeExtensions.boatman-winboat-monitor
+- gnomeExtensions.brightness-control
+- gnomeExtensions.brightness-control-using-ddcutil
+- gnomeExtensions.browser-switcher
+- gnomeExtensions.caffeine
+- gnomeExtensions.classic-app-switcher
+- gnomeExtensions.clean-uptime
+- gnomeExtensions.clipflow-pro
+- gnomeExtensions.containers
+- gnomeExtensions.copyous
+- gnomeExtensions.cronomix
+- gnomeExtensions.crypto-price-tracker
+- gnomeExtensions.dash2dock-lite
+- gnomeExtensions.debian-linux-updates-indicator
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.dfx-currency-converter
+- gnomeExtensions.disable-lock-screen-media-controls
+- gnomeExtensions.disconnect-wifi
+- gnomeExtensions.dnd-on-time
+- gnomeExtensions.dock-express
+- gnomeExtensions.dockng
+- gnomeExtensions.dragntile
+- gnomeExtensions.draw-on-gnome
+- gnomeExtensions.dual-shock-4-battery-percentage
+- gnomeExtensions.essential-tweaks
+- gnomeExtensions.eur-usd
+- gnomeExtensions.eye-on-cursor
+- gnomeExtensions.eye-protector
+- gnomeExtensions.firefox-pip-always-on-top
+- gnomeExtensions.fixed-ime-list
+- gnomeExtensions.fly-pie
+- gnomeExtensions.focus-buddy
+- gnomeExtensions.focus-control
+- gnomeExtensions.focus-latest-window
+- gnomeExtensions.focus-lock
+- gnomeExtensions.force-quit
+- gnomeExtensions.foresight
+- gnomeExtensions.freon
+- gnomeExtensions.fuzzy-app-search
+- gnomeExtensions.gdeej
+- gnomeExtensions.generic-monitor
+- gnomeExtensions.gmeet
+- gnomeExtensions.gnome-cgm-panel
+- gnomeExtensions.gnoming-profiles
+- gnomeExtensions.gotify-notifications
+- gnomeExtensions.gp-gnome
+- gnomeExtensions.gspotify
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- gnomeExtensions.headsetcontrol
+- gnomeExtensions.highlight-focus
+- gnomeExtensions.hijri-date
+- gnomeExtensions.hijri-date-extension
+- gnomeExtensions.hotspot-toggle
+- gnomeExtensions.immich-wallpaper
+- gnomeExtensions.kando-integration
+- gnomeExtensions.keyboard-modifiers-status
+- gnomeExtensions.keyboard-reset
+- gnomeExtensions.kiwi-is-not-apple
+- gnomeExtensions.kiwi-menu
+- gnomeExtensions.kmonad-toggle
+- gnomeExtensions.libreview-glucose-monitor
+- gnomeExtensions.linakidasen-desk-controller
+- gnomeExtensions.lock-guard
+- gnomeExtensions.logo-activities
+- gnomeExtensions.logo-widget
+- gnomeExtensions.looking-glass-button
+- gnomeExtensions.maximize-window-into-new-workspace
+- gnomeExtensions.maximized-by-default-actually-reborn
+- gnomeExtensions.media-controls
+- gnomeExtensions.messaging-menu
+- gnomeExtensions.minimized-windows-buttons
+- gnomeExtensions.monkeybar
+- gnomeExtensions.mosaic
+- gnomeExtensions.mouse-follows-focus-2
+- gnomeExtensions.multi-monitor-bar
+- gnomeExtensions.multicore-system-monitor
+- gnomeExtensions.net-speed
+- gnomeExtensions.network-share-automount
+- gnomeExtensions.night-light-toggle
+- gnomeExtensions.notification-banner-reloaded
+- gnomeExtensions.notifications-alert-on-user-menu
+- gnomeExtensions.numeric-clock
+- gnomeExtensions.one-thing
+- gnomeExtensions.overview-on-empty-workspace
+- gnomeExtensions.panel-color
+- gnomeExtensions.panel-image
+- gnomeExtensions.panel-pill
+- gnomeExtensions.paste-presets
+- gnomeExtensions.peek-top-bar-on-fullscreen
+- gnomeExtensions.perfect-fit
+- gnomeExtensions.persian-calendar
+- gnomeExtensions.phases-of-moon
+- gnomeExtensions.ping
+- gnomeExtensions.ping-bot
+- gnomeExtensions.pip-alwaysontop-for-firefox
+- gnomeExtensions.power-off-options
+- gnomeExtensions.power-profile-indicator-2
+- gnomeExtensions.prayer-times
+- gnomeExtensions.preserve-battery-health
+- gnomeExtensions.privacy-indicators-accent-color
+- gnomeExtensions.quarter-windows
+- gnomeExtensions.quick-lofi
+- gnomeExtensions.quicksettings-focus-on-hover
+- gnomeExtensions.quran-player
+- gnomeExtensions.remmina-search-provider
+- gnomeExtensions.resolution-and-refresh-rate-in-quick-settings
+- gnomeExtensions.restore-geometry
+- gnomeExtensions.screen-rotate
+- gnomeExtensions.screen-word-translate
+- gnomeExtensions.screencast-extra-feature
+- gnomeExtensions.screentospace
+- gnomeExtensions.search-light
+- gnomeExtensions.sermon
+- gnomeExtensions.server-status-indicator
+- gnomeExtensions.settingscenter
+- gnomeExtensions.shortcuts
+- gnomeExtensions.shortcuts-popup
+- gnomeExtensions.show-desktop-button
+- gnomeExtensions.show-hostname-and-ip
+- gnomeExtensions.simple-net-speed
+- gnomeExtensions.simpleweather
+- gnomeExtensions.smart-auto-move
+- gnomeExtensions.smart-auto-move-ng
+- gnomeExtensions.smart-tiling
+- gnomeExtensions.soundbar
+- gnomeExtensions.start-overlay-in-application-view
+- gnomeExtensions.stopwatch-arvind
+- gnomeExtensions.strings
+- gnomeExtensions.switch-internalheadphone-audio
+- gnomeExtensions.system-monitor-3
+- gnomeExtensions.system-monitor-tray-indicator
+- gnomeExtensions.tasks-in-panel
+- gnomeExtensions.thinkpad-red-led
+- gnomeExtensions.tinted-shell
+- gnomeExtensions.top-panel-logo
+- gnomeExtensions.touchup
+- gnomeExtensions.transmission-daemon-indicator-ng
+- gnomeExtensions.upower-battery
+- gnomeExtensions.uptime-kuma-indicator
+- gnomeExtensions.useless-gaps
+- gnomeExtensions.user-avatar-in-quick-settings
+- gnomeExtensions.uxplay-control
+- gnomeExtensions.veil
+- gnomeExtensions.vertical-workspaces
+- gnomeExtensions.vibe-panel
+- gnomeExtensions.vibe-to-do
+- gnomeExtensions.volume-percent-display
+- gnomeExtensions.vpn-indicator
+- gnomeExtensions.vscode-search-provider
+- gnomeExtensions.wallpaper-slideshow
+- gnomeExtensions.wellbeing-widget
+- gnomeExtensions.what-watch
+- gnomeExtensions.wifi-qrcode
+- gnomeExtensions.wiggly
+- gnomeExtensions.window-tricks
+- gnomeExtensions.xremap
+- gnomeExtensions.yet-another-radio
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gnomeExtensions.caffeine
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gnomeExtensions.caffeine
