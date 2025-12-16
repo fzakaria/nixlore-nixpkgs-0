@@ -1,20 +1,24 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.131.0 -> 1.132.0
-Date: Tue, 16 Dec 2025 01:06:33 +0000
-Message-ID: <471059.c3658252752@nixpkgs.nixlore.dev>
-In-Reply-To: <471059@nixpkgs.nixlore.dev>
-References: <471059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] victoriametrics: fix vendor/modules.txt patching
+Date: Tue, 16 Dec 2025 01:07:53 +0000
+Message-ID: <471214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471059#issuecomment-3658252752
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we need to do anything here after #471129 got merged?
+Bot-based backport to `release-25.11`, triggered by a label in #471129.
 
-Nah, we did not even need that, the highest go requirement from vendor/modules in VictoriaMetrics is 1.25.2 right now, which we pass even without patching.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I noticed the error about patching on the victorialogs package and wanted also to provide a fix here (as i also broke it).
-Initially i wanted to include that into the next bump, tho transcaffeine was faster here. :slightly_smiling_face:
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471214
+base-commit: ac98fd2f3c4931b54ce892f5b61c0023b83250c5
