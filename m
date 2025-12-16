@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Tue, 16 Dec 2025 18:51:00 +0000
-Message-ID: <471432.patch.2b86a0eb0e54@nixpkgs.nixlore.dev>
-In-Reply-To: <471432@nixpkgs.nixlore.dev>
-References: <471432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: add dependency to fix clipboard saving on wayland
+Date: Tue, 16 Dec 2025 18:52:33 +0000
+Message-ID: <471405.c3661937419@nixpkgs.nixlore.dev>
+In-Reply-To: <471405@nixpkgs.nixlore.dev>
+References: <471405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471432/commits/2b86a0eb0e5456feddcf16443c3911ad411ad73a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471405#issuecomment-3661937419
+X-GitHub-Login: Keksgesicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datalad-gooey/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
-index aa3fbd19957e..091f82ba47df 100644
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
-+++ b/pkgs/development/python-modules/datalad-gooey/default.nix
-@@ -17,7 +17,7 @@
- buildPythonPackage {
-   pname = "datalad-gooey";
-   # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Now I am a little bit confused. This morning I tried again updating to the latest nixpkgs version (Plasma version) and the issue happened again. But now after removing this change it still works. Thus, this might not be necessary and only a reboot was required, but I did this the last few times I tried updating to the latest nixpkgs (Plasma version) and it did not help. I test this on another system and maybe close this PR.
