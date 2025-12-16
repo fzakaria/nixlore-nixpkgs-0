@@ -1,41 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-matter-server: 8.1.1 -> 8.1.2
-Date: Tue, 16 Dec 2025 10:13:50 +0000
-Message-ID: <471313.patch.7845da52672f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-matter-server: take PAA certs from home-assistant-chip-wheels
+Date: Tue, 16 Dec 2025 10:13:51 +0000
+Message-ID: <471313.patch.edfb9ab51b3f@nixpkgs.nixlore.dev>
 In-Reply-To: <471313@nixpkgs.nixlore.dev>
 References: <471313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471313/commits/7845da52672f22daef21f050b31d7cf3fe38a645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471313/commits/edfb9ab51b3f81b6f042f73b0f91a1d6390945cb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-matter-server/compare/8.1.1...8.1.2
-
-Changelog: https://github.com/home-assistant-libs/python-matter-server/releases/tag/8.1.2
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-matter-server/default.nix              | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 811cebe76442..25b8939309bf 100644
+index 25b8939309bf..e7115136791b 100644
 --- a/pkgs/development/python-modules/python-matter-server/default.nix
 +++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -36,13 +36,13 @@
- }:
+@@ -7,6 +7,7 @@
+   replaceVars,
+   buildNpmPackage,
+   python,
++  home-assistant-chip-wheels,
  
- let
--  version = "8.1.1";
-+  version = "8.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
-     tag = version;
--    hash = "sha256-vTJGe6OGFM+q9+iovsQMPwkrHNg2l4pw9BFEtSA/vmA=";
-+    hash = "sha256-vnI57h/aesnaDYorq1PzcMCLmV0z0ZBJvMg4Nzh1Dtc=";
+   # build
+   setuptools,
+@@ -45,22 +46,18 @@ let
+     hash = "sha256-vnI57h/aesnaDYorq1PzcMCLmV0z0ZBJvMg4Nzh1Dtc=";
    };
  
-   paaCerts = stdenvNoCC.mkDerivation rec {
+-  paaCerts = stdenvNoCC.mkDerivation rec {
++  paaCerts = stdenvNoCC.mkDerivation {
+     pname = "matter-server-paa-certificates";
+-    version = "1.4.0.0";
++    inherit (home-assistant-chip-wheels) version src;
+ 
+-    src = fetchFromGitHub {
+-      owner = "project-chip";
+-      repo = "connectedhomeip";
+-      rev = "refs/tags/v${version}";
+-      hash = "sha256-uJyStkwynPCm1B2ZdnDC6IAGlh+BKGfJW7tU4tULHFo=";
+-    };
++    dontConfigure = true;
++    dontBuild = true;
+ 
+     installPhase = ''
+       runHook preInstall
+ 
+       mkdir -p $out
+-      cp $src/credentials/development/paa-root-certs/* $out/
++      cp connectedhomeip/credentials/development/paa-root-certs/* $out/
+ 
+       runHook postInstall
+     '';
