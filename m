@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.11] pam_pgsql: fix build; unstable-2020-05-05 -> 0-unstable-2025-01-24
-Date: Tue, 16 Dec 2025 23:54:10 +0000
-Message-ID: <471493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pam_pgsql: fix build
+Date: Tue, 16 Dec 2025 23:54:11 +0000
+Message-ID: <471493.patch.e8e09a177ee3@nixpkgs.nixlore.dev>
+In-Reply-To: <471493@nixpkgs.nixlore.dev>
+References: <471493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471493/commits/e8e09a177ee3db2d2677c8b45dabf977d2620f1e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #468735.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 980b435b9299d99268c17f31b0ff469832ea2af5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471493
-base-commit: 683f74d912a86e3584b311648cb40976a37d70b7
+ pkgs/by-name/pa/pam_pgsql/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pa/pam_pgsql/package.nix b/pkgs/by-name/pa/pam_pgsql/package.nix
+index 1d66101a7891..56d1a2a8d432 100644
+--- a/pkgs/by-name/pa/pam_pgsql/package.nix
++++ b/pkgs/by-name/pa/pam_pgsql/package.nix
+@@ -24,7 +24,9 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
++    libpq.pg_config
+   ];
++
+   buildInputs = [
+     libgcrypt
+     pam
+@@ -33,7 +35,7 @@ stdenv.mkDerivation {
+   ];
+ 
+   meta = {
+-    description = "Support to authenticate against PostgreSQL for PAM-enabled appliations";
++    description = "Support to authenticate against PostgreSQL for PAM-enabled applications";
+     homepage = "https://github.com/pam-pgsql/pam-pgsql";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
