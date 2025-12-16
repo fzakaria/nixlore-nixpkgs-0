@@ -1,19 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 25.08.16 -> 25.10.31
-Date: Tue, 16 Dec 2025 10:27:07 +0000
-Message-ID: <462503.r3582381932@nixpkgs.nixlore.dev>
-In-Reply-To: <462503@nixpkgs.nixlore.dev>
-References: <462503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notesnook: 3.2.4 -> 3.3.5
+Date: Tue, 16 Dec 2025 10:33:59 +0000
+Message-ID: <462250.c3659859693@nixpkgs.nixlore.dev>
+In-Reply-To: <462250@nixpkgs.nixlore.dev>
+References: <462250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462503#pullrequestreview-3582381932
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462250#issuecomment-3659859693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6173
