@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k0sctl: 0.27.1 -> 0.28.0
-Date: Tue, 16 Dec 2025 20:05:13 +0000
-Message-ID: <471366.r3584756051@nixpkgs.nixlore.dev>
-In-Reply-To: <471366@nixpkgs.nixlore.dev>
-References: <471366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.london-tube-status: 0.6.1 -> 0.7
+Date: Tue, 16 Dec 2025 20:05:29 +0000
+Message-ID: <471181.merged.1765915529@nixpkgs.nixlore.dev>
+In-Reply-To: <471181@nixpkgs.nixlore.dev>
+References: <471181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471366#pullrequestreview-3584756051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471181
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b1caa76c43de3082660710ad61e5aff71d7aeeeb.
