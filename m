@@ -1,47 +1,17 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2proxy: Move the library files to the lib output
-Date: Tue, 16 Dec 2025 17:25:18 +0000
-Message-ID: <471358.rc2624135086@nixpkgs.nixlore.dev>
-In-Reply-To: <471358.patch.0363e8627973@nixpkgs.nixlore.dev>
-References: <471358@nixpkgs.nixlore.dev> <471358.patch.0363e8627973@nixpkgs.nixlore.dev>
+Subject: Re: xdg-desktop-portal-wlr: Depends on one of [wmenu, wofi, rofi, bemenu]
+Date: Tue, 16 Dec 2025 17:27:57 +0000
+Message-ID: <471244.c3661633724@nixpkgs.nixlore.dev>
+In-Reply-To: <471244@nixpkgs.nixlore.dev>
+References: <471244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358#discussion_r2624135086
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471244#issuecomment-3661633724
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
-> @@ -18,6 +20,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    runHook preInstall
-> +
-> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/tun2proxy-bin $out/bin/tun2proxy-bin
-> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/udpgw-server $out/bin/updgw-server
-> +
-> +    install -D target/tun2proxy.h $lib/include/tun2proxy.h
-> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/libtun2proxy.so $lib/lib/libtun2proxy.so
-> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/libtun2proxy.a $lib/lib/libtun2proxy.a
+I don't think we can classify this as a bug. It's not practical for us to ship a default file chooser application within the derivation because people don't necessarily want to use that one, and it'd be more impractical to remove it than it would be to add one with the current package.
 
-So this shouldn't interfere with cc wrapper anymore, right?
-
-
-It put the library files in the lib output and the header is in out:
-```
-[nix-shell:~/projects/nixpkgs]$ tree result result-lib/
-result
-├── bin
-│   ├── tun2proxy-bin
-│   └── updgw-server
-├── include
-│   └── tun2proxy.h
-└── nix-support
-    └── propagated-build-inputs
-result-lib/
-└── lib
-    ├── libtun2proxy.a
-    └── libtun2proxy.so
-
-6 directories, 6 files
-```
+We could perhaps handle this by introducing a NixOS module that lets the user select a particular app, then automatically wrapping the portal derivation.
