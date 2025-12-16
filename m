@@ -1,38 +1,21 @@
-From: "Jan Braun" <git@keksgesicht.de>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copyq: add dependency to fix clipboard saving on wayland
-Date: Tue, 16 Dec 2025 16:50:20 +0000
-Message-ID: <471405.patch.a8956371cb07@nixpkgs.nixlore.dev>
-In-Reply-To: <471405@nixpkgs.nixlore.dev>
-References: <471405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tun2proxy: Move the library files to the lib output
+Date: Tue, 16 Dec 2025 16:54:11 +0000
+Message-ID: <471358.c3661498630@nixpkgs.nixlore.dev>
+In-Reply-To: <471358@nixpkgs.nixlore.dev>
+References: <471358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471405/commits/a8956371cb07fe60d0489bef0566e11c41594879
-X-GitHub-Login: Keksgesicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358#issuecomment-3661498630
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/copyq/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> Yes, that's right, but putting the libraries in the dev output won't affect the cc wrapper picking them up?
 
-diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
-index d0f69520f4cc..0cd34a41b4e8 100644
---- a/pkgs/applications/misc/copyq/default.nix
-+++ b/pkgs/applications/misc/copyq/default.nix
-@@ -13,6 +13,7 @@
-   libXtst,
-   qtwayland,
-   wayland,
-+  wayland-scanner,
-   pkg-config,
-   wrapQtAppsHook,
-   kdePackages,
-@@ -46,6 +47,7 @@ stdenv.mkDerivation rec {
-     libXtst
-     qtwayland
-     wayland
-+    wayland-scanner
-     kdePackages.kconfig
-     kdePackages.kstatusnotifieritem
-     kdePackages.knotifications
+I have no clue. This is the first time I'm creating a package with multiple outputs.
+
+To make sure that I understand the problem correctly,
+Do you mean that if we move the libraries into the `dev` output and another package depends on `tun2proxy`, they won't be able to use it? 
+Would it still be a problem if they use `tun2proxy.dev`?
