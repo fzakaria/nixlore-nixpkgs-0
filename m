@@ -1,27 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pywal16: fix missing dependency; allow build with backends
-Date: Tue, 16 Dec 2025 07:18:54 +0000
-Message-ID: <470945.rc2622093127@nixpkgs.nixlore.dev>
-In-Reply-To: <470945.patch.512a6f652c98@nixpkgs.nixlore.dev>
-References: <470945@nixpkgs.nixlore.dev> <470945.patch.512a6f652c98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.7-unstable-2025-12-08 -> 11.7-unstable-2025-12-12
+Date: Tue, 16 Dec 2025 07:22:35 +0000
+Message-ID: <470938.merged.1765869755@nixpkgs.nixlore.dev>
+In-Reply-To: <470938@nixpkgs.nixlore.dev>
+References: <470938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470945#discussion_r2622093127
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fast-colorthief/default.nix b/pkgs/development/python-modules/fast-colorthief/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    pillow
-> +    numpy
-> +  ];
-> +
-> +  preBuild = ''
-> +    make -j $NIX_BUILD_CORES
-> +    cd ..
-> +  '';
-
-This part merits some explanation.
+Merged into master as 519604131ca0d761da68f917a1cd4d33763bcd41.
