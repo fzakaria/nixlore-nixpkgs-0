@@ -1,17 +1,27 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 1.4.5 -> 2.0.6
-Date: Tue, 16 Dec 2025 15:47:54 +0000
-Message-ID: <471385.r3583786110@nixpkgs.nixlore.dev>
-In-Reply-To: <471385@nixpkgs.nixlore.dev>
-References: <471385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ron-lsp: init at 0.1.1
+Date: Tue, 16 Dec 2025 15:48:32 +0000
+Message-ID: <471146.rc2623828905@nixpkgs.nixlore.dev>
+In-Reply-To: <471146.rc2623302063@nixpkgs.nixlore.dev>
+References: <471146@nixpkgs.nixlore.dev> <471146.rc2623302063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471385#pullrequestreview-3583786110
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471146#discussion_r2623828905
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ro/ron-lsp/package.nix b/pkgs/by-name/ro/ron-lsp/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  cargoHash = "sha256-eEoxgnfc9s59b0SNozEIj/1wHv+OWDmd4bniBbGsgSQ=";
+> +
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A RON, Rust Object Notation, Language Server";
 
-Please check why the tests that are in upstream aren't run instead of just dropping the hook.
+Dropped that lonely A
