@@ -1,18 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modemmanager: can't find mobile modem - dumps core
-Date: Tue, 16 Dec 2025 02:02:25 +0000
-Message-ID: <469173.c3658378494@nixpkgs.nixlore.dev>
-In-Reply-To: <469173@nixpkgs.nixlore.dev>
-References: <469173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
+Date: Tue, 16 Dec 2025 02:05:06 +0000
+Message-ID: <469082.rc2621492242@nixpkgs.nixlore.dev>
+In-Reply-To: <469082.rc2618506000@nixpkgs.nixlore.dev>
+References: <469082@nixpkgs.nixlore.dev> <469082.rc2618506000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469173#issuecomment-3658378494
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#discussion_r2621492242
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this was a known bug in modemmanager.
+> diff --git a/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix b/pkgs/by-name/pr/projtlauncher-unwrapped/package.nix
 
-* https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1110197
-* https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/issues/975
+No you haven't.
