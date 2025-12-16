@@ -1,15 +1,20 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.3.2 -> 7.4.1
-Date: Tue, 16 Dec 2025 01:23:30 +0000
-Message-ID: <449675.c3658298361@nixpkgs.nixlore.dev>
-In-Reply-To: <449675@nixpkgs.nixlore.dev>
-References: <449675@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: Tray icon missing
+Date: Tue, 16 Dec 2025 16:23:10 +0000
+Message-ID: <449783.c3661372606@nixpkgs.nixlore.dev>
+In-Reply-To: <449783@nixpkgs.nixlore.dev>
+References: <449783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449675#issuecomment-3658298361
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449783#issuecomment-3661372606
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor The first patch release to the final release is out: https://github.com/robotframework/robotframework/releases/tag/v7.4.1
+That does not fix it sadly. In `waybar` logs I see this:
+```
+waybar[3376]: [2025-12-16 16:04:25.862] [error] Item 'chrome_status_icon_1': No icon name or pixmap given.
+```
+
+It's the same error I saw initially when upstream changed the icons build process https://github.com/NixOS/nixpkgs/pull/445603#issuecomment-3333188975.
