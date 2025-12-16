@@ -1,15 +1,15 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mixxx_2.5.3_=E2=86=92_2.5.4_needs:_package_?= =?utf-8?q?(update)?=
-Date: Tue, 16 Dec 2025 14:51:02 +0000
-Message-ID: <471199.closed.1765896662@nixpkgs.nixlore.dev>
-In-Reply-To: <471199@nixpkgs.nixlore.dev>
-References: <471199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] ykush: init at 1.2.5
+Date: Tue, 16 Dec 2025 14:51:30 +0000
+Message-ID: <471357.merged.1765896690@nixpkgs.nixlore.dev>
+In-Reply-To: <471357@nixpkgs.nixlore.dev>
+References: <471357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471199
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471357
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-25.11 as f9349f29b22e8411eab750c858ed77a331d1cf74.
