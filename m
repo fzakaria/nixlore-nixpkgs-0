@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luminous-ttv: 0.5.11 -> 0.5.12
-Date: Tue, 16 Dec 2025 01:51:53 +0000
-Message-ID: <471220.patch.f79fc5a2fb03@nixpkgs.nixlore.dev>
-In-Reply-To: <471220@nixpkgs.nixlore.dev>
-References: <471220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] zita-convolver: update license
+Date: Tue, 16 Dec 2025 01:59:09 +0000
+Message-ID: <471203.c3658372913@nixpkgs.nixlore.dev>
+In-Reply-To: <471203@nixpkgs.nixlore.dev>
+References: <471203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471220/commits/f79fc5a2fb03af3e17f8733e608e65a6d2ece196
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471203#issuecomment-3658372913
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luminous-ttv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/luminous-ttv/package.nix b/pkgs/by-name/lu/luminous-ttv/package.nix
-index 120e35a8e6be..c1d169e0668d 100644
---- a/pkgs/by-name/lu/luminous-ttv/package.nix
-+++ b/pkgs/by-name/lu/luminous-ttv/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "luminous-ttv";
--  version = "0.5.11";
-+  version = "0.5.12";
- 
-   src = fetchFromGitHub {
-     owner = "AlyoshaVasilieva";
-     repo = "luminous-ttv";
-     rev = "v${version}";
--    hash = "sha256-DlKoRP9ibJMrpX8YBWThYZdaVGCUsV4D+Gqme0J0cFg=";
-+    hash = "sha256-uTfbFSK7vwt+zLWN5EdudPnmJvg5F4U8Zx6CLV8fePc=";
-   };
- 
--  cargoHash = "sha256-I3oZiAxhsFCxOTztegK6jjH/sJ4eJZNNFAoJfg/DALw=";
-+  cargoHash = "sha256-4Tv4FO2PSH9G9u5L3Y/LknslwbWpzURSv/Yq4ICzgpo=";
- 
-   meta = {
-     description = "Rust server to retrieve and relay a playlist for Twitch livestreams/VODs";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471203`
+Commit: [`93a587b089bd709ba0fe561ed203cd879fc53f93`](https://github.com/NixOS/nixpkgs/commit/93a587b089bd709ba0fe561ed203cd879fc53f93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93a587b089bd709ba0fe561ed203cd879fc53f93..pull/471203/head))
+Merge: [`2498ccb6276f39c6976e884ebe5fade054ff19ec`](https://github.com/NixOS/nixpkgs/commit/2498ccb6276f39c6976e884ebe5fade054ff19ec)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20253420775
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ir-lv2
+
+  :white_check_mark: 12 packages built:
+
+- dsp
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- guitarix
+- jconvolver
+- jconvolver.bin
+- jconvolver.doc
+- kapitonov-plugins-pack
+- pulseeffects-legacy
+- x42-plugins
+- zita-convolver
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- ir-lv2
+
+  :white_check_mark: 11 packages built:
+
+- dsp
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- guitarix
+- jconvolver
+- jconvolver.bin
+- jconvolver.doc
+- kapitonov-plugins-pack
+- pulseeffects-legacy
+- zita-convolver
