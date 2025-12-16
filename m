@@ -1,65 +1,102 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers: add optional mypy support to makePythonWriter
-Date: Tue, 16 Dec 2025 21:35:55 +0000
-Message-ID: <471464.patch.eb5ee1401892@nixpkgs.nixlore.dev>
-In-Reply-To: <471464@nixpkgs.nixlore.dev>
-References: <471464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.17 -> 0.9.18
+Date: Tue, 16 Dec 2025 21:36:25 +0000
+Message-ID: <471448.c3662480641@nixpkgs.nixlore.dev>
+In-Reply-To: <471448@nixpkgs.nixlore.dev>
+References: <471448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471464/commits/eb5ee1401892121e9250f5f373423fcfd89def14
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471448#issuecomment-3662480641
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/scripts.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 5b6a2b2640fc..612fef936bb4 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -1180,7 +1180,10 @@ rec {
-     {
-       libraries ? [ ],
-       flakeIgnore ? [ ],
-+      mypyStrict ? false,
-       doCheck ? true,
-+      doCheckFlake8 ? doCheck && true,
-+      doCheckMypy ? doCheck && true,
-       ...
-     }@args:
-     let
-@@ -1192,7 +1195,10 @@ rec {
-       (removeAttrs args [
-         "libraries"
-         "flakeIgnore"
-+        "mypyIgnore"
-         "doCheck"
-+        "doCheckFlake8"
-+        "doCheckMypy"
-       ])
-       // {
-         interpreter =
-@@ -1203,9 +1209,17 @@ rec {
-           else
-             (python.withPackages (ps: libraries)).interpreter;
-         check = optionalString (python.isPy3k && doCheck) (
--          writeDash "pythoncheck.sh" ''
--            exec ${buildPythonPackages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
--          ''
-+          writeDash "pythoncheck.sh" (
-+            optionalString doCheckFlake8 ''
-+              ${lib.getExe buildPythonPackages.flake8} --show-source ${ignoreAttribute} "$1"
-+            ''
-+            + optionalString doCheckMypy ''
-+              ${lib.getExe buildPythonPackages.mypy}      \
-+                --show-error-context --no-error-summary   \
-+                ${optionalString mypyStrict "--strict"} \
-+                "$1"
-+            ''
-+          )
-         );
-       }
-     ) name;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471448`
+Commit: `9b0b15b6df1ad1fe27b5fd89a735b9c3592271ed`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.clarifai
+- python312Packages.clarifai.dist
+- python312Packages.crewai
+- python312Packages.crewai.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.clarifai
+- python313Packages.clarifai.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- servo
+- uv
+- windmill
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 30 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
