@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-matter-server: 8.1.1 -> 8.1.2
-Date: Tue, 16 Dec 2025 10:47:26 +0000
-Message-ID: <471313.c3659911463@nixpkgs.nixlore.dev>
-In-Reply-To: <471313@nixpkgs.nixlore.dev>
-References: <471313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-devices-udev-rules: 1.0.0.61-unstable-2025-10-18 -> 1.0.0.61-unstable-2025-12-16
+Date: Tue, 16 Dec 2025 10:49:44 +0000
+Message-ID: <471320.c3659920060@nixpkgs.nixlore.dev>
+In-Reply-To: <471320@nixpkgs.nixlore.dev>
+References: <471320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471313#issuecomment-3659911463
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471320#issuecomment-3659920060
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,47 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 471313`
-Commit: `edfb9ab51b3f81b6f042f73b0f91a1d6390945cb`
+Command: `nixpkgs-review pr 471320`
+Commit: `3c90b396c6529bb601a953cc4a4dd972258a0e6e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 36 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant
-- home-assistant-component-tests.alexa
-- home-assistant-component-tests.august
-- home-assistant-component-tests.automation
-- home-assistant-component-tests.cast
-- home-assistant-component-tests.cloud
-- home-assistant-component-tests.default_config
-- home-assistant-component-tests.google_assistant
-- home-assistant-component-tests.http
-- home-assistant-component-tests.loqed
-- home-assistant-component-tests.matter
-- home-assistant-component-tests.miele
-- home-assistant-component-tests.mobile_app
-- home-assistant-component-tests.netatmo
-- home-assistant-component-tests.onedrive
-- home-assistant-component-tests.overseerr
-- home-assistant-component-tests.owntracks
-- home-assistant-component-tests.plaato
-- home-assistant-component-tests.rachio
-- home-assistant-component-tests.recovery_mode
-- home-assistant-component-tests.script
-- home-assistant-component-tests.toon
-- home-assistant-component-tests.withings
-- home-assistant-component-tests.yale
-- home-assistant-component-tests.yolink
-- home-assistant-custom-components.frigate
-- home-assistant-custom-components.hass_web_proxy
-- home-assistant.dist
-- python-matter-server
-- python-matter-server.dist
-- python312Packages.python-matter-server
-- python312Packages.python-matter-server.dist
-- python313Packages.homeassistant-stubs
-- python313Packages.homeassistant-stubs.dist
-- python313Packages.python-matter-server
-- python313Packages.python-matter-server.dist
+- steam-devices-udev-rules
