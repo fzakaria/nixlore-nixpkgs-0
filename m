@@ -1,33 +1,47 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] treewide: python3Packages fix mismatched hashes
-Date: Tue, 16 Dec 2025 17:25:01 +0000
-Message-ID: <471221.c3661621108@nixpkgs.nixlore.dev>
-In-Reply-To: <471221@nixpkgs.nixlore.dev>
-References: <471221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tun2proxy: Move the library files to the lib output
+Date: Tue, 16 Dec 2025 17:25:18 +0000
+Message-ID: <471358.rc2624135086@nixpkgs.nixlore.dev>
+In-Reply-To: <471358.patch.0363e8627973@nixpkgs.nixlore.dev>
+References: <471358@nixpkgs.nixlore.dev> <471358.patch.0363e8627973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221#issuecomment-3661621108
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471358#discussion_r2624135086
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote a some scripts that iterate through each package in a pkgset, runs 
+> diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
+> @@ -18,6 +20,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    runHook preInstall
+> +
+> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/tun2proxy-bin $out/bin/tun2proxy-bin
+> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/udpgw-server $out/bin/updgw-server
+> +
+> +    install -D target/tun2proxy.h $lib/include/tun2proxy.h
+> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/libtun2proxy.so $lib/lib/libtun2proxy.so
+> +    install -D target/${stdenv.hostPlatform.rust.rustcTarget}/release/libtun2proxy.a $lib/lib/libtun2proxy.a
 
+So this shouldn't interfere with cc wrapper anymore, right?
+
+
+It put the library files in the lib output and the header is in out:
 ```
-nix-build --expr '
-    let
-      pkgs = import /home/jrestivo/dev/nixpkgs {};
-    in pkgs.$PKG_SET.$PKG_NAME.src
-    ' --substituters ""
- ```
-  
-parses the output to see if there's a hash mismatch, seds the changed hash, and then commits the change. I had another script that compared the output of the head of this branch with 363408f72e48ac11bad96f704929046e83fa6cb2 to confirm that the it did indeed actually fix the expected hash mismatch. In addition to this + nixpkgs-review (not confident that nixpkgs-review will notice the difference since the src drv is cached in my local store), I did a bunch of spot checking.
+[nix-shell:~/projects/nixpkgs]$ tree result result-lib/
+result
+├── bin
+│   ├── tun2proxy-bin
+│   └── updgw-server
+├── include
+│   └── tun2proxy.h
+└── nix-support
+    └── propagated-build-inputs
+result-lib/
+└── lib
+    ├── libtun2proxy.a
+    └── libtun2proxy.so
 
-Let me know if there's a better way to present the changes like individual PRs or PRs grouped in a certain way. Happy to make changes.
-
-There was a bunch of false positives/negatives and edge cases where the scripts failed (really nowhere near perfect).
-
-I'm hoping to clean up these scripts up and push them somewhere. Maybe it would make sense to run them periodically in CI or something? They're also how I found #471233, #471235, #470777...and well a bunch more of the recent PRs here https://github.com/NixOS/nixpkgs/pulls?q=+is%3Apr+author%3ADieracDelta+ 
-
-As a bit of context: the motivation for this was building my system with `fetchedSourceNameDefault = "full";`. I kept running into mismatched hashes and it was getting tedious to upstream each mismatched hash one by one. This was an attempt at automating that process. Going to also ping SFrijters since I think they were running into a similar thing with the fetchedsourcenamedefault setting.
+6 directories, 6 files
+```
