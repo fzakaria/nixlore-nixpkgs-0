@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rnp: CVE-2025-13470 + CVE-2025-13402
-Date: Tue, 16 Dec 2025 01:45:51 +0000
-Message-ID: <463801.closed.1765849551@nixpkgs.nixlore.dev>
-In-Reply-To: <463801@nixpkgs.nixlore.dev>
-References: <463801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 2.8.0 -> 2.8.4
+Date: Tue, 16 Dec 2025 02:22:04 +0000
+Message-ID: <463836.c3658427367@nixpkgs.nixlore.dev>
+In-Reply-To: <463836@nixpkgs.nixlore.dev>
+References: <463836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463801
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463836#issuecomment-3658427367
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've updated to `2.8.3` if someone wants to test.
