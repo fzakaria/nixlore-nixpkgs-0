@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`
-Date: Tue, 16 Dec 2025 16:52:32 +0000
-Message-ID: <465497.rc2624033767@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 17:16:45 +0000
+Message-ID: <465497.rc2624109475@nixpkgs.nixlore.dev>
 In-Reply-To: <465497.rc2623609401@nixpkgs.nixlore.dev>
 References: <465497@nixpkgs.nixlore.dev> <465497.rc2623609401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#discussion_r2624033767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465497#discussion_r2624109475
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # In bash, `&&` doesn't take precedence over `||``, and they are evaluated left-to-right.
 > +    if [[ -n "$deepClone" ]] && [[ -n "$leaveDotGit" ]] || [[ -n "$fetchTags" ]]; then
 
-> Although it might be even clearer to be more explicit about the behaviour, by adding something like the below immediately after parsing the command-line arguments:
-> 
-> ```
-> # For backward compatibility purposes, fetch tags if both deepClone and leaveDotGit are specified.
-> if [[ -z "$fetchTags" && -n "$deepClone" && -n "$leaveDotGit" ]]; then
->     fetchTags=true
-> fi
-> ```
-
-That is a lot more clearly, but it unfortunately changes the `print_results` output.
-
-Maybe we can define a `fetchTagCompat` variable to address this.
+Applied.
