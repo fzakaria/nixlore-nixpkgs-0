@@ -1,42 +1,24 @@
-From: "Lord-Valen" <lord_valen@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zita-resampler: use sourceRoot
-Date: Tue, 16 Dec 2025 00:27:16 +0000
-Message-ID: <471202.patch.e76f6d2f0092@nixpkgs.nixlore.dev>
-In-Reply-To: <471202@nixpkgs.nixlore.dev>
-References: <471202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-25.11] zita-convolver: update license
+Date: Tue, 16 Dec 2025 00:27:25 +0000
+Message-ID: <471203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471202/commits/e76f6d2f009212a4c2ed7eb09d7c8a2280b351f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471203
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36df94031f14e0796990f01acb23b166c6fd9f81)
----
- pkgs/by-name/zi/zita-resampler/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #469149.
 
-diff --git a/pkgs/by-name/zi/zita-resampler/package.nix b/pkgs/by-name/zi/zita-resampler/package.nix
-index 52fd8060514d..4c4a4c41763e 100644
---- a/pkgs/by-name/zi/zita-resampler/package.nix
-+++ b/pkgs/by-name/zi/zita-resampler/package.nix
-@@ -13,15 +13,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-0lgpTOxf8y32GgYtcVbLDUDzyKvbsSZx3LKaDcdID6A=";
-   };
- 
-+  sourceRoot = "${finalAttrs.src.name}/source";
-+
-   makeFlags = [
-     "PREFIX=$(out)"
-     "SUFFIX="
-   ];
- 
--  postPatch = ''
--    cd source
--  ''
--  + lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
-+  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86_64) ''
-     substituteInPlace Makefile \
-       --replace-fail '-DENABLE_SSE2' ""
-   '';
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471203
+base-commit: 9fa76741c5149b0ae6d72b216cbe7f18eb8a89a1
