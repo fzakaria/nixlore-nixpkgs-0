@@ -1,24 +1,45 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] build(deps): bump peter-evans/create-pull-request from 7.0.11 to 8.0.0
-Date: Tue, 16 Dec 2025 17:58:56 +0000
-Message-ID: <471415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump peter-evans/create-pull-request from 7.0.11 to 8.0.0
+Date: Tue, 16 Dec 2025 17:58:57 +0000
+Message-ID: <471415.patch.2b2cedc0153c@nixpkgs.nixlore.dev>
+In-Reply-To: <471415@nixpkgs.nixlore.dev>
+References: <471415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471415/commits/2b2cedc0153cd3aacc92af8e007372cd8bae5f77
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #471000.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 7.0.11 to 8.0.0.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/22a9089034f40e5a961c8808d113e2c98fb63676...98357b18bf14b5342f975ff684046ec3b2a07725)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471415
-base-commit: 13c76b0a462f04c94af42e091c673575bf5d0eb3
+updated-dependencies:
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.0.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit ae757e2c8592353693f873c68c1991daf2588a05)
+---
+ .github/workflows/teams.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index b815909c3472..69f03ea1dc03 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -64,7 +64,7 @@ jobs:
+           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
+ 
+       - name: Create Pull Request
+-        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
++        uses: peter-evans/create-pull-request@98357b18bf14b5342f975ff684046ec3b2a07725 # v8.0.0
+         with:
+           token: ${{ steps.app-token.outputs.token }}
+           add-paths: maintainers/github-teams.json
