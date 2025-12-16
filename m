@@ -1,17 +1,17 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 1.4.5 -> 2.0.6
-Date: Tue, 16 Dec 2025 16:09:12 +0000
-Message-ID: <471385.c3661311112@nixpkgs.nixlore.dev>
-In-Reply-To: <471385@nixpkgs.nixlore.dev>
-References: <471385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn: add missing nvrtc runtime dependency
+Date: Tue, 16 Dec 2025 16:10:04 +0000
+Message-ID: <471394.c3661314777@nixpkgs.nixlore.dev>
+In-Reply-To: <471394@nixpkgs.nixlore.dev>
+References: <471394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471385#issuecomment-3661311112
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471394#issuecomment-3661314777
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please check why the tests that are in upstream aren't run instead of just dropping the hook.
+Thank you for troubleshooting this, sorry I wasn’t able to help.
 
-now the test ran
+Any ideas for which versions of cuDNN this occurs or for which hardware? I ask because I need to make sure changes to package expressions don’t break out of tree consumers (the most important being https://github.com/nixos-cuda/cuda-legacy).
