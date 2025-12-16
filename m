@@ -1,31 +1,31 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/50] python3Packages.cymem: fix hash mismatch error
-Date: Tue, 16 Dec 2025 02:19:48 +0000
-Message-ID: <471221.patch.93451809069d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/50] python3Packages.datalad: fix hash mismatch error
+Date: Tue, 16 Dec 2025 02:19:49 +0000
+Message-ID: <471221.patch.492217488d65@nixpkgs.nixlore.dev>
 In-Reply-To: <471221@nixpkgs.nixlore.dev>
 References: <471221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/93451809069d5c9c7fcef48a90f72f3782f20bc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471221/commits/492217488d65e9928616eac1282d45077bb85034
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cymem/default.nix | 2 +-
+ pkgs/development/python-modules/datalad/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cymem/default.nix b/pkgs/development/python-modules/cymem/default.nix
-index 178bda5a1ea1..5aa9eaf01b20 100644
---- a/pkgs/development/python-modules/cymem/default.nix
-+++ b/pkgs/development/python-modules/cymem/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "explosion";
-     repo = "cymem";
-     tag = "release-v${version}";
--    hash = "sha256-4srwdQS06KeBAIaJm6XxmsHEZto0eiXBznrCHgT/BAc=";
-+    hash = "sha256-kZHnfUNbDyw+LD/7GgtXa6ZssTkJG2PkcM+6YLFK5RQ=";
+diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
+index 4eff6daf3a68..75fce24de6c3 100644
+--- a/pkgs/development/python-modules/datalad/default.nix
++++ b/pkgs/development/python-modules/datalad/default.nix
+@@ -58,7 +58,7 @@ buildPythonPackage rec {
+     owner = "datalad";
+     repo = "datalad";
+     tag = version;
+-    hash = "sha256-VkHTX0j963N2HMwHoJv8M314SykXFB9u4eqIUDeJ+tw=";
++    hash = "sha256-C3e9k4RDFfDMaimZ/7TtAJNzdlfVrKoTHVl0zKL9EjI=";
    };
  
-   build-system = [
+   postPatch = ''
