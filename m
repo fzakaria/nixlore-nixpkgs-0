@@ -1,29 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofdpi: 0.12.0 -> 1.2.0
-Date: Tue, 16 Dec 2025 16:20:42 +0000
-Message-ID: <471328.rc2623932929@nixpkgs.nixlore.dev>
-In-Reply-To: <471328.patch.2873fc1621b4@nixpkgs.nixlore.dev>
-References: <471328@nixpkgs.nixlore.dev> <471328.patch.2873fc1621b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linphone: fix sdk hash
+Date: Tue, 16 Dec 2025 16:20:44 +0000
+Message-ID: <471087.c3661362262@nixpkgs.nixlore.dev>
+In-Reply-To: <471087@nixpkgs.nixlore.dev>
+References: <471087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471328#discussion_r2623932929
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471087#issuecomment-3661362262
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoofdpi/package.nix b/pkgs/by-name/sp/spoofdpi/package.nix
-> @@ -1,26 +1,40 @@
-> [...]
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-5NBOsklCAGDRPSdkglCDgkXQp2aeo2g0EcqecsLJT6o=";
->    };
->  
-> -  vendorHash = "sha256-47Gt5SI6VXq4+1T0LxFvQoYNk+JqTt3DonDXLfmFBzw=";
-> +  vendorHash = "sha256-WqIAE5j3pqyGg5fdA75h9r40QB/lLQO7lgJyI3P7Jgk=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [
+Seems like the original PR faces the same issue now: https://github.com/NixOS/nixpkgs/pull/470785#issuecomment-3661053789
 
-```suggestion
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-```
+Let's close this and backport the real fix then when it happens.
