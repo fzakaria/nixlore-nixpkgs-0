@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{-web}: 10.11.4 -> 10.11.5
-Date: Tue, 16 Dec 2025 18:24:04 +0000
-Message-ID: <471002.c3661845669@nixpkgs.nixlore.dev>
-In-Reply-To: <471002@nixpkgs.nixlore.dev>
-References: <471002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix patches for 1.87.0 with structuredAttrs
+Date: Tue, 16 Dec 2025 18:29:55 +0000
+Message-ID: <470999.r3584451307@nixpkgs.nixlore.dev>
+In-Reply-To: <470999@nixpkgs.nixlore.dev>
+References: <470999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471002#issuecomment-3661845669
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470999#pullrequestreview-3584451307
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471426
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
