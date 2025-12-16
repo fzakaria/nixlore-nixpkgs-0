@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] zita-resampler: update license
-Date: Tue, 16 Dec 2025 22:12:08 +0000
-Message-ID: <471202.merged.1765923128@nixpkgs.nixlore.dev>
-In-Reply-To: <471202@nixpkgs.nixlore.dev>
-References: <471202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] r2modman: 3.2.10 -> 3.2.11
+Date: Tue, 16 Dec 2025 22:13:57 +0000
+Message-ID: <471474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471202
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as bd36148cbb75599782d61503635df28302ffc2bb.
+Bot-based backport to `release-25.11`, triggered by a label in #468782.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471474
+base-commit: bd36148cbb75599782d61503635df28302ffc2bb
