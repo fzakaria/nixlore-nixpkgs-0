@@ -1,37 +1,51 @@
-From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] projtlauncher: init at 0.0.3
-Date: Tue, 16 Dec 2025 17:48:00 +0000
-Message-ID: <469082.c3661712707@nixpkgs.nixlore.dev>
-In-Reply-To: <469082@nixpkgs.nixlore.dev>
-References: <469082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.44.2 -> 0.46.0
+Date: Tue, 16 Dec 2025 18:54:08 +0000
+Message-ID: <469349.c3661942269@nixpkgs.nixlore.dev>
+In-Reply-To: <469349@nixpkgs.nixlore.dev>
+References: <469349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469082#issuecomment-3661712707
-X-GitHub-Login: YongDo-Hyun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469349#issuecomment-3661942269
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
+## `nixpkgs-review` result
 
-okay im answering this questions 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-> Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+Command: `nixpkgs-review pr 469349`
+Commit: [`ab7e25ea6d36eee7b978b805ec80bc553e74c38e`](https://github.com/NixOS/nixpkgs/commit/ab7e25ea6d36eee7b978b805ec80bc553e74c38e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab7e25ea6d36eee7b978b805ec80bc553e74c38e..pull/469349/head))
+Merge: [`4333fcda1dbea157f96f13ab288734b51463fd75`](https://github.com/NixOS/nixpkgs/commit/4333fcda1dbea157f96f13ab288734b51463fd75)
 
-Yes my package for 0.0.3 and minimal patches are ready for general use
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/20277391478
 
-> Does the project have a clear license statement? Remember that software is unfree by default (all rights reserved), and merely providing access to the source code does not imply its redistribution. In case of doubt, ask upstream.
+---
+### `x86_64-linux`
 
-My project license is GPL 3.0 Plus
+  :white_check_mark: 1 package built:
 
-> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. 
+- pyrefly
 
-This question is unfortunately very vague, but yes, there will be people who use it, and there's also no specific metric.
+---
+### `aarch64-linux`
 
-> Is the software actively maintained upstream? Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
+  :white_check_mark: 1 package built:
 
-Yes, this software is actively maintained, and 66 PRs have been successfully merged.
+- pyrefly
 
-> Are you willing to maintain the package? You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle. 
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
-We, the Project Tick team, are absolutely ready to protect our package, our entire package.
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
