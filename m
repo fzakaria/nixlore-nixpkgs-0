@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ir-lv2: use src from web.archive, remove mainProgram
-Date: Tue, 16 Dec 2025 13:25:59 +0000
-Message-ID: <471260.rc2623282716@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 13:26:59 +0000
+Message-ID: <471260.rc2623286294@nixpkgs.nixlore.dev>
 In-Reply-To: <471260.rc2622698727@nixpkgs.nixlore.dev>
 References: <471260@nixpkgs.nixlore.dev> <471260.rc2622698727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471260#discussion_r2623282716
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471260#discussion_r2623286294
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,14 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      platforms = lib.platforms.linux;
 > -    mainProgram = "convert4chan";
 
-Hm, the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes) say this:
-
-> meta.mainProgram must be set to the name of the executable which facilitates the primary function or purpose of the package
-
-It clearly is not the primary function, so that would support removal.
-
-Further down it says:
-
-> Packages which are not primarily used for a single executable do not need to set meta.mainProgram.
-
-I'd say removal is correct.
+If you're going to ``nix run`` an audio effect, I think it would be less confusing if nothing happens and more confusing and unexpected when this binary runs.
+What would be the advantage of leaving the line in?
