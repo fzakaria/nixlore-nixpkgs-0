@@ -1,29 +1,68 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] readline: 8.3p1 -> 8.3p3
-Date: Tue, 16 Dec 2025 06:36:14 +0000
-Message-ID: <471262.patch.eaac4295b2e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iwd: revert "get rid of readline segfault"
+Date: Tue, 16 Dec 2025 06:36:15 +0000
+Message-ID: <471262.patch.4b76bc68dd40@nixpkgs.nixlore.dev>
 In-Reply-To: <471262@nixpkgs.nixlore.dev>
 References: <471262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471262/commits/eaac4295b2e03288a5f11c011f8bfbd70961657b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471262/commits/4b76bc68dd40b46c459edb277458cd5027f2c345
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/readline/readline-8.3-patches.nix | 2 ++
- 1 file changed, 2 insertions(+)
+`readline-8.1p3` patch set contains the fix. Remove
+the override to avoid patch application failures.
 
-diff --git a/pkgs/development/libraries/readline/readline-8.3-patches.nix b/pkgs/development/libraries/readline/readline-8.3-patches.nix
-index 39f31814ee83..54d5848238eb 100644
---- a/pkgs/development/libraries/readline/readline-8.3-patches.nix
-+++ b/pkgs/development/libraries/readline/readline-8.3-patches.nix
-@@ -2,4 +2,6 @@
+This reverts commit a9238a1e6f6613af99defa286595a8bfc83853ed.
+---
+ pkgs/by-name/iw/iwd/package.nix | 21 +--------------------
+ 1 file changed, 1 insertion(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/iw/iwd/package.nix b/pkgs/by-name/iw/iwd/package.nix
+index d0381262d2b3..2422f0fc52f5 100644
+--- a/pkgs/by-name/iw/iwd/package.nix
++++ b/pkgs/by-name/iw/iwd/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchgit,
+-  fetchpatch,
+   autoreconfHook,
+   pkg-config,
+   ell,
+@@ -14,24 +13,6 @@
+   gitUpdater,
+ }:
  
- patch: [
-   (patch "001" "1pl4midx7kc56bw4ansrdpdjpanv1vmp0p6jghrrgrnv0qqs1w11")
-+  (patch "002" "0wklr6h8p2nafk57wzz038j58a1bkrk1mbxsgjzxxxm9dcwn8wz2")
-+  (patch "003" "0afvmkj17wm1af0yrcayzzhzhmkwkackjlmidrsgcf6f04vf3pkj")
- ]
+-let
+-  # fix segfault in iwctl with readline-8.3
+-  # https://lists.gnu.org/archive/html/bug-readline/2025-07/msg00007.htmlP
+-  readline-patch = fetchpatch {
+-    url = "https://lists.gnu.org/archive/html/bug-readline/2025-07/txtmA7rksnmmi.txt";
+-    hash = "sha256-QSS1GUJ2i/bF2ksvUtw27oqFHuTHALi+7QwxMFt9ZaM=";
+-    stripLen = 2;
+-  };
+-
+-  myreadline = (
+-    readline.overrideAttrs (
+-      _final: prev: {
+-        patches = (prev.patches or [ ]) ++ [ readline-patch ];
+-      }
+-    )
+-  );
+-in
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "iwd";
+   version = "3.10";
+@@ -66,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     ell
+     python3Packages.python
+-    myreadline
++    readline
+   ];
+ 
+   nativeCheckInputs = [ openssl ];
