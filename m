@@ -1,32 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.2.21 -> 2.3.0
-Date: Tue, 16 Dec 2025 14:45:20 +0000
-Message-ID: <471364.r3583474853@nixpkgs.nixlore.dev>
-In-Reply-To: <471364@nixpkgs.nixlore.dev>
-References: <471364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linphone: fix sdk hash
+Date: Tue, 16 Dec 2025 14:46:22 +0000
+Message-ID: <471087.c3660921263@nixpkgs.nixlore.dev>
+In-Reply-To: <471087@nixpkgs.nixlore.dev>
+References: <471087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471364#pullrequestreview-3583474853
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471087#issuecomment-3660921263
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471364`
-Commit: `6e849aa90951f4a1bf716c9993416e7eb7419b64`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- kotlin
-- pkl
-
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+So it does build on my machine :see_no_evil: Probably because at some point I already fetched the fixed-output-derivation, so we really are just running into a flaky upstream.
