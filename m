@@ -1,49 +1,24 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] servo: 0.0.2 -> 0.0.3
-Date: Tue, 16 Dec 2025 15:05:57 +0000
-Message-ID: <471375.patch.ce704ef0db79@nixpkgs.nixlore.dev>
-In-Reply-To: <471375@nixpkgs.nixlore.dev>
-References: <471375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] servo: 0.0.2 -> 0.0.3
+Date: Tue, 16 Dec 2025 15:06:12 +0000
+Message-ID: <471376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471375/commits/ce704ef0db79bf58070ad18a397fbb5abfba2207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471376
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/servo/servo/releases/tag/v0.0.3
-(cherry picked from commit 70db0450eb4af2cc70ba0d579d5c323f5119d951)
----
- pkgs/by-name/se/servo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #471370.
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 46eadd720c53..480af1d608f2 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -68,13 +68,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "servo";
--  version = "0.0.2";
-+  version = "0.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "servo";
-     repo = "servo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mhZaAyLznchFUd9f2HqD7th3RDO2inH6U3L5PcZLPFA=";
-+    hash = "sha256-XMDt3q3LgKtGCgwuf/+0ZF2EfkUENM+mp4icZAyqGiw=";
-     # Breaks reproducibility depending on whether the picked commit
-     # has other ref-names or not, which may change over time, i.e. with
-     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
-@@ -84,7 +84,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-jrspfHjJgNAzuCtFqOE7dwgMN02NwVkCOisYAOE8CrU=";
-+  cargoHash = "sha256-FR9/5aZ7e2ekYYCFQMr55JXuJScqjDKb4o+w6nNr4yo=";
- 
-   # set `HOME` to a temp dir for write access
-   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471376
+base-commit: f9349f29b22e8411eab750c858ed77a331d1cf74
