@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] knot-resolver_6: various fixes and improvements (see individual commits)
-Date: Tue, 16 Dec 2025 15:26:29 +0000
-Message-ID: <468844.c3661119956@nixpkgs.nixlore.dev>
-In-Reply-To: <468844@nixpkgs.nixlore.dev>
-References: <468844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: Move to by-name for easier maintenance
+Date: Tue, 16 Dec 2025 15:51:53 +0000
+Message-ID: <468897.r3583803808@nixpkgs.nixlore.dev>
+In-Reply-To: <468897@nixpkgs.nixlore.dev>
+References: <468897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468844#issuecomment-3661119956
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468897#pullrequestreview-3583803808
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry, 3 days is pretty quick.
+Approved.
+
+LGTM, but I thought we weren't supposed to port individual packages to this pattern, instead someone will work on an automation at some point?
+
+Reviewed-by: jfly <jfly@users.noreply.github.com>
