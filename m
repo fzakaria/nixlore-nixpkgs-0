@@ -1,27 +1,15 @@
-From: "inisis" <inisis@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] treewide: fix many missing srcs in python3Packages
-Date: Tue, 16 Dec 2025 09:22:54 +0000
-Message-ID: <470777.rc2622469184@nixpkgs.nixlore.dev>
-In-Reply-To: <470777.rc2620855107@nixpkgs.nixlore.dev>
-References: <470777@nixpkgs.nixlore.dev> <470777.rc2620855107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_textadept_12.8_=E2=86=92_12.9?=
+Date: Tue, 16 Dec 2025 09:42:44 +0000
+Message-ID: <470768.closed.1765878164@nixpkgs.nixlore.dev>
+In-Reply-To: <470768@nixpkgs.nixlore.dev>
+References: <470768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470777#discussion_r2622469184
-X-GitHub-Login: inisis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470768
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnxslim/default.nix b/pkgs/development/python-modules/onnxslim/default.nix
-> @@ -18,11 +18,12 @@ buildPythonPackage rec {
-> [...]
->    pyproject = true;
->  
-> -  src = fetchFromGitHub {
-> -    owner = "inisis";
-> -    repo = "OnnxSlim";
-> -    tag = "v${version}";
-> -    hash = "sha256-xLT00z9zeO4o5JN9W+5AfpANjc2+qAtFNnncLJptCoA=";
-> +  # moving to pypi due to missing github release
-
-Fetch from pypi seems to be a good idea, I somehow removed all the previous release tags.
+Closed.
