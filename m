@@ -1,55 +1,81 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
-Date: Tue, 16 Dec 2025 21:42:20 +0000
-Message-ID: <471468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sudo-rs: 0.2.10 -> 0.2.11
+Date: Tue, 16 Dec 2025 21:42:21 +0000
+Message-ID: <471468.patch.e038bcf4d25d@nixpkgs.nixlore.dev>
+In-Reply-To: <471468@nixpkgs.nixlore.dev>
+References: <471468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468/commits/e038bcf4d25d6da5da2ec5efaadacd52d633bb7f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/trifectatechfoundation/sudo-rs/blob/v0.2.11/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/sudo-rs/package.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471468
-base-commit: 56a71d3abe1664d7efcb79912bd37d3d3a439584
+diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+index 83edf63ce93a..af4da9c1f9c0 100644
+--- a/pkgs/by-name/su/sudo-rs/package.nix
++++ b/pkgs/by-name/su/sudo-rs/package.nix
+@@ -7,29 +7,28 @@
+   versionCheckHook,
+   pam,
+   rustPlatform,
+-  tzdata,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sudo-rs";
+-  version = "0.2.10";
++  version = "0.2.11";
+ 
+   src = fetchFromGitHub {
+     owner = "trifectatechfoundation";
+     repo = "sudo-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DGoEHeVs7EbzpfbmJQEIsL/eWXBvUCbaSPAGD65Op7k=";
++    hash = "sha256-F1JwVP2GDzKCfiJXh8PXTBghNwWeD8a+TMiEaPx6wGg=";
+   };
+ 
+-  cargoHash = "sha256-fn97cKdaIsbozI794CAeWQooC7evTErRJOg6cEjzvjY=";
++  cargoHash = "sha256-6NhyPdOAk2va8Vibsfpfq3xGLIzDBRmqxj4bZhQT9bY=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = [ pam ];
+ 
+   postPatch = ''
+-    substituteInPlace build.rs \
+-      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
++    substituteInPlace src/system/audit.rs \
++      --replace-fail "/usr/share/zoneinfo" "/etc/zoneinfo"
+   '';
+ 
+   postInstall = ''
+@@ -62,6 +61,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "system::interface::test::test_unix_user"
+     "system::tests::test_get_user_and_group_by_id"
+ 
++    # Assumes runtime zoneinfo paths
++    "sudo::env::environment::tests::test_tzinfo"
++
+     # Unsure why those are failing
+     "env::tests::test_environment_variable_filtering"
+     "su::context::tests::invalid_shell"
+@@ -80,11 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9])$"
+-      ];
+-    };
++    updateScript = nix-update-script { };
+     tests = nixosTests.sudo-rs;
+   };
+ 
