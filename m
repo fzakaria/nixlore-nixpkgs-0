@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-screenshot: Do not use portals
-Date: Tue, 16 Dec 2025 14:56:45 +0000
-Message-ID: <470686.c3660973741@nixpkgs.nixlore.dev>
-In-Reply-To: <470686@nixpkgs.nixlore.dev>
-References: <470686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] coredns: 1.13.1 -> 1.13.2
+Date: Tue, 16 Dec 2025 14:57:20 +0000
+Message-ID: <471020.r3583531909@nixpkgs.nixlore.dev>
+In-Reply-To: <471020@nixpkgs.nixlore.dev>
+References: <471020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470686#issuecomment-3660973741
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471020#pullrequestreview-3583531909
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471371
+Approved.
+
+Reviewed-by: djds <djds@users.noreply.github.com>
