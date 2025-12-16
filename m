@@ -1,24 +1,31 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: Add option to auto vacuum the Nix DB
-Date: Wed, 10 Dec 2025 14:30:50 +0000
-Message-ID: <435438.c3637363808@nixpkgs.nixlore.dev>
-In-Reply-To: <435438@nixpkgs.nixlore.dev>
-References: <435438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotlin-lsp: init at 0.253.10629
+Date: Tue, 16 Dec 2025 07:51:03 +0000
+Message-ID: <435169.rc2622181815@nixpkgs.nixlore.dev>
+In-Reply-To: <435169.patch.8713d58358e2@nixpkgs.nixlore.dev>
+References: <435169@nixpkgs.nixlore.dev> <435169.patch.8713d58358e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435438#issuecomment-3637363808
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435169#discussion_r2622181815
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm torn on whether this should be followed through with.
+> diff --git a/pkgs/by-name/ko/kotlin-lsp/package.nix b/pkgs/by-name/ko/kotlin-lsp/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "LSP implementation for Kotlin code completion, linting";
+> +    maintainers = with lib.maintainers; [ p-louis ];
+> +    homepage = "https://github.com/Kotlin/kotlin-lsp";
+> +    changelog = "https://github.com/Kotlin/kotlin-lsp/blob/kotlin-lsp/v${version}/RELEASES.md";
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.unix;
 
-Cons:
-- Yet another configuration option, with subtle trade-offs
-- Works in the default case, may be useless for fancier setups (see: [what if custom `stateDir`](https://github.com/NixOS/nixpkgs/pull/435438#discussion_r2606550671)) and need custom implementation anyway
+This seems a bit too broad, considering the package is based on the [binary releases](https://github.com/Kotlin/kotlin-lsp/releases), which are only for Linux, macOS and Windows.
 
-Pros:
-- Just does the thing, which some experts need and use
-
-I guess it's fine if we document it properly so it doesn't raise a lot more questions that it answers, and keep it open-ended so people can bolt on their wishlist later without blocking this PR.
+```suggestion
+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+```
