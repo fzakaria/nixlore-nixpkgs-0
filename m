@@ -1,45 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] singularity-overriden-nixos: 4.3.5 -> 4.3.6
-Date: Tue, 16 Dec 2025 19:05:48 +0000
-Message-ID: <471437.patch.15cfb7c9a518@nixpkgs.nixlore.dev>
-In-Reply-To: <471437@nixpkgs.nixlore.dev>
-References: <471437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
+Date: Tue, 16 Dec 2025 19:06:12 +0000
+Message-ID: <471062.rc2624421124@nixpkgs.nixlore.dev>
+In-Reply-To: <471062.patch.b35c185fd2ee@nixpkgs.nixlore.dev>
+References: <471062@nixpkgs.nixlore.dev> <471062.patch.b35c185fd2ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471437/commits/15cfb7c9a518f439f1b6597f5437fbb7bbf8943f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2624421124
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
+> @@ -134,17 +135,8 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    # https://github.com/YosysHQ/yosys/pull/5182
+> -    (fetchpatch2 {
+> -      name = "treat-zero-width-constant-as-zero.patch";
+> -      url = "https://github.com/YosysHQ/yosys/commit/478b6a2b3fbab0fd4097b841914cbe8bb9f67268.patch";
+> -      hash = "sha256-KeLoZfkXMk2KIPN9XBQdqWqohywQONlWUIvrGwgphKs=";
+> -    })
+> -    ./plugin-search-dirs.patch
+> -    ./fix-clang-build.patch
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index c3e7383964fd..aeee45f0f4df 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -46,19 +46,19 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "singularity-ce";
--        version = "4.3.5";
-+        version = "4.3.6";
-         projectName = "singularity";
- 
-         src = fetchFromGitHub {
-           owner = "sylabs";
-           repo = "singularity";
-           tag = "v${version}";
--          hash = "sha256-CEOVtlfDyOPCg9CtShiQm+RFJUULosKtPkrOfd1vBuQ=";
-+          hash = "sha256-qIpKogLQAz5WVPYsUwldR4KZvrlEFuIO1Lxp9Dcs52U=";
-         };
- 
-         # Override vendorHash with overrideAttrs.
-         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
--        vendorHash = "sha256-/4jU2Za/1nNTXLy7+2NpGlr/fOJ4kMii0zxPJhytYpI=";
-+        vendorHash = "sha256-cFeX4zqTegK5oaT+P/4/EoS3161GPMvsZt2Jq2kmI7U=";
- 
-         extraConfigureFlags = [
-           # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
+- The `plugin-search-dirs.patch` is still necessary
+- You should remove the `fix-clang-build.patch` file since the change is included in the release
