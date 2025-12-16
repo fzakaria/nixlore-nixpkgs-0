@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2025-12-03 -> 0-unstable-2025-12-14
-Date: Tue, 16 Dec 2025 07:50:54 +0000
-Message-ID: <471279.r3581775195@nixpkgs.nixlore.dev>
-In-Reply-To: <471279@nixpkgs.nixlore.dev>
-References: <471279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlton: mlton20210117 -> mlton20241230
+Date: Tue, 16 Dec 2025 07:52:15 +0000
+Message-ID: <471128.r3581778953@nixpkgs.nixlore.dev>
+In-Reply-To: <471128@nixpkgs.nixlore.dev>
+References: <471128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471279#pullrequestreview-3581775195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471128#pullrequestreview-3581778953
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
