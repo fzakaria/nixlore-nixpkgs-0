@@ -1,73 +1,86 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] scraper: 0.24.0 -> 0.25.0, modernize
-Date: Tue, 16 Dec 2025 11:06:51 +0000
-Message-ID: <471323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] scraper: modernize
+Date: Tue, 16 Dec 2025 11:06:52 +0000
+Message-ID: <471323.patch.05c578996061@nixpkgs.nixlore.dev>
+In-Reply-To: <471323@nixpkgs.nixlore.dev>
+References: <471323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471323/commits/05c578996061b75e38a0f831dabc935317cd8080
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rust-scraper/scraper/compare/v0.24.0...v0.25.0
+* Update GitHub repository owner
+  1. Web Archive snapshot showing the old URL:
+    https://web.archive.org/web/20240625100229/https://github.com/causal-agent/scraper
+  2. Web Archive snapshot confirming the transfer:
+    https://web.archive.org/web/20240910110851/https://github.com/causal-agent/scraper
+  3. Clarification commit in v0.25.0:
+    https://github.com/rust-scraper/scraper/commit/29b3d8f9f551ec2181a23a8d7dadd884516b1374
 
-Changelog: https://github.com/rust-scraper/scraper/releases/tag/v0.25.0
+* Prefer `fetchFromGitHub`
+  `Cargo.lock` is available in the repository
 
-Adopt the package as a part of: https://github.com/NixOS/nixpkgs/issues/458096
+* Add `updateScript`
 
-Checked the basic behavior with:
-```console
-> curl -s https://learn.microsoft.com/en-gb/typography/opentype/spec/scripttags | ./result/bin/scraper 'tbody tr td:nth-child(2)' | tail
-<td>'toto'</td>
-<td>'tutg'</td>
-<td>'ugar'</td>
-<td>'vai '</td>
-<td>'vith'</td>
-<td>'wcho'</td>
-<td>'wara'</td>
-<td>'yezi'</td>
-<td>'yi&nbsp;&nbsp;'</td>
-<td>'zanb'</td>
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+* Prefer `finalAttrs`
 ---
+ pkgs/by-name/sc/scraper/package.nix | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471323
-base-commit: 5e8b65e5272ae0b77f98ac7fdb856d30bfdb8fdb
+diff --git a/pkgs/by-name/sc/scraper/package.nix b/pkgs/by-name/sc/scraper/package.nix
+index 23704a7d251f..52e84efd7715 100644
+--- a/pkgs/by-name/sc/scraper/package.nix
++++ b/pkgs/by-name/sc/scraper/package.nix
+@@ -1,17 +1,20 @@
+ {
+   lib,
+   rustPlatform,
+-  fetchCrate,
++  fetchFromGitHub,
+   installShellFiles,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "scraper";
+   version = "0.24.0";
+ 
+-  src = fetchCrate {
+-    inherit pname version;
+-    hash = "sha256-/WdzwqwxTZiWyLV/W0nsMgVJ+o3wJU6u0gOMZva+WSM=";
++  src = fetchFromGitHub {
++    owner = "rust-scraper";
++    repo = "scraper";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-T4a5eRWapDPctF8Nc2kIlgJGTckqlvt2ujARsNZH06k=";
+   };
+ 
+   cargoHash = "sha256-0k8tYJbsWRAWn7stsodC8qkzzl3O8AZ1QrQ7i/n2YzY=";
+@@ -19,15 +22,19 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+-    installManPage scraper.1
++    installManPage scraper/scraper.1
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Tool to query HTML files with CSS selectors";
+     mainProgram = "scraper";
+-    homepage = "https://github.com/causal-agent/scraper";
+-    changelog = "https://github.com/causal-agent/scraper/releases/tag/v${version}";
++    homepage = "https://github.com/rust-scraper/scraper";
++    changelog = "https://github.com/rust-scraper/scraper/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.isc;
+     maintainers = [ ];
+   };
+-}
++})
