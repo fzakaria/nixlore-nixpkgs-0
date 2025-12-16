@@ -1,61 +1,66 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/sshd: add enableRecommendedAlgorithms option
-Date: Tue, 16 Dec 2025 11:50:50 +0000
-Message-ID: <471330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests/openssh: move order-dependent test to top
+Date: Tue, 16 Dec 2025 11:50:51 +0000
+Message-ID: <471330.patch.23d7be2248a3@nixpkgs.nixlore.dev>
+In-Reply-To: <471330@nixpkgs.nixlore.dev>
+References: <471330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471330/commits/23d7be2248a34bed2d29d9997a812c3f08ea10ce
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit, NixOS enabled a set of curated algorithms for OpenSSH.
-
-This commit allows users to opt-out of this curation, and instead use the upstream algorithms. This also allows users to set Ciphers/KexAlgorithms/Macs themselves without lib.mkForce (and thus wield NixOS modules to build the list).
-
-Tests have been added to ensure test this new option works.
-
-I removed the part of the description that mentioned https://stribika.github.io/2015/01/04/secure-secure-shell.html and https://infosec.mozilla.org/guidelines/openssh#modern-openssh-67 since we have long since deviated from those.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When working on nixosTests.openssh, I keep forgetting that there is
+order-dependence, despite me adding a comment about this in commit
+41911ed so let's solve ordering
+once-and-for-all but making the order-dependent machine
+predictably-first.
 ---
+ nixos/tests/openssh.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471330
-base-commit: 4eb3c802539f72fe7538cb049c65ae2cb27a45e6
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 97ed224b5afb..fca192c15fc7 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -90,9 +90,11 @@ in
+         ];
+       };
+ 
+-    server-lazy-socket = {
++    # IP addresses are allocated according to the alphabetical order of the machine name, and since tests rely on the IP address of this machine, let's name it so it's order (and thus address) is predictable.
++    aaa-server-lazy-socket = {
+       virtualisation.vlans = [
+         1
++        # Allocate another VLAN so we can exercise listening on a non-standard address.
+         2
+       ];
+       services.openssh = {
+@@ -302,7 +304,7 @@ in
+ 
+     server_lazy.wait_for_unit("sshd.socket", timeout=60)
+     server_localhost_only_lazy.wait_for_unit("sshd.socket", timeout=60)
+-    server_lazy_socket.wait_for_unit("sshd.socket", timeout=60)
++    aaa_server_lazy_socket.wait_for_unit("sshd.socket", timeout=60)
+ 
+     # sshd-keygen is a oneshot unit, so just wait for multi-user.target, which
+     # pulls it in.
+@@ -340,14 +342,14 @@ in
+             timeout=30
+         )
+ 
+-    with subtest("socket activation on a non-standard port"):
++    with subtest("socket activation on a non-standard address and port"):
+         client.succeed(
+             "cat ${snakeOilPrivateKey} > privkey.snakeoil"
+         )
+         client.succeed("chmod 600 privkey.snakeoil")
+         # The final segment in this IP is allocated according to the alphabetical order of machines in this test.
+         client.succeed(
+-            "ssh -p 2222 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@192.168.2.5 true",
++            "ssh -p 2222 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@192.168.2.1 true",
+             timeout=30
+         )
+ 
