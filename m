@@ -1,63 +1,31 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcan: init at 0.5.0
-Date: Tue, 16 Dec 2025 14:59:57 +0000
-Message-ID: <471049.c3660990327@nixpkgs.nixlore.dev>
-In-Reply-To: <471049@nixpkgs.nixlore.dev>
-References: <471049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeno: 2.0.18 -> 2.0.19
+Date: Tue, 16 Dec 2025 15:01:37 +0000
+Message-ID: <470674.c3660998380@nixpkgs.nixlore.dev>
+In-Reply-To: <470674@nixpkgs.nixlore.dev>
+References: <470674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471049#issuecomment-3660990327
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470674#issuecomment-3660998380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@RossSmyth wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RossSmyth is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 471049`
-Commit: [`ab72f855e8ec37aa9b4f5f02d6bcfbb7485aa156`](https://github.com/NixOS/nixpkgs/commit/ab72f855e8ec37aa9b4f5f02d6bcfbb7485aa156) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab72f855e8ec37aa9b4f5f02d6bcfbb7485aa156..pull/471049/head))
-Merge: [`fb5e65928449d7e031507d08ba13335cebe71816`](https://github.com/NixOS/nixpkgs/commit/fb5e65928449d7e031507d08ba13335cebe71816)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/20259025550
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.fastcan
-- python312Packages.fastcan.dist
-- python313Packages.fastcan
-- python313Packages.fastcan.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.fastcan
-- python312Packages.fastcan.dist
-- python313Packages.fastcan
-- python313Packages.fastcan.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.fastcan
-- python312Packages.fastcan.dist
-- python313Packages.fastcan
-- python313Packages.fastcan.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.fastcan
-- python312Packages.fastcan.dist
-- python313Packages.fastcan
-- python313Packages.fastcan.dist
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
