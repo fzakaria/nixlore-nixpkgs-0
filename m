@@ -1,53 +1,80 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
-Date: Tue, 16 Dec 2025 13:16:02 +0000
-Message-ID: <471340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] knot-resolver*_6: simplify path overrides
+Date: Tue, 16 Dec 2025 13:16:03 +0000
+Message-ID: <471340.patch.67bb1368ec08@nixpkgs.nixlore.dev>
+In-Reply-To: <471340@nixpkgs.nixlore.dev>
+References: <471340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340/commits/67bb1368ec0854635900d7f0b30895d8b1a0a910
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] N/A Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../by-name/kn/knot-resolver-manager_6/package.nix |  1 -
+ pkgs/by-name/kn/knot-resolver_6/package.nix        | 12 ++----------
+ pkgs/by-name/kn/knot-resolver_6/paths.patch        | 14 ++++++++++++++
+ 3 files changed, 16 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/by-name/kn/knot-resolver_6/paths.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471340
-base-commit: e92fd59d0d6933b61bec2e3bd88c80f44ab290e3
+diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
+index c7c6f7d7f493..3d3b4c89d326 100644
+--- a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
++++ b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
+@@ -23,7 +23,6 @@ python3Packages.buildPythonPackage {
+   # But the install-time etc differs from a sensible run-time etc.
+   postPatch = ''
+     substitute '${knot-resolver.unwrapped.config_py}'/knot_resolver/constants.py ./python/knot_resolver/constants.py \
+-      --replace-fail '${knot-resolver.unwrapped.out}/etc' '/etc' \
+       --replace-fail '${knot-resolver.unwrapped.out}/sbin' '${knot-resolver}/bin'
+   ''
+   # On non-Linux let's simplify construction of the knot-resolver command line,
+diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
+index f961f28e4209..b49175965034 100644
+--- a/pkgs/by-name/kn/knot-resolver_6/package.nix
++++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
+@@ -56,20 +56,12 @@ let
+         excludes = [ "NEWS" ];
+         hash = "sha256-3w33v8UfhGdA50BlkfHpQLFxg+5ELk0lp7RzgvkSzK8=";
+       })
++      # Install-time paths sometimes differ from run-time paths in nixpkgs.
++      ./paths.patch
+     ];
+ 
+-    # Path fixups for the NixOS service.
+     # systemd Exec* options are difficult to override in NixOS *if present*, so we drop them.
+     postPatch = ''
+-      patch meson.build <<EOF
+-      @@ -50,2 +50,3 @@
+-      -systemd_work_dir = prefix / get_option('localstatedir') / 'lib' / 'knot-resolver'
+-      -systemd_cache_dir = prefix / get_option('localstatedir') / 'cache' / 'knot-resolver'
+-      +systemd_work_dir  = '/var/lib/knot-resolver'
+-      +systemd_cache_dir = '/var/cache/knot-resolver'
+-      +run_dir = '/run/knot-resolver'
+-      EOF
+-
+       sed -e '/^ExecStart=/d' -e '/^ExecReload=/d' \
+         -i systemd/knot-resolver.service.in
+     ''
+diff --git a/pkgs/by-name/kn/knot-resolver_6/paths.patch b/pkgs/by-name/kn/knot-resolver_6/paths.patch
+new file mode 100644
+index 000000000000..75d2fcea9c57
+--- /dev/null
++++ b/pkgs/by-name/kn/knot-resolver_6/paths.patch
+@@ -0,0 +1,14 @@
++--- a/meson.build
+++++ b/meson.build
++@@ -50,2 +50,3 @@
++-systemd_work_dir = prefix / get_option('localstatedir') / 'lib' / 'knot-resolver'
++-systemd_cache_dir = prefix / get_option('localstatedir') / 'cache' / 'knot-resolver'
+++systemd_work_dir  = '/var/lib/knot-resolver'
+++systemd_cache_dir = '/var/cache/knot-resolver'
+++run_dir = '/run/knot-resolver'
++
++--- a/python/knot_resolver/constants.py.in
+++++ b/python/knot_resolver/constants.py.in
++@@ -12 +12 @@
++-ETC_DIR = Path("@etc_dir@")
+++ETC_DIR = Path("/etc/knot-resolver")
