@@ -1,56 +1,27 @@
-From: "Matt Burdan" <burdz@burdz.net>
+From: "thislooksfun" <thislooksfun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codefresh: 0.89.2 -> 0.89.6
-Date: Tue, 16 Dec 2025 07:59:50 +0000
-Message-ID: <471281.patch.fd64a5ffa10b@nixpkgs.nixlore.dev>
-In-Reply-To: <471281@nixpkgs.nixlore.dev>
-References: <471281@nixpkgs.nixlore.dev>
+Subject: Unable to build aarch64-linux flake
+Date: Tue, 16 Dec 2025 08:05:38 +0000
+Message-ID: <471282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471281/commits/fd64a5ffa10b79f46fe3631c012cc3bd0537e793
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471282
+X-GitHub-Login: thislooksfun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit abece88eb3cb016d0bd4e3863d25c80c7a2f432a)
----
- pkgs/by-name/co/codefresh/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+I am trying to set up a Raspberry Pi using NixOS. I got it running initially, but when I tried to integrate it into my flake setup it started failing with:
 
-diff --git a/pkgs/by-name/co/codefresh/package.nix b/pkgs/by-name/co/codefresh/package.nix
-index f825c2b9f0d8..c0e52e55b5ae 100644
---- a/pkgs/by-name/co/codefresh/package.nix
-+++ b/pkgs/by-name/co/codefresh/package.nix
-@@ -11,18 +11,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "codefresh";
--  version = "0.89.2";
-+  version = "0.89.6";
- 
-   src = fetchFromGitHub {
-     owner = "codefresh-io";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Cf3I+w0rVsjsu+m+vE/pOcASYTmsRi0yAQVpJkYbzUU=";
-+    hash = "sha256-MlK+vWS2ylrWjnsNFP/FRr6YWXlpfE3Z6vMiNJvvdv0=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-wD3BmWjrFGkNqUhbo2TrWLwgo2o2MiQn7X3fyDYt5dw=";
-+    hash = "sha256-CZFS13UqPiJtLFCkeSTp2GSJw+QY48ob4zgfaPm057U=";
-   };
-   nativeBuildInputs = [
-     yarnConfigHook
-@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/codefresh-io/cli";
-     license = lib.licenses.mit;
-     mainProgram = "codefresh";
--    maintainers = [ lib.maintainers.takac ];
-+    maintainers = [
-+      lib.maintainers.burdzwastaken
-+      lib.maintainers.takac
-+    ];
-   };
- })
+```
+error:
+       … while setting up the build environment
+
+       error: getting attributes of path '/nix/store/5pcm0r8gs9x5wcj391axfh3wr1m8gdrf-stub-ld-aarch64-unknown-linux-musl': No such file or directory
+```
+
+All I did was copy the `/etc/nixos/configuration.nix` and `/etc/nixos/hardware-configuration.nix` into my flake repo, and add a new output with `system = "aarch64-linux";` that loads the `configuration.nix`. Even with just that change, it still fails. It was working fine before I turned it into a flake, so I'm not sure why it has started doing it now.
+
+I am using unstable nixpkgs (09b8fda8959d761445f12b55f380d90375a1d6bb). I don't have an easy link to my config, but I can try to extract parts if needed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471282
