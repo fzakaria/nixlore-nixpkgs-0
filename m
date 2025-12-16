@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] pywal16: fix missing dependency; allow build with backends
-Date: Tue, 16 Dec 2025 13:31:10 +0000
-Message-ID: <471345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pywal16: fix missing imagemagick dependency
+Date: Tue, 16 Dec 2025 13:31:11 +0000
+Message-ID: <471345.patch.9632d54b48ec@nixpkgs.nixlore.dev>
+In-Reply-To: <471345@nixpkgs.nixlore.dev>
+References: <471345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471345/commits/9632d54b48ec607b06f1358720a7a8bc52f7b37d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470945.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: kylosus <jokersus.cava@gmail.com>
+Co-authored-by: Aleksana <me@aleksana.moe>
+(cherry picked from commit 6823b3173631183967fb13de498a9d3e7952b1db)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471345
-base-commit: f92e917d0cefd3eca9d56ae25d689da841a989fd
+ pkgs/by-name/py/pywal16/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
+index 69eae9a177d2..0dc83e2f706f 100644
+--- a/pkgs/by-name/py/pywal16/package.nix
++++ b/pkgs/by-name/py/pywal16/package.nix
+@@ -28,6 +28,8 @@ python3.pkgs.buildPythonApplication rec {
+     imagemagick
+   ];
+ 
++  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ imagemagick ]}" ];
++
+   postInstall = ''
+     installManPage data/man/man1/wal.1
+   '';
