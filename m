@@ -1,48 +1,17 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] servo: 0.0.2 -> 0.0.3
-Date: Tue, 16 Dec 2025 14:52:13 +0000
-Message-ID: <471370.patch.70db0450eb4a@nixpkgs.nixlore.dev>
-In-Reply-To: <471370@nixpkgs.nixlore.dev>
-References: <471370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] treewide: fix typos in python3Packages srcs that prevent build from being found
+Date: Tue, 16 Dec 2025 14:52:25 +0000
+Message-ID: <471180.c3660952446@nixpkgs.nixlore.dev>
+In-Reply-To: <471180@nixpkgs.nixlore.dev>
+References: <471180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471370/commits/70db0450eb4af2cc70ba0d579d5c323f5119d951
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180#issuecomment-3660952446
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/servo/servo/releases/tag/v0.0.3
----
- pkgs/by-name/se/servo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I would like to merge some parts of this already, namely the renames.
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 6f0119bd67e5..fd6b64e8ea70 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -65,13 +65,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "servo";
--  version = "0.0.2";
-+  version = "0.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "servo";
-     repo = "servo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mhZaAyLznchFUd9f2HqD7th3RDO2inH6U3L5PcZLPFA=";
-+    hash = "sha256-XMDt3q3LgKtGCgwuf/+0ZF2EfkUENM+mp4icZAyqGiw=";
-     # Breaks reproducibility depending on whether the picked commit
-     # has other ref-names or not, which may change over time, i.e. with
-     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
-@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-jrspfHjJgNAzuCtFqOE7dwgMN02NwVkCOisYAOE8CrU=";
-+  cargoHash = "sha256-FR9/5aZ7e2ekYYCFQMr55JXuJScqjDKb4o+w6nNr4yo=";
- 
-   # set `HOME` to a temp dir for write access
-   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+@SuperSandro2000  Are the renames the packages that change only `src.pname`? Or are they everything that is not under consideration for dropping? (Sorry, still learning the nixpkgs jargon)
