@@ -1,19 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.agda-categories: fix hash mismatch error
-Date: Tue, 16 Dec 2025 09:26:28 +0000
-Message-ID: <471235.r3582138581@nixpkgs.nixlore.dev>
-In-Reply-To: <471235@nixpkgs.nixlore.dev>
-References: <471235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2025-04-09 -> 0.14.0-unstable-2025-12-14
+Date: Tue, 16 Dec 2025 09:27:26 +0000
+Message-ID: <471296.merged.1765877246@nixpkgs.nixlore.dev>
+In-Reply-To: <471296@nixpkgs.nixlore.dev>
+References: <471296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471235#pullrequestreview-3582138581
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471296
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Weird, they must have updated the tag after the last update.
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Merged into master as a317f67419407233f6b5db7f19f2dc5dc6e9eafd.
