@@ -1,19 +1,28 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0.1.0-unstable-2025-11-08 -> 0.1.0-unstable-2025-12-16
-Date: Tue, 16 Dec 2025 20:27:43 +0000
-Message-ID: <471311.r3584821451@nixpkgs.nixlore.dev>
-In-Reply-To: <471311@nixpkgs.nixlore.dev>
-References: <471311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: replace `with` with `inherit` for clarity
+Date: Tue, 16 Dec 2025 20:29:26 +0000
+Message-ID: <471438.r3584827455@nixpkgs.nixlore.dev>
+In-Reply-To: <471438@nixpkgs.nixlore.dev>
+References: <471438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471311#pullrequestreview-3584821451
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471438#pullrequestreview-3584827455
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM.
+Makes sense, thank you.
+Tested with `nixos-rebuild build-vm` with
+```nix
+{ pkgs, ... }: {
+  console.useXkbConfig = true;
+  services.xserver.xkb.layout = "it";
+  users.users.root.password = "root";
+  services.getty.autologinUser = "root";
+}
+```
 
-Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
