@@ -1,37 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] nixos/nginx: skip try_files_is_evil_too by default
-Date: Tue, 16 Dec 2025 21:41:42 +0000
-Message-ID: <471466.patch.cc352ab916c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] nixos/nextcloud: fix unbounded regex match
+Date: Tue, 16 Dec 2025 21:41:43 +0000
+Message-ID: <471466.patch.1f51a9de1e85@nixpkgs.nixlore.dev>
 In-Reply-To: <471466@nixpkgs.nixlore.dev>
 References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/cc352ab916c896cd4b5b92fcb48a2009b5263cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/1f51a9de1e85bab221fa63fac92a3ed94dae2a4e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires individual trade-offs between stat() syscalls for requests
-and enabling the open file cache, which may not be desirable.
+https://gixy.io/plugins/unanchored_regex/
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index c47b09766f8c..d0d9d0b83838 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -1434,7 +1434,11 @@ in
- 
-         skips = lib.mkOption {
-           type = types.listOf types.str;
--          default = [ "default_server_flag" ];
-+          default = [
-+            "default_server_flag"
-+            # open_file_cache vs stat syscalls
-+            "try_files_is_evil_too"
-+          ];
-           example = [ "version_disclosure" ];
-           description = ''
-             List of gixy checks to skip.
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index b334dc3e4fab..aa672483f1f3 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1716,7 +1716,7 @@ in
+                 return 404;
+               '';
+             };
+-            "~ \\.php(?:$|/)" = {
++            "~ ^/.*\\.php(?:$|/)" = {
+               priority = 500;
+               extraConfig = ''
+                 # legacy support (i.e. static files and directories in cfg.package)
