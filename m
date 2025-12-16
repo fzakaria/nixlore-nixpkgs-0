@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.kdenlive: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-Date: Tue, 16 Dec 2025 14:34:50 +0000
-Message-ID: <469503.c3660870609@nixpkgs.nixlore.dev>
-In-Reply-To: <469503@nixpkgs.nixlore.dev>
-References: <469503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pnpm: refactor fetchDeps and configHook to top-level attributes
+Date: Tue, 16 Dec 2025 14:44:28 +0000
+Message-ID: <469437.c3660912397@nixpkgs.nixlore.dev>
+In-Reply-To: <469437@nixpkgs.nixlore.dev>
+References: <469437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469503#issuecomment-3660870609
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437#issuecomment-3660912397
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the modern GNOME dialog on GNOME, as a bonus...
+Should we do that here, or in a separate PR? This will cause a mass rebuild of all pnpm packages, as `nativeBuildInputs` will change
