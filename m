@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: remove entry from all-packages
-Date: Tue, 16 Dec 2025 08:12:36 +0000
-Message-ID: <468932.merged.1765872756@nixpkgs.nixlore.dev>
-In-Reply-To: <468932@nixpkgs.nixlore.dev>
-References: <468932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/moosefs: move to mfsgui
+Date: Tue, 16 Dec 2025 08:53:56 +0000
+Message-ID: <468988.c3659461096@nixpkgs.nixlore.dev>
+In-Reply-To: <468988@nixpkgs.nixlore.dev>
+References: <468988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468932
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468988#issuecomment-3659461096
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 759dd7367479213f9e8355e043392c6fc0f22d87.
+Hi, @markuskowa 
+
+test is done : https://logs.ofborg.org/?key=nixos/nixpkgs.468988&attempt_id=05dedaeb-1f6e-40db-9e08-03111404f5c3
+
+Best Regards
