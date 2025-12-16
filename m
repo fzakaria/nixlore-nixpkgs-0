@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angrr: 0.1.5 -> 0.2.0
-Date: Tue, 16 Dec 2025 15:08:41 +0000
-Message-ID: <471312.merged.1765897721@nixpkgs.nixlore.dev>
-In-Reply-To: <471312@nixpkgs.nixlore.dev>
-References: <471312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pywal16: 3.8.12 -> 3.8.13
+Date: Tue, 16 Dec 2025 15:08:51 +0000
+Message-ID: <471378.r3583593822@nixpkgs.nixlore.dev>
+In-Reply-To: <471378@nixpkgs.nixlore.dev>
+References: <471378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471312
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471378#pullrequestreview-3583593822
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ce7d0ad8b47ce5d83628158bef44f2f1473dfd0.
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
