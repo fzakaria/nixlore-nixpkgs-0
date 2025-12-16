@@ -1,17 +1,17 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 1.6.2 -> 1.6.4
-Date: Tue, 16 Dec 2025 16:16:05 +0000
-Message-ID: <471269.r3583909634@nixpkgs.nixlore.dev>
-In-Reply-To: <471269@nixpkgs.nixlore.dev>
-References: <471269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux: Make kernel builder a fixed-point helper
+Date: Tue, 16 Dec 2025 16:17:48 +0000
+Message-ID: <471118.rc2623923595@nixpkgs.nixlore.dev>
+In-Reply-To: <471118.patch.7259a16bcb3b@nixpkgs.nixlore.dev>
+References: <471118@nixpkgs.nixlore.dev> <471118.patch.7259a16bcb3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471269#pullrequestreview-3583909634
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471118#discussion_r2623923595
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
 
-Reviewed-by: RoGreat <RoGreat@users.noreply.github.com>
+You may want to decide how to pass them in subsequent changes.
