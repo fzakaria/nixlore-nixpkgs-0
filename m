@@ -1,27 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.34 -> 0.0.1-alpha.35
-Date: Tue, 16 Dec 2025 16:32:24 +0000
-Message-ID: <471379.c3661410641@nixpkgs.nixlore.dev>
-In-Reply-To: <471379@nixpkgs.nixlore.dev>
-References: <471379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cron-descriptor: 1.4.5 -> 2.0.6
+Date: Tue, 16 Dec 2025 16:33:53 +0000
+Message-ID: <471385.r3583986994@nixpkgs.nixlore.dev>
+In-Reply-To: <471385@nixpkgs.nixlore.dev>
+References: <471385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471379#issuecomment-3661410641
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471385#pullrequestreview-3583986994
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Nice, thank you!
 
-Command: `nixpkgs-review pr 471379`
-Commit: `34a0ca44bfbb807588fd2c3ea74ca82e853fac29`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Reviewed-by: phaer <phaer@users.noreply.github.com>
