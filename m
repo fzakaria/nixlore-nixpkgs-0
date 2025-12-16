@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chglog: 0.7.3 -> 0.7.4
-Date: Tue, 16 Dec 2025 01:46:29 +0000
-Message-ID: <471054.merged.1765849589@nixpkgs.nixlore.dev>
-In-Reply-To: <471054@nixpkgs.nixlore.dev>
-References: <471054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gopass: 1.16.0 -> 1.16.1, modernize
+Date: Tue, 16 Dec 2025 01:54:10 +0000
+Message-ID: <470593.rc2621475811@nixpkgs.nixlore.dev>
+In-Reply-To: <470593.rc2617355007@nixpkgs.nixlore.dev>
+References: <470593@nixpkgs.nixlore.dev> <470593.rc2617355007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471054
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470593#discussion_r2621475811
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e40ac75fc78ce355da33c545198c30dc5fccc9eb.
+> diff --git a/pkgs/by-name/gi/git-credential-gopass/package.nix b/pkgs/by-name/gi/git-credential-gopass/package.nix
+> @@ -21,7 +23,14 @@ buildGoModule (finalAttrs: {
+> [...]
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    gopass
+> +  ];
+
+I’ve just understood what “Automatic Runtime Dependencies” are as described in Nix Pill 9. Thanks a lot for your explanation!
