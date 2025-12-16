@@ -1,17 +1,15 @@
-From: "TudbuT" <TudbuT@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edname: 1.0.1 -> 1.0.2
-Date: Tue, 16 Dec 2025 11:01:56 +0000
-Message-ID: <470954.c3659968839@nixpkgs.nixlore.dev>
-In-Reply-To: <470954@nixpkgs.nixlore.dev>
-References: <470954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timidity: fix build with gcc15
+Date: Tue, 16 Dec 2025 11:16:41 +0000
+Message-ID: <470974.c3660023560@nixpkgs.nixlore.dev>
+In-Reply-To: <470974@nixpkgs.nixlore.dev>
+References: <470974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470954#issuecomment-3659968839
-X-GitHub-Login: TudbuT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470974#issuecomment-3660023560
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using `finalAttrs` instead of `rec` would make it nicer for overriding later.
-
-done and squashed
+From what I remember we send these kinds of changes to master.
