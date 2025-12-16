@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kate Temkin" <k@ktemkin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] ykush: init at 1.2.5
-Date: Tue, 16 Dec 2025 14:11:28 +0000
-Message-ID: <471357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ktemkin
+Date: Tue, 16 Dec 2025 14:11:29 +0000
+Message-ID: <471357.patch.5feb6d1c9cae@nixpkgs.nixlore.dev>
+In-Reply-To: <471357@nixpkgs.nixlore.dev>
+References: <471357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471357/commits/5feb6d1c9cae0a912b0b6f01770b13685d5e2687
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469647.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Burfeind, Jan-Niklas <jan-niklas.burfeind@sennheiser.com>
+(cherry picked from commit 971c9424832b97ec2ef4fad129b0d88220f7cf8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471357
-base-commit: a7de18d3336164a530b416052f9e685f3846a256
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd57056b137f..875f99332b75 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14189,6 +14189,13 @@
+     githubId = 9920871;
+     name = "Monotoko";
+   };
++  ktemkin = {
++    email = "kate@ktemk.in";
++    github = "ktemkin";
++    githubId = 1298105;
++    name = "Kate Temkin";
++    matrix = "@ktemkin:katesiria.org";
++  };
+   ktf = {
+     email = "giulio.eulisse@cern.ch";
+     github = "ktf";
