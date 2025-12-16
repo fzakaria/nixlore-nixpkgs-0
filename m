@@ -1,15 +1,15 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alglib -> 4.05.0 -> 4.06.0
-Date: Tue, 16 Dec 2025 15:52:15 +0000
-Message-ID: <470011.closed.1765900335@nixpkgs.nixlore.dev>
-In-Reply-To: <470011@nixpkgs.nixlore.dev>
-References: <470011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.143.0 -> 1.144.0
+Date: Tue, 16 Dec 2025 16:32:02 +0000
+Message-ID: <469837.c3661409222@nixpkgs.nixlore.dev>
+In-Reply-To: <469837@nixpkgs.nixlore.dev>
+References: <469837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470011
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469837#issuecomment-3661409222
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test matrix-synapse
