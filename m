@@ -1,33 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] nixos/nginx: skip ssl_ecdh_curve lint
-Date: Tue, 16 Dec 2025 21:41:56 +0000
-Message-ID: <471466.patch.f7734836a3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] nginx: don't lint config in failing config specialisation
+Date: Tue, 16 Dec 2025 21:41:57 +0000
+Message-ID: <471466.patch.dd7caf38132c@nixpkgs.nixlore.dev>
 In-Reply-To: <471466@nixpkgs.nixlore.dev>
 References: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/f7734836a3d36272cad089e3da0a7c03a4585131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466/commits/dd7caf38132c739d7684deecf38abad5379eec3b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue warns about PQ curve usage with older OpenSSL versions,
-but we provide OpenSSL 4.1 at this point, so not relevant.
+This is a test for the nginx reload behavior, not for gixy.
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/nginx/basic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 1058ea8a2eaf..e8e5ad6b4a9b 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -1440,6 +1440,8 @@ in
-             "try_files_is_evil_too"
-             # not proxy buffering is sensible for some services
-             "proxy_buffering_off"
-+            # we provide recent enough openssl versions
-+            "ssl_ecdh_curve"
-           ];
-           example = [ "version_disclosure" ];
-           description = ''
+diff --git a/nixos/tests/nginx/basic.nix b/nixos/tests/nginx/basic.nix
+index 65d9ea872e04..e050c5b0f403 100644
+--- a/nixos/tests/nginx/basic.nix
++++ b/nixos/tests/nginx/basic.nix
+@@ -83,6 +83,7 @@
+             };
+ 
+             reloadWithErrorsSystem.configuration = {
++              services.nginx.checkConfig.enable = false;
+               services.nginx.package = lib.mkForce pkgs.nginxMainline;
+               services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
+             };
