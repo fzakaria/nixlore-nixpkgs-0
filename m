@@ -1,27 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.20 -> 0.2.22
-Date: Tue, 16 Dec 2025 13:27:35 +0000
-Message-ID: <471341.r3583090766@nixpkgs.nixlore.dev>
-In-Reply-To: <471341@nixpkgs.nixlore.dev>
-References: <471341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: 1.7.2 -> 1.9.1
+Date: Tue, 16 Dec 2025 13:29:41 +0000
+Message-ID: <471243.merged.1765891781@nixpkgs.nixlore.dev>
+In-Reply-To: <471243@nixpkgs.nixlore.dev>
+References: <471243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471341#pullrequestreview-3583090766
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471341`
-Commit: `75e02225a831066c9e72020afb8490e470f0af1c`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prek
+Merged into master as a995100f06839b4903d6a51c91083dc999902904.
