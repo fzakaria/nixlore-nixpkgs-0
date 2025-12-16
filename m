@@ -1,42 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-plugin-update: no token fallback
-Date: Tue, 16 Dec 2025 16:07:33 +0000
-Message-ID: <471396.patch.21d418865b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <471396@nixpkgs.nixlore.dev>
-References: <471396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.13.12 -> 0.14.0
+Date: Tue, 16 Dec 2025 16:08:00 +0000
+Message-ID: <471388.c3661305979@nixpkgs.nixlore.dev>
+In-Reply-To: <471388@nixpkgs.nixlore.dev>
+References: <471388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471396/commits/21d418865b6f092645962010e74d4c65ef75fdbb
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471388#issuecomment-3661305979
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GraphQL endpoint introduced in previous tagging work requires a
-GITHUB_TOKEN. Fallback to `git ls-remote` when we don't have a token to
-work with.
+## `nixpkgs-review` result
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471388`
+Commit: [`bffac418ffdd27375303a5eba396e0e4e9cc2880`](https://github.com/NixOS/nixpkgs/commit/bffac418ffdd27375303a5eba396e0e4e9cc2880) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bffac418ffdd27375303a5eba396e0e4e9cc2880..pull/471388/head))
+Merge: [`5ef589d0c39c4bc2633e264da1f1b44df4e41521`](https://github.com/NixOS/nixpkgs/commit/5ef589d0c39c4bc2633e264da1f1b44df4e41521)
+
+Logs: https://github.com/Dvd-Znf/nixpkgs-review-gha/actions/runs/20273952998
+
 ---
- .../src/nixpkgs_plugin_update/__init__.py                 | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-index 22373aa4207b..1ddf7f58f17b 100644
---- a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-+++ b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
-@@ -288,6 +288,14 @@ class RepoGitHub(Repo):
-     @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-     def get_latest_tag(self) -> str | None:
-         try:
-+            if not self.token or self.token == "":
-+                log.info(
-+                    "No GitHub token available for %s/%s, using git ls-remote fallback",
-+                    self.owner,
-+                    self.repo,
-+                )
-+                return super().get_latest_tag()
-+
-             # FIXME: This fetches all tags. We need to find a way to check if a tag exists in
-             # an ancestor of the default branch.
-             query = """
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- television
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- television
