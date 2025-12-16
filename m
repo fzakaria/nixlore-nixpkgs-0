@@ -1,55 +1,68 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.jenkins: Allow tests to be independent from Jenkins home dir
-Date: Tue, 16 Dec 2025 04:42:50 +0000
-Message-ID: <471248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.jenkins: Allow tests to be independent from Jenkins home dir
+Date: Tue, 16 Dec 2025 04:42:51 +0000
+Message-ID: <471248.patch.95dea0ecd2f6@nixpkgs.nixlore.dev>
+In-Reply-To: <471248@nixpkgs.nixlore.dev>
+References: <471248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471248/commits/95dea0ecd2f62bcf89fcd1b4cf56e93ce146a22a
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of hard-coding the default directory, use the value from `services.jenkins.home`.
+Instead of hard-coding the default directory, use the value from
+`services.jenkins.home`.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ nixos/tests/jenkins.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471248
-base-commit: 3311669969d3cb070a90bccd068f2c28d793c91b
+diff --git a/nixos/tests/jenkins.nix b/nixos/tests/jenkins.nix
+index e54ef84d127d..11ed68e7f7f5 100644
+--- a/nixos/tests/jenkins.nix
++++ b/nixos/tests/jenkins.nix
+@@ -93,6 +93,7 @@
+       configWithoutJobs = "${nodes.master.system.build.toplevel}/specialisation/noJenkinsJobs";
+       jenkinsPort = nodes.master.services.jenkins.port;
+       jenkinsUrl = "http://localhost:${toString jenkinsPort}";
++      jenkinsHome = nodes.master.services.jenkins.home;
+     in
+     ''
+       start_all()
+@@ -112,12 +113,12 @@
+ 
+       with subtest("jobs are declarative"):
+           # Check that jobs are created on disk.
+-          master.wait_until_succeeds("test -f /var/lib/jenkins/jobs/job-1/config.xml")
+-          master.wait_until_succeeds("test -f /var/lib/jenkins/jobs/folder-1/config.xml")
+-          master.wait_until_succeeds("test -f /var/lib/jenkins/jobs/folder-1/jobs/job-2/config.xml")
++          master.wait_until_succeeds("test -f ${jenkinsHome}/jobs/job-1/config.xml")
++          master.wait_until_succeeds("test -f ${jenkinsHome}/jobs/folder-1/config.xml")
++          master.wait_until_succeeds("test -f ${jenkinsHome}/jobs/folder-1/jobs/job-2/config.xml")
+ 
+           # Verify that jenkins also sees the jobs.
+-          out = master.succeed("${pkgs.jenkins}/bin/jenkins-cli -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) list-jobs")
++          out = master.succeed("${pkgs.jenkins}/bin/jenkins-cli -s ${jenkinsUrl} -auth admin:$(cat ${jenkinsHome}/secrets/initialAdminPassword) list-jobs")
+           jobs = [x.strip() for x in out.splitlines()]
+           # Seeing jobs inside folders requires the Folders plugin
+           # (https://plugins.jenkins.io/cloudbees-folder/), which we don't have
+@@ -129,12 +130,12 @@
+           )
+ 
+           # Check that jobs are removed from disk.
+-          master.wait_until_fails("test -f /var/lib/jenkins/jobs/job-1/config.xml")
+-          master.wait_until_fails("test -f /var/lib/jenkins/jobs/folder-1/config.xml")
+-          master.wait_until_fails("test -f /var/lib/jenkins/jobs/folder-1/jobs/job-2/config.xml")
++          master.wait_until_fails("test -f ${jenkinsHome}/jobs/job-1/config.xml")
++          master.wait_until_fails("test -f ${jenkinsHome}/jobs/folder-1/config.xml")
++          master.wait_until_fails("test -f ${jenkinsHome}/jobs/folder-1/jobs/job-2/config.xml")
+ 
+           # Verify that jenkins also sees the jobs as removed.
+-          out = master.succeed("${pkgs.jenkins}/bin/jenkins-cli -s ${jenkinsUrl} -auth admin:$(cat /var/lib/jenkins/secrets/initialAdminPassword) list-jobs")
++          out = master.succeed("${pkgs.jenkins}/bin/jenkins-cli -s ${jenkinsUrl} -auth admin:$(cat ${jenkinsHome}/secrets/initialAdminPassword) list-jobs")
+           jobs = [x.strip() for x in out.splitlines()]
+           assert jobs == [], f"jobs != []: {jobs}"
+     '';
