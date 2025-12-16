@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] widelands: add asio 1.36.0 compat patch
-Date: Tue, 16 Dec 2025 08:11:52 +0000
-Message-ID: <470832.closed.1765872712@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 08:11:55 +0000
+Message-ID: <470832.reopened.1765872715@nixpkgs.nixlore.dev>
 In-Reply-To: <470832@nixpkgs.nixlore.dev>
 References: <470832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
