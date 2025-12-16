@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pantheon.elementary-screenshot: Do not use portals
-Date: Tue, 16 Dec 2025 14:56:44 +0000
-Message-ID: <471371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linphone: fix sdk hash
+Date: Tue, 16 Dec 2025 14:56:45 +0000
+Message-ID: <471087.c3660973728@nixpkgs.nixlore.dev>
+In-Reply-To: <471087@nixpkgs.nixlore.dev>
+References: <471087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471371
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471087#issuecomment-3660973728
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470686.
+I tried again and managed to fetch but got:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471371
-base-commit: f9349f29b22e8411eab750c858ed77a331d1cf74
+```
+error: hash mismatch in fixed-output derivation '/nix/store/y3yjvrac2pfnwp8bbayfd13cb2h6lp75-source.drv':
+         specified: sha256-YG+GF6En1r8AYoIj7E5hqPcmXidMmO0ZKVx/YC5w55I=
+            got:    sha256-n8s0+I/SzcLswKzYzjcJB/fSsfmUKVSP8wlrEpgzmEs=
+```
