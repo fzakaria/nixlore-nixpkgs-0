@@ -1,15 +1,28 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer: update Firelight Flagboy gpg key
-Date: Tue, 16 Dec 2025 13:47:07 +0000
-Message-ID: <470966.merged.1765892827@nixpkgs.nixlore.dev>
-In-Reply-To: <470966@nixpkgs.nixlore.dev>
-References: <470966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavasik: init at 3.2.0
+Date: Tue, 16 Dec 2025 13:47:11 +0000
+Message-ID: <470887.rc2623352260@nixpkgs.nixlore.dev>
+In-Reply-To: <470887.patch.4bdef930ac56@nixpkgs.nixlore.dev>
+References: <470887@nixpkgs.nixlore.dev> <470887.patch.4bdef930ac56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470887#discussion_r2623352260
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a6d88d46936076c5368cce4bf91d8db1ce1112.
+> diff --git a/pkgs/by-name/ca/cavasik/package.nix b/pkgs/by-name/ca/cavasik/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  };
+> +
+> +  pyproject = false;
+> +
+> +  build-system = with python3Packages; [
+> +    meson
+> +    ninja
+> +  ];
+
+```suggestion
+```
