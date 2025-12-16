@@ -1,17 +1,27 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: 1.2.4 -> 1.2.5
-Date: Tue, 16 Dec 2025 14:41:01 +0000
-Message-ID: <471347.r3583454502@nixpkgs.nixlore.dev>
-In-Reply-To: <471347@nixpkgs.nixlore.dev>
-References: <471347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpd: fix warning evaluation of bind_to_address
+Date: Tue, 16 Dec 2025 14:41:16 +0000
+Message-ID: <471284.rc2623564188@nixpkgs.nixlore.dev>
+In-Reply-To: <471284.rc2623326507@nixpkgs.nixlore.dev>
+References: <471284@nixpkgs.nixlore.dev> <471284.rc2623326507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471347#pullrequestreview-3583454502
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471284#discussion_r2623564188
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -371,13 +371,16 @@ in
+> [...]
+> -            "127.0.0.1"
+> -          ])
+> +          (
+> +            !(builtins.elem cfg.settings.bind_to_address [
+> +              "localhost"
+> +              "127.0.0.1"
+> +            ])
+> +            || (lib.hasPrefix "/" cfg.settings.bind_to_address)
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+Looks good, though I think you forgot to update the commit message.
