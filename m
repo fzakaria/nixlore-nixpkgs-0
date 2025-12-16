@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lord-Valen" <lord_valen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-25.11] zita-convolver: update license
-Date: Tue, 16 Dec 2025 00:27:25 +0000
-Message-ID: <471203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] zita-convolver: update license
+Date: Tue, 16 Dec 2025 00:27:26 +0000
+Message-ID: <471203.patch.e23e5b010927@nixpkgs.nixlore.dev>
+In-Reply-To: <471203@nixpkgs.nixlore.dev>
+References: <471203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471203/commits/e23e5b01092711bd41edcadc53780320e0a7fd08
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469149.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f8db1570a83ce85b91dca3007caaea6aa98b0dd1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471203
-base-commit: 9fa76741c5149b0ae6d72b216cbe7f18eb8a89a1
+ pkgs/by-name/zi/zita-convolver/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/zi/zita-convolver/package.nix b/pkgs/by-name/zi/zita-convolver/package.nix
+index 6320c11050b8..1ccdbb93220d 100644
+--- a/pkgs/by-name/zi/zita-convolver/package.nix
++++ b/pkgs/by-name/zi/zita-convolver/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     description = "Convolution library by Fons Adriaensen";
+     version = version;
+     homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/index.html";
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.magnetophon ];
+     platforms = lib.platforms.linux;
+   };
