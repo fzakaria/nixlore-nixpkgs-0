@@ -1,61 +1,79 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: Add termios2 patches for glibc 2.42 compat
-Date: Tue, 16 Dec 2025 07:26:45 +0000
-Message-ID: <471270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: Add termios2 patches for glibc 2.42 compat
+Date: Tue, 16 Dec 2025 07:26:46 +0000
+Message-ID: <471270.patch.baedcd56d4bc@nixpkgs.nixlore.dev>
+In-Reply-To: <471270@nixpkgs.nixlore.dev>
+References: <471270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471270/commits/baedcd56d4bc34def367c9c30c17a628c97235a0
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QEMU doesn't yet implement termios 2 (TCGETS2 etc), but glibc 2.42+ require on archs that have it for various terminal operations like isatty(). This causes, for example, programs like bash to mistakenly run in non-interactive mode.
+QEMU doesn't yet implement termios 2 (TCGETS2 etc), but glibc 2.42+
+require on archs that have it for various terminal operations like
+isatty(). This causes, for example, programs like bash to mistakenly run
+in non-interactive mode.
 
 Add patches for this from upstream Git repo.
-
-Patch series was tested by @Icenowy (thank you), including various cursed combinations like ppc64le host + riscv64 guest.
-
-Known issue: Setting non-standard baud rates on ppc guest and non-ppc host doesn't work. It didn't work before anyway and it's a rather minor problem compared to isatty() being broken.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../virtualization/qemu/default.nix           | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471270
-base-commit: 1686bb897d671ac66e3324bb548385ef29d8eeb2
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index c62b5cc27db1..7307cfac6be2 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -268,6 +268,50 @@ stdenv.mkDerivation (finalAttrs: {
+       sha256 = "sha256-oC+bRjEHixv1QEFO9XAm4HHOwoiT+NkhknKGPydnZ5E=";
+       revert = true;
+     })
++
++    # Implement termios2 (TCGETS2 etc) for glibc 2.42 compatibility. Should be in the next release.
++    # https://gitlab.com/qemu-project/qemu/-/issues/3065
++    # https://lore.kernel.org/qemu-devel/20260103153239.15787-1-dilfridge@gentoo.org/t/#u
++    (fetchpatch {
++      name = "0001-Add-termios2-support-to-linux-user.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/e9a8a10e84c1bf6e2e8be000e4dd5c83ba0d8470.patch";
++      hash = "sha256-Zc+ZjiSug3uT/F7+mmoYc2VXqw2MV6UubYqB+pr2dNY=";
++    })
++    (fetchpatch {
++      name = "0002-Add-termios2-support-to-alpha-target.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/8d8c6aeee8599a099e49ec4411f3d1e087ae40ad.patch";
++      hash = "sha256-5e5vUp9nr96ZmVA98W/ETReLbkofayysJXlx1Ck9gDs=";
++    })
++    (fetchpatch {
++      name = "0003-Add-termios2-support-to-hppa-target.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/edc741710acedd61011f937967b960d154794258.patch";
++      hash = "sha256-nls6eTOB06eqACjQ/r1sQvb9YaYmrpJcegsDGqKAOaI=";
++    })
++    (fetchpatch {
++      name = "0004-Add-termios2-support-to-mips-target.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/edf9184f4feb691b0f70dc544443db2380891598.patch";
++      hash = "sha256-GrBhyMq2QiCc+WlUwaB9j4G8vB3ipxJRV5Hvyab/5Fk=";
++    })
++    (fetchpatch {
++      name = "0005-Add-termios2-support-to-sh4-target.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/afbe0ff81c29d674b9c18a588bcaab34ddcb8a7b.patch";
++      hash = "sha256-h+9eC6H8/GJ85Lt1Y0ggdJbbgTIvDfIJkPQfX/FgO4c=";
++    })
++    (fetchpatch {
++      name = "0006-Add-termios2-support-to-sparc-target.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/947b971cad90375040f399899909a3f1f32b483f.patch";
++      hash = "sha256-/JvF25aSR2mBSvkpqupDySMJYZI+lv7L0YwhqiaDk3A=";
++    })
++    (fetchpatch {
++      name = "0007-linux-user-Add-missing-termios-baud-rates.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/4f22fcb5c67f40a36e6654f6cfaee23f9f9e93d1.patch";
++      hash = "sha256-CM81yL0/i+fmQe8qzemre13N3A74J1HIC7ilCbb7ESQ=";
++    })
++    (fetchpatch {
++      name = "0008-linux-user-fixup-termios2-related-things-on-PowerPC.patch";
++      url = "https://gitlab.com/qemu-project/qemu/-/commit/d68f0e2e906939bef076d0cd52f902d433c8c3da.patch";
++      hash = "sha256-vF47CKqg0wBBOUkHeJ3hv3nUHCftl2OwD3Nh0dL1PNk=";
++    })
+   ]
+   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
+ 
