@@ -1,19 +1,23 @@
-From: "jmir1" <jmir1@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.copyous: fix dependencies
-Date: Tue, 16 Dec 2025 12:35:37 +0000
-Message-ID: <469919.c3660319945@nixpkgs.nixlore.dev>
-In-Reply-To: <469919@nixpkgs.nixlore.dev>
-References: <469919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ykush: init at 1.2.5
+Date: Tue, 16 Dec 2025 13:15:17 +0000
+Message-ID: <469647.c3660473366@nixpkgs.nixlore.dev>
+In-Reply-To: <469647@nixpkgs.nixlore.dev>
+References: <469647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469919#issuecomment-3660319945
-X-GitHub-Login: jmir1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469647#issuecomment-3660473366
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in https://github.com/limwa/nixpkgs/commit/49a2635eaaee69b2c89301be953a6f63e2ddeb86.patch (https://github.com/NixOS/nixpkgs/pull/471156)
+@Aleksanaa Just got response from and afterwards talked with Sérgio (yepkits support).
+They're still supporting the software and currently working on both new devices and new software versions.
 
-Should I put an override when this is merged instead of manually packaging this extension?
+1.2.5 is the current supported version and 1.3.0 will be the supported one once they got rid of the beta marker on GitHub.
 
-The patching to include GSound and GDA is still necessary afaik
+Depending on the holidays this might be a matter of days or weeks, though.
+I'll take care of updating the package accordingly, once they got to that immediately.
+
+I think with this promise we can merge this. What do you think?
