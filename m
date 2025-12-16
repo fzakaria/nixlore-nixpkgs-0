@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pywal16: 3.8.12 -> 3.8.13
-Date: Tue, 16 Dec 2025 15:07:44 +0000
-Message-ID: <471378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pywal16: 3.8.12 -> 3.8.13
+Date: Tue, 16 Dec 2025 15:07:45 +0000
+Message-ID: <471378.patch.408835cf6384@nixpkgs.nixlore.dev>
+In-Reply-To: <471378@nixpkgs.nixlore.dev>
+References: <471378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471378/commits/408835cf638404ce385f18d4d396d429673cf7e0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470913.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 797ee406490344e46baf5e995fbc3c90c9d02b24)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471378
-base-commit: de1a28e83c4c2e2529f74b727090ad6bcca5be10
+ pkgs/by-name/py/pywal16/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
+index 69eae9a177d2..dd1012e9f8eb 100644
+--- a/pkgs/by-name/py/pywal16/package.nix
++++ b/pkgs/by-name/py/pywal16/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "pywal16";
+-  version = "3.8.12";
++  version = "3.8.13";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "eylles";
+     repo = "pywal16";
+     tag = version;
+-    hash = "sha256-5m7VXpiKkdGCKv+UzBZ91sVRbpveRr7YlPPXwrIP3bM=";
++    hash = "sha256-BKLvEmasMTcuH5olgZHzFN3DZT4lXD1FNBU8l8QGQAM=";
+   };
+ 
+   build-system = [ python3.pkgs.setuptools ];
