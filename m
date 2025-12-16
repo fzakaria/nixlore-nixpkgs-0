@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeno: 2.0.18 -> 2.0.19
-Date: Tue, 16 Dec 2025 15:01:37 +0000
-Message-ID: <470674.c3660998380@nixpkgs.nixlore.dev>
-In-Reply-To: <470674@nixpkgs.nixlore.dev>
-References: <470674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exaile: 4.2.0 -> 4.2.1
+Date: Tue, 16 Dec 2025 15:01:42 +0000
+Message-ID: <470824.c3660998731@nixpkgs.nixlore.dev>
+In-Reply-To: <470824@nixpkgs.nixlore.dev>
+References: <470824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470674#issuecomment-3660998380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470824#issuecomment-3660998731
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth wants to merge this PR.
+@ryneeverett wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RossSmyth is a maintainer of all touched packages.
+- :white_check_mark: ryneeverett is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryneeverett is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
