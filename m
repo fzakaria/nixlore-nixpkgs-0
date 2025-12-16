@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-automodapi: 0.21.0 -> 0.22.0
-Date: Tue, 16 Dec 2025 19:39:21 +0000
-Message-ID: <470935.merged.1765913961@nixpkgs.nixlore.dev>
-In-Reply-To: <470935@nixpkgs.nixlore.dev>
-References: <470935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: fix infra image pinning
+Date: Tue, 16 Dec 2025 19:43:22 +0000
+Message-ID: <470971.r3584686726@nixpkgs.nixlore.dev>
+In-Reply-To: <470971@nixpkgs.nixlore.dev>
+References: <470971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470935
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470971#pullrequestreview-3584686726
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2ff67bcc5c55a684ae9c060f5b80b0bbf9f3c40.
+Approved.
+
+Tested this branch vs. nixos-unstable locally and can indeed confirm the behavior. Thanks for fixing this!
+
+Reviewed-by: johanot <johanot@users.noreply.github.com>
