@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fulcio: 1.8.3 -> 1.8.4
-Date: Tue, 16 Dec 2025 20:11:58 +0000
-Message-ID: <471449.patch.262ea85bb305@nixpkgs.nixlore.dev>
-In-Reply-To: <471449@nixpkgs.nixlore.dev>
-References: <471449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algolia-cli: 1.7.1 -> 1.7.2
+Date: Tue, 16 Dec 2025 20:15:42 +0000
+Message-ID: <471393.merged.1765916142@nixpkgs.nixlore.dev>
+In-Reply-To: <471393@nixpkgs.nixlore.dev>
+References: <471393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471449/commits/262ea85bb305f65c88ef1c3e200fa1edc6c852cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471393
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fulcio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fu/fulcio/package.nix b/pkgs/by-name/fu/fulcio/package.nix
-index cdba3ec955da..c01675a30b48 100644
---- a/pkgs/by-name/fu/fulcio/package.nix
-+++ b/pkgs/by-name/fu/fulcio/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "fulcio";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "fulcio";
-     tag = "v${version}";
--    hash = "sha256-yR8Q1ksz1fB8sc8NA6Hr4dwe5VXerEgIQYiIpNTOEf8=";
-+    hash = "sha256-+5aYfHR8v7A5U73rTkXoUInWDt044JcPDwQt2iKaqBw=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -33,7 +33,7 @@ buildGoModule rec {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-G+vtNCm9Ecpj5IzxXojzcjGEQL47R5gNMFI/JCs7C0w=";
-+  vendorHash = "sha256-EtanisQJclkIh2m+M51kGrWvOP/4Y+Y2zbxfSJ25cLk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Merged into master as 210bf9d2181931c2991283ff22d33dd92d6d9b00.
