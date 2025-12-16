@@ -1,22 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ir-lv2: use src from web.archive, remove mainProgram
-Date: Tue, 16 Dec 2025 13:27:31 +0000
-Message-ID: <471260.rc2623287966@nixpkgs.nixlore.dev>
-In-Reply-To: <471260.rc2622698727@nixpkgs.nixlore.dev>
-References: <471260@nixpkgs.nixlore.dev> <471260.rc2622698727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.2.20 -> 0.2.22
+Date: Tue, 16 Dec 2025 13:27:35 +0000
+Message-ID: <471341.r3583090766@nixpkgs.nixlore.dev>
+In-Reply-To: <471341@nixpkgs.nixlore.dev>
+References: <471341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471260#discussion_r2623287966
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471341#pullrequestreview-3583090766
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/ir-lv2/package.nix b/pkgs/by-name/ir/ir-lv2/package.nix
-> @@ -49,6 +49,5 @@ stdenv.mkDerivation (finalAttrs: {
->      license = lib.licenses.gpl2;
->      maintainers = [ lib.maintainers.magnetophon ];
->      platforms = lib.platforms.linux;
-> -    mainProgram = "convert4chan";
+## `nixpkgs-review` result
 
-Of course, it is *not* correct to just remove this without any comment in a commit that says "use src from web.archive". The fact alone, that Mic92 had to ask why this is removed, clearly shows that this should have been a separate commit with a respective commit message to it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471341`
+Commit: `75e02225a831066c9e72020afb8490e470f0af1c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prek
