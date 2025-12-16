@@ -1,27 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pike: 8.0.2038 -> 9.0.11
-Date: Tue, 16 Dec 2025 00:41:57 +0000
-Message-ID: <470956.c3658195461@nixpkgs.nixlore.dev>
-In-Reply-To: <470956@nixpkgs.nixlore.dev>
-References: <470956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
+Date: Tue, 16 Dec 2025 00:42:02 +0000
+Message-ID: <470797.rc2621297812@nixpkgs.nixlore.dev>
+In-Reply-To: <470797.rc2617622714@nixpkgs.nixlore.dev>
+References: <470797@nixpkgs.nixlore.dev> <470797.rc2617622714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470956#issuecomment-3658195461
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#discussion_r2621297812
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
+> @@ -143,9 +143,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      homepage = "https://devel.freebsoft.org/speechd";
+> -    license = lib.licenses.gpl2Plus;
+> +    changelog = "https://github.com/brailcom/speechd/blob/${finalAttrs.src.rev}/NEWS";
+> +    license = [
+> +      lib.licenses.gpl2Only
+> +      lib.licenses.gpl3Only
+> +      lib.licenses.lgpl21Only
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I suspected that nix-init has been fooled by this file https://github.com/brailcom/speechd/blob/fbdb6b0bf25e1ec105d5d76e8fcd8a118e97c582/COPYING.GPL-3
 
-Command: `nixpkgs-review pr 470956`
-Commit: `1a4d2649e87e28acad5132bae0ab907204e86b8c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pike
+I rollback to the original
