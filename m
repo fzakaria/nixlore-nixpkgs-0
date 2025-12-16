@@ -1,28 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaver: 0.19.0 -> 0.20.0
-Date: Tue, 16 Dec 2025 23:16:46 +0000
-Message-ID: <471229.c3662837162@nixpkgs.nixlore.dev>
-In-Reply-To: <471229@nixpkgs.nixlore.dev>
-References: <471229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gi-docgen: fix build with structuredAttrs, clean up
+Date: Tue, 16 Dec 2025 23:18:47 +0000
+Message-ID: <471476.rc2625062540@nixpkgs.nixlore.dev>
+In-Reply-To: <471476.rc2625000411@nixpkgs.nixlore.dev>
+References: <471476@nixpkgs.nixlore.dev> <471476.rc2625000411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471229#issuecomment-3662837162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471476#discussion_r2625062540
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> diff --git a/pkgs/by-name/gi/gi-docgen/package.nix b/pkgs/by-name/gi/gi-docgen/package.nix
+> @@ -27,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+>      ninja
+>    ];
+>  
+> -  pythonPath = with python3.pkgs; [
+> +  propagatedBuildInputs = with python3.pkgs; [
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Unfortunately that indeed does also pollute the propagated build inputs.
+A weird issue is that the wrapper does get partially populated (e.g. `jinja2` and `markupsafe` are added where `markdown` is not), so I'll probably have to dig deeper into the wrapper generation code, that is probably doing something that is not compatible with `__structuredAttrs` at a lower level then... Drafting this PR for now - will open a new one if the solution is indeed way deeper into the system.
