@@ -1,40 +1,51 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/onlyoffice: Add NOTE to `securityNonceFile`
-Date: Tue, 16 Dec 2025 12:36:50 +0000
-Message-ID: <471335.patch.0f9e4925bd30@nixpkgs.nixlore.dev>
-In-Reply-To: <471335@nixpkgs.nixlore.dev>
-References: <471335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoofdpi: 0.12.0 -> 1.2.0
+Date: Tue, 16 Dec 2025 12:37:35 +0000
+Message-ID: <471328.c3660329253@nixpkgs.nixlore.dev>
+In-Reply-To: <471328@nixpkgs.nixlore.dev>
+References: <471328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471335/commits/0f9e4925bd30a1a8d99bfeffc42598556fbe3c35
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471328#issuecomment-3660329253
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`JK6^MWnHuS04rgR0Gle*oCb6lEL2S!Nd0i6!aMNC27dxhu&ADq$vlwjNQY9VwNQr` gave
+## `nixpkgs-review` result
 
-```
-nginx: [emerg] unknown "vlwjnqy9vwnqr" variable
-nginx: configuration file /etc/nginx/nginx.conf test failed
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I updated the system at the same time so it took a while to find
-the issue.
+Command: `nixpkgs-review pr 471328`
+Commit: [`aadce0cee946bedf6cd51cf362b05a37f0d040d5`](https://github.com/NixOS/nixpkgs/commit/aadce0cee946bedf6cd51cf362b05a37f0d040d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aadce0cee946bedf6cd51cf362b05a37f0d040d5..pull/471328/head))
+Merge: [`09ef5fa864577bf069786678500e71e8b23b66cb`](https://github.com/NixOS/nixpkgs/commit/09ef5fa864577bf069786678500e71e8b23b66cb)
+
+Logs: https://github.com/s0me1newithhand7s/nixpkgs-review-gha/actions/runs/20266908554
+
 ---
- nixos/modules/services/web-apps/onlyoffice.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
-index 2d0316761ab3..d60c8017afb0 100644
---- a/nixos/modules/services/web-apps/onlyoffice.nix
-+++ b/nixos/modules/services/web-apps/onlyoffice.nix
-@@ -34,6 +34,8 @@ in
-         This file must be readable both by nginx and by the onlyoffice
-         documentserver. Since nginx is added to the onlyoffice group,
-         you may want to make the file readable to the onlyoffice group.
-+
-+        NOTE: The file must be a valid nginx configuration file. The secret must not contain `$` characters, as they will be interpreted as variables by nginx.
-       '';
-     };
- 
+  :white_check_mark: 1 package built:
+
+- spoofdpi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spoofdpi
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- spoofdpi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- spoofdpi
