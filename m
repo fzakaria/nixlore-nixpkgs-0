@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agdaPackages.agda-categories: fix hash mismatch error
-Date: Tue, 16 Dec 2025 09:31:44 +0000
-Message-ID: <471235.merged.1765877504@nixpkgs.nixlore.dev>
-In-Reply-To: <471235@nixpkgs.nixlore.dev>
-References: <471235@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Packages: many Python3Packages are not able to build src attribute
+Date: Tue, 16 Dec 2025 09:36:19 +0000
+Message-ID: <471115.c3659628739@nixpkgs.nixlore.dev>
+In-Reply-To: <471115@nixpkgs.nixlore.dev>
+References: <471115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471235
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471115#issuecomment-3659628739
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d2ecc099821a4ef7ce884ceaf3d099317dbbf1d.
+Thank you for mentioning this! I was hasty and am incorrect here. I've edited the initial comment
+
+The yt-dlp tld source (for me) seems to be a 404. But, the youtube-dl github is around and has the relevant release. So, maybe we can use that instead.
