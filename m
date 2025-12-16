@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gi-docgen: fix build with structuredAttrs, clean up
-Date: Tue, 16 Dec 2025 22:31:05 +0000
-Message-ID: <471476.closed.1765924265@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 22:31:06 +0000
+Message-ID: <471476.reopened.1765924266@nixpkgs.nixlore.dev>
 In-Reply-To: <471476@nixpkgs.nixlore.dev>
 References: <471476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
