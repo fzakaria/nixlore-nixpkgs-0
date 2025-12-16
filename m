@@ -1,86 +1,65 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] scraper: modernize
-Date: Tue, 16 Dec 2025 11:06:52 +0000
-Message-ID: <471323.patch.05c578996061@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] scraper: 0.24.0 -> 0.25.0
+Date: Tue, 16 Dec 2025 11:06:53 +0000
+Message-ID: <471323.patch.47fddd0a8836@nixpkgs.nixlore.dev>
 In-Reply-To: <471323@nixpkgs.nixlore.dev>
 References: <471323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471323/commits/05c578996061b75e38a0f831dabc935317cd8080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471323/commits/47fddd0a883696de88322ab71f1534c9bdde1440
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Update GitHub repository owner
-  1. Web Archive snapshot showing the old URL:
-    https://web.archive.org/web/20240625100229/https://github.com/causal-agent/scraper
-  2. Web Archive snapshot confirming the transfer:
-    https://web.archive.org/web/20240910110851/https://github.com/causal-agent/scraper
-  3. Clarification commit in v0.25.0:
-    https://github.com/rust-scraper/scraper/commit/29b3d8f9f551ec2181a23a8d7dadd884516b1374
+Diff: https://github.com/rust-scraper/scraper/compare/v0.24.0...v0.25.0
 
-* Prefer `fetchFromGitHub`
-  `Cargo.lock` is available in the repository
+Changelog: https://github.com/rust-scraper/scraper/releases/tag/v0.25.0
 
-* Add `updateScript`
-
-* Prefer `finalAttrs`
+The version flag is introduced in this version.
 ---
- pkgs/by-name/sc/scraper/package.nix | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ pkgs/by-name/sc/scraper/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sc/scraper/package.nix b/pkgs/by-name/sc/scraper/package.nix
-index 23704a7d251f..52e84efd7715 100644
+index 52e84efd7715..79c41b79aeec 100644
 --- a/pkgs/by-name/sc/scraper/package.nix
 +++ b/pkgs/by-name/sc/scraper/package.nix
-@@ -1,17 +1,20 @@
- {
-   lib,
+@@ -3,21 +3,22 @@
    rustPlatform,
--  fetchCrate,
-+  fetchFromGitHub,
+   fetchFromGitHub,
    installShellFiles,
-+  nix-update-script,
++  versionCheckHook,
+   nix-update-script,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "scraper";
-   version = "0.24.0";
+-  version = "0.24.0";
++  version = "0.25.0";
  
--  src = fetchCrate {
--    inherit pname version;
--    hash = "sha256-/WdzwqwxTZiWyLV/W0nsMgVJ+o3wJU6u0gOMZva+WSM=";
-+  src = fetchFromGitHub {
-+    owner = "rust-scraper";
-+    repo = "scraper";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-T4a5eRWapDPctF8Nc2kIlgJGTckqlvt2ujARsNZH06k=";
+   src = fetchFromGitHub {
+     owner = "rust-scraper";
+     repo = "scraper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-T4a5eRWapDPctF8Nc2kIlgJGTckqlvt2ujARsNZH06k=";
++    hash = "sha256-SGYusb+8MKz4vXjZZlM+bpmrshmts+FZLjR44DyHYqg=";
    };
  
-   cargoHash = "sha256-0k8tYJbsWRAWn7stsodC8qkzzl3O8AZ1QrQ7i/n2YzY=";
-@@ -19,15 +22,19 @@ rustPlatform.buildRustPackage rec {
+-  cargoHash = "sha256-0k8tYJbsWRAWn7stsodC8qkzzl3O8AZ1QrQ7i/n2YzY=";
++  cargoHash = "sha256-vbJMOVur2QE0rFo1OJkSsuNzTOzn22ty5Py3gozDEzs=";
+ 
    nativeBuildInputs = [ installShellFiles ];
  
-   postInstall = ''
--    installManPage scraper.1
-+    installManPage scraper/scraper.1
+@@ -25,6 +26,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installManPage scraper/scraper.1
    '';
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
 +
-   meta = {
-     description = "Tool to query HTML files with CSS selectors";
-     mainProgram = "scraper";
--    homepage = "https://github.com/causal-agent/scraper";
--    changelog = "https://github.com/causal-agent/scraper/releases/tag/v${version}";
-+    homepage = "https://github.com/rust-scraper/scraper";
-+    changelog = "https://github.com/rust-scraper/scraper/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.isc;
-     maintainers = [ ];
+   passthru = {
+     updateScript = nix-update-script { };
    };
--}
-+})
