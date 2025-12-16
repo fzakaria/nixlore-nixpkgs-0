@@ -1,21 +1,15 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgl: init at 0.17.0
-Date: Tue, 16 Dec 2025 05:29:24 +0000
-Message-ID: <469914.c3658910860@nixpkgs.nixlore.dev>
-In-Reply-To: <469914@nixpkgs.nixlore.dev>
-References: <469914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alglib -> 4.05.0 -> 4.06.0
+Date: Tue, 16 Dec 2025 06:11:09 +0000
+Message-ID: <470011.c3658995691@nixpkgs.nixlore.dev>
+In-Reply-To: <470011@nixpkgs.nixlore.dev>
+References: <470011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914#issuecomment-3658910860
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470011#issuecomment-3658995691
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the co-author but i think the message has to be
-```
-rgl: init at 0.17.0
-
-Co-authroed-by: adam <me@adamperkowski.dev>
-```
-with the second line being empty for it to work :)
+I used the bot update. You commit message is still wrong, the first `->` should be a `:`.
