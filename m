@@ -1,28 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MaddyGuthridge" <MaddyGuthridge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.150 -> 1.0.152
-Date: Tue, 16 Dec 2025 06:41:23 +0000
-Message-ID: <470815.c3659062536@nixpkgs.nixlore.dev>
-In-Reply-To: <470815@nixpkgs.nixlore.dev>
-References: <470815@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_jellyfin-media-player_1.12.0_=E2=86=92_jell?= =?utf-8?q?yfin-desktop_2.0.0?=
+Date: Tue, 16 Dec 2025 06:45:24 +0000
+Message-ID: <470865.c3659073322@nixpkgs.nixlore.dev>
+In-Reply-To: <470865@nixpkgs.nixlore.dev>
+References: <470865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470815#issuecomment-3659062536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470865#issuecomment-3659073322
+X-GitHub-Login: MaddyGuthridge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi wants to merge this PR.
+Currently, attempting to install `jellyfin-media-player` on NixOS 25.11 after allowing the insecure dependency causes Chromium to be compiled from source. On most machines, this process takes upwards of 6 hours, and is an enormous waste of electricity.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: delafthi is a maintainer of all touched packages.
+Now that v2.0.0 has released, I'll be using the unstable version of this package, but it would be excellent if the improvements were backported to 25.11, as the current situation results in errors that are extremely confusing for new users (such as myself), with workarounds that make things even worse.
 
-:x: Pull Request could not be merged (#305350)
+However, for people who wish to continue using stable packages, you can force it to use the dependency from 25.11:
+
+```nix
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  # Add the 25.05 channel declaratively
+  nixos2505 = fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-25.05.tar.gz";
+in
+{
+  nixpkgs.config = {
+    packageOverrides = pkgs: {
+      nixos2505 = import nixos2505 {
+        config = config.nixpkgs.config;
+      };
+    };
+  };
+  environment.systemPackages = with pkgs; [
+    # If we don't use jellyfin-media-player from 25.05,
+    # it will compile chromium from source. AAAAAAAAAAAAAAAAAAAAA!
+    nixos2505.jellyfin-media-player
+  ];
+}
+```
