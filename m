@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fastcan: init at 0.5.0
-Date: Tue, 16 Dec 2025 14:21:00 +0000
-Message-ID: <471049.rc2623485082@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 14:34:06 +0000
+Message-ID: <471049.rc2623538422@nixpkgs.nixlore.dev>
 In-Reply-To: <471049.rc2623287796@nixpkgs.nixlore.dev>
 References: <471049@nixpkgs.nixlore.dev> <471049.rc2623287796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471049#discussion_r2623485082
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471049#discussion_r2623538422
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    "-o cache_dir=$HOME/"
 > +  ];
 
-Oh yes, in this case you might `cd fastcan/tests` instead of `rm -rf fastcan`.
+I think there are still potential issue with it, because there are 2 test folders inside the the fastcan directory:
+```
+fastcan/narx/tests
+fastcan/tests
+```
+I believe I would have to first move them to a separate `tests` folder outside `fastcan` and then remove `fastcan` which likely might work.
