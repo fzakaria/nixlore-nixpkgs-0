@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: fix cross-compilation build
-Date: Tue, 16 Dec 2025 04:22:24 +0000
-Message-ID: <470353.c3658717978@nixpkgs.nixlore.dev>
-In-Reply-To: <470353@nixpkgs.nixlore.dev>
-References: <470353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: init at 1.3.2
+Date: Tue, 16 Dec 2025 06:17:30 +0000
+Message-ID: <470407.c3659009152@nixpkgs.nixlore.dev>
+In-Reply-To: <470407@nixpkgs.nixlore.dev>
+References: <470407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470353#issuecomment-3658717978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470407#issuecomment-3659009152
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> I don't know if it can help, but the official port to AUR doesn't use the prepacked binaries: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=protonvpn-cli
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-470353-to-release-25.11 origin/release-25.11
-cd .worktree/backport-470353-to-release-25.11
-git switch --create backport-470353-to-release-25.11
-git cherry-pick -x 0dd94f05b04768c808d19c2e28dfae19105e5c2f
-```
+You might be thinking of https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=proton-pass-cli-bin — that one uses the prepackaged binaries instead of building from source.
