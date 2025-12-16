@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benjamindoron" <benjamindoron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sipp: 3.7.3-unstable-2025-01-22 -> 3.7.5
-Date: Sat, 13 Dec 2025 21:15:41 +0000
-Message-ID: <446257.merged.1765660541@nixpkgs.nixlore.dev>
-In-Reply-To: <446257@nixpkgs.nixlore.dev>
-References: <446257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Tue, 16 Dec 2025 20:48:38 +0000
+Message-ID: <446307.rc2624688144@nixpkgs.nixlore.dev>
+In-Reply-To: <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev> <446307.patch.72de654bfaff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#discussion_r2624688144
+X-GitHub-Login: benjamindoron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d9f516c4b1b710bc78f1654eddb4e6a96a4c6a.
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -706,10 +706,6 @@ in
+> [...]
+>              LockPersonality = true;
+>              RemoveIPC = true;
+> -            ReadWritePaths = [
+> -              rootDir
+> -              confDir
+> -            ];
+>              ProtectSystem = "strict";
+>              PrivateUsers = true;
+
+This prevents the service from using the group memberships it's been given, which means that logs can't be read. I encountered this for systemd-journal logs, but it would trigger for file-based logs next.
