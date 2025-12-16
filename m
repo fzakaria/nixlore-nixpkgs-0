@@ -1,21 +1,31 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] prmers: init at 4.15.35-alpha
-Date: Tue, 16 Dec 2025 18:40:37 +0000
-Message-ID: <470814.r3584490186@nixpkgs.nixlore.dev>
-In-Reply-To: <470814@nixpkgs.nixlore.dev>
-References: <470814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edname: 1.0.1 -> 1.0.2
+Date: Tue, 16 Dec 2025 18:41:19 +0000
+Message-ID: <470954.c3661901585@nixpkgs.nixlore.dev>
+In-Reply-To: <470954@nixpkgs.nixlore.dev>
+References: <470954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470814#pullrequestreview-3584490186
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470954#issuecomment-3661901585
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@TudbuT wants to merge this PR.
 
-This seems fine. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: TudbuT is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TudbuT is a maintainer of all touched packages.
 
-It might be a nixpkgs-ci bug since it motivates the stop with you "not being the maintainer" even though you are listed both in the package and in `maintainer-list.nix`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Reviewed-by: edwtjo <edwtjo@users.noreply.github.com>
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
