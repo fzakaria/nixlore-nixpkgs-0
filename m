@@ -1,112 +1,130 @@
 From: "Jairo Llopis" <jairo@moduon.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fowl: init at 25.10.0
-Date: Tue, 16 Dec 2025 09:46:38 +0000
-Message-ID: <471307.patch.e75823c44877@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.shwim: init at 26.2.0
+Date: Tue, 16 Dec 2025 09:46:39 +0000
+Message-ID: <471307.patch.3f3557079656@nixpkgs.nixlore.dev>
 In-Reply-To: <471307@nixpkgs.nixlore.dev>
 References: <471307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471307/commits/e75823c448779fd1afb5aa02ead8e84087197fb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471307/commits/3f35570796561f31680b81ba6b69dfc862945d26
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fowl/default.nix           | 73 +++++++++++++++++++
+ .../python-modules/shwim/default.nix          | 91 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/fowl/default.nix
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/development/python-modules/shwim/default.nix
 
-diff --git a/pkgs/development/python-modules/fowl/default.nix b/pkgs/development/python-modules/fowl/default.nix
+diff --git a/pkgs/development/python-modules/shwim/default.nix b/pkgs/development/python-modules/shwim/default.nix
 new file mode 100644
-index 000000000000..8a701960dcf7
+index 000000000000..a7e66ba5c703
 --- /dev/null
-+++ b/pkgs/development/python-modules/fowl/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/shwim/default.nix
+@@ -0,0 +1,91 @@
 +{
 +  attrs,
 +  buildPythonPackage,
 +  click,
++  copyDesktopItems,
 +  fetchFromGitHub,
++  fetchurl,
++  fowl,
 +  hatchling,
-+  humanize,
 +  lib,
 +  magic-wormhole,
-+  msgpack,
-+  pytest-twisted,
-+  pytestCheckHook,
-+  rich,
-+  setuptools,
-+  six,
++  makeBinaryWrapper,
++  makeDesktopItem,
++  tty-share,
 +  twisted,
 +}:
 +buildPythonPackage rec {
-+  pname = "fowl";
-+  version = "25.10.0";
++  pname = "shwim";
++  version = "26.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "meejah";
-+    repo = "fowl";
++    repo = "shwim";
 +    tag = version;
-+    hash = "sha256-HWe7/2Kem4rinFFqM8rlUh35w2VDhHwoPWypz/klyN0=";
++    hash = "sha256-+PSqAEd4SjFaMhII8kxrz/uAJSpw2UrElZM1H/BH+gY=";
 +  };
 +
 +  build-system = [
 +    hatchling
-+    setuptools
++  ];
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    copyDesktopItems
 +  ];
 +
 +  dependencies = [
++    twisted
 +    attrs
 +    click
-+    humanize
++    fowl
 +    magic-wormhole
-+    magic-wormhole.optional-dependencies.dilation
-+    msgpack
-+    rich
-+    six
-+    twisted
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-twisted
++  makeWrapperArgs = [
++    "--suffix PATH : ${lib.makeBinPath [ tty-share ]}"
 +  ];
 +
-+  # TODO Enable
-+  doCheck = false;
++  desktopItems = [
++    (makeDesktopItem {
++      name = "shwim";
++      exec = "shwim";
++      icon = "shwim";
++      desktopName = "Shwim";
++      comment = "Share terminal sessions over magic wormhole";
++      categories = [
++        "System"
++        "Utility"
++        "TerminalEmulator"
++      ];
++      terminal = true;
++    })
++  ];
 +
-+  # ipaddress is part of Python stdlib since 3.3
-+  pythonRemoveDeps = [ "ipaddress" ];
++  postInstall = ''
++    # Install icon
++    install -Dm644 ${
++      fetchurl {
++        url = "https://github.com/meejah/shwim/raw/main/media/logo-shell-256.png";
++        hash = "sha256-iOeWPfEHh4Kemb0n7UMQuYqJo4JixABGXtfatyZ+I5I=";
++      }
++    } $out/share/pixmaps/shwim.png
++  '';
 +
-+  pythonImportsCheck = [ "fowl" ];
++  pythonImportsCheck = [ "shwim" ];
 +
 +  installCheckPhase = ''
 +    runHook preInstallCheck
-+    $out/bin/fowl --help | grep Usage
++    $out/bin/shwim --help | grep Usage
 +    runHook postInstallCheck
 +  '';
 +
 +  meta = {
-+    description = "Forward over Wormhole: stream connections over magic-wormhole Dilation connections";
-+    homepage = "https://github.com/meejah/fowl";
++    description = "Share terminal sessions over magic wormhole";
++    homepage = "https://github.com/meejah/shwim";
 +    license = lib.licenses.mit;
-+    mainProgram = "fowl";
++    mainProgram = "shwim";
 +    maintainers = with lib.maintainers; [ yajo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd681c56e654..0b812525f4ce 100644
+index 0b812525f4ce..a65a0cf6e6f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5872,6 +5872,8 @@ self: super: with self; {
+@@ -17551,6 +17551,8 @@ self: super: with self; {
  
-   fountains = callPackage ../development/python-modules/fountains { };
+   shutilwhich = callPackage ../development/python-modules/shutilwhich { };
  
-+  fowl = callPackage ../development/python-modules/fowl { };
++  shwim = callPackage ../development/python-modules/shwim { };
 +
-   foxdot = callPackage ../development/python-modules/foxdot { };
+   sievelib = callPackage ../development/python-modules/sievelib { };
  
-   fpdf = callPackage ../development/python-modules/fpdf { };
+   signalslot = callPackage ../development/python-modules/signalslot { };
