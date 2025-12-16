@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] genemichaels: 0.9.2 -> 0.9.4
-Date: Tue, 16 Dec 2025 05:35:02 +0000
-Message-ID: <471253.patch.c5f1d0062786@nixpkgs.nixlore.dev>
-In-Reply-To: <471253@nixpkgs.nixlore.dev>
-References: <471253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixosTests.jenkins: Allow tests to be independent from Jenkins home dir
+Date: Tue, 16 Dec 2025 05:35:10 +0000
+Message-ID: <471254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471253/commits/c5f1d00627862fc2d5f02b38de37c4de6fb2a0d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471254
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/genemichaels/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #471248.
 
-diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
-index 3a61163920fc..f7826b9e310e 100644
---- a/pkgs/by-name/ge/genemichaels/package.nix
-+++ b/pkgs/by-name/ge/genemichaels/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "genemichaels";
--  version = "0.9.2";
-+  version = "0.9.4";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-jkEbIDbstAI2rLXe6G9171bIKG76vVyb8ycRKhhwP0A=";
-+    hash = "sha256-dXmIijGAcXuwtU9WbmuN1rAv7hY9Ah2JbGXAgPxq9k4=";
-   };
- 
--  cargoHash = "sha256-2dhAKZ8dTcaGk+IE+FR8J2eOKh37jd8BoM4wKMvvOmE=";
-+  cargoHash = "sha256-+eIUNblWdR+OA27NCtT+rueh5EcwvTr3CGf80Cn/r+4=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471254
+base-commit: 33c80e50d3d783a58107326539e15181971272ed
