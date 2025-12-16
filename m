@@ -1,24 +1,17 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: update on 2025-12-16
-Date: Tue, 16 Dec 2025 03:40:25 +0000
-Message-ID: <471237.patch.b2d767a9ad13@nixpkgs.nixlore.dev>
-In-Reply-To: <471237@nixpkgs.nixlore.dev>
-References: <471237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: fix missing python3Packages with those that live on pypi
+Date: Tue, 16 Dec 2025 03:42:08 +0000
+Message-ID: <471179.rc2621642182@nixpkgs.nixlore.dev>
+In-Reply-To: <471179.patch.eed29c3a947b@nixpkgs.nixlore.dev>
+References: <471179@nixpkgs.nixlore.dev> <471179.patch.eed29c3a947b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471237/commits/b2d767a9ad13aa5ce20353c3055be300d74bd1c6
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179#discussion_r2621642182
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- .../editors/vim/plugins/generated.nix         | 3604 ++++++++---------
- 1 file changed, 1802 insertions(+), 1802 deletions(-)
+> diff --git a/pkgs/development/python-modules/qnap-qsw/default.nix b/pkgs/development/python-modules/qnap-qsw/default.nix
 
-[nixlore: this patch is 714957 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b2d767a9ad13aa5ce20353c3055be300d74bd1c6.patch
+Can be dropped because Home Assistant switched to https://github.com/Noltari/aioqsw.
