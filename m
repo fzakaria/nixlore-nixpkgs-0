@@ -1,38 +1,55 @@
-From: "detroyejr" <detroyejr@outlook.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plex-desktop: add libgbm to satisfy auto-patchelf
-Date: Tue, 16 Dec 2025 21:40:44 +0000
-Message-ID: <471465.patch.c36097712f69@nixpkgs.nixlore.dev>
-In-Reply-To: <471465@nixpkgs.nixlore.dev>
-References: <471465@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] gixy: 0.1.21 -> 0.13.0; RFC: switch to maintained fork
+Date: Tue, 16 Dec 2025 21:41:38 +0000
+Message-ID: <471466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471465/commits/c36097712f69c6b0f5b802d4903be63d07c8eb47
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471466
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plex-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Switch from yandex upstream to MegaManSec's gixy-next fork.
 
-diff --git a/pkgs/by-name/pl/plex-desktop/package.nix b/pkgs/by-name/pl/plex-desktop/package.nix
-index af6b07a8bb5e..cd87a13beba3 100644
---- a/pkgs/by-name/pl/plex-desktop/package.nix
-+++ b/pkgs/by-name/pl/plex-desktop/package.nix
-@@ -9,6 +9,7 @@
-   lib,
-   libdrm,
-   libedit,
-+  libgbm,
-   libpulseaudio,
-   libva,
-   libxkbcommon,
-@@ -58,6 +59,7 @@ let
-       elfutils
-       ffmpeg_6-headless
-       libedit
-+      libgbm
-       libpulseaudio
-       libva
-       libxkbcommon
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471466
+base-commit: 4b080d13bdcbca9aeb12778c0a6b7e96c512e555
