@@ -1,32 +1,15 @@
-From: "ReStranger" <restranger@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hyprland: Update uwsm bin path
-Date: Tue, 16 Dec 2025 13:50:10 +0000
-Message-ID: <471349.patch.db1f7bc70bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <471349@nixpkgs.nixlore.dev>
-References: <471349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tun2proxy: 0.7.17 -> 0.7.18
+Date: Tue, 16 Dec 2025 13:50:20 +0000
+Message-ID: <471325.merged.1765893020@nixpkgs.nixlore.dev>
+In-Reply-To: <471325@nixpkgs.nixlore.dev>
+References: <471325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471349/commits/db1f7bc70bd397f690bf5abb28588e059626dea4
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: ReStranger <restranger@disroot.org>
----
- nixos/modules/programs/wayland/hyprland.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index 1c827fc6bf31..4b8afd4105e3 100644
---- a/nixos/modules/programs/wayland/hyprland.nix
-+++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -103,7 +103,7 @@ in
-           hyprland = {
-             prettyName = "Hyprland";
-             comment = "Hyprland compositor managed by UWSM";
--            binPath = "/run/current-system/sw/bin/Hyprland";
-+            binPath = "/run/current-system/sw/bin/start-hyprland";
-           };
-         };
-       })
+Merged into master as 600472ee8fb2f00039712ac5ae655102ead4f306.
