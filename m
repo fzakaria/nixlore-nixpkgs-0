@@ -1,21 +1,80 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linphone: fix sdk hash
+Subject: [PATCH 1/1] pantheon.elementary-screenshot: Do not use portals
 Date: Tue, 16 Dec 2025 14:56:45 +0000
-Message-ID: <471087.c3660973728@nixpkgs.nixlore.dev>
-In-Reply-To: <471087@nixpkgs.nixlore.dev>
-References: <471087@nixpkgs.nixlore.dev>
+Message-ID: <471371.patch.459f8731a161@nixpkgs.nixlore.dev>
+In-Reply-To: <471371@nixpkgs.nixlore.dev>
+References: <471371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471087#issuecomment-3660973728
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471371/commits/459f8731a161c3e056fd53c8f909bc34cd8be6e9
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried again and managed to fetch but got:
+We disabled x-d-p-pantheon due to elementary/portals issue 157,
+so hold back this since later versions enforce using portals.
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/y3yjvrac2pfnwp8bbayfd13cb2h6lp75-source.drv':
-         specified: sha256-YG+GF6En1r8AYoIj7E5hqPcmXidMmO0ZKVx/YC5w55I=
-            got:    sha256-n8s0+I/SzcLswKzYzjcJB/fSsfmUKVSP8wlrEpgzmEs=
-```
+(cherry picked from commit 4cdf8a951592893d58bb42c974b2c706ab23b762)
+---
+ .../apps/elementary-screenshot/default.nix    | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+index 141c494ef0d5..b16759e0de6e 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+@@ -6,24 +6,27 @@
+   ninja,
+   pkg-config,
+   vala,
+-  wrapGAppsHook4,
++  wrapGAppsHook3,
+   gdk-pixbuf,
+   glib,
+-  granite7,
+-  gtk4,
+-  libportal,
++  granite,
++  gtk3,
++  libhandy,
+   nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-screenshot";
+-  version = "8.0.3";
++  # nixpkgs-update: no auto update
++  # We disabled x-d-p-pantheon due to https://github.com/elementary/portals/issues/157
++  # so hold back this before the issue is fixed since later versions enforce using portals.
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "screenshot";
+     rev = version;
+-    hash = "sha256-nEJCyQs77zcUb9mc2dUBbZP3zWdPFHTOORROe3u6sSA=";
++    hash = "sha256-z7FP+OZYF/9YLXYCQF/ElihKjKHVfeHc38RHdPb2aIE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,15 +34,15 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     vala
+-    wrapGAppsHook4
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+     gdk-pixbuf
+     glib
+-    granite7
+-    gtk4
+-    libportal
++    granite
++    gtk3
++    libhandy
+   ];
+ 
+   passthru = {
