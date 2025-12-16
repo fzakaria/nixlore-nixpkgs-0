@@ -1,48 +1,31 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scraper: 0.24.0 -> 0.25.0, modernize
-Date: Tue, 16 Dec 2025 11:15:46 +0000
-Message-ID: <471323.c3660020439@nixpkgs.nixlore.dev>
-In-Reply-To: <471323@nixpkgs.nixlore.dev>
-References: <471323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2025-12-07 -> 0-unstable-2025-12-13
+Date: Tue, 16 Dec 2025 11:19:12 +0000
+Message-ID: <471238.c3660031883@nixpkgs.nixlore.dev>
+In-Reply-To: <471238@nixpkgs.nixlore.dev>
+References: <471238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471323#issuecomment-3660020439
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471238#issuecomment-3660031883
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nadiaholmquist wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nadiaholmquist is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nadiaholmquist is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 471323`
-Commit: `9c2f89c752b7e692c9121ac1a152685b86d4b1fc`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scraper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scraper
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- scraper
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- scraper
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
