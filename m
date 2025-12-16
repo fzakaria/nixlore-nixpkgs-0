@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
-Date: Mon, 15 Dec 2025 21:20:45 +0000
-Message-ID: <458884.c3657655667@nixpkgs.nixlore.dev>
-In-Reply-To: <458884@nixpkgs.nixlore.dev>
-References: <458884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [backport 25.05] discourse: 3.4.7 -> 3.5.2
+Date: Tue, 16 Dec 2025 01:50:44 +0000
+Message-ID: <458750.c3658358536@nixpkgs.nixlore.dev>
+In-Reply-To: <458750@nixpkgs.nixlore.dev>
+References: <458750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#issuecomment-3657655667
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458750#issuecomment-3658358536
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin can we get this merged then?
+@leona-ya can this PR be merged at this point, or are you waiting for something?
