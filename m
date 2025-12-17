@@ -1,31 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2025-12-17
-Date: Wed, 17 Dec 2025 08:34:35 +0000
-Message-ID: <471587@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pre-commit: skip another test that hits the network
+Date: Wed, 17 Dec 2025 08:34:36 +0000
+Message-ID: <471587.patch.a49e7352c737@nixpkgs.nixlore.dev>
+In-Reply-To: <471587@nixpkgs.nixlore.dev>
+References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/a49e7352c7379be028777fa4155548250a462e0f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the first staging-next iteration after branching off stable, and we got quite big changes inside, e.g. `gcc15` as default on linux.
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/461523
-##### Important breakages
-_nothing so far :-)_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471587
-base-commit: c4cfc9ced33f81099f419fa59893df11dc3f9de9
+ pkgs/by-name/pr/pre-commit/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index 93b85dbf7be8..e4a8c21fe4fe 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -184,6 +184,7 @@ python3Packages.buildPythonApplication rec {
+     "test_invalidated_virtualenv"
+     "test_language_versioned_python_hook"
+     "test_local_python_repo"
++    "test_local_repo_with_other_artifacts"
+     "test_python_hook_weird_setup_cfg"
+     "test_really_long_file_paths"
+     "test_reinstall"
