@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cma: 4.4.0 -> 4.4.1 ; python312Packages.pymoo: disable test that fails on Darwin due to numeric precision differences (python 3.12 only)
-Date: Wed, 17 Dec 2025 00:18:02 +0000
-Message-ID: <471495.c3663008475@nixpkgs.nixlore.dev>
-In-Reply-To: <471495@nixpkgs.nixlore.dev>
-References: <471495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
+Date: Wed, 17 Dec 2025 00:22:28 +0000
+Message-ID: <471468.c3663017677@nixpkgs.nixlore.dev>
+In-Reply-To: <471468@nixpkgs.nixlore.dev>
+References: <471468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471495#issuecomment-3663008475
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#issuecomment-3663017677
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,23 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 471495`
-Commit: `1350a91a4270be407b7258f71720f0c492f9aac0`
+Command: `nixpkgs-review pr 471468 --additional-package sudo-rs.tests`
+Commit: `e038bcf4d25d6da5da2ec5efaadacd52d633bb7f`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.cma
-- python312Packages.cma.dist
-- python312Packages.pymoo
-- python312Packages.pymoo.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.cma
-- python313Packages.cma.dist
-- python313Packages.pymoo
-- python313Packages.pymoo.dist
+- sudo-rs
+- sudo-rs.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sudo-rs
+- sudo-rs.tests
