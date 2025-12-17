@@ -1,21 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-patchelf: add --preserve-origin feature, add test
-Date: Wed, 17 Dec 2025 21:49:02 +0000
-Message-ID: <471666.c3667342188@nixpkgs.nixlore.dev>
-In-Reply-To: <471666@nixpkgs.nixlore.dev>
-References: <471666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: 25.0.0 -> 25.1.0
+Date: Wed, 17 Dec 2025 21:49:11 +0000
+Message-ID: <471813.c3667342615@nixpkgs.nixlore.dev>
+In-Reply-To: <471813@nixpkgs.nixlore.dev>
+References: <471813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471666#issuecomment-3667342188
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471813#issuecomment-3667342615
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you also notice `appendRunpaths = [ "$ORIGIN" ]` used someplaces in the tree? Which approach do you find more preferable?
+## `nixpkgs-review` result
 
-I did not spot this (one) occurrence, which seems to be here: https://github.com/NixOS/nixpkgs/blob/0481004277c84bf6ff0fd99c09ab5dbf650fc451/pkgs/development/cuda-modules/buildRedist/default.nix#L304
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think it would be preferrable if this would start using `--preserve-origin`, as `appendRunpaths = [ "$ORIGIN" ]` adds another `RUNPATH` unconditionally everywhere (as a hack to prevent it getting removed where needed), whereas `--preserve-origin` only keeps it where it already was. 
+Command: `nixpkgs-review pr 471813`
+Commit: `230024966f5691b05cd3fd611ec8956095ba4055`
 
-Whether it actually makes a difference in practice of course depends on whether the ELF files all come with `$ORIGIN` in `RUNPATH` or not, I didn't look at them.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dgraph
