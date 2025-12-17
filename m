@@ -1,37 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linux-rt=5Flatest_6.6.112_=E2=86=92_6.18.1?=
-Date: Wed, 17 Dec 2025 21:07:20 +0000
-Message-ID: <470782.c3667164225@nixpkgs.nixlore.dev>
-In-Reply-To: <470782@nixpkgs.nixlore.dev>
-References: <470782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Wed, 17 Dec 2025 21:08:38 +0000
+Message-ID: <470883.rc2628655653@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2628550051@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2628550051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470782#issuecomment-3667164225
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628655653
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> RT kernel patches are still being published for current versions, so I think the problem here is just that the update script is broken
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -15,30 +14,53 @@ self: super:
+>  let
+>    inherit (neovimUtils) grammarToPlugin;
+>  
+> -  overrides = prev: {
+> +  buildQueries =
 
-The way I read the update script, it only updates existing versions though:
+> My suggestion would be to have withX build a single derivation that symlinks all the individual queries and parsers (so they're in a single parsers or queries directory, respectively, from nvim's point of view).
 
-```bash
-main() {
-    if [ $# -ge 1 ]; then
-        update-if-needed "$1"
-    else
-        update-all-if-needed
-    fi
-}
+Someone already tried to do that, but it broke a lot of things, so it is not really possible
 
-update-all-if-needed() {
-    for f in "$(dirname "$0")"/linux-rt-*.nix; do
-        update-if-needed "$f"
-    done
-}
-```
+> I think your issue should be catppuccin related
 
-I also thought that these patches landed in upstream as well.
-
-So building linux_rt is only a matter of `boot.kernelPatches = [{ structuredExtraConfig.PREEMPT_RT = lib.kernel.yes; }];`, no?
+Removing catppuccin resulted in 300ms, so not really
