@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langchain-core: 1.1.3 -> 1.2.2; python3Packages.langchain: disable flaky test
-Date: Wed, 17 Dec 2025 23:14:16 +0000
-Message-ID: <471724.merged.1766013256@nixpkgs.nixlore.dev>
-In-Reply-To: <471724@nixpkgs.nixlore.dev>
-References: <471724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.streamlit-kpi-card: init at 0.1.2
+Date: Wed, 17 Dec 2025 23:14:33 +0000
+Message-ID: <471722.merged.1766013273@nixpkgs.nixlore.dev>
+In-Reply-To: <471722@nixpkgs.nixlore.dev>
+References: <471722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471724
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471722
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96bb63fd8d8fc94ab782c89e88f1cd698b33d9a9.
+Merged into master as a02d67b62670c28ddca5ade3bcbb67b336b886e0.
