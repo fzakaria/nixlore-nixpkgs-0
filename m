@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/reaction: systemd harden, improve nixostest
-Date: Wed, 17 Dec 2025 14:59:09 +0000
-Message-ID: <471567.r3588142893@nixpkgs.nixlore.dev>
-In-Reply-To: <471567@nixpkgs.nixlore.dev>
-References: <471567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-toc: 0.15.1 -> 0.15.2
+Date: Wed, 17 Dec 2025 15:00:42 +0000
+Message-ID: <471671.c3665748064@nixpkgs.nixlore.dev>
+In-Reply-To: <471671@nixpkgs.nixlore.dev>
+References: <471671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471567#pullrequestreview-3588142893
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471671#issuecomment-3665748064
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
