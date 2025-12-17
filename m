@@ -1,41 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump_syms: fix build with structuredAttrs
-Date: Wed, 17 Dec 2025 08:33:39 +0000
-Message-ID: <471586.patch.c5e557a5a8ff@nixpkgs.nixlore.dev>
-In-Reply-To: <471586@nixpkgs.nixlore.dev>
-References: <471586@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2025-12-17
+Date: Wed, 17 Dec 2025 08:34:35 +0000
+Message-ID: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471586/commits/c5e557a5a8fff729f97aef0435a593d81424e700
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dump_syms/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+This is the first staging-next iteration after branching off stable, and we got quite big changes inside, e.g. `gcc15` as default on linux.
 
-diff --git a/pkgs/by-name/du/dump_syms/package.nix b/pkgs/by-name/du/dump_syms/package.nix
-index 2ef24183e39b..b351c4cf8057 100644
---- a/pkgs/by-name/du/dump_syms/package.nix
-+++ b/pkgs/by-name/du/dump_syms/package.nix
-@@ -39,14 +39,16 @@ rustPlatform.buildRustPackage {
-   checkFlags = [
-     # Disable tests that require network access
-     # ConnectError("dns error", Custom { kind: Uncategorized, error: "failed to lookup address information: Temporary failure in name resolution" })) }', src/windows/pdb.rs:725:56
--    "--skip windows::pdb::tests::test_ntdll"
--    "--skip windows::pdb::tests::test_oleaut32"
-+    "--skip=windows::pdb::tests::test_ntdll"
-+    "--skip=windows::pdb::tests::test_oleaut32"
-   ];
- 
-   passthru.tests = {
-     inherit firefox-esr-unwrapped firefox-unwrapped thunderbird-unwrapped;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     changelog = "https://github.com/mozilla/dump_syms/blob/v${version}/CHANGELOG.md";
-     description = "Command-line utility for parsing the debugging information the compiler provides in ELF or stand-alone PDB files";
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/461523
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471587
+base-commit: c4cfc9ced33f81099f419fa59893df11dc3f9de9
