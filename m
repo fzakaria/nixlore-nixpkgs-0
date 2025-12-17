@@ -1,52 +1,32 @@
-From: "K900" <me@0upti.me>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] boost186: nixfmt
-Date: Wed, 17 Dec 2025 08:35:37 +0000
-Message-ID: <471587.patch.6866bcc14cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] libmhash: fix build with gcc15
+Date: Wed, 17 Dec 2025 08:35:38 +0000
+Message-ID: <471587.patch.c1fb78cbeec0@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/6866bcc14cc21ccc31d77d4f8d20ff6e360e1fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/c1fb78cbeec0597c56b81c3d36f02ae9b0cea891
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost/generic.nix | 23 +++++++++++---------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/by-name/li/libmhash/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index fb874e401b3b..216f5807ea7d 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -218,16 +218,19 @@ stdenv.mkDerivation {
-     ++ lib.optional (
-       lib.versionAtLeast version "1.81" && lib.versionOlder version "1.88" && stdenv.cc.isClang
-     ) ./fix-clang-target.patch
--    ++ lib.optional (lib.versionAtLeast version "1.86" && lib.versionOlder version "1.87") (
--      # Backport fix for NumPy 2 support.
--      (fetchpatch {
--        name = "boost-numpy-2-compatibility.patch";
--        url = "https://github.com/boostorg/python/commit/0474de0f6cc9c6e7230aeb7164af2f7e4ccf74bf.patch";
--        stripLen = 1;
--        extraPrefix = "libs/python/";
--        hash = "sha256-0IHK55JSujYcwEVOuLkwOa/iPEkdAKQlwVWR42p/X2U=";
--      })
--    )
-+    ++
-+      lib.optional (lib.versionAtLeast version "1.86" && lib.versionOlder version "1.87")
-+        # Backport fix for NumPy 2 support.
-+        (
-+          fetchpatch {
-+            name = "boost-numpy-2-compatibility.patch";
-+            url = "https://github.com/boostorg/python/commit/0474de0f6cc9c6e7230aeb7164af2f7e4ccf74bf.patch";
-+            stripLen = 1;
-+            extraPrefix = "libs/python/";
-+            hash = "sha256-0IHK55JSujYcwEVOuLkwOa/iPEkdAKQlwVWR42p/X2U=";
-+          }
-+        )
+diff --git a/pkgs/by-name/li/libmhash/package.nix b/pkgs/by-name/li/libmhash/package.nix
+index ce3706fe4e19..1c3ed89fba10 100644
+--- a/pkgs/by-name/li/libmhash/package.nix
++++ b/pkgs/by-name/li/libmhash/package.nix
+@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./autotools-define-conflict-debian-fix.patch ];
+ 
++  # Fix build with gcc15
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 +
-     ++ lib.optionals (version == "1.87.0") [
-       # Fix operator<< for shared_ptr and intrusive_ptr
-       # https://github.com/boostorg/smart_ptr/issues/115
+   meta = {
+     description = "Hash algorithms library";
+     longDescription = ''
