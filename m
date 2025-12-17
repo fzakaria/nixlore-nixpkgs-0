@@ -1,53 +1,48 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splayer: 3.0.0-beta.6 -> 3.0.0-beta.7
-Date: Wed, 17 Dec 2025 11:28:13 +0000
-Message-ID: <471634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splayer: 3.0.0-beta.6 -> 3.0.0-beta.7
+Date: Wed, 17 Dec 2025 11:28:14 +0000
+Message-ID: <471634.patch.41fecd92af72@nixpkgs.nixlore.dev>
+In-Reply-To: <471634@nixpkgs.nixlore.dev>
+References: <471634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471634/commits/41fecd92af72ed0f86987dbfd0332107873ceafe
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/splayer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471634
-base-commit: cc3ffdc6580e39b016919628cce59496746b2527
+diff --git a/pkgs/by-name/sp/splayer/package.nix b/pkgs/by-name/sp/splayer/package.nix
+index 6949878a5fee..298ac71f86d6 100644
+--- a/pkgs/by-name/sp/splayer/package.nix
++++ b/pkgs/by-name/sp/splayer/package.nix
+@@ -14,14 +14,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "splayer";
+-  version = "3.0.0-beta.6";
++  version = "3.0.0-beta.7";
+ 
+   src = fetchFromGitHub {
+     owner = "imsyy";
+     repo = "SPlayer";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = false;
+-    hash = "sha256-7guh5KJ9RbYCiifH0ERXbIXxoJDxanUAHAf/zux7yU4=";
++    hash = "sha256-W4XvYQ0O3Qnr9kRxTxt21UkU5dw66ww1qpIY3ph3elE=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_10;
+     fetcherVersion = 2;
+-    hash = "sha256-3t9Qx+1OQwqVvzgYssP8azGG/PNSJkrG614wQh0W4WQ=";
++    hash = "sha256-lcSecyT55hFtRFPK7xtPhSbXynGIOgKIfV5T5tDQzfA=";
+   };
+ 
+   nativeBuildInputs = [
