@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splix: modernize
-Date: Wed, 17 Dec 2025 15:13:30 +0000
-Message-ID: <471596.rc2627462705@nixpkgs.nixlore.dev>
-In-Reply-To: <471596.patch.fcd3b1087725@nixpkgs.nixlore.dev>
-References: <471596@nixpkgs.nixlore.dev> <471596.patch.fcd3b1087725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mochi: 1.18.11 -> 1.20.5
+Date: Wed, 17 Dec 2025 15:14:00 +0000
+Message-ID: <471687.c3665807032@nixpkgs.nixlore.dev>
+In-Reply-To: <471687@nixpkgs.nixlore.dev>
+References: <471687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471596#discussion_r2627462705
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471687#issuecomment-3665807032
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/splix/package.nix b/pkgs/by-name/sp/splix/package.nix
-> @@ -2,41 +2,38 @@
-> [...]
->      pname = "splix-color-profiles";
-> -    version = "unstable-2007-06-25";
-> +    version = "0-unstable-2007-06-25";
->  
-> -    src = fetchurl {
-> -      url = "http://splix.ap2c.org/samsung_cms.tar.bz2";
-> -      sha256 = "1156flics5m9m7a4hdmcc2nphbdyary6dfmbcrmsp9xb7ivsypdl";
-> +    src = fetchzip {
+supercedes #426758
 
-Why did you change `fetchurl` to `fetchzip`? The former is less likely to change the hash due to details in decompression implementation.
+@fvj this looks okay, would you be open to incorporating the `fetchzip` -> `fetchurl` changes from there? (as well as adding `mainProgram`)
