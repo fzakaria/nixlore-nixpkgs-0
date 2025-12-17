@@ -1,55 +1,80 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] whoogle-search: 0.9.4 -> 1.2.2
-Date: Wed, 17 Dec 2025 14:33:35 +0000
-Message-ID: <471685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] whoogle-search: 0.9.4 -> 1.1.2
+Date: Wed, 17 Dec 2025 14:33:36 +0000
+Message-ID: <471685.patch.7855529432da@nixpkgs.nixlore.dev>
+In-Reply-To: <471685@nixpkgs.nixlore.dev>
+References: <471685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471685/commits/7855529432da3e24c3bfc6fa9409c2c45d70160b
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/benbusby/whoogle-search/releases/tag/v1.1.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wh/whoogle-search/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471685
-base-commit: 8ba4d15d26286d60fcabb136dce0cad17c868bc9
+diff --git a/pkgs/by-name/wh/whoogle-search/package.nix b/pkgs/by-name/wh/whoogle-search/package.nix
+index 675f82cdb36e..edc3909aa25c 100644
+--- a/pkgs/by-name/wh/whoogle-search/package.nix
++++ b/pkgs/by-name/wh/whoogle-search/package.nix
+@@ -7,13 +7,13 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "whoogle-search";
+-  version = "0.9.4";
++  version = "1.1.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "whoogle_search";
+     inherit (finalAttrs) version;
+-    hash = "sha256-EvmNDU1hRUIy+CTwECLzIdcEjzcJgiiFYd2iMy0wDG0=";
++    hash = "sha256-1oPpCn9qeg/N/BA8Hv3+x4d7A5qEgcSI8i8B5XALQdw=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
+@@ -22,15 +22,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     attrs
+     beautifulsoup4
+     brotli
+-    cachelib
++    cachetools
+     certifi
+     cffi
+-    chardet
+     click
+     cryptography
+     cssutils
+     defusedxml
+     flask
++    h11
++    httpcore
++    httpx
++    httpx.optional-dependencies.http2
++    httpx.optional-dependencies.socks
+     idna
+     itsdangerous
+     jinja2
+@@ -42,17 +46,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pycparser
+     pyopenssl
+     pyparsing
+-    pysocks
++    pytest
+     python-dateutil
+-    requests
++    python-dotenv
+     soupsieve
+     stem
+-    urllib3
+     validators
+     waitress
+     wcwidth
+     werkzeug
+-    python-dotenv
+   ];
+ 
+   postInstall = ''
