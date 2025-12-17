@@ -1,52 +1,31 @@
-From: "MarvinJWendt" <MarvinJWendt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs_25: darwin build error
-Date: Wed, 17 Dec 2025 13:41:09 +0000
-Message-ID: <471602.c3665411089@nixpkgs.nixlore.dev>
-In-Reply-To: <471602@nixpkgs.nixlore.dev>
-References: <471602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherry-studio: 1.7.2 -> 1.7.4
+Date: Wed, 17 Dec 2025 13:41:33 +0000
+Message-ID: <471564.c3665412605@nixpkgs.nixlore.dev>
+In-Reply-To: <471564@nixpkgs.nixlore.dev>
+References: <471564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471602#issuecomment-3665411089
-X-GitHub-Login: MarvinJWendt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471564#issuecomment-3665412605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After clearing 60GB of my system, the build still fails. 
+@xiaoxiangmoe wants to merge this PR.
 
-```
-Failed tests:
-out/Release/node /nix/var/nix/builds/nix-3542-441566659/node-v25.2.1/test/parallel/test-dgram-udp6-link-local-address.js
-out/Release/node /nix/var/nix/builds/nix-3542-441566659/node-v25.2.1/test/parallel/test-inspector-ip-detection.js
-make: *** [Makefile:589: test-ci-js] Error 1
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
 
-```
-not ok 4571 parallel/test-dgram-udp6-link-local-address
-  ---
-  duration_ms: 361102.79800
-  severity: fail
-  exitcode: -15
-  stack: |-
-    timeout
-```
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-
-```
-not ok 4638 parallel/test-inspector-ip-detection
-  ---
-  duration_ms: 360145.00800
-  severity: fail
-  exitcode: -15
-  stack: |-
-    timeout
-    [test] Testing /json/list
-    [err] Debugger listening on ws://0.0.0.0:62839/14ff66b7-1c0f-424b-ad42-1de071e16ade
-    [err] For help, see: https://nodejs.org/en/docs/inspector
-    [err] 
-```
-
-
-New full log: [log.txt](https://github.com/user-attachments/files/24214396/log.txt)
-
-@aduh95
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
