@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shine: 3.1.1 -> 3.1.1-unstable-2023-01-01
-Date: Wed, 17 Dec 2025 16:34:39 +0000
-Message-ID: <471362.reopened.1765989279@nixpkgs.nixlore.dev>
-In-Reply-To: <471362@nixpkgs.nixlore.dev>
-References: <471362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kdenlive: add missing dependencies
+Date: Wed, 17 Dec 2025 16:37:54 +0000
+Message-ID: <471522.r3588603603@nixpkgs.nixlore.dev>
+In-Reply-To: <471522@nixpkgs.nixlore.dev>
+References: <471522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471522#pullrequestreview-3588603603
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
