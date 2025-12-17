@@ -1,71 +1,102 @@
 From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dictlib: init at 1.1.5
-Date: Wed, 17 Dec 2025 15:36:10 +0000
-Message-ID: <471698.patch.4fb82dd46ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pretix.plugins.oidc: init at 2.3.1
+Date: Wed, 17 Dec 2025 15:36:11 +0000
+Message-ID: <471698.patch.8763509252e7@nixpkgs.nixlore.dev>
 In-Reply-To: <471698@nixpkgs.nixlore.dev>
 References: <471698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471698/commits/4fb82dd46ef0ffbd6a7b5f0a9b8f2f423529a5f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471698/commits/8763509252e7ce0e5efeeb3bcecc02b0c6270332
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dictlib/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/dictlib/default.nix
+ pkgs/by-name/pr/pretix/package.nix            |  1 +
+ .../pr/pretix/plugins/oidc/package.nix        | 64 +++++++++++++++++++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/oidc/package.nix
 
-diff --git a/pkgs/development/python-modules/dictlib/default.nix b/pkgs/development/python-modules/dictlib/default.nix
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 2bf65ff43787..8dd70e36a988 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -156,6 +156,7 @@ python.pkgs.buildPythonApplication rec {
+       cryptography
+       css-inline
+       defusedcsv
++      dictlib
+       django
+       django-bootstrap3
+       django-compressor
+diff --git a/pkgs/by-name/pr/pretix/plugins/oidc/package.nix b/pkgs/by-name/pr/pretix/plugins/oidc/package.nix
 new file mode 100644
-index 000000000000..c409aa66d47d
+index 000000000000..6520e7f5f942
 --- /dev/null
-+++ b/pkgs/development/python-modules/dictlib/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/pr/pretix/plugins/oidc/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++
++  # build-system
++  pretix-plugin-build,
 +  setuptools,
++
++  # dependencies
++  dictlib,
++  oic,
++
++  # tests
++  django-scopes,
++  pretix,
++  pytest-django,
++  pytestCheckHook,
 +}:
 +
-+buildPythonPackage {
-+  pname = "dictlib";
-+  version = "1.1.5";
++buildPythonPackage rec {
++  pname = "pretix-oidc";
++  version = "2.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "srevenant";
-+    repo = "dictlib";
-+    # The project does not provide versioned Git tags.
-+    # This commit sets the package version to 1.1.5 and was the latest commit at the time of packaging (2025).
-+    rev = "f8b073cca2a4e5ac955c6818961a4e5146a5eb1e";
-+    hash = "sha256-iYnCtjccZyDZOKW4VKouKLMH93/lpuVp7GwNQLFpkBc=";
++    owner = "thegcat";
++    repo = "pretix-oidc";
++    tag = "v${version}";
++    hash = "sha256-qG2N9KGizAe8C1hQV1kgLAPhg64PgVNtiazeeOlPzCI=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    pretix-plugin-build
++    setuptools
++  ];
 +
-+  doCheck = true;
++  dependencies = [
++    "dictlib"
++    "oic"
++  ];
++
++  pythonImportsCheck = [
++    "pretix_oidc"
++  ];
++
++  nativeCheckInputs = [
++    django-scopes
++    pretix
++    pytest-django
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE=pretix.testutils.settings
++  '';
 +
 +  meta = {
-+    description = "Lightweight add-on for dictionaries";
-+    homepage = "https://github.com/srevenant/dictlib";
-+    license = lib.licenses.agpl3Only;
++    description = "OIDC authentication plugin for Pretix";
++    homepage = "https://github.com/thegcat/pretix-oidc";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ bbenno ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 88d368f6b266..8ec27bdc8dc0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3811,6 +3811,8 @@ self: super: with self; {
- 
-   dictionaries = callPackage ../development/python-modules/dictionaries { };
- 
-+  dictlib = callPackage ../development/python-modules/dictlib { };
-+
-   dicttoxml = callPackage ../development/python-modules/dicttoxml { };
- 
-   dicttoxml2 = callPackage ../development/python-modules/dicttoxml2 { };
