@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linux/common-config: fix for Linux 5.10.y on aarch64
-Date: Wed, 17 Dec 2025 18:49:05 +0000
-Message-ID: <471746.merged.1765997345@nixpkgs.nixlore.dev>
-In-Reply-To: <471746@nixpkgs.nixlore.dev>
-References: <471746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.BitVector: fix build on gcc15
+Date: Wed, 17 Dec 2025 18:50:06 +0000
+Message-ID: <471664.c3666702137@nixpkgs.nixlore.dev>
+In-Reply-To: <471664@nixpkgs.nixlore.dev>
+References: <471664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471746
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471664#issuecomment-3666702137
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d85b24c00d2c6f11f8b6e9f9d439185dd2a40acf.
+I guess your change is a bit more explict and sure to be reverted next time BitVector is being bumped. Closing this in favor of yours.
