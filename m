@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_rebuild_Nixos_due_to_Emacs_org_ELPA_package_u?= =?utf-8?q?navailable_upstream?=
-Date: Wed, 17 Dec 2025 14:27:44 +0000
-Message-ID: <465282.reopened.1765981664@nixpkgs.nixlore.dev>
-In-Reply-To: <465282@nixpkgs.nixlore.dev>
-References: <465282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwq: init at 0.1.1
+Date: Wed, 17 Dec 2025 15:02:16 +0000
+Message-ID: <465521.rc2627418552@nixpkgs.nixlore.dev>
+In-Reply-To: <465521.patch.0c5164d8f4e7@nixpkgs.nixlore.dev>
+References: <465521@nixpkgs.nixlore.dev> <465521.patch.0c5164d8f4e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465282
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465521#discussion_r2627418552
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/gw/gwq/package.nix b/pkgs/by-name/gw/gwq/package.nix
+> @@ -0,0 +1,61 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  git,
+> +  installShellFiles,
+> +  makeWrapper,
+> +  tmux,
+
+```suggestion
+  tmux,
+  writableTmpDirAsHomeHook,
+```
