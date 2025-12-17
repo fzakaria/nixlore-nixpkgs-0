@@ -1,40 +1,15 @@
-From: "Jade Lovelace" <jadel@mercury.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspell: stop using `or` identifier unquoted
-Date: Wed, 17 Dec 2025 21:52:55 +0000
-Message-ID: <471820.patch.21467d9fbad5@nixpkgs.nixlore.dev>
-In-Reply-To: <471820@nixpkgs.nixlore.dev>
-References: <471820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] roundcube: 1.6.11 -> 1.6.12
+Date: Wed, 17 Dec 2025 21:53:10 +0000
+Message-ID: <471806.merged.1766008390@nixpkgs.nixlore.dev>
+In-Reply-To: <471806@nixpkgs.nixlore.dev>
+References: <471806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471820/commits/21467d9fbad571aba479c37468560aa8113b80a2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471806
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to be deprecated in Lix:
-https://gerrit.lix.systems/c/lix/+/4764/6
-
-The Oriya language is spoken by about 37 million people in India
-according to Wikipedia, but I am guessing the dictionary is not actually
-used that often by nixpkgs users. Either way quoting it in nixpkgs is
-totally non-breaking for users of nixpkgs.
-
-(cherry picked from commit 7e51153b24aedc4430e26b81d29e984210daa23f)
----
- pkgs/development/libraries/aspell/dictionaries.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
-index a6dcfb87acc5..800bda26bd7d 100644
---- a/pkgs/development/libraries/aspell/dictionaries.nix
-+++ b/pkgs/development/libraries/aspell/dictionaries.nix
-@@ -811,7 +811,7 @@ rec {
-     meta.license = lib.licenses.gpl2Only;
-   };
- 
--  or = buildOfficialDict {
-+  "or" = buildOfficialDict {
-     language = "or";
-     version = "0.03-1";
-     fullName = "Oriya";
+Merged into release-25.05 as 6f0a33baa90da268a5dfd218599623ce461ac502.
