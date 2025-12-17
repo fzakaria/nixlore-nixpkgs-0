@@ -1,57 +1,31 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed: fix build
-Date: Wed, 17 Dec 2025 10:57:57 +0000
-Message-ID: <471629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed: fix build
+Date: Wed, 17 Dec 2025 10:57:58 +0000
+Message-ID: <471629.patch.b8e18ecf355c@nixpkgs.nixlore.dev>
+In-Reply-To: <471629@nixpkgs.nixlore.dev>
+References: <471629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471629/commits/b8e18ecf355cbb445f8dbe2bb52974a2ce6fbcfd
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zed has been discontinued, and the source has been moved, because of that the package needs a fix to point to the correct archive repository. Zed is going to be replaced by `super` according to the README, but super hasn't been released yet, therefor I'd keep this package for now.
-
-Resolves #471501
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ze/zed/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471629
-base-commit: 9ae0f22f3e89af5a8d60a0e640f5f15de68b46b6
+diff --git a/pkgs/by-name/ze/zed/package.nix b/pkgs/by-name/ze/zed/package.nix
+index fc0e86e9647c..aafc8552a318 100644
+--- a/pkgs/by-name/ze/zed/package.nix
++++ b/pkgs/by-name/ze/zed/package.nix
+@@ -12,7 +12,7 @@ buildGoModule rec {
+ 
+   src = fetchFromGitHub {
+     owner = "brimdata";
+-    repo = "zed";
++    repo = "zed-archive";
+     rev = "v${version}";
+     sha256 = "sha256-NCoeTeOkxkCsj/nRBhMJeEshFuwozOXNJvgp8vyCQDk=";
+   };
