@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.millheater: 0.14.1 -> 0.15.0
-Date: Wed, 17 Dec 2025 13:54:04 +0000
-Message-ID: <471470.merged.1765979644@nixpkgs.nixlore.dev>
-In-Reply-To: <471470@nixpkgs.nixlore.dev>
-References: <471470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
+Date: Wed, 17 Dec 2025 13:54:12 +0000
+Message-ID: <471468.rc2627166145@nixpkgs.nixlore.dev>
+In-Reply-To: <471468.rc2625140688@nixpkgs.nixlore.dev>
+References: <471468@nixpkgs.nixlore.dev> <471468.rc2625140688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2627166145
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c45998561f35eecd4e28ade5de1fd9ccfacb9861.
+> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+> @@ -7,29 +7,28 @@
+> [...]
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    buildInputs = [ pam ];
+>  
+>    postPatch = ''
+> -    substituteInPlace build.rs \
+> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+
+I've squashed your commits and added that ^^. Let me know what you think.
