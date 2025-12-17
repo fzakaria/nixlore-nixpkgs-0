@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] zipline: 4.3.2 -> 4.4.0
-Date: Wed, 17 Dec 2025 23:17:55 +0000
-Message-ID: <471835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zipline: 4.3.2 -> 4.4.0
+Date: Wed, 17 Dec 2025 23:17:56 +0000
+Message-ID: <471835.patch.f4c813531c3d@nixpkgs.nixlore.dev>
+In-Reply-To: <471835@nixpkgs.nixlore.dev>
+References: <471835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471835/commits/f4c813531c3d1b6e6ad34cfa2898e380d3a173ac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #471779.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d97c2580ecfaaa66fa0e890cce566836219d5080)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471835
-base-commit: 6f0a33baa90da268a5dfd218599623ce461ac502
+ pkgs/by-name/zi/zipline/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index fec51c34ab98..7badcda7e9a4 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -47,13 +47,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zipline";
+-  version = "4.3.2";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "diced";
+     repo = "zipline";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t83LYLjAdXQkQKZlzaBCIs1wKk3v3GVQi8QHUPRHC18=";
++    hash = "sha256-H3WzCe1AgnYYI5oskWPi4k1NdpyXCFMmeulPJtwvuIo=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 2;
+-    hash = "sha256-i5unHz7Hs9zvnjgLwHJaoFdM2z/5ucXZG8eouko1Res=";
++    hash = "sha256-JphaLunhwPdeKxlHdpMNGAl8um7wsOkNCCWYxQhLuBM=";
+   };
+ 
+   buildInputs = [
