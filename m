@@ -1,38 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 143.0.7499.109-1 -> 143.0.7499.146-1
-Date: Wed, 17 Dec 2025 18:36:31 +0000
-Message-ID: <471736.r3589118302@nixpkgs.nixlore.dev>
-In-Reply-To: <471736@nixpkgs.nixlore.dev>
-References: <471736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable FUNCTION_GRAPH_RETVAL
+Date: Wed, 17 Dec 2025 18:36:41 +0000
+Message-ID: <471738.merged.1765996601@nixpkgs.nixlore.dev>
+In-Reply-To: <471738@nixpkgs.nixlore.dev>
+References: <471738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471736#pullrequestreview-3589118302
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471738
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-~~~shellSession
-$ nix-build -A ungoogled nixos/tests/chromium.nix
-/nix/store/14lpp9kwd5h4rvnzqf95hxxbysga7pk8-vm-test-run-chromium-ungoogled
-~~~
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471736`
-Commit: `28d0e562e00d3dae9024f34b4a3e7ff438d49739`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into staging-nixos as 087ffabca44abf3b72b0129c916bb3c364c91f64.
