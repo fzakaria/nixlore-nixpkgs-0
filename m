@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.dnsimple_dnsimple: 1.10.0 -> 2.0.0
-Date: Wed, 17 Dec 2025 13:17:31 +0000
-Message-ID: <471301.merged.1765977451@nixpkgs.nixlore.dev>
-In-Reply-To: <471301@nixpkgs.nixlore.dev>
-References: <471301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ibm-cloud_ibm: 1.86.0 -> 1.86.1
+Date: Wed, 17 Dec 2025 13:17:49 +0000
+Message-ID: <471427.merged.1765977469@nixpkgs.nixlore.dev>
+In-Reply-To: <471427@nixpkgs.nixlore.dev>
+References: <471427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471427
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be4fef599cf402f79b6a335f35accbdd031f073f.
+Merged into master as fd4fe8e453dba694ec4d2b86482593fed5b48653.
