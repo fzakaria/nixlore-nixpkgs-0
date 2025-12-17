@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kine: 0.14.5 -> 0.14.9
-Date: Wed, 17 Dec 2025 15:14:07 +0000
-Message-ID: <456555.c3665807603@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 15:31:26 +0000
+Message-ID: <456555.c3665890858@nixpkgs.nixlore.dev>
 In-Reply-To: <456555@nixpkgs.nixlore.dev>
 References: <456555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456555#issuecomment-3665807603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456555#issuecomment-3665890858
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
