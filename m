@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] cavasik: init at 3.2.0
-Date: Wed, 17 Dec 2025 10:39:48 +0000
-Message-ID: <471601.merged.1765967988@nixpkgs.nixlore.dev>
-In-Reply-To: <471601@nixpkgs.nixlore.dev>
-References: <471601@nixpkgs.nixlore.dev>
+Subject: Re: xorg.xorgserver: need to keep 21.1.18 due to upstream regression
+Date: Wed, 17 Dec 2025 10:44:13 +0000
+Message-ID: <471620.c3664761446@nixpkgs.nixlore.dev>
+In-Reply-To: <471620@nixpkgs.nixlore.dev>
+References: <471620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471601
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471620#issuecomment-3664761446
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 08e23e03aff0a4aeed4292d7627ce0398e2f6e75.
+> Before this is fixed in the upstream, we need to keep the 21.1.18 version available in nixpkgs for affected users.
+
+Given the upgrade included security fixes downgrading does not seem like the right play here.
+
+The issue appears to have been fixed upstream: https://gitlab.freedesktop.org/xorg/xserver/-/issues/1848
+
+21.1.21 has been released with the fixes (reverts in this case): https://lists.x.org/archives/xorg-announce/2025-November/003643.html
+We should bump to this version instead.
