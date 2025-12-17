@@ -1,20 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
-Date: Wed, 17 Dec 2025 08:32:59 +0000
-Message-ID: <471062.rc2626080357@nixpkgs.nixlore.dev>
-In-Reply-To: <471062.rc2624398214@nixpkgs.nixlore.dev>
-References: <471062@nixpkgs.nixlore.dev> <471062.rc2624398214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.torchao, python3Packages.torchtune: disable tests that fail on darwin, adopt
+Date: Wed, 17 Dec 2025 08:33:32 +0000
+Message-ID: <471546.r3586573280@nixpkgs.nixlore.dev>
+In-Reply-To: <471546@nixpkgs.nixlore.dev>
+References: <471546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#discussion_r2626080357
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471546#pullrequestreview-3586573280
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-> @@ -1,8 +1,8 @@
->  {
-> +  pkgs,
+Approved.
 
-Done.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
