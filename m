@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-patchelf: add --preserve-origin feature, add test
-Date: Wed, 17 Dec 2025 13:59:29 +0000
-Message-ID: <471666.merged.1765979969@nixpkgs.nixlore.dev>
-In-Reply-To: <471666@nixpkgs.nixlore.dev>
-References: <471666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Tk: fix build with gcc15
+Date: Wed, 17 Dec 2025 14:00:21 +0000
+Message-ID: <471655.merged.1765980021@nixpkgs.nixlore.dev>
+In-Reply-To: <471655@nixpkgs.nixlore.dev>
+References: <471655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471666
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471655
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8d6dc342d33b1673bf0343bc0d85078375144b16.
+Merged into staging-next as 113740e2dd5815626b16e0970689abf3c4d2e98a.
