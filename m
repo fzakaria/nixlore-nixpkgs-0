@@ -1,21 +1,27 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "prauscher" <prauscher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
-Date: Wed, 17 Dec 2025 22:08:13 +0000
-Message-ID: <470569.c3667401779@nixpkgs.nixlore.dev>
-In-Reply-To: <470569@nixpkgs.nixlore.dev>
-References: <470569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl_wmbus: init at 1.1.0
+Date: Wed, 17 Dec 2025 22:27:34 +0000
+Message-ID: <470684.rc2628856554@nixpkgs.nixlore.dev>
+In-Reply-To: <470684.rc2618489460@nixpkgs.nixlore.dev>
+References: <470684@nixpkgs.nixlore.dev> <470684.rc2618489460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569#issuecomment-3667401779
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470684#discussion_r2628856554
+X-GitHub-Login: prauscher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > arrays
-> 
-> This is why we have the `latest` key in repo.json. Is that not sufficient? Google can often release chronologically new versions that one would not want to use as latest.
-> 
-> (One other option, which is close to how I implemented it, is to sort the version options from Nix and pick the last N from that list).
+> diff --git a/pkgs/by-name/rt/rtl_wmbus/package.nix b/pkgs/by-name/rt/rtl_wmbus/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      # avoid having the whole .git-folder
+> +      substituteInPlace $out/Makefile --replace-fail "COMMIT_HASH?=\$(shell git log --pretty=format:'%H' -n 1)" "COMMIT_HASH:=$(git -C $out log --pretty=format:'%H' -n 1)"
+> +
+> +      rm -rf $out/.git
+> +    '';
+> +  };
+> +
+> +  # avoid reading the version from git to avoid fetching all tags
 
-You're right, we have the api level as well as revision for each artifact. We can use that to order the versions.
+It probably would be possible, but I'd rather use the tag as at least it indicates that the given commit should be used as a release. I think using a revision directly would lose this fact and maybe make updating harder
