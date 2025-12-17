@@ -1,32 +1,58 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
-Date: Wed, 17 Dec 2025 20:45:17 +0000
-Message-ID: <470569.c3667087872@nixpkgs.nixlore.dev>
-In-Reply-To: <470569@nixpkgs.nixlore.dev>
-References: <470569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trl: 0.25.1 -> 0.26.1
+Date: Wed, 17 Dec 2025 20:46:04 +0000
+Message-ID: <470654.c3667090446@nixpkgs.nixlore.dev>
+In-Reply-To: <470654@nixpkgs.nixlore.dev>
+References: <470654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569#issuecomment-3667087872
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470654#issuecomment-3667090446
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, here's what I've come up with:
+When attempting to run the Unsloth GPU tests from https://github.com/NixOS/nixpkgs/pull/441728 with this version of `trl`, if fails with the error below.
 
-#### Simplest fix
-
-- The simplest fix is to simply remove the `lib.versions.major` and then remove some `coerceInt` calls that should not be there.
-
-I'll have this in a PR in a few moments.
-
-#### In-depth fix
-
-The above fix works for `platformVersions`, but does not work with `minPlatformVersion` or `maxPlatformVersion` or `numLatestPlatformVersions`.
-
-To fix that, I would like to rework some parts of androidenv, with the go-ahead from the maintainers, of course.
-
-I would like `repo.json` to use arrays instead of objects (at least for platformVersions). This allows us to have a sequential sense of when platform versions were launched. This way, we could get the index of `maxPlatformVersion` in the array and then walk back `numLatestPlatformVersions`. The result would be `{ maxPlatformVersion = "36.1", numLatestPlatformVersion = 3 }` would install `android-36.1`, `android-36` and `android-35`.
-
-*Further enhancements*
-1. To make it easier to reason about what platform versions are being installed, I would like to remove `minPlatformVersion`, `maxPlatformVersion`, and `numLatestPlatformVersions`, and instead allow users to specify something like `platformVersions = [{ max = "24"; versions = 3; } { min = "34"; max = "35"; extras = "include"; }  "36.1"]`. This is not necessary for a fix, but it would allow users to specify multiple version ranges (and include versions such as `34x`, `35x` in those ranges).
+Since `unsloth` and `unsloth-zoo` are the only packages depending on this library and do not support the new version, I am closing this update request for now.
+```
+./result/bin/tester-cuda
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+Traceback (most recent call last):
+  File "/home/sepal/Repos/hoh/nixpkgs/./result/bin/tester-cuda", line 10, in <module>
+    runpy.run_path(
+    ~~~~~~~~~~~~~~^
+        "/nix/store/il742kj2gwi97i5k9pci89q8yjx08vgi-source/tests/qlora/test_unsloth_qlora_train_and_merge.py",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        run_name="__main__"
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/nix/store/il742kj2gwi97i5k9pci89q8yjx08vgi-source/tests/qlora/test_unsloth_qlora_train_and_merge.py", line 23, in <module>
+    from unsloth import FastLanguageModel
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/unsloth/__init__.py", line 264, in <module>
+    from .models import *
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/unsloth/models/__init__.py", line 15, in <module>
+    from .llama import FastLlamaModel
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/unsloth/models/llama.py", line 3400, in <module>
+    PatchFastRL(FastLanguageModel = FastLlamaModel)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/unsloth/models/rl.py", line 1348, in PatchFastRL
+    patch_trl_openenv()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/unsloth/models/rl.py", line 1340, in patch_trl_openenv
+    function()  # Call the function to apply the patch
+    ~~~~~~~~^^
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/unsloth/models/rl_replacements.py", line 953, in openenv_vllm_reload_weights
+    import trl.experimental.openenv.utils as openenv_utils
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/trl/experimental/openenv/__init__.py", line 15, in <module>
+    from .utils import generate_rollout_completions
+  File "/nix/store/bpvjqiv77bnrnscxm3qi8azj4j94dkm8-python3-3.13.9-env/lib/python3.13/site-packages/trl/experimental/openenv/utils.py", line 34, in <module>
+    ) -> SamplingParams:
+         ^^^^^^^^^^^^^^
+NameError: name 'SamplingParams' is not defined
+```
