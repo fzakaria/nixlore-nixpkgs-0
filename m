@@ -1,31 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.20.0 -> 0.21.1
-Date: Wed, 17 Dec 2025 20:31:21 +0000
-Message-ID: <471774.c3667045300@nixpkgs.nixlore.dev>
-In-Reply-To: <471774@nixpkgs.nixlore.dev>
-References: <471774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awstats: 7.9 -> 8.0
+Date: Wed, 17 Dec 2025 20:31:25 +0000
+Message-ID: <471618.rc2628541949@nixpkgs.nixlore.dev>
+In-Reply-To: <471618.patch.d25c3c942488@nixpkgs.nixlore.dev>
+References: <471618@nixpkgs.nixlore.dev> <471618.patch.d25c3c942488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471774#issuecomment-3667045300
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471618#discussion_r2628541949
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo wants to merge this PR.
+> diff --git a/pkgs/by-name/aw/awstats/package.nix b/pkgs/by-name/aw/awstats/package.nix
+> @@ -27,7 +27,10 @@ perlPackages.buildPerlPackage rec {
+>  
+>    propagatedBuildOutputs = [ ]; # otherwise out propagates bin -> cycle
+>  
+> -  buildInputs = [ ]; # plugins will need some
+> +  buildInputs = with perlPackages; [
+> +    JSONXS
+> +    TryTiny
+> +  ]; # plugins will need some
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: taranarmo is a maintainer of all touched packages.
+wouldn't this comment be outdated now? (i love ur pfp btw)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+```suggestion
+  ];
+```
