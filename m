@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fickling: 0.1.5 -> 0.1.6
-Date: Wed, 17 Dec 2025 16:14:56 +0000
-Message-ID: <471710.patch.ef4adfd8b9d3@nixpkgs.nixlore.dev>
-In-Reply-To: <471710@nixpkgs.nixlore.dev>
-References: <471710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.yamlcore: init at 0.0.4
+Date: Wed, 17 Dec 2025 16:15:35 +0000
+Message-ID: <471711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471710/commits/ef4adfd8b9d30575ba24be21b98d982954b7cb3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471711
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fickling/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+YAML 1.2 Core Schema Support for PyYAML
+https://github.com/perlpunk/pyyaml-core
 
-diff --git a/pkgs/development/python-modules/fickling/default.nix b/pkgs/development/python-modules/fickling/default.nix
-index 59c176fa4d4b..88a2bab3ea95 100644
---- a/pkgs/development/python-modules/fickling/default.nix
-+++ b/pkgs/development/python-modules/fickling/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "fickling";
--  version = "0.1.5";
-+  version = "0.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "trailofbits";
-     repo = "fickling";
-     tag = "v${version}";
--    hash = "sha256-ExyjOTpIkDM2PmHxYUbe8xNhhQChqfUqTtsNR8Z7ZEk=";
-+    hash = "sha256-p2XkHKqheVHqLTQKmUApiYH7NIaHc091B/TjiCDYWtA=";
-   };
- 
-   build-system = [
+Prerequisite for librelane.
+
+- Built on platform:
+  - [x] x86_64-linux
+
+Please review @eljamm.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471711
+base-commit: 6b51cbf735e07b2851dc3fc78dd6ff41198dd393
