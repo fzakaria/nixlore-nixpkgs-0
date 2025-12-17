@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.millheater: 0.14.1 -> 0.15.0
-Date: Wed, 17 Dec 2025 13:42:14 +0000
-Message-ID: <471470.r3587821120@nixpkgs.nixlore.dev>
-In-Reply-To: <471470@nixpkgs.nixlore.dev>
-References: <471470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: fix missing python3Packages with those that live on pypi
+Date: Wed, 17 Dec 2025 13:43:37 +0000
+Message-ID: <471179.rc2627128099@nixpkgs.nixlore.dev>
+In-Reply-To: <471179.rc2621644610@nixpkgs.nixlore.dev>
+References: <471179@nixpkgs.nixlore.dev> <471179.rc2621644610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471470#pullrequestreview-3587821120
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179#discussion_r2627128099
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/polling/default.nix b/pkgs/development/python-modules/polling/default.nix
+> @@ -1,40 +1,38 @@
+> [...]
+>  
+> -  pythonImportsCheck = [ "polling" ];
+> -
+> -  nativeCheckInputs = [
+> +  propagatedBuildInputs = [
+>      mock
+> -    pytestCheckHook
+> +    pytest
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+[It looks like I should just disable pytestCheckPhase](https://github.com/NixOS/nixpkgs/pull/470777#discussion_r2623172128). That being said, since the source is missing, it might make sense to drop the package. But, I think there's one dependency by linode-api.
