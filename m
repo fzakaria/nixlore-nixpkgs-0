@@ -1,15 +1,51 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Merge master into staging-next
-Date: Wed, 17 Dec 2025 08:35:12 +0000
-Message-ID: <471587.patch.4c7e0fd55f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] libreoffice: fix build with gpgme 2
+Date: Wed, 17 Dec 2025 08:35:13 +0000
+Message-ID: <471587.patch.2c97992b74c4@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/4c7e0fd55f5c52bc47411904ac4117908d9864d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/2c97992b74c4ae95c8dfaea1ef9075ef8d40c8a2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4c7e0fd55f5c52bc47411904ac4117908d9864d8 is a merge and has no patch of its own.]
+Since version 2.0.0 the C++ bindings to gpgme live in a separate
+package, i.e., gpgmepp.
+
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+---
+ pkgs/applications/office/libreoffice/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 47e7b25747e9..b6207c808046 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -93,6 +93,7 @@
+   ncurses,
+   libepoxy,
+   gpgme,
++  gpgmepp,
+   libwebp,
+   abseil-cpp,
+   libepubgen,
+@@ -358,7 +359,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Fix this path to point to where the headers can actually be found instead.
+     substituteInPlace configure.ac --replace-fail \
+       'GPGMEPP_CFLAGS=-I/usr/include/gpgme++' \
+-      'GPGMEPP_CFLAGS=-I${gpgme.dev}/include/gpgme++'
++      'GPGMEPP_CFLAGS=-I${lib.getDev gpgmepp}/include/gpgme++'
+ 
+     # Fix for Python 3.12
+     substituteInPlace configure.ac --replace-fail distutils.sysconfig sysconfig
+@@ -422,6 +423,7 @@ stdenv.mkDerivation (finalAttrs: {
+       glm
+       adwaita-icon-theme
+       gpgme
++      gpgmepp
+       graphite2
+       gtk3
+       (harfbuzz.override { withIcu = true; })
