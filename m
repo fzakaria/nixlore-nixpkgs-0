@@ -1,17 +1,20 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: remove all-packages.nix overrides of packages defined in by-name (A-C)
-Date: Wed, 17 Dec 2025 04:37:44 +0000
-Message-ID: <469771.r3585974904@nixpkgs.nixlore.dev>
-In-Reply-To: <469771@nixpkgs.nixlore.dev>
-References: <469771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-discord: refactor
+Date: Wed, 17 Dec 2025 06:26:57 +0000
+Message-ID: <469813.c3663854596@nixpkgs.nixlore.dev>
+In-Reply-To: <469813@nixpkgs.nixlore.dev>
+References: <469813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771#pullrequestreview-3585974904
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469813#issuecomment-3663854596
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @SchweGELBin Do you have any thoughts on including the base default configuration I included in the description?
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+As yaml and nix are pretty similar, I think it's enough to tell the user in the documentation, how to generate/get the default configuration. If you include it here, it could get outdated and confuse the user even more.
+But if you prefer adding this here, I won't stop you, I'm fine with both.
+
+Have a great day!
