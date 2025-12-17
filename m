@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fulcio: 1.8.3 -> 1.8.4
-Date: Wed, 17 Dec 2025 10:56:05 +0000
-Message-ID: <471628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fulcio: 1.8.3 -> 1.8.4
+Date: Wed, 17 Dec 2025 10:56:06 +0000
+Message-ID: <471628.patch.3af2b8dd559a@nixpkgs.nixlore.dev>
+In-Reply-To: <471628@nixpkgs.nixlore.dev>
+References: <471628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471628/commits/3af2b8dd559a4e401772d8aa8e0fe7392dcc33fb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471449.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 262ea85bb305f65c88ef1c3e200fa1edc6c852cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471628
-base-commit: 08e23e03aff0a4aeed4292d7627ce0398e2f6e75
+ pkgs/by-name/fu/fulcio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fu/fulcio/package.nix b/pkgs/by-name/fu/fulcio/package.nix
+index cdba3ec955da..c01675a30b48 100644
+--- a/pkgs/by-name/fu/fulcio/package.nix
++++ b/pkgs/by-name/fu/fulcio/package.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGoModule rec {
+   pname = "fulcio";
+-  version = "1.8.3";
++  version = "1.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "fulcio";
+     tag = "v${version}";
+-    hash = "sha256-yR8Q1ksz1fB8sc8NA6Hr4dwe5VXerEgIQYiIpNTOEf8=";
++    hash = "sha256-+5aYfHR8v7A5U73rTkXoUInWDt044JcPDwQt2iKaqBw=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -33,7 +33,7 @@ buildGoModule rec {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorHash = "sha256-G+vtNCm9Ecpj5IzxXojzcjGEQL47R5gNMFI/JCs7C0w=";
++  vendorHash = "sha256-EtanisQJclkIh2m+M51kGrWvOP/4Y+Y2zbxfSJ25cLk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
