@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] roundcube: 1.6.11 -> 1.6.12
-Date: Wed, 17 Dec 2025 20:56:49 +0000
-Message-ID: <471808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: Allow namespace configuration of packages, propogate more overrides, simplify env building
+Date: Wed, 17 Dec 2025 20:56:50 +0000
+Message-ID: <471798.rc2628617014@nixpkgs.nixlore.dev>
+In-Reply-To: <471798@nixpkgs.nixlore.dev>
+References: <471798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471808
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471798#discussion_r2628617014
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470791.
+> diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
+> @@ -5,30 +5,27 @@
+> [...]
+> +  nativeBuildInputs = [ makeBinaryWrapper ];
+> +
+> +  postBuild = ''
+> +    wrapProgram "$out/bin/typst" \
+> +      --set TYPST_PACKAGE_CACHE_PATH $TYPST_LIB_DIR
+> +  '';
+> +
+> +  meta = builtins.removeAttrs typst [ "position" ];
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471808
-base-commit: bbd23ed39566cfb8e8e4ffba31852c04c8a1f32e
+I think this is what's intended?
+```suggestion
+  meta = builtins.removeAttrs typst.meta [ "position" ];
+```
