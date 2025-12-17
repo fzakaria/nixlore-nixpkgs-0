@@ -1,27 +1,23 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Wed, 17 Dec 2025 20:33:43 +0000
-Message-ID: <470883.rc2628548373@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628542083@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628542083@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 20:34:20 +0000
+Message-ID: <470883.rc2628550051@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628548373
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628550051
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
 > @@ -15,30 +14,53 @@ self: super:
-> [...]
-> +        meta.description = "Queries for ${language} from nvim-treesitter";
-> +      }
-> +      ''
-> +        mkdir -p "$out/queries"
-> +        if [ -d "${super.nvim-treesitter.src}/runtime/queries/${language}" ]; then
-> +          ln -s "${super.nvim-treesitter.src}/runtime/queries/${language}" "$out/queries/${language}"
-> +        else
-> +          echo "Error: there is no queries for ${language}."
+>  let
+>    inherit (neovimUtils) grammarToPlugin;
+>  
+> -  overrides = prev: {
+> +  buildQueries =
 
-queries and parsers are independent, a parser can exist without queries
+Looks like moving this to separate derivations is a mistake, it bloats the runtime path, which slows down startup time significantly. For me, it is 200ms before this PR and 400ms after. If I only install parsers using `builtins.attrValues nvim-treesitter.parsers`, startup time is 120ms (although parsers without queries indeed do not work
