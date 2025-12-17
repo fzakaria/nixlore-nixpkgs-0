@@ -1,15 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <dawnofmidnight@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] Merge master into staging-next
-Date: Wed, 17 Dec 2025 08:34:52 +0000
-Message-ID: <471587.patch.ff78aa99936c@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] pgpdump: include upstream patch for gcc 15
+Date: Wed, 17 Dec 2025 08:34:53 +0000
+Message-ID: <471587.patch.1d4af10b0801@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/ff78aa99936c2228a77652c9b9e54f7db22ce364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/1d4af10b0801d8f381d0f59e1e790a54840cb23f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ff78aa99936c2228a77652c9b9e54f7db22ce364 is a merge and has no patch of its own.]
+GCC 15 defaulting to C23 broke the use of empty parameter lists to allow
+any parameters. Upstream pgpdump fixed this, but the fix is not yet
+present in a release, so we include this patch from upstream.
+---
+ pkgs/by-name/pg/pgpdump/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/pg/pgpdump/package.nix b/pkgs/by-name/pg/pgpdump/package.nix
+index 1c0d4de41615..0bc0b051f683 100644
+--- a/pkgs/by-name/pg/pgpdump/package.nix
++++ b/pkgs/by-name/pg/pgpdump/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   supportCompressedPackets ? true,
+   zlib,
+   bzip2,
+@@ -18,6 +19,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-JKedgHCTDnvLyLR3nGl4XFAaxXDU1TgHrxPMlRFwtBo=";
+   };
+ 
++  patches = [
++    # Fix for GCC 15. Remove on next package update.
++    # https://github.com/kazu-yamamoto/pgpdump/pull/45
++    (fetchpatch2 {
++      name = "fix-c23-compatibility.patch";
++      url = "https://github.com/kazu-yamamoto/pgpdump/commit/541442dc04259bde680b46742522177be40cc065.patch?full_index=1";
++      hash = "sha256-ye+B8hy0etGcwCG9pD0jCnrg+U5VpFkERad61CexW9Y=";
++    })
++  ];
++
+   buildInputs = lib.optionals supportCompressedPackets [
+     zlib
+     bzip2
