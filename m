@@ -1,27 +1,19 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Wed, 17 Dec 2025 18:40:30 +0000
-Message-ID: <470883.rc2628207649@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628003137@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628003137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
+Date: Wed, 17 Dec 2025 19:13:41 +0000
+Message-ID: <470569.c3666789589@nixpkgs.nixlore.dev>
+In-Reply-To: <470569@nixpkgs.nixlore.dev>
+References: <470569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628207649
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569#issuecomment-3666789589
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -100,53 +125,50 @@ in
-> [...]
-> -                exit 1
-> -              fi
-> -            done
-> +            # Check content
-> +            if [ -z "$(find -L "$path/queries/$lang" -name '*.scm')" ]; then
-> +               echo "Error: No .scm files found in $path/queries/$lang"
-> +               exit 1
-> +            fi
+Hi, thanks for this PR!
 
-That is sort of the idea of the check, in case a query gets created without any content, the check will fail. The only way a query could be generated without is in case the nvim-treesitter source gets updated but the available queries doesn't, for example an language/filetype gets removed
+I'm running into a problem: https://github.com/limwa/nix-registry/actions/runs/20294334429/job/58284781392. I need to use android-36 for this Flutter project, so I replaced `platformVersions = ["36"];` with `platformVersions = ["36.0"];`, but android-36.1 is still being installed. What would be the proper way to install android-36?
+
+EDIT: looking at the androidenv code, it seems that `coerceIntVersion` selects the major version always, so using 36 or 36.0 will always map to 36... I'll make a PR to fix this!
