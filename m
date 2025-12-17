@@ -1,15 +1,19 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: fix C++ include paths not being passed to tools
-Date: Wed, 17 Dec 2025 22:53:19 +0000
-Message-ID: <468130.c3667507283@nixpkgs.nixlore.dev>
-In-Reply-To: <468130@nixpkgs.nixlore.dev>
-References: <468130@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.onetbb
+Date: Wed, 17 Dec 2025 23:48:57 +0000
+Message-ID: <468506.c3667618856@nixpkgs.nixlore.dev>
+In-Reply-To: <468506@nixpkgs.nixlore.dev>
+References: <468506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468130#issuecomment-3667507283
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468506#issuecomment-3667618856
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, i didnt' know the existence of #462747 . but that approach looks wrong. now cxx include paths are added to `CPATH` too, which might cause conflicts
+https://github.com/uxlfoundation/oneTBB/blob/db7891a246cafbb90719c3dee497d96889ca692b/CMakeLists.txt#L160
+
+`message(WARNING "You are building oneTBB as a static library. This is highly discouraged and such configuration is not supported. Consider building a dynamic library to avoid unforeseen issues.")`
+
+:(
