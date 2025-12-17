@@ -1,17 +1,21 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linux-rt=5Flatest_6.6.112_=E2=86=92_6.18.1?=
-Date: Wed, 17 Dec 2025 22:02:08 +0000
-Message-ID: <470782.c3667384614@nixpkgs.nixlore.dev>
-In-Reply-To: <470782@nixpkgs.nixlore.dev>
-References: <470782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
+Date: Wed, 17 Dec 2025 22:08:13 +0000
+Message-ID: <470569.c3667401779@nixpkgs.nixlore.dev>
+In-Reply-To: <470569@nixpkgs.nixlore.dev>
+References: <470569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470782#issuecomment-3667384614
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569#issuecomment-3667401779
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So building linux_rt is only a matter of boot.kernelPatches = [{ structuredExtraConfig.PREEMPT_RT = lib.kernel.yes; }];, no?
+> > arrays
+> 
+> This is why we have the `latest` key in repo.json. Is that not sufficient? Google can often release chronologically new versions that one would not want to use as latest.
+> 
+> (One other option, which is close to how I implemented it, is to sort the version options from Nix and pick the last N from that list).
 
-It's a bit more than that, see https://github.com/NixOS/nixpkgs/pull/471091
+You're right, we have the api level as well as revision for each artifact. We can use that to order the versions.
