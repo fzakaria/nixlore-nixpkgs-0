@@ -1,21 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: don't apply c++tools --enable-default-pie patch for gcc-16+
-Date: Wed, 17 Dec 2025 06:44:30 +0000
-Message-ID: <471572.r3586241761@nixpkgs.nixlore.dev>
-In-Reply-To: <471572@nixpkgs.nixlore.dev>
-References: <471572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redlib: 0.36.0-unstable-2025-09-09 -> 0.36.0-unstable-2025-12-16
+Date: Wed, 17 Dec 2025 07:02:03 +0000
+Message-ID: <471574.c3663953773@nixpkgs.nixlore.dev>
+In-Reply-To: <471574@nixpkgs.nixlore.dev>
+References: <471574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471572#pullrequestreview-3586241761
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471574#issuecomment-3663953773
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-mb, should have checked gcc 16. I just assumed we were a long way from that anyway.
-
-Thanks.
-
-Reviewed-by: dramforever <dramforever@users.noreply.github.com>
+Sorry, I don't use this package anymore, could you remove me from `meta.maintainers`?
