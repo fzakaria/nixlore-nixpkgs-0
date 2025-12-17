@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brioche: init at 0.1.6
-Date: Wed, 17 Dec 2025 19:49:12 +0000
-Message-ID: <471659.c3666898618@nixpkgs.nixlore.dev>
-In-Reply-To: <471659@nixpkgs.nixlore.dev>
-References: <471659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 7356 -> 7445
+Date: Wed, 17 Dec 2025 19:49:50 +0000
+Message-ID: <471683.c3666901938@nixpkgs.nixlore.dev>
+In-Reply-To: <471683@nixpkgs.nixlore.dev>
+References: <471683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471659#issuecomment-3666898618
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471683#issuecomment-3666901938
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 471659`
-Commit: `500fec4042ef5c3a6c881462eb833b5d0444af9f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brioche
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brioche
+Command: `nixpkgs-review pr 471683`
+Commit: `408b8ab5c632e2dac115d86fd954e196034148b3`
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- brioche
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- brioche
+- llama-cpp
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
