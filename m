@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Wed, 17 Dec 2025 19:36:41 +0000
-Message-ID: <470883.rc2628394225@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628010760@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628010760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] prmers: init at 4.15.35-alpha
+Date: Wed, 17 Dec 2025 19:36:50 +0000
+Message-ID: <470814.c3666861422@nixpkgs.nixlore.dev>
+In-Reply-To: <470814@nixpkgs.nixlore.dev>
+References: <470814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628394225
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470814#issuecomment-3666861422
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-
-yeah probably, I was also thinking of adding a nvim-treesitter-master package for users that don't want to migrate yet
+Not a bug, but the bot always checks the target branch. Since this is a backport of a new package, the maintainer list on the target branch doesn't have that information, yet. The next backport for a regular change to this package will work with the merge-bot.
