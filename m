@@ -1,41 +1,29 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] schleuder{,-cli}: remove hexa from maintainers
-Date: Wed, 17 Dec 2025 14:48:25 +0000
-Message-ID: <471686.patch.82781f4bfcbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] meerk40t: remove hexa from maintainers
+Date: Wed, 17 Dec 2025 14:48:26 +0000
+Message-ID: <471686.patch.204e04339cca@nixpkgs.nixlore.dev>
 In-Reply-To: <471686@nixpkgs.nixlore.dev>
 References: <471686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471686/commits/82781f4bfcbe4c0b89dd7a38e2dcee414749f554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471686/commits/204e04339ccad3be0f19a2491f74984c4b6b8087
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/schleuder-cli/package.nix | 1 -
- pkgs/by-name/sc/schleuder/package.nix     | 1 -
- 2 files changed, 2 deletions(-)
+ pkgs/by-name/me/meerk40t/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/sc/schleuder-cli/package.nix b/pkgs/by-name/sc/schleuder-cli/package.nix
-index 7d799dedd149..c778e3cc917f 100644
---- a/pkgs/by-name/sc/schleuder-cli/package.nix
-+++ b/pkgs/by-name/sc/schleuder-cli/package.nix
-@@ -30,6 +30,5 @@ bundlerApp {
-     homepage = "https://schleuder.org";
-     changelog = "https://0xacab.org/schleuder/schleuder-cli/-/blob/main/CHANGELOG.md";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ hexa ];
-   };
- }
-diff --git a/pkgs/by-name/sc/schleuder/package.nix b/pkgs/by-name/sc/schleuder/package.nix
-index 9b1110446c4b..26ac51ddeedf 100644
---- a/pkgs/by-name/sc/schleuder/package.nix
-+++ b/pkgs/by-name/sc/schleuder/package.nix
-@@ -35,6 +35,5 @@ bundlerApp {
-     homepage = "https://schleuder.org";
-     changelog = "https://0xacab.org/schleuder/schleuder/blob/main/CHANGELOG.md";
-     license = lib.licenses.gpl3Plus;
+diff --git a/pkgs/by-name/me/meerk40t/package.nix b/pkgs/by-name/me/meerk40t/package.nix
+index ee05c2862b23..015f8f9b5c74 100644
+--- a/pkgs/by-name/me/meerk40t/package.nix
++++ b/pkgs/by-name/me/meerk40t/package.nix
+@@ -81,6 +81,5 @@ python3Packages.buildPythonApplication rec {
+     mainProgram = "meerk40t";
+     homepage = "https://github.com/meerk40t/meerk40t";
+     license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ hexa ];
    };
  }
