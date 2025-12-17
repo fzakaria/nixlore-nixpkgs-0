@@ -1,53 +1,43 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] lkl: 2025-03-20 -> 2025-11-13
-Date: Wed, 17 Dec 2025 13:52:39 +0000
-Message-ID: <471676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lkl: 2025-03-20 -> 2025-11-13
+Date: Wed, 17 Dec 2025 13:52:40 +0000
+Message-ID: <471676.patch.bff0d6678521@nixpkgs.nixlore.dev>
+In-Reply-To: <471676@nixpkgs.nixlore.dev>
+References: <471676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471676/commits/bff0d66785213e356b40ef4988f758f3f6a32e9e
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+fixes build
 ---
+ pkgs/by-name/lk/lkl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471676
-base-commit: 656a0ddcb8f0bc37948994acc1a9104a81304575
+diff --git a/pkgs/by-name/lk/lkl/package.nix b/pkgs/by-name/lk/lkl/package.nix
+index 1d6ae37fdddd..dfb273e7dcfd 100644
+--- a/pkgs/by-name/lk/lkl/package.nix
++++ b/pkgs/by-name/lk/lkl/package.nix
+@@ -16,7 +16,7 @@
+ stdenv.mkDerivation {
+   pname = "lkl";
+ 
+-  version = "2025-03-20";
++  version = "2025-11-13";
+ 
+   outputs = [
+     "dev"
+@@ -27,8 +27,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "lkl";
+     repo = "linux";
+-    rev = "fd33ab3d21a99a31683ebada5bd3db3a54a58800";
+-    sha256 = "sha256-3uPkOyL/hoA/H2gKrEEDsuJvwOE2x27vxY5Y2DyNNxU=";
++    rev = "9c51103caa1481493ebbbaf858f016e7f25ab921";
++    sha256 = "sha256-7S1lA6qfpGLj5lCqdOEEfcChxNw+35SC/NEjFWcwvko=";
+   };
+ 
+   nativeBuildInputs = [
