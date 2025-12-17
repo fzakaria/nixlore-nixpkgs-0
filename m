@@ -1,45 +1,40 @@
-From: "aleksana" <me@aleksana.moe>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] libpst: fix build with gcc15
-Date: Wed, 17 Dec 2025 08:35:35 +0000
-Message-ID: <471587.patch.2566d16e29f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] boost186: also fix under structuredAttrs
+Date: Wed, 17 Dec 2025 08:35:36 +0000
+Message-ID: <471587.patch.04de9bcc922f@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/2566d16e29f229aa9a927b295d8f0c553ffb34be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/04de9bcc922ff493573be2c153fd775409243527
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpst/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/libraries/boost/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpst/package.nix b/pkgs/by-name/li/libpst/package.nix
-index e8f4837dc1d1..c759994252b4 100644
---- a/pkgs/by-name/li/libpst/package.nix
-+++ b/pkgs/by-name/li/libpst/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   autoreconfHook,
-   bzip2,
-   doxygen,
-@@ -21,6 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-PSkb7rvbSNK5NGCLwGGVtkHaY9Ko9eDThvLp1tBaC0I=";
-   };
- 
-+  patches = [
-+    # readpst: Fix a build with gcc/C23 standard
-+    (fetchpatch {
-+      url = "https://github.com/pst-format/libpst/commit/cc600ee98c4ed23b8ab0bc2cf6b6c6e9cb587e89.patch";
-+      hash = "sha256-lD6vJrRbqnlG69+aU0v32UTxD0NfKNr6vPcysXK7ir0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     doxygen
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 5c55d4c3674a..fb874e401b3b 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -218,7 +218,7 @@ stdenv.mkDerivation {
+     ++ lib.optional (
+       lib.versionAtLeast version "1.81" && lib.versionOlder version "1.88" && stdenv.cc.isClang
+     ) ./fix-clang-target.patch
+-    ++ lib.optional (lib.versionAtLeast version "1.86" && lib.versionOlder version "1.87") [
++    ++ lib.optional (lib.versionAtLeast version "1.86" && lib.versionOlder version "1.87") (
+       # Backport fix for NumPy 2 support.
+       (fetchpatch {
+         name = "boost-numpy-2-compatibility.patch";
+@@ -227,7 +227,7 @@ stdenv.mkDerivation {
+         extraPrefix = "libs/python/";
+         hash = "sha256-0IHK55JSujYcwEVOuLkwOa/iPEkdAKQlwVWR42p/X2U=";
+       })
+-    ]
++    )
+     ++ lib.optionals (version == "1.87.0") [
+       # Fix operator<< for shared_ptr and intrusive_ptr
+       # https://github.com/boostorg/smart_ptr/issues/115
