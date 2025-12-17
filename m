@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netperf: fix build with gcc15
-Date: Wed, 17 Dec 2025 15:18:35 +0000
-Message-ID: <468375.closed.1765984715@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 15:18:36 +0000
+Message-ID: <468375.reopened.1765984716@nixpkgs.nixlore.dev>
 In-Reply-To: <468375@nixpkgs.nixlore.dev>
 References: <468375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
