@@ -1,16 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_aonsoku_0.9.1_=E2=86=92_0.10.2?=
-Date: Wed, 17 Dec 2025 18:09:27 +0000
-Message-ID: <471723.c3666561625@nixpkgs.nixlore.dev>
-In-Reply-To: <471723@nixpkgs.nixlore.dev>
-References: <471723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] anytype: 0.50.5 -> 0.52.4
+Date: Wed, 17 Dec 2025 18:11:03 +0000
+Message-ID: <471674.c3666566910@nixpkgs.nixlore.dev>
+In-Reply-To: <471674@nixpkgs.nixlore.dev>
+References: <471674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471723#issuecomment-3666561625
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471674#issuecomment-3666566910
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kindly share your effort, it would be of great help.
-Sharing the error you get would help too.
+This still needs the pinned electron_37. We will have to do a manual backport.
