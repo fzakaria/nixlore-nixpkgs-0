@@ -1,20 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Wed, 17 Dec 2025 18:23:38 +0000
-Message-ID: <470883.rc2628145747@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628010760@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628010760@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 18:26:45 +0000
+Message-ID: <470883.rc2628158104@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2627987625@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2627987625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628145747
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628158104
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -15,30 +14,47 @@ self: super:
+> [...]
+>    builtGrammars =
+> -    generatedGrammars
+> +    parsersWithMeta
+>      // lib.concatMapAttrs (
+>        k: v:
+>        let
+> -        replaced = lib.replaceStrings [ "_" ] [ "-" ] k;
+> +        replaced = builtins.replaceStrings [ "_" ] [ "-" ] k;
 
-> I rebuilt my system on top of this PR, and now syntax highlighting is broken (not only in YAML). No idea why
->
-
-Yes, they changed the API and it's more manual now.
+I never heard about it, I prefer to explicitly use builtins if it is not a nixpkgs lib function
