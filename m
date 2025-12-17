@@ -1,17 +1,24 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.granian: refresh tests' TLS certs
-Date: Wed, 17 Dec 2025 20:40:40 +0000
-Message-ID: <471742.r3589560229@nixpkgs.nixlore.dev>
-In-Reply-To: <471742@nixpkgs.nixlore.dev>
-References: <471742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] noriskclient-launcher: init at 0.6.14
+Date: Wed, 17 Dec 2025 20:41:43 +0000
+Message-ID: <471801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471742#pullrequestreview-3589560229
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #464650.
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471801
+base-commit: 943990b0721d89ccb5d6b509069eec133e3ea917
