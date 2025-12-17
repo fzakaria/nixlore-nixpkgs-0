@@ -1,31 +1,25 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
-Date: Wed, 17 Dec 2025 00:00:49 +0000
-Message-ID: <471468.rc2625140688@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 00:01:42 +0000
+Message-ID: <471468.rc2625142130@nixpkgs.nixlore.dev>
 In-Reply-To: <471468.patch.7ceda7d52283@nixpkgs.nixlore.dev>
 References: <471468@nixpkgs.nixlore.dev> <471468.patch.7ceda7d52283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2625140688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2625142130
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-> @@ -7,29 +7,28 @@
-> [...]
+> @@ -80,11 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    '';
 >  
->    nativeBuildInputs = [ installShellFiles ];
->  
->    buildInputs = [ pam ];
->  
->    postPatch = ''
-> -    substituteInPlace build.rs \
-> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+>    passthru = {
+> -    updateScript = nix-update-script {
+> -      extraArgs = [
+> -        "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9])$"
+> -      ];
 
-zoneinfo is now discovered at runtime.
-
-https://github.com/trifectatechfoundation/sudo-rs/blob/796262194aa8c75f4dabf6a4142330ba71523538/CHANGELOG.md?plain=1#L18
-
-I tried to manipulate the test to pass, even with continuing to use tzdata in the package, but ended up disabling below.
+I see no problematic releases in their history, so removed this instead of fixing.
