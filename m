@@ -1,63 +1,24 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git2cl: modernize & unstable-2008-08-27 -> 3.0
-Date: Wed, 17 Dec 2025 09:15:44 +0000
-Message-ID: <471600.patch.9313f5c5fe25@nixpkgs.nixlore.dev>
-In-Reply-To: <471600@nixpkgs.nixlore.dev>
-References: <471600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cavasik: init at 3.2.0
+Date: Wed, 17 Dec 2025 09:19:44 +0000
+Message-ID: <471601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471600/commits/9313f5c5fe259ed722008ec54abad18733ba423d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471601
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git2cl/package.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470887.
 
-diff --git a/pkgs/by-name/gi/git2cl/package.nix b/pkgs/by-name/gi/git2cl/package.nix
-index 35ad49505986..4dd5912ec30a 100644
---- a/pkgs/by-name/gi/git2cl/package.nix
-+++ b/pkgs/by-name/gi/git2cl/package.nix
-@@ -1,24 +1,25 @@
- {
--  fetchgit,
-+  fetchFromGitLab,
-   lib,
--  stdenv,
-   perl,
-+  stdenv,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "git2cl";
--  version = "unstable-2008-08-27";
-+  version = "3.0";
- 
--  src = fetchgit {
--    url = "git://repo.or.cz/git2cl.git";
--    rev = "8373c9f74993e218a08819cbcdbab3f3564bbeba";
--    sha256 = "b0d39379640c8a12821442431e2121f7908ce1cc88ec8ec6bede218ea8c21f2f";
-+  src = fetchFromGitLab {
-+    owner = "jas";
-+    repo = "git2cl";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KEEUKSP7+05VIb/EhuCy0t1qP/UU0iqNzU4AacbdpTg=";
-   };
- 
-   buildInputs = [ perl ];
-   installPhase = ''
-     install -D -m755 git2cl $out/bin/git2cl
--    install -D -m644 README $out/share/doc/git2cl/README
-+    install -D -m644 README.md $out/share/doc/git2cl/README.md
-   '';
- 
-   meta = {
-@@ -27,4 +28,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.unix;
-     mainProgram = "git2cl";
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471601
+base-commit: 938afcb84d896885763a162ee17db2b62ed2082c
