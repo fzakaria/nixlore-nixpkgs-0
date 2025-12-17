@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uni: 2.8.0 -> 2.9.0
-Date: Wed, 17 Dec 2025 21:29:18 +0000
-Message-ID: <471540.merged.1766006958@nixpkgs.nixlore.dev>
-In-Reply-To: <471540@nixpkgs.nixlore.dev>
-References: <471540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ants: 2.6.3 -> 2.6.4
+Date: Wed, 17 Dec 2025 21:30:45 +0000
+Message-ID: <471461.merged.1766007045@nixpkgs.nixlore.dev>
+In-Reply-To: <471461@nixpkgs.nixlore.dev>
+References: <471461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471461
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9222702af813544fd8cc3c3d3b2c66140fe9eec2.
+Merged into master as 9adacfadc65e09dc31fb40fcf91f5a244ef6680f.
