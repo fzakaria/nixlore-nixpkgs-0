@@ -1,49 +1,72 @@
-From: "Andreas Wiese" <aw-devel@meterriblecrew.net>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.granian: refresh tests' TLS certs
-Date: Wed, 17 Dec 2025 18:31:26 +0000
-Message-ID: <471742.patch.2f10fd8bad00@nixpkgs.nixlore.dev>
-In-Reply-To: <471742@nixpkgs.nixlore.dev>
-References: <471742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Switch Prometheus to RFC42
+Date: Wed, 17 Dec 2025 18:34:31 +0000
+Message-ID: <471743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471742/commits/2f10fd8bad0051445494f9df60d3f65229d9aff7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471743
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-granian up to 2.6.0 delivers TLS certificates in its test fixtures which
-expired on Dec 1.  This makes those tests fail.  That's somehow good and
-bad simultaneously, but anyways unfortunate.
+This tries to follow the guidelines of the RFC42, and only mention options which are:
 
-This is fixed upstream, but not in a release.  Fetch and apply the
-appropriate patch manually.
+- Main/popular settings
+- mandatory user-specific values
 
-(cherry picked from commit 24a82994c40a7dd4889f256e7d0f6f2defa1272f)
+so a lot of the options were removed in favour of the freeform module.
+
+This also deprecates the `retentionTime` option: the command-line flag was deprecated in Prometheus 3.8.0, and upstream advises to use the `storage.tsdb.retention.time` field in the config file instead.
+
+This also deprecates the `rules` and `ruleFiles`, in favour of using `settings.rule_files`. This is possible because `promtool check config` now also checks rule files, so checking the rules ourselves meant checking them twice.
+
+Everything should be backwards compatible. Tested by running the Prometheus test before and after migrating them to the new options.
+
+Fixes #354199
+
+cc Prometheus maintainers: @fpletz @Frostman @jpds
+cc kthxbye NixOS test maintainer: @nukaduka
+cc thanos maintainers: @basvandijk @anthonyroussel
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/granian/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-index 5bbceb734299..a2de19c8e269 100644
---- a/pkgs/development/python-modules/granian/default.nix
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchurl,
-   fetchFromGitHub,
-   rustPlatform,
-   cacert,
-@@ -34,6 +35,11 @@ buildPythonPackage rec {
-   # and allow the final application to make the allocator decision
-   # via LD_PRELOAD or similar.
-   patches = [
-+    (fetchurl {
-+      # Refresh expired TLS certificates for tests
-+      url = "https://github.com/emmett-framework/granian/commit/189f1bed2effb4a8a9cba07b2c5004e599a6a890.patch";
-+      hash = "sha256-7FgVR7/lAh2P5ptGx6jlFzWuk24RY7wieN+aLaAEY+c=";
-+    })
-     ./no-alloc.patch
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471743
+base-commit: 0ff5f8a91af6af3d238ec988ebea333df966a1ad
