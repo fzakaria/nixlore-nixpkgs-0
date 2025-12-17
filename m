@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.twenty-fortyeight: 0-unstable-2024-12-27 -> 0-unstable-2025-12-13
-Date: Wed, 17 Dec 2025 10:01:59 +0000
-Message-ID: <471613.patch.d4df38d64127@nixpkgs.nixlore.dev>
-In-Reply-To: <471613@nixpkgs.nixlore.dev>
-References: <471613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jellyfin-media-player: 1.12.0 -> 2.0.0, build with Qt6, clean up
+Date: Wed, 17 Dec 2025 10:02:57 +0000
+Message-ID: <471612.r3586945133@nixpkgs.nixlore.dev>
+In-Reply-To: <471612@nixpkgs.nixlore.dev>
+References: <471612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471613/commits/d4df38d6412743ef1e4405a0f361227a7954358d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471612#pullrequestreview-3586945133
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/twenty-fortyeight.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix b/pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix
-index e4d48438ed93..4ec47473a9fd 100644
---- a/pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix
-+++ b/pkgs/applications/emulators/libretro/cores/twenty-fortyeight.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "2048";
--  version = "0-unstable-2024-12-27";
-+  version = "0-unstable-2025-12-13";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-2048";
--    rev = "86e02d3c2dd76858db7370f5df1ccfc33b3abee1";
--    hash = "sha256-k3te3XZCw86NkqXpjZaYWi4twUvh9UBkiPyqposLTEs=";
-+    rev = "e70c3f82d2b861c64943aaff7fcc29a63013997d";
-+    hash = "sha256-ZNJUaXIQi9VnmmCikhCtXfhbTZ7rfJ1wm/582gaZCmk=";
-   };
- 
-   meta = {
+See rationale of the backport despite this being a major release:
+
+https://github.com/NixOS/nixpkgs/pull/469223#issuecomment-3660470453
+https://github.com/NixOS/nixpkgs/pull/469223#issuecomment-3664585089
+
+TL;DR: from my POV, the build can be considered as broken on 25.11. I don't really see the point of keeping the thing broken for an entire release lifecycle.
+
+Waiting for a second opinion also approving this backport to merge that.
+
+I won't merge if others voice disagreement.
+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
