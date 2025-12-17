@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xXx-zwz-xXx" <xXx-zwz-xXx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm: refactor fetchDeps and configHook to top-level attributes
-Date: Wed, 17 Dec 2025 16:22:20 +0000
-Message-ID: <469437.c3666130798@nixpkgs.nixlore.dev>
-In-Reply-To: <469437@nixpkgs.nixlore.dev>
-References: <469437@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardware.opentabletdriver: Stuck on "Connecting to OpenTabletDriver Daemon" after upgrade to 25.11
+Date: Wed, 17 Dec 2025 16:29:16 +0000
+Message-ID: <469340.c3666158200@nixpkgs.nixlore.dev>
+In-Reply-To: <469340@nixpkgs.nixlore.dev>
+References: <469340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437#issuecomment-3666130798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469340#issuecomment-3666158200
+X-GitHub-Login: xXx-zwz-xXx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we do that here, or in a separate PR? This will cause a mass rebuild of all pnpm packages, as `nativeBuildInputs` will change
+It gets stuck when I run it too. I don't know enough to help proactively but might be useful to know it's effecting others. I have it in my config like on the [nix wiki](https://wiki.nixos.org/wiki/OpenTabletDriver):
+```
+   # Enable OpenTabletDriver
+   hardware.opentabletdriver.enable = true;
 
-Not so many packages use pnpm, yet, rebuilding them is not that bad.
+   # Required by OpenTabletDriver
+   hardware.uinput.enable = true;
+   boot.kernelModules = [ "uinput" ];
+```
