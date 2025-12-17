@@ -1,15 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: 1.65.0 -> 1.66.0
-Date: Wed, 17 Dec 2025 01:21:55 +0000
-Message-ID: <467214.merged.1765934515@nixpkgs.nixlore.dev>
-In-Reply-To: <467214@nixpkgs.nixlore.dev>
-References: <467214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.108.0 -> 0.109.1
+Date: Wed, 17 Dec 2025 15:25:10 +0000
+Message-ID: <467152.c3665856946@nixpkgs.nixlore.dev>
+In-Reply-To: <467152@nixpkgs.nixlore.dev>
+References: <467152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467214
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467152#issuecomment-3665856946
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af84f9d270d404c17699522fab95bbf928a2d92f.
+everything seems to build but im not sure if the nushell plugins need to be updated or not (im asking this because i saw previous bump included a bunch of plugin updates https://github.com/NixOS/nixpkgs/pull/452687)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467152`
+Commit: `24ce18b911f2819a145b7e3a167376055eef5fb4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- nixpkgs-manual
+- nushell
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.polars
+- nushellPlugins.query
+- tests.writers.simple.nu
