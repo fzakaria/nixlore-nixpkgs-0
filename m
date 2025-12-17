@@ -1,19 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdk-ciel: init at 2.3.1
-Date: Wed, 17 Dec 2025 11:04:19 +0000
-Message-ID: <470163.r3587206835@nixpkgs.nixlore.dev>
-In-Reply-To: <470163@nixpkgs.nixlore.dev>
-References: <470163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnviewmp: 1.9.7 -> 1.9.8
+Date: Wed, 17 Dec 2025 11:19:11 +0000
+Message-ID: <470155.c3664889790@nixpkgs.nixlore.dev>
+In-Reply-To: <470155@nixpkgs.nixlore.dev>
+References: <470155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470163#pullrequestreview-3587206835
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470155#issuecomment-3664889790
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Awesome. Looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Command: `nixpkgs-review pr 470155`
+Commit: `0ee9b4c622f6d622508c5ac5412b50b01c2d0824`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xnviewmp
