@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.torch-geometric: disable tests that fail on Darwin
-Date: Wed, 17 Dec 2025 00:58:01 +0000
-Message-ID: <471507.c3663096987@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 01:00:10 +0000
+Message-ID: <471507.c3663100621@nixpkgs.nixlore.dev>
 In-Reply-To: <471507@nixpkgs.nixlore.dev>
 References: <471507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471507#issuecomment-3663096987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471507#issuecomment-3663100621
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 471507`
 Commit: `694b45b66cb2791f653f1751b5e56750333b318f`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 8 packages built:
 
