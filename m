@@ -1,57 +1,72 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-hookshot: fix build
-Date: Wed, 17 Dec 2025 17:38:31 +0000
-Message-ID: <471726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-hookshot: fix build
+Date: Wed, 17 Dec 2025 17:38:32 +0000
+Message-ID: <471726.patch.6f86921ee3db@nixpkgs.nixlore.dev>
+In-Reply-To: <471726@nixpkgs.nixlore.dev>
+References: <471726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471726/commits/6f86921ee3dba63c0a270017bebb73f1ef3b4737
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #471703
-
-Don't use yarnInstallHook and install everything manually. This uses the same procedure(roughly) as their dockerfile, so it should be fine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/matrix-hookshot/package.nix | 28 ++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471726
-base-commit: 99038392792a0c3d035066c51c7cccf563bf67c0
+diff --git a/pkgs/by-name/ma/matrix-hookshot/package.nix b/pkgs/by-name/ma/matrix-hookshot/package.nix
+index 5f2b7d7bbec2..e95d718a8806 100644
+--- a/pkgs/by-name/ma/matrix-hookshot/package.nix
++++ b/pkgs/by-name/ma/matrix-hookshot/package.nix
+@@ -6,7 +6,6 @@
+   makeWrapper,
+   matrix-sdk-crypto-nodejs,
+   yarnConfigHook,
+-  yarnInstallHook,
+   cargo,
+   rustPlatform,
+   rustc,
+@@ -43,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+     yarnConfigHook
+-    yarnInstallHook
+     pkg-config
+     cargo
+     rustc
+@@ -71,9 +69,31 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf ./node_modules
++    yarn install --production --offline --force --ignore-engines --no-bin-links --frozen-lockfile
++
++    # Re-install matrix-sdk-crypto-nodejs
++    rm -rf node_modules/@matrix-org/matrix-sdk-crypto-nodejs
++    cp -r ${matrix-sdk-crypto-nodejs}/lib/node_modules/@matrix-org/matrix-sdk-crypto-nodejs \
++      node_modules/@matrix-org/matrix-sdk-crypto-nodejs
++    chmod -R a+rwx node_modules/@matrix-org/matrix-sdk-crypto-nodejs
++
++    mkdir -p $out/lib/node_modules/matrix-hookshot/
++    mkdir $out/bin
++
++    mv ./lib/* $out/lib/node_modules/matrix-hookshot
++    mv ./public ./assets ./node_modules ./package.json $out/lib/node_modules/matrix-hookshot
++
++    runHook postInstall
++  '';
++
+   postInstall = ''
+-    makeWrapper '${lib.getExe nodejs}' "$out/bin/matrix-hookshot" --add-flags \
+-        "$out/lib/node_modules/matrix-hookshot/lib/App/BridgeApp.js"
++    makeWrapper '${lib.getExe nodejs}' "$out/bin/matrix-hookshot" \
++      --set NODE_ENV "production" \
++      --add-flags "$out/lib/node_modules/matrix-hookshot/App/BridgeApp.js"
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
