@@ -1,52 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.charset-normalizer: 3.4.3 -> 3.4.4
-Date: Wed, 17 Dec 2025 09:45:37 +0000
-Message-ID: <471610.patch.1191bdc681e2@nixpkgs.nixlore.dev>
-In-Reply-To: <471610@nixpkgs.nixlore.dev>
-References: <471610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.streamlit-echarts: init at 0.4.0
+Date: Wed, 17 Dec 2025 09:47:01 +0000
+Message-ID: <471603.c3664541502@nixpkgs.nixlore.dev>
+In-Reply-To: <471603@nixpkgs.nixlore.dev>
+References: <471603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471610/commits/1191bdc681e2f51d13b24d77b4e1c5e83eb4deaa
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471603#issuecomment-3664541502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jawah/charset_normalizer/compare/3.4.3...3.4.4
+## `nixpkgs-review` result
 
-Changelog: https://github.com/jawah/charset_normalizer/blob/3.4.4/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471603`
+Commit: `b67f5e42b7a60ce4ae70a67c59b75da1bc6bd07d`
+
 ---
- .../python-modules/charset-normalizer/default.nix           | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index 609126f572ce..e5df64dc15a8 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -8,24 +8,22 @@
-   pytestCheckHook,
-   requests,
-   setuptools,
--  setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-   pname = "charset-normalizer";
--  version = "3.4.3";
-+  version = "3.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "charset_normalizer";
-     tag = version;
--    hash = "sha256-ZEHxBErjjvofqe3rkkgiEuEJcoluwo+2nZrLfrsHn5Q=";
-+    hash = "sha256-MtSBKG8bXUsgEPyXxMRBPPFI8mfuIETy6UVshe7yqGg=";
-   };
- 
-   build-system = [
-     setuptools
--    setuptools-scm
-   ]
-   ++ lib.optional (!isPyPy) mypy;
- 
+  :white_check_mark: 4 packages built:
+
+- python312Packages.streamlit-echarts
+- python312Packages.streamlit-echarts.dist
+- python313Packages.streamlit-echarts
+- python313Packages.streamlit-echarts.dist
