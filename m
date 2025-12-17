@@ -1,47 +1,30 @@
-From: "ash" <x-hv2j5m@keysmash.solutions>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] notesnook: 3.2.4 -> 3.3.5
-Date: Wed, 17 Dec 2025 00:52:39 +0000
-Message-ID: <471509.patch.53536a01ef83@nixpkgs.nixlore.dev>
-In-Reply-To: <471509@nixpkgs.nixlore.dev>
-References: <471509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.streamlit-folium: init at 0.25.3
+Date: Wed, 17 Dec 2025 00:55:29 +0000
+Message-ID: <471508.c3663092894@nixpkgs.nixlore.dev>
+In-Reply-To: <471508@nixpkgs.nixlore.dev>
+References: <471508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471509/commits/53536a01ef8353d361484e191a6b6bf4cd1b76d7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471508#issuecomment-3663092894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39937c4e7543f19ebf671c2785d48995e41837c8)
----
- pkgs/by-name/no/notesnook/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
-index f9d127080c15..ec2fe0b6d99d 100644
---- a/pkgs/by-name/no/notesnook/package.nix
-+++ b/pkgs/by-name/no/notesnook/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "notesnook";
--  version = "3.2.4";
-+  version = "3.3.5";
- 
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "Unsupported system: ${system}";
-@@ -27,10 +27,10 @@ let
-     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
-     hash =
-       {
--        x86_64-linux = "sha256-n4yDBaDq09idmjRZ+y2zT7rZcI4wsDhMidx9sNox5cM=";
--        aarch64-linux = "sha256-UQFySvvs+paCzt2XSrbYiChEQJIbef3rCOST1r+zZx8=";
--        x86_64-darwin = "sha256-42US8m6ZbGTUNkU0p4y0pgXKiSsjZZHlQhwv2/LDlO4=";
--        aarch64-darwin = "sha256-eJVyuL5nBGMr8WhOK4NOMNSMYBASQZbsbLPLgug7ZNs=";
-+        x86_64-linux = "sha256-jvQph74dMQgino3K1ZFLT/fsJVdTHVqMQaW0RQhfci0=";
-+        aarch64-linux = "sha256-jrKmZmdx1T1wrlM0y195Z2MsI1XpFn0gyFyf7N/aUzo=";
-+        x86_64-darwin = "sha256-bJ+sq6/lZcLcM7R2KAigemdpRDqSiExfcSunNQ7cGw0=";
-+        aarch64-darwin = "sha256-DTY0gq62aXOanZvYletyXl5xmcs30vWTKE4nZujRCq0=";
-       }
-       .${system} or throwSystem;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471508`
+Commit: `0b1e5eda043a012250ce5041702d1a64e246d94c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.streamlit-folium
+- python312Packages.streamlit-folium.dist
+- python313Packages.streamlit-folium
+- python313Packages.streamlit-folium.dist
