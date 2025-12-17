@@ -1,43 +1,42 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.torch-geometric: merge lib.optionals w/ same condition
-Date: Wed, 17 Dec 2025 00:45:47 +0000
-Message-ID: <471507.patch.889c62968e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.torch-geometric: disable tests that fail while calling Metal on Darwin
+Date: Wed, 17 Dec 2025 00:45:48 +0000
+Message-ID: <471507.patch.694b45b66cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <471507@nixpkgs.nixlore.dev>
 References: <471507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471507/commits/889c62968e2e67c2feb36e3d21ac97d4f9c7ebc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471507/commits/694b45b66cb2791f653f1751b5e56750333b318f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/torch-geometric/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/torch-geometric/default.nix      | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
-index 18800e8304b9..2f8e90f876f6 100644
+index 2f8e90f876f6..06ebacdca490 100644
 --- a/pkgs/development/python-modules/torch-geometric/default.nix
 +++ b/pkgs/development/python-modules/torch-geometric/default.nix
-@@ -231,6 +231,9 @@ buildPythonPackage rec {
-     "test_multiprocessing"
-     "test_share_memory"
-     "test_storage_tensor_methods"
-+
-+    # NotImplementedError: The operator 'aten::logspace.out' is not currently implemented for the MPS device.
-+    "test_positional_encoding"
-   ]
-   ++ lib.optionals (pythonAtLeast "3.13") [
-     # RuntimeError: Dynamo is not supported on Python 3.13+
-@@ -246,10 +249,6 @@ buildPythonPackage rec {
- 
-     # RuntimeError: Boolean value of Tensor with more than one value is ambiguous
+@@ -251,6 +251,19 @@ buildPythonPackage rec {
      "test_feature_store"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # NotImplementedError: The operator 'aten::logspace.out' is not currently implemented for the MPS device.
--    "test_positional_encoding"
    ];
  
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # MPS (Metal) tests are failing when using `libtorch_cpu`.
++    # Crashes in `structured_cat_out_mps`
++    "test/nn/models/test_deep_graph_infomax.py::test_infomax_predefined_model[mps]"
++    "test/nn/norm/test_instance_norm.py::test_instance_norm[True-mps]"
++    "test/nn/norm/test_instance_norm.py::test_instance_norm[False-mps]"
++    "test/nn/norm/test_layer_norm.py::test_layer_norm[graph-True-mps]"
++    "test/nn/norm/test_layer_norm.py::test_layer_norm[graph-False-mps]"
++    "test/nn/norm/test_layer_norm.py::test_layer_norm[node-True-mps]"
++    "test/nn/norm/test_layer_norm.py::test_layer_norm[node-False-mps]"
++    "test/utils/test_scatter.py::test_group_cat[mps]"
++  ];
++
    meta = {
+     description = "Graph Neural Network Library for PyTorch";
+     homepage = "https://github.com/pyg-team/pytorch_geometric";
