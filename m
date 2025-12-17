@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: libressl.nc -> netcat
-Date: Wed, 17 Dec 2025 08:01:33 +0000
-Message-ID: <470191.merged.1765958493@nixpkgs.nixlore.dev>
-In-Reply-To: <470191@nixpkgs.nixlore.dev>
-References: <470191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk-ciel: init at 2.3.1
+Date: Wed, 17 Dec 2025 08:01:51 +0000
+Message-ID: <470163.rc2625994807@nixpkgs.nixlore.dev>
+In-Reply-To: <470163.rc2624452316@nixpkgs.nixlore.dev>
+References: <470163@nixpkgs.nixlore.dev> <470163.rc2624452316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470191
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470163#discussion_r2625994807
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dcae376d53cd14f4e25805a237e72e8da7759c2.
+> diff --git a/pkgs/by-name/pd/pdk-ciel/package.nix b/pkgs/by-name/pd/pdk-ciel/package.nix
+
+Done.
