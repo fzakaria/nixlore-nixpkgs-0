@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchurl: move netrcPhase invokation into build.sh and stringify `curlOpts` early
-Date: Wed, 17 Dec 2025 20:18:19 +0000
-Message-ID: <471172.r3589380160@nixpkgs.nixlore.dev>
-In-Reply-To: <471172@nixpkgs.nixlore.dev>
-References: <471172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
+Date: Wed, 17 Dec 2025 20:20:02 +0000
+Message-ID: <471386.rc2628512233@nixpkgs.nixlore.dev>
+In-Reply-To: <471386.patch.dcbf6a3bcf98@nixpkgs.nixlore.dev>
+References: <471386@nixpkgs.nixlore.dev> <471386.patch.dcbf6a3bcf98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172#pullrequestreview-3589380160
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386#discussion_r2628512233
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pk/pkdns/package.nix b/pkgs/by-name/pk/pkdns/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  cargoHash = "sha256-sbJb+rdrabmbHsv9ijc/APvTtRrZHSrgAlSPzYrgLTc=";
+> +
+> +  # skip tests, which rely on an external network
+> +  checkFlags = [
+> +    "--skip=dns_over_https"
+> +    "--skip=external_ip"
+> +    "--skip=resolution::dns_socket"
+> +    "--skip=resolution::dns_socket"
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+is this one supposed to be duplicated?
