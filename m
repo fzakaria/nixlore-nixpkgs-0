@@ -1,15 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] google-chrome: 143.0.7499.109 -> 143.0.7499.146
-Date: Wed, 17 Dec 2025 02:14:20 +0000
-Message-ID: <471525.merged.1765937660@nixpkgs.nixlore.dev>
-In-Reply-To: <471525@nixpkgs.nixlore.dev>
-References: <471525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.2.21 -> 2.3.0
+Date: Wed, 17 Dec 2025 02:14:21 +0000
+Message-ID: <471364.c3663328284@nixpkgs.nixlore.dev>
+In-Reply-To: <471364@nixpkgs.nixlore.dev>
+References: <471364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471525
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471364#issuecomment-3663328284
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as ab218eeb6feb2ef8dd5d027da8dfb3dec54ad544.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471364`
+Commit: `6e849aa90951f4a1bf716c9993416e7eb7419b64`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kotlin
+- pkl
