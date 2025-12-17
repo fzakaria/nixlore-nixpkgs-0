@@ -1,17 +1,15 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rendercv-fonts: 0.4.0 -> 0.5.1
-Date: Wed, 17 Dec 2025 06:14:19 +0000
-Message-ID: <471542.r3586168060@nixpkgs.nixlore.dev>
-In-Reply-To: <471542@nixpkgs.nixlore.dev>
-References: <471542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 0.22.1 -> 0.22.4
+Date: Wed, 17 Dec 2025 06:15:09 +0000
+Message-ID: <471543.c3663826454@nixpkgs.nixlore.dev>
+In-Reply-To: <471543@nixpkgs.nixlore.dev>
+References: <471543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471542#pullrequestreview-3586168060
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471543#issuecomment-3663826454
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: theobori <theobori@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
