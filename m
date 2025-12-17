@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/glance: refactor to use `genJqSecretsReplacementSnippet`
-Date: Wed, 17 Dec 2025 12:48:14 +0000
-Message-ID: <466966.r3587571673@nixpkgs.nixlore.dev>
-In-Reply-To: <466966@nixpkgs.nixlore.dev>
-References: <466966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/facter: add Intel IPU6 camera support
+Date: Wed, 17 Dec 2025 15:34:42 +0000
+Message-ID: <466808.c3665908835@nixpkgs.nixlore.dev>
+In-Reply-To: <466808@nixpkgs.nixlore.dev>
+References: <466808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466966#pullrequestreview-3587571673
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466808#issuecomment-3665908835
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+@hfxbse I made sure our test suite is now catching this bug and fixed it.
