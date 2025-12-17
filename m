@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redlib: 0.36.0-unstable-2025-09-09 -> 0.36.0-unstable-2025-12-16
-Date: Wed, 17 Dec 2025 12:27:48 +0000
-Message-ID: <471574.r3587497947@nixpkgs.nixlore.dev>
-In-Reply-To: <471574@nixpkgs.nixlore.dev>
-References: <471574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgpio: Fix cross-compilation build
+Date: Wed, 17 Dec 2025 12:29:31 +0000
+Message-ID: <471582.c3665133682@nixpkgs.nixlore.dev>
+In-Reply-To: <471582@nixpkgs.nixlore.dev>
+References: <471582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471574#pullrequestreview-3587497947
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471582#issuecomment-3665133682
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Thanks a lot!
