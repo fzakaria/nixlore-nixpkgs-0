@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mdbook: 0.4.52 -> 0.5.1
-Date: Wed, 17 Dec 2025 01:21:52 +0000
-Message-ID: <467009.c3663156441@nixpkgs.nixlore.dev>
-In-Reply-To: <467009@nixpkgs.nixlore.dev>
-References: <467009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faiss: optional builds for C API and shared libraries
+Date: Wed, 17 Dec 2025 01:36:16 +0000
+Message-ID: <466688.c3663201477@nixpkgs.nixlore.dev>
+In-Reply-To: <466688@nixpkgs.nixlore.dev>
+References: <466688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467009#issuecomment-3663156441
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466688#issuecomment-3663201477
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't care about nixVersions.git but the devenv failure looks concerning.
+> `nixpkgs-manual`
+
+How did this get triggered =\
