@@ -1,17 +1,17 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.playwright: 1.56.0 -> 1.57.0
-Date: Wed, 17 Dec 2025 06:20:07 +0000
-Message-ID: <471184.r3586181692@nixpkgs.nixlore.dev>
-In-Reply-To: <471184@nixpkgs.nixlore.dev>
-References: <471184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.26.2 -> 0.26.3
+Date: Wed, 17 Dec 2025 06:21:09 +0000
+Message-ID: <471504.r3586183885@nixpkgs.nixlore.dev>
+In-Reply-To: <471504@nixpkgs.nixlore.dev>
+References: <471504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471184#pullrequestreview-3586181692
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471504#pullrequestreview-3586183885
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-PR should not be merged in it's current state as the update script breaks due to issues in nix-prefetch-url which are fixed in #470230
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
