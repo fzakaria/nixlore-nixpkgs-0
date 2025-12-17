@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.26.2 -> 0.26.3
-Date: Wed, 17 Dec 2025 06:33:23 +0000
-Message-ID: <471504.merged.1765953203@nixpkgs.nixlore.dev>
-In-Reply-To: <471504@nixpkgs.nixlore.dev>
-References: <471504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 0.22.1 -> 0.22.4
+Date: Wed, 17 Dec 2025 06:35:32 +0000
+Message-ID: <471543.merged.1765953332@nixpkgs.nixlore.dev>
+In-Reply-To: <471543@nixpkgs.nixlore.dev>
+References: <471543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471543
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c54def870f7b6b2404f9965feae7c0e48a50ebd2.
+Merged into master as 2aab7bbad25463dc7bf10411ee23229040368d28.
