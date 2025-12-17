@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchurl: move netrcPhase invokation into build.sh and stringify `curlOpts` early
-Date: Wed, 17 Dec 2025 13:52:33 +0000
-Message-ID: <471172.rc2627159963@nixpkgs.nixlore.dev>
-In-Reply-To: <471172.rc2621138798@nixpkgs.nixlore.dev>
-References: <471172@nixpkgs.nixlore.dev> <471172.rc2621138798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.millheater: 0.14.1 -> 0.15.0
+Date: Wed, 17 Dec 2025 13:54:04 +0000
+Message-ID: <471470.merged.1765979644@nixpkgs.nixlore.dev>
+In-Reply-To: <471470@nixpkgs.nixlore.dev>
+References: <471470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172#discussion_r2627159963
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-> @@ -26,13 +33,20 @@ fi
-> [...]
->  if [ -n "$downloadToTemp" ]; then downloadedFile="$TMPDIR/file"; fi
->  
-> +# NOTE:
-> +# `netrcPhase` should not attempt to access builder.sh implementation details (e.g., the `${curl[@]}` array),
-> +# The implementation detail could change in any Nixpkgs revision, including backports.
-> +if [[ -n "${netrcPhase-}" ]]; then
-> +    runPhase netrcPhase
-> +    curl+=(--netrc-file "$PWD/netrc")
-
-Addressed and added tests.
+Merged into master as c45998561f35eecd4e28ade5de1fd9ccfacb9861.
