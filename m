@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cogl: fix build with gcc15
-Date: Wed, 17 Dec 2025 15:28:18 +0000
-Message-ID: <471076.closed.1765985298@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 15:28:20 +0000
+Message-ID: <471076.reopened.1765985300@nixpkgs.nixlore.dev>
 In-Reply-To: <471076@nixpkgs.nixlore.dev>
 References: <471076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
