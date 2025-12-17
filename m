@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide(python): format using ruff
-Date: Wed, 17 Dec 2025 00:57:03 +0000
-Message-ID: <471048.closed.1765933023@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 00:57:04 +0000
+Message-ID: <471048.reopened.1765933024@nixpkgs.nixlore.dev>
 In-Reply-To: <471048@nixpkgs.nixlore.dev>
 References: <471048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
