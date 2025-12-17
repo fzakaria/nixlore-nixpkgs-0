@@ -1,41 +1,17 @@
-From: "matthiasdotsh" <git@matthias.sh>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lgpio: Fix cross-compilation build
-Date: Wed, 17 Dec 2025 12:35:05 +0000
-Message-ID: <471648.patch.896356a2b741@nixpkgs.nixlore.dev>
-In-Reply-To: <471648@nixpkgs.nixlore.dev>
-References: <471648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] slack: 4.47.59 -> 4.47.69 for linux, -> 4.47.72 for darwin
+Date: Wed, 17 Dec 2025 12:38:01 +0000
+Message-ID: <471637.r3587534715@nixpkgs.nixlore.dev>
+In-Reply-To: <471637@nixpkgs.nixlore.dev>
+References: <471637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471648/commits/896356a2b7413e3fa914d0797ff12265526d332e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471637#pullrequestreview-3587534715
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream Makefile [1] supports the CROSS_PREFIX variable to specify
-the cross-compiler toolchain prefix. Without this, the build fails
-when cross-compiling (e.g., for aarch64-multiplatform) because it
-tries to use the native 'gcc' instead of the target compiler.
+Approved.
 
-This fix allows building lgpio for other architectures using
-pkgsCross.
-
-[1] https://github.com/joan2937/lg/blob/v0.2.2/Makefile#L4
-
-(cherry picked from commit 2d587a560397d4e33019423249b1bb988d812de3)
----
- pkgs/by-name/lg/lgpio/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/lg/lgpio/package.nix b/pkgs/by-name/lg/lgpio/package.nix
-index 73d8c4853d1e..21051bcfa660 100644
---- a/pkgs/by-name/lg/lgpio/package.nix
-+++ b/pkgs/by-name/lg/lgpio/package.nix
-@@ -55,6 +55,7 @@ mkDerivation rec {
- 
-   makeFlags = [
-     "prefix=$(out)"
-+    "CROSS_PREFIX=${stdenv.cc.targetPrefix}"
-   ];
- 
-   meta = {
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
