@@ -1,23 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
-Date: Wed, 17 Dec 2025 15:23:54 +0000
-Message-ID: <471327.rc2627502307@nixpkgs.nixlore.dev>
-In-Reply-To: <471327.rc2627497615@nixpkgs.nixlore.dev>
-References: <471327@nixpkgs.nixlore.dev> <471327.rc2627497615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogl: fix build with gcc15
+Date: Wed, 17 Dec 2025 15:28:18 +0000
+Message-ID: <471076.closed.1765985298@nixpkgs.nixlore.dev>
+In-Reply-To: <471076@nixpkgs.nixlore.dev>
+References: <471076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2627502307
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roslyn-ls/deps.json b/pkgs/by-name/ro/roslyn-ls/deps.json
-> @@ -29,6 +29,24 @@
->      "hash": "sha256-WnXjX2pGroKn+KukCgPeUUZAkz2S6CdMrCc9P2VcBDQ=",
->      "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/messagepack.annotations/2.5.198/messagepack.annotations.2.5.198.nupkg"
->    },
-> +  {
-> +    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
-
-It looks like the linux-x64 one is missing (so it's probably using the nixpkgs one), but why does it need all these other platforms? hmmm
+Closed without merging.
