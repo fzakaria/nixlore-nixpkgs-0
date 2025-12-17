@@ -1,55 +1,68 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splix: modernize
-Date: Wed, 17 Dec 2025 09:00:07 +0000
-Message-ID: <471596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splix: modernize
+Date: Wed, 17 Dec 2025 09:00:08 +0000
+Message-ID: <471596.patch.fcd3b1087725@nixpkgs.nixlore.dev>
+In-Reply-To: <471596@nixpkgs.nixlore.dev>
+References: <471596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471596/commits/fcd3b1087725703bf5e3d82280cad4a25d633682
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also some links are replaced with Wayback Machine snapshots.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/splix/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471596
-base-commit: d5eebae06f8029986ba03e506710b0f6afbb5586
+diff --git a/pkgs/by-name/sp/splix/package.nix b/pkgs/by-name/sp/splix/package.nix
+index e52319bbbd4c..a002f6a39889 100644
+--- a/pkgs/by-name/sp/splix/package.nix
++++ b/pkgs/by-name/sp/splix/package.nix
+@@ -8,16 +8,14 @@
+   jbigkit,
+   zlib,
+ }:
+-
+ let
+-
+   color-profiles = stdenv.mkDerivation {
+     pname = "splix-color-profiles";
+-    version = "unstable-2007-06-25";
++    version = "0-unstable-2007-06-25";
+ 
+     src = fetchurl {
+-      url = "http://splix.ap2c.org/samsung_cms.tar.bz2";
+-      sha256 = "1156flics5m9m7a4hdmcc2nphbdyary6dfmbcrmsp9xb7ivsypdl";
++      url = "https://web.archive.org/web/20170518031609if_/http://splix.ap2c.org/samsung_cms.tar.bz2";
++      hash = "sha256-tF2vdzyrp6trZqu6ZnxWvi14rWCsNkjUqakWzSJ1poQ=";
+     };
+ 
+     installPhase = ''
+@@ -25,7 +23,6 @@ let
+       cp * $out/share/cups/profiles/samsung/
+     '';
+   };
+-
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "splix-svn";
+@@ -36,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # although the community has been adding some new printer models.
+     url = "svn://svn.code.sf.net/p/splix/code/splix";
+     rev = finalAttrs.version;
+-    sha256 = "16wbm4xnz35ca3mw2iggf5f4jaxpyna718ia190ka6y4ah932jxl";
++    hash = "sha256-tEsxElTEGzVBCiqicJT1tytJXHHvRcHrUKyMbzupi5s=";
+   };
+ 
+   postPatch = ''
+@@ -60,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "CUPS drivers for SPL (Samsung Printer Language) printers";
+-    homepage = "http://splix.ap2c.org";
++    homepage = "https://web.archive.org/web/20220729010458/http://splix.ap2c.org/";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+     maintainers = [ ];
