@@ -1,17 +1,17 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] notesnook: 3.2.4 -> 3.3.5
-Date: Wed, 17 Dec 2025 21:54:29 +0000
-Message-ID: <471509.r3589841526@nixpkgs.nixlore.dev>
-In-Reply-To: <471509@nixpkgs.nixlore.dev>
-References: <471509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_rt_{5_10, 5_15, 6_1, 6_6): drop; linuxKernel.kernels.linux_rt_{6_12, latest}: init; linuxKernel.kernels.linux_rt_latest: 6.6 -> 6.12
+Date: Wed, 17 Dec 2025 22:05:16 +0000
+Message-ID: <471091.r3589878497@nixpkgs.nixlore.dev>
+In-Reply-To: <471091@nixpkgs.nixlore.dev>
+References: <471091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471509#pullrequestreview-3589841526
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471091#pullrequestreview-3589878497
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+What does the rest of the kernel team think?
 
-Reviewed-by: cig0 <cig0@users.noreply.github.com>
+I'm a little uneasy about shipping a mainline kernel under another attribute-set with different configuration. Is this actually so common to use that we should do that?
