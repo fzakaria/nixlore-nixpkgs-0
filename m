@@ -1,15 +1,19 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphonePackages.linphone-desktop: build failure on linux-x86_64
-Date: Wed, 17 Dec 2025 10:44:03 +0000
-Message-ID: <470112.c3664760846@nixpkgs.nixlore.dev>
-In-Reply-To: <470112@nixpkgs.nixlore.dev>
-References: <470112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdk-ciel: init at 2.3.1
+Date: Wed, 17 Dec 2025 11:04:19 +0000
+Message-ID: <470163.r3587206835@nixpkgs.nixlore.dev>
+In-Reply-To: <470163@nixpkgs.nixlore.dev>
+References: <470163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470112#issuecomment-3664760846
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470163#pullrequestreview-3587206835
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify it isn't a problem just on 25.11. It also exists on master. But yeah, IDK if it happened before or after 25.05 was branched.
+Approved.
+
+Awesome. Looks good to me.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
