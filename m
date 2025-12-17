@@ -1,72 +1,65 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdcc: fix build with gcc15
-Date: Wed, 17 Dec 2025 20:33:54 +0000
-Message-ID: <471797.patch.f964859cf99d@nixpkgs.nixlore.dev>
-In-Reply-To: <471797@nixpkgs.nixlore.dev>
-References: <471797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] typst: Allow namespace configuration of packages, propogate more overrides, simplify env building
+Date: Wed, 17 Dec 2025 20:35:12 +0000
+Message-ID: <471798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471797/commits/f964859cf99dbc211a44b277907981586781c689
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471798
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch from fedora changing signature from `elf()` to `elf(int)`
-in `aslink.h`:
-https://src.fedoraproject.org/rpms/sdcc/raw/4a7c2a7e32369461eb451fc6f4d678a010135afc/f/sdcc-4.4.0-aslink.patch
+## Things done
 
-Upstream issue:
-https://sourceforge.net/p/sdcc/bugs/3846/
+1. Allow the Typst package namespace to be configurable
+   *  Previously it only put them in the `local` namespace (in the builder). This works for all `typstPackages` from Typst Universe, but may not be desirable for non-Universe packages
+3. Simplify the environment building
+   * Bring it more in-line with other environment builders. `makeOverridable` doesn't really do anything with the wrapper, we want to use the final package used in the Typst package, and we want to use the final Typst package. Also rather than a fold, we can just use `concatMap` to make the path expression easier to read.
+5. Propagate more potential finalAttrs overrides
+   *  Scattered around. We use the final Typst & typstPackage in the wrapper
+   * We use the final propagatedBuildInputs for the passed thru typstDeps in `buildTypstPackage`
+   * Propagate pname and version from the universe builder
+7. Set `name` in the wrapper
+   * Just make it a bit more idiomatic
+8. Add a passthru tester for the wrapper
 
-Fixes build failure with gcc15:
-```
-lklex.c: In function 'skip':
-lkelf.c:857:1: error: conflicting types for 'elf'; have 'void(int)'
-  857 | elf (int i)
-      | ^~~
-In file included from lkelf.c:25:
-aslink.h:1315:25: note: previous declaration of 'elf' with type 'void(void)'
- 1315 | extern  VOID            elf();
-      |                         ^~~
-lkout.c:115:17: error: too many arguments to function 'elf'; expected 0, have 1
-  115 |                 elf(i);
-      |                 ^~~ ~
-In file included from lkout.c:30:
-aslink.h:1315:25: note: declared here
- 1315 | extern  VOID            elf();
-      |                         ^~~
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sd/sdcc/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/sd/sdcc/package.nix b/pkgs/by-name/sd/sdcc/package.nix
-index d96e7a988215..c1f3dc77015d 100644
---- a/pkgs/by-name/sd/sdcc/package.nix
-+++ b/pkgs/by-name/sd/sdcc/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   autoconf,
-   bison,
-   boost,
-@@ -70,6 +71,16 @@ stdenv.mkDerivation (finalAttrs: {
-     gputils
-   ];
- 
-+  patches = [
-+    # Fix build with gcc15
-+    # https://sourceforge.net/p/sdcc/bugs/3846/
-+    (fetchpatch {
-+      name = "sdcc-fix-aslink-elf-signature.patch";
-+      url = "https://src.fedoraproject.org/rpms/sdcc/raw/4a7c2a7e32369461eb451fc6f4d678a010135afc/f/sdcc-4.4.0-aslink.patch";
-+      hash = "sha256-xGilNetecPBj2VV3ebmln5BKqs3OoWFf6y2S3TBTHMQ=";
-+    })
-+  ];
-+
-   # sdcc 4.5.0 massively rewrote sim/ucsim/Makefile.in, and lost the `.PHONY`
-   # rule in the process. As a result, on macOS (which uses a case-insensitive
-   # filesystem), the INSTALL file keeps the `install` target in the ucsim
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471798
+base-commit: b2e8b0c6028f84faa0cf2b959732f30591c7f18f
