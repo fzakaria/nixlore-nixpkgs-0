@@ -1,19 +1,16 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.elpaca: 0-unstable-2025-02-16 -> 0-unstable-2025-11-06
-Date: Wed, 17 Dec 2025 09:14:24 +0000
-Message-ID: <470901.r3586737431@nixpkgs.nixlore.dev>
-In-Reply-To: <470901@nixpkgs.nixlore.dev>
-References: <470901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavasik: init at 3.2.0
+Date: Wed, 17 Dec 2025 09:19:45 +0000
+Message-ID: <470887.c3664412736@nixpkgs.nixlore.dev>
+In-Reply-To: <470887@nixpkgs.nixlore.dev>
+References: <470887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470901#pullrequestreview-3586737431
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470887#issuecomment-3664412736
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Big Elpaca fan. Thanks!
-
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #471601
