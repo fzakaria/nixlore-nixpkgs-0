@@ -1,19 +1,71 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
-Date: Wed, 17 Dec 2025 21:17:26 +0000
-Message-ID: <470569.c3667205582@nixpkgs.nixlore.dev>
-In-Reply-To: <470569@nixpkgs.nixlore.dev>
-References: <470569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
+Date: Wed, 17 Dec 2025 21:45:48 +0000
+Message-ID: <470774.c3667332440@nixpkgs.nixlore.dev>
+In-Reply-To: <470774@nixpkgs.nixlore.dev>
+References: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569#issuecomment-3667205582
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3667332440
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> arrays
+## `nixpkgs-review` result
 
-This is why we have the `latest` key in repo.json. Is that not sufficient? Google can often release chronologically new versions that one would not want to use as latest.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-(One other option, which is close to how I implemented it, is to sort the version options from Nix and pick the last N from that list).
+Command: `nixpkgs-review pr 470774`
+Commit: [`c3aa3d92ab87754d733141b3520d582c88f2c5f5`](https://github.com/NixOS/nixpkgs/commit/c3aa3d92ab87754d733141b3520d582c88f2c5f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3aa3d92ab87754d733141b3520d582c88f2c5f5..pull/470774/head))
+Merge: [`85f1289cc9301f88b18d5f5e929d0af77e620bd5`](https://github.com/NixOS/nixpkgs/commit/85f1289cc9301f88b18d5f5e929d0af77e620bd5)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/20317520617
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- jetbrains.idea-oss
+- jetbrains.pycharm-oss
+
+  :white_check_mark: 13 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- jetbrains.idea-oss
+- jetbrains.pycharm-oss
+
+  :white_check_mark: 13 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
