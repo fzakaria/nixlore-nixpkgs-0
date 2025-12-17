@@ -1,40 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbear: 2025.88 -> 2025.89
-Date: Wed, 17 Dec 2025 20:23:49 +0000
-Message-ID: <471794.patch.df0554793220@nixpkgs.nixlore.dev>
-In-Reply-To: <471794@nixpkgs.nixlore.dev>
-References: <471794@nixpkgs.nixlore.dev>
+Subject: tree-sitter-grammars: Start specifying maintainers?
+Date: Wed, 17 Dec 2025 20:24:07 +0000
+Message-ID: <471795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471794/commits/df055479322036205909a02e35a9685a292465fe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471795
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mkj/dropbear/raw/DROPBEAR_2025.89/CHANGES
+Would it make sense to, and would it be possible to, specify maintainers for individual grammars? I think historically the method has been batch updating all grammars at once with relatively minimal actual testing, which does mean having broken grammars and reverts. If grammars, like VS Code extensions in this repository if I recall correctly, had individual maintainers, they could be pinged on each update to verify things are working. To implement this would require twofold; one, document that adding a new grammar should also mean making yourself a maintainer for that grammar's package, and then two, encourage/sign yourself up to maintain relevant grammars. For example, I maintain the `tree-sitter-tera` grammar, so I would add myself to maintain the version of it here as well.
 
-Fixes: CVE-2025-14282, CVE-2019-6111
-(cherry picked from commit ff2465c93398161d370771ecacbb00b92e799b8d)
+Edit: not sure who is relevant, apologies if I ping incorrectly... @teto @khaneliman @kimburgess
+
 ---
- pkgs/by-name/dr/dropbear/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dr/dropbear/package.nix b/pkgs/by-name/dr/dropbear/package.nix
-index edd8f75f7367..a6001c904174 100644
---- a/pkgs/by-name/dr/dropbear/package.nix
-+++ b/pkgs/by-name/dr/dropbear/package.nix
-@@ -20,11 +20,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "dropbear";
--  version = "2025.88";
-+  version = "2025.89";
- 
-   src = fetchurl {
-     url = "https://matt.ucc.asn.au/dropbear/releases/dropbear-${version}.tar.bz2";
--    sha256 = "sha256-eD9Q6iexfBbaiVePr9tt7PpEu49lkOVpik5NNnLcU9Q=";
-+    sha256 = "sha256-DR98pxHPwzbcioXmcsq5z9giOgL+LaCkp661jJ4RNjQ=";
-   };
- 
-   CFLAGS = lib.pipe (lib.attrNames dflags) [
+GitHub: https://github.com/NixOS/nixpkgs/issues/471795
