@@ -1,17 +1,28 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-unwrapped: 145.0.1 -> 146.0.1
-Date: Wed, 17 Dec 2025 06:24:43 +0000
-Message-ID: <471511.r3586191440@nixpkgs.nixlore.dev>
-In-Reply-To: <471511@nixpkgs.nixlore.dev>
-References: <471511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.26.2 -> 0.26.3
+Date: Wed, 17 Dec 2025 06:28:09 +0000
+Message-ID: <471504.c3663857369@nixpkgs.nixlore.dev>
+In-Reply-To: <471504@nixpkgs.nixlore.dev>
+References: <471504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471511#pullrequestreview-3586191440
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471504#issuecomment-3663857369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@vdemeester wants to merge this PR.
 
-Reviewed-by: DominicWrege <DominicWrege@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
