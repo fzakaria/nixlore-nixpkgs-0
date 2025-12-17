@@ -1,17 +1,28 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 1.18.11 -> 1.20.5
-Date: Wed, 17 Dec 2025 15:14:00 +0000
-Message-ID: <471687.c3665807032@nixpkgs.nixlore.dev>
-In-Reply-To: <471687@nixpkgs.nixlore.dev>
-References: <471687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-toc: 0.15.1 -> 0.15.2
+Date: Wed, 17 Dec 2025 15:14:08 +0000
+Message-ID: <471671.c3665807661@nixpkgs.nixlore.dev>
+In-Reply-To: <471671@nixpkgs.nixlore.dev>
+References: <471671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471687#issuecomment-3665807032
-X-GitHub-Login: dibenzepin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471671#issuecomment-3665807661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supercedes #426758
+@matthiasbeyer wants to merge this PR.
 
-@fvj this looks okay, would you be open to incorporating the `fetchzip` -> `fetchurl` changes from there? (as well as adding `mainProgram`)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
