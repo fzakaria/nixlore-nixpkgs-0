@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notesnook: 3.2.4 -> 3.3.5
-Date: Wed, 17 Dec 2025 00:52:38 +0000
-Message-ID: <462250.c3663086982@nixpkgs.nixlore.dev>
-In-Reply-To: <462250@nixpkgs.nixlore.dev>
-References: <462250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: Apply patches to fix PPC64 ELFv2 support
+Date: Wed, 17 Dec 2025 18:34:30 +0000
+Message-ID: <462247.r3589109589@nixpkgs.nixlore.dev>
+In-Reply-To: <462247@nixpkgs.nixlore.dev>
+References: <462247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462250#issuecomment-3663086982
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462247#pullrequestreview-3589109589
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471509
+Approved.
+
+Diff LGTM; was not able to test.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
