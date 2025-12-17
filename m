@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-hcl: 1.1.0 -> 1.2.0
-Date: Wed, 17 Dec 2025 20:19:40 +0000
-Message-ID: <471772.c3667007885@nixpkgs.nixlore.dev>
-In-Reply-To: <471772@nixpkgs.nixlore.dev>
-References: <471772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markuplinkchecker: 1.0.0 -> 1.2.0
+Date: Wed, 17 Dec 2025 20:20:07 +0000
+Message-ID: <471792.c3667009180@nixpkgs.nixlore.dev>
+In-Reply-To: <471792@nixpkgs.nixlore.dev>
+References: <471792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471772#issuecomment-3667007885
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471792#issuecomment-3667009180
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating HCL relates to #415851, as it removes one of the (formerly) two remaining parsers with C++ scanners.
+@NixOS/nixpkgs-merge-bot merge
