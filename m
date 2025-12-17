@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.4 -> 1.25.5
-Date: Wed, 17 Dec 2025 21:17:18 +0000
-Message-ID: <471811.closed.1766006238@nixpkgs.nixlore.dev>
-In-Reply-To: <471811@nixpkgs.nixlore.dev>
-References: <471811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 3.5.4 -> 3.5.5
+Date: Wed, 17 Dec 2025 21:18:53 +0000
+Message-ID: <471577.r3589711981@nixpkgs.nixlore.dev>
+In-Reply-To: <471577@nixpkgs.nixlore.dev>
+References: <471577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471811
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471577#pullrequestreview-3589711981
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
