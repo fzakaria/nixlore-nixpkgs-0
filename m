@@ -1,40 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.eth-hash: fix build with structuredAttrs
-Date: Wed, 17 Dec 2025 01:45:41 +0000
-Message-ID: <471526.patch.faec7b8323e8@nixpkgs.nixlore.dev>
-In-Reply-To: <471526@nixpkgs.nixlore.dev>
-References: <471526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: 143.0.7499.109 -> 143.0.7499.146
+Date: Wed, 17 Dec 2025 01:45:47 +0000
+Message-ID: <471527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471526/commits/faec7b8323e852a0038d865aa65a01f4f8bca766
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eth-hash/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #471478.
 
-diff --git a/pkgs/development/python-modules/eth-hash/default.nix b/pkgs/development/python-modules/eth-hash/default.nix
-index cea7774011cf..c2d6683d349c 100644
---- a/pkgs/development/python-modules/eth-hash/default.nix
-+++ b/pkgs/development/python-modules/eth-hash/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   ]
-   ++ optional-dependencies.pycryptodome
-   # safe-pysha3 is not available on pypy
--  ++ lib.optional (!isPyPy) optional-dependencies.pysha3;
-+  ++ lib.optionals (!isPyPy) optional-dependencies.pysha3;
- 
-   # Backends need to be tested separately and can not use hook
-   checkPhase = ''
-@@ -51,6 +51,8 @@ buildPythonPackage rec {
-     pysha3 = [ safe-pysha3 ];
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Ethereum hashing function keccak256";
-     homepage = "https://github.com/ethereum/eth-hash";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471527
+base-commit: 683f74d912a86e3584b311648cb40976a37d70b7
