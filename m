@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dietrich Daroch" <Dietrich@Daroch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] v4l2loopback: Add update script and update to latest version (0.15.3). Fixes Linux 6.18 build.
-Date: Wed, 17 Dec 2025 12:52:33 +0000
-Message-ID: <471654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] v4l2loopback: Add nix update script
+Date: Wed, 17 Dec 2025 12:52:34 +0000
+Message-ID: <471654.patch.d8f74f88963c@nixpkgs.nixlore.dev>
+In-Reply-To: <471654@nixpkgs.nixlore.dev>
+References: <471654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471654/commits/d8f74f88963cdfec0d7e1cd9f2e1ff2279f8b411
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #467572.
+This should allow automatic version bumps and avoid getting stuck into older
+broken versions.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+- https://github.com/NixOS/nixpkgs/issues/453831
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 69bc5f54332563ebe9122343aa99891a642499c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471654
-base-commit: bbb0954ff2198461d93ad46e77a9bff87886ed8e
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index a43048ea1c49..f1a119568517 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -5,15 +5,12 @@
+   kernel,
+   kmod,
+   kernelModuleMakeFlags,
++  nix-update-script,
+ }:
+ 
+-let
+-  version = "0.15.1";
+-
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "v4l2loopback";
+-  version = "${version}-${kernel.version}";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "umlaeute";
+@@ -48,6 +45,8 @@ stdenv.mkDerivation {
+     "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Kernel module to create V4L2 loopback devices";
+     mainProgram = "v4l2loopback-ctl";
