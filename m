@@ -1,17 +1,27 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix 'latest' where SDK level is not an int
-Date: Wed, 17 Dec 2025 19:20:46 +0000
-Message-ID: <470569.c3666811995@nixpkgs.nixlore.dev>
-In-Reply-To: <470569@nixpkgs.nixlore.dev>
-References: <470569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Wed, 17 Dec 2025 19:24:24 +0000
+Message-ID: <470883.rc2628360738@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2628003137@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2628003137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470569#issuecomment-3666811995
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628360738
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, considering that some platform versions are not valid version identifiers, like `36x`, do we really want to map `36` to `36.1`?
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -100,53 +125,50 @@ in
+> [...]
+> -                exit 1
+> -              fi
+> -            done
+> +            # Check content
+> +            if [ -z "$(find -L "$path/queries/$lang" -name '*.scm')" ]; then
+> +               echo "Error: No .scm files found in $path/queries/$lang"
+> +               exit 1
+> +            fi
 
-To me, it makes more sense to map `platformVersions = ["36"]` to android-36, map `platformVersions = ["36x"]` to `android-36-ext18`, and map `platformVersions = ["36.1"]` to `android-36.1`... Then `latest` maps to android-36.1, no?
+In that case, wouldn't it make sense to fail in the `buildQueries` script?
