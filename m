@@ -1,27 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
-Date: Wed, 17 Dec 2025 13:54:12 +0000
-Message-ID: <471468.rc2627166145@nixpkgs.nixlore.dev>
-In-Reply-To: <471468.rc2625140688@nixpkgs.nixlore.dev>
-References: <471468@nixpkgs.nixlore.dev> <471468.rc2625140688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 1.8.17 -> 1.9.2
+Date: Wed, 17 Dec 2025 13:54:46 +0000
+Message-ID: <471475.merged.1765979686@nixpkgs.nixlore.dev>
+In-Reply-To: <471475@nixpkgs.nixlore.dev>
+References: <471475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2627166145
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471475
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-> @@ -7,29 +7,28 @@
-> [...]
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
->    buildInputs = [ pam ];
->  
->    postPatch = ''
-> -    substituteInPlace build.rs \
-> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
-
-I've squashed your commits and added that ^^. Let me know what you think.
+Merged into master as 3c9922cd1a959342b353453573d36cf6eb655301.
