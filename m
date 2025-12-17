@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: don't apply c++tools --enable-default-pie patch for gcc-16+
-Date: Wed, 17 Dec 2025 08:03:20 +0000
-Message-ID: <471572.closed.1765958600@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 08:03:21 +0000
+Message-ID: <471572.reopened.1765958601@nixpkgs.nixlore.dev>
 In-Reply-To: <471572@nixpkgs.nixlore.dev>
 References: <471572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
