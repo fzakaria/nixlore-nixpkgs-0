@@ -1,27 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.11.1 -> 24.12.0
-Date: Tue, 16 Dec 2025 22:43:15 +0000
-Message-ID: <469651.c3662746001@nixpkgs.nixlore.dev>
-In-Reply-To: <469651@nixpkgs.nixlore.dev>
-References: <469651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotly: 6.3.1 -> 6.5.0
+Date: Wed, 17 Dec 2025 00:22:45 +0000
+Message-ID: <469685.c3663018304@nixpkgs.nixlore.dev>
+In-Reply-To: <469685@nixpkgs.nixlore.dev>
+References: <469685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469651#issuecomment-3662746001
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469685#issuecomment-3663018304
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
+> compressai and ax-platform both fail on `master`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+@mdaniels5757 https://github.com/NixOS/nixpkgs/pull/471495 fixes ax-platform (was a problem with prerequisite `pymoo`).
 
-:x: Pull Request could not be merged (#305350)
+compressai is a different matter: a failing test in prerequisite torch-geometric
