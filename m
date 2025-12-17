@@ -1,30 +1,24 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awstats: 7.9 -> 8.0
-Date: Wed, 17 Dec 2025 20:31:25 +0000
-Message-ID: <471618.rc2628541949@nixpkgs.nixlore.dev>
-In-Reply-To: <471618.patch.d25c3c942488@nixpkgs.nixlore.dev>
-References: <471618@nixpkgs.nixlore.dev> <471618.patch.d25c3c942488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] libgit2: fix gitstats test
+Date: Wed, 17 Dec 2025 20:32:39 +0000
+Message-ID: <471796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471618#discussion_r2628541949
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aw/awstats/package.nix b/pkgs/by-name/aw/awstats/package.nix
-> @@ -27,7 +27,10 @@ perlPackages.buildPerlPackage rec {
->  
->    propagatedBuildOutputs = [ ]; # otherwise out propagates bin -> cycle
->  
-> -  buildInputs = [ ]; # plugins will need some
-> +  buildInputs = with perlPackages; [
-> +    JSONXS
-> +    TryTiny
-> +  ]; # plugins will need some
+Bot-based backport to `release-25.11`, triggered by a label in #471488.
 
-wouldn't this comment be outdated now? (i love ur pfp btw)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-  ];
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471796
+base-commit: 943990b0721d89ccb5d6b509069eec133e3ea917
