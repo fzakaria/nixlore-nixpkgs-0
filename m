@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dart: 3.9.4 -> 3.10.4
-Date: Tue, 16 Dec 2025 22:50:41 +0000
-Message-ID: <462771.c3662765322@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 01:42:33 +0000
+Message-ID: <462771.c3663226702@nixpkgs.nixlore.dev>
 In-Reply-To: <462771@nixpkgs.nixlore.dev>
 References: <462771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462771#issuecomment-3662765322
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462771#issuecomment-3663226702
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full build log for bitwarden-desktop: [bitwarden-desktop-x86_64-linux.log](https://github.com/user-attachments/files/24201151/bitwarden-desktop-x86_64-linux.log)
+I was able to build /nix/store/3xlmxv4z9ylcvd7dsg7rqva5h65h671k-bitwarden-desktop-2025.12.0
