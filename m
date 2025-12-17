@@ -1,27 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
-Date: Wed, 17 Dec 2025 19:45:20 +0000
-Message-ID: <471468.rc2628416432@nixpkgs.nixlore.dev>
-In-Reply-To: <471468.rc2625140688@nixpkgs.nixlore.dev>
-References: <471468@nixpkgs.nixlore.dev> <471468.rc2625140688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchurl: move netrcPhase invokation into build.sh and stringify `curlOpts` early
+Date: Wed, 17 Dec 2025 19:45:43 +0000
+Message-ID: <471172.rc2628417391@nixpkgs.nixlore.dev>
+In-Reply-To: <471172.patch.d0f0e55689b5@nixpkgs.nixlore.dev>
+References: <471172@nixpkgs.nixlore.dev> <471172.patch.d0f0e55689b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2628416432
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172#discussion_r2628417391
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-> @@ -7,29 +7,28 @@
+> diff --git a/pkgs/build-support/fetchurl/tests.nix b/pkgs/build-support/fetchurl/tests.nix
+> @@ -1,11 +1,90 @@
 > [...]
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
->    buildInputs = [ pam ];
->  
->    postPatch = ''
-> -    substituteInPlace build.rs \
-> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+>  }:
+> +let
+> +  testFlagAppending =
+> +    args:
+> +    testers.invalidateFetcherByDrvHash
+> +      (fetchurl.override (previousArgs: {
+> +        curl = (
+> +          writeShellScriptBin "curl" ''
 
-Sounds perfect, thanks!
+Nice trick!
