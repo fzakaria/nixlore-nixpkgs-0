@@ -1,55 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awstats: 7.9 -> 8.0
-Date: Wed, 17 Dec 2025 10:16:16 +0000
-Message-ID: <471618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awstats: 7.9 -> 8.0
+Date: Wed, 17 Dec 2025 10:16:17 +0000
+Message-ID: <471618.patch.d25c3c942488@nixpkgs.nixlore.dev>
+In-Reply-To: <471618@nixpkgs.nixlore.dev>
+References: <471618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471618/commits/d25c3c94248818330a174ac5402c24d18d1463fc
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eldy/AWStats/compare/AWSTATS_7_9...AWSTATS_8_0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/aw/awstats/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471618
-base-commit: 7d437886111e39a503d3fcdf1fb080f002519add
+diff --git a/pkgs/by-name/aw/awstats/package.nix b/pkgs/by-name/aw/awstats/package.nix
+index b92e889ee4fa..7cbd9b9972e8 100644
+--- a/pkgs/by-name/aw/awstats/package.nix
++++ b/pkgs/by-name/aw/awstats/package.nix
+@@ -7,11 +7,11 @@
+ 
+ perlPackages.buildPerlPackage rec {
+   pname = "awstats";
+-  version = "7.9";
++  version = "8.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/awstats/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-YVF47TE9NDFfFaUi2xpdEsqcOV43hbsGKAq/+V2aBUY=";
++    sha256 = "sha256-Pvdv+WxTmEd92KERNOJm5TikhwZ/aQajrIo4v9EcEeA=";
+   };
+ 
+   postPatch = ''
+@@ -27,7 +27,10 @@ perlPackages.buildPerlPackage rec {
+ 
+   propagatedBuildOutputs = [ ]; # otherwise out propagates bin -> cycle
+ 
+-  buildInputs = [ ]; # plugins will need some
++  buildInputs = with perlPackages; [
++    JSONXS
++    TryTiny
++  ];
+ 
+   preConfigure = ''
+     touch Makefile.PL
