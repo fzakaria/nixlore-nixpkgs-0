@@ -1,30 +1,25 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awstats: 7.9 -> 8.0
-Date: Wed, 17 Dec 2025 10:24:08 +0000
-Message-ID: <471618.c3664679266@nixpkgs.nixlore.dev>
-In-Reply-To: <471618@nixpkgs.nixlore.dev>
-References: <471618@nixpkgs.nixlore.dev>
+Subject: xorg.xorgserver: need to keep 21.1.18 due to upstream regression
+Date: Wed, 17 Dec 2025 10:24:58 +0000
+Message-ID: <471620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471618#issuecomment-3664679266
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471620
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The change in #457804 breaks nvidia-drm as has been reported in multiple places ([1](https://askubuntu.com/q/1560297/1027063) [2](https://discussion.fedoraproject.org/t/nvidia-drivers-broken-after-recent-update/172737/3) [3](https://bbs.archlinux.org/viewtopic.php?id=309874)) and reproduced on my machine (laptop with both integrated AMD GPU and discrete NVIDIA GPU). Error message:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```
+glx: failed to create dri3 screen
+failed to load driver: nvidia-drm
+```
 
-Command: `nixpkgs-review pr 471618`
-Commit: `b51c8b4a5984a94c0c95e043ee997b9b4ea35edb`
+The message can be seen in multiple places where OpenGL is used, typically when `glxinfo` is run. Before this is fixed in the upstream, we need to keep the 21.1.18 version available in nixpkgs for affected users.
+
+CC @LeSuisse
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- awstats
-- awstats.bin
-- awstats.doc
-- nixpkgs-manual
+GitHub: https://github.com/NixOS/nixpkgs/issues/471620
