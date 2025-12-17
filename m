@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fickling: 0.1.5 -> 0.1.6
-Date: Wed, 17 Dec 2025 16:41:52 +0000
-Message-ID: <471710.c3666204820@nixpkgs.nixlore.dev>
-In-Reply-To: <471710@nixpkgs.nixlore.dev>
-References: <471710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-chroma: 1.0.0 -> 1.1.0
+Date: Wed, 17 Dec 2025 16:42:57 +0000
+Message-ID: <471616.c3666209285@nixpkgs.nixlore.dev>
+In-Reply-To: <471616@nixpkgs.nixlore.dev>
+References: <471616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471710#issuecomment-3666204820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471616#issuecomment-3666209285
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 471710`
-Commit: `ef4adfd8b9d30575ba24be21b98d982954b7cb3f`
+Command: `nixpkgs-review pr 471616`
+Commit: `6c021ee561aacd96f60336ca82eccb075cf6dc0d`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 4 packages built:
 
-- python312Packages.fickling
-- python312Packages.fickling.dist
-- python312Packages.graphtage
-- python312Packages.graphtage.dist
-- python313Packages.fickling
-- python313Packages.fickling.dist
-- python313Packages.graphtage
-- python313Packages.graphtage.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python313Packages.langchain-chroma
+- python313Packages.langchain-chroma.dist
