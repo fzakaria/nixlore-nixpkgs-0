@@ -1,21 +1,15 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-nippou: init at 4.2.42
-Date: Wed, 17 Dec 2025 20:24:32 +0000
-Message-ID: <471785.c3667023864@nixpkgs.nixlore.dev>
-In-Reply-To: <471785@nixpkgs.nixlore.dev>
-References: <471785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-tera: 0-unstable-2025-07-22 -> 0.1.0-unstable-2025-12-14
+Date: Wed, 17 Dec 2025 20:26:08 +0000
+Message-ID: <471764.c3667029471@nixpkgs.nixlore.dev>
+In-Reply-To: <471764@nixpkgs.nixlore.dev>
+References: <471764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471785#issuecomment-3667023864
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471764#issuecomment-3667029471
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay now squash all package-related commits into one and should be good to go
-
-```bash
-git reset --soft 1540d8e90fab892c9268e2dfe6e868b199f67303
-git commit --amend --no-edit
-git push --force
-```
+Looks like the updater keeps the unstable portion even if the package moves to tagged versions. Will manually send an update pull request now that I've started tagging/releasing the grammar repository.
