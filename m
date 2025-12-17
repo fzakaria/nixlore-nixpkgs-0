@@ -1,40 +1,38 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.granian: refresh tests' TLS certs
-Date: Wed, 17 Dec 2025 15:47:51 +0000
-Message-ID: <471477.c3665966042@nixpkgs.nixlore.dev>
-In-Reply-To: <471477@nixpkgs.nixlore.dev>
-References: <471477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchurl: move netrcPhase invokation into build.sh and stringify `curlOpts` early
+Date: Wed, 17 Dec 2025 15:50:24 +0000
+Message-ID: <471172.rc2627602020@nixpkgs.nixlore.dev>
+In-Reply-To: <471172.patch.04419e1b9620@nixpkgs.nixlore.dev>
+References: <471172@nixpkgs.nixlore.dev> <471172.patch.04419e1b9620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471477#issuecomment-3665966042
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172#discussion_r2627602020
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -1,6 +1,13 @@
+>  source "$NIX_ATTRS_SH_FILE"
+>  source $mirrorsFile
+>  
+> +if [[ "$(declare -p curlOpts 2&>/dev/null || true)" =~ ^"declare -a" ]]; then
+> +    _="${curlOpts[*]}"
+> +    unset curlOpts
+> +    curlOpts=$_
+> +    unset _
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Q1: do we really need this `unset` dance, or is it enough to simply do:
 
-Command: `nixpkgs-review pr 471477`
-Commit: `24a82994c40a7dd4889f256e7d0f6f2defa1272f`
+```suggestion
+    curlOpts="${curlOpts[*]}"
+```
+
+Q2: if we do that, do we even need the `declare -p` check, or can we simplify to shadowing `curlOpts` unconditionally?
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 14 packages built:
+Nit: this should really have a comment justifying why we're re-defining `curlOpts`. Something along the lines of:
 
-- granian (python313Packages.granian)
-- granian.dist (python313Packages.granian.dist)
-- paperless-ngx
-- paperless-ngx.dist
-- python312Packages.granian
-- python312Packages.granian.dist
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
+> Normalize `curlOpts` as a string; if defined as a list (deprecated), it would be a bash array.
