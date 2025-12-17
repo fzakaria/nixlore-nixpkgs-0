@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode: rename binary name
-Date: Wed, 17 Dec 2025 12:25:06 +0000
-Message-ID: <471496.rc2626861191@nixpkgs.nixlore.dev>
-In-Reply-To: <471496.patch.0ef272c7e932@nixpkgs.nixlore.dev>
-References: <471496@nixpkgs.nixlore.dev> <471496.patch.0ef272c7e932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.python-dbusmock: backport networkmanager 1.54.2 fix
+Date: Wed, 17 Dec 2025 12:29:04 +0000
+Message-ID: <471056.merged.1765974544@nixpkgs.nixlore.dev>
+In-Reply-To: <471056@nixpkgs.nixlore.dev>
+References: <471056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471496#discussion_r2626861191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471056
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-> @@ -174,6 +183,10 @@ buildDotnetModule rec {
->        --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
->    '';
->  
-> +  postFixup = ''
-> +    mv $out/bin/Renode $out/bin/renode
-
-```suggestion
-    ln -s $out/bin/Renode $out/bin/renode
-```
-
-Are we intentionally breaking user experience here?
+Merged into release-25.11 as b294339687d2cd8df73c6d81f79ba0edc4d53289.
