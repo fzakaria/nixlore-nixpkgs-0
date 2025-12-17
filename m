@@ -1,31 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-desktop: fix flaky build
-Date: Wed, 17 Dec 2025 22:48:10 +0000
-Message-ID: <471830.patch.551be48ccd65@nixpkgs.nixlore.dev>
-In-Reply-To: <471830@nixpkgs.nixlore.dev>
-References: <471830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mautrix-signal: 25.11 -> 25.12
+Date: Wed, 17 Dec 2025 22:50:48 +0000
+Message-ID: <471831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471830/commits/551be48ccd65d995b9ae377b35d328185613d411
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #471382.
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index e10dae63b11a..3d4b39368e76 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -72,6 +72,8 @@ buildNpmPackage' rec {
- 
-     # unneeded for desktop, and causes errors
-     rm -r apps/cli
-+
-+    export CONCURRENTLY_MAX_PROCESSES=1
-   '';
- 
-   nodejs = nodejs_22;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471831
+base-commit: 2bc7379945b3c027ddc45f2567d1341dbfcc3af5
