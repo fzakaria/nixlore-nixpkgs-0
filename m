@@ -1,30 +1,37 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] typst: Allow namespace configuration of packages, propogate more overrides, simplify env building
+Subject: [PATCH 1/1] roundcube: 1.6.11 -> 1.6.12
 Date: Wed, 17 Dec 2025 20:56:50 +0000
-Message-ID: <471798.rc2628617014@nixpkgs.nixlore.dev>
-In-Reply-To: <471798@nixpkgs.nixlore.dev>
-References: <471798@nixpkgs.nixlore.dev>
+Message-ID: <471808.patch.ebe242c421cc@nixpkgs.nixlore.dev>
+In-Reply-To: <471808@nixpkgs.nixlore.dev>
+References: <471808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471798#discussion_r2628617014
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471808/commits/ebe242c421cc4685f4dff9fffa5cf14cb1ee72fd
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst/with-packages.nix b/pkgs/by-name/ty/typst/with-packages.nix
-> @@ -5,30 +5,27 @@
-> [...]
-> +  nativeBuildInputs = [ makeBinaryWrapper ];
-> +
-> +  postBuild = ''
-> +    wrapProgram "$out/bin/typst" \
-> +      --set TYPST_PACKAGE_CACHE_PATH $TYPST_LIB_DIR
-> +  '';
-> +
-> +  meta = builtins.removeAttrs typst [ "position" ];
+(cherry picked from commit b888f5959c5df49620d065f0d49a87ce19fb9a14)
+---
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I think this is what's intended?
-```suggestion
-  meta = builtins.removeAttrs typst.meta [ "position" ];
-```
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index b10167d270bb..7dcc33c8d2ec 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.11";
++  version = "1.6.12";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-ojDkMgZVVb+ie+o/z0rGcvI1nvKK2E9ZReo8z3AudGY=";
++    sha256 = "sha256-GAtIXf3hiYsvGsgEazQGOJjSY9dgX8ZMQeIw40GPKjA=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
