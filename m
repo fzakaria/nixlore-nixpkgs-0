@@ -1,17 +1,19 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: fix missing python3Packages with those that live on pypi
-Date: Wed, 17 Dec 2025 03:32:06 +0000
-Message-ID: <471179.rc2625473404@nixpkgs.nixlore.dev>
-In-Reply-To: <471179.rc2622370334@nixpkgs.nixlore.dev>
-References: <471179@nixpkgs.nixlore.dev> <471179.rc2622370334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.17 -> 0.9.18
+Date: Wed, 17 Dec 2025 03:34:46 +0000
+Message-ID: <471448.r3585874655@nixpkgs.nixlore.dev>
+In-Reply-To: <471448@nixpkgs.nixlore.dev>
+References: <471448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471179#discussion_r2625473404
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471448#pullrequestreview-3585874655
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
+Approved.
 
-there's an alternate repo if we do want to keep this around for people, more context in #470874. I'm not sure if that's better though.
+Tested `uv init` on aarch64-darwin.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
