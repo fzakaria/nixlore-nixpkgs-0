@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rendercv-fonts: 0.4.0 -> 0.5.1
-Date: Wed, 17 Dec 2025 03:03:47 +0000
-Message-ID: <471542.patch.0078efa94f3f@nixpkgs.nixlore.dev>
-In-Reply-To: <471542@nixpkgs.nixlore.dev>
-References: <471542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cma: 4.4.0 -> 4.4.1 ; python312Packages.pymoo: disable test that fails on Darwin due to numeric precision differences (python 3.12 only)
+Date: Wed, 17 Dec 2025 03:11:10 +0000
+Message-ID: <471495.rc2625436334@nixpkgs.nixlore.dev>
+In-Reply-To: <471495.rc2625188280@nixpkgs.nixlore.dev>
+References: <471495@nixpkgs.nixlore.dev> <471495.rc2625188280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471542/commits/0078efa94f3fcbdc0050585fabef68e80962fdd3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471495#discussion_r2625436334
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rendercv-fonts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cma/default.nix b/pkgs/development/python-modules/cma/default.nix
 
-diff --git a/pkgs/development/python-modules/rendercv-fonts/default.nix b/pkgs/development/python-modules/rendercv-fonts/default.nix
-index 570aeb766933..798262ffe6b7 100644
---- a/pkgs/development/python-modules/rendercv-fonts/default.nix
-+++ b/pkgs/development/python-modules/rendercv-fonts/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "rendercv-fonts";
--  version = "0.4.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "rendercv";
-     repo = "rendercv-fonts";
-     tag = "v${version}";
--    hash = "sha256-fQ9iNN3hRCrhut+1F6q3dJEWoKUQyPol0/SyTPUPK1c=";
-+    hash = "sha256-rwMiDoa/93FY3DFDxzR3sPyB8tCJzOnNbMZq8mBcx7M=";
-   };
- 
-   build-system = [ hatchling ];
+Well, nuts. Thank you for catching this. Fixed.
