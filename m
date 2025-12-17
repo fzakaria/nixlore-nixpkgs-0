@@ -1,24 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failures: many packages' src attribute have changed resulting in a mismatched hash
-Date: Wed, 17 Dec 2025 19:44:44 +0000
-Message-ID: <471498.c3666884759@nixpkgs.nixlore.dev>
-In-Reply-To: <471498@nixpkgs.nixlore.dev>
-References: <471498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
+Date: Wed, 17 Dec 2025 19:45:20 +0000
+Message-ID: <471468.rc2628416432@nixpkgs.nixlore.dev>
+In-Reply-To: <471468.rc2625140688@nixpkgs.nixlore.dev>
+References: <471468@nixpkgs.nixlore.dev> <471468.rc2625140688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471498#issuecomment-3666884759
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2628416432
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can hit it with the ol' `diffoscope`, I used it on `above` with:
+> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+> @@ -7,29 +7,28 @@
+> [...]
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    buildInputs = [ pam ];
+>  
+>    postPatch = ''
+> -    substituteInPlace build.rs \
+> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
 
-1. `nix build nixpkgs#above.src`
-2. `nix build nixpkgs#above.src --rebuild --keep-failed`
-3. It will tell you where the failed build is
-4. mkdir out
-5. `tar -xf /nix/var/nix/blah/blah/download.tar.gz -C out`
-6. `diffoscope result/ out/Above-2.8/`
-
-so for the case of Above, it looks like the tag was mutated.
+Sounds perfect, thanks!
