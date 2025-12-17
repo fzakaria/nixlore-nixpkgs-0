@@ -1,12 +1,12 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
-Date: Wed, 17 Dec 2025 15:22:43 +0000
-Message-ID: <471327.rc2627497615@nixpkgs.nixlore.dev>
-In-Reply-To: <471327.patch.24bc3022da3f@nixpkgs.nixlore.dev>
-References: <471327@nixpkgs.nixlore.dev> <471327.patch.24bc3022da3f@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 15:23:54 +0000
+Message-ID: <471327.rc2627502307@nixpkgs.nixlore.dev>
+In-Reply-To: <471327.rc2627497615@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev> <471327.rc2627497615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2627497615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2627502307
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  {
 > +    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
 
-These runtime deps should be coming from nixpkgs I think.
+It looks like the linux-x64 one is missing (so it's probably using the nixpkgs one), but why does it need all these other platforms? hmmm
