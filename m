@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] electron*: meld electron-bin*.meta.platforms into .meta.platforms
-Date: Wed, 17 Dec 2025 12:17:06 +0000
-Message-ID: <471643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] electron*: meld electron-bin*.meta.platforms into .meta.platforms
+Date: Wed, 17 Dec 2025 12:17:07 +0000
+Message-ID: <471643.patch.61d55f4308f3@nixpkgs.nixlore.dev>
+In-Reply-To: <471643@nixpkgs.nixlore.dev>
+References: <471643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471643/commits/61d55f4308f3ec34e6c6b602d923110951d53177
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,45 +17,81 @@ its children like podman-desktop that inherit `platforms` from electron
 package - support darwin.
 
 Thanks to @fugidev for the original idea.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/all-packages.nix | 63 ++++++++++++++++++++++-----------
+ 1 file changed, 42 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471643
-base-commit: df3a6e6d79f69df8739c88dbeb50b556b285919e
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d21561f8242..c30107afd03a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5785,27 +5785,48 @@ with pkgs;
+     electron-chromedriver_40
+     ;
+ 
+-  electron_36 = electron_36-bin;
+-  electron_37 =
+-    if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_37 then
+-      electron-source.electron_37
+-    else
+-      electron_37-bin;
+-  electron_38 =
+-    if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_38 then
+-      electron-source.electron_38
+-    else
+-      electron_38-bin;
+-  electron_39 =
+-    if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_39 then
+-      electron-source.electron_39
+-    else
+-      electron_39-bin;
+-  electron_40 =
+-    if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_40 then
+-      electron-source.electron_40
+-    else
+-      electron_40-bin;
++  inherit
++    (
++      let
++        # On Linux, we use source electron package. On Darwin, we use binary. Hydra
++        # and other infra uses Linux package .meta.platforms to determine supported
++        # platforms. It means that Hydra won't cache podman-desktop and other
++        # electron-based apps on Darwin. This helper will force Linux package .meta
++        # to list darwin.
++        getElectronPkg =
++          { src, bin }:
++          (if lib.meta.availableOn stdenv.hostPlatform src then src else bin).overrideAttrs (old: {
++            meta = old.meta // {
++              platforms = lib.lists.unique (src.meta.platforms ++ bin.meta.platforms);
++            };
++          });
++      in
++      {
++        electron_36 = electron_36-bin;
++        electron_37 = getElectronPkg {
++          src = electron-source.electron_37;
++          bin = electron_37-bin;
++        };
++        electron_38 = getElectronPkg {
++          src = electron-source.electron_38;
++          bin = electron_38-bin;
++        };
++        electron_39 = getElectronPkg {
++          src = electron-source.electron_39;
++          bin = electron_39-bin;
++        };
++        electron_40 = getElectronPkg {
++          src = electron-source.electron_40;
++          bin = electron_40-bin;
++        };
++      }
++    )
++    electron_36
++    electron_37
++    electron_38
++    electron_39
++    electron_40
++    ;
+   electron = electron_38;
+   electron-bin = electron_38-bin;
+   electron-chromedriver = electron-chromedriver_38;
