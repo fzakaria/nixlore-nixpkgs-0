@@ -1,55 +1,39 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.YAMLSyck: 1.34 -> 1.36
-Date: Wed, 17 Dec 2025 12:43:52 +0000
-Message-ID: <471653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.YAMLSyck: 1.34 -> 1.36
+Date: Wed, 17 Dec 2025 12:43:53 +0000
+Message-ID: <471653.patch.a6b4a0081346@nixpkgs.nixlore.dev>
+In-Reply-To: <471653@nixpkgs.nixlore.dev>
+References: <471653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471653/commits/a6b4a008134630c6c21c3f2b3fef2f4512d3cc42
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adds -std=gnu11 cflag to fix build with gcc15
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471653
-base-commit: 563b5221d51a43309768c9dd052a0ebe0b14b2bd
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 786ad62e3a76..25c3fb7f2c84 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -39069,11 +39069,12 @@ with self;
+ 
+   YAMLSyck = buildPerlPackage {
+     pname = "YAML-Syck";
+-    version = "1.34";
++    version = "1.36";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.34.tar.gz";
+-      hash = "sha256-zJFWzK69p5jr/i8xthnoBld/hg7RcEJi8X/608bjQVk=";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.36.tar.gz";
++      hash = "sha256-Tc2dmzsM48ZaL/K5tMb/+LZJ/fJDv9fhiJVDvs25GlI=";
+     };
++    env.NIX_CFLAGS_COMPILE = "-std=gnu11";
+     meta = {
+       description = "Fast, lightweight YAML loader and dumper";
+       homepage = "https://github.com/toddr/YAML-Syck";
