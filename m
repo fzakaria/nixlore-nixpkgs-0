@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sasview: 5.0.6 -> 6.1.1
-Date: Wed, 17 Dec 2025 14:32:57 +0000
-Message-ID: <449089.rc2627309143@nixpkgs.nixlore.dev>
-In-Reply-To: <449089.patch.14e381d071d9@nixpkgs.nixlore.dev>
-References: <449089@nixpkgs.nixlore.dev> <449089.patch.14e381d071d9@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 23:49:16 +0000
+Message-ID: <449089.rc2628995118@nixpkgs.nixlore.dev>
+In-Reply-To: <449089.rc2627309143@nixpkgs.nixlore.dev>
+References: <449089@nixpkgs.nixlore.dev> <449089.rc2627309143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449089#discussion_r2627309143
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449089#discussion_r2628995118
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sasdata
 > +    sasmodels
 
-I think they are using build-system wrong and the last 3 here should go into nativeBuildInputs
+I chose to follow the upstream's choice. It didn't make much difference.
