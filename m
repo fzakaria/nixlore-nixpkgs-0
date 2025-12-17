@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ajuch" <ajuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v4l2loopback: Add update script and update to latest version (0.15.3). Fixes Linux 6.18 build.
-Date: Wed, 17 Dec 2025 13:43:12 +0000
-Message-ID: <467572.c3665418777@nixpkgs.nixlore.dev>
-In-Reply-To: <467572@nixpkgs.nixlore.dev>
-References: <467572@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.tpm2: cannot use TPM for ssh login /var/lib/tpm2-tss/keystore/policy not found
+Date: Wed, 17 Dec 2025 20:29:08 +0000
+Message-ID: <468033.c3667038793@nixpkgs.nixlore.dev>
+In-Reply-To: <468033@nixpkgs.nixlore.dev>
+References: <468033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467572#issuecomment-3665418777
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468033#issuecomment-3667038793
+X-GitHub-Login: ajuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MonsterDruide1 25.05 is deprecated; you should be on 25.11 by now.
+> Is now in 25.11. I think this issue can be closed (warning is still there, but I get prompted for the pin as before)
+
+Yes it works for me too, thank you for investigating!
