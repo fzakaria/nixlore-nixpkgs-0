@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.12.2 -> 2.12.3
-Date: Wed, 17 Dec 2025 15:40:06 +0000
-Message-ID: <471700.patch.03c101bb34eb@nixpkgs.nixlore.dev>
-In-Reply-To: <471700@nixpkgs.nixlore.dev>
-References: <471700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splix: modernize
+Date: Wed, 17 Dec 2025 15:40:15 +0000
+Message-ID: <471596.rc2627564981@nixpkgs.nixlore.dev>
+In-Reply-To: <471596.rc2627462705@nixpkgs.nixlore.dev>
+References: <471596@nixpkgs.nixlore.dev> <471596.rc2627462705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471700/commits/03c101bb34eb90207ee37219fbe1061337f6264b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471596#discussion_r2627564981
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nats-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sp/splix/package.nix b/pkgs/by-name/sp/splix/package.nix
+> @@ -2,41 +2,38 @@
+> [...]
+>      pname = "splix-color-profiles";
+> -    version = "unstable-2007-06-25";
+> +    version = "0-unstable-2007-06-25";
+>  
+> -    src = fetchurl {
+> -      url = "http://splix.ap2c.org/samsung_cms.tar.bz2";
+> -      sha256 = "1156flics5m9m7a4hdmcc2nphbdyary6dfmbcrmsp9xb7ivsypdl";
+> +    src = fetchzip {
 
-diff --git a/pkgs/by-name/na/nats-server/package.nix b/pkgs/by-name/na/nats-server/package.nix
-index cd9233b9d699..2147ecb9c567 100644
---- a/pkgs/by-name/na/nats-server/package.nix
-+++ b/pkgs/by-name/na/nats-server/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nats-server";
--  version = "2.12.2";
-+  version = "2.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "nats-server";
-     rev = "v${version}";
--    hash = "sha256-03BtUlCf1GxrtQGz6gDxfqVeZy9rSxCTqZLZeMQhbWw=";
-+    hash = "sha256-VLNo2XuTBUYR/zzgtjO4uzzOFaqpm8p0iW2mjCxvVSA=";
-   };
- 
--  vendorHash = "sha256-Ydo4pRRcQo2R1Bc9BGPvAMwgbMG3ZhbislK3FlejqdY=";
-+  vendorHash = "sha256-Ik3RYk9GjEkKyp/Uu89rbiSnX6dN/ukpVVFU8tu3C5o=";
- 
-   doCheck = false;
- 
+> This is to better reflect that the source file should be extracted.
+
+I've answered your questions already.
+
+If you have more opinions about `fetchzip` please open a issue, otherwise this will fell under https://github.com/NixOS/nixpkgs/issues/387072.
