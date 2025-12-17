@@ -1,34 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-css: 0.23.2 -> 0.25.0
-Date: Wed, 17 Dec 2025 19:18:59 +0000
-Message-ID: <471767.patch.9543699d7f61@nixpkgs.nixlore.dev>
-In-Reply-To: <471767@nixpkgs.nixlore.dev>
-References: <471767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 143.0.7499.109-1 -> 143.0.7499.146-1
+Date: Wed, 17 Dec 2025 19:19:31 +0000
+Message-ID: <471747.r3589295016@nixpkgs.nixlore.dev>
+In-Reply-To: <471747@nixpkgs.nixlore.dev>
+References: <471747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471767/commits/9543699d7f61e66a3a94fd204f854a7688824996
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471747#pullrequestreview-3589295016
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 2fa19af65f72..945b80b9e3a0 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -78,9 +78,9 @@
-   };
- 
-   css = {
--    version = "0.23.2";
-+    version = "0.25.0";
-     url = "github:tree-sitter/tree-sitter-css";
--    hash = "sha256-LP2UBU/RgZCnVwCnM7bQv6DZHmDrqdCjynV6Jv1PsjA=";
-+    hash = "sha256-jFsnEyS+FThk7L48FzAdSp5fNPSLvM8hTL/VC5FMlOE=";
-   };
- 
-   cuda = {
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/f6f1cgxph2sf1v77x1x8dg4qxpi54mpp-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471747`
+Commit: `6cc0fe268e3d89d7461a0acb1db10068b6758739`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
