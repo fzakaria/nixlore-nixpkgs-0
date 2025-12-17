@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] slack: 4.47.59 -> 4.47.69 for linux, -> 4.47.72 for darwin
-Date: Wed, 17 Dec 2025 12:56:38 +0000
-Message-ID: <471637.c3665229297@nixpkgs.nixlore.dev>
-In-Reply-To: <471637@nixpkgs.nixlore.dev>
-References: <471637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] slack: 4.47.59 -> 4.47.69 for linux, -> 4.47.72 for darwin
+Date: Wed, 17 Dec 2025 12:56:40 +0000
+Message-ID: <471638.c3665229422@nixpkgs.nixlore.dev>
+In-Reply-To: <471638@nixpkgs.nixlore.dev>
+References: <471638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471637#issuecomment-3665229297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471638#issuecomment-3665229422
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,4 +25,4 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: teutat3s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: teutat3s is a maintainer of all touched packages.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
