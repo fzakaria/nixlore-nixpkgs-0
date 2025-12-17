@@ -1,48 +1,41 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] jetbrains.jcef: fix build with gcc15
-Date: Wed, 17 Dec 2025 08:35:04 +0000
-Message-ID: <471587.patch.609c36a0ccd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] texlive.bin.dvisvgm: fix build with gcc15
+Date: Wed, 17 Dec 2025 08:35:05 +0000
+Message-ID: <471587.patch.56fb2a1fa34d@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/609c36a0ccd51b64460758134bf4ad01c95c61e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/56fb2a1fa34d0e9393c5cb37fe89a433a792fd44
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pinned `thrift` version doensn't include the patch for GCC15
-compatability. This change adds this patch.
 ---
- pkgs/development/compilers/jetbrains-jdk/jcef.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-index e0154b3bcae9..04183c9346ae 100644
---- a/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-@@ -1,6 +1,7 @@
- {
-   fetchFromGitHub,
-   fetchurl,
-+  fetchpatch,
-   stdenv,
-   cmake,
-   python3,
-@@ -74,6 +75,15 @@ let
-     cmakeFlags = (old.cmakeFlags or [ ]) ++ [
-       "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index d6cc70a64c0f..40f1596302fe 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -585,6 +585,18 @@ rec {
+       "--with-ttfautohint"
      ];
-+    patches = (old.patches or [ ]) ++ [
-+      # Fix build with gcc15
-+      # https://github.com/apache/thrift/pull/3078
+ 
++    # GCC15 compataiblity patches
++    patches = [
 +      (fetchpatch {
-+        name = "thrift-add-missing-cstdint-include-gcc15.patch";
-+        url = "https://github.com/apache/thrift/commit/947ad66940cfbadd9b24ba31d892dfc1142dd330.patch";
-+        hash = "sha256-pWcG6/BepUwc/K6cBs+6d74AWIhZ2/wXvCunb/KyB0s=";
++        url = "https://github.com/mgieseki/dvisvgm/commit/ebf66e3f59edf89e9d2b4fb7973b859e185eb034.patch";
++        hash = "sha256-5dppK9saWOuIH4Pmv7Zk9vrRc81oK8qKZqkwCuOQhaY=";
++      })
++      (fetchpatch {
++        url = "https://github.com/mgieseki/dvisvgm/commit/dcb5940dff7ca3084330119a4ff1472cd52ef6de.patch";
++        hash = "sha256-rGTFeeLaWIon4O16x1wFxb3Wr020HdUR3BgrqB5r864=";
 +      })
 +    ];
-   });
- 
- in
++
+     # PDF handling requires mutool (from mupdf) since Ghostscript 10.01
+     postPatch = ''
+       substituteInPlace src/PDFHandler.cpp \
