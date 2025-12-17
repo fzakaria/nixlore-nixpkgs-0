@@ -1,27 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
-Date: Wed, 17 Dec 2025 10:28:55 +0000
-Message-ID: <471468.rc2626478929@nixpkgs.nixlore.dev>
-In-Reply-To: <471468.rc2625140688@nixpkgs.nixlore.dev>
-References: <471468@nixpkgs.nixlore.dev> <471468.rc2625140688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.granian: refresh tests' TLS certs
+Date: Wed, 17 Dec 2025 10:36:47 +0000
+Message-ID: <471477.rc2626512174@nixpkgs.nixlore.dev>
+In-Reply-To: <471477.patch.24a82994c40a@nixpkgs.nixlore.dev>
+References: <471477@nixpkgs.nixlore.dev> <471477.patch.24a82994c40a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2626478929
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471477#discussion_r2626512174
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-> @@ -7,29 +7,28 @@
-> [...]
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
->    buildInputs = [ pam ];
->  
->    postPatch = ''
-> -    substituteInPlace build.rs \
-> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+> diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
+> @@ -34,6 +35,11 @@ buildPythonPackage rec {
+>    # and allow the final application to make the allocator decision
+>    # via LD_PRELOAD or similar.
+>    patches = [
+> +    (fetchurl {
+> +      # Refresh expired TLS certificates for tests
+> +      url = "${src.meta.homepage}/commit/189f1bed2effb4a8a9cba07b2c5004e599a6a890.patch";
 
-Pushed a commit with this change, let me know if you don't agree with it.
+```suggestion
+      url = "https://github.com/emmett-framework/granian/commit/189f1bed2effb4a8a9cba07b2c5004e599a6a890.patch";
+```
