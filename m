@@ -1,20 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/setup-hooks/multiple-outputs.sh: export varNames
-Date: Wed, 17 Dec 2025 22:51:38 +0000
-Message-ID: <471627.c3667503173@nixpkgs.nixlore.dev>
-In-Reply-To: <471627@nixpkgs.nixlore.dev>
-References: <471627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mautrix-whatsapp: 25.11 -> 25.12
+Date: Wed, 17 Dec 2025 22:52:40 +0000
+Message-ID: <471832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471627#issuecomment-3667503173
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for opening this.
+Bot-based backport to `release-25.11`, triggered by a label in #471381.
 
-By doing this we blur the lines between stdenv variables and process environments, and some surprising dependencies could creep in. It makes stdenv harder to change because we won't have any clue about where this variable ends up getting used.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I don't see anything in the `libxmlb` package definition that refers to `$outputLib`, which I guess could be indicative of aforementioned problem.
-Do you think this is the only kind of solution? It just doesn't feel quite right architecturally.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471832
+base-commit: 2bc7379945b3c027ddc45f2567d1341dbfcc3af5
