@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-synapse: 1.143.0 -> 1.144.0
-Date: Wed, 17 Dec 2025 12:48:50 +0000
-Message-ID: <469837.c3665198876@nixpkgs.nixlore.dev>
-In-Reply-To: <469837@nixpkgs.nixlore.dev>
-References: <469837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.3.10 -> 0.3.11
+Date: Wed, 17 Dec 2025 12:52:40 +0000
+Message-ID: <469721.merged.1765975960@nixpkgs.nixlore.dev>
+In-Reply-To: <469721@nixpkgs.nixlore.dev>
+References: <469721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469837#issuecomment-3665198876
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469721
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0fc6414b45da07a3f57a64f4ce6426b1fd015c1f.
