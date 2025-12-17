@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-bash: 0.23.3 -> 0.25.1
-Date: Wed, 17 Dec 2025 19:07:34 +0000
-Message-ID: <471763.patch.a911d41274a1@nixpkgs.nixlore.dev>
-In-Reply-To: <471763@nixpkgs.nixlore.dev>
-References: <471763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
+Date: Wed, 17 Dec 2025 19:07:51 +0000
+Message-ID: <471712.c3666772187@nixpkgs.nixlore.dev>
+In-Reply-To: <471712@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471763/commits/a911d41274a1321043b1714cb6f9519e7dfdbed5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3666772187
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> i think you accidentally included commits other than `librelane: init at 3.0.0.dev45` by maybe branching from anothers PR branch instead of clean master
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 2fa19af65f72..89d1305dd0df 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -1,8 +1,8 @@
- {
-   bash = {
--    version = "0.23.3";
-+    version = "0.25.1";
-     url = "github:tree-sitter/tree-sitter-bash";
--    hash = "sha256-7N1PLVMJxwN5FzHW9NbXZTzGhvziwLCC8tDO3qdjtOo=";
-+    hash = "sha256-ONQ1Ljk3aRWjElSWD2crCFZraZoRj3b3/VELz1789GE=";
-   };
- 
-   beancount = {
+All the commits are dependencies of librelane. I rebased onto them to be able to nix build librelane before all of them are upstream.
+
+I converted this PR to a draft for now.
