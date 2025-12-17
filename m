@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quinneden" <quinneden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cavasik: init at 3.2.0
-Date: Wed, 17 Dec 2025 09:19:45 +0000
-Message-ID: <470887.c3664412736@nixpkgs.nixlore.dev>
-In-Reply-To: <470887@nixpkgs.nixlore.dev>
-References: <470887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun-efi: 1.15.1 -> 1.16.0
+Date: Wed, 17 Dec 2025 09:32:29 +0000
+Message-ID: <470866.c3664485290@nixpkgs.nixlore.dev>
+In-Reply-To: <470866@nixpkgs.nixlore.dev>
+References: <470866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470887#issuecomment-3664412736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470866#issuecomment-3664485290
+X-GitHub-Login: quinneden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471601
+Sorry, maybe I am missing something, what changes are you suggesting? what fixed it @booxter
