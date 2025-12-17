@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Wed, 17 Dec 2025 22:46:05 +0000
-Message-ID: <470883.rc2628890805@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2627987625@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2627987625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix GOFLAGS for structuredAttrs
+Date: Wed, 17 Dec 2025 22:50:14 +0000
+Message-ID: <470709.merged.1766011814@nixpkgs.nixlore.dev>
+In-Reply-To: <470709@nixpkgs.nixlore.dev>
+References: <470709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2628890805
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470709
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -15,30 +14,47 @@ self: super:
-> [...]
->    builtGrammars =
-> -    generatedGrammars
-> +    parsersWithMeta
->      // lib.concatMapAttrs (
->        k: v:
->        let
-> -        replaced = lib.replaceStrings [ "_" ] [ "-" ] k;
-> +        replaced = builtins.replaceStrings [ "_" ] [ "-" ] k;
-
-I think it's fair to say `lib` would be preferred *in nixpkgs* where the library itself is created to bandaid / improve the builtins themselves for in tree usage.
+Merged into master as caff8c21cd2f5266e82bcb32269fa3235d995bf8.
