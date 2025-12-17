@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: disable locale-dependent test
-Date: Wed, 17 Dec 2025 14:22:38 +0000
-Message-ID: <471672.merged.1765981358@nixpkgs.nixlore.dev>
-In-Reply-To: <471672@nixpkgs.nixlore.dev>
-References: <471672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] prek: disable locale-dependent test
+Date: Wed, 17 Dec 2025 14:23:10 +0000
+Message-ID: <471680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471672
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471680
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94eb29e662594f2da2162f56f8e9ca810c86c7b7.
+Bot-based backport to `release-25.11`, triggered by a label in #471672.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471680
+base-commit: 7abbbddcd5d9b6d0b9249cc140179bfc6a2a3fe5
