@@ -1,17 +1,36 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-opensonic: 7.0.2 -> 7.0.3
-Date: Wed, 17 Dec 2025 21:19:21 +0000
-Message-ID: <471583.r3589714628@nixpkgs.nixlore.dev>
-In-Reply-To: <471583@nixpkgs.nixlore.dev>
-References: <471583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] sudo-rs: 0.2.10 -> 0.2.11
+Date: Wed, 17 Dec 2025 21:19:27 +0000
+Message-ID: <471780.c3667215139@nixpkgs.nixlore.dev>
+In-Reply-To: <471780@nixpkgs.nixlore.dev>
+References: <471780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471583#pullrequestreview-3589714628
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471780#issuecomment-3667215139
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471780 --additional-package sudo-rs.tests`
+Commit: `8b110e0b6d6e8d0cd70984416f5ff6f584c92b2c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sudo-rs
+- sudo-rs.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sudo-rs
+- sudo-rs.tests
