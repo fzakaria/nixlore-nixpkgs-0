@@ -1,53 +1,69 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kbdd: unstable-2021-04-26 -> 0.7.1; adopted
-Date: Wed, 17 Dec 2025 04:19:09 +0000
-Message-ID: <471552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kbdd: unstable-2021-04-26 -> 0.7.1; adopted
+Date: Wed, 17 Dec 2025 04:19:10 +0000
+Message-ID: <471552.patch.27c680bf1ff4@nixpkgs.nixlore.dev>
+In-Reply-To: <471552@nixpkgs.nixlore.dev>
+References: <471552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471552/commits/27c680bf1ff4b94a78a6f26742d8a318854a8956
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/kb/kbdd/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471552
-base-commit: f319cb77364781d9bc29c8d856aaefc62fe625af
+diff --git a/pkgs/by-name/kb/kbdd/package.nix b/pkgs/by-name/kb/kbdd/package.nix
+index 55278a459455..a16f2df963b7 100644
+--- a/pkgs/by-name/kb/kbdd/package.nix
++++ b/pkgs/by-name/kb/kbdd/package.nix
+@@ -5,18 +5,19 @@
+   pkg-config,
+   dbus-glib,
+   autoreconfHook,
+-  xorg,
++  libX11,
++  nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "kbdd";
+-  version = "unstable-2021-04-26";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "qnikst";
+     repo = "kbdd";
+-    rev = "3145099e1fbbe65b27678be72465aaa5b5872874";
+-    sha256 = "1gzcjnflgdqnjgphiqpzwbcx60hm0h2cprncm7i8xca3ln5q6ba1";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Hl8zrF5aegVUQtLjf0FTacp4t3pcb2pJn5y0lV85eGI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,16 +25,18 @@ stdenv.mkDerivation {
+     pkg-config
+   ];
+   buildInputs = [
+-    xorg.libX11
++    libX11
+     dbus-glib
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Simple daemon and library to make per window layout using XKB";
+     homepage = "https://github.com/qnikst/kbdd";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ chillcicada ];
+     mainProgram = "kbdd";
+   };
+-}
++})
