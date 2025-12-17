@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.BitVector: fix build on gcc15
-Date: Wed, 17 Dec 2025 14:28:31 +0000
-Message-ID: <471664.c3665611269@nixpkgs.nixlore.dev>
-In-Reply-To: <471664@nixpkgs.nixlore.dev>
-References: <471664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: disable locale-dependent test
+Date: Wed, 17 Dec 2025 14:30:49 +0000
+Message-ID: <471672.c3665620403@nixpkgs.nixlore.dev>
+In-Reply-To: <471672@nixpkgs.nixlore.dev>
+References: <471672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471664#issuecomment-3665611269
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471672#issuecomment-3665620403
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, @ghpzin , just noticed you have the same fix in #468733 - If you prefer you can rebase yours against staging-next and we can merge that instead? As for the YamlSyck one I already merged an equivalent bump+fix.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471672`
+Commit: `c59f0bd5cc6fbbd0600c8b39fc8e01df946f2180`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prek
