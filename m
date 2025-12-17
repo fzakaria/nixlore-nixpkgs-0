@@ -1,40 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: chore: remove unnecessary set update for `passthru` value
-Date: Wed, 17 Dec 2025 14:41:23 +0000
-Message-ID: <471681.c3665667402@nixpkgs.nixlore.dev>
-In-Reply-To: <471681@nixpkgs.nixlore.dev>
-References: <471681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wechat: 4.1.5.26-32281 -> 4.1.6.11-33044 for darwin
+Date: Wed, 17 Dec 2025 14:46:10 +0000
+Message-ID: <471673.c3665687586@nixpkgs.nixlore.dev>
+In-Reply-To: <471673@nixpkgs.nixlore.dev>
+References: <471673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471681#issuecomment-3665667402
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471673#issuecomment-3665687586
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 471681`
-Commit: [`353eec600b300fa8e6b67bf8ff14d7f38ab1cdf5`](https://github.com/NixOS/nixpkgs/commit/353eec600b300fa8e6b67bf8ff14d7f38ab1cdf5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/353eec600b300fa8e6b67bf8ff14d7f38ab1cdf5..pull/471681/head))
-Merge: [`17e922a0422a01c7fc3e32431f4ed4857721f106`](https://github.com/NixOS/nixpkgs/commit/17e922a0422a01c7fc3e32431f4ed4857721f106)
-
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/20306340645
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Tested on aarch64-darwin.
