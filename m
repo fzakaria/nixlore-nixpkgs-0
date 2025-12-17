@@ -1,34 +1,31 @@
-From: "Samuel Silva" <samuel@ossystems.com.br>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode: rename binary name
-Date: Wed, 17 Dec 2025 00:00:05 +0000
-Message-ID: <471496.patch.0ef272c7e932@nixpkgs.nixlore.dev>
-In-Reply-To: <471496@nixpkgs.nixlore.dev>
-References: <471496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sudo-rs: 0.2.10 -> 0.2.11
+Date: Wed, 17 Dec 2025 00:00:49 +0000
+Message-ID: <471468.rc2625140688@nixpkgs.nixlore.dev>
+In-Reply-To: <471468.patch.7ceda7d52283@nixpkgs.nixlore.dev>
+References: <471468@nixpkgs.nixlore.dev> <471468.patch.7ceda7d52283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471496/commits/0ef272c7e932d64bc21c07e9f20c47ab62d35f01
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471468#discussion_r2625140688
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Samuel Silva <samuel@ossystems.com.br>
----
- pkgs/by-name/re/renode/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+> @@ -7,29 +7,28 @@
+> [...]
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+>    buildInputs = [ pam ];
+>  
+>    postPatch = ''
+> -    substituteInPlace build.rs \
+> -      --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
 
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-index 85f4a4dd846d..229582271888 100644
---- a/pkgs/by-name/re/renode/package.nix
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -183,6 +183,10 @@ buildDotnetModule rec {
-       --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
-   '';
- 
-+  postFixup = ''
-+    mv $out/bin/Renode $out/bin/renode
-+  '';
-+
-   executables = [ "Renode" ];
- 
-   passthru.updateScript = nix-update-script { };
+zoneinfo is now discovered at runtime.
+
+https://github.com/trifectatechfoundation/sudo-rs/blob/796262194aa8c75f4dabf6a4142330ba71523538/CHANGELOG.md?plain=1#L18
+
+I tried to manipulate the test to pass, even with continuing to use tzdata in the package, but ended up disabling below.
