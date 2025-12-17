@@ -1,53 +1,43 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] typst: Use configurable namespaces in the env builder
-Date: Wed, 17 Dec 2025 20:35:15 +0000
-Message-ID: <471798.patch.32a7ef0c4a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] typst: Add wrapper tester
+Date: Wed, 17 Dec 2025 20:35:16 +0000
+Message-ID: <471798.patch.3f2c4c2dc5be@nixpkgs.nixlore.dev>
 In-Reply-To: <471798@nixpkgs.nixlore.dev>
 References: <471798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471798/commits/32a7ef0c4a0366ea7773946e6f329aeaf298b57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471798/commits/3f2c4c2dc5bef0d528ce0936dee79e0cb553e747
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ty/typst/wrapper.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/by-name/ty/typst/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ty/typst/wrapper.nix b/pkgs/by-name/ty/typst/wrapper.nix
-index 444c5d8457b4..6fbab0091278 100644
---- a/pkgs/by-name/ty/typst/wrapper.nix
-+++ b/pkgs/by-name/ty/typst/wrapper.nix
-@@ -31,7 +31,11 @@ lib.extendMkDerivation {
-       paths = [ typst ] ++ lib.concatMap (p: [ p ] ++ p.propagatedBuildInputs) selectedPkgs;
+diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+index 7bd3f87194e2..84cc6e766bef 100644
+--- a/pkgs/by-name/ty/typst/package.nix
++++ b/pkgs/by-name/ty/typst/package.nix
+@@ -8,6 +8,7 @@
+   nix-update-script,
+   versionCheckHook,
+   callPackage,
++  testers,
+ }:
  
-       pathsToLink = [
-+        # The packages
-         "/lib/typst-packages"
-+        # The Typst executable & completions
-+        "/bin"
-+        "/share"
-       ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -69,6 +70,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
-       derivationArgs = {
-@@ -41,16 +45,8 @@ lib.extendMkDerivation {
-       };
- 
-       postBuild = ''
--        export TYPST_LIB_DIR="$out/lib/typst/packages"
--        mkdir -p $TYPST_LIB_DIR
--
--        mv $out/lib/typst-packages $TYPST_LIB_DIR/preview
--
--        cp -r ${typst}/share $out/share
--        mkdir -p $out/bin
--
--        makeWrapper "${lib.getExe typst}" "$out/bin/typst" \
--          --set TYPST_PACKAGE_CACHE_PATH "$TYPST_LIB_DIR" \
-+        wrapProgram "$out/bin/typst" \
-+          --set-default TYPST_PACKAGE_CACHE_PATH "$out/lib/typst-packages" \
-           --set-default TYPST_FONT_PATHS "$(IFS=":"; echo "''${typstWrapperArgs[*]}")" \
-           --add-flags "''${typstWrapperArgs[*]}"
-       '';
+   passthru = {
++    tests.wrapped = testers.testVersion {
++      package = finalAttrs.finalPackage.withPackages (p: [
++        p.note-me
++        p.abiding-ifacconf
++      ]);
++    };
+     updateScript = nix-update-script { };
+     packages = callPackage ./typst-packages.nix { };
+     wrapper = callPackage ./wrapper.nix {
