@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certgraph: 20220513 -> 0.1.2
-Date: Wed, 17 Dec 2025 13:57:49 +0000
-Message-ID: <471675.c3665486472@nixpkgs.nixlore.dev>
-In-Reply-To: <471675@nixpkgs.nixlore.dev>
-References: <471675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-patchelf: add --preserve-origin feature, add test
+Date: Wed, 17 Dec 2025 13:59:29 +0000
+Message-ID: <471666.merged.1765979969@nixpkgs.nixlore.dev>
+In-Reply-To: <471666@nixpkgs.nixlore.dev>
+References: <471666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471675#issuecomment-3665486472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471666
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471675`
-Commit: `8336ef615107a7089eb9ed8b03f335d93bd5992c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- certgraph
+Merged into staging as 8d6dc342d33b1673bf0343bc0d85078375144b16.
