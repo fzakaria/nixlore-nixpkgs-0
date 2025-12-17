@@ -1,31 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "epompeii" <epompeii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] nixos/mpd: apply RFC 42
-Date: Tue, 16 Dec 2025 08:22:37 +0000
-Message-ID: <456989.rc2622273487@nixpkgs.nixlore.dev>
-In-Reply-To: <456989.rc2622038916@nixpkgs.nixlore.dev>
-References: <456989@nixpkgs.nixlore.dev> <456989.rc2622038916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bencher, bencher-console: init at 0.5.8
+Date: Wed, 17 Dec 2025 02:47:42 +0000
+Message-ID: <456672.c3663394595@nixpkgs.nixlore.dev>
+In-Reply-To: <456672@nixpkgs.nixlore.dev>
+References: <456672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456989#discussion_r2622273487
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456672#issuecomment-3663394595
+X-GitHub-Login: epompeii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -235,8 +338,47 @@ in
-> [...]
-> +          !(builtins.elem cfg.bind_to_address [
-> +            "localhost"
-> +            "127.0.0.1"
-> +          ])
-> +          && !cfg.openFirewall
-> +        )
-> +        "Using '${cfg.bind_to_address}' as services.mpd.settings.bind_to_address without enabling services.mpd.openFirewall, might prevent you from accessing MPD from other clients.";
-> +
-
-> This doesn't evaluate as `cfg.bind_to_address` doesn't exist, `bind_to_address` can also be a unix domain socket.
-
-Thanks @gravndal for the quick comment! Here's a fix:
-
-- https://github.com/NixOS/nixpkgs/pull/471284
+Hey @flokli what are the next steps here?
+It would be great to have Nix available as an install option for the next major release in the new year.
