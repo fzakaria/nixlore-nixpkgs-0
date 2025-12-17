@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libjpeg: 3.1.2 -> 3.1.3
-Date: Wed, 17 Dec 2025 08:01:10 +0000
-Message-ID: <469735.closed.1765958470@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 08:01:11 +0000
+Message-ID: <469735.reopened.1765958471@nixpkgs.nixlore.dev>
 In-Reply-To: <469735@nixpkgs.nixlore.dev>
 References: <469735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
