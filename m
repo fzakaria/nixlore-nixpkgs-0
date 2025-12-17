@@ -1,35 +1,15 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] gpgmepp: split outputs
-Date: Wed, 17 Dec 2025 08:35:53 +0000
-Message-ID: <471587.patch.fa233c97dc42@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] liblqr1: fix build on darwin (#473298)
+Date: Wed, 17 Dec 2025 08:35:54 +0000
+Message-ID: <471587.patch.e23b99862718@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/fa233c97dc423a169882eb41c0f66cfd13aa62df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/e23b99862718250fd619de1db312ff9a944cae6b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/gp/gpgmepp/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/gp/gpgmepp/package.nix b/pkgs/by-name/gp/gpgmepp/package.nix
-index c802a7a3a015..1c8225759bd1 100644
---- a/pkgs/by-name/gp/gpgmepp/package.nix
-+++ b/pkgs/by-name/gp/gpgmepp/package.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-1HlgScBnCKJvMJb3SO8JU0fho8HlcFYXAf6VLD9WU4I=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   patches = [
-     ./0001-Fix-handling-of-absolute-install-dirs-in-.pc-install.patch
-     ./0001-Don-t-hardcode-include-as-includedir.patch
+[nixlore: commit e23b99862718250fd619de1db312ff9a944cae6b is a merge and has no patch of its own.]
