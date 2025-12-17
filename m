@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.25.0 -> 0.25.3
-Date: Wed, 17 Dec 2025 11:44:25 +0000
-Message-ID: <471549.c3664971732@nixpkgs.nixlore.dev>
-In-Reply-To: <471549@nixpkgs.nixlore.dev>
-References: <471549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode: rename binary name
+Date: Wed, 17 Dec 2025 11:55:14 +0000
+Message-ID: <471496.c3665007579@nixpkgs.nixlore.dev>
+In-Reply-To: <471496@nixpkgs.nixlore.dev>
+References: <471496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471549#issuecomment-3664971732
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471496#issuecomment-3665007579
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #471636
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471496`
+Commit: `0ef272c7e932d64bc21c07e9f20c47ab62d35f01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- renode
+- renode-unstable
