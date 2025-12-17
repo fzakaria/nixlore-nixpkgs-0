@@ -1,29 +1,26 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noriskclient-launcher: init at 0.6.14
-Date: Tue, 16 Dec 2025 23:24:21 +0000
-Message-ID: <464650.c3662860947@nixpkgs.nixlore.dev>
-In-Reply-To: <464650@nixpkgs.nixlore.dev>
-References: <464650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: add environmentFile option for secrets
+Date: Wed, 17 Dec 2025 06:43:31 +0000
+Message-ID: <464654.rc2625798778@nixpkgs.nixlore.dev>
+In-Reply-To: <464654.rc2624990358@nixpkgs.nixlore.dev>
+References: <464654@nixpkgs.nixlore.dev> <464654.rc2624990358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464650#issuecomment-3662860947
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464654#discussion_r2625798778
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -68,6 +68,12 @@ in
+>            '';
+>          };
+>        };
+> +
+> +      environmentFile = lib.mkOption {
+> +        type = lib.types.nullOr lib.types.path;
+> +        default = null;
+> +        description = "Environment file, used to set any secret ATUIN_* environment variables, such as ATUIN_DB_URI containing a password.";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464650`
-Commit: `45b48832bbc30bd43d1b2166523bcd969430a24c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- noriskclient-launcher
-- noriskclient-launcher-unwrapped
+Yes, good thinking ⭐
