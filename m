@@ -1,19 +1,24 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mwparserfromhell: modernize
-Date: Wed, 17 Dec 2025 01:47:07 +0000
-Message-ID: <471518.r3585667279@nixpkgs.nixlore.dev>
-In-Reply-To: <471518@nixpkgs.nixlore.dev>
-References: <471518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] build(deps): bump cachix/install-nix-action from 31.8.4 to 31.9.0
+Date: Wed, 17 Dec 2025 01:47:11 +0000
+Message-ID: <471529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471518#pullrequestreview-3585667279
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #470998.
 
-Lgtm. I like this new pattern where setuptools isn't a special case!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471529
+base-commit: 683f74d912a86e3584b311648cb40976a37d70b7
