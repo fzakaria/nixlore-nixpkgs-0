@@ -1,10 +1,12 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ethr: init at 1.0.0-unstable-2025-12-10
-Date: Wed, 17 Dec 2025 19:38:38 +0000
-Message-ID: <471773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ethr: init at 1.0.0-unstable-2025-12-10
+Date: Wed, 17 Dec 2025 19:38:39 +0000
+Message-ID: <471773.patch.4b0c350d5196@nixpkgs.nixlore.dev>
+In-Reply-To: <471773@nixpkgs.nixlore.dev>
+References: <471773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471773/commits/4b0c350d5196ada19440bc6ac8d6505dd14dc79a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,47 +37,47 @@ Ethr is a comprehensive network performance measurement tool that operates in th
         *   **TCP/ICMP:** Connection establishment rates and connectivity checks.
         *   **Ping:** Loss and latency measurements.
         *   **TraceRoute:** Standard and MTR-style path analysis.
-
-I used the most recent commit as the last release was 5 years ago.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/et/ethr/package.nix | 33 ++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/et/ethr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471773
-base-commit: 7359dba7f70b599b6eb33a8a23bd4db9e10f90c1
+diff --git a/pkgs/by-name/et/ethr/package.nix b/pkgs/by-name/et/ethr/package.nix
+new file mode 100644
+index 000000000000..d0dfd5c30f5b
+--- /dev/null
++++ b/pkgs/by-name/et/ethr/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule {
++  pname = "ethr";
++  version = "1.0.0-unstable-2025-12-10";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "ethr";
++    rev = "86e07049d11357f69da89317d55f11bed62e0007";
++    hash = "sha256-lkhqPq2EDI3J8jiNx0Gygf8fDZvtZ2Pw3rRSt4HVBq8=";
++  };
++
++  vendorHash = "sha256-UHZNe6vlqdYaHzt2IZ5HTQxqR0sf8m9Lfo5tXvpiFlg=";
++
++  # Strip symbol table and DWARF debug info to reduce binary size
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Comprehensive Network Measurement Tool for TCP, UDP & ICMP";
++    homepage = "https://github.com/microsoft/ethr";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.philiptaron ];
++    mainProgram = "ethr";
++  };
++}
