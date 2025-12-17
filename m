@@ -1,37 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/setup-hooks/multiple-outputs.sh: export varNames
-Date: Wed, 17 Dec 2025 10:50:26 +0000
-Message-ID: <471627.patch.53e566dde0aa@nixpkgs.nixlore.dev>
-In-Reply-To: <471627@nixpkgs.nixlore.dev>
-References: <471627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fulcio: 1.8.3 -> 1.8.4
+Date: Wed, 17 Dec 2025 10:56:05 +0000
+Message-ID: <471628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471627/commits/53e566dde0aa945e0ce7dc362eda9bc5f0dc4ba5
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least one package (libxmlb) relies on $outputLib being available to
-a subprocess (gobject-introspection), but it is not when
-__structuredAttrs is set.
+Bot-based backport to `release-25.11`, triggered by a label in #471449.
 
-This can be fixed locally by exporting outputLib, but I suspect a more general solution is needed
-to avoid whack-a-mole.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-index cc3ab4816fa2..75a8542eb649 100644
---- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
-+++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-@@ -17,7 +17,7 @@ _assignFirst() {
-     local REMOVE=REMOVE # slightly hacky - we allow REMOVE (i.e. not a variable name)
-     shift
-     for _var in "$@"; do
--        if [ -n "${!_var-}" ]; then eval "${varName}"="${_var}"; return; fi
-+        if [ -n "${!_var-}" ]; then eval "export ${varName}"="${_var}"; return; fi
-     done
-     echo
-     echo "error: _assignFirst: could not find a non-empty variable whose name to assign to ${varName}."
+GitHub: https://github.com/NixOS/nixpkgs/pull/471628
+base-commit: 08e23e03aff0a4aeed4292d7627ce0398e2f6e75
