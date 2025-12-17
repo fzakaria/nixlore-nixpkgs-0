@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymupdf: 1.26.6 -> 1.26.7
-Date: Wed, 17 Dec 2025 17:15:25 +0000
-Message-ID: <471695.r3588759449@nixpkgs.nixlore.dev>
-In-Reply-To: <471695@nixpkgs.nixlore.dev>
-References: <471695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.11.3 -> 1.11.4
+Date: Wed, 17 Dec 2025 17:18:18 +0000
+Message-ID: <471691.c3666372698@nixpkgs.nixlore.dev>
+In-Reply-To: <471691@nixpkgs.nixlore.dev>
+References: <471691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471695#pullrequestreview-3588759449
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471691#issuecomment-3666372698
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
