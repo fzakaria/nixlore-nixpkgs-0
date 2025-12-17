@@ -1,42 +1,34 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torch-geometric: disable tests that fail while calling Metal on Darwin
-Date: Wed, 17 Dec 2025 00:45:48 +0000
-Message-ID: <471507.patch.694b45b66cb2@nixpkgs.nixlore.dev>
-In-Reply-To: <471507@nixpkgs.nixlore.dev>
-References: <471507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ty: 0.0.1-alpha.35 -> 0.0.2
+Date: Wed, 17 Dec 2025 00:45:49 +0000
+Message-ID: <471500.c3663073813@nixpkgs.nixlore.dev>
+In-Reply-To: <471500@nixpkgs.nixlore.dev>
+References: <471500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471507/commits/694b45b66cb2791f653f1751b5e56750333b318f
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471500#issuecomment-3663073813
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torch-geometric/default.nix      | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
-index 2f8e90f876f6..06ebacdca490 100644
---- a/pkgs/development/python-modules/torch-geometric/default.nix
-+++ b/pkgs/development/python-modules/torch-geometric/default.nix
-@@ -251,6 +251,19 @@ buildPythonPackage rec {
-     "test_feature_store"
-   ];
- 
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # MPS (Metal) tests are failing when using `libtorch_cpu`.
-+    # Crashes in `structured_cat_out_mps`
-+    "test/nn/models/test_deep_graph_infomax.py::test_infomax_predefined_model[mps]"
-+    "test/nn/norm/test_instance_norm.py::test_instance_norm[True-mps]"
-+    "test/nn/norm/test_instance_norm.py::test_instance_norm[False-mps]"
-+    "test/nn/norm/test_layer_norm.py::test_layer_norm[graph-True-mps]"
-+    "test/nn/norm/test_layer_norm.py::test_layer_norm[graph-False-mps]"
-+    "test/nn/norm/test_layer_norm.py::test_layer_norm[node-True-mps]"
-+    "test/nn/norm/test_layer_norm.py::test_layer_norm[node-False-mps]"
-+    "test/utils/test_scatter.py::test_group_cat[mps]"
-+  ];
-+
-   meta = {
-     description = "Graph Neural Network Library for PyTorch";
-     homepage = "https://github.com/pyg-team/pytorch_geometric";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471500`
+Commit: `1bfe0c4fbca0d0990a1120b2ad6642dec68be3d6`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
