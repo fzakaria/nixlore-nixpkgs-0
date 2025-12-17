@@ -1,39 +1,27 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.YAMLSyck: 1.34 -> 1.36
-Date: Wed, 17 Dec 2025 12:43:53 +0000
-Message-ID: <471653.patch.a6b4a0081346@nixpkgs.nixlore.dev>
-In-Reply-To: <471653@nixpkgs.nixlore.dev>
-References: <471653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvc4: change src.repo to reflect rename
+Date: Wed, 17 Dec 2025 12:44:59 +0000
+Message-ID: <471650.c3665186586@nixpkgs.nixlore.dev>
+In-Reply-To: <471650@nixpkgs.nixlore.dev>
+References: <471650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471653/commits/a6b4a008134630c6c21c3f2b3fef2f4512d3cc42
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471650#issuecomment-3665186586
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds -std=gnu11 cflag to fix build with gcc15
----
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 786ad62e3a76..25c3fb7f2c84 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -39069,11 +39069,12 @@ with self;
- 
-   YAMLSyck = buildPerlPackage {
-     pname = "YAML-Syck";
--    version = "1.34";
-+    version = "1.36";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.34.tar.gz";
--      hash = "sha256-zJFWzK69p5jr/i8xthnoBld/hg7RcEJi8X/608bjQVk=";
-+      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.36.tar.gz";
-+      hash = "sha256-Tc2dmzsM48ZaL/K5tMb/+LZJ/fJDv9fhiJVDvs25GlI=";
-     };
-+    env.NIX_CFLAGS_COMPILE = "-std=gnu11";
-     meta = {
-       description = "Fast, lightweight YAML loader and dumper";
-       homepage = "https://github.com/toddr/YAML-Syck";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471650`
+Commit: `978693024ad088ce3ccc2500bc386eea3d5da68e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
