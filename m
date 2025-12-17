@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic-desktop-video: 15.3 -> 15.3.1
-Date: Wed, 17 Dec 2025 13:50:49 +0000
-Message-ID: <471539.c3665447645@nixpkgs.nixlore.dev>
-In-Reply-To: <471539@nixpkgs.nixlore.dev>
-References: <471539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchurl: move netrcPhase invokation into build.sh and stringify `curlOpts` early
+Date: Wed, 17 Dec 2025 13:52:33 +0000
+Message-ID: <471172.rc2627159963@nixpkgs.nixlore.dev>
+In-Reply-To: <471172.rc2621138798@nixpkgs.nixlore.dev>
+References: <471172@nixpkgs.nixlore.dev> <471172.rc2621138798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471539#issuecomment-3665447645
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471172#discussion_r2627159963
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -26,13 +33,20 @@ fi
+> [...]
+>  if [ -n "$downloadToTemp" ]; then downloadedFile="$TMPDIR/file"; fi
+>  
+> +# NOTE:
+> +# `netrcPhase` should not attempt to access builder.sh implementation details (e.g., the `${curl[@]}` array),
+> +# The implementation detail could change in any Nixpkgs revision, including backports.
+> +if [[ -n "${netrcPhase-}" ]]; then
+> +    runPhase netrcPhase
+> +    curl+=(--netrc-file "$PWD/netrc")
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-471539-to-release-25.11 origin/release-25.11
-cd .worktree/backport-471539-to-release-25.11
-git switch --create backport-471539-to-release-25.11
-git cherry-pick -x 4818f01febeb41bfa3b0c444aaab65705e8aedaf
-```
+Addressed and added tests.
