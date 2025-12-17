@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.BitVector: fix build with gcc15
-Date: Wed, 17 Dec 2025 15:03:32 +0000
-Message-ID: <468733.closed.1765983812@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 15:03:34 +0000
+Message-ID: <468733.reopened.1765983814@nixpkgs.nixlore.dev>
 In-Reply-To: <468733@nixpkgs.nixlore.dev>
 References: <468733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
