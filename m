@@ -1,38 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.boto3-stubs: 1.42.10 -> 1.42.11
-Date: Wed, 17 Dec 2025 01:18:45 +0000
-Message-ID: <471514.patch.5b725cc1d0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <471514@nixpkgs.nixlore.dev>
-References: <471514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sectxt: 0.9.7 -> 0.9.8
+Date: Wed, 17 Dec 2025 01:18:48 +0000
+Message-ID: <471447.c3663148583@nixpkgs.nixlore.dev>
+In-Reply-To: <471447@nixpkgs.nixlore.dev>
+References: <471447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471514/commits/5b725cc1d0cab8c85fdbd1b479eb62cebcdffe73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471447#issuecomment-3663148583
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index b33d2451f55d..fc8f98bcc955 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.42.10";
-+  version = "1.42.11";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-Xw9tCzwwyE+z0aL8P8uusre/GTKb3qn2KHy9Du/TOgc=";
-+    hash = "sha256-nb7AAYT3Abn7vy81VKuWtc2L0YVL91mdGRfGWdSI+GQ=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471447`
+Commit: `f729e86b51383639bf268e9b71f1fac3faae9bb1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.sectxt
+- python312Packages.sectxt.dist
+- python313Packages.sectxt
+- python313Packages.sectxt.dist
