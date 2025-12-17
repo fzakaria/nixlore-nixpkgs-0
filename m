@@ -1,137 +1,56 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/build-support/node/build-npm-package: enable structuredAttrs
-Date: Wed, 17 Dec 2025 09:00:13 +0000
-Message-ID: <471597.patch.1483e84ee0dd@nixpkgs.nixlore.dev>
-In-Reply-To: <471597@nixpkgs.nixlore.dev>
-References: <471597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meilisearch: 1.28.2 -> 1.30.0
+Date: Wed, 17 Dec 2025 09:00:24 +0000
+Message-ID: <471598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471597/commits/1483e84ee0dd68b294839954a770a15814278f74
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471598
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node/build-npm-package/default.nix             |  2 ++
- .../node/build-npm-package/hooks/npm-build-hook.sh |  2 +-
- .../build-npm-package/hooks/npm-config-hook.sh     |  7 ++++---
- .../build-npm-package/hooks/npm-install-hook.sh    |  4 ++--
- .../node/prefetch-npm-deps/src/main.rs             | 14 ++++++++++----
- 5 files changed, 19 insertions(+), 10 deletions(-)
+Diff: https://github.com/meilisearch/meilisearch/compare/v1.28.2...v1.30.0
+Resolves #471590
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 1e316d1be9c6..32ce19d903fa 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -111,6 +111,8 @@ lib.extendMkDerivation {
-       # Stripping takes way too long with the amount of files required by a typical Node.js project.
-       dontStrip = args.dontStrip or true;
- 
-+      __structuredAttrs = true;
-+
-       meta = (args.meta or { }) // {
-         platforms = args.meta.platforms or nodejs.meta.platforms;
-       };
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
-index c341f672363a..21abe2ec3d0f 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
-@@ -14,7 +14,7 @@ npmBuildHook() {
-         exit 1
-     fi
- 
--    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" $npmBuildFlags "${npmBuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
-+    if ! npm run ${npmWorkspace+--workspace=$npmWorkspace} "$npmBuildScript" "${npmBuildFlags[@]}" "${npmFlags[@]}"; then
-         echo
-         echo 'ERROR: `npm build` failed'
-         echo
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-index 3e7fcbd69133..b8ef7aa56db1 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-@@ -95,7 +95,8 @@ npmConfigHook() {
-     fi
- 
-     export CACHE_MAP_PATH="$TMP/MEOW"
--    @prefetchNpmDeps@ --map-cache
-+
-+    @prefetchNpmDeps@ --map-cache "$npmDeps"
- 
-     @prefetchNpmDeps@ --fixup-lockfile "$srcLockfile"
- 
-@@ -122,7 +123,7 @@ npmConfigHook() {
- 
-     echo "Installing dependencies"
- 
--    if ! npm ci --ignore-scripts $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
-+    if ! npm ci --ignore-scripts "${npmInstallFlags[@]}" "${npmFlags[@]}"; then
-         echo
-         echo "ERROR: npm failed to install dependencies"
-         echo
-@@ -138,7 +139,7 @@ npmConfigHook() {
- 
-     patchShebangs node_modules
- 
--    npm rebuild $npmRebuildFlags "${npmRebuildFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
-+    npm rebuild "${npmRebuildFlags[@]}" "${npmFlags[@]}"
- 
-     patchShebangs node_modules
- 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-index d495caf2d048..e6b9f0a8c05e 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-@@ -12,7 +12,7 @@ npmInstallHook() {
-         local dest="$packageOut/$(dirname "$file")"
-         mkdir -p "$dest"
-         cp "${npmWorkspace-.}/$file" "$dest"
--    done < <(@jq@ --raw-output '.[0].files | map(.path | select(. | startswith("node_modules/") | not)) | join("\n")' <<< "$(npm_config_cache="$HOME/.npm" npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
-+    done < <(@jq@ --raw-output '.[0].files | map(.path | select(. | startswith("node_modules/") | not)) | join("\n")' <<< "$(npm_config_cache="$HOME/.npm" npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} "${npmPackFlags[@]}" "${npmFlags[@]}")")
- 
-     nodejsInstallExecutables "${npmWorkspace-.}/package.json"
- 
-@@ -22,7 +22,7 @@ npmInstallHook() {
- 
-     if [ ! -d "$nodeModulesPath" ]; then
-         if [ -z "${dontNpmPrune-}" ]; then
--            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
-+            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} "${npmPruneFlags[@]}" "${npmFlags[@]}"; then
-               echo
-               echo
-               echo "ERROR: npm prune step failed"
-diff --git a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
-index 5ab0413cdcad..26dcdca13dd8 100644
---- a/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
-+++ b/pkgs/build-support/node/prefetch-npm-deps/src/main.rs
-@@ -300,12 +300,18 @@ fn fixup_v1_deps(
-     }
- }
- 
--fn map_cache() -> anyhow::Result<HashMap<Url, String>> {
-+fn map_cache(content_path_from_arg: &Option<&String>) -> anyhow::Result<HashMap<Url, String>> {
-     let mut hashes = HashMap::new();
- 
--    let content_path = Path::new(&env::var_os("npmDeps").unwrap()).join("_cacache/index-v5");
-+    // Lazily evaluate npmDeps, which may not be present
-+    let content_path_string = content_path_from_arg.map_or_else(
-+        || env::var_os("npmDeps")
-+            .unwrap()
-+            .into_string()
-+            .expect("env variable npmDeps should be set if it is not provided as an argument (but this is not recommended)"),
-+        |a| a.clone());
- 
--    for entry in WalkDir::new(content_path) {
-+    for entry in WalkDir::new(Path::new(&content_path_string).join("_cacache/index-v5")) {
-         let entry = entry?;
- 
-         if entry.file_type().is_file() {
-@@ -375,7 +381,7 @@ fn main() -> anyhow::Result<()> {
- 
-         return Ok(());
-     } else if args[1] == "--map-cache" {
--        let map = map_cache()?;
-+        let map = map_cache(&args.get(2))?;
- 
-         fs::write(
-             cache_map_path().expect("CACHE_MAP_PATH environment variable must be set"),
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471598
+base-commit: 3a0d49a9496fbf2adee1971b9770a0509291409b
