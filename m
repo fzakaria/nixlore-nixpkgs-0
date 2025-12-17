@@ -1,27 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
-Date: Wed, 17 Dec 2025 17:30:29 +0000
-Message-ID: <471340.rc2627944094@nixpkgs.nixlore.dev>
-In-Reply-To: <471340.rc2627325831@nixpkgs.nixlore.dev>
-References: <471340@nixpkgs.nixlore.dev> <471340.rc2627325831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgit2: fix gitstats test
+Date: Wed, 17 Dec 2025 17:45:25 +0000
+Message-ID: <471488.r3588881546@nixpkgs.nixlore.dev>
+In-Reply-To: <471488@nixpkgs.nixlore.dev>
+References: <471488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340#discussion_r2627944094
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471488#pullrequestreview-3588881546
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-> @@ -1,15 +1,15 @@
-> [...]
->    knot-resolver_6,
->    python3Packages,
-> -  extraFeatures ? false,
-> +  extraFeatures ? false, # catch-all if defaults aren't enough
->  }:
->  let
-> -  knot-resolver = knot-resolver_6.override { inherit extraFeatures; };
-> +  kresd = knot-resolver_6.finalPackage; # TODO: does the finalPackage help us?
+Changes requested.
 
-Either way, I don't care much about these internal names (just `let` scope).  I'm more concerned about names like `pkgs.knot-resolver_6`.
+The following commit message is wrong `fix gitstats test` should be `fix gitstatus test`. I would probably squash that and the passthru commit into one since its not obvious why its being added to passthru on its own (alternatively, explain why in the passthru commit message).
