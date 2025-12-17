@@ -1,29 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homerow: init at 1.5.3
-Date: Wed, 17 Dec 2025 06:43:47 +0000
-Message-ID: <470905.rc2625799311@nixpkgs.nixlore.dev>
-In-Reply-To: <470905.patch.29323bebce97@nixpkgs.nixlore.dev>
-References: <470905@nixpkgs.nixlore.dev> <470905.patch.29323bebce97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.jcef: fix missing cef_server
+Date: Wed, 17 Dec 2025 07:35:05 +0000
+Message-ID: <470840.c3664053805@nixpkgs.nixlore.dev>
+In-Reply-To: <470840@nixpkgs.nixlore.dev>
+References: <470840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470905#discussion_r2625799311
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470840#issuecomment-3664053805
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homerow/package.nix b/pkgs/by-name/ho/homerow/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    extension = "zip";
-> +    name = "Homerow.app";
-> +    url = "https://builds.homerow.app/v${finalAttrs.version}/Homerow.zip";
-> +    hash = "sha256-/Zp62UOvjnj+sN8VTpGC9EZ5cLsjOe/A5ZZkJAx/5Xc=";
-> +  };
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
+> @pokon548* Could you please check the animeko changes?
 
-These phases are already no-ops so there's not point setting them manually.  
+Thanks for your PR! Tested on my laptop, works fine for me.
 
-###### Not required for approval.  Accept or dismiss at your own discretion. (See also https://github.com/NixOS/nixpkgs/issues/387072)
+> The simplest fix is to just add missing dependencies. However, I'm wondering if we can filter `cef_server` out since it is already patched.
+
+Packaging `animeko` requires to dynamically build arbitrary binaries from upstream. Currently, I am using `autoPatchelfHook` to workaround that issue, but `autoPatchelfHook` does not provide a sort of `filter` mechanism to just filter out one output. For now, adding missing dependences may be a better choice for me.
