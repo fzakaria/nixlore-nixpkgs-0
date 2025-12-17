@@ -1,27 +1,17 @@
 From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ts_query_ls: 3.12.0 -> 3.15.1
-Date: Wed, 17 Dec 2025 18:34:36 +0000
-Message-ID: <466020.c3666650376@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 18:34:41 +0000
+Message-ID: <466020.r3589110297@nixpkgs.nixlore.dev>
 In-Reply-To: <466020@nixpkgs.nixlore.dev>
 References: <466020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466020#issuecomment-3666650376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466020#pullrequestreview-3589110297
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466020`
-Commit: `df84ce55e0c62ad0d3e7fcb7f870bac9c7a8fe08`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ts_query_ls
+Reviewed-by: uncenter <uncenter@users.noreply.github.com>
