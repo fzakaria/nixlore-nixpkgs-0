@@ -1,15 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/reaction: systemd harden, improve nixostest
-Date: Wed, 17 Dec 2025 15:12:30 +0000
-Message-ID: <471567.merged.1765984350@nixpkgs.nixlore.dev>
-In-Reply-To: <471567@nixpkgs.nixlore.dev>
-References: <471567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splix: modernize
+Date: Wed, 17 Dec 2025 15:13:30 +0000
+Message-ID: <471596.rc2627462705@nixpkgs.nixlore.dev>
+In-Reply-To: <471596.patch.fcd3b1087725@nixpkgs.nixlore.dev>
+References: <471596@nixpkgs.nixlore.dev> <471596.patch.fcd3b1087725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471567
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471596#discussion_r2627462705
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80a471f01111abe8ab19d1ee1a098de97cc2bd5a.
+> diff --git a/pkgs/by-name/sp/splix/package.nix b/pkgs/by-name/sp/splix/package.nix
+> @@ -2,41 +2,38 @@
+> [...]
+>      pname = "splix-color-profiles";
+> -    version = "unstable-2007-06-25";
+> +    version = "0-unstable-2007-06-25";
+>  
+> -    src = fetchurl {
+> -      url = "http://splix.ap2c.org/samsung_cms.tar.bz2";
+> -      sha256 = "1156flics5m9m7a4hdmcc2nphbdyary6dfmbcrmsp9xb7ivsypdl";
+> +    src = fetchzip {
+
+Why did you change `fetchurl` to `fetchzip`? The former is less likely to change the hash due to details in decompression implementation.
