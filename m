@@ -1,34 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-prisma: 1.5.1 -> 1.6.0
-Date: Wed, 17 Dec 2025 19:03:53 +0000
-Message-ID: <471759.patch.e4eaf902f124@nixpkgs.nixlore.dev>
-In-Reply-To: <471759@nixpkgs.nixlore.dev>
-References: <471759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.32.4 -> 1.32.5
+Date: Wed, 17 Dec 2025 19:04:30 +0000
+Message-ID: <471621.c3666758014@nixpkgs.nixlore.dev>
+In-Reply-To: <471621@nixpkgs.nixlore.dev>
+References: <471621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471759/commits/e4eaf902f124e0becd6e0b1b5072ce2098f25158
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471621#issuecomment-3666758014
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 2fa19af65f72..aca794444851 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -492,9 +492,9 @@
-   };
- 
-   prisma = {
--    version = "1.5.1";
-+    version = "1.6.0";
-     url = "github:victorhqc/tree-sitter-prisma";
--    hash = "sha256-WxR3URFjljD9IEoKRvo0eBbv16PGhrv9aTUWPw8XlJA=";
-+    hash = "sha256-VE9HUG0z6oPVlA8no011vwYI2HxufJEuXXnCGbCgI4Q=";
-   };
- 
-   proto = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471621`
+Commit: `c516b158a5868827475ddf012c8ba734a33da83a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obs-studio-plugins.advanced-scene-switcher
