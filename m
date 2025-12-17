@@ -1,25 +1,19 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: missing cursor-shape-v1 support
-Date: Wed, 17 Dec 2025 10:28:37 +0000
-Message-ID: <470695.c3664696141@nixpkgs.nixlore.dev>
-In-Reply-To: <470695@nixpkgs.nixlore.dev>
-References: <470695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun-efi: 1.15.1 -> 1.16.0
+Date: Wed, 17 Dec 2025 10:57:53 +0000
+Message-ID: <470866.c3664815944@nixpkgs.nixlore.dev>
+In-Reply-To: <470866@nixpkgs.nixlore.dev>
+References: <470866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470695#issuecomment-3664696141
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470866#issuecomment-3664815944
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like they added support for Mutter 49 after the version release:
-https://github.com/elementary/greeter/compare/8.1.1...main
+I do not have a fix. Frankly, I would expect you to figure it out since you posted this PR. :)
 
-Is it possible to apply the Mutter 49 patch and see if it still crashes?
-https://github.com/elementary/greeter/commit/3b82e4000b5f28f3bb4079291f8d441f3991e11a
+By the look of it, it's a bug in their build system: `init` is not being built but expected. There was a macos related fix upstream since the tag but it's not included here: https://github.com/containers/libkrun/commit/56ff76bfb53debf3c782cd6c1617a4e53fa9158b
 
-There is still the Mutter 49 issue that has not been updated yet for Gala:
-https://github.com/elementary/gala/issues/2556
-
-Some progress made on finishing support for Mutter 49 here:
-https://github.com/elementary/gala/pull/2702
+Regardless, it didn't fix the issue in my testing. And it also hardcodes clang path which is not acceptable for Nixpkgs. So there's some work to do.
