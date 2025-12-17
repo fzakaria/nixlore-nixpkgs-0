@@ -1,60 +1,66 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] tailscale: 1.90.9 -> 1.92.3
-Date: Wed, 17 Dec 2025 08:34:39 +0000
-Message-ID: <471587.patch.69de3b7469aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] seahorse: fix build with gpgme 2.0+
+Date: Wed, 17 Dec 2025 08:34:40 +0000
+Message-ID: <471587.patch.4be7ea5b2ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <471587@nixpkgs.nixlore.dev>
 References: <471587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/69de3b7469aa83c00d935501122abfadaba2c40a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471587/commits/4be7ea5b2ff3f61cf94575c66db04f9ed1862b63
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tailscale (1.92.3)
+- add patch from merged upstream MR:
+https://gitlab.gnome.org/GNOME/seahorse/-/merge_requests/248
+https://gitlab.gnome.org/GNOME/seahorse/-/commit/aa68522cc696fa491ccfdff735b77bcf113168d0
 
-  * Fix panic in client during automatic WireGuard configuration.
+Upstream issue:
+https://gitlab.gnome.org/GNOME/seahorse/-/issues/410
 
-tailscale (1.92.1)
-
-  * Feature: Support PROXY protocol in Tailscale Funnel and Serve to forward client source IP and port.
-  * Feature: Add support for static Peer Relay endpoints via 'tailscale set --relay-server-static-endpoints'.
-  * Feature: Add support for Workload Identity Federation authentication in 'tailscale up' via '--client-id' and '--id-token' flags.
-  * Feature: Allow configuring remote targets as destinations for Tailscale Services.
-  * Improvement: Enhance Peer Relay connection reliability by sending multiple forward bind packets per handshake.
-  * Improvement: Include more candidate IP:port pairs in Peer Relay endpoint advertisements.
-  * Improvement: Automatically record node peer information in network flow logs.
-  * Improvement: Stabilize JSON output format for 'tailscale lock log'.
-
-(cherry picked from commit 7e7d0c93f886c1b79f2f28b67764404841c83a9c)
+Fixes build failure:
+```
+../pgp/seahorse-gpgme.c: In function 'on_gpgme_event':
+../pgp/seahorse-gpgme.c:487:14: error: 'GPGME_EVENT_NEXT_TRUSTITEM'
+undeclared (first use in this function);
+did you mean 'GPGME_EVENT_NEXT_KEY'?
+  487 |         case GPGME_EVENT_NEXT_TRUSTITEM:
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |              GPGME_EVENT_NEXT_KEY
+...
+ninja: build stopped: subcommand failed.
+```
 ---
- pkgs/by-name/ta/tailscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/se/seahorse/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 9f55a5263c28..e76305461a08 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.90.9";
-+  version = "1.92.3";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gfpjP1i9077VR/sDclnz+QXJcCffuS0i33m75zo91kM=";
-+    hash = "sha256-6dE3kgYABAVtrAjGWnWZ3X4Aq7yJagxNEk6BSyIC3Yk=";
+diff --git a/pkgs/by-name/se/seahorse/package.nix b/pkgs/by-name/se/seahorse/package.nix
+index 4d39408085c7..2fc83e64a54a 100644
+--- a/pkgs/by-name/se/seahorse/package.nix
++++ b/pkgs/by-name/se/seahorse/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
++  fetchpatch,
+   vala,
+   meson,
+   ninja,
+@@ -37,6 +38,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-nBkX5KYff+u3h4Sc42znF/znBsNGiAuZHQVtVNrbysw=";
    };
  
--  vendorHash = "sha256-AUOjLomba75qfzb9Vxc0Sktyeces6hBSuOMgboWcDnE=";
-+  vendorHash = "sha256-jJSSXMyUqcJoZuqfSlBsKDQezyqS+jDkRglMMjG1K8g=";
- 
++  patches = [
++    # Fix build with gpgme 2.0+
++    # https://gitlab.gnome.org/GNOME/seahorse/-/merge_requests/248
++    (fetchpatch {
++      name = "seahorse-allow-build-with-gpgme-2_0.patch";
++      url = "https://gitlab.gnome.org/GNOME/seahorse/-/commit/aa68522cc696fa491ccfdff735b77bcf113168d0.patch";
++      hash = "sha256-xd5K8xUGuMk+41JROsq7QpZ5gD2jPAbv1kQdLI3z9lc=";
++    })
++  ];
++
    nativeBuildInputs = [
-     makeWrapper
+     meson
+     ninja
