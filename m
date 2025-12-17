@@ -1,58 +1,53 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.90.9 -> 1.92.3
-Date: Wed, 17 Dec 2025 01:13:59 +0000
-Message-ID: <471513.patch.7e7d0c93f886@nixpkgs.nixlore.dev>
-In-Reply-To: <471513@nixpkgs.nixlore.dev>
-References: <471513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.mypy-boto3-iot: 1.42.3 -> 1.42.11
+Date: Wed, 17 Dec 2025 01:18:42 +0000
+Message-ID: <471514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471513/commits/7e7d0c93f886c1b79f2f28b67764404841c83a9c
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471514
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tailscale (1.92.3)
+## Things done
 
-  * Fix panic in client during automatic WireGuard configuration.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-tailscale (1.92.1)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  * Feature: Support PROXY protocol in Tailscale Funnel and Serve to forward client source IP and port.
-  * Feature: Add support for static Peer Relay endpoints via 'tailscale set --relay-server-static-endpoints'.
-  * Feature: Add support for Workload Identity Federation authentication in 'tailscale up' via '--client-id' and '--id-token' flags.
-  * Feature: Allow configuring remote targets as destinations for Tailscale Services.
-  * Improvement: Enhance Peer Relay connection reliability by sending multiple forward bind packets per handshake.
-  * Improvement: Include more candidate IP:port pairs in Peer Relay endpoint advertisements.
-  * Improvement: Automatically record node peer information in network flow logs.
-  * Improvement: Stabilize JSON output format for 'tailscale lock log'.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ta/tailscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 9f55a5263c28..e76305461a08 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.90.9";
-+  version = "1.92.3";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gfpjP1i9077VR/sDclnz+QXJcCffuS0i33m75zo91kM=";
-+    hash = "sha256-6dE3kgYABAVtrAjGWnWZ3X4Aq7yJagxNEk6BSyIC3Yk=";
-   };
- 
--  vendorHash = "sha256-AUOjLomba75qfzb9Vxc0Sktyeces6hBSuOMgboWcDnE=";
-+  vendorHash = "sha256-jJSSXMyUqcJoZuqfSlBsKDQezyqS+jDkRglMMjG1K8g=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471514
+base-commit: ecfbac72895306f54ac6c597e82b98f6d1f55de0
