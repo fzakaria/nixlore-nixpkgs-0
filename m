@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk{8,11}: fix build with gcc15
-Date: Wed, 17 Dec 2025 15:21:29 +0000
-Message-ID: <471069.reopened.1765984889@nixpkgs.nixlore.dev>
-In-Reply-To: <471069@nixpkgs.nixlore.dev>
-References: <471069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
+Date: Wed, 17 Dec 2025 15:22:43 +0000
+Message-ID: <471327.rc2627497615@nixpkgs.nixlore.dev>
+In-Reply-To: <471327.patch.24bc3022da3f@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev> <471327.patch.24bc3022da3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471069
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2627497615
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/ro/roslyn-ls/deps.json b/pkgs/by-name/ro/roslyn-ls/deps.json
+> @@ -29,6 +29,24 @@
+>      "hash": "sha256-WnXjX2pGroKn+KukCgPeUUZAkz2S6CdMrCc9P2VcBDQ=",
+>      "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/messagepack.annotations/2.5.198/messagepack.annotations.2.5.198.nupkg"
+>    },
+> +  {
+> +    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+
+These runtime deps should be coming from nixpkgs I think.
