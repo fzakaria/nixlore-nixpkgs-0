@@ -1,15 +1,15 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glycin: make /usr optional
-Date: Wed, 17 Dec 2025 11:50:45 +0000
-Message-ID: <469403.c3664992349@nixpkgs.nixlore.dev>
-In-Reply-To: <469403@nixpkgs.nixlore.dev>
-References: <469403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: fix build with gcc15
+Date: Wed, 17 Dec 2025 15:35:40 +0000
+Message-ID: <469221.closed.1765985740@nixpkgs.nixlore.dev>
+In-Reply-To: <469221@nixpkgs.nixlore.dev>
+References: <469221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469403#issuecomment-3664992349
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a compatibility hack that we shouldn't have, much like we deliberately don't have a working /lib64/ld-linux-x86-64.so.2. I don't think any software should rely on the implicit existence of /usr/bin/env. For glycin in particular, this path is entirely useless anyway.
+Closed without merging.
