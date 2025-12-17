@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pypoolstation: 0.5.7 -> 0.5.8
-Date: Wed, 17 Dec 2025 13:43:50 +0000
-Message-ID: <471615.merged.1765979030@nixpkgs.nixlore.dev>
-In-Reply-To: <471615@nixpkgs.nixlore.dev>
-References: <471615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.streamlit-notify: init at 0.3.1
+Date: Wed, 17 Dec 2025 13:44:37 +0000
+Message-ID: <471607.merged.1765979077@nixpkgs.nixlore.dev>
+In-Reply-To: <471607@nixpkgs.nixlore.dev>
+References: <471607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471607
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 910bab489153267d2335be543745a00e88ef59d8.
+Merged into master as 7165ed020059b18222feb47c5e77bab587088a24.
