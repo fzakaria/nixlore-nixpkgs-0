@@ -1,39 +1,28 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: 4.1.5.26-32281 -> 4.1.6.11-33044 for darwin
-Date: Wed, 17 Dec 2025 12:56:29 +0000
-Message-ID: <471656.patch.5924854cb733@nixpkgs.nixlore.dev>
-In-Reply-To: <471656@nixpkgs.nixlore.dev>
-References: <471656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] slack: 4.47.59 -> 4.47.69 for linux, -> 4.47.72 for darwin
+Date: Wed, 17 Dec 2025 12:56:38 +0000
+Message-ID: <471637.c3665229297@nixpkgs.nixlore.dev>
+In-Reply-To: <471637@nixpkgs.nixlore.dev>
+References: <471637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471656/commits/5924854cb73302ab3aff5b75269df2ab38c84802
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471637#issuecomment-3665229297
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@teutat3s wants to merge this PR.
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index 4201668ee1bb..649b01b2470f 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.5.26-32281";
-+          version = "4.1.6.11-33044";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-hiq6L51w0ToQrmB0Lq3HrcMdwrPpVIy+ePMP899JRfg=";
-+            hash = "sha256-A9K5NvBaQev0PXPlwbGmS6nMhbDNI5S+NMhYHaLhcLo=";
-           };
-         };
-     in
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: teutat3s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: teutat3s is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
