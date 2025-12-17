@@ -1,12 +1,12 @@
 From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kotlin: 2.2.21 -> 2.3.0
-Date: Wed, 17 Dec 2025 02:14:21 +0000
-Message-ID: <471364.c3663328284@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 02:14:32 +0000
+Message-ID: <471364.c3663328696@nixpkgs.nixlore.dev>
 In-Reply-To: <471364@nixpkgs.nixlore.dev>
 References: <471364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471364#issuecomment-3663328284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471364#issuecomment-3663328696
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 471364`
 Commit: `6e849aa90951f4a1bf716c9993416e7eb7419b64`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
   :white_check_mark: 2 packages built:
 
