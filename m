@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: fix arrow-azurefs-test
-Date: Thu, 18 Dec 2025 16:07:31 +0000
-Message-ID: <472089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: fix arrow-azurefs-test
+Date: Thu, 18 Dec 2025 16:07:32 +0000
+Message-ID: <472089.patch.cecb1a945d46@nixpkgs.nixlore.dev>
+In-Reply-To: <472089@nixpkgs.nixlore.dev>
+References: <472089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472089/commits/cecb1a945d465490fec92d76a2ff5fcddaa014b1
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -40,51 +42,28 @@ The following tests FAILED:
 Errors while running CTest
 ```
 ---
+ pkgs/by-name/ar/arrow-cpp/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Probably related to addition of `enableAzure` in #469433
-
-Tested build of both default (`enableAzure = true`) and:
-```bash
-nix-build --expr 'with import ./. {}; arrow-cpp.override { enableAzure = false; }'
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472089
-base-commit: 3b37e90216a6143a89ed92b9853cc6dfa841f8c7
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index 330eb4d44c74..64ac4b96483d 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -18,6 +18,7 @@
+     ];
+   },
+   azure-sdk-for-cpp,
++  azurite,
+   boost,
+   brotli,
+   bzip2,
+@@ -284,7 +285,8 @@ stdenv.mkDerivation (finalAttrs: {
+     sqlite
+   ]
+   ++ lib.optionals enableS3 [ minio ]
+-  ++ lib.optionals enableFlight [ python3 ];
++  ++ lib.optionals enableFlight [ python3 ]
++  ++ lib.optionals enableAzure [ azurite ];
+ 
+   installCheckPhase =
+     let
