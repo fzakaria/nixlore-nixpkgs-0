@@ -1,15 +1,22 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.pyml: fix hash mismatch error
-Date: Thu, 18 Dec 2025 14:54:39 +0000
-Message-ID: <471233.c3670706203@nixpkgs.nixlore.dev>
-In-Reply-To: <471233@nixpkgs.nixlore.dev>
-References: <471233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
+Date: Thu, 18 Dec 2025 15:05:02 +0000
+Message-ID: <471327.rc2631457799@nixpkgs.nixlore.dev>
+In-Reply-To: <471327.rc2631198706@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev> <471327.rc2631198706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471233#issuecomment-3670706203
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2631457799
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gist.github.com/DieracDelta/d563db742179a41ee6ab27a0a30c286c here's a diff between the two sources (the original being pulled from cache.nixos.org). So I guess they changed the tag? Seems like they mixed releases somewhat...
+> diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
+> @@ -151,7 +133,6 @@ buildDotnetModule (finalAttrs: rec {
+>        in
+>        {
+>          # Make sure we can run with any supported SDK version, as well as without
+> -        with-net9-sdk = with-sdk dotnetCorePackages.sdk_9_0;
+
+ok thanks, this is a good lead, I'll look into it
