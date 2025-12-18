@@ -1,27 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse-zip: init at 0.7.2
-Date: Thu, 18 Dec 2025 15:13:25 +0000
-Message-ID: <471827.rc2631491695@nixpkgs.nixlore.dev>
-In-Reply-To: <471827.rc2629909161@nixpkgs.nixlore.dev>
-References: <471827@nixpkgs.nixlore.dev> <471827.rc2629909161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.frama-c-lreplay: init at 0.1.1
+Date: Thu, 18 Dec 2025 15:24:59 +0000
+Message-ID: <471626.rc2631534489@nixpkgs.nixlore.dev>
+In-Reply-To: <471626@nixpkgs.nixlore.dev>
+References: <471626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471827#discussion_r2631491695
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471626#discussion_r2631534489
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fuse-zip/package.nix b/pkgs/by-name/fu/fuse-zip/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/ocaml-modules/frama-c-lreplay/default.nix b/pkgs/development/ocaml-modules/frama-c-lreplay/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    "prefix=$(out)"
+> +  nativeBuildInputs = [
+> +    menhir
 > +  ];
 > +
-> +  buildFlags = [
-> +    "release"
+> +  propagatedBuildInputs = [
+> +    dune-site
+> +    frama-c
 > +  ];
-> +
-> +  # Missing TCL libraries in Nixpkgs and I don't understand how to get them working
 
-It is both: there are libraries in Nixpkgs that are not configured in the way that fuse-zip is expecting, and also there are missing libraries
+Should these libraries really be propagated?
