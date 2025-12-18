@@ -1,57 +1,24 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/systemd-boot: only run tests on x86_64-linux
-Date: Thu, 18 Dec 2025 21:27:24 +0000
-Message-ID: <472183.patch.19c82da75a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <472183@nixpkgs.nixlore.dev>
-References: <472183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] workflows/lint: fully skip the `commits` job in Merge Queues
+Date: Thu, 18 Dec 2025 21:27:35 +0000
+Message-ID: <472184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472183/commits/19c82da75a3c89664e4e53f7c4016e5aefa2f4c7
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're all broken on aarch64-linux and makes it impossible
-for me to test systemd bumps by building the passthru tests
+Bot-based backport to `release-25.05`, triggered by a label in #472018.
 
-Disable them on the platforms in question. We can fix them
-later.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/tests/systemd-boot.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index fe0bde317646..53f8db7a808c 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -158,7 +158,8 @@ in
-     }
-   );
- 
--  basicXbootldr = runTest (
-+  # TODO: Fix on aarch64-linux
-+  basicXbootldr = runTestOn [ "x86_64-linux" ] (
-     { lib, ... }:
-     {
-       name = "systemd-boot-xbootldr";
-@@ -282,7 +283,8 @@ in
-     }
-   );
- 
--  update = runTest (
-+  # TODO: Fix on aarch64-linux
-+  update = runTestOn [ "x86_64-linux" ] (
-     { lib, ... }:
-     {
-       name = "systemd-boot-update";
-@@ -457,7 +459,8 @@ in
-     }
-   );
- 
--  entryFilenameXbootldr = runTest (
-+  # TODO: Fix on aarch64-linux
-+  entryFilenameXbootldr = runTestOn [ "x86_64-linux" ] (
-     { lib, ... }:
-     {
-       name = "systemd-boot-entry-filename-xbootldr";
+GitHub: https://github.com/NixOS/nixpkgs/pull/472184
+base-commit: b9d93dce2ade012044591a1fd31f742bcfd5b044
