@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.12.43 -> 1.12.47
+Subject: Re: Surrealdb: surrealdb is vulnerable to unauthorized data exposure via live query subscriptions
 Date: Thu, 18 Dec 2025 10:13:58 +0000
-Message-ID: <471932.c3669518491@nixpkgs.nixlore.dev>
-In-Reply-To: <471932@nixpkgs.nixlore.dev>
-References: <471932@nixpkgs.nixlore.dev>
+Message-ID: <471955.c3669518523@nixpkgs.nixlore.dev>
+In-Reply-To: <471955@nixpkgs.nixlore.dev>
+References: <471955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471932#issuecomment-3669518491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471955#issuecomment-3669518523
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xiaoxiangmoe wants to merge this PR.
+This was fixed on unstable and 25.11 with #442247.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@sikmir @happysalada @siriobalmelli Can we backport the upgrades from 2.3.2 up to at least 2.3.8 on 25.05?
