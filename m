@@ -1,81 +1,27 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluffychat-web: remove reference to rust sysroot
-Date: Thu, 18 Dec 2025 14:02:11 +0000
-Message-ID: <472031.patch.69965e6680a6@nixpkgs.nixlore.dev>
-In-Reply-To: <472031@nixpkgs.nixlore.dev>
-References: <472031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-sweep: init at 0.8.0
+Date: Thu, 18 Dec 2025 14:02:13 +0000
+Message-ID: <472014.rc2631222244@nixpkgs.nixlore.dev>
+In-Reply-To: <472014.patch.6b906cc026c0@nixpkgs.nixlore.dev>
+References: <472014@nixpkgs.nixlore.dev> <472014.patch.6b906cc026c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472031/commits/69965e6680a61f45b7fb0319722bc591a7a00621
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472014#discussion_r2631222244
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before: /nix/store/wapf19anb56v5g0nmrl5mim0ljv6cq8n-fluffychat-web-2.3.1           1.6 GiB
-After:  /nix/store/wy98llxy71avdb7aars1778z0fjpyg7n-fluffychat-web-2.3.1          42.9 MiB
----
- pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-sweep/package.nix b/pkgs/by-name/ni/nix-sweep/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    $out/bin/nix-sweep man ./manpages
+> +    installManPage ./manpages/*
+> +
+> +    echo "Generating shell completions"
+> +    mkdir ./completions
+> +    $out/bin/nix-sweep completions ./completions
+> +    installShellCompletion completions/nix-sweep.{bash,fish,zsh}
+> +  '';
 
-diff --git a/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix b/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix
-index b063497368e7..9110a7ba26c3 100644
---- a/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix
-+++ b/pkgs/by-name/fl/fluffychat/vodozemac-wasm.nix
-@@ -15,24 +15,24 @@
-   binaryen,
-   writableTmpDirAsHomeHook,
-   runCommand,
-+  removeReferencesTo,
- }:
- 
- let
-   pubSources = fluffychat-web.pubspecLock.dependencySources;
- 
-   # wasm-pack doesn't take 'RUST_SRC_PATH' into consideration
--  rustcWithLibSrc = buildPackages.rustc.override {
--    sysroot = symlinkJoin {
--      name = "rustc_unwrapped_with_libsrc";
--      paths = [
--        buildPackages.rustc.unwrapped
--      ];
--      postBuild = ''
--        mkdir -p $out/lib/rustlib/src/rust
--        ln -s ${rustPlatform.rustLibSrc} $out/lib/rustlib/src/rust/library
--      '';
--    };
-+  sysroot = symlinkJoin {
-+    name = "rustc_unwrapped_with_libsrc";
-+    paths = [
-+      buildPackages.rustc.unwrapped
-+    ];
-+    postBuild = ''
-+      mkdir -p $out/lib/rustlib/src/rust
-+      ln -s ${rustPlatform.rustLibSrc} $out/lib/rustlib/src/rust/library
-+    '';
-   };
-+  rustcWithLibSrc = buildPackages.rustc.override { inherit sysroot; };
- in
- 
- # https://github.com/krille-chan/fluffychat/blob/main/scripts/prepare-web.sh
-@@ -80,6 +80,7 @@ stdenv.mkDerivation {
-     wasm-bindgen-cli_0_2_100
-     binaryen
-     writableTmpDirAsHomeHook
-+    removeReferencesTo
-   ];
- 
-   buildPhase = ''
-@@ -103,6 +104,12 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  # fix rustc leaking into closure
-+  # fluffychat-web should not reference build-time dependencies
-+  preFixup = ''
-+    find $out -name "*.wasm" -exec remove-references-to -t ${sysroot} {} +
-+  '';
-+
-   env = {
-     # Build a pub cache from fluffychat, as dart-vodozemac should be a subset
-     # This is required because dart-vodozemac, as a pub, doesn't have a pubspec.lock
+I don't know how to feel about the `echo`s, I personally woud keep them out, but I think in the end it doesn't really matter, so it's up to you :)
