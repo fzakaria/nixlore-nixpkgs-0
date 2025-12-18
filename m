@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shelvacu" <git@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] copyparty: 1.19.20 -> 1.19.21 and stop nixpkgs-update
-Date: Thu, 18 Dec 2025 01:33:47 +0000
-Message-ID: <471855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] copyparty: 1.19.20 -> 1.19.21
+Date: Thu, 18 Dec 2025 01:33:48 +0000
+Message-ID: <471855.patch.baa37eb2f1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <471855@nixpkgs.nixlore.dev>
+References: <471855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471855/commits/baa37eb2f1b93dc45021eee4c95024d8de8ff147
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467658.
+release notes: https://github.com/9001/copyparty/releases/tag/v1.19.21
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c293e7a1daef55236790336faaef11b05b03243c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471855
-base-commit: f28f4b4d2d3e83479b82be478ebf31601d54fe4d
+ pkgs/by-name/co/copyparty/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/copyparty/package.nix b/pkgs/by-name/co/copyparty/package.nix
+index 558b476480be..e33b778e5c1d 100644
+--- a/pkgs/by-name/co/copyparty/package.nix
++++ b/pkgs/by-name/co/copyparty/package.nix
+@@ -71,11 +71,11 @@ in
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "copyparty${nameSuffix}";
+-  version = "1.19.20";
++  version = "1.19.21";
+ 
+   src = fetchurl {
+     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
+-    hash = "sha256-BQzMNFVOWSEKynpn2HoYbmmz9NvgE9XuLxGiLCWagqY=";
++    hash = "sha256-RHI6gj8hjlKq7GB1aVlzp1uGY8kgLID9c/SOUsYazUI=";
+   };
+ 
+   pyproject = true;
