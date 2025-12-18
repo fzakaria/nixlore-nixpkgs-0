@@ -1,12 +1,12 @@
 From: =?utf-8?q?Rolf_Schr=C3=B6der?= <rolf.schroeder@limbus-medtec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] corretto17: 17.0.14.7.1 -> 17.0.17.10.1
-Date: Thu, 18 Dec 2025 14:21:41 +0000
-Message-ID: <472040.patch.56d77efe0f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] corretto11: 11.0.26.4.1 -> 11.0.29.7.1
+Date: Thu, 18 Dec 2025 14:21:42 +0000
+Message-ID: <472040.patch.429c09726232@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/56d77efe0f1b24894673b856d74015976308c9e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/429c09726232599817950c8b24e4d9a49d740cf2
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Gradle7 is phased out in nixpkgs but corretto <= 21 does not support
 Gradle8. See https://github.com/corretto/corretto-21/issues/114#issuecomment-3198171683.
-Hence, ./corretto17-gradle8.patch is added. This patch is loosely based
+Hence, ./corretto11-gradle8.patch is added. This patch is loosely based
 on https://github.com/corretto/corretto-jdk/pull/135.
 ---
- pkgs/development/compilers/corretto/17.nix    |  18 +-
- .../corretto/corretto17-gradle8.patch         | 290 ++++++++++++++++++
- 2 files changed, 300 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/compilers/corretto/corretto17-gradle8.patch
+ pkgs/development/compilers/corretto/11.nix    |  15 +-
+ .../corretto/corretto11-gradle8.patch         | 337 ++++++++++++++++++
+ 2 files changed, 347 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/compilers/corretto/corretto11-gradle8.patch
 
-diff --git a/pkgs/development/compilers/corretto/17.nix b/pkgs/development/compilers/corretto/17.nix
-index de39f073df97..36b26337bbab 100644
---- a/pkgs/development/compilers/corretto/17.nix
-+++ b/pkgs/development/compilers/corretto/17.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/development/compilers/corretto/11.nix b/pkgs/development/compilers/corretto/11.nix
+index 5fbfee0bbf5c..295d5c6a3037 100644
+--- a/pkgs/development/compilers/corretto/11.nix
++++ b/pkgs/development/compilers/corretto/11.nix
+@@ -1,6 +1,6 @@
  {
    fetchFromGitHub,
-   fetchurl,
 -  gradle_7,
 +  gradle_8,
-   jdk17,
+   jdk11,
    lib,
    stdenv,
-@@ -20,13 +20,13 @@ let
+@@ -19,20 +19,25 @@ let
        testers
        ;
-     jdk = jdk17;
+     jdk = jdk11;
 -    gradle = gradle_7;
--    version = "17.0.14.7.1";
 +    gradle = gradle_8;
-+    version = "17.0.17.10.1";
+     extraConfig = [
+       # jdk11 is built with --disable-warnings-as-errors (see openjdk/11.nix)
+       # because of several compile errors. We need to include this parameter for
+       # Corretto, too.
+       "--disable-warnings-as-errors"
+     ];
+-    version = "11.0.26.4.1";
++    version = "11.0.29.7.1";
      src = fetchFromGitHub {
        owner = "corretto";
-       repo = "corretto-17";
+       repo = "corretto-11";
        rev = version;
--      hash = "sha256-ohQrguEJ8QvTaNjyQxKFujGhXNxCQTGkLILurzD7cy0=";
-+      hash = "sha256-Z8+g5jXjcWNTYU9Xvze7scu348okMauGMhSZwX1sS9w=";
+-      hash = "sha256-buJlSvmyOVeMwaP9oDcHhG+Sabr1exf0nRUt4O7MaIY=";
++      hash = "sha256-/VlV8tAo1deOZ5Trc4VlLNtpjWx352qUGZmfVbj7HuU=";
      };
    };
  in
-@@ -35,9 +35,11 @@ corretto.overrideAttrs (
-     # Corretto17 has incorporated this patch already so it fails to apply.
-     # We thus skip it here.
-     # See https://github.com/corretto/corretto-17/pull/158
--    patches = lib.remove (fetchurl {
--      url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
--      sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
--    }) (prev.patches or [ ]);
-+    patches =
-+      lib.remove (fetchurl {
-+        url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
-+        sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
-+      }) (prev.patches or [ ])
-+      ++ [ ./corretto17-gradle8.patch ];
-   }
- )
-diff --git a/pkgs/development/compilers/corretto/corretto17-gradle8.patch b/pkgs/development/compilers/corretto/corretto17-gradle8.patch
+-corretto
++corretto.overrideAttrs (oldAttrs: {
++  patches = (oldAttrs.patches or [ ]) ++ [
++    ./corretto11-gradle8.patch
++  ];
++
++})
+diff --git a/pkgs/development/compilers/corretto/corretto11-gradle8.patch b/pkgs/development/compilers/corretto/corretto11-gradle8.patch
 new file mode 100644
-index 000000000000..fbce320b53a1
+index 000000000000..2a5ead90a045
 --- /dev/null
-+++ b/pkgs/development/compilers/corretto/corretto17-gradle8.patch
-@@ -0,0 +1,290 @@
++++ b/pkgs/development/compilers/corretto/corretto11-gradle8.patch
+@@ -0,0 +1,337 @@
 +diff --git a/build.gradle b/build.gradle
-+index f678379aa..62df526d4 100644
++index a589bb568..6e0164562 100644
 +--- a/build.gradle
 ++++ b/build.gradle
-+@@ -231,7 +231,7 @@ project(':prebuild') {
++@@ -240,7 +240,7 @@ project(':prebuild') {
 +     def generateToolMain = "build.tools.generatecacerts.GenerateCacerts"
 + 
 +     task copyToolSrc(type: Copy) {
@@ -87,7 +83,7 @@ index 000000000000..fbce320b53a1
 +         from fileTree("$rootDir/make/jdk/src/classes") {
 +             include 'build/tools/generatecacerts/*'
 +         }
-+@@ -241,7 +241,7 @@ project(':prebuild') {
++@@ -250,7 +250,7 @@ project(':prebuild') {
 +     task buildTool(type: JavaCompile) {
 +         dependsOn copyToolSrc
 +         source = fileTree(dir: preBuildSrc, include: '**/*.java')
@@ -96,7 +92,16 @@ index 000000000000..fbce320b53a1
 +         classpath = files(classPath)
 +     }
 + 
-+@@ -282,9 +282,9 @@ project(':openjdksrc') {
++@@ -260,7 +260,7 @@ project(':prebuild') {
++ 
++         description = 'Generate Cacerts from JDK source'
++         classpath = files(classPath)
++-        main = generateToolMain
+++        mainClass = generateToolMain
++         args = [jdkCaDir, project.caCerts]
++     }
++ 
++@@ -291,9 +291,9 @@ project(':openjdksrc') {
 +      * Compresses a snapshot of the source code used to perform the build.
 +      */
 +     task sourceDistributionTarball(type: Tar) {
@@ -110,7 +115,7 @@ index 000000000000..fbce320b53a1
 +             include 'LICENSE',
 +                     'ADDITIONAL_LICENSE_INFO',
 +diff --git a/installers/linux/al2/spec/build.gradle b/installers/linux/al2/spec/build.gradle
-+index a5a1b9a7c..201283213 100644
++index 598d658de..b99e94d83 100644
 +--- a/installers/linux/al2/spec/build.gradle
 ++++ b/installers/linux/al2/spec/build.gradle
 +@@ -62,8 +62,8 @@ task inflateRpmSpec {
@@ -124,11 +129,22 @@ index 000000000000..fbce320b53a1
 +     from("$buildDir") {
 +         include "java-${project.version.major}-amazon-corretto.spec"
 +         into 'rpm'
++@@ -121,8 +121,8 @@ task inflateRpmSpecModular {
++ 
++ task copySourceTarModular(type: Tar) {
++     dependsOn project.configurations.compile, inflateRpmSpecModular
++-    compression Compression.GZIP
++-    archiveName project.configurations.compile.singleFile.name
+++    compression = Compression.GZIP
+++    archiveFileName = project.configurations.compile.singleFile.name
++     from("$buildDir") {
++         include "java-${project.version.major}-amazon-corretto-modular.spec"
++         into 'rpm'
 +diff --git a/installers/linux/alpine/tar/build.gradle b/installers/linux/alpine/tar/build.gradle
-+index d0f95bd42..60bc9d40a 100644
++index 4867205e5..0c850d15f 100644
 +--- a/installers/linux/alpine/tar/build.gradle
 ++++ b/installers/linux/alpine/tar/build.gradle
-+@@ -132,9 +132,9 @@ task bundleThirdPartyBinaries {
++@@ -143,9 +143,9 @@ task createTestImage(type: Exec) {
 + 
 + task packageTestImage(type: Tar) {
 +     dependsOn createTestImage
@@ -141,7 +157,7 @@ index 000000000000..fbce320b53a1
 +     from(testResultingImage) {
 +         include '**'
 +     }
-+@@ -143,9 +143,9 @@ task packageTestImage(type: Tar) {
++@@ -155,9 +155,9 @@ task packageTestImage(type: Tar) {
 + 
 + task packageDebugSymbols(type: Tar) {
 +     dependsOn packageTestImage
@@ -154,15 +170,15 @@ index 000000000000..fbce320b53a1
 +     from(jdkResultingImage) {
 +         include 'bin/*.diz'
 +         include 'lib/*.diz'
-+@@ -155,12 +155,12 @@ task packageDebugSymbols(type: Tar) {
++@@ -167,12 +167,12 @@ task packageDebugSymbols(type: Tar) {
 + }
 + 
 + task packageBuildResults(type: Tar) {
 +-    description 'Compresses the JDK image and puts the results in build/distributions.'
 ++    description = 'Compresses the JDK image and puts the results in build/distributions.'
 +     dependsOn packageDebugSymbols
-+     dependsOn executeBuild
 +     dependsOn bundleThirdPartyBinaries
++     dependsOn importAmazonCacerts
 +-    archiveName "amazon-corretto-${project.version.full}-alpine-linux-${arch_alias}.tar.gz"
 +-    compression Compression.GZIP
 ++    archiveFileName = "amazon-corretto-${project.version.full}-alpine-linux-${arch_alias}.tar.gz"
@@ -170,8 +186,17 @@ index 000000000000..fbce320b53a1
 +     from(buildRoot) {
 +         include 'ADDITIONAL_LICENSE_INFO'
 +         include 'ASSEMBLY_EXCEPTION'
++@@ -196,7 +196,7 @@ task packageBuildResults(type: Tar) {
++     // See https://github.com/corretto/corretto-11/issues/129
++     from(jdkResultingImage) {
++         include 'legal/**'
++-        fileMode 0444
+++        fileMode = 0444
++     }
++     into "amazon-corretto-${project.version.full}-alpine-linux-${arch_alias}"
++ }
 +diff --git a/installers/linux/universal/deb/build.gradle b/installers/linux/universal/deb/build.gradle
-+index 118ad0b74..54f7e0c50 100644
++index 565cd7c2b..f2cc09982 100644
 +--- a/installers/linux/universal/deb/build.gradle
 ++++ b/installers/linux/universal/deb/build.gradle
 +@@ -20,7 +20,7 @@
@@ -183,7 +208,7 @@ index 000000000000..fbce320b53a1
 + }
 + 
 + dependencies {
-+@@ -54,22 +54,22 @@ def jinfoName = ".${jdkInstallationDirName}.jinfo"
++@@ -57,22 +57,22 @@ def jinfoName = ".${jdkInstallationDirName}.jinfo"
 + ospackage {
 +     // Valid version must start with a digit and only contain [A-Za-z0-9.+:~-]
 +     // See http://manpages.ubuntu.com/manpages/artful/en/man5/deb-version.5.html
@@ -222,7 +247,7 @@ index 000000000000..fbce320b53a1
 + }
 + 
 + /**
-+@@ -124,13 +124,13 @@ task inflateJinfoTemplate(type: Copy) {
++@@ -129,13 +129,13 @@ task inflateJinfoTemplate(type: Copy) {
 +  * distributions folder.
 +  */
 + task generateJdkDeb(type: Deb) {
@@ -241,7 +266,7 @@ index 000000000000..fbce320b53a1
 +     postInstall file("$buildRoot/scripts/postin_jdk.sh")
 +     preUninstall file("$buildRoot/scripts/preun_jdk.sh")
 +diff --git a/installers/linux/universal/rpm/build.gradle b/installers/linux/universal/rpm/build.gradle
-+index 2883b16ac..ed914b679 100644
++index c309c8ddb..346bcc21e 100644
 +--- a/installers/linux/universal/rpm/build.gradle
 ++++ b/installers/linux/universal/rpm/build.gradle
 +@@ -20,7 +20,7 @@
@@ -253,7 +278,7 @@ index 000000000000..fbce320b53a1
 + }
 + 
 + dependencies {
-+@@ -48,20 +48,20 @@ def jdkBinaryDir = "${buildRoot}/${project.correttoJdkArchiveName}"
++@@ -51,20 +51,20 @@ def jdkBinaryDir = "${buildRoot}/${project.correttoJdkArchiveName}"
 + def jdkPackageName = "java-${project.version.major}-amazon-corretto-devel"
 + 
 + ospackage {
@@ -288,7 +313,7 @@ index 000000000000..fbce320b53a1
 + }
 + 
 + /**
-+@@ -97,14 +97,14 @@ task inflateRpmScriptTemplate(type: Copy) {
++@@ -101,14 +101,14 @@ task inflateRpmScriptTemplate(type: Copy) {
 +  * distributions folder.
 +  */
 + task generateJdkRpm(type: Rpm) {
@@ -310,10 +335,28 @@ index 000000000000..fbce320b53a1
 +     prefix(jdkHome)
 +     postInstall file("$buildRoot/scripts/postin_java.sh")
 +diff --git a/installers/linux/universal/tar/build.gradle b/installers/linux/universal/tar/build.gradle
-+index 17491d830..9ec3280e6 100644
++index 72236d92c..e825a7594 100644
 +--- a/installers/linux/universal/tar/build.gradle
 ++++ b/installers/linux/universal/tar/build.gradle
-+@@ -122,9 +122,9 @@ task bundleThirdPartyBinaries {
++@@ -85,7 +85,7 @@ task copySource(type: Exec) {
++             "${project.rootDir}/", buildRoot
++ }
++ 
++-/** 
+++/**
++  * Scan the patches folder for any .patch that needs
++  * to be applied before start building.
++  */
++@@ -106,7 +106,7 @@ task configureBuild(type: Exec) {
++     workingDir "$buildRoot"
++ 
++     def isArmv7 = project.hasProperty("armv7") ? Boolean.valueOf("${project.getProperty('armv7')}") : false
++-    def zlibFlag = isArmv7 ? "--with-zlib=bundled" : "--with-zlib=system" 
+++    def zlibFlag = isArmv7 ? "--with-zlib=bundled" : "--with-zlib=system"
++ 
++     // Platform specific flags
++     def command = ['bash', 'configure',
++@@ -156,9 +156,9 @@ task createTestImage(type: Exec) {
 + 
 + task packageTestImage(type: Tar) {
 +     dependsOn createTestImage
@@ -326,7 +369,7 @@ index 000000000000..fbce320b53a1
 +     from(testResultingImage) {
 +         include '**'
 +     }
-+@@ -132,10 +132,10 @@ task packageTestImage(type: Tar) {
++@@ -166,10 +166,10 @@ task packageTestImage(type: Tar) {
 + }
 + 
 + task packageDebugSymbols(type: Tar) {
@@ -340,7 +383,7 @@ index 000000000000..fbce320b53a1
 +     from(jdkResultingImage) {
 +         include 'bin/*.diz'
 +         include 'lib/*.diz'
-+@@ -145,11 +145,11 @@ task packageDebugSymbols(type: Tar) {
++@@ -179,11 +179,11 @@ task packageDebugSymbols(type: Tar) {
 + }
 + 
 + task packageBuildResults(type: Tar) {
@@ -355,7 +398,7 @@ index 000000000000..fbce320b53a1
 +     from(buildRoot) {
 +         include 'ADDITIONAL_LICENSE_INFO'
 +         include 'ASSEMBLY_EXCEPTION'
-+@@ -175,7 +175,7 @@ task packageBuildResults(type: Tar) {
++@@ -209,7 +209,7 @@ task packageBuildResults(type: Tar) {
 +     // See https://github.com/corretto/corretto-11/issues/129
 +     from("${jdkResultingImage}/legal") {
 +         include '**'
