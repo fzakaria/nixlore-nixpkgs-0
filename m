@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] aspell: stop using `or` identifier unquoted
-Date: Thu, 18 Dec 2025 21:19:48 +0000
-Message-ID: <471819.merged.1766092788@nixpkgs.nixlore.dev>
-In-Reply-To: <471819@nixpkgs.nixlore.dev>
-References: <471819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-hcl: 1.1.0 -> 1.2.0
+Date: Thu, 18 Dec 2025 21:19:51 +0000
+Message-ID: <471772.rc2632673170@nixpkgs.nixlore.dev>
+In-Reply-To: <471772.rc2631178899@nixpkgs.nixlore.dev>
+References: <471772@nixpkgs.nixlore.dev> <471772.rc2631178899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471819
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471772#discussion_r2632673170
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b9d93dce2ade012044591a1fd31f742bcfd5b044.
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+> @@ -259,9 +259,9 @@
+>    };
+>  
+>    hcl = {
+> -    version = "1.1.0";
+> +    version = "1.2.0";
+>      url = "github:MichaHoffmann/tree-sitter-hcl";
+
+Yep.
