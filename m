@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] gimp: 3.0.4 -> 3.0.6
-Date: Thu, 18 Dec 2025 09:01:50 +0000
-Message-ID: <468706.merged.1766048510@nixpkgs.nixlore.dev>
-In-Reply-To: <468706@nixpkgs.nixlore.dev>
-References: <468706@nixpkgs.nixlore.dev>
+Subject: Re: roundcube: extra plugins aren't integrated properly
+Date: Thu, 18 Dec 2025 09:14:18 +0000
+Message-ID: <468713.c3669255080@nixpkgs.nixlore.dev>
+In-Reply-To: <468713@nixpkgs.nixlore.dev>
+References: <468713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468706
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468713#issuecomment-3669255080
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 0cada98db5f2c1699a8270b9d55d532caea43c29.
+Can you share your entire nginx config, please? I suspect that somewhere you're accidentally referencing `pkgs.roundcube` instead (in fact, I have roundcube running with two plugins and not have this problem).
