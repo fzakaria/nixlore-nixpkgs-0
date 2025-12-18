@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.4 -> 1.3.5
-Date: Thu, 18 Dec 2025 16:05:59 +0000
-Message-ID: <471778.merged.1766073959@nixpkgs.nixlore.dev>
-In-Reply-To: <471778@nixpkgs.nixlore.dev>
-References: <471778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbom2dot: Remove meta.mainProgram override; sbom4files: Set meta.mainProgram in python3Packages.sbom4files instead
+Date: Thu, 18 Dec 2025 16:10:49 +0000
+Message-ID: <471631.rc2631697412@nixpkgs.nixlore.dev>
+In-Reply-To: <471631.rc2631665697@nixpkgs.nixlore.dev>
+References: <471631@nixpkgs.nixlore.dev> <471631.rc2631665697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471778
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471631#discussion_r2631697412
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41c369e45f576f75373eed73c1212f367c5b8c8.
+> diff --git a/pkgs/by-name/sb/sbom2dot/package.nix b/pkgs/by-name/sb/sbom2dot/package.nix
+
+mainProgram already set in python3Packages.sbom2dot in https://github.com/NixOS/nixpkgs/blob/d41c369e45f576f75373eed73c1212f367c5b8c8/pkgs/development/python-modules/sbom2dot/default.nix#L38
