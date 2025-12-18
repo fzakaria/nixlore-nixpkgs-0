@@ -1,8 +1,8 @@
 From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.7.3851.61 -> 7.7.3851.66
-Date: Thu, 18 Dec 2025 11:13:26 +0000
-Message-ID: <471941.closed.1766056406@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 11:13:29 +0000
+Message-ID: <471941.reopened.1766056409@nixpkgs.nixlore.dev>
 In-Reply-To: <471941@nixpkgs.nixlore.dev>
 References: <471941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
