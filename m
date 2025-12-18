@@ -1,27 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vector: Tweak journald/clickhouse test
-Date: Thu, 18 Dec 2025 17:51:06 +0000
-Message-ID: <472055.c3671430064@nixpkgs.nixlore.dev>
-In-Reply-To: <472055@nixpkgs.nixlore.dev>
-References: <472055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapGAppsNoGuiHook: fix cross usage for networkd-dispatcher
+Date: Thu, 18 Dec 2025 17:58:05 +0000
+Message-ID: <472023.rc2632037462@nixpkgs.nixlore.dev>
+In-Reply-To: <472023.patch.9079166f1294@nixpkgs.nixlore.dev>
+References: <472023@nixpkgs.nixlore.dev> <472023.patch.9079166f1294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472055#issuecomment-3671430064
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472023#discussion_r2632037462
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/networkd-dispatcher/package.nix b/pkgs/by-name/ne/networkd-dispatcher/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 472055 --package nixosTests.vector.journald-clickhouse`
-Commit: `b330f72bafdc5734c336ca456ecf9bca1155a98e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.vector.journald-clickhouse
+unrelated?
