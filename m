@@ -1,36 +1,28 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Surrealdb: surrealdb is vulnerable to unauthorized data exposure via live query subscriptions
-Date: Thu, 18 Dec 2025 10:12:28 +0000
-Message-ID: <471955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.12.43 -> 1.12.47
+Date: Thu, 18 Dec 2025 10:13:58 +0000
+Message-ID: <471932.c3669518491@nixpkgs.nixlore.dev>
+In-Reply-To: <471932@nixpkgs.nixlore.dev>
+References: <471932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471955
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471932#issuecomment-3669518491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-11060](https://nvd.nist.gov/vuln/detail/CVE-2025-11060)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0022)
-- affected package maintainers: cc @sikmir, @happysalada, @siriobalmelli
+@xiaoxiangmoe wants to merge this PR.
 
-## Description
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
 
-A flaw was found in the live query subscription mechanism of the database engine. This vulnerability allows record or guest users to observe unauthorized records within the same table, bypassing access controls, via crafted LIVE SELECT subscriptions when other users alter or delete records.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N
-- CVSS version: 3.1
-- Attack vector (AV): NETWORK
-- Attack complexity (AC): LOW
-- Privileges required (PR): LOW
-- User interaction (UI): REQUIRED
-- Scope (S): UNCHANGED
-- Confidentiality impact (C): HIGH
-- Integrity impact (I): NONE
-- Availability impact (A): NONE
-
-Affected packages
-- `surrealdb` (2.3.2@nixos-25.05, 2.3.8@nixos-unstable)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/471955
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
