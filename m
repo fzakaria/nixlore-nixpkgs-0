@@ -1,101 +1,125 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.moocore: init at 0.1.10
-Date: Thu, 18 Dec 2025 21:16:24 +0000
-Message-ID: <472178.patch.e0931bb74bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pymoo: 0.6.1.5 -> 0.6.1.6
+Date: Thu, 18 Dec 2025 21:16:25 +0000
+Message-ID: <472178.patch.4f8cf6044743@nixpkgs.nixlore.dev>
 In-Reply-To: <472178@nixpkgs.nixlore.dev>
 References: <472178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472178/commits/e0931bb74bba27973f6c1a9ad4abbf539b81ea89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472178/commits/4f8cf6044743a8b41737df3d510c27c761e73783
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/anyoptimization/pymoo/compare/0.6.1.5...0.6.1.6
 ---
- .../python-modules/moocore/default.nix        | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/moocore/default.nix
+ .../python-modules/pymoo/default.nix          | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moocore/default.nix b/pkgs/development/python-modules/moocore/default.nix
-new file mode 100644
-index 000000000000..e349a345a300
---- /dev/null
-+++ b/pkgs/development/python-modules/moocore/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  cffi,
-+  setuptools,
-+
-+  # dependencies
-+  numpy,
-+  platformdirs,
-+
-+  # tests
+diff --git a/pkgs/development/python-modules/pymoo/default.nix b/pkgs/development/python-modules/pymoo/default.nix
+index 2af107eb9b5e..3fd2265c636c 100644
+--- a/pkgs/development/python-modules/pymoo/default.nix
++++ b/pkgs/development/python-modules/pymoo/default.nix
+@@ -8,20 +8,24 @@
+   setuptools,
+ 
+   # dependencies
++  alive-progress,
+   autograd,
+   cma,
+   deprecated,
+-  dill,
+   matplotlib,
++  moocore,
+   numpy,
+   scipy,
+ 
+   # tests
+-  pytestCheckHook,
++  jupytext,
+   nbformat,
+   notebook,
+   numba,
++  optuna,
 +  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "moocore";
-+  version = "0.1.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "multi-objective";
-+    repo = "moocore";
-+    tag = "v${version}";
-+    hash = "sha256-ByWQpd2QuagctTeoO5BIyYiI2bSlEPzNht4ciWCCJtM=";
-+  };
-+
-+  sourceRoot = "${src.name}/python";
-+
-+  build-system = [
-+    cffi
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    cffi
-+    numpy
-+    platformdirs
-+  ];
-+
-+  pythonImportsCheck = [ "moocore" ];
-+
-+  nativeCheckInputs = [
+   pythonAtLeast,
++  scikit-learn,
+   writeText,
+ }:
+ 
+@@ -29,20 +33,20 @@ let
+   pymoo_data = fetchFromGitHub {
+     owner = "anyoptimization";
+     repo = "pymoo-data";
+-    tag = "33f61a78182ceb211b95381dd6d3edee0d2fc0f3";
+-    hash = "sha256-iGWPepZw3kJzw5HKV09CvemVvkvFQ38GVP+BAryBSs0=";
++    rev = "8dae7d02078def161ee109184399adc3db25265b";
++    hash = "sha256-dpuRIMqDQ+oKrvK1VAQxPG6vijZMxT6MB8xOswPwv5o=";
+   };
+ in
+ buildPythonPackage rec {
+   pname = "pymoo";
+-  version = "0.6.1.5";
++  version = "0.6.1.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "anyoptimization";
+     repo = "pymoo";
+     tag = version;
+-    hash = "sha256-IRNYluK6fO1cQq0u9dIJYnI5HWqtTPLXARXNoHa4F0I=";
++    hash = "sha256-tLkXH0Ig/yWZbaFwzsdIdmbnlNd9UAruVSziaL3iW4U=";
+   };
+ 
+   postPatch = ''
+@@ -67,25 +71,24 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    alive-progress
+     autograd
+     cma
+     deprecated
+-    dill
+     matplotlib
++    moocore
+     numpy
+     scipy
+   ];
+ 
+-  # Some tests require a grad backend to be configured, this is a hacky way to do so.
+-  # The choice must be either "jax.numpy" or "autograd.numpy"
+-  preCheck = ''
+-    echo 'from pymoo.gradient import activate; activate("autograd.numpy")' >> tests/conftest.py
+-  '';
+   nativeCheckInputs = [
+-    pytestCheckHook
++    jupytext
+     nbformat
+     notebook
+     numba
++    optuna
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTests = [
-+    # Require downloading data from the internet
-+    "test_read_datasets_data"
-+  ];
-+
-+  meta = {
-+    description = "Core Mathematical Functions for Multi-Objective Optimization";
-+    homepage = "https://github.com/multi-objective/moocore/tree/main/python";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5b47cbd5970..60ed5af5a8a2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9914,6 +9914,8 @@ self: super: with self; {
++    scikit-learn
+   ];
+   # Select some lightweight tests
+   disabledTestMarks = [ "long" ];
+@@ -116,7 +119,7 @@ buildPythonPackage rec {
+     "tests/algorithms/test_no_modfication.py"
+   ];
+   # Avoid crashing sandboxed build on macOS
+-  MATPLOTLIBRC = writeText "" ''
++  env.MATPLOTLIBRC = writeText "" ''
+     backend: Agg
+   '';
  
-   monzopy = callPackage ../development/python-modules/monzopy { };
- 
-+  moocore = callPackage ../development/python-modules/moocore { };
-+
-   moonraker-api = callPackage ../development/python-modules/moonraker-api { };
- 
-   mopeka-iot-ble = callPackage ../development/python-modules/mopeka-iot-ble { };
+@@ -125,6 +128,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Multi-objective Optimization in Python";
+     homepage = "https://pymoo.org/";
++    downloadPage = "https://github.com/anyoptimization/pymoo";
++    changelog = "https://github.com/anyoptimization/pymoo/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };
