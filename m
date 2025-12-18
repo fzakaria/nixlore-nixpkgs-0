@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtui: init at 3.0.1
-Date: Thu, 18 Dec 2025 23:17:42 +0000
-Message-ID: <472210.c3672672627@nixpkgs.nixlore.dev>
-In-Reply-To: <472210@nixpkgs.nixlore.dev>
-References: <472210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] workflows/lint: fully skip the `commits` job in Merge Queues
+Date: Thu, 18 Dec 2025 23:18:15 +0000
+Message-ID: <472184.merged.1766099895@nixpkgs.nixlore.dev>
+In-Reply-To: <472184@nixpkgs.nixlore.dev>
+References: <472184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472210#issuecomment-3672672627
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472184
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6179
+Merged into release-25.05 as fc0482e038c2342fc6a67f394ffed0c6d16596f7.
