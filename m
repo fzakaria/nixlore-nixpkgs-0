@@ -1,17 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: 258.3 -> 259
-Date: Thu, 18 Dec 2025 18:40:01 +0000
-Message-ID: <472008.c3671667615@nixpkgs.nixlore.dev>
-In-Reply-To: <472008@nixpkgs.nixlore.dev>
-References: <472008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] vmTools: add in 9 RHEL-adjacent distros, upgrade Debian/Ubuntu
+Date: Thu, 18 Dec 2025 18:40:35 +0000
+Message-ID: <471901.rc2632223248@nixpkgs.nixlore.dev>
+In-Reply-To: <471901.patch.db467c36ec3a@nixpkgs.nixlore.dev>
+References: <471901@nixpkgs.nixlore.dev> <471901.patch.db467c36ec3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472008#issuecomment-3671667615
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901#discussion_r2632223248
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: I just dug around and found out the patch was also released last week in v258.3 so that could be another option. Not sure how NixOS handles systemd upgrades.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -843,8 +843,9 @@ with pkgs;
+>      inherit (darwin) signingUtils;
+>    };
+>  
+> -  # No callPackage.  In particular, we don't want `img` *package* in parameters.
+> -  vmTools = makeOverridable (import ../build-support/vm) { inherit pkgs lib; };
+> +  vmTools = callPackage ../build-support/vm {
+> +    img = pkgs.stdenv.hostPlatform.linux-kernel.target;
 
-258 is the one we'll be supporting or NixOS 25.11 for the coming 6 months. So we'll have to release v258.3.
+```suggestion
+    img = stdenv.hostPlatform.linux-kernel.target;
+```
