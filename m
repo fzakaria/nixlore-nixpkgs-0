@@ -1,69 +1,41 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] ocamlPackages.buildDunePackage: Use overriden pname and version
-Date: Thu, 18 Dec 2025 14:21:45 +0000
-Message-ID: <472040.patch.dd016c8997e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] python3Packages.python-matter-server: 8.1.1 -> 8.1.2
+Date: Thu, 18 Dec 2025 14:21:46 +0000
+Message-ID: <472040.patch.b5c48db78c54@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/dd016c8997e8e504bb54bf04d70ba2464a74a602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/b5c48db78c540785f48259854bf3d182c2ed2a2d
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/ocaml/dune.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Diff: https://github.com/home-assistant-libs/python-matter-server/compare/8.1.1...8.1.2
 
-diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-index cbd1957dc2a8..a5f72dd37968 100644
---- a/pkgs/build-support/ocaml/dune.nix
-+++ b/pkgs/build-support/ocaml/dune.nix
-@@ -37,10 +37,10 @@ lib.extendMkDerivation {
-     in
+Changelog: https://github.com/home-assistant-libs/python-matter-server/releases/tag/8.1.2
+---
+ .../python-modules/python-matter-server/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+index 811cebe76442..25b8939309bf 100644
+--- a/pkgs/development/python-modules/python-matter-server/default.nix
++++ b/pkgs/development/python-modules/python-matter-server/default.nix
+@@ -36,13 +36,13 @@
+ }:
  
-     if args ? minimalOCamlVersion && lib.versionOlder ocaml.version args.minimalOCamlVersion then
--      throw "${pname}-${version} is not available for OCaml ${ocaml.version}"
-+      throw "${finalAttrs.pname}-${finalAttrs.version} is not available for OCaml ${ocaml.version}"
-     else
-       {
--        name = "ocaml${ocaml.version}-${pname}-${version}";
-+        name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
+ let
+-  version = "8.1.1";
++  version = "8.1.2";
  
-         strictDeps = true;
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "python-matter-server";
+     tag = version;
+-    hash = "sha256-vTJGe6OGFM+q9+iovsQMPwkrHNg2l4pw9BFEtSA/vmA=";
++    hash = "sha256-vnI57h/aesnaDYorq1PzcMCLmV0z0ZBJvMg4Nzh1Dtc=";
+   };
  
-@@ -58,14 +58,14 @@ lib.extendMkDerivation {
-         buildPhase =
-           args.buildPhase or ''
-             runHook preBuild
--            dune build -p ${pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-+            dune build -p ${finalAttrs.pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-             runHook postBuild
-           '';
- 
-         installPhase =
-           args.installPhase or ''
-             runHook preInstall
--            dune install --prefix $out --libdir $OCAMLFIND_DESTDIR ${pname} \
-+            dune install --prefix $out --libdir $OCAMLFIND_DESTDIR ${finalAttrs.pname} \
-              ${
-                if lib.versionAtLeast Dune.version "2.9" then
-                  "--docdir $out/share/doc --mandir $out/share/man"
-@@ -78,11 +78,15 @@ lib.extendMkDerivation {
-         checkPhase =
-           args.checkPhase or ''
-             runHook preCheck
--            dune runtest -p ${pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-+            dune runtest -p ${finalAttrs.pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-             runHook postCheck
-           '';
- 
-         meta = (args.meta or { }) // {
-+          # TODO: ocaml.meta.platforms is where the compiler can run
-+          # Package's meta.platforms are where the compiler can target.
-+          #
-+          # See: rustc.targetPlatforms
-           platforms = args.meta.platforms or ocaml.meta.platforms;
-         };
-       };
+   paaCerts = stdenvNoCC.mkDerivation rec {
