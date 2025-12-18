@@ -1,78 +1,82 @@
-From: "Haonan Chen" <chn@chn.moe>
+From: "cloudlena" <cloudlena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/slurm: add extraFlags option to slurmctld service
-Date: Thu, 18 Dec 2025 12:10:34 +0000
-Message-ID: <471996.patch.b740fb3106c5@nixpkgs.nixlore.dev>
-In-Reply-To: <471996@nixpkgs.nixlore.dev>
-References: <471996@nixpkgs.nixlore.dev>
+Subject: copilot-cli: Incorrect installation
+Date: Thu, 18 Dec 2025 12:11:51 +0000
+Message-ID: <471997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471996/commits/b740fb3106c5a63ed6dd2b6d368b6e57303bb2b7
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471997
+X-GitHub-Login: cloudlena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/computing/slurm/slurm.nix        | 35 ++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-index 52e6ef873f17..f6f3fac6c5f0 100644
---- a/nixos/modules/services/computing/slurm/slurm.nix
-+++ b/nixos/modules/services/computing/slurm/slurm.nix
-@@ -3,6 +3,7 @@
-   lib,
-   options,
-   pkgs,
-+  utils,
-   ...
- }:
- let
-@@ -83,6 +84,28 @@ in
-             slurm to work properly (see `services.munge.password`).
-           '';
-         };
-+
-+        flags = lib.mkOption {
-+          type = lib.types.attrsOf (
-+            lib.types.oneOf [
-+              lib.types.str
-+              lib.types.bool
-+              lib.types.float
-+              lib.types.int
-+            ]
-+          );
-+          default = { };
-+          example = {
-+            "i" = true;
-+            "systemd" = true;
-+            "L" = "/var/log/file with space.log";
-+            "n" = 10;
-+          };
-+          description = ''
-+            Flags passed to `slurmctld` daemon, see {manpage}`slurmctld(8)`.
-+            Special characters are properly escaped.
-+          '';
-+        };
-       };
- 
-       dbdserver = {
-@@ -484,7 +507,17 @@ in
- 
-           serviceConfig = {
-             Type = "forking";
--            ExecStart = "${wrappedSlurm}/bin/slurmctld";
-+            ExecStart =
-+              let
-+                isLong = optionName: builtins.stringLength optionName > 1;
-+                flagFormat = optionName: {
-+                  option = if isLong optionName then "--${optionName}" else "-${optionName}";
-+                  sep = null;
-+                  explicitBool = false;
-+                };
-+                cli = [ "${wrappedSlurm}/bin/slurmctld" ] ++ lib.cli.toCommandLine flagFormat cfg.server.flags;
-+              in
-+              utils.escapeSystemdExecArgs cli;
-             PIDFile = "/run/slurmctld.pid";
-             ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-           };
+- Unstable (26.05)
+
+### Describe the bug
+
+With the `copilot-cli` package installed, when running `copilot init`, I get the error described in https://github.com/aws/copilot-cli/issues/3250. The answer they are giving there, is that the CLI was installed incorrectly. I guess, we also do something incorrect when installing via Nix.
+
+When I install the `copilot-cli` manually, as explained in https://aws.github.io/copilot-cli/docs/getting-started/install/, it works correctly.
+
+### Steps to reproduce
+
+Follow https://aws.github.io/copilot-cli/docs/getting-started/first-app-tutorial/
+
+Set AWS credentials
+
+```shell
+$ git clone https://github.com/aws-samples/aws-copilot-sample-service example
+$ cd example
+$ copilot init
+```
+
+### Expected behaviour
+
+I expect the installation to match the correct one from Homebrew and that this error doesn't occur.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```txt
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.62, NixOS, 26.05 (Yarara), 26.05.20251215.1306659`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+1`
+ - nixpkgs: `/nix/store/nv0f6mcdixfwhjqxnnrk3iwfvkgbrxjl-source`
+```
+
+### Notify maintainers
+
+@jiegec
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471997
