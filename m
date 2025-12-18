@@ -1,13 +1,13 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Thu, 18 Dec 2025 14:05:03 +0000
-Message-ID: <463029.rc2631231702@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 14:07:46 +0000
+Message-ID: <463029.rc2631240697@nixpkgs.nixlore.dev>
 In-Reply-To: <463029.rc2631217446@nixpkgs.nixlore.dev>
 References: <463029@nixpkgs.nixlore.dev> <463029.rc2631217446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2631231702
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2631240697
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    try:
 > +        journalctl = run_wrapper_bg(
 
-we were already relying on `systemd-run` before this PR, so that has not changed, right? Or does `systemd-run` work even when systemd is 'otherwise' unavailable?
+When `systemd-run` is not available, we will not use it and instead fallback to using `switch-to-configuration` directly. This is why the code sets `cmd = []` above.
