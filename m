@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.time-machine: 2.16.0 -> 2.17.0
-Date: Sun, 14 Dec 2025 14:46:43 +0000
-Message-ID: <432222.closed.1765723603@nixpkgs.nixlore.dev>
-In-Reply-To: <432222@nixpkgs.nixlore.dev>
-References: <432222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Thu, 18 Dec 2025 16:37:44 +0000
+Message-ID: <432529.c3671146617@nixpkgs.nixlore.dev>
+In-Reply-To: <432529@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432222
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#issuecomment-3671146617
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i [made an attempt](https://github.com/KiaraGrouwstra/nixpkgs/compare/ff06bd3398fb1bea6c937039ece7e7c8aa396ebf...contracts-split-out#files_bucket) at a simple hard-coded variant of @roberth's suggestion
+
+edit: got it to work now
