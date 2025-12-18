@@ -1,57 +1,52 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_akkoma-fe:_3.12.0_=E2=86=92_3.12.0-unstable-2025-12?= =?utf-8?q?-07?=
-Date: Thu, 18 Dec 2025 10:58:56 +0000
-Message-ID: <471972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akkoma-fe: 3.12.0 -> 3.12.0-unstable-2025-12-07
+Date: Thu, 18 Dec 2025 10:58:57 +0000
+Message-ID: <471972.patch.818310f87124@nixpkgs.nixlore.dev>
+In-Reply-To: <471972@nixpkgs.nixlore.dev>
+References: <471972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471972/commits/818310f871249aa4365b46dd1ba2bfbf083fccaf
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frontend version 3.12.0 is affected by a bug: <https://akkoma.dev/AkkomaGang/akkoma-fe/issues/458>
-
-Switch from explicit tags to `stable` branch as suggested by @yuyuyureka: <https://github.com/NixOS/nixpkgs/pull/469295#discussion_r2630448198>. I concur with her assessment that the `stable` branch is a suitable package base.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ak/akkoma-fe/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471972
-base-commit: 7c25c077b86e7043e71035db63b874adbb4b96b5
+diff --git a/pkgs/by-name/ak/akkoma-fe/package.nix b/pkgs/by-name/ak/akkoma-fe/package.nix
+index 6fae60b35fb9..6b5b1ed42594 100644
+--- a/pkgs/by-name/ak/akkoma-fe/package.nix
++++ b/pkgs/by-name/ak/akkoma-fe/package.nix
+@@ -15,14 +15,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "akkoma-fe";
+-  version = "3.12.0";
++  version = "3.12.0-unstable-2025-12-07";
+ 
+   src = fetchFromGitea {
+     domain = "akkoma.dev";
+     owner = "AkkomaGang";
+     repo = "akkoma-fe";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-DK+KLAcT/10qhwmB+GoHN/7nOKJEJ32zSao8/fjgW7E=";
++    rev = "0da97ce1ea0255ddabe18537cfd78a4935237859";
++    hash = "sha256-fVItooES2PNoWGP8RfRo5Ibqi6d/ZyuRXUfud2uHg5Y=";
+ 
+     # upstream repository archive fetching is broken
+     forceFetchGit = true;
+@@ -65,10 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      ''^v(\d+\.\d+\.\d+)$''
+-    ];
++    extraArgs = [ "--version=branch=stable" ];
+   };
+ 
+   meta = {
