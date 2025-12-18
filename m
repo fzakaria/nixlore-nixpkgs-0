@@ -1,125 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pymoo: 0.6.1.5 -> 0.6.1.6
-Date: Thu, 18 Dec 2025 21:16:25 +0000
-Message-ID: <472178.patch.4f8cf6044743@nixpkgs.nixlore.dev>
-In-Reply-To: <472178@nixpkgs.nixlore.dev>
-References: <472178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vips: 8.17.3 -> 8.18.0
+Date: Thu, 18 Dec 2025 21:16:27 +0000
+Message-ID: <472179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472178/commits/4f8cf6044743a8b41737df3d510c27c761e73783
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472179
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anyoptimization/pymoo/compare/0.6.1.5...0.6.1.6
----
- .../python-modules/pymoo/default.nix          | 33 +++++++++++--------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+Diff: https://github.com/libvips/libvips/compare/v8.17.3...v8.18.0
 
-diff --git a/pkgs/development/python-modules/pymoo/default.nix b/pkgs/development/python-modules/pymoo/default.nix
-index 2af107eb9b5e..3fd2265c636c 100644
---- a/pkgs/development/python-modules/pymoo/default.nix
-+++ b/pkgs/development/python-modules/pymoo/default.nix
-@@ -8,20 +8,24 @@
-   setuptools,
- 
-   # dependencies
-+  alive-progress,
-   autograd,
-   cma,
-   deprecated,
--  dill,
-   matplotlib,
-+  moocore,
-   numpy,
-   scipy,
- 
-   # tests
--  pytestCheckHook,
-+  jupytext,
-   nbformat,
-   notebook,
-   numba,
-+  optuna,
-+  pytestCheckHook,
-   pythonAtLeast,
-+  scikit-learn,
-   writeText,
- }:
- 
-@@ -29,20 +33,20 @@ let
-   pymoo_data = fetchFromGitHub {
-     owner = "anyoptimization";
-     repo = "pymoo-data";
--    tag = "33f61a78182ceb211b95381dd6d3edee0d2fc0f3";
--    hash = "sha256-iGWPepZw3kJzw5HKV09CvemVvkvFQ38GVP+BAryBSs0=";
-+    rev = "8dae7d02078def161ee109184399adc3db25265b";
-+    hash = "sha256-dpuRIMqDQ+oKrvK1VAQxPG6vijZMxT6MB8xOswPwv5o=";
-   };
- in
- buildPythonPackage rec {
-   pname = "pymoo";
--  version = "0.6.1.5";
-+  version = "0.6.1.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anyoptimization";
-     repo = "pymoo";
-     tag = version;
--    hash = "sha256-IRNYluK6fO1cQq0u9dIJYnI5HWqtTPLXARXNoHa4F0I=";
-+    hash = "sha256-tLkXH0Ig/yWZbaFwzsdIdmbnlNd9UAruVSziaL3iW4U=";
-   };
- 
-   postPatch = ''
-@@ -67,25 +71,24 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    alive-progress
-     autograd
-     cma
-     deprecated
--    dill
-     matplotlib
-+    moocore
-     numpy
-     scipy
-   ];
- 
--  # Some tests require a grad backend to be configured, this is a hacky way to do so.
--  # The choice must be either "jax.numpy" or "autograd.numpy"
--  preCheck = ''
--    echo 'from pymoo.gradient import activate; activate("autograd.numpy")' >> tests/conftest.py
--  '';
-   nativeCheckInputs = [
--    pytestCheckHook
-+    jupytext
-     nbformat
-     notebook
-     numba
-+    optuna
-+    pytestCheckHook
-+    scikit-learn
-   ];
-   # Select some lightweight tests
-   disabledTestMarks = [ "long" ];
-@@ -116,7 +119,7 @@ buildPythonPackage rec {
-     "tests/algorithms/test_no_modfication.py"
-   ];
-   # Avoid crashing sandboxed build on macOS
--  MATPLOTLIBRC = writeText "" ''
-+  env.MATPLOTLIBRC = writeText "" ''
-     backend: Agg
-   '';
- 
-@@ -125,6 +128,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Multi-objective Optimization in Python";
-     homepage = "https://pymoo.org/";
-+    downloadPage = "https://github.com/anyoptimization/pymoo";
-+    changelog = "https://github.com/anyoptimization/pymoo/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
+Changelog: https://github.com/libvips/libvips/blob/refs/tags/v8.18.0/ChangeLog
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472179
+base-commit: abf8666d6af36b15abdd6910368a536544697795
