@@ -1,29 +1,48 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
-Date: Thu, 18 Dec 2025 19:06:13 +0000
-Message-ID: <472119.rc2632318347@nixpkgs.nixlore.dev>
-In-Reply-To: <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
-References: <472119@nixpkgs.nixlore.dev> <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rundeck: 5.17.0 -> 5.18.0
+Date: Thu, 18 Dec 2025 19:07:40 +0000
+Message-ID: <472114.c3671811251@nixpkgs.nixlore.dev>
+In-Reply-To: <472114@nixpkgs.nixlore.dev>
+References: <472114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632318347
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472114#issuecomment-3671811251
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1433,7 +1433,7 @@ assertNoAdditions {
->    };
->  
->    haskell-scope-highlighting-nvim = super.haskell-scope-highlighting-nvim.overrideAttrs {
-> -    dependencies = [ self.nvim-treesitter ];
-> +    dependencies = [ self.nvim-treesitter-legacy ];
+## `nixpkgs-review` result
 
-https://github.com/kiyoon/haskell-scope-highlighting.nvim
-> Requirements:
-> 
->     Neovim 0.10+
->     Haskell tree-sitter parser installed. (Usually done via nvim-treesitter)
->         nvim-treesitter is no longer a hard dependency. You can also use the main branch of nvim-treesitter.
->
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472114`
+Commit: `065f0d870f8cb8939330286ac64918b84a6dd3a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
