@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.filelock: fix TOCTOU symlink vulnerability
-Date: Thu, 18 Dec 2025 00:40:25 +0000
-Message-ID: <471844.reopened.1766018425@nixpkgs.nixlore.dev>
-In-Reply-To: <471844@nixpkgs.nixlore.dev>
-References: <471844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsStatic.onetbb: mark unsupported
+Date: Thu, 18 Dec 2025 00:40:30 +0000
+Message-ID: <471845.c3667737140@nixpkgs.nixlore.dev>
+In-Reply-To: <471845@nixpkgs.nixlore.dev>
+References: <471845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471844
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471845#issuecomment-3667737140
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `71dc2e7df310d90a3c738e423fdfc13b710a8d67`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixStatic
+- nixStatic.dev
+- nixStatic.doc
+- nixStatic.man
