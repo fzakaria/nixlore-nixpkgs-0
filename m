@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata-with-cmd: 1.10.0 -> 1.10.1
-Date: Thu, 18 Dec 2025 08:46:11 +0000
-Message-ID: <471706.merged.1766047571@nixpkgs.nixlore.dev>
-In-Reply-To: <471706@nixpkgs.nixlore.dev>
-References: <471706@nixpkgs.nixlore.dev>
+Subject: Re: flameshot: No GSettings schemas are installed on the system
+Date: Thu, 18 Dec 2025 08:58:45 +0000
+Message-ID: <471817.c3669190023@nixpkgs.nixlore.dev>
+In-Reply-To: <471817@nixpkgs.nixlore.dev>
+References: <471817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471817#issuecomment-3669190023
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e05a05bfe89bb7b26bbf6d3db7836d92105243d1.
+> 25.11.20251117.89c2b23
+
+So they're on unstable but haven't updated in a month.
+
+@wulfsta Update and try again? Could also be same issue as #467263
