@@ -1,62 +1,36 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rundeck: 5.17.0 -> 5.18.0
-Date: Thu, 18 Dec 2025 10:38:34 +0000
-Message-ID: <471964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rundeck: 5.17.0 -> 5.18.0
+Date: Thu, 18 Dec 2025 10:38:35 +0000
+Message-ID: <471964.patch.cdc8020b2b32@nixpkgs.nixlore.dev>
+In-Reply-To: <471964@nixpkgs.nixlore.dev>
+References: <471964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471964/commits/cdc8020b2b327be5338edef9935b01a21ca76de2
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/rundeck/rundeck/compare/v5.17.0...v5.18.0
-Changelog : https://docs.rundeck.com/docs/history/5_x/version-5.18.0.html
-
-Fix :
-CVE-2025-8916
-CVE-2025-53864
-CVE-2025-64756
-CVE-2025-55163
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ru/rundeck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471964
-base-commit: f0df75b8fae9b39baaf36e00fa43a8e1a73ab8a4
+diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
+index ff338d4480df..01a0ab82591d 100644
+--- a/pkgs/by-name/ru/rundeck/package.nix
++++ b/pkgs/by-name/ru/rundeck/package.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rundeck";
+-  version = "5.17.0-20251103";
++  version = "5.18.0-20251216";
+ 
+   src = fetchurl {
+     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
+-    hash = "sha256-Bw/aLsJ65BSr1NDmOWanOm6lsClaYpKdmeGpYiO0KNc=";
++    hash = "sha256-VCxOD54gMgMSDhEgkDI1FDaK8RDGxKwtUwXrfK4JmpM=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
