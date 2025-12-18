@@ -1,99 +1,77 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiosendspin: init at 1.1.4
-Date: Thu, 18 Dec 2025 14:41:24 +0000
-Message-ID: <472048.patch.9dc92f5bef3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aiovban: init at 0.6.2
+Date: Thu, 18 Dec 2025 14:41:25 +0000
+Message-ID: <472048.patch.e2011db9054b@nixpkgs.nixlore.dev>
 In-Reply-To: <472048@nixpkgs.nixlore.dev>
 References: <472048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472048/commits/9dc92f5bef3c502608cf83c51fc59935d886f9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472048/commits/e2011db9054b923a2720c4349975211e040d1c95
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for music-assistant 2.7.0.
+New dependency for music-assistant in 2.7.0.
 ---
- .../python-modules/aiosendspin/default.nix    | 59 +++++++++++++++++++
+ .../python-modules/aiovban/default.nix        | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiosendspin/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiovban/default.nix
 
-diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
+diff --git a/pkgs/development/python-modules/aiovban/default.nix b/pkgs/development/python-modules/aiovban/default.nix
 new file mode 100644
-index 000000000000..f04d7b212dfe
+index 000000000000..729f3aa3e884
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiosendspin/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/aiovban/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
 +  setuptools,
-+
-+  # dependencies
-+  aiohttp,
-+  av,
-+  mashumaro,
-+  orjson,
-+  pillow,
-+  zeroconf,
-+
-+  # meta
++  pytestCheckHook,
 +  music-assistant,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "aiosendspin";
-+  version = "1.1.4";
++buildPythonPackage {
++  pname = "aiovban";
++  version = "0.6.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Sendspin";
-+    repo = "aiosendspin";
-+    tag = version;
-+    hash = "sha256-/Li8EOH814D/1TiVVNy2khCYJVoLD1mL7pYIuZ7UX6Q=";
++    owner = "wmbest2";
++    repo = "aiovban";
++    # https://github.com/wmbest2/aiovban/issues/2
++    rev = "cdcf1ef3328493e600b4e8725a6071c0d180b36a";
++    hash = "sha256-w+pA3225mdPms/PpnJYKZYe6YHn0WMf83LupExgjJZ8=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    aiohttp
-+    av
-+    mashumaro
-+    orjson
-+    pillow
-+    zeroconf
-+  ];
-+
-+  doCheck = false; # no tests
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  pythonImportsCheck = [
-+    "aiosendspin"
++    "aiovban"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/Sendspin/aiosendspin/releases/tag/${src.tag}";
-+    description = "Async Python library implementing the Sendspin Protocol";
-+    homepage = "https://github.com/Sendspin/aiosendspin";
-+    license = lib.licenses.asl20;
++    description = "Asyncio VBAN Protocol Wrapper";
++    homepage = "https://github.com/wmbest2/aiovban";
++    license = lib.licenses.mit;
 +    inherit (music-assistant.meta) maintainers;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5b47cbd5970..d63dc14c2a1e 100644
+index d63dc14c2a1e..1a3fdd82142b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -478,6 +478,8 @@ self: super: with self; {
+@@ -538,6 +538,8 @@ self: super: with self; {
  
-   aiosasl = callPackage ../development/python-modules/aiosasl { };
+   aiousbwatcher = callPackage ../development/python-modules/aiousbwatcher { };
  
-+  aiosendspin = callPackage ../development/python-modules/aiosendspin { };
++  aiovban = callPackage ../development/python-modules/aiovban { };
 +
-   aiosenz = callPackage ../development/python-modules/aiosenz { };
+   aiovlc = callPackage ../development/python-modules/aiovlc { };
  
-   aioserial = callPackage ../development/python-modules/aioserial { };
+   aiovodafone = callPackage ../development/python-modules/aiovodafone { };
