@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brax: 0.13.0 -> 0.14.0
-Date: Thu, 18 Dec 2025 21:27:20 +0000
-Message-ID: <471915.r3595129629@nixpkgs.nixlore.dev>
-In-Reply-To: <471915@nixpkgs.nixlore.dev>
-References: <471915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/lint: fully skip the `commits` job in Merge Queues
+Date: Thu, 18 Dec 2025 21:27:36 +0000
+Message-ID: <472018.c3672326550@nixpkgs.nixlore.dev>
+In-Reply-To: <472018@nixpkgs.nixlore.dev>
+References: <472018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471915#pullrequestreview-3595129629
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472018#issuecomment-3672326550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #472184
