@@ -1,23 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
-Date: Thu, 18 Dec 2025 20:06:16 +0000
-Message-ID: <472119.rc2632476059@nixpkgs.nixlore.dev>
-In-Reply-To: <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
-References: <472119@nixpkgs.nixlore.dev> <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.57.0 -> 1.58.0
+Date: Thu, 18 Dec 2025 20:06:43 +0000
+Message-ID: <472151.c3672033454@nixpkgs.nixlore.dev>
+In-Reply-To: <472151@nixpkgs.nixlore.dev>
+References: <472151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632476059
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472151#issuecomment-3672033454
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2009,7 +2009,7 @@ assertNoAdditions {
->  
->    multicursors-nvim = super.multicursors-nvim.overrideAttrs {
->      dependencies = with self; [
-> -      nvim-treesitter
-> +      nvim-treesitter-legacy
+the bot beat me by 2 minutes!
 
-Doesn't actually use `nvim-treesitter` uses `vim.treesitter` API
+https://github.com/NixOS/nixpkgs/pull/472149
