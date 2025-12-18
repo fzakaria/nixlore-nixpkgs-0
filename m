@@ -1,57 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-sweep: init at 0.8.0
-Date: Thu, 18 Dec 2025 14:03:33 +0000
-Message-ID: <472014.c3670437508@nixpkgs.nixlore.dev>
-In-Reply-To: <472014@nixpkgs.nixlore.dev>
-References: <472014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] osu-lazer{,-bin}: 2025.1209.0 -> 2025.1218.0
+Date: Thu, 18 Dec 2025 14:04:44 +0000
+Message-ID: <472032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472014#issuecomment-3670437508
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Other than that, seems to build fine.
+Bot-based backport to `release-25.11`, triggered by a label in #471770.
 
- ## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 472014`
-Commit: [`24136c1ee1a4a0d11a1b637886ff0321ecc2a468`](https://github.com/NixOS/nixpkgs/commit/24136c1ee1a4a0d11a1b637886ff0321ecc2a468) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24136c1ee1a4a0d11a1b637886ff0321ecc2a468..pull/472014/head))
-Merge: [`b9c02afb057d582e4bdb5d4e7779a365860bf2ea`](https://github.com/NixOS/nixpkgs/commit/b9c02afb057d582e4bdb5d4e7779a365860bf2ea)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20338995278
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-sweep
-- nix-sweep.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nix-sweep
-- nix-sweep.man
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- nix-sweep
-- nix-sweep.man
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- nix-sweep
-- nix-sweep.man
+GitHub: https://github.com/NixOS/nixpkgs/pull/472032
+base-commit: b841d595e45f6a80ccfc7e17cdbca0c75c112b3a
