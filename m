@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcloud: 1.57.0 -> 1.58.0
-Date: Thu, 18 Dec 2025 20:04:32 +0000
-Message-ID: <472149.patch.2cab18d426af@nixpkgs.nixlore.dev>
-In-Reply-To: <472149@nixpkgs.nixlore.dev>
-References: <472149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] zfs_2_4: init at 2.4.0
+Date: Thu, 18 Dec 2025 20:05:01 +0000
+Message-ID: <472150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472149/commits/2cab18d426af57125c607f7df636915578646502
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472150
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472143.
 
-diff --git a/pkgs/by-name/hc/hcloud/package.nix b/pkgs/by-name/hc/hcloud/package.nix
-index eb40f225fa8a..28ca1ffaee19 100644
---- a/pkgs/by-name/hc/hcloud/package.nix
-+++ b/pkgs/by-name/hc/hcloud/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "hcloud";
--  version = "1.57.0";
-+  version = "1.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "hetznercloud";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-9mXgwBXqSk4WOSOg7JnopPZj1alokwbOUsbCErUHrsU=";
-+    hash = "sha256-jK5672g27qI4qHHhejrBP0W2YTo8vnUwnS9f50Yq4BI=";
-   };
- 
--  vendorHash = "sha256-tjSiSIKaMwOHTDo7AxYi1ziE/2nVdy+xm3UwKAhyb0E=";
-+  vendorHash = "sha256-xAXL3ADmH20vH/nnFJdjWlc2WkiC92+SSRP4UKrWoGo=";
- 
-   ldflags = [
-     "-s"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472150
+base-commit: bbd6aa86680f01ad65bc93919813f0b3548b6146
