@@ -1,31 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-clojure: 0-unstable-2025-08-26 -> 0.0.13-unstable-2025-08-26
-Date: Thu, 18 Dec 2025 12:39:10 +0000
-Message-ID: <472007.patch.1ec28faf1e00@nixpkgs.nixlore.dev>
-In-Reply-To: <472007@nixpkgs.nixlore.dev>
-References: <472007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: filter broken grammars
+Date: Thu, 18 Dec 2025 12:42:34 +0000
+Message-ID: <471954.rc2630915562@nixpkgs.nixlore.dev>
+In-Reply-To: <471954.rc2630491815@nixpkgs.nixlore.dev>
+References: <471954@nixpkgs.nixlore.dev> <471954.rc2630491815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472007/commits/1ec28faf1e00ae58876f1a423af3b3a02cf4ffd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471954#discussion_r2630915562
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -67,7 +66,9 @@ let
+> 
+>      Use pkgs.tree-sitter-grammars.<name> to access.
+>    */
+> -  builtGrammars = lib.mapAttrs (_: lib.makeOverridable buildGrammar) grammars;
+> +  builtGrammars = lib.mapAttrs (_: lib.makeOverridable buildGrammar) (
+> +    lib.filterAttrs (_: g: !(g.meta.broken or false)) grammars
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 5adf5f2b26a4..8bd8884f7f7f 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -42,7 +42,7 @@
-   };
- 
-   clojure = {
--    version = "0-unstable-2025-08-26";
-+    version = "0.0.13-unstable-2025-08-26";
-     url = "github:sogaiu/tree-sitter-clojure/e43eff80d17cf34852dcd92ca5e6986d23a7040f";
-     hash = "sha256-jokekIuuQLx5UtuPs4XAI+euispeFCwSQByVKVelrC4=";
-   };
+It's not obvious to me why that's a bad thing? Your suggestion still leads to other broken packages that use `builtGrammars` (`pythonPackages.tree-sitter-grammars`, top-level `tree-sitter-grammars`, `diffsitter`, `nvim-treesitter`). The idea was to filter at the source, to avoid having this redundant filter everywhere `builtGrammars` is used.
