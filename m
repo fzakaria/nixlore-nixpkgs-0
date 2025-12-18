@@ -1,25 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Thu, 18 Dec 2025 11:42:51 +0000
-Message-ID: <470883.rc2630715130@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628550051@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628550051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-media-player: rename to jellyfin-desktop
+Date: Thu, 18 Dec 2025 12:00:38 +0000
+Message-ID: <470833.rc2630776269@nixpkgs.nixlore.dev>
+In-Reply-To: <470833.rc2630593570@nixpkgs.nixlore.dev>
+References: <470833@nixpkgs.nixlore.dev> <470833.rc2630593570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2630715130
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470833#discussion_r2630776269
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -15,30 +14,53 @@ self: super:
->  let
->    inherit (neovimUtils) grammarToPlugin;
+> diff --git a/pkgs/applications/video/jellyfin-desktop/default.nix b/pkgs/applications/video/jellyfin-desktop/default.nix
+> @@ -4,30 +4,38 @@
+> [...]
+> +  patches = [
+> +    ./non-fatal-unique-app.patch
+> +  ];
 >  
-> -  overrides = prev: {
-> +  buildQueries =
+>    nativeBuildInputs = [
+>      cmake
+>      ninja
+> +    python3
 
-Oh, that sounds great. We can do that after all. But we should collate grammars & queries in the wrapper, not in `withPlugins` this time.
+Alright.
 
-For now, let's bundle queries with parsers, just like we did with the old treesitter.
+nitpick (feel free to ignore): we could potentially guard that behind a isdarwin condition.
