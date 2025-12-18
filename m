@@ -1,46 +1,61 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motif: fix build with GCC 15
-Date: Thu, 18 Dec 2025 02:16:59 +0000
-Message-ID: <471861.patch.0c90beea4c56@nixpkgs.nixlore.dev>
-In-Reply-To: <471861@nixpkgs.nixlore.dev>
-References: <471861@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_losslesscut-bin_3.64.0_=E2=86=92_3.68.0?=
+Date: Thu, 18 Dec 2025 02:17:37 +0000
+Message-ID: <471862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471861/commits/0c90beea4c56b907fb1ee26a2ffed92905996672
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471862
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting this package to support C23 would be nontrivial; see
-https://gitlab.alpinelinux.org/alpine/aports/-/commit/c884c1f3642e96d7de6d905b828170db5bdd2c56
+### Nixpkgs version
 
-We also need to enable GNU extensions for `caddr_t`.
+- Unstable (26.05)
+
+### Package name
+
+losslesscut-bin
+
+### Upstream version
+
+3.68.0
+
+### Nixpkgs version
+
+3.64.0
+
+### Changelog
+
+https://github.com/mifi/lossless-cut/releases/tag/v3.68.0
+https://github.com/mifi/lossless-cut/compare/v3.64.0...v3.68.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ShamrockLee
+
 ---
- pkgs/by-name/mo/motif/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mo/motif/package.nix b/pkgs/by-name/mo/motif/package.nix
-index 2b208fb331c7..e5ffb12c30fb 100644
---- a/pkgs/by-name/mo/motif/package.nix
-+++ b/pkgs/by-name/mo/motif/package.nix
-@@ -122,12 +122,15 @@ stdenv.mkDerivation rec {
-     "ac_cv_func_setpgrp_void=${lib.boolToYesNo (!stdenv.hostPlatform.isBSD)}"
-   ];
- 
--  env = lib.optionalAttrs stdenv.cc.isClang {
--    NIX_CFLAGS_COMPILE = toString [
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    [
-+      "-std=gnu17"
-+    ]
-+    ++ lib.optionals stdenv.cc.isClang [
-       "-Wno-error=implicit-function-declaration"
-       "-Wno-error=incompatible-function-pointer-types"
--    ];
--  };
-+    ]
-+  );
- 
-   enableParallelBuilding = true;
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471862
