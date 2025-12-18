@@ -1,58 +1,66 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gobject-introspection: improve support for structuredAttrs
-Date: Thu, 18 Dec 2025 09:06:09 +0000
-Message-ID: <471930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gobject-introspection: improve support for structuredAttrs
+Date: Thu, 18 Dec 2025 09:06:10 +0000
+Message-ID: <471930.patch.b5406a66996e@nixpkgs.nixlore.dev>
+In-Reply-To: <471930@nixpkgs.nixlore.dev>
+References: <471930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471930/commits/b5406a66996e48a33fffb3acfd64808a6f78a545
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `__structuredAttrs = true;` `$outputLib` is not available as an exported environment variable.
-To avoid polluting the env with a generic variable that could be abused, use a bespoke and easily greppable variable.
-
-Alternative to https://github.com/NixOS/nixpkgs/pull/471627
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+With `__structuredAttrs = true;` $outputLib is not available as an exported environment variable.
+To avoid polluting the env with a generic variable that could be abused, use a bespoke
+and easily greppable variable.
 ---
+ .../gobject-introspection/absolute_shlib_path.patch    |  7 ++-----
+ .../libraries/gobject-introspection/setup-hook.sh      | 10 ++++++++++
+ 2 files changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471930
-base-commit: 965c2d5e19487fc40063d12cf65d6158936897ff
+diff --git a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
+index b6dc66fc66b1..bfee16860274 100644
+--- a/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
++++ b/pkgs/development/libraries/gobject-introspection/absolute_shlib_path.patch
+@@ -2,15 +2,12 @@ diff --git a/giscanner/scannermain.py b/giscanner/scannermain.py
+ index 64575557..1eb0a2b4 100644
+ --- a/giscanner/scannermain.py
+ +++ b/giscanner/scannermain.py
+-@@ -95,6 +95,39 @@ def get_windows_option_group(parser):
++@@ -95,6 +95,36 @@ def get_windows_option_group(parser):
+      return group
+  
+  
+ +def _get_default_fallback_libpath():
+-+    # Newer multiple-output-optimized stdenv has an environment variable
+-+    # $outputLib which in turn specifies another variable which then is used as
+-+    # the destination for the library contents (${!outputLib}/lib).
+-+    store_path = os.environ.get(os.environ.get("outputLib")) if "outputLib" in os.environ else None
+++    store_path = os.environ.get("NIX_GOBJECT_INTROSPECTION_DEFAULT_FALLBACK_LIBPATH")
+ +    if store_path is None:
+ +        outputs = os.environ.get("outputs", "out").split()
+ +        if "lib" in outputs:
+diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+index ee048867a278..e05f80a27cb9 100644
+--- a/pkgs/development/libraries/gobject-introspection/setup-hook.sh
++++ b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+@@ -10,7 +10,17 @@ make_gobject_introspection_find_gir_files() {
+     fi
+ }
+ 
++export_gobject_introspection_fallback_path() {
++    # Newer multiple-output-optimized stdenv has a variable $outputLib,
++    # which in turn specifies another variable which then is used as
++    # the destination for the library contents (${!outputLib}/lib).
++    # We export this so it is available to subprocesses, such as giscanner,
++    # which we patch to prioritize this variable if available.
++    export NIX_GOBJECT_INTROSPECTION_DEFAULT_FALLBACK_LIBPATH=${!outputLib}
++}
++
+ addEnvHooks "$targetOffset" make_gobject_introspection_find_gir_files
++addEnvHooks "$targetOffset" export_gobject_introspection_fallback_path
+ 
+ giDiscoverSelf() {
+     if [ -d "$prefix/lib/girepository-1.0" ]; then
