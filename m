@@ -1,47 +1,57 @@
-From: "Anish Pallati" <i@anish.land>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] keycloak.plugins: throw on unsupported platforms
-Date: Thu, 18 Dec 2025 23:39:46 +0000
-Message-ID: <472219.patch.3d00fdf5d729@nixpkgs.nixlore.dev>
-In-Reply-To: <472219@nixpkgs.nixlore.dev>
-References: <472219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typodermic-free-fonts: 2024-04 -> 2024-12
+Date: Thu, 18 Dec 2025 23:39:52 +0000
+Message-ID: <472220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219/commits/3d00fdf5d7290167b3d351152d7a9a3700d3b79a
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472220
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keycloak/keycloak-discord/default.nix     | 3 ++-
- pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-index 7e43e863d8bb..0e85c71c99a7 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-@@ -24,7 +24,8 @@ maven.buildMavenPackage rec {
-         "x86_64-linux" = "sha256-uhm++MGgTN32/xbHNd+Z3Hes9Q5tl8ztIQ92LxMWKjg=";
-       };
-     in
--    mvnHashes.${stdenv.hostPlatform.system};
-+    mvnHashes.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
-index 2b7e478215d9..7ae12fc8023a 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
-@@ -24,7 +24,8 @@ maven.buildMavenPackage rec {
-         "x86_64-linux" = "sha256-oHMkzXHR4mETH6VsxhFuap3AcjvTXytNkKlLY/mzT3g=";
-       };
-     in
--    mvnHashes.${stdenv.hostPlatform.system};
-+    mvnHashes.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   installPhase = ''
-     runHook preInstall
+2024-04 is a 404 now, so upgrade to the newer 2024-12 version.
+
+Partially addresses #471645
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472220
+base-commit: 998ba3a05362fcc3eb86bafb0356aed40be91ad3
