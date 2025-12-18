@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.4 -> 1.3.5
-Date: Thu, 18 Dec 2025 16:00:40 +0000
-Message-ID: <471778.r3593726216@nixpkgs.nixlore.dev>
-In-Reply-To: <471778@nixpkgs.nixlore.dev>
-References: <471778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbom2dot: Remove meta.mainProgram override; sbom4files: Set meta.mainProgram in python3Packages.sbom4files instead
+Date: Thu, 18 Dec 2025 16:01:42 +0000
+Message-ID: <471631.rc2631665697@nixpkgs.nixlore.dev>
+In-Reply-To: <471631.patch.6c15a7b11d1a@nixpkgs.nixlore.dev>
+References: <471631@nixpkgs.nixlore.dev> <471631.patch.6c15a7b11d1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471778#pullrequestreview-3593726216
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471631#discussion_r2631665697
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sb/sbom2dot/package.nix b/pkgs/by-name/sb/sbom2dot/package.nix
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Is it really the desired approach that we change the behaviour of `nix run ... sbom2dot`?
