@@ -1,27 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: add withVimKeys
-Date: Thu, 18 Dec 2025 21:36:28 +0000
-Message-ID: <471886.rc2632725044@nixpkgs.nixlore.dev>
-In-Reply-To: <471886.rc2632721565@nixpkgs.nixlore.dev>
-References: <471886@nixpkgs.nixlore.dev> <471886.rc2632721565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deploy-rs: 0-unstable-2024-06-05 -> 0-unstable-2025-12-18
+Date: Thu, 18 Dec 2025 21:36:56 +0000
+Message-ID: <472011.c3672361948@nixpkgs.nixlore.dev>
+In-Reply-To: <472011@nixpkgs.nixlore.dev>
+References: <472011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471886#discussion_r2632725044
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472011#issuecomment-3672361948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
-> @@ -11,21 +12,28 @@
-> [...]
->      owner = "htop-dev";
->      repo = "htop";
-> -    tag = version;
-> +    tag = finalAttrs.version;
->      hash = "sha256-fVqQwXbJus2IVE1Bzf3yJJpKK4qcZN/SCTX1XYkiHhU=";
->    };
->  
-> +  patches = lib.optional withVimKeys (fetchpatch2 {
-
-That is fine, it is not expect for you to.
+Successfully created backport PR for `release-25.05`:
+- #472186
