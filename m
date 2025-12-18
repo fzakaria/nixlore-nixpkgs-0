@@ -1,42 +1,25 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] akkoma-fe: 3.15.0 -> 3.12.0
+Subject: =?utf-8?q?Insufficiently_specific_bounds_checking_on_authorization_header?= =?utf-8?q?_could_lead_to_=E2=80=A6?=
 Date: Thu, 18 Dec 2025 10:03:26 +0000
-Message-ID: <471946.patch.e03378758214@nixpkgs.nixlore.dev>
-In-Reply-To: <471946@nixpkgs.nixlore.dev>
-References: <471946@nixpkgs.nixlore.dev>
+Message-ID: <471947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471946/commits/e0337875821450a7ba99d0f2b01145c9339f5b74
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471947
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in fact an upgrade, for some reason.
----
- pkgs/by-name/ak/akkoma-fe/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+- [CVE-2025-8396](https://nvd.nist.gov/vuln/detail/CVE-2025-8396)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0015)
+- affected package maintainers: cc @jpds
 
-diff --git a/pkgs/by-name/ak/akkoma-fe/package.nix b/pkgs/by-name/ak/akkoma-fe/package.nix
-index ce282974eac4..3facfce8a776 100644
---- a/pkgs/by-name/ak/akkoma-fe/package.nix
-+++ b/pkgs/by-name/ak/akkoma-fe/package.nix
-@@ -15,14 +15,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "akkoma-fe";
--  version = "3.15.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitea {
-     domain = "akkoma.dev";
-     owner = "AkkomaGang";
-     repo = "akkoma-fe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VKYeJwAc4pMpF1dWBnx5D39ffNk7eGpJI2es+GAxdow=";
-+    hash = "sha256-DK+KLAcT/10qhwmB+GoHN/7nOKJEJ32zSao8/fjgW7E=";
-+    # archive export endpoint on akkoma.dev 500s
-+    forceFetchGit = true;
-   };
- 
-   offlineCache = fetchYarnDeps {
+## Description
+
+Insufficiently specific bounds checking on authorization header could lead to denial of service in the Temporal server on all platforms due to excessive memory allocation.This issue affects all platforms and versions of OSS Server prior to 1.26.3, 1.27.3, and 1.28.1 (i.e., fixed in 1.26.3, 1.27.3, and 1.28.1 and later). Temporal Cloud services are not impacted.
+
+Affected packages
+- `temporal`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471947
