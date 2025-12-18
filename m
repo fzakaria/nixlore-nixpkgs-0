@@ -1,10 +1,12 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teapot: update src
-Date: Thu, 18 Dec 2025 03:53:33 +0000
-Message-ID: <471871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teapot: update src
+Date: Thu, 18 Dec 2025 03:53:34 +0000
+Message-ID: <471871.patch.173e1b6a1111@nixpkgs.nixlore.dev>
+In-Reply-To: <471871@nixpkgs.nixlore.dev>
+References: <471871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471871/commits/173e1b6a1111d3359ef3feb20d1371d3c80cda5d
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Reference: https://repology.org/project/teapot/information
 Reference: https://github.com/NixOS/nixpkgs/issues/471645
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/te/teapot/package.nix | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471871
-base-commit: def3da69945bbe338c373fddad5a1bb49cf199ce
+diff --git a/pkgs/by-name/te/teapot/package.nix b/pkgs/by-name/te/teapot/package.nix
+index 7bfa9a9f6f8e..89fdd6b4b214 100644
+--- a/pkgs/by-name/te/teapot/package.nix
++++ b/pkgs/by-name/te/teapot/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
++  fetchzip,
+   cmake,
+   libtirpc,
+   ncurses,
+@@ -11,17 +11,11 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "teapot";
+   version = "2.3.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "museoa";
+-    repo = "teapot";
+-    tag = finalAttrs.version;
+-    hash = "sha256-38XFjRzOGasr030f+mRYT+ptlabpnVJfa+1s7ZAjS+k=";
++  src = fetchzip {
++    url = "https://www.syntax-k.de/projekte/teapot/teapot-${finalAttrs.version}.tar.gz";
++    hash = "sha256-wzAwZwOMeTsuR5LhfjspGdejT6X1V8YJ8B7v9pcbxaY=";
+   };
+ 
+-  prePatch = ''
+-    cd src
+-  '';
+-
+   patches = [
+     # include a local file in order to make cc happy
+     ./001-fix-warning.patch
+@@ -42,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+   env.NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
+   NIX_LDFLAGS = [ "-ltirpc" ];
+ 
+-  cmakeConfigureFlags = [
+-    "-DENABLE_HELP=OFF"
+-  ];
+-
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
+@@ -78,8 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+     mainProgram = "teapot";
+-    homepage = "https://github.com/museoa/teapot";
+-    changelog = "https://github.com/museoa/teapot/releases/tag/${finalAttrs.version}";
++    homepage = "https://www.syntax-k.de/projekte/teapot/";
++    changelog = "https://www.syntax-k.de/projekte/teapot/";
+   };
+ })
+ # TODO: patch/fix FLTK building
