@@ -1,55 +1,200 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htop: add withVimKeys
-Date: Thu, 18 Dec 2025 05:22:20 +0000
-Message-ID: <471886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htop: add withVimKeys
+Date: Thu, 18 Dec 2025 05:22:21 +0000
+Message-ID: <471886.patch.b6581cc7e458@nixpkgs.nixlore.dev>
+In-Reply-To: <471886@nixpkgs.nixlore.dev>
+References: <471886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471886/commits/b6581cc7e458e3d4e2d9a9a9ae997d093df2a52e
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Reference: https://github.com/NixOS/nixpkgs/issues/471645
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ht/htop-vim/package.nix | 91 ----------------------------
+ pkgs/by-name/ht/htop/package.nix     | 25 +++++---
+ pkgs/top-level/all-packages.nix      |  2 +
+ 3 files changed, 20 insertions(+), 98 deletions(-)
+ delete mode 100644 pkgs/by-name/ht/htop-vim/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471886
-base-commit: def3da69945bbe338c373fddad5a1bb49cf199ce
+diff --git a/pkgs/by-name/ht/htop-vim/package.nix b/pkgs/by-name/ht/htop-vim/package.nix
+deleted file mode 100644
+index 551573ef16d1..000000000000
+--- a/pkgs/by-name/ht/htop-vim/package.nix
++++ /dev/null
+@@ -1,91 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  fetchpatch2,
+-  stdenv,
+-  autoreconfHook,
+-  pkg-config,
+-  ncurses,
+-  libcap,
+-  libnl,
+-  sensorsSupport ? stdenv.hostPlatform.isLinux,
+-  lm_sensors,
+-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+-  systemdLibs,
+-}:
+-
+-assert systemdSupport -> stdenv.hostPlatform.isLinux;
+-
+-stdenv.mkDerivation rec {
+-  pname = "htop-vim";
+-  version = "3.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "htop-dev";
+-    repo = "htop-vim";
+-    rev = version;
+-    hash = "sha256-4M2Kzy/tTpIZzpyubnXWywQh7Np5InT4sYkVG2v6wWs";
+-  };
+-
+-  patches = [
+-    (fetchpatch2 {
+-      name = "vim-keybindings.patch";
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/vim-keybindings.patch?h=htop-vim&id=d10f022b3ca1207200187a55f5b116a5bd8224f7";
+-      hash = "sha256-fZDTA2dCOmXxUYD6Wm41q7TxL7fgQOj8a/8yJC7Zags=";
+-    })
+-  ];
+-
+-  # upstream removed pkg-config support and uses dlopen now
+-  postPatch =
+-    let
+-      libnlPath = lib.getLib libnl;
+-    in
+-    lib.optionalString stdenv.hostPlatform.isLinux ''
+-      substituteInPlace configure.ac \
+-        --replace-fail /usr/include/libnl3 ${lib.getDev libnl}/include/libnl3
+-      substituteInPlace linux/LibNl.c \
+-        --replace-fail libnl-3.so ${libnlPath}/lib/libnl-3.so \
+-        --replace-fail libnl-genl-3.so ${libnlPath}/lib/libnl-genl-3.so
+-    '';
+-
+-  nativeBuildInputs = [ autoreconfHook ] ++ lib.optional stdenv.hostPlatform.isLinux pkg-config;
+-
+-  buildInputs = [
+-    ncurses
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libcap
+-    libnl
+-  ]
+-  ++ lib.optional sensorsSupport lm_sensors
+-  ++ lib.optional systemdSupport systemdLibs;
+-
+-  configureFlags = [
+-    "--enable-unicode"
+-    "--sysconfdir=/etc"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    "--enable-affinity"
+-    "--enable-capabilities"
+-    "--enable-delayacct"
+-  ]
+-  ++ lib.optional sensorsSupport "--enable-sensors";
+-
+-  postFixup =
+-    let
+-      optionalPatch = pred: so: lib.optionalString pred "patchelf --add-needed ${so} $out/bin/htop";
+-    in
+-    lib.optionalString (!stdenv.hostPlatform.isStatic) ''
+-      ${optionalPatch sensorsSupport "${lib.getLib lm_sensors}/lib/libsensors.so"}
+-      ${optionalPatch systemdSupport "${systemdLibs}/lib/libsystemd.so"}
+-    '';
+-
+-  meta = {
+-    description = "Interactive process viewer, with vim-style keybindings";
+-    homepage = "https://aur.archlinux.org/packages/htop-vim";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ thiagokokada ];
+-    mainProgram = "htop";
+-  };
+-}
+diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
+index b6d7221d73cb..61aa17313e6a 100644
+--- a/pkgs/by-name/ht/htop/package.nix
++++ b/pkgs/by-name/ht/htop/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   stdenv,
+   autoreconfHook,
+   pkg-config,
+@@ -11,21 +12,28 @@
+   lm_sensors,
+   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+   systemdLibs,
++  withVimKeys ? false,
+ }:
+ 
+ assert systemdSupport -> stdenv.hostPlatform.isLinux;
+ 
+-stdenv.mkDerivation rec {
+-  pname = "htop";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "htop" + lib.optionalString withVimKeys "-vim";
+   version = "3.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "htop-dev";
+     repo = "htop";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-fVqQwXbJus2IVE1Bzf3yJJpKK4qcZN/SCTX1XYkiHhU=";
+   };
+ 
++  patches = lib.optional withVimKeys (fetchpatch2 {
++    name = "vim-keybindings.patch";
++    url = "https://aur.archlinux.org/cgit/aur.git/plain/vim-keybindings.patch?h=htop-vim&id=d10f022b3ca1207200187a55f5b116a5bd8224f7";
++    hash = "sha256-fZDTA2dCOmXxUYD6Wm41q7TxL7fgQOj8a/8yJC7Zags=";
++  });
++
+   # upstream removed pkg-config support and uses dlopen now
+   postPatch =
+     let
+@@ -72,16 +80,19 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   meta = {
+-    description = "Interactive process viewer";
+-    homepage = "https://htop.dev";
++    description =
++      "Interactive process viewer" + lib.optionalString withVimKeys ", with vim-style keybindings";
++    homepage =
++      if withVimKeys then "https://aur.archlinux.org/packages/htop-vim" else "https://htop.dev";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+       rob
+       relrod
+       SuperSandro2000
++      thiagokokada
+     ];
+-    changelog = "https://github.com/htop-dev/htop/blob/${version}/ChangeLog";
++    changelog = "https://github.com/htop-dev/htop/blob/${finalAttrs.version}/ChangeLog";
+     mainProgram = "htop";
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 83f5c07ec7d3..9ccc3a6df7a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1061,6 +1061,8 @@ with pkgs;
+     }
+   );
+ 
++  htop-vim = htop.override { withVimKeys = true; };
++
+   inherit (callPackages ../tools/networking/iroh/default.nix { })
+     iroh-relay
+     iroh-dns-server
