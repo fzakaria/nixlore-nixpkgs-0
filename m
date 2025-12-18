@@ -1,52 +1,41 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/29] vmTools: update Oracle Linux 9 package list hashes
-Date: Thu, 18 Dec 2025 06:23:08 +0000
-Message-ID: <471901.patch.b80421ae9066@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/29] vmTools: add documentation for updating Amazon Linux 2023 GUID
+Date: Thu, 18 Dec 2025 06:23:09 +0000
+Message-ID: <471901.patch.97e4caee7085@nixpkgs.nixlore.dev>
 In-Reply-To: <471901@nixpkgs.nixlore.dev>
 References: <471901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901/commits/b80421ae9066621943d35dc6cfef456912971f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901/commits/97e4caee70857e572329c2cd3986fe34308158bd
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oracle provides versioned URLs for baseos but not appstream. Since we
-can't mix versioned baseos with rolling appstream due to package version
-dependencies (glibc mismatch), we keep using rolling URLs for both.
-
-Add comment explaining this limitation.
+Amazon Linux 2023 uses GUID-based URLs that don't allow directory
+listing, making updates non-trivial. Add a comment explaining how to
+find the current GUID by either running an AL2023 container or checking
+the docker-library/repo-info repository.
 ---
- pkgs/build-support/vm/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/build-support/vm/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 4f9b1b8217cd..8b185d5c8614 100644
+index 8b185d5c8614..805ac8afb950 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -1220,17 +1220,20 @@ let
+@@ -1250,6 +1250,14 @@ let
        unifiedSystemDir = true;
      };
  
-+    # Oracle provides versioned URLs for baseos (e.g., OL9/7/baseos/base/) but not for appstream.
-+    # We can't mix versioned baseos with rolling appstream due to package version dependencies,
-+    # so we use rolling URLs for both. These may need hash updates when Oracle releases new versions.
-     oracle9x86_64 = {
-       name = "oracle-9-x86_64";
-       fullName = "Oracle Linux 9 (x86_64)";
-       packagesLists = [
-         (fetchurl {
--          url = "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/repodata/edda5aa6dc1ad233cd5fe29838e535ef959cd291be343844e127e29c290f93ca-primary.xml.gz";
--          hash = "sha256-7dpaptwa0jPNX+KYOOU175Wc0pG+NDhE4SfinCkPk8o=";
-+          url = "https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/x86_64/repodata/22683534c792aff59db7dc398a72291012dce25a2873843c004be83f85587822-primary.xml.gz";
-+          hash = "sha256-Img1NMeSr/Wdt9w5inIpEBLc4looc4Q8AEvoP4VYeCI=";
-         })
-         (fetchurl {
--          url = "https://yum.oracle.com/repo/OracleLinux/OL9/appstream/x86_64/repodata/4d559ceb3228c2f734d1bcbc79079141e4ce1f2abd90ce77f7f8e31d1deb77b2-primary.xml.gz";
--          hash = "sha256-TVWc6zIowvc00by8eQeRQeTOHyq9kM539/jjHR3rd7I=";
-+          url = "https://yum.oracle.com/repo/OracleLinux/OL9/appstream/x86_64/repodata/2a1fe56f0dabfcb0fcd6bcddbb5ca6052ac1a6ac124498d95578416c06162e0d-primary.xml.gz";
-+          hash = "sha256-Kh/lbw2r/LD81rzdu1ymBSrBpqwSRJjZVXhBbAYWLg0=";
-         })
-       ];
-       urlPrefixes = [
++    # Amazon Linux 2023 uses GUID-based URLs that don't allow directory listing.
++    # To update: The GUID corresponds to a specific AL2023 release version. You can find the
++    # current GUID by either:
++    #   1. Running an AL2023 container: `docker run -it amazonlinux:2023 dnf repolist -v`
++    #      and extracting the GUID from the Repo-baseurl field
++    #   2. Checking https://github.com/docker-library/repo-info/blob/master/repos/amazonlinux/local/latest.md
++    #      which tracks the repository URLs from the official Docker image
++    # Release notes: https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes.html
+     amazon2023x86_64 = {
+       name = "amazon-2023-x86_64";
+       fullName = "Amazon Linux 2023 (x86_64)";
