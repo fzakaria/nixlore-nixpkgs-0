@@ -1,16 +1,17 @@
-From: "Guruk13" <Guruk13@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update weston 14.0.1 -> 14.0.2
-Date: Thu, 18 Dec 2025 13:42:06 +0000
-Message-ID: <471688.c3670352719@nixpkgs.nixlore.dev>
-In-Reply-To: <471688@nixpkgs.nixlore.dev>
-References: <471688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.1209.0 -> 2025.1218.0
+Date: Thu, 18 Dec 2025 13:47:54 +0000
+Message-ID: <471770.r3593091654@nixpkgs.nixlore.dev>
+In-Reply-To: <471770@nixpkgs.nixlore.dev>
+References: <471770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471688#issuecomment-3670352719
-X-GitHub-Login: Guruk13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471770#pullrequestreview-3593091654
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog found 
-https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1732
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
