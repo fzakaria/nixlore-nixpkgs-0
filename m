@@ -1,19 +1,27 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyfin-media-player: rename to jellyfin-desktop
-Date: Thu, 18 Dec 2025 10:41:26 +0000
-Message-ID: <470833.c3669633828@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 10:59:57 +0000
+Message-ID: <470833.c3669709261@nixpkgs.nixlore.dev>
 In-Reply-To: <470833@nixpkgs.nixlore.dev>
 References: <470833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470833#issuecomment-3669633828
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470833#issuecomment-3669709261
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the new patch file the Jellyfin Desktop app now works on Mac.
+## `nixpkgs-review` result
 
-I have retested it on NixOS to make sure and it still works, so this should be ready for review now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If anyone would like to test it to confirm feel free :)
+Command: `nixpkgs-review pr 470833`
+Commit: `8f12d91b77be91b90c229faeee17fb6ad33a3e1d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jellyfin-desktop
