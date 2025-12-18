@@ -1,19 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Thu, 18 Dec 2025 12:46:52 +0000
-Message-ID: <471851.c3670119713@nixpkgs.nixlore.dev>
-In-Reply-To: <471851@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 12:49:28 +0000
+Message-ID: <471851.rc2630940440@nixpkgs.nixlore.dev>
+In-Reply-To: <471851.patch.fc180191def1@nixpkgs.nixlore.dev>
+References: <471851@nixpkgs.nixlore.dev> <471851.patch.fc180191def1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#issuecomment-3670119713
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#discussion_r2630940440
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But either way, I think we should merge this promptly as it's a correctness fix for a core part of nixpkgs. If any issues are pointed out post-merge they can be dealt with in follow-up PRs.
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -142,18 +142,20 @@ for url in "${urls[@]}"; do
+> [...]
+> +unset urlsResolved
+>  
+>  # Restore globbing settings
+>  set +o noglob
+>  
+>  if test -n "$showURLs"; then
+> -    echo "$urls" > $out
+> +    echo "$urls[*]" > $out
 
-~I agree.~
+> Wait a minute. I found a syntax error in the seldom-checked `showURL` feature.
 
-Wait a minute. I found a syntax error in the seldom-checked `showURL` feature.
+Ah good spot!
