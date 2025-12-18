@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: fix hash
-Date: Thu, 18 Dec 2025 09:05:01 +0000
-Message-ID: <471200.c3669219002@nixpkgs.nixlore.dev>
-In-Reply-To: <471200@nixpkgs.nixlore.dev>
-References: <471200@nixpkgs.nixlore.dev>
+Subject: Re: karakeep: tries (and fails) to write to image cache directory in /nix/store/
+Date: Thu, 18 Dec 2025 09:23:11 +0000
+Message-ID: <471389.c3669291258@nixpkgs.nixlore.dev>
+In-Reply-To: <471389@nixpkgs.nixlore.dev>
+References: <471389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471200#issuecomment-3669219002
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471389#issuecomment-3669291258
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like yet another github CI issue, I'll rebase+retry in a few hours: https://github.com/NixOS/nixpkgs/actions/runs/20331211067/job/58406695266
+Just a quick question before I go further, is this the problem I fixed in #416531?
