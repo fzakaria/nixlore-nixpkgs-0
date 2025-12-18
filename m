@@ -1,15 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 6.10.0 -> 6.11.0
-Date: Thu, 18 Dec 2025 23:14:07 +0000
-Message-ID: <472152.merged.1766099647@nixpkgs.nixlore.dev>
-In-Reply-To: <472152@nixpkgs.nixlore.dev>
-References: <472152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlit-tui: init at 1.0.1
+Date: Thu, 18 Dec 2025 23:14:22 +0000
+Message-ID: <472154.rc2632952172@nixpkgs.nixlore.dev>
+In-Reply-To: <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
+References: <472154@nixpkgs.nixlore.dev> <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472152
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472154#discussion_r2632952172
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1874d1a13934688436e2de139d0ccad35eaefcc8.
+> diff --git a/pkgs/by-name/sq/sqlit-tui/package.nix b/pkgs/by-name/sq/sqlit-tui/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +
+> +  disabledTests = [
+> +    "tests/ui/"
+> +    "test_installer_cancel_terminates_process" # timeout error
+> +  ];
+> +
+> +  meta = {
+> +    description = "The lazygit of SQL databases - a lightweight TUI for SQL Server, PostgreSQL, MySQL, SQLite, and more";
+
+```suggestion
+    description = "Lightweight TUI for SQL Server, PostgreSQL, MySQL, SQLite, and more";
+```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
