@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
-Date: Thu, 18 Dec 2025 09:51:44 +0000
-Message-ID: <471911.c3669412571@nixpkgs.nixlore.dev>
-In-Reply-To: <471911@nixpkgs.nixlore.dev>
-References: <471911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.85.116 -> 1.85.117
+Date: Thu, 18 Dec 2025 09:52:29 +0000
+Message-ID: <471937.merged.1766051549@nixpkgs.nixlore.dev>
+In-Reply-To: <471937@nixpkgs.nixlore.dev>
+References: <471937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3669412571
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471937
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon I am really not familiar with this ecosystem, does this change look OK? I'd like to merge it to get things moving on staging-next.
+Merged into release-25.05 as 18ea7404462e37db6027b3c7856d0f47c7965244.
