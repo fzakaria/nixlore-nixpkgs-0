@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.syntax-tree-surfer: drop archived plugin
-Date: Thu, 18 Dec 2025 22:53:05 +0000
-Message-ID: <472206.patch.393a85b03e43@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.playground: drop archived plugin
+Date: Thu, 18 Dec 2025 22:53:06 +0000
+Message-ID: <472206.patch.c10d9365fc5e@nixpkgs.nixlore.dev>
 In-Reply-To: <472206@nixpkgs.nixlore.dev>
 References: <472206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472206/commits/393a85b03e4339c62afad55887788f704ca9805f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472206/commits/c10d9365fc5e2b1113dd4d4400dbec99ef41f373
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,50 +15,49 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
  pkgs/applications/editors/vim/plugins/aliases.nix      | 1 +
- pkgs/applications/editors/vim/plugins/overrides.nix    | 8 --------
+ pkgs/applications/editors/vim/plugins/overrides.nix    | 7 -------
  pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 -
- 3 files changed, 1 insertion(+), 9 deletions(-)
+ 3 files changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
-index 61d5eb6f4f61..ba7965e8c75f 100644
+index ba7965e8c75f..1438014b4023 100644
 --- a/pkgs/applications/editors/vim/plugins/aliases.nix
 +++ b/pkgs/applications/editors/vim/plugins/aliases.nix
-@@ -139,6 +139,7 @@ mapAliases (
-     Supertab = supertab;
-     surround = vim-surround;
-     Syntastic = syntastic;
-+    syntax-tree-surfer = throw "syntax-tree-surfer has been archived"; # Added 2025-12-18
-     SyntaxRange = vim-SyntaxRange;
-     table-mode = vim-table-mode;
-     tabpagebuffer = tabpagebuffer-vim;
+@@ -111,6 +111,7 @@ mapAliases (
+     open-browser = open-browser-vim;
+     pathogen = vim-pathogen;
+     peskcolor-vim = throw "peskcolor-vim has been removed: abandoned by upstream"; # Added 2024-08-23
++    playground = throw "playground has been archived"; # Added 2025-12-18
+     polyglot = vim-polyglot;
+     prettyprint = vim-prettyprint;
+     pure-lua = lib.warnOnInstantiate "Please replace 'pure-lua' with 'moonlight-nvim' as this name was an error" moonlight-nvim; # Added 2025-11-17
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index a49caf113164..fc551c43de1d 100644
+index fc551c43de1d..87a7a91ac9c3 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3370,14 +3370,6 @@ assertNoAdditions {
-       };
-     });
+@@ -3009,13 +3009,6 @@ assertNoAdditions {
+     dependencies = [ self.LibDeflate-nvim ];
+   };
  
--  syntax-tree-surfer = super.syntax-tree-surfer.overrideAttrs (old: {
--    dependencies = [ self.nvim-treesitter ];
+-  playground = super.playground.overrideAttrs {
+-    dependencies = with self; [
+-      # we need the 'query' grammar to make
+-      (nvim-treesitter.withPlugins (p: [ p.query ]))
+-    ];
+-  };
 -
--    meta = old.meta // {
--      maintainers = with lib.maintainers; [ callumio ];
--    };
--  });
--
-   tardis-nvim = super.tardis-nvim.overrideAttrs (old: {
-     dependencies = [ self.plenary-nvim ];
-     meta = old.meta // {
+   poimandres-nvim = super.poimandres-nvim.overrideAttrs {
+     # Optional treesitter support
+     nvimSkipModules = "poimandres.highlights";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 41e1ad3fed83..47ce8dbbd0fa 100644
+index 47ce8dbbd0fa..0f354e6b5181 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1131,7 +1131,6 @@ https://github.com/AndrewRadev/switch.vim/,,
- https://github.com/Wansmer/symbol-usage.nvim/,HEAD,
- https://github.com/simrat39/symbols-outline.nvim/,,
- https://github.com/vim-syntastic/syntastic/,,
--https://github.com/ziontee113/syntax-tree-surfer/,HEAD,
- https://github.com/nanozuki/tabby.nvim/,HEAD,
- https://github.com/kdheepak/tabline.nvim/,,
- https://github.com/vim-scripts/tabmerge/,,
+@@ -996,7 +996,6 @@ https://github.com/motus/pig.vim/,,
+ https://github.com/weirongxu/plantuml-previewer.vim/,HEAD,
+ https://github.com/aklt/plantuml-syntax/,,
+ https://github.com/goropikari/plantuml.nvim/,HEAD,
+-https://github.com/nvim-treesitter/playground/,,
+ https://github.com/olivercederborg/poimandres.nvim/,HEAD,
+ https://github.com/epwalsh/pomo.nvim/,HEAD,
+ https://github.com/dleonard0/pony-vim-syntax/,,
