@@ -1,167 +1,36 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] {workflows/lint,ci/github-script}: lint commit messages
-Date: Thu, 18 Dec 2025 14:21:27 +0000
-Message-ID: <472040.patch.815c8b1be4de@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] exim: 4.99 -> 4.99.1
+Date: Thu, 18 Dec 2025 14:21:28 +0000
+Message-ID: <472040.patch.24e665fbd7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/815c8b1be4de51e147b32dbcac46b66e64d7805e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/24e665fbd7edebc7f59c71ed1b51b86f445c7d32
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/lint.yml       | 22 ++++++++
- ci/github-script/lint-commits.js | 90 ++++++++++++++++++++++++++++++++
- ci/github-script/run             | 11 ++++
- 3 files changed, 123 insertions(+)
- create mode 100644 ci/github-script/lint-commits.js
+ pkgs/by-name/ex/exim/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index 4c18d3f7d1b6..c0e82c194eae 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -124,3 +124,25 @@ jobs:
-             echo "If you're having trouble, ping @NixOS/nixpkgs-vet"
-             exit "$exitCode"
-           fi
-+
-+  commits:
-+    runs-on: ubuntu-slim
-+    timeout-minutes: 5
-+    steps:
-+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
-+        with:
-+          persist-credentials: false
-+          path: trusted
-+          sparse-checkout: |
-+            ci/github-script
-+      - name: Check commit messages
-+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-+        with:
-+          script: |
-+            const checkCommitMessages = require('./trusted/ci/github-script/lint-commits.js')
-+
-+            checkCommitMessages({
-+              github,
-+              context,
-+              core,
-+            })
-diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
-new file mode 100644
-index 000000000000..1824c538b22f
---- /dev/null
-+++ b/ci/github-script/lint-commits.js
-@@ -0,0 +1,90 @@
-+// @ts-check
-+const { classify } = require('../supportedBranches.js')
-+
-+/**
-+ * @param {{
-+ *  github: InstanceType<import('@actions/github/lib/utils').GitHub>,
-+ *  context: import('@actions/github/lib/context').Context
-+ *  core: import('@actions/core')
-+ * }} CheckCommitMessagesProps
-+ */
-+async function checkCommitMessages({ github, context, core }) {
-+  // Do not run on merge groups: it'd be much harder, and there is no need
-+  // (changes to the target branch can't change commit messages on the base branch).
-+  const pull_number = context.payload.pull_request?.number
-+  if (!pull_number) {
-+    core.info('This is not a pull request. Skipping checks.')
-+    return
-+  }
-+
-+  const pr = (
-+    await github.rest.pulls.get({
-+      ...context.repo,
-+      pull_number,
-+    })
-+  ).data
-+
-+  const baseBranchType = classify(
-+    pr.base.ref.replace(/^refs\/heads\//, ''),
-+  ).type
-+  const headBranchType = classify(
-+    pr.head.ref.replace(/^refs\/heads\//, ''),
-+  ).type
-+
-+  if (
-+    baseBranchType.includes('development') &&
-+    headBranchType.includes('development')
-+  ) {
-+    // This matches, for example, PRs from staging-next to master, or vice versa.
-+    // Ignore them: we should only care about PRs introducing *new* commits.
-+    core.info(
-+      'This PR is from one development branch to another. Skipping checks.',
-+    )
-+    return
-+  }
-+
-+  const commits = await github.paginate(github.rest.pulls.listCommits, {
-+    ...context.repo,
-+    pull_number,
-+  })
-+
-+  const failures = new Set()
-+
-+  for (const commit of commits) {
-+    const message = commit.commit.message
-+    const firstLine = message.split('\n')[0]
-+
-+    const logMsgStart = `Commit ${commit.sha}'s message's subject ("${firstLine}")`
-+
-+    if (!firstLine.includes(':')) {
-+      core.error(
-+        `${logMsgStart} was detected as not meeting our guidelines because ` +
-+          'it does not contain a colon. There are likely other issues as well.',
-+      )
-+      failures.add(commit.sha)
-+    }
-+
-+    if (firstLine.endsWith('.')) {
-+      core.error(
-+        `${logMsgStart} was detected as not meeting our guidelines because ` +
-+          'it ends in a period. There may be other issues as well.',
-+      )
-+      failures.add(commit.sha)
-+    }
-+
-+    if (!failures.has(commit.sha)) {
-+      core.info(`${logMsgStart} passed our automated checks!`)
-+    }
-+  }
-+
-+  if (failures.size !== 0) {
-+    core.error(
-+      'Please review the guidelines at ' +
-+        'https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions, ' +
-+        'as well as the applicable area-specific guidelines linked there.',
-+    )
-+    core.setFailed('Committers: merging is discouraged.')
-+  }
-+}
-+
-+module.exports = checkCommitMessages
-diff --git a/ci/github-script/run b/ci/github-script/run
-index 8a2906606cac..095768f317da 100755
---- a/ci/github-script/run
-+++ b/ci/github-script/run
-@@ -94,4 +94,15 @@ program
-     await run(getTeams, owner, repo, undefined, { ...options, outFile })
-   })
+diff --git a/pkgs/by-name/ex/exim/package.nix b/pkgs/by-name/ex/exim/package.nix
+index 2ee910bcb939..b7774c1925a9 100644
+--- a/pkgs/by-name/ex/exim/package.nix
++++ b/pkgs/by-name/ex/exim/package.nix
+@@ -39,11 +39,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "exim";
+-  version = "4.99";
++  version = "4.99.1";
  
-+program
-+  .command('lint-commits')
-+  .description('Lint for common errors in commit messages')
-+  .argument('<owner>', 'Owner of the GitHub repository to run on (Example: NixOS)')
-+  .argument('<repo>', 'Name of the GitHub repository to run on (Example: nixpkgs)')
-+  .argument('<pr>', 'Number of the Pull Request to run on')
-+  .action(async (owner, repo, pr, options) => {
-+    const checkCommitMessages = (await import('./lint-commits.js')).default
-+    await run(checkCommitMessages, owner, repo, pr, options)
-+  })
-+
- await program.parse()
+   src = fetchurl {
+     url = "https://ftp.exim.org/pub/exim/exim4/${pname}-${version}.tar.xz";
+-    hash = "sha256-XfOLBC/6mpyNMbILyEgVWAcONhsG9ldghiKmKjJ63Lo=";
++    hash = "sha256-6ulnvUml+HmTO4xuyIwwR1ocZkYjITXzfwW1XbxONEc=";
+   };
+ 
+   enableParallelBuilding = true;
