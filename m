@@ -1,27 +1,31 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchutils: 0.4.2 -> 0.4.4 (#446436)
-Date: Thu, 18 Dec 2025 12:09:38 +0000
-Message-ID: <446670.c3669980233@nixpkgs.nixlore.dev>
-In-Reply-To: <446670@nixpkgs.nixlore.dev>
-References: <446670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson-tm-t88vi: init at 3.0.0.0
+Date: Thu, 18 Dec 2025 13:15:21 +0000
+Message-ID: <446904.rc2631062747@nixpkgs.nixlore.dev>
+In-Reply-To: <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
+References: <446904@nixpkgs.nixlore.dev> <446904.patch.ac07cc261b80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446670#issuecomment-3669980233
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446904#discussion_r2631062747
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to download for me:
-```console
-patchutils-0.4.4.tar.xz> trying http://cyberelk.net/tim/data/patchutils/stable/patchutils-0.4.4.tar.xz
-patchutils-0.4.4.tar.xz>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-patchutils-0.4.4.tar.xz>                                  Dload  Upload   Total   Spent    Left  Speed
-patchutils-0.4.4.tar.xz> 100   279 100   279   0     0  1373     0  --:--:-- --:--:-- --:--:--  1374
-patchutils-0.4.4.tar.xz>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-patchutils-0.4.4.tar.xz> curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+> diff --git a/pkgs/by-name/ep/epson-tm-t88vi/package.nix b/pkgs/by-name/ep/epson-tm-t88vi/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  buildInputs = [ cups ];
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    tar -zxf $src/tmx-cups-src-ThermalReceipt-${finalAttrs.version}.tar.gz --strip-components=1 -C .
+
+```suggestion
+    tar xf $src/tmx-cups-src-ThermalReceipt-${finalAttrs.version}.tar.gz --strip-components=1
 ```
 
-This should fix https://github.com/NixOS/nixpkgs/issues/446436 and https://github.com/NixOS/nixpkgs/issues/32084.
-
-I prepared a branch where we can rebuild all patches to test if their hash has changed by this update: https://github.com/gepbird/nixpkgs/commits/test/446670/.
+I don't see the point of using `-C .`.
