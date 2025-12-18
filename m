@@ -1,19 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tree-sitter-grammars: add licenses
-Date: Thu, 18 Dec 2025 18:46:17 +0000
-Message-ID: <472086.c3671716291@nixpkgs.nixlore.dev>
-In-Reply-To: <472086@nixpkgs.nixlore.dev>
-References: <472086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Thu, 18 Dec 2025 18:48:40 +0000
+Message-ID: <472119.rc2632262830@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.rc2632066991@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.rc2632066991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472086#issuecomment-3671716291
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632262830
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think adding a homepage is of much value tbh
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -778,7 +778,7 @@ assertNoAdditions {
+>      };
+>  
+>    codewindow-nvim = super.codewindow-nvim.overrideAttrs {
+> -    dependencies = [ self.nvim-treesitter ];
+> +    dependencies = [ self.nvim-treesitter-legacy ];
 
-I think this might be useful (even if generated) for automation. For instance  notice there is no "homepage" one can click for [tree-sitter-cpp](https://search.nixos.org/packages?channel=25.11&show=tree-sitter-grammars.tree-sitter-cpp&query=tree-sitter-cpp).
-
-I can imagine manual overrides descriptions for the org grammars since there are several (emacs one, the neovim one, then the neorg one).
+The problem comes in polluting dependencies of different version of `nvim-treesitter`. Someone who uses `nvim-treesitter` and any of these plugins will have conflicting versions in their config. I'm not certain of the best way to solve this.
