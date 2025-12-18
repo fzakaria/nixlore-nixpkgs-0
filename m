@@ -1,34 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-rst: 0.1.0 -> 0.2.0
-Date: Thu, 18 Dec 2025 13:29:28 +0000
-Message-ID: <472020.patch.af69c0779dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <472020@nixpkgs.nixlore.dev>
-References: <472020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/lint: fully skip the `commits` job in Merge Queues
+Date: Thu, 18 Dec 2025 13:36:01 +0000
+Message-ID: <472018.c3670329688@nixpkgs.nixlore.dev>
+In-Reply-To: <472018@nixpkgs.nixlore.dev>
+References: <472018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472020/commits/af69c0779dbb2c640225390bddf2d8194d5b7d3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472018#issuecomment-3670329688
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/grammar-sources.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If the `Test` workflow runs the `Lint / commits` job against this PR, then everything is working correctly.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-index 5adf5f2b26a4..220f480ae8f3 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-@@ -567,9 +567,9 @@
-   };
- 
-   rst = {
--    version = "0.1.0";
-+    version = "0.2.0";
-     url = "github:stsewd/tree-sitter-rst";
--    hash = "sha256-g3CovnXY15SkxAdVk15M4hAxizqLc551omwKKG+Vozg=";
-+    hash = "sha256-EYUn60fU2hMizL+4PITtzJFJKdBktoPjMsYJ1R70LdM=";
-   };
- 
-   ruby = {
+Seems to be working.
+
+A quirk of the `Test` workflow is that it runs in both `Test / PR` _and_ `Test / Merge Group`, because in reality `Test` is run on `pull_request` so `github.event.pull_request` is present even when running `merge-group.yml`.
+
+I don't think this is an issue, but if we want `Test` to more closely simulate production, we could pass around a `workflow_call` `input`. I suspect this would get messy, though.
