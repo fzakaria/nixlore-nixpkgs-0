@@ -1,200 +1,50 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] htop: add withVimKeys
-Date: Thu, 18 Dec 2025 14:21:37 +0000
-Message-ID: <472040.patch.b5292f6c7aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] osu-lazer-bin: 2025.1209.0 -> 2025.1218.0
+Date: Thu, 18 Dec 2025 14:21:38 +0000
+Message-ID: <472040.patch.a3e5b654bd4e@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/b5292f6c7aeac30c8c3250d9ed766ac133eaea99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/a3e5b654bd4e582cbbfa6545bf38ede3ffb89fc0
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference: https://github.com/NixOS/nixpkgs/issues/471645
 ---
- pkgs/by-name/ht/htop-vim/package.nix | 91 ----------------------------
- pkgs/by-name/ht/htop/package.nix     | 25 +++++---
- pkgs/top-level/all-packages.nix      |  2 +
- 3 files changed, 20 insertions(+), 98 deletions(-)
- delete mode 100644 pkgs/by-name/ht/htop-vim/package.nix
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ht/htop-vim/package.nix b/pkgs/by-name/ht/htop-vim/package.nix
-deleted file mode 100644
-index 551573ef16d1..000000000000
---- a/pkgs/by-name/ht/htop-vim/package.nix
-+++ /dev/null
-@@ -1,91 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  fetchpatch2,
--  stdenv,
--  autoreconfHook,
--  pkg-config,
--  ncurses,
--  libcap,
--  libnl,
--  sensorsSupport ? stdenv.hostPlatform.isLinux,
--  lm_sensors,
--  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
--  systemdLibs,
--}:
--
--assert systemdSupport -> stdenv.hostPlatform.isLinux;
--
--stdenv.mkDerivation rec {
--  pname = "htop-vim";
--  version = "3.4.0";
--
--  src = fetchFromGitHub {
--    owner = "htop-dev";
--    repo = "htop-vim";
--    rev = version;
--    hash = "sha256-4M2Kzy/tTpIZzpyubnXWywQh7Np5InT4sYkVG2v6wWs";
--  };
--
--  patches = [
--    (fetchpatch2 {
--      name = "vim-keybindings.patch";
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/vim-keybindings.patch?h=htop-vim&id=d10f022b3ca1207200187a55f5b116a5bd8224f7";
--      hash = "sha256-fZDTA2dCOmXxUYD6Wm41q7TxL7fgQOj8a/8yJC7Zags=";
--    })
--  ];
--
--  # upstream removed pkg-config support and uses dlopen now
--  postPatch =
--    let
--      libnlPath = lib.getLib libnl;
--    in
--    lib.optionalString stdenv.hostPlatform.isLinux ''
--      substituteInPlace configure.ac \
--        --replace-fail /usr/include/libnl3 ${lib.getDev libnl}/include/libnl3
--      substituteInPlace linux/LibNl.c \
--        --replace-fail libnl-3.so ${libnlPath}/lib/libnl-3.so \
--        --replace-fail libnl-genl-3.so ${libnlPath}/lib/libnl-genl-3.so
--    '';
--
--  nativeBuildInputs = [ autoreconfHook ] ++ lib.optional stdenv.hostPlatform.isLinux pkg-config;
--
--  buildInputs = [
--    ncurses
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    libcap
--    libnl
--  ]
--  ++ lib.optional sensorsSupport lm_sensors
--  ++ lib.optional systemdSupport systemdLibs;
--
--  configureFlags = [
--    "--enable-unicode"
--    "--sysconfdir=/etc"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    "--enable-affinity"
--    "--enable-capabilities"
--    "--enable-delayacct"
--  ]
--  ++ lib.optional sensorsSupport "--enable-sensors";
--
--  postFixup =
--    let
--      optionalPatch = pred: so: lib.optionalString pred "patchelf --add-needed ${so} $out/bin/htop";
--    in
--    lib.optionalString (!stdenv.hostPlatform.isStatic) ''
--      ${optionalPatch sensorsSupport "${lib.getLib lm_sensors}/lib/libsensors.so"}
--      ${optionalPatch systemdSupport "${systemdLibs}/lib/libsystemd.so"}
--    '';
--
--  meta = {
--    description = "Interactive process viewer, with vim-style keybindings";
--    homepage = "https://aur.archlinux.org/packages/htop-vim";
--    license = lib.licenses.gpl2Only;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ thiagokokada ];
--    mainProgram = "htop";
--  };
--}
-diff --git a/pkgs/by-name/ht/htop/package.nix b/pkgs/by-name/ht/htop/package.nix
-index b6d7221d73cb..61aa17313e6a 100644
---- a/pkgs/by-name/ht/htop/package.nix
-+++ b/pkgs/by-name/ht/htop/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   stdenv,
-   autoreconfHook,
-   pkg-config,
-@@ -11,21 +12,28 @@
-   lm_sensors,
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-   systemdLibs,
-+  withVimKeys ? false,
- }:
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index f9728d698c9b..63fe418be4ab 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -10,23 +10,23 @@
  
- assert systemdSupport -> stdenv.hostPlatform.isLinux;
+ let
+   pname = "osu-lazer-bin";
+-  version = "2025.1209.0";
++  version = "2025.1218.0";
  
--stdenv.mkDerivation rec {
--  pname = "htop";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "htop" + lib.optionalString withVimKeys "-vim";
-   version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "htop-dev";
-     repo = "htop";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-fVqQwXbJus2IVE1Bzf3yJJpKK4qcZN/SCTX1XYkiHhU=";
-   };
- 
-+  patches = lib.optional withVimKeys (fetchpatch2 {
-+    name = "vim-keybindings.patch";
-+    url = "https://aur.archlinux.org/cgit/aur.git/plain/vim-keybindings.patch?h=htop-vim&id=d10f022b3ca1207200187a55f5b116a5bd8224f7";
-+    hash = "sha256-fZDTA2dCOmXxUYD6Wm41q7TxL7fgQOj8a/8yJC7Zags=";
-+  });
-+
-   # upstream removed pkg-config support and uses dlopen now
-   postPatch =
-     let
-@@ -72,16 +80,19 @@ stdenv.mkDerivation rec {
-     '';
- 
-   meta = {
--    description = "Interactive process viewer";
--    homepage = "https://htop.dev";
-+    description =
-+      "Interactive process viewer" + lib.optionalString withVimKeys ", with vim-style keybindings";
-+    homepage =
-+      if withVimKeys then "https://aur.archlinux.org/packages/htop-vim" else "https://htop.dev";
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [
-       rob
-       relrod
-       SuperSandro2000
-+      thiagokokada
-     ];
--    changelog = "https://github.com/htop-dev/htop/blob/${version}/ChangeLog";
-+    changelog = "https://github.com/htop-dev/htop/blob/${finalAttrs.version}/ChangeLog";
-     mainProgram = "htop";
-   };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 408cf272f429..1b222327f191 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1061,6 +1061,8 @@ with pkgs;
+   src =
+     {
+       aarch64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
+-        hash = "sha256-qzmW9STCoIoz2+UGkybvB9AE536r3VghMahPFT020to=";
++        hash = "sha256-uuzXmpGvFucNwRXTcI2p5pEnDthXUo3ycMOEtm7cAhQ=";
+         stripRoot = false;
+       };
+       x86_64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Intel.zip";
+-        hash = "sha256-421KNsV4Nb3JSjJb0OMkdAEsb/YnI/st7Vio29WAtZs=";
++        hash = "sha256-0+5DilSzSdXSq9XevqH/tXdjVuMOaNk5Ve04o6oXIQo=";
+         stripRoot = false;
+       };
+       x86_64-linux = fetchurl {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
+-        hash = "sha256-42Fx3CxLcW97cxRXXCqPJ8NzRBnpi62IjxGLnSRkO4g=";
++        hash = "sha256-9TLdClS9+bDt0/cONsQjB5nUmis+rWOo5JAtw4oeGU0=";
+       };
      }
-   );
- 
-+  htop-vim = htop.override { withVimKeys = true; };
-+
-   inherit (callPackages ../tools/networking/iroh/default.nix { })
-     iroh-relay
-     iroh-dns-server
+     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
