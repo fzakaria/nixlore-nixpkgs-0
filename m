@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex-acp: 0.6.0 -> 0.7.3
-Date: Thu, 18 Dec 2025 23:56:14 +0000
-Message-ID: <472223.patch.28851a4daae7@nixpkgs.nixlore.dev>
-In-Reply-To: <472223@nixpkgs.nixlore.dev>
-References: <472223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] Firefox: 146.0 -> 146.0.1
+Date: Thu, 18 Dec 2025 23:56:49 +0000
+Message-ID: <472224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472223/commits/28851a4daae7ffe37cda8b91082716d1abe6dbcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472224
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex-acp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #472174.
 
-diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-index 928a7406e555..a7495f359b44 100644
---- a/pkgs/by-name/co/codex-acp/package.nix
-+++ b/pkgs/by-name/co/codex-acp/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "codex-acp";
--  version = "0.6.0";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "zed-industries";
-     repo = "codex-acp";
-     tag = "v${version}";
--    hash = "sha256-4up2F5p6vCnuaxo0NoUAXQt/yl2i4Roz6inTrFHoACI=";
-+    hash = "sha256-QePCPTQsuW69TieWqiseI+TZi0N+2VpqZjNryo83Qxg=";
-   };
- 
--  cargoHash = "sha256-dJehw2TPrBa9M87oKbvdz5KVPe+ARSkmiDaSqlUR8T8=";
-+  cargoHash = "sha256-HtprRteC5UBiX+3QJ+4z+DE2XVUEzBTlsnF8Fxwa2T8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472224
+base-commit: 1a967e151e20260380c1457e584292a3712fd1fb
