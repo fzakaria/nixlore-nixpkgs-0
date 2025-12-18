@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Delamox" <Delamox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {workflows/lint,ci/github-script}: lint commit messages
-Date: Thu, 18 Dec 2025 12:54:10 +0000
-Message-ID: <470523.c3670150996@nixpkgs.nixlore.dev>
-In-Reply-To: <470523@nixpkgs.nixlore.dev>
-References: <470523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: 1.21.5 -> 1.21.6
+Date: Thu, 18 Dec 2025 16:09:12 +0000
+Message-ID: <470453.c3671018927@nixpkgs.nixlore.dev>
+In-Reply-To: <470453@nixpkgs.nixlore.dev>
+References: <470453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470523#issuecomment-3670150996
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470453#issuecomment-3671018927
+X-GitHub-Login: Delamox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #472010
+Looks like the latest version from the website has a new hash. I am unable to install.
