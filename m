@@ -1,31 +1,84 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libxmlb: enable structuredAttrs to test fix in gobject-introspection
-Date: Thu, 18 Dec 2025 09:06:11 +0000
-Message-ID: <471930.patch.180276ea5c2a@nixpkgs.nixlore.dev>
-In-Reply-To: <471930@nixpkgs.nixlore.dev>
-References: <471930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
+Date: Thu, 18 Dec 2025 09:07:02 +0000
+Message-ID: <471911.c3669227110@nixpkgs.nixlore.dev>
+In-Reply-To: <471911@nixpkgs.nixlore.dev>
+References: <471911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471930/commits/180276ea5c2ac7ee7009045db49f2916a226c64a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3669227110
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxmlb/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libxmlb/package.nix b/pkgs/by-name/li/libxmlb/package.nix
-index 8d91adeaf782..1604752dd688 100644
---- a/pkgs/by-name/li/libxmlb/package.nix
-+++ b/pkgs/by-name/li/libxmlb/package.nix
-@@ -85,6 +85,8 @@ stdenv.mkDerivation rec {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Library to help create and query binary XML blobs";
-     mainProgram = "xb-tool";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471911`
+Commit: `86754ccfd667a6561052725ae76d2d5ffe3f2b32`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- csound-qt
+
+  :x: 1 package failed to build:
+
+- liquidwar
+
+  :white_check_mark: 50 packages built:
+
+- csound
+- cyclone
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- foxdot (python313Packages.foxdot)
+- foxdot.dist (python313Packages.foxdot.dist)
+- gem
+- guitarix
+- helmholtz
+- kapitonov-plugins-pack
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- maxlib
+- mooSpace
+- mrpeach
+- open-music-kontrollers.mephisto
+- pd-else
+- puredata
+- puremapping
+- python314Packages.foxdot
+- python314Packages.foxdot.dist
+- solfege
+- sonic-pi
+- supercollider
+- supercollider-with-plugins
+- supercollider-with-sc3-plugins
+- supercolliderPlugins.sc3-plugins
+- supercollider_scel
+- tambura
+- timbreid
+- zexy
