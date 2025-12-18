@@ -1,41 +1,49 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github/labeler: do not auto-tag backports for backport
-Date: Thu, 18 Dec 2025 22:16:21 +0000
-Message-ID: <472196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github/labeler: do not auto-tag backports for backport
+Date: Thu, 18 Dec 2025 22:16:22 +0000
+Message-ID: <472196.patch.e30855a4d4bd@nixpkgs.nixlore.dev>
+In-Reply-To: <472196@nixpkgs.nixlore.dev>
+References: <472196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472196/commits/e30855a4d4bdd17e496f3d375064a181bc42d822
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. #472009, #472010, #472184, #472185
-
-Labeler docs: https://github.com/actions/labeler
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+E.g. #472010, #472185
 ---
+ .github/labeler-no-sync.yml | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472196
-base-commit: ea7afe639d4e57a9017a05e9a367e7d5cb84e7ae
+diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
+index bf06521c52f7..e79bcade7820 100644
+--- a/.github/labeler-no-sync.yml
++++ b/.github/labeler-no-sync.yml
+@@ -23,21 +23,23 @@
+               - nixos/doc/**/*
+ 
+ "backport release-25.05":
+-  - any:
++  - all:
+       - changed-files:
+           - any-glob-to-any-file:
+               - .github/actions/*
+               - .github/workflows/*
+               - ci/**/*.*
+               - maintainers/github-teams.json
++      - base-branch: ['master']
+ 
+ "backport release-25.11":
+-  - any:
++  - all:
+       - changed-files:
+           - any-glob-to-any-file:
+               - .github/actions/*
+               - .github/workflows/*
+               - ci/**/*.*
+               - maintainers/github-teams.json
++      - base-branch: ['master']
+ 
+ # keep-sorted end
