@@ -1,23 +1,23 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mpv-unwrapped versionCheckHook fails (darwin)
-Date: Thu, 18 Dec 2025 22:50:17 +0000
-Message-ID: <471058.c3672581578@nixpkgs.nixlore.dev>
-In-Reply-To: <471058@nixpkgs.nixlore.dev>
-References: <471058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
+Date: Thu, 18 Dec 2025 23:00:06 +0000
+Message-ID: <471327.rc2632915103@nixpkgs.nixlore.dev>
+In-Reply-To: <471327.rc2631198706@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev> <471327.rc2631198706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471058#issuecomment-3672581578
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2632915103
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like those errors are coming from a few `.gitkeep` files:
-```
-$ /nix/store/8pdxldp0i9xlglkkiry84nk1zpsng4g0-sigtool-0.1.3/bin/codesign --force -s- build/mpv.app/Contents/MacOS/.gitkeep
-libc++abi: terminating due to uncaught exception of type SigTool::NotAMachOFileException: std::exception
-Abort trap: 6              /nix/store/8pdxldp0i9xlglkkiry84nk1zpsng4g0-sigtool-0.1.3/bin/codesign --force -s- build/mpv.app/Contents/MacOS/.gitkeep
-```
-However this seems like it's known and has been that way for a while: <https://github.com/mpv-player/mpv/pull/13874#discussion_r1564932600> and patching it to skip attempting to sign those changes nothing.
+> diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
+> @@ -151,7 +133,6 @@ buildDotnetModule (finalAttrs: rec {
+>        in
+>        {
+>          # Make sure we can run with any supported SDK version, as well as without
+> -        with-net9-sdk = with-sdk dotnetCorePackages.sdk_9_0;
 
-And because everything ultimately runs (it's only the version check hook that fails, building otherwise succeeds), it seems like the signing is actually working, just something about the sandbox environment is problematic.
+Yes, because `useDotnetFromEnv=false` also creates a wrapper, but a one that sets DOTNET_ROOT to `dotnet-runtime` specifically. So even though we have the user's external `dotnet` in path, it's completely ignored in favor of DOTNET_ROOT.
+It works similarly for `useDotnetFromEnv=true`, meaning the user's dotnet in path is completely ignored, but the same user's dotnet lands in DOTNET_ROOT variable, which is respected with the highest priority.
