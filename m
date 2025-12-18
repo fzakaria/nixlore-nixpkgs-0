@@ -1,15 +1,17 @@
-From: "skiinganchor" <skiinganchor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: automatic certificate renewal fails with outdated .lego files
-Date: Tue, 16 Dec 2025 11:41:58 +0000
-Message-ID: <448921.c3660113047@nixpkgs.nixlore.dev>
-In-Reply-To: <448921@nixpkgs.nixlore.dev>
-References: <448921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imgui-file-dialog: init at 0.6.8
+Date: Thu, 18 Dec 2025 11:21:34 +0000
+Message-ID: <448722.c3669812960@nixpkgs.nixlore.dev>
+In-Reply-To: <448722@nixpkgs.nixlore.dev>
+References: <448722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448921#issuecomment-3660113047
-X-GitHub-Login: skiinganchor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448722#issuecomment-3669812960
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also experiencing this issue since NixOS 25.04, and it is very annoying. Every time I do `nixos-rebuild switch` on any server with certificate I get failed restart of acme services with exit 11. I am surprised only a few people thumbs up this bug.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6177
