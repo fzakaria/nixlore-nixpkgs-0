@@ -1,55 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.ttls: 1.9.0 -> 1.10.0
-Date: Thu, 18 Dec 2025 11:25:23 +0000
-Message-ID: <471983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.ttls: 1.9.0 -> 1.10.0
+Date: Thu, 18 Dec 2025 11:25:24 +0000
+Message-ID: <471983.patch.d764d5d4ba0d@nixpkgs.nixlore.dev>
+In-Reply-To: <471983@nixpkgs.nixlore.dev>
+References: <471983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471983/commits/d764d5d4ba0def511db0a3b182d61a7258d18db3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jschlyter/ttls/blob/v1.10.0/CHANGES.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/ttls/default.nix           | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471983
-base-commit: 7c25c077b86e7043e71035db63b874adbb4b96b5
+diff --git a/pkgs/development/python-modules/ttls/default.nix b/pkgs/development/python-modules/ttls/default.nix
+index 4f6faef5574a..7a1cc3be459f 100644
+--- a/pkgs/development/python-modules/ttls/default.nix
++++ b/pkgs/development/python-modules/ttls/default.nix
+@@ -3,30 +3,29 @@
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
+-  pythonOlder,
++  hatchling,
++  uv-dynamic-versioning,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ttls";
+-  version = "1.9.0";
++  version = "1.10.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "jschlyter";
+     repo = "ttls";
+     tag = "v${version}";
+-    hash = "sha256-itGXZbQZ+HYpiwySLeGN3mPy3fgsxx0A9byOxIVpRBc=";
++    hash = "sha256-ETqjL7pl/FekzMusBtq8jMr72/j7Dy/zadcObSNaKqU=";
+   };
+ 
+-  build-system = [ poetry-core ];
+-
+-  dependencies = [
+-    aiohttp
++  build-system = [
++    hatchling
++    uv-dynamic-versioning
+   ];
+ 
++  dependencies = [ aiohttp ];
++
+   # Module has no tests
+   doCheck = false;
+ 
+@@ -34,10 +33,10 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Module to interact with Twinkly LEDs";
+-    mainProgram = "ttls";
+     homepage = "https://github.com/jschlyter/ttls";
+-    changelog = "https://github.com/jschlyter/ttls/blob/v${version}/CHANGES.md";
++    changelog = "https://github.com/jschlyter/ttls/blob/${src.tag}/CHANGES.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "ttls";
+   };
+ }
