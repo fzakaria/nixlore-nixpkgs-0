@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.67.1 -> 2.68.1
-Date: Thu, 18 Dec 2025 02:41:45 +0000
-Message-ID: <471864.patch.723c331e57dc@nixpkgs.nixlore.dev>
-In-Reply-To: <471864@nixpkgs.nixlore.dev>
-References: <471864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] copyparty: 1.19.20 -> 1.19.21 and stop nixpkgs-update
+Date: Thu, 18 Dec 2025 02:44:24 +0000
+Message-ID: <471855.c3668051113@nixpkgs.nixlore.dev>
+In-Reply-To: <471855@nixpkgs.nixlore.dev>
+References: <471855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471864/commits/723c331e57dcbc039b07496bc2730a9f27245944
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471855#issuecomment-3668051113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@shelvacu wants to merge this PR.
 
-diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
-index ff96dc997f5a..910951bb9815 100644
---- a/pkgs/by-name/ch/chezmoi/package.nix
-+++ b/pkgs/by-name/ch/chezmoi/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGo125Module (finalAttrs: {
-   pname = "chezmoi";
--  version = "2.67.1";
-+  version = "2.68.1";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-srrkOgd/3nL4sMe2M9Gs7a3NnjkpJcdzpqO0MrPh0Rc=";
-+    hash = "sha256-VJGT6sQhrLHqTJOcLknHj/Wz04Pj2/CBUqI5R6xPdQ4=";
-   };
- 
--  vendorHash = "sha256-N5mPoIWZfGgH1CkDnQgxQ94Zq++l2+uQMST0l/m4Z+g=";
-+  vendorHash = "sha256-yNEx2/Vw5kjC428SObBCQ+OI7XwLUicbCvCpmVkdOtQ=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: shelvacu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shelvacu is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
