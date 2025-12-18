@@ -1,17 +1,15 @@
-From: "rpqt" <rpqt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c-ares: 1.34.5 -> 1.34.6
-Date: Thu, 18 Dec 2025 22:21:35 +0000
-Message-ID: <469130.r3595379382@nixpkgs.nixlore.dev>
-In-Reply-To: <469130@nixpkgs.nixlore.dev>
-References: <469130@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardware.opentabletdriver: Stuck on "Connecting to OpenTabletDriver Daemon" after upgrade to 25.11
+Date: Thu, 18 Dec 2025 23:02:56 +0000
+Message-ID: <469340.c3672626256@nixpkgs.nixlore.dev>
+In-Reply-To: <469340@nixpkgs.nixlore.dev>
+References: <469340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469130#pullrequestreview-3595379382
-X-GitHub-Login: rpqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469340#issuecomment-3672626256
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rpqt <rpqt@users.noreply.github.com>
+The related upstream patches that I found don't fix this unfortunately: https://github.com/OpenTabletDriver/OpenTabletDriver/pull/4376, https://github.com/OpenTabletDriver/OpenTabletDriver/pull/3992. Our issue is not the same, they report logging in and out of a session which left behind a pipe, resulting the the daemon already running error.
