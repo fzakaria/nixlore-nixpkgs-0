@@ -1,24 +1,15 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "fabian-thomas" <fabian-thomas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-hcl: 1.1.0 -> 1.2.0
-Date: Thu, 18 Dec 2025 14:57:42 +0000
-Message-ID: <471772.rc2631430170@nixpkgs.nixlore.dev>
-In-Reply-To: <471772.rc2631178899@nixpkgs.nixlore.dev>
-References: <471772@nixpkgs.nixlore.dev> <471772.rc2631178899@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.granian
+Date: Thu, 18 Dec 2025 15:04:55 +0000
+Message-ID: <471641.c3670756480@nixpkgs.nixlore.dev>
+In-Reply-To: <471641@nixpkgs.nixlore.dev>
+References: <471641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471772#discussion_r2631430170
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471641#issuecomment-3670756480
+X-GitHub-Login: fabian-thomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-> @@ -259,9 +259,9 @@
->    };
->  
->    hcl = {
-> -    version = "1.1.0";
-> +    version = "1.2.0";
->      url = "github:MichaHoffmann/tree-sitter-hcl";
-
-Fixed for all currently defined grammars in #472058.
+The issue seems to be an expired test certificate. It was refreshed in https://github.com/emmett-framework/granian/commit/189f1bed2effb4a8a9cba07b2c5004e599a6a890, but there is no new release including that commit.
