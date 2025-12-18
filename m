@@ -1,31 +1,33 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Thu, 18 Dec 2025 08:44:57 +0000
-Message-ID: <470883.rc2630127262@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628550051@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628550051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dim: 0-unstable-2023-12-29 -> 0-unstable-2025-09-21
+Date: Thu, 18 Dec 2025 09:06:08 +0000
+Message-ID: <470851.r3591570959@nixpkgs.nixlore.dev>
+In-Reply-To: <470851@nixpkgs.nixlore.dev>
+References: <470851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2630127262
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470851#pullrequestreview-3591570959
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -15,30 +14,53 @@ self: super:
->  let
->    inherit (neovimUtils) grammarToPlugin;
->  
-> -  overrides = prev: {
-> +  buildQueries =
+Approved.
 
-> What broke?
+App starts as expected.
 
-[Everything.](https://github.com/NixOS/nixpkgs/pull/341079)
+## `nixpkgs-review` result
 
-> Can you give me the startup time log?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[after-pr.log](https://github.com/user-attachments/files/24231280/after-pr.log)
-[before-pr.log](https://github.com/user-attachments/files/24231282/before-pr.log)
-[no-catppuccin.log](https://github.com/user-attachments/files/24231283/no-catppuccin.log)
+Command: `nixpkgs-review pr 470851`
+Commit: `98751ff52d15a8b1420fbf6c1407a0cd759ddb17`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dim
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
