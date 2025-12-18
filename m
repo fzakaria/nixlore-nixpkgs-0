@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle-unwrapped: 8.14.3 -> 9.2.1
-Date: Wed, 17 Dec 2025 12:43:17 +0000
-Message-ID: <464335.closed.1765975397@nixpkgs.nixlore.dev>
-In-Reply-To: <464335@nixpkgs.nixlore.dev>
-References: <464335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zuban: 0.1.0 -> 0.3.0 and typeshed fix
+Date: Thu, 18 Dec 2025 00:21:26 +0000
+Message-ID: <464530.r3590136229@nixpkgs.nixlore.dev>
+In-Reply-To: <464530@nixpkgs.nixlore.dev>
+References: <464530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464335
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464530#pullrequestreview-3590136229
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
