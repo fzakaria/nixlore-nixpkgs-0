@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.43 -> 0.8.44
-Date: Thu, 18 Dec 2025 21:15:05 +0000
-Message-ID: <471875.merged.1766092505@nixpkgs.nixlore.dev>
-In-Reply-To: <471875@nixpkgs.nixlore.dev>
-References: <471875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylacus: 1.20.0 -> 1.21.0
+Date: Thu, 18 Dec 2025 21:16:54 +0000
+Message-ID: <471890.merged.1766092614@nixpkgs.nixlore.dev>
+In-Reply-To: <471890@nixpkgs.nixlore.dev>
+References: <471890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471890
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abf8666d6af36b15abdd6910368a536544697795.
+Merged into master as a008f4366465ac03ac6f79af0edee60959aaa685.
