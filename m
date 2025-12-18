@@ -1,119 +1,31 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ironbar: 0.17.1 -> 0.18.0
-Date: Thu, 18 Dec 2025 09:18:43 +0000
-Message-ID: <471935.patch.20543cadf48f@nixpkgs.nixlore.dev>
-In-Reply-To: <471935@nixpkgs.nixlore.dev>
-References: <471935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peerbanhelper: init at 9.2.3, add nixos module
+Date: Thu, 18 Dec 2025 09:24:03 +0000
+Message-ID: <471934.rc2630249775@nixpkgs.nixlore.dev>
+In-Reply-To: <471934.patch.e17ab30da57e@nixpkgs.nixlore.dev>
+References: <471934@nixpkgs.nixlore.dev> <471934.patch.e17ab30da57e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471935/commits/20543cadf48f4cffbe54f648305433f786f4c9dd
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471934#discussion_r2630249775
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/JakeStanger/ironbar/releases/tag/v0.18.0
-Diff: https://github.com/JakeStanger/ironbar/compare/v0.17.1...v0.18.0
+> diff --git a/nixos/tests/peerbanhelper.nix b/nixos/tests/peerbanhelper.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("peerbanhelper.service")
+> +    machine.wait_for_open_port(9898)
+> +    response = machine.succeed("curl -f http://localhost:9898")
+> +    if "PeerBanHelper" not in response:
+> +      raise Exception("WebUI did not return expected content")
 
-This version updates GTK3 to GTK4, see:
-https://github.com/JakeStanger/ironbar/wiki/gtk4#building
----
- pkgs/by-name/ir/ironbar/package.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
-index 2db15bec9319..7dfade94684e 100644
---- a/pkgs/by-name/ir/ironbar/package.nix
-+++ b/pkgs/by-name/ir/ironbar/package.nix
-@@ -1,5 +1,5 @@
- {
--  gtk3,
-+  gtk4,
-   gdk-pixbuf,
-   librsvg,
-   webp-pixbuf-loader,
-@@ -8,11 +8,10 @@
-   glib,
-   shared-mime-info,
-   gsettings-desktop-schemas,
--  wrapGAppsHook3,
--  gtk-layer-shell,
-+  wrapGAppsHook4,
-+  gtk4-layer-shell,
-   adwaita-icon-theme,
-   libxkbcommon,
--  libdbusmenu-gtk3,
-   openssl,
-   pkg-config,
-   hicolor-icon-theme,
-@@ -26,6 +25,7 @@
-   libevdev,
-   features ? [ ],
-   systemd,
-+  dbus,
- }:
- 
- let
-@@ -33,22 +33,22 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ironbar";
--  version = "0.17.1";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = "ironbar";
-     rev = "v${version}";
--    hash = "sha256-aph9onWsaEYJqz1bcBNijEexnH0MPLtoblpU9KSbksA=";
-+    hash = "sha256-vhkNdvzY9xd8qmKgKtpVRTdvmS1QxnGKDFCpttqX1GE=";
-   };
- 
--  cargoHash = "sha256-puBoRdCd1A8FmEu5PmczgYAdPdTA8FA1CWsh7qWjHzQ=";
-+  cargoHash = "sha256-ptzq0407IaNrXXiksQKXDUbs2wPTz4GHtnCG49EbOcY=";
- 
-   buildInputs = [
--    gtk3
-+    gtk4
-     gdk-pixbuf
-     glib
--    gtk-layer-shell
-+    gtk4-layer-shell
-     glib-networking
-     shared-mime-info
-     adwaita-icon-theme
-@@ -56,11 +56,11 @@ rustPlatform.buildRustPackage rec {
-     gsettings-desktop-schemas
-     libxkbcommon
-     systemd
-+    dbus
-   ]
-   ++ lib.optionals (hasFeature "http") [ openssl ]
-   ++ lib.optionals (hasFeature "volume") [ libpulseaudio ]
-   ++ lib.optionals (hasFeature "cairo") [ luajit ]
--  ++ lib.optionals (hasFeature "tray") [ libdbusmenu-gtk3 ]
-   ++ lib.optionals (hasFeature "keyboard") [
-     libinput
-     libevdev
-@@ -68,10 +68,10 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [
-     pkg-config
--    wrapGAppsHook3
-+    wrapGAppsHook4
-     gobject-introspection
-   ];
--  propagatedBuildInputs = [ gtk3 ];
-+  propagatedBuildInputs = [ gtk4 ];
- 
-   runtimeDeps = [ luajitPackages.lgi ];
- 
-@@ -86,7 +86,7 @@ rustPlatform.buildRustPackage rec {
-     --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
- 
-     # gtk-launch
--    --suffix PATH : "${lib.makeBinPath [ gtk3 ]}"
-+    --suffix PATH : "${lib.makeBinPath [ gtk4 ]}"
-   ''
-   + lib.optionalString (hasFeature "cairo") ''
-     --prefix LUA_PATH : "./?.lua;${luajitPackages.lgi}/share/lua/5.1/?.lua;${luajitPackages.lgi}/share/lua/5.1/?/init.lua;${luajit}/share/lua/5.1/\?.lua;${luajit}/share/lua/5.1/?/init.lua"
+The test checks if "PeerBanHelper" is in the response, but this is a somewhat fragile test. If the application changes its branding or the webUI content changes, the test would fail. Consider checking for HTTP status 200 or looking for more stable markers like HTML structure tags.
+```suggestion
+    if "<html" not in response:
+      raise Exception("WebUI did not return expected HTML content")
+```
