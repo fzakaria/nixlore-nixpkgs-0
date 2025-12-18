@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rundeck: 5.17.0 -> 5.18.0
-Date: Thu, 18 Dec 2025 19:13:00 +0000
-Message-ID: <472114.merged.1766085180@nixpkgs.nixlore.dev>
-In-Reply-To: <472114@nixpkgs.nixlore.dev>
-References: <472114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbom-tool: 4.1.4 -> 4.1.5
+Date: Thu, 18 Dec 2025 19:14:09 +0000
+Message-ID: <472134.r3594654232@nixpkgs.nixlore.dev>
+In-Reply-To: <472134@nixpkgs.nixlore.dev>
+References: <472134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472114
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472134#pullrequestreview-3594654232
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as bbd6aa86680f01ad65bc93919813f0b3548b6146.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
