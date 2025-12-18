@@ -1,19 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: make it easier to override builtin plugins
-Date: Thu, 18 Dec 2025 11:30:53 +0000
-Message-ID: <471166.c3669846348@nixpkgs.nixlore.dev>
-In-Reply-To: <471166@nixpkgs.nixlore.dev>
-References: <471166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 1.6.2 -> 1.6.4
+Date: Thu, 18 Dec 2025 11:39:43 +0000
+Message-ID: <471269.c3669876356@nixpkgs.nixlore.dev>
+In-Reply-To: <471269@nixpkgs.nixlore.dev>
+References: <471269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471166#issuecomment-3669846348
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471269#issuecomment-3669876356
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for the PR! Your approach on first sight seems better then mine:
-
-- https://github.com/NixOS/nixpkgs/pull/467091
-
-Could you give an example for an overlay using your change here? Indeed my overlay example seems pretty clumsy so I'd like to compare these overlays' clumsiness :).
+I'd keep this PR on topic of updating the package and implementing the module in a differnet one though 👍.
+So no further changes requested?
