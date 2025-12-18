@@ -1,15 +1,27 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] super-productivity: 16.5.0 -> 16.5.5
-Date: Thu, 18 Dec 2025 16:14:14 +0000
-Message-ID: <469944.c3671041139@nixpkgs.nixlore.dev>
-In-Reply-To: <469944@nixpkgs.nixlore.dev>
-References: <469944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: don't perform postgresql-setup when in standby mode
+Date: Thu, 18 Dec 2025 18:39:45 +0000
+Message-ID: <469863.rc2632218919@nixpkgs.nixlore.dev>
+In-Reply-To: <469863.rc2630391218@nixpkgs.nixlore.dev>
+References: <469863@nixpkgs.nixlore.dev> <469863.rc2630391218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469944#issuecomment-3671041139
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469863#discussion_r2632218919
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/472091 created for backport
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -919,7 +919,20 @@ in
+> [...]
+> +            set -e
+> +            if [[ $exit_status -eq 0 ]]; then
+> +                break
+> +            fi
+> +
+> +            # If we're in recovery but we're in standby mode, don't perform any setup
+> +            if [[ $exit_status -eq 3 && -f "${cfg.dataDir}/standby.signal" ]]; then
+> +                exit 0
+
+I agree - I don't think we even need to enter the loop at all. Just exit at the beginning of the script.
