@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-speech: 2.36.0 -> 2.38.0
-Date: Thu, 18 Dec 2025 23:57:44 +0000
-Message-ID: <472226.patch.ef2e80e95a01@nixpkgs.nixlore.dev>
-In-Reply-To: <472226@nixpkgs.nixlore.dev>
-References: <472226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khd: drop
+Date: Thu, 18 Dec 2025 23:57:52 +0000
+Message-ID: <472213.c3672786070@nixpkgs.nixlore.dev>
+In-Reply-To: <472213@nixpkgs.nixlore.dev>
+References: <472213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472226/commits/ef2e80e95a01b8a9fd298610210fd8c3f95ccd65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472213#issuecomment-3672786070
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-speech/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+koekeishiya seems to have renamed themselves to asmvik. To confirm, visit https://github.com/koekeishiya/yabai and notice where the redirect takes you.
 
-diff --git a/pkgs/development/python-modules/google-cloud-speech/default.nix b/pkgs/development/python-modules/google-cloud-speech/default.nix
-index c42e332258b7..80e8ec37aaa6 100644
---- a/pkgs/development/python-modules/google-cloud-speech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-speech/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-speech";
--  version = "2.36.0";
-+  version = "2.38.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_speech";
-     inherit version;
--    hash = "sha256-OkRaAzzHdy99BzwDFCp+gASEFdtCmBNyxrge3Hah4no=";
-+    hash = "sha256-GFS1HLt5Vyc7a6YfSmz0neyNCexFCZFYeJflAmfqylE=";
-   };
- 
-   build-system = [ setuptools ];
+That doesn't help with this package though: asmvik has no khd repository. https://github.com/asmvik/skhd seems related but distinct...
