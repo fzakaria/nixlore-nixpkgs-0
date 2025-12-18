@@ -1,39 +1,23 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual: 6.10.0 -> 6.11.0
-Date: Thu, 18 Dec 2025 20:05:58 +0000
-Message-ID: <472152.patch.e3f8362c0070@nixpkgs.nixlore.dev>
-In-Reply-To: <472152@nixpkgs.nixlore.dev>
-References: <472152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Thu, 18 Dec 2025 20:06:16 +0000
+Message-ID: <472119.rc2632476059@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472152/commits/e3f8362c007014c4252029d8df4caa83528225e3
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632476059
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2009,7 +2009,7 @@ assertNoAdditions {
+>  
+>    multicursors-nvim = super.multicursors-nvim.overrideAttrs {
+>      dependencies = with self; [
+> -      nvim-treesitter
+> +      nvim-treesitter-legacy
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index fbd09c8131c1..7bebcc3b9057 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "6.10.0";
-+  version = "6.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
-     repo = "textual";
-     tag = "v${version}";
--    hash = "sha256-LtOlo3Pya+JCRxHJwo6NY8dcfhJP2O5MdD2DNEETvHE=";
-+    hash = "sha256-xfGxI8Q9a11mD+1Ha+wnJn0HMxAzzhUIeeu1sk5cW+w=";
-   };
- 
-   build-system = [ poetry-core ];
+Doesn't actually use `nvim-treesitter` uses `vim.treesitter` API
