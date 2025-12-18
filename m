@@ -1,57 +1,91 @@
-From: "Emil Fresk" <emil.fresk@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad: 9.0.5 -> 9.0.6
-Date: Thu, 18 Dec 2025 14:14:27 +0000
-Message-ID: <472037.patch.09bfed34a4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <472037@nixpkgs.nixlore.dev>
-References: <472037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
+Date: Thu, 18 Dec 2025 14:15:09 +0000
+Message-ID: <471911.r3593219170@nixpkgs.nixlore.dev>
+In-Reply-To: <471911@nixpkgs.nixlore.dev>
+References: <471911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472037/commits/09bfed34a4d8bc9c17688c1494b029fd509c2b33
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#pullrequestreview-3593219170
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicad/versions.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
-index 501e6b61ef20..1d76961809bf 100644
---- a/pkgs/by-name/ki/kicad/versions.nix
-+++ b/pkgs/by-name/ki/kicad/versions.nix
-@@ -3,23 +3,23 @@
- {
-   "kicad" = {
-     kicadVersion = {
--      version = "9.0.5";
-+      version = "9.0.6";
-       src = {
--        rev = "3e59813c21b4d0a00c08978e86b5f2189ec27864";
--        sha256 = "0wmnkiyqv32c5nz4nvz94dld3rk5ir49nh71cycig6clvjvy11r5";
-+        rev = "878335d000462f1498adc4267854bb594a21bd36";
-+        sha256 = "0mfnlx0dlpk3jz1b8pard6b7ax1ycyv069k4vg89ph2bia1a9d98";
-       };
-     };
-     libVersion = {
--      version = "9.0.5";
-+      version = "9.0.6";
-       libSources = {
--        symbols.rev = "884133df0afba238567e2be6c31e7d3b4a9d90be";
--        symbols.sha256 = "0msgq8p3zlfc3glqr1h8n0a1agk4hjdqxqdiny5b4d0hgiy6hhmx";
--        templates.rev = "204b42307fc78cf0b3ebec4e19eba9d710e392f4";
-+        symbols.rev = "e92aabf81dc1af151fa452a33679dcb42b93fcbd";
-+        symbols.sha256 = "03k3y86mgc10ir5l1gdzc0r7w1gg7iavb1zl31kgfh9hnfmgv06w";
-+        templates.rev = "710c895e2f3be0ec366139bf33c9ca711c990630";
-         templates.sha256 = "0zs29zn8qjgxv0w1vyr8yxmj02m8752zagn4vcraqgik46dwg2id";
--        footprints.rev = "873e3e9dbad8371d664e57261efa516d42328161";
--        footprints.sha256 = "179y7xmz7mwsfsv4dcw2dx689xfzqk8y38d21s69yiaalyxflhh1";
--        packages3d.rev = "c25dce5aadce68076ac035edb0c792608f5f597c";
--        packages3d.sha256 = "1y7yhynrr87q80gcb8qlkyrdccz1sllsxqymrnghhxbfk4wbwwn8";
-+        footprints.rev = "0836ca140b415055e373de97c466961088d8972a";
-+        footprints.sha256 = "0jzkrmzkxv3kqqmkpq5dpp3shy9ajfg1b1yzhk4ddzvy8l05qym4";
-+        packages3d.rev = "1e24671163ce0f44bf57b46445c7e7be1a95977d";
-+        packages3d.sha256 = "04hw6b4hyl2plfgynin3dv7siqml4341264wz2wngddszq8z32ki";
-       };
-     };
-   };
+My build also just finished.
+Already merged, but OK.  ¯\\\_(ツ)_/¯
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471911`
+Commit: `87ae4385b0ed862d297eca4d008054e8bb5ad145`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- csound-qt
+
+  :x: 1 package failed to build:
+
+- liquidwar
+
+  :white_check_mark: 50 packages built:
+
+- csound
+- cyclone
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- foxdot (python313Packages.foxdot)
+- foxdot.dist (python313Packages.foxdot.dist)
+- gem
+- guitarix
+- helmholtz
+- kapitonov-plugins-pack
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- maxlib
+- mooSpace
+- mrpeach
+- open-music-kontrollers.mephisto
+- pd-else
+- puredata
+- puremapping
+- python314Packages.foxdot
+- python314Packages.foxdot.dist
+- solfege
+- sonic-pi
+- supercollider
+- supercollider-with-plugins
+- supercollider-with-sc3-plugins
+- supercolliderPlugins.sc3-plugins
+- supercollider_scel
+- tambura
+- timbreid
+- zexy
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
