@@ -1,27 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Thu, 18 Dec 2025 14:06:18 +0000
-Message-ID: <471851.rc2631235845@nixpkgs.nixlore.dev>
-In-Reply-To: <471851.rc2630940440@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev> <471851.rc2630940440@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] Revert "xsimd: 13.2.0 -> 14.0.0"
+Date: Thu, 18 Dec 2025 14:07:03 +0000
+Message-ID: <472033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#discussion_r2631235845
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472033
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-> @@ -142,18 +142,20 @@ for url in "${urls[@]}"; do
-> [...]
-> +unset urlsResolved
->  
->  # Restore globbing settings
->  set +o noglob
->  
->  if test -n "$showURLs"; then
-> -    echo "$urls" > $out
-> +    echo "$urls[*]" > $out
+Reverts NixOS/nixpkgs#467112
 
-BTW, I improved the test case to ensure that the resolved URL orders are also the same.
+Broken.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472033
+base-commit: 650035e989a2e6f817adeee79f9cc28325286697
