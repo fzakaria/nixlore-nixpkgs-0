@@ -1,41 +1,24 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deploy-rs: 0-unstable-2024-06-05 -> 0-unstable-2025-12-18
-Date: Thu, 18 Dec 2025 21:36:56 +0000
-Message-ID: <472186.patch.d1b86054fecb@nixpkgs.nixlore.dev>
-In-Reply-To: <472186@nixpkgs.nixlore.dev>
-References: <472186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] deploy-rs: 0-unstable-2024-06-05 -> 0-unstable-2025-12-18
+Date: Thu, 18 Dec 2025 21:37:11 +0000
+Message-ID: <472187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472186/commits/d1b86054fecb971b933dbbf8631a4c2628801c60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472187
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/serokell/deploy-rs/compare/6bc76b872374845ba9d645a2f012b764fecd765f...d5eff7f948535b9c723d60cd8239f8f11ddc90fa
-(cherry picked from commit 8f66e799dc53b63b6ef5a6a5d6372bab79d17b70)
----
- pkgs/by-name/de/deploy-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472011.
 
-diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
-index ecd717721468..f5e6522fdbe4 100644
---- a/pkgs/by-name/de/deploy-rs/package.nix
-+++ b/pkgs/by-name/de/deploy-rs/package.nix
-@@ -6,13 +6,13 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "0-unstable-2025-06-05";
-+  version = "0-unstable-2025-12-18";
- 
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "6bc76b872374845ba9d645a2f012b764fecd765f";
--    hash = "sha256-hXh76y/wDl15almBcqvjryB50B0BaiXJKk20f314RoE=";
-+    rev = "d5eff7f948535b9c723d60cd8239f8f11ddc90fa";
-+    hash = "sha256-znKOwPXQnt3o7lDb3hdf19oDo0BLP4MfBOYiWkEHoik=";
-   };
- 
-   cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472187
+base-commit: bafff362f08aef54ee2a139571bccccd3033a61a
