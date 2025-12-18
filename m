@@ -1,19 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: Make kernel builder a fixed-point helper
-Date: Thu, 18 Dec 2025 09:32:54 +0000
-Message-ID: <471118.c3669332128@nixpkgs.nixlore.dev>
-In-Reply-To: <471118@nixpkgs.nixlore.dev>
-References: <471118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.pyml: fix hash mismatch error
+Date: Thu, 18 Dec 2025 09:56:49 +0000
+Message-ID: <471233.rc2630354605@nixpkgs.nixlore.dev>
+In-Reply-To: <471233.patch.e2e1dda394ac@nixpkgs.nixlore.dev>
+References: <471233@nixpkgs.nixlore.dev> <471233.patch.e2e1dda394ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471118#issuecomment-3669332128
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471233#discussion_r2630354605
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth Is it closed by accident?
+> diff --git a/pkgs/development/ocaml-modules/pyml/default.nix b/pkgs/development/ocaml-modules/pyml/default.nix
+> @@ -15,7 +15,7 @@ buildDunePackage rec {
+>      owner = "thierry-martinez";
+>      repo = "pyml";
+>      rev = version;
 
-The requested fix was simple, just keep the outer `lib.makeOverridable` and reformat. We could pass the attributes in subsequent PRs.
-
-It is also okay if you want to do it all at once.
+```suggestion
+    tag = version;
+```
