@@ -1,69 +1,37 @@
-From: "K900" <me@0upti.me>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-meet{,-frontend}: 0.1.42 -> 1.0.1
-Date: Thu, 18 Dec 2025 12:18:12 +0000
-Message-ID: <472000.patch.e588470fa68a@nixpkgs.nixlore.dev>
-In-Reply-To: <472000@nixpkgs.nixlore.dev>
-References: <472000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsnow: init at 0-unstable-2025-12-01
+Date: Thu, 18 Dec 2025 12:23:40 +0000
+Message-ID: <471999.c3670034752@nixpkgs.nixlore.dev>
+In-Reply-To: <471999@nixpkgs.nixlore.dev>
+References: <471999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472000/commits/e588470fa68aafb73f991fbf3ec37f6aa66a0166
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471999#issuecomment-3670034752
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lasuite-meet-frontend/package.nix | 6 +++---
- pkgs/by-name/la/lasuite-meet/package.nix          | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lasuite-meet-frontend/package.nix b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
-index e212f8c931ab..18a4de1ae5b4 100644
---- a/pkgs/by-name/la/lasuite-meet-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage rec {
-   pname = "lasuite-meet-frontend";
--  version = "0.1.42";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "meet";
-     tag = "v${version}";
--    hash = "sha256-STb4JCEoKgzokIA5mWFqJkFH9mtdnIp8NcopLWYSbwQ=";
-+    hash = "sha256-QtaP0b8Aj//tCS6uo4NJcK+IjyrSBTOZ+/ijG3T3ePE=";
-   };
- 
-   sourceRoot = "source/src/frontend";
-@@ -21,7 +21,7 @@ buildNpmPackage rec {
-   npmDeps = fetchNpmDeps {
-     inherit version src;
-     sourceRoot = "source/src/frontend";
--    hash = "sha256-SfAcGty6fT56eO7K3ZX87PiLiNlthl9UW3uAJmKM+lU=";
-+    hash = "sha256-aAIsdEmPbRhKFyN3O/zmO5hkhAXWbEMnr6i/r2sLrjU=";
-   };
- 
-   buildPhase = ''
-diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
-index 020f75f210f0..532cb29e7056 100644
---- a/pkgs/by-name/la/lasuite-meet/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet/package.nix
-@@ -13,14 +13,14 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "lasuite-meet";
--  version = "0.1.42";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "meet";
-     tag = "v${version}";
--    hash = "sha256-STb4JCEoKgzokIA5mWFqJkFH9mtdnIp8NcopLWYSbwQ=";
-+    hash = "sha256-QtaP0b8Aj//tCS6uo4NJcK+IjyrSBTOZ+/ijG3T3ePE=";
-   };
- 
-   sourceRoot = "source/src/backend";
+Generated using [`nixpkgs-review-gha`](https://github.com/adamperkowski/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471999`
+Commit: [`a1c19149f7b3048a4a52248d01186346e290d61c`](https://github.com/NixOS/nixpkgs/commit/a1c19149f7b3048a4a52248d01186346e290d61c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1c19149f7b3048a4a52248d01186346e290d61c..pull/471999/head))
+Merge: [`d3ac391774aa7e9352fc8fd7b77e2a709f3e3f19`](https://github.com/NixOS/nixpkgs/commit/d3ac391774aa7e9352fc8fd7b77e2a709f3e3f19)
+
+Logs: https://github.com/adamperkowski/nixpkgs-review-gha/actions/runs/20336704391
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zsnow
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zsnow
