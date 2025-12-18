@@ -1,27 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm: refactor fetchDeps and configHook to top-level attributes
-Date: Thu, 18 Dec 2025 09:45:03 +0000
-Message-ID: <469437.rc2630316790@nixpkgs.nixlore.dev>
-In-Reply-To: <469437.patch.65b04e5fb845@nixpkgs.nixlore.dev>
-References: <469437@nixpkgs.nixlore.dev> <469437.patch.65b04e5fb845@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_akkoma:_3.15.2_=E2=86=92_3.17.0?=
+Date: Thu, 18 Dec 2025 10:24:50 +0000
+Message-ID: <469295.rc2630448198@nixpkgs.nixlore.dev>
+In-Reply-To: <469295.patch.1f04d8a258ce@nixpkgs.nixlore.dev>
+References: <469295@nixpkgs.nixlore.dev> <469295.patch.1f04d8a258ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469437#discussion_r2630316790
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469295#discussion_r2630448198
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/daed/package.nix b/pkgs/by-name/da/daed/package.nix
-> @@ -25,15 +27,20 @@ let
-> [...]
->        fetcherVersion = 1;
->        hash = "sha256-+yLpSbDzr1OV/bmUUg6drOvK1ok3cBd+RRV7Qrrlp+Q=";
->      };
+> diff --git a/pkgs/by-name/ak/akkoma-fe/package.nix b/pkgs/by-name/ak/akkoma-fe/package.nix
+> @@ -15,25 +15,28 @@
 >  
->      nativeBuildInputs = [
->        nodejs
-> -      pnpm_9.configHook
-> +      pnpmConfigHook
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "akkoma-fe";
+> -  version = "3.15.0";
+> +  version = "3.12.0";
 
-Missing `pnpm_9`
+The tagged version is affected by https://akkoma.dev/AkkomaGang/akkoma-fe/issues/458
+
+It doesn't seem there is any tagged version with the fix, so I suggest packaging the tip of the stable branch
