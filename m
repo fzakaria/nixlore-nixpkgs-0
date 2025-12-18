@@ -1,23 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Thu, 18 Dec 2025 12:54:38 +0000
-Message-ID: <470883.rc2630963820@nixpkgs.nixlore.dev>
-In-Reply-To: <470883.rc2628550051@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev> <470883.rc2628550051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-11-18 -> 0-unstable-2025-12-12
+Date: Thu, 18 Dec 2025 12:57:02 +0000
+Message-ID: <470911.r3592837435@nixpkgs.nixlore.dev>
+In-Reply-To: <470911@nixpkgs.nixlore.dev>
+References: <470911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2630963820
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470911#pullrequestreview-3592837435
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -15,30 +14,53 @@ self: super:
->  let
->    inherit (neovimUtils) grammarToPlugin;
->  
-> -  overrides = prev: {
-> +  buildQueries =
+Approved.
 
-Added a symlinkJoin to join every parser and queries together, now it should load faster than before.
+Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
