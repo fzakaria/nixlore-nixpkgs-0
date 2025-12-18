@@ -1,57 +1,82 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: drop
-Date: Thu, 18 Dec 2025 10:43:41 +0000
-Message-ID: <471970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] deco: drop
+Date: Thu, 18 Dec 2025 10:43:42 +0000
+Message-ID: <471970.patch.11c7095a0e64@nixpkgs.nixlore.dev>
+In-Reply-To: <471970@nixpkgs.nixlore.dev>
+References: <471970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471970/commits/11c7095a0e649bbbf1d115b801e3a853cde44c4b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up for https://github.com/NixOS/nixpkgs/pull/209278.
-
-All of these packages have 0 stars/issues/PRs upstream, most likely only the author used them.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/de/deco/package.nix | 44 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/de/deco/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471970
-base-commit: d9018d8700aec14e6798f8fb77d52342b1030780
+diff --git a/pkgs/by-name/de/deco/package.nix b/pkgs/by-name/de/deco/package.nix
+deleted file mode 100644
+index cfbd4098333b..000000000000
+--- a/pkgs/by-name/de/deco/package.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  scsh,
+-  feh,
+-  xorg,
+-  xdg-user-dirs,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "deco";
+-  version = "0-unstable-2025-07-07";
+-
+-  src = fetchFromGitHub {
+-    owner = "vedatechnologiesinc";
+-    repo = "deco";
+-    rev = "2fd28241ed28c07b9d641061d4e1bf3cacfcc7a0";
+-    hash = "sha256-kjXEvgYO1p/dX9nXQ3HHcXmJdtxDM6xzKqDQu3yM4Tw=";
+-  };
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp deco $out/bin
+-    chmod +x $out/bin/deco
+-  '';
+-
+-  postFixup = ''
+-    substituteInPlace $out/bin/deco --replace-fail "/usr/bin/env scsh" "${scsh}/bin/scsh"
+-    substituteInPlace $out/bin/deco --replace-fail "feh" "${feh}/bin/feh"
+-    substituteInPlace $out/bin/deco --replace-fail "xdpyinfo" "${xorg.xdpyinfo}/bin/xdpyinfo"
+-    substituteInPlace $out/bin/deco --replace-fail "xdg-user-dir" "${xdg-user-dirs}/bin/xdg-user-dir"
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/vedatechnologiesinc/deco";
+-    description = "Simple root image setter";
+-    license = lib.licenses.bsd3;
+-    platforms = lib.platforms.unix;
+-    mainProgram = "deco";
+-  };
+-
+-  dontBuild = true;
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cc6b975063d1..16779ae01061 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -509,6 +509,7 @@ mapAliases {
+   dbus-sharp-glib-2_0 = throw "'dbus-sharp-glib-2_0' has been removed as it was unmaintained and had no dependents"; # Added 2025-08-25
+   dclib = throw "'dclib' has been removed as it is unmaintained for 16 years and broken"; # Added 2025-05-25
+   deadpixi-sam = throw "'deadpixi-sam' has been renamed to/replaced by 'deadpixi-sam-unstable'"; # Converted to throw 2025-10-27
++  deco = throw "'deco' has been removed as it is unused"; # Added 2025-12-18
+   deepin = throw "the Deepin desktop environment and associated tools have been removed from nixpkgs due to lack of maintenance"; # Added 2025-08-21
+   deepsea = throw "deepsea has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+   degit-rs = throw "'degit-rs' has been removed because it is unmaintained upstream and has vulnerable dependencies."; # Added 2025-07-11
