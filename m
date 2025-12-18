@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [nixos 25.11] super-productivity: 16.5.0 -> 16.5.5
-Date: Thu, 18 Dec 2025 17:06:46 +0000
-Message-ID: <472091.r3594011548@nixpkgs.nixlore.dev>
-In-Reply-To: <472091@nixpkgs.nixlore.dev>
-References: <472091@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Unclear how to build dockerTools examples
+Date: Thu, 18 Dec 2025 17:09:19 +0000
+Message-ID: <472059.c3671266205@nixpkgs.nixlore.dev>
+In-Reply-To: <472059@nixpkgs.nixlore.dev>
+References: <472059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472091#pullrequestreview-3594011548
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472059#issuecomment-3671266205
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If you use `callPackage` it would work, but building them directly would not work as you need an instance of `pkgs`.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Well, that's the problem! Examples don't work "as is".
