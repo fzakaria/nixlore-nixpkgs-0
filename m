@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: 3.9.11 -> 3.9.12
-Date: Thu, 18 Dec 2025 14:22:20 +0000
-Message-ID: <472041.patch.e7244948b5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <472041@nixpkgs.nixlore.dev>
-References: <472041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat-web: remove reference to rust sysroot
+Date: Thu, 18 Dec 2025 14:24:39 +0000
+Message-ID: <472031.c3670545601@nixpkgs.nixlore.dev>
+In-Reply-To: <472031@nixpkgs.nixlore.dev>
+References: <472031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472041/commits/e7244948b5c49eab39e44f7c340f5accd9bac376
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472031#issuecomment-3670545601
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maven/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index 20d6103e48d0..fda649544867 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "maven";
--  version = "3.9.11";
-+  version = "3.9.12";
- 
-   src = fetchurl {
-     url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/apache-maven-${finalAttrs.version}-bin.tar.gz";
--    hash = "sha256-S3GVtqT1yBr0wCEmd6Mu6BQ2Q0AbxuHoQS5rBuqCvqw=";
-+    hash = "sha256-+iyZSHKSlsI6/Rj9AakPYs3aCaRhkbVKi8N2TC7ugS4=";
-   };
- 
-   sourceRoot = ".";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472031`
+Commit: [`69965e6680a61f45b7fb0319722bc591a7a00621`](https://github.com/NixOS/nixpkgs/commit/69965e6680a61f45b7fb0319722bc591a7a00621) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69965e6680a61f45b7fb0319722bc591a7a00621..pull/472031/head))
+Merge: [`c3ccaa20aa857d973926479b0b089b4860839875`](https://github.com/NixOS/nixpkgs/commit/c3ccaa20aa857d973926479b0b089b4860839875)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20339958939
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fluffychat-web
+- fluffychat-web.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fluffychat-web
+- fluffychat-web.pubcache
