@@ -1,30 +1,25 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: add usbutils to env
-Date: Thu, 18 Dec 2025 23:32:57 +0000
-Message-ID: <472217.patch.7c9e17052c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <472217@nixpkgs.nixlore.dev>
-References: <472217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] vimPlugins: adjust nvim-treesitter dependencies
+Date: Thu, 18 Dec 2025 23:36:23 +0000
+Message-ID: <472194.rc2633022670@nixpkgs.nixlore.dev>
+In-Reply-To: <472194.patch.e1e209204157@nixpkgs.nixlore.dev>
+References: <472194@nixpkgs.nixlore.dev> <472194.patch.e1e209204157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472217/commits/7c9e17052c2dc992be2fd500b879e86f2518bc56
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472194#discussion_r2633022670
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steam/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1512,9 +1507,13 @@ assertNoAdditions {
+>    };
+>  
+>    indent-tools-nvim = super.indent-tools-nvim.overrideAttrs {
+> +    checkInputs = [
+> +      # nvim-treesitter-textobjects dep
+> +      self.nvim-treesitter
+> +    ];
 
-diff --git a/pkgs/by-name/st/steam/package.nix b/pkgs/by-name/st/steam/package.nix
-index fe3bc2dddf86..f1cd1abe3fef 100644
---- a/pkgs/by-name/st/steam/package.nix
-+++ b/pkgs/by-name/st/steam/package.nix
-@@ -51,6 +51,7 @@ let
-             lsb-release # not documented, called from Big Picture
-             pciutils # not documented, complains about lspci on startup
-             glibc_multi.bin
-+            usbutils # not documented, complains about lsusb on startup (needed for the 'Enter VR Mode' button to appear)
-             xdg-utils # calls xdg-open occasionally
-             xz
-             zenity
+question: why is this needed here? I can't see any tests in indent-tools.nvim (unless I'm looking at the wrong plugin).
