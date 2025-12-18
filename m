@@ -1,51 +1,53 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: remove python dependency
-Date: Thu, 18 Dec 2025 15:23:20 +0000
-Message-ID: <472079.patch.e83c053e58f4@nixpkgs.nixlore.dev>
-In-Reply-To: <472079@nixpkgs.nixlore.dev>
-References: <472079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OVMF: fix compatibility with nasm 3.01
+Date: Thu, 18 Dec 2025 15:23:57 +0000
+Message-ID: <472080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472079/commits/e83c053e58f479bf6278f512b2dd6cad9dd031d8
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472080
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 478e668c85a2..2bbc6b8c46df 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -8,6 +8,7 @@
-   clang_20,
-   libsecret,
-   ripgrep,
-+  nodejs,
-   nix-update-script,
- }:
- 
-@@ -59,14 +60,18 @@ buildNpmPackage (finalAttrs: {
-       --replace-fail "settings.merged.general?.disableUpdateNag" "(settings.merged.general?.disableUpdateNag ?? true)"
-   '';
- 
--  # Prevent npmDeps from getting into the closure
--  disallowedReferences = [ finalAttrs.npmDeps ];
-+  # Prevent npmDeps and python from getting into the closure
-+  disallowedReferences = [
-+    finalAttrs.npmDeps
-+    nodejs.python
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/{bin,share/gemini-cli}
- 
-     npm prune --omit=dev
-+    rm node_modules/shell-quote/print.py # remove python demo to prevent python from getting into the closure
-     cp -r node_modules $out/share/gemini-cli/
- 
-     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472080
+base-commit: 45cb9c42e489f551d9987a47446f00d68cd859d3
