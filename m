@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GearKite" <GearKite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hl-log-viewer: 0.32.3 -> 0.33.1
-Date: Thu, 18 Dec 2025 08:14:22 +0000
-Message-ID: <471919.patch.175ac1942e34@nixpkgs.nixlore.dev>
-In-Reply-To: <471919@nixpkgs.nixlore.dev>
-References: <471919@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gancio_1.28.1_=E2=86=92_1.28.2?=
+Date: Thu, 18 Dec 2025 08:15:56 +0000
+Message-ID: <471920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471919/commits/175ac1942e34441b20dcced1af1a59d66f96a6ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471920
+X-GitHub-Login: GearKite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hl/hl-log-viewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/hl/hl-log-viewer/package.nix b/pkgs/by-name/hl/hl-log-viewer/package.nix
-index 39ce28eb78e6..330d0a42fc2b 100644
---- a/pkgs/by-name/hl/hl-log-viewer/package.nix
-+++ b/pkgs/by-name/hl/hl-log-viewer/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hl-log-viewer";
--  version = "0.32.3";
-+  version = "0.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "pamburus";
-     repo = "hl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BYSVzLh/GGC5BK0Q2xyZ54AA6UUxmWNFj9mH8gGvLXQ=";
-+    hash = "sha256-xsBJIId5F1AUJ+Si1ymCUr27Qb4XRc8fObjT5kcumhM=";
-   };
- 
--  cargoHash = "sha256-F9C6OeU0lxVdollldL1PV/wTo5+3j+MGZg9lkJVVvFI=";
-+  cargoHash = "sha256-eHpFXq8ez8xIMhkQ2m/sR8OFU9edid3/hnBNYP1HmL8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Unstable (26.05)
+
+### Package name
+
+gancio
+
+### Upstream version
+
+1.28.2
+
+### Nixpkgs version
+
+1.28.1
+
+### Changelog
+
+https://framagit.org/les/gancio/-/blob/master/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jbgi
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/471920
