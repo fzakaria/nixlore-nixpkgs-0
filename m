@@ -1,62 +1,37 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcur2png: fix build with gcc15
-Date: Thu, 18 Dec 2025 09:56:49 +0000
-Message-ID: <471944.patch.8b0d7a31ad39@nixpkgs.nixlore.dev>
-In-Reply-To: <471944@nixpkgs.nixlore.dev>
-References: <471944@nixpkgs.nixlore.dev>
+Subject: Webkit: webkitgtk / wpe webkit: out-of-bounds read and integer underflow vulnerability leading to dos
+Date: Thu, 18 Dec 2025 10:01:40 +0000
+Message-ID: <471945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471944/commits/8b0d7a31ad39a864692a6a55f6c6daa551917b6c
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471945
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- change `malloc` declaration in `malloc.diff` patch from
-`void *malloc()` to `void *malloc(size_t __size)`
+- [CVE-2025-13502](https://nvd.nist.gov/vuln/detail/CVE-2025-13502)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0014)
 
-PR for that patch is still unmerged upstream:
-https://www.github.com/eworm-de/xcur2png/pull/3
+## Description
 
-Fixes build failure with gcc15:
-```
-xcur2png.c:41:7: error: conflicting types for 'malloc';
-have 'void *(void)'
-   41 | void *malloc ();
-      |       ^~~~~~
-In file included from xcur2png.c:26:
-/nix/store/i1qha7him4faq593wwl1zmhg2pc6lz98-glibc-2.40-66-dev/include/stdlib.h:672:14:
-note: previous declaration of 'malloc' with type 'void *(long unsigned int)'
-  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
-      |              ^~~~~~
-xcur2png.c: In function 'rpl_malloc':
-xcur2png.c:50:10: error: too many arguments to function 'malloc';
-expected 0, have 1
-   50 |   return malloc (n);
-      |          ^~~~~~  ~
-xcur2png.c:41:7: note: declared here
-   41 | void *malloc ();
-      |       ^~~~~~
-xcur2png.c: In function 'makeConfPath':
-xcur2png.c:246:11: error: too many arguments to function 'malloc';
-expected 0, have 1
-  246 |     ret = malloc ((strlen (rawname) + 6) * sizeof (char)); /* rawname + ".conf\0" */
-      |           ^~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-```
+A flaw was found in WebKitGTK and WPE WebKit. This vulnerability allows an out-of-bounds read and integer underflow, leading to a UIProcess crash (DoS) via a crafted payload to the GLib remote inspector server.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack vector (AV): NETWORK
+- Attack complexity (AC): LOW
+- Privileges required (PR): NONE
+- User interaction (UI): NONE
+- Scope (S): UNCHANGED
+- Confidentiality impact (C): NONE
+- Integrity impact (I): NONE
+- Availability impact (A): HIGH
+
+Affected packages
+- `webkitgtk_4_0` (2.48.6+abi=4.0@nixos-25.05, 2.48.6+abi=4.0@nixos-unstable)
+- `webkitgtk_4_1` (2.48.6+abi=4.1@nixos-25.05, 2.50.1+abi=4.1@nixos-unstable)
+- `webkitgtk_6_0` (2.48.6+abi=6.0@nixos-25.05, 2.50.1+abi=6.0@nixos-unstable)
+
 ---
- pkgs/by-name/xc/xcur2png/malloc.diff | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/xc/xcur2png/malloc.diff b/pkgs/by-name/xc/xcur2png/malloc.diff
-index 88f4e8e17ba9..d069db6a5297 100644
---- a/pkgs/by-name/xc/xcur2png/malloc.diff
-+++ b/pkgs/by-name/xc/xcur2png/malloc.diff
-@@ -16,7 +16,7 @@
-  #include <X11/Xcursor/Xcursor.h>
- 
- +
--+void *malloc ();
-++void *malloc (size_t __size);
- +
- +/* Allocate an N-byte block of memory from the heap.
- +   If N is zero, allocate a 1-byte block.  */
+GitHub: https://github.com/NixOS/nixpkgs/issues/471945
