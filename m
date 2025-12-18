@@ -1,15 +1,25 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: rename to jellyfin-desktop
-Date: Thu, 18 Dec 2025 11:32:14 +0000
-Message-ID: <470833.c3669851026@nixpkgs.nixlore.dev>
-In-Reply-To: <470833@nixpkgs.nixlore.dev>
-References: <470833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Thu, 18 Dec 2025 11:42:51 +0000
+Message-ID: <470883.rc2630715130@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2628550051@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2628550051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470833#issuecomment-3669851026
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2630715130
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just added the `passthru` for the `nix-update-script` so that updates are easier in the future as the update script was not working.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -15,30 +14,53 @@ self: super:
+>  let
+>    inherit (neovimUtils) grammarToPlugin;
+>  
+> -  overrides = prev: {
+> +  buildQueries =
+
+Oh, that sounds great. We can do that after all. But we should collate grammars & queries in the wrapper, not in `withPlugins` this time.
+
+For now, let's bundle queries with parsers, just like we did with the old treesitter.
