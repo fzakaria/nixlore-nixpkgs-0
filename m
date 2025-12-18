@@ -1,21 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: prepare_slab_obj_exts_hook, bio-200: Failed to create slab extension vector!
-Date: Wed, 17 Dec 2025 21:45:24 +0000
-Message-ID: <470228.c3667331381@nixpkgs.nixlore.dev>
-In-Reply-To: <470228@nixpkgs.nixlore.dev>
-References: <470228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: drop bundled plugins
+Date: Thu, 18 Dec 2025 00:08:22 +0000
+Message-ID: <470147.c3667656946@nixpkgs.nixlore.dev>
+In-Reply-To: <470147@nixpkgs.nixlore.dev>
+References: <470147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470228#issuecomment-3667331381
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470147#issuecomment-3667656946
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Use ext4
+> The bundled plugins in nixpkgs are kinda a headache to maintain (especially the "special plugins") and are updated very infrequently (along with IDE updates).
 
-fwiw, I do question that this is a sufficient reproducer (in the end I also maintain two machines running ext4 on 6.12 and I haven't seen the warning there).
+If they are hard to maintain, or aren't actively maintained, then I agree they should be dropped.
 
-Not only technical details, but also absolute basics are missing (e.g. is this even reliably reproducible or was this a one-time event?).
+I did enjoy the convenience of `addPlugins idea [ "ideavim" ]`, but if we can find more maintainable out-of-tree ways to package plugins, such that `addPlugins` remains useful, then I suppose that makes sense.
 
-This is not actionable at all right now. Please update, otherwise I'll close it in a few days.
+> Having them outside of nixpkgs allows for much faster updates and makes maintaining the Jetbrains stack in general much easier.
+
+It'd be great if we could actually make it _easier_ to use `addPlugins` on obscure plugins that were never going to make it into nixpkgs?
+
+---
+
+> This does not remove the `addPlugins` function.
+
+Off-topic, but does a separate `plugins.addPlugins` attribute really make the most sense? I wonder if adding a `withPlugins` directly to the the IDE package's passthru attrs would be a cleaner API... 🤔 Internally, this could reference `finalAttrs.finalPackage`.
