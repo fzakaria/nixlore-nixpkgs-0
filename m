@@ -1,30 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlit-tui: init at 1.0.1
-Date: Thu, 18 Dec 2025 22:16:13 +0000
-Message-ID: <472154.rc2632818666@nixpkgs.nixlore.dev>
-In-Reply-To: <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
-References: <472154@nixpkgs.nixlore.dev> <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github/labeler: do not auto-tag backports for backport
+Date: Thu, 18 Dec 2025 22:16:21 +0000
+Message-ID: <472196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472154#discussion_r2632818666
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472196
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlit-tui/package.nix b/pkgs/by-name/sq/sqlit-tui/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  disabledTests = [
-> +    "test_installer_cancel_terminates_process" # timeout error
-> +  ];
-> +
-> +  meta = {
-> +    description = "The lazygit of SQL databases - a lightweight TUI for SQL Server, PostgreSQL, MySQL, SQLite, and more";
-> +    homepage = "https://github.com/Maxteabag/sqlit";
+E.g. #472009, #472010, #472184, #472185
 
-```suggestion
-    homepage = "https://github.com/Maxteabag/sqlit";
-    changelog = "https://github.com/Maxteabag/sqlit/releases/tag/${src.tag}";
-```
+Labeler docs: https://github.com/actions/labeler
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472196
+base-commit: ea7afe639d4e57a9017a05e9a367e7d5cb84e7ae
