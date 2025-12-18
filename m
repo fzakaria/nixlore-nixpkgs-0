@@ -1,28 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.0.71 -> 2.0.72
-Date: Thu, 18 Dec 2025 09:49:42 +0000
-Message-ID: <471942.c3669404134@nixpkgs.nixlore.dev>
-In-Reply-To: <471942@nixpkgs.nixlore.dev>
-References: <471942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
+Date: Thu, 18 Dec 2025 09:51:44 +0000
+Message-ID: <471911.c3669412571@nixpkgs.nixlore.dev>
+In-Reply-To: <471911@nixpkgs.nixlore.dev>
+References: <471911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471942#issuecomment-3669404134
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3669412571
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471942`
-Commit: `108deebb386eb34c3d399fe21484bcc85d6e9267`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+@magnetophon I am really not familiar with this ecosystem, does this change look OK? I'd like to merge it to get things moving on staging-next.
