@@ -1,27 +1,23 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: rename to jellyfin-desktop
-Date: Thu, 18 Dec 2025 12:12:28 +0000
-Message-ID: <470833.rc2630814226@nixpkgs.nixlore.dev>
-In-Reply-To: <470833.rc2630593570@nixpkgs.nixlore.dev>
-References: <470833@nixpkgs.nixlore.dev> <470833.rc2630593570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Thu, 18 Dec 2025 12:18:43 +0000
+Message-ID: <470883.rc2630835030@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2628550051@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2628550051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470833#discussion_r2630814226
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2630835030
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/jellyfin-desktop/default.nix b/pkgs/applications/video/jellyfin-desktop/default.nix
-> @@ -4,30 +4,38 @@
-> [...]
-> +  patches = [
-> +    ./non-fatal-unique-app.patch
-> +  ];
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -15,30 +14,53 @@ self: super:
+>  let
+>    inherit (neovimUtils) grammarToPlugin;
 >  
->    nativeBuildInputs = [
->      cmake
->      ninja
-> +    python3
+> -  overrides = prev: {
+> +  buildQueries =
 
-Added the isdarwin guard :)
+I could reproduce a 200ms start up time if I stop combining all my plugins into one and include all grammars. But if I include only specific grammars (still not combining plugins), I still get 50ms.
