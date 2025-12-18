@@ -1,87 +1,35 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] python3Packages.bleak: 1.1.1 -> 2.0.0
-Date: Thu, 18 Dec 2025 14:07:06 +0000
-Message-ID: <472033.patch.43b5d35720d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] libiconv: fix cygwin build
+Date: Thu, 18 Dec 2025 14:07:07 +0000
+Message-ID: <472033.patch.46c9b0381155@nixpkgs.nixlore.dev>
 In-Reply-To: <472033@nixpkgs.nixlore.dev>
 References: <472033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472033/commits/43b5d35720d81b1d834f9300776aeed0a58d72c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472033/commits/46c9b038115578838bb508918c1da6ca0accab09
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hbldh/bleak/compare/v1.1.1...v2.0.0
-
-Changelog: https://github.com/hbldh/bleak/blob/v2.0.0/CHANGELOG.rst
 ---
- .../python-modules/bleak/default.nix          | 36 +++++++++++--------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/libiconv/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bleak/default.nix b/pkgs/development/python-modules/bleak/default.nix
-index 3351fe872a8b..bcdbb0924452 100644
---- a/pkgs/development/python-modules/bleak/default.nix
-+++ b/pkgs/development/python-modules/bleak/default.nix
-@@ -1,40 +1,46 @@
- {
-   lib,
-   stdenv,
--  async-timeout,
--  bluez,
-   buildPythonPackage,
--  dbus-fast,
-   fetchFromGitHub,
--  poetry-core,
--  pytest-asyncio,
--  pytestCheckHook,
-+  bluez,
-   pythonOlder,
--  typing-extensions,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
-+  dbus-fast,
-   pyobjc-core,
-   pyobjc-framework-CoreBluetooth,
-   pyobjc-framework-libdispatch,
-+  typing-extensions,
-+  async-timeout,
-+
-+  pytest-asyncio,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
+index 8a166dfe0ea9..a7c3b193c9d0 100644
+--- a/pkgs/development/libraries/libiconv/default.nix
++++ b/pkgs/development/libraries/libiconv/default.nix
+@@ -76,7 +76,11 @@ stdenv.mkDerivation rec {
+     (lib.enableFeature enableStatic "static")
+     (lib.enableFeature enableShared "shared")
+   ]
+-  ++ lib.optional stdenv.hostPlatform.isFreeBSD "--with-pic";
++  ++ lib.optional stdenv.hostPlatform.isFreeBSD "--with-pic"
++  # Work around build failure caused by the gnulib workaround for
++  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114870.
++  # remove after gnulib is updated
++  ++ lib.optional stdenv.hostPlatform.isCygwin "gl_cv_clean_version_stddef=yes";
  
- buildPythonPackage rec {
-   pname = "bleak";
--  version = "1.1.1";
-+  version = "2.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "hbldh";
-     repo = "bleak";
-     tag = "v${version}";
--    hash = "sha256-z0Mxr1pUQWNEK01PKMV/CzpW+GeCRcv/+9BADts1FuU=";
-+    hash = "sha256-UrKJoEyLa75HMCOgxmOqJi1z+32buMra+dwVe5qbBds=";
-   };
- 
--  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+  postPatch =
-     # bleak checks BlueZ's version with a call to `bluetoothctl --version`
--    substituteInPlace bleak/backends/bluezdbus/version.py \
--      --replace-fail \"bluetoothctl\" \"${bluez}/bin/bluetoothctl\"
--  '';
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      substituteInPlace bleak/backends/bluezdbus/version.py \
-+        --replace-fail \
-+          '"bluetoothctl"' \
-+          '"${lib.getExe' bluez "bluetoothctl"}"'
-+    '';
- 
-   build-system = [ poetry-core ];
+   passthru = { inherit setupHooks; };
  
