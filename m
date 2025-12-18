@@ -1,22 +1,28 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.buildDunePackage: Use final pname and version
-Date: Thu, 18 Dec 2025 11:49:44 +0000
-Message-ID: <471428.c3669909272@nixpkgs.nixlore.dev>
-In-Reply-To: <471428@nixpkgs.nixlore.dev>
-References: <471428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
+Date: Thu, 18 Dec 2025 12:21:37 +0000
+Message-ID: <471327.rc2630846873@nixpkgs.nixlore.dev>
+In-Reply-To: <471327.rc2627497615@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev> <471327.rc2627497615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471428#issuecomment-3669909272
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2630846873
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As we can see here this has no effect in this repo, everything is the same as before
+> diff --git a/pkgs/by-name/ro/roslyn-ls/deps.json b/pkgs/by-name/ro/roslyn-ls/deps.json
+> @@ -29,6 +29,24 @@
+>      "hash": "sha256-WnXjX2pGroKn+KukCgPeUUZAkz2S6CdMrCc9P2VcBDQ=",
+>      "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/45bacae2-5efb-47c8-91e5-8ec20c22b4f8/nuget/v3/flat2/messagepack.annotations/2.5.198/messagepack.annotations.2.5.198.nupkg"
+>    },
+> +  {
+> +    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471428`
-Commit: `1070d3820edda0073942019773f8ff9a15dde344`
+OK, see the latest changes, this was the important change:
+```
+    # keeps unnecessary platform-specific packages out of deps.json
+    "-p:EnableAppHostPackDownload=false"
+    "-p:EnableRuntimePackDownload=false"
+```
