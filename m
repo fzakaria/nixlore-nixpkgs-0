@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/43] Kernel updates for 2025-12-18 (#472043)
-Date: Thu, 18 Dec 2025 15:19:12 +0000
-Message-ID: <472073.patch.4c4787668959@nixpkgs.nixlore.dev>
-In-Reply-To: <472073@nixpkgs.nixlore.dev>
-References: <472073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammers: update urls for transferred grammar sources
+Date: Thu, 18 Dec 2025 15:20:07 +0000
+Message-ID: <472058.c3670818704@nixpkgs.nixlore.dev>
+In-Reply-To: <472058@nixpkgs.nixlore.dev>
+References: <472058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472073/commits/4c478766895926ef0683c9c685e43bf07d66f77b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472058#issuecomment-3670818704
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4c478766895926ef0683c9c685e43bf07d66f77b is a merge and has no patch of its own.]
+I noticed there doesn't seem to be any `homepage`/ description or license in `meta` for grammars . Is it possible to add those in a separate PR (as you look productive at the moment xD ) ?
