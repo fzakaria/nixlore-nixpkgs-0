@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Thu, 18 Dec 2025 21:31:34 +0000
-Message-ID: <471851.r3595145155@nixpkgs.nixlore.dev>
-In-Reply-To: <471851@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.4 -> 2.42.6
+Date: Thu, 18 Dec 2025 21:31:49 +0000
+Message-ID: <471956.r3595146126@nixpkgs.nixlore.dev>
+In-Reply-To: <471956@nixpkgs.nixlore.dev>
+References: <471956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#pullrequestreview-3595145155
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471956#pullrequestreview-3595146126
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
