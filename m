@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.24.1 -> 1.24.2
-Date: Thu, 18 Dec 2025 21:52:46 +0000
-Message-ID: <472175.merged.1766094766@nixpkgs.nixlore.dev>
-In-Reply-To: <472175@nixpkgs.nixlore.dev>
-References: <472175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: fix build with gcc15
+Date: Thu, 18 Dec 2025 21:52:56 +0000
+Message-ID: <472188.c3672405053@nixpkgs.nixlore.dev>
+In-Reply-To: <472188@nixpkgs.nixlore.dev>
+References: <472188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472175
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472188#issuecomment-3672405053
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41301ae425ce03e2583909f03bafa2be6a0d8809.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472188`
+Commit: `0b59e9280fb6f876b669c78167f7a9ac5430717c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bambu-studio
+- bambu-studio.debug
