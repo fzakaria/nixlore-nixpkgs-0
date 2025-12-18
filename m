@@ -1,8 +1,8 @@
 From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xcur2png: fix build with gcc15
-Date: Thu, 18 Dec 2025 10:04:25 +0000
-Message-ID: <471944.closed.1766052265@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 10:04:28 +0000
+Message-ID: <471944.reopened.1766052268@nixpkgs.nixlore.dev>
 In-Reply-To: <471944@nixpkgs.nixlore.dev>
 References: <471944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
