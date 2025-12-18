@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
-Date: Thu, 18 Dec 2025 09:07:53 +0000
-Message-ID: <471911.c3669230301@nixpkgs.nixlore.dev>
-In-Reply-To: <471911@nixpkgs.nixlore.dev>
-References: <471911@nixpkgs.nixlore.dev>
+Subject: Re: wpsoffice-cn: Cannot connect to Internet properly
+Date: Thu, 18 Dec 2025 09:08:02 +0000
+Message-ID: <471899.c3669230941@nixpkgs.nixlore.dev>
+In-Reply-To: <471899@nixpkgs.nixlore.dev>
+References: <471899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3669230301
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471899#issuecomment-3669230941
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`liquidwar` is the only holdout now, because it depends on `guile_2_0`, which is broken. Fortunately, `liquidwar` is the only dependent of it, so I'm just going to ignore both and someone that cares for dead videogames can fix it later.
+sorry that i can't reproduce it, does this issue exist in the x11 backend (`export QT_QPA_PLATFORM=xcb` then launch it)? I'm not really sure if this is related with Wayland, but `libpeony-wpsprint-menu-plugin.so` has been remove when packaging, considering that KylinOS use peony (note that nixpkgs doesn't have related libraries), maybe we should add it back.
+
+However, due to the lack of relevant equipment and experience on KylinOS for maintainers, this issue requires further research.
