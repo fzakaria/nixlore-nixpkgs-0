@@ -1,39 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] input-remapper: decouple routine install checks from upstream checks and use `versionCheckHook`
-Date: Thu, 18 Dec 2025 11:04:02 +0000
-Message-ID: <471966.c3669735676@nixpkgs.nixlore.dev>
-In-Reply-To: <471966@nixpkgs.nixlore.dev>
-References: <471966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bcachefs-tools: 1.33.1 -> 1.33.2
+Date: Thu, 18 Dec 2025 11:04:51 +0000
+Message-ID: <471973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471966#issuecomment-3669735676
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #471958.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 471966`
-Commit: [`7a140832e209decb59711712b0912d56ce96647e`](https://github.com/NixOS/nixpkgs/commit/7a140832e209decb59711712b0912d56ce96647e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a140832e209decb59711712b0912d56ce96647e..pull/471966/head))
-Merge: [`b5962b2bd41f529e145c2e049244c62e2ac86caa`](https://github.com/NixOS/nixpkgs/commit/b5962b2bd41f529e145c2e049244c62e2ac86caa)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/20334736717
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- input-remapper
-- input-remapper.dist
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- input-remapper
-- input-remapper.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/471973
+base-commit: 7e1f28a609313b3dc97f8c7245780b38e8e1717f
