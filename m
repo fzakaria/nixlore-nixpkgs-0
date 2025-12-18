@@ -1,15 +1,23 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Unclear how to build dockerTools examples
-Date: Thu, 18 Dec 2025 18:07:24 +0000
-Message-ID: <472059.closed.1766081244@nixpkgs.nixlore.dev>
-In-Reply-To: <472059@nixpkgs.nixlore.dev>
-References: <472059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Thu, 18 Dec 2025 18:08:47 +0000
+Message-ID: <472119.rc2632066991@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472059
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632066991
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -778,7 +778,7 @@ assertNoAdditions {
+>      };
+>  
+>    codewindow-nvim = super.codewindow-nvim.overrideAttrs {
+> -    dependencies = [ self.nvim-treesitter ];
+> +    dependencies = [ self.nvim-treesitter-legacy ];
+
+Do all of the plugins fail to build/run with the new plugin ? Or are you just assuming they aren't compatible?
