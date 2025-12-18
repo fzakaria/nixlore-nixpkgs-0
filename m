@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pre-commit: 4.5.0 -> 4.5.1
-Date: Thu, 18 Dec 2025 05:54:27 +0000
-Message-ID: <471895.patch.2be1525b2871@nixpkgs.nixlore.dev>
-In-Reply-To: <471895@nixpkgs.nixlore.dev>
-References: <471895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mlx: 0.28.0 -> 0.30.1
+Date: Thu, 18 Dec 2025 05:57:49 +0000
+Message-ID: <471885.c3668508211@nixpkgs.nixlore.dev>
+In-Reply-To: <471885@nixpkgs.nixlore.dev>
+References: <471885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471895/commits/2be1525b287109fdbbd1d9e47b90abf73d8547af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471885#issuecomment-3668508211
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pre-commit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index 7d7c53af116d..f61aebbeff62 100644
---- a/pkgs/by-name/pr/pre-commit/package.nix
-+++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -26,14 +26,14 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "pre-commit";
--  version = "4.5.0";
-+  version = "4.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pre-commit";
-     repo = "pre-commit";
-     tag = "v${version}";
--    hash = "sha256-1IVzeZI4ln5eeArzPhcry6vhZVZj2rp+5D0r1c5ZEA8=";
-+    hash = "sha256-3E/haU7TzTr+Qj3KadC7BYwuECZPa2Q+NvG5e4SSKSA=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471885 --additional-package python313Packages.mlx.passthru.tests`
+Commit: `249b7236fe5913af2403e6db45e697e6aea64e85`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 19 packages built:
+
+- python312Packages.mlx
+- python312Packages.mlx-lm
+- python312Packages.mlx-lm.dist
+- python312Packages.mlx-vlm
+- python312Packages.mlx-vlm.dist
+- python312Packages.mlx.dist
+- python312Packages.xgrammar
+- python312Packages.xgrammar.dist
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python313Packages.mlx-lm.dist
+- python313Packages.mlx-vlm
+- python313Packages.mlx-vlm.dist
+- python313Packages.mlx.dist
+- python313Packages.mlx.passthru.tests.mlxTest
+- python313Packages.xgrammar
+- python313Packages.xgrammar.dist
+- ramalama
+- ramalama.dist
