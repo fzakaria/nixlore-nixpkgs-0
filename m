@@ -1,33 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] networkd-dispatcher: clean up checkInputs
-Date: Thu, 18 Dec 2025 13:46:34 +0000
-Message-ID: <472023.patch.9079166f1294@nixpkgs.nixlore.dev>
-In-Reply-To: <472023@nixpkgs.nixlore.dev>
-References: <472023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: add withVimKeys
+Date: Thu, 18 Dec 2025 13:47:29 +0000
+Message-ID: <471886.c3670372388@nixpkgs.nixlore.dev>
+In-Reply-To: <471886@nixpkgs.nixlore.dev>
+References: <471886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472023/commits/9079166f1294e97ebfa74e52a01fc25ee5b35bfd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471886#issuecomment-3670372388
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/networkd-dispatcher/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/networkd-dispatcher/package.nix b/pkgs/by-name/ne/networkd-dispatcher/package.nix
-index addb7879e2c4..15527a405e4f 100644
---- a/pkgs/by-name/ne/networkd-dispatcher/package.nix
-+++ b/pkgs/by-name/ne/networkd-dispatcher/package.nix
-@@ -57,10 +57,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   checkInputs = with python3Packages; [
--    dbus-python
--    iw
-     mock
--    pygobject3
-     pytestCheckHook
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471886`
+Commit: `b6581cc7e458e3d4e2d9a9a9ae997d093df2a52e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- htop-vim
