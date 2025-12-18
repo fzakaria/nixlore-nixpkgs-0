@@ -1,48 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/43] linux/common-config: fix for Linux 6.1.y
-Date: Thu, 18 Dec 2025 15:18:54 +0000
-Message-ID: <472073.patch.6062ffccd5ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/43] Merge master into staging-nixos
+Date: Thu, 18 Dec 2025 15:18:55 +0000
+Message-ID: <472073.patch.1a1d675effc0@nixpkgs.nixlore.dev>
 In-Reply-To: <472073@nixpkgs.nixlore.dev>
 References: <472073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472073/commits/6062ffccd5ca2fb07472841ad27335df503bc9e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472073/commits/1a1d675effc0652cf00b9e40377b7afee83df313
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.1.y is old enough that we use simpledrm, but not old enough that
-GOOGLE_FRAMEBUFFER_COREBOOT supports simpledrm.  Explicitly setting
-GOOGLE_FRAMEBUFFER_COREBOOT to module therefore broke 6.1.y build.
-
-Our kernel configuration system will always answer "m" where possible,
-so it's not usually necessary to set options to "module" like this.
-It's less fragile to rely on that default where possible.
-
-I've checked that building the kernel configfile now works on 5.10.y,
-6.1.y, 6.12.y, and 6.18.y, and checked that all these options still
-get set to "m" on at least the latter two.
-
-Fixes: fca84bde0f7d ("linux/common-config: Enable coreboot firmware drivers")
----
- pkgs/os-specific/linux/kernel/common-config.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index c4f1181c64cd..5f285fa3eb5f 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1411,12 +1411,6 @@ let
-         # Enable coreboot firmware drivers.
-         # While these are called CONFIG_GOOGLE_*, they apply to coreboot systems in general.
-         GOOGLE_FIRMWARE = yes;
--        GOOGLE_CBMEM = whenAtLeast "6.2" module;
--        GOOGLE_COREBOOT_TABLE = module;
--        GOOGLE_MEMCONSOLE = module;
--        GOOGLE_MEMCONSOLE_COREBOOT = module;
--        GOOGLE_FRAMEBUFFER_COREBOOT = module;
--        GOOGLE_VPD = module;
-       }
-       //
-         lib.optionalAttrs
+[nixlore: commit 1a1d675effc0652cf00b9e40377b7afee83df313 is a merge and has no patch of its own.]
