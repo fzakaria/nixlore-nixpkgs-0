@@ -1,76 +1,73 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teapot: update src
-Date: Thu, 18 Dec 2025 03:53:34 +0000
-Message-ID: <471871.patch.173e1b6a1111@nixpkgs.nixlore.dev>
-In-Reply-To: <471871@nixpkgs.nixlore.dev>
-References: <471871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] lxgw-fonts: init
+Date: Thu, 18 Dec 2025 03:55:22 +0000
+Message-ID: <471872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471871/commits/173e1b6a1111d3359ef3feb20d1371d3c80cda5d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471872
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference: https://repology.org/project/teapot/information
-Reference: https://github.com/NixOS/nixpkgs/issues/471645
----
- pkgs/by-name/te/teapot/package.nix | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+This PR initializes the `lxgw-fonts` package collection, aiming to centrally manage fonts distributed by LXGW and provide more granular font variants.
 
-diff --git a/pkgs/by-name/te/teapot/package.nix b/pkgs/by-name/te/teapot/package.nix
-index 7bfa9a9f6f8e..89fdd6b4b214 100644
---- a/pkgs/by-name/te/teapot/package.nix
-+++ b/pkgs/by-name/te/teapot/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchzip,
-   cmake,
-   libtirpc,
-   ncurses,
-@@ -11,17 +11,11 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "teapot";
-   version = "2.3.0";
- 
--  src = fetchFromGitHub {
--    owner = "museoa";
--    repo = "teapot";
--    tag = finalAttrs.version;
--    hash = "sha256-38XFjRzOGasr030f+mRYT+ptlabpnVJfa+1s7ZAjS+k=";
-+  src = fetchzip {
-+    url = "https://www.syntax-k.de/projekte/teapot/teapot-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-wzAwZwOMeTsuR5LhfjspGdejT6X1V8YJ8B7v9pcbxaY=";
-   };
- 
--  prePatch = ''
--    cd src
--  '';
--
-   patches = [
-     # include a local file in order to make cc happy
-     ./001-fix-warning.patch
-@@ -42,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
-   env.NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
-   NIX_LDFLAGS = [ "-ltirpc" ];
- 
--  cmakeConfigureFlags = [
--    "-DENABLE_HELP=OFF"
--  ];
--
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-       --replace-fail "cmake_minimum_required(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
-@@ -78,8 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-     mainProgram = "teapot";
--    homepage = "https://github.com/museoa/teapot";
--    changelog = "https://github.com/museoa/teapot/releases/tag/${finalAttrs.version}";
-+    homepage = "https://www.syntax-k.de/projekte/teapot/";
-+    changelog = "https://www.syntax-k.de/projekte/teapot/";
-   };
- })
- # TODO: patch/fix FLTK building
+Given that most fonts by lxgw are only distributed in ttf format, the current font package split is also based on ttf. However, considering that some fonts have numerous variants (e.g., the LXGW Wenkai series includes Light, Medium, Mono, and corresponding mono variants, as well as region variants like LXGW Wenkai GB and LXGW Wenkai TC; LXGW Bright also provides formats like woff and woff2 in addition to the aforementioned variants), further granularity for these fonts may introduce more management and usage complexities. It might be better to split them solely based on language variants. Additionally, more opinions from others on this matter are needed.
+
+Currently, the classification of fonts is based on the [categories](https://github.com/lxgw/LxgwWenKai#%E6%9B%B4%E5%A4%9A%E9%9C%9E%E9%B9%9C%E7%B3%BB%E5%88%97%E5%AD%97%E4%BD%93) provided by lxgw, but some aspects are still unclear. So I added some personal thoughts (based on the upstream distribution by lxgw):
+
+- wenkai-series: KaiTi font family, with the most variants. Except for the screen variant, the other variants (region and lite variants) each provide a single individual font and complete fonts (with `-full` suffix).
+- xizhi-series: HeiTi (or sans-serif) and SongTi (or serif) font families. All the variants each provide only a single font.
+- others: Except for bright{,-code} (only provide complete fonts) and fusionkai (for compatibility), the other variants each provide only a single font.
+
+According to the characteristics of different categories, corresponding construction and update scripts were implemented specifically. Although this may not be favorable for updating individual packages, it achieves a certain balance between scalability and universality.
+
+The complete list of fonts can be found at [here](https://github.com/lxgw/lxgw/blob/main/fonts.md) and archived fonts are not packaged. Most fonts can be automatically extracted from the release, while others (neoxihei-code, fusionkai and marker-gothic) are extracted from the source tree, and those fonts are maintained manually in update.sh.
+
+Among them, the package containing the complete font was placed in a separate namespace to avoid potential conflicts.
+
+I will add the relevant documents after the current plan is approved.
+
+close #443663
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471872
+base-commit: 404656ace3139f0436539d7ac17d20d00f4c916e
