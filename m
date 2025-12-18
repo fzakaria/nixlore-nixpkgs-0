@@ -1,93 +1,98 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] vmTools: introduce Fedora 43
-Date: Thu, 18 Dec 2025 06:22:55 +0000
-Message-ID: <471901.patch.052667f52590@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] vmTools: introduce CentOS Stream 9
+Date: Thu, 18 Dec 2025 06:22:56 +0000
+Message-ID: <471901.patch.627a540b239b@nixpkgs.nixlore.dev>
 In-Reply-To: <471901@nixpkgs.nixlore.dev>
 References: <471901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901/commits/052667f52590387c00e7d29a0a93777ca3defaa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901/commits/627a540b239bbefa0fefdea2f5c7875238c012bd
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It uses unified sbin, which requires a slight tweak in the unifiedSystemDir setup
 ---
- pkgs/build-support/vm/default.nix        | 21 +++++++++++++++++++--
- pkgs/build-support/vm/rpm/rpm-closure.pl |  8 +++++++-
- pkgs/build-support/vm/test.nix           |  3 ++-
- 3 files changed, 28 insertions(+), 4 deletions(-)
+ pkgs/build-support/vm/default.nix | 50 +++++++++++++++++++++++++++++++
+ pkgs/build-support/vm/test.nix    |  1 +
+ 2 files changed, 51 insertions(+)
 
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 68864c937986..68e83e2962c3 100644
+index 68e83e2962c3..333848f1bdca 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -557,9 +557,10 @@ let
-           # Newer distributions like Fedora 18 require /lib etc. to be
-           # symlinked to /usr.
-           ${lib.optionalString unifiedSystemDir ''
--            mkdir -p /mnt/usr/bin /mnt/usr/sbin /mnt/usr/lib /mnt/usr/lib64
-+            mkdir -p /mnt/usr/bin /mnt/usr/lib /mnt/usr/lib64
-             ln -s /usr/bin /mnt/bin
--            ln -s /usr/sbin /mnt/sbin
-+            ln -s /usr/bin /mnt/sbin
-+            ln -s /usr/bin /mnt/usr/sbin
-             ln -s /usr/lib /mnt/lib
-             ln -s /usr/lib64 /mnt/lib64
-             ${util-linux}/bin/mount -t proc none /mnt/proc
-@@ -1033,6 +1034,22 @@ let
-       packages = commonFedoraPackages;
+@@ -1050,6 +1050,31 @@ let
+       packages = commonFedoraPackages ++ [ "gpgverify" ];
        unifiedSystemDir = true;
      };
 +
-+    fedora43x86_64 = {
-+      name = "fedora-43-x86_64";
-+      fullName = "Fedora 43 (x86_64)";
-+      packagesList = fetchurl {
-+        url = "https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Everything/x86_64/os/repodata/fffa3e9f63fffd3d21b8ea5e9bb0fe349a7ed1d4e09777a618cec93a2bcc305f-primary.xml.zst";
-+        hash = "sha256-//o+n2P//T0huOpem7D+NJp+0dTgl3emGM7JOivMMF8=";
-+      };
-+      urlPrefix = "https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Everything/x86_64/os";
++    centosStream9x86_64 = {
++      name = "centos-stream-9-x86_64";
++      fullName = "CentOS Stream 9 (x86_64)";
++      packagesLists = [
++        (fetchurl {
++          url = "https://mirror.stream.centos.org/9-stream/BaseOS/x86_64/os/repodata/737e7bb91d5464e0cc258ff5ae5070a00d682c39fc2de0b9b55df671022ba732-primary.xml.gz";
++          hash = "sha256-c357uR1UZODMJY/1rlBwoA1oLDn8LeC5tV32cQIrpzI=";
++        })
++        (fetchurl {
++          url = "https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os/repodata/9f0c1578e5df33e6479a1d3e5397b87ecaa1b5bac7fd34de6c837bddb3949fde-primary.xml.gz";
++          hash = "sha256-nwwVeOXfM+ZHmh0+U5e4fsqhtbrH/TTebIN73bOUn94=";
++        })
++      ];
++      urlPrefixes = [
++        "https://mirror.stream.centos.org/9-stream/BaseOS/x86_64/os"
++        "https://mirror.stream.centos.org/9-stream/AppStream/x86_64/os"
++      ];
 +      archs = [
 +        "noarch"
 +        "x86_64"
 +      ];
-+      packages = commonFedoraPackages ++ [ "gpgverify" ];
++      packages = commonCentOSStreamPackages;
 +      unifiedSystemDir = true;
 +    };
    };
  
    # The set of supported Dpkg-based distributions.
-diff --git a/pkgs/build-support/vm/rpm/rpm-closure.pl b/pkgs/build-support/vm/rpm/rpm-closure.pl
-index 6442cd91a957..51ebfc9ade64 100644
---- a/pkgs/build-support/vm/rpm/rpm-closure.pl
-+++ b/pkgs/build-support/vm/rpm/rpm-closure.pl
-@@ -156,7 +156,13 @@ sub closePackage {
+@@ -1304,6 +1329,31 @@ let
+     "unzip"
+   ];
  
- 
- foreach my $pkgName (@toplevelPkgs) {
--    closePackage $pkgName;
-+    # If the package doesn't exist by name, check if something provides it
-+    if (!defined $pkgs{$pkgName} && defined $provides{$pkgName}) {
-+        print STDERR "package $pkgName is provided by $provides{$pkgName}\n";
-+        closePackage $provides{$pkgName};
-+    } else {
-+        closePackage $pkgName;
-+    }
- }
- 
- 
++  commonCentOSStreamPackages = [
++    "annobin"
++    "autoconf"
++    "automake"
++    "basesystem"
++    "bzip2"
++    "curl"
++    "diffutils"
++    "centos-stream-release"
++    "findutils"
++    "gawk"
++    "gcc-c++"
++    "gcc-plugin-annobin"
++    "glibc-gconv-extra"
++    "gzip"
++    "make"
++    "patch"
++    "perl"
++    "pkgconf"
++    "rpm"
++    "rpm-build"
++    "tar"
++    "unzip"
++  ];
++
+   commonRHELPackages = [
+     "autoconf"
+     "automake"
 diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
-index c312e3df1bbe..65bb49b18ef8 100644
+index 65bb49b18ef8..6c4d7cb8b0dd 100644
 --- a/pkgs/build-support/vm/test.nix
 +++ b/pkgs/build-support/vm/test.nix
-@@ -46,6 +46,7 @@ in
-     })
-   );
+@@ -48,5 +48,6 @@ in
  
--  testFedoraImage = makeImageTestScript diskImages.fedora42x86_64;
-+  testFedora42Image = makeImageTestScript diskImages.fedora42x86_64;
-+  testFedora43Image = makeImageTestScript diskImages.fedora43x86_64;
+   testFedora42Image = makeImageTestScript diskImages.fedora42x86_64;
+   testFedora43Image = makeImageTestScript diskImages.fedora43x86_64;
++  testCentOSStream9Image = makeImageTestScript diskImages.centosStream9x86_64;
    testUbuntuImage = makeImageTestScript diskImages.ubuntu2404x86_64;
  }
