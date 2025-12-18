@@ -1,8 +1,8 @@
 From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terraform-providers.argoproj-labs_argocd: init at 7.12.4
-Date: Thu, 18 Dec 2025 18:17:05 +0000
-Message-ID: <472125.closed.1766081825@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 18:18:00 +0000
+Message-ID: <472125.reopened.1766081880@nixpkgs.nixlore.dev>
 In-Reply-To: <472125@nixpkgs.nixlore.dev>
 References: <472125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
