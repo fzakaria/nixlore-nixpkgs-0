@@ -1,17 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Wed, 17 Dec 2025 23:49:14 +0000
-Message-ID: <470774.c3667619409@nixpkgs.nixlore.dev>
-In-Reply-To: <470774@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.elpaca: 0-unstable-2025-02-16 -> 0-unstable-2025-11-06
+Date: Thu, 18 Dec 2025 00:50:28 +0000
+Message-ID: <470901.c3667754462@nixpkgs.nixlore.dev>
+In-Reply-To: <470901@nixpkgs.nixlore.dev>
+References: <470901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3667619409
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470901#issuecomment-3667754462
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do those FODs use fallback `urls` or mirrors? Maybe https://github.com/NixOS/nixpkgs/pull/470643 not being fully effective is related 🤔 
+Correction: mixing Package.el and elpaca packages leads to undefined behavior with certain packages. I've found that loading magit from elpaca and then packages from package.el leads to some features being not loaded (like being able to go into magit directly from Project.el)
 
-Either way, if the primary URLs are 404ing then they probably need fixing, I assume.
+Make sure to be able to disable package.el after loading it from startup or if package.el does leak through and cause issues that you delete it from your user-emacs-directory.
