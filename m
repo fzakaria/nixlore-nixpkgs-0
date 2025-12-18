@@ -1,51 +1,26 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
-Date: Thu, 18 Dec 2025 19:41:03 +0000
-Message-ID: <471327.c3671947833@nixpkgs.nixlore.dev>
-In-Reply-To: <471327@nixpkgs.nixlore.dev>
-References: <471327@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 19:49:11 +0000
+Message-ID: <471327.rc2632432012@nixpkgs.nixlore.dev>
+In-Reply-To: <471327.rc2631198706@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev> <471327.rc2631198706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#issuecomment-3671947833
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#discussion_r2632432012
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
+> @@ -151,7 +133,6 @@ buildDotnetModule (finalAttrs: rec {
+>        in
+>        {
+>          # Make sure we can run with any supported SDK version, as well as without
+> -        with-net9-sdk = with-sdk dotnetCorePackages.sdk_9_0;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+> after that, I substitute my fake binary in the wrapper script with a direct DLL launch that bypasses DOTNET_ROOT and uses the exact dotnet-runtime as specified in the derivation, so I get something like this:
 
-Command: `nixpkgs-review pr 471327`
-Commit: [`e5f1dd48c2a1738aa4402de415d3625b7f4c6877`](https://github.com/NixOS/nixpkgs/commit/e5f1dd48c2a1738aa4402de415d3625b7f4c6877) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5f1dd48c2a1738aa4402de415d3625b7f4c6877..pull/471327/head))
-Merge: [`08a277e6451a8aa8575b444b566c06345b91ec3f`](https://github.com/NixOS/nixpkgs/commit/08a277e6451a8aa8575b444b566c06345b91ec3f)
+Yeah, cool, that's what I was thinking of for a custom wrapper.
 
-Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/20348511473
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
+Just to double check, it definitely needs the `useDotnetFromEnv` wrapper to work?  Like it's not capable of finding it based on `dotnet` in $PATH?
