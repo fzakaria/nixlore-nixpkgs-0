@@ -1,24 +1,84 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] {workflows/lint,ci/github-script}: lint commit messages
-Date: Thu, 18 Dec 2025 13:59:17 +0000
-Message-ID: <472010.c3670418300@nixpkgs.nixlore.dev>
-In-Reply-To: <472010@nixpkgs.nixlore.dev>
-References: <472010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
+Date: Thu, 18 Dec 2025 13:59:24 +0000
+Message-ID: <471911.c3670418770@nixpkgs.nixlore.dev>
+In-Reply-To: <471911@nixpkgs.nixlore.dev>
+References: <471911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472010#issuecomment-3670418300
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3670418770
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-472010-to-release-25.11 origin/release-25.11
-cd .worktree/backport-472010-to-release-25.11
-git switch --create backport-472010-to-release-25.11
-git cherry-pick -x 081742aea5ab8dcfd74746c17b94ceb876c94059
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471911`
+Commit: `87ae4385b0ed862d297eca4d008054e8bb5ad145`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- csound-qt
+
+  :x: 1 package failed to build:
+
+- liquidwar
+
+  :white_check_mark: 50 packages built:
+
+- csound
+- cyclone
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- foxdot (python313Packages.foxdot)
+- foxdot.dist (python313Packages.foxdot.dist)
+- gem
+- guitarix
+- helmholtz
+- kapitonov-plugins-pack
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- maxlib
+- mooSpace
+- mrpeach
+- open-music-kontrollers.mephisto
+- pd-else
+- puredata
+- puremapping
+- python314Packages.foxdot
+- python314Packages.foxdot.dist
+- solfege
+- sonic-pi
+- supercollider
+- supercollider-with-plugins
+- supercollider-with-sc3-plugins
+- supercolliderPlugins.sc3-plugins
+- supercollider_scel
+- tambura
+- timbreid
+- zexy
