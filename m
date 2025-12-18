@@ -1,139 +1,20 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs_2_4: init at 2.4.0
-Date: Thu, 18 Dec 2025 19:46:38 +0000
-Message-ID: <472143.patch.f74c64bacf35@nixpkgs.nixlore.dev>
-In-Reply-To: <472143@nixpkgs.nixlore.dev>
-References: <472143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Thu, 18 Dec 2025 19:46:42 +0000
+Message-ID: <472119.rc2632425105@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472143/commits/f74c64bacf35f0be2c781de68afc2c84a8c54ea1
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632425105
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update zfs_unstable as well.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1563,8 +1563,8 @@ assertNoAdditions {
+>  
+>    kulala-nvim = super.kulala-nvim.overrideAttrs {
 
-Not changing default zfs yet. This is also to make it easier to backport
-this PR while keeping the 25.11 default unchanged.
----
- nixos/tests/zfs.nix                     |  5 ++++
- pkgs/os-specific/linux/zfs/2_4.nix      | 34 +++++++++++++++++++++++++
- pkgs/os-specific/linux/zfs/unstable.nix |  4 +--
- pkgs/top-level/all-packages.nix         |  4 +++
- pkgs/top-level/linux-kernels.nix        |  4 +++
- 5 files changed, 49 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/os-specific/linux/zfs/2_4.nix
-
-diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-index 0f0f40e00020..5a7c493e42b1 100644
---- a/nixos/tests/zfs.nix
-+++ b/nixos/tests/zfs.nix
-@@ -209,6 +209,11 @@ in
-     kernelPackages = pkgs.linuxPackages;
-   };
- 
-+  series_2_4 = makeZfsTest {
-+    zfsPackage = pkgs.zfs_2_4;
-+    kernelPackages = pkgs.linuxPackages;
-+  };
-+
-   unstable = makeZfsTest {
-     zfsPackage = pkgs.zfs_unstable;
-     kernelPackages = pkgs.linuxPackages;
-diff --git a/pkgs/os-specific/linux/zfs/2_4.nix b/pkgs/os-specific/linux/zfs/2_4.nix
-new file mode 100644
-index 000000000000..9874986076d7
---- /dev/null
-+++ b/pkgs/os-specific/linux/zfs/2_4.nix
-@@ -0,0 +1,34 @@
-+{
-+  callPackage,
-+  lib,
-+  nixosTests,
-+  stdenv,
-+  fetchpatch,
-+  ...
-+}@args:
-+
-+callPackage ./generic.nix args {
-+  # You have to ensure that in `pkgs/top-level/linux-kernels.nix`
-+  # this attribute is the correct one for this package.
-+  kernelModuleAttribute = "zfs_2_4";
-+
-+  kernelMinSupportedMajorMinor = "4.18";
-+  kernelMaxSupportedMajorMinor = "6.18";
-+
-+  # this package should point to the latest release.
-+  version = "2.4.0";
-+
-+  tests = {
-+    inherit (nixosTests.zfs) series_2_4;
-+  }
-+  // lib.optionalAttrs stdenv.isx86_64 {
-+    inherit (nixosTests.zfs) installer;
-+  };
-+
-+  maintainers = with lib.maintainers; [
-+    adamcstephens
-+    amarshall
-+  ];
-+
-+  hash = "sha256-v78Tn1Im9h8Sjd4XACYesPOD+hlUR3Cmg8XjcJXOuwM=";
-+}
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 119c2ca8ed41..5620143d9a67 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -16,14 +16,14 @@ callPackage ./generic.nix args {
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.4.0-rc5";
-+  version = "2.4.0";
-   # rev = "";
- 
-   tests = {
-     inherit (nixosTests.zfs) unstable;
-   };
- 
--  hash = "sha256-HLxqzZjAFnaKqzy1CA3RecTdqpheR2pmFCTqMIcm+wk=";
-+  hash = "sha256-v78Tn1Im9h8Sjd4XACYesPOD+hlUR3Cmg8XjcJXOuwM=";
- 
-   extraLongDescription = ''
-     This is "unstable" ZFS, and will usually be a pre-release version of ZFS.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c54fa90f5003..1287d97a4486 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10123,11 +10123,15 @@ with pkgs;
-       zfs_2_3 = callPackage ../os-specific/linux/zfs/2_3.nix {
-         configFile = "user";
-       };
-+      zfs_2_4 = callPackage ../os-specific/linux/zfs/2_4.nix {
-+        configFile = "user";
-+      };
-       zfs_unstable = callPackage ../os-specific/linux/zfs/unstable.nix {
-         configFile = "user";
-       };
-     })
-     zfs_2_3
-+    zfs_2_4
-     zfs_unstable
-     ;
-   zfs = zfs_2_3;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d796a2739c91..821abfb26474 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -670,6 +670,10 @@ in
-           configFile = "kernel";
-           inherit pkgs kernel;
-         };
-+        zfs_2_4 = callPackage ../os-specific/linux/zfs/2_4.nix {
-+          configFile = "kernel";
-+          inherit pkgs kernel;
-+        };
-         zfs_unstable = callPackage ../os-specific/linux/zfs/unstable.nix {
-           configFile = "kernel";
-           inherit pkgs kernel;
+This one is actually depending on a migration https://github.com/mistweaverco/kulala.nvim/issues/790 https://github.com/mistweaverco/kulala.nvim/blob/9fc4831a116fb32b0fd420ed483f5102a873446a/lua/kulala/config/init.lua#L49
