@@ -1,15 +1,44 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] vimPlugins: adjust nvim-treesitter dependencies
-Date: Thu, 18 Dec 2025 23:09:49 +0000
-Message-ID: <472194.c3672645272@nixpkgs.nixlore.dev>
-In-Reply-To: <472194@nixpkgs.nixlore.dev>
-References: <472194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spyder: 6.1.1 -> 6.1.2
+Date: Thu, 18 Dec 2025 23:11:32 +0000
+Message-ID: <472211.c3672650544@nixpkgs.nixlore.dev>
+In-Reply-To: <472211@nixpkgs.nixlore.dev>
+References: <472211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472194#issuecomment-3672645272
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472211#issuecomment-3672650544
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `nvim-nu` https://github.com/search?q=repo%3ALhKipp%2Fnvim-nu%20tree&type=code it doesn't ever directly use `nvim-treesitter` so I'm assuming they just need the parser to go with the queries in the repo.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472211`
+Commit: `c854cb4f4b787752f8cddcc0006fae3882ab70f6`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- spyder
+- spyder.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- spyder
+- spyder.dist
