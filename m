@@ -1,17 +1,15 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optype: 0.14.0 -> 0.15.0
-Date: Thu, 18 Dec 2025 14:41:56 +0000
-Message-ID: <470657.r3593350900@nixpkgs.nixlore.dev>
-In-Reply-To: <470657@nixpkgs.nixlore.dev>
-References: <470657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Thu, 18 Dec 2025 17:47:42 +0000
+Message-ID: <470883.c3671417235@nixpkgs.nixlore.dev>
+In-Reply-To: <470883@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470657#pullrequestreview-3593350900
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3671417235
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jolars <jolars@users.noreply.github.com>
+I did see a lot of problems with the newer version, so I propose to go with the deprecation process after all. Created #472119
