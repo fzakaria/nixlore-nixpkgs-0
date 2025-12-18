@@ -1,15 +1,17 @@
-From: "istudyatuni" <istudyatuni@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargotom: init at 2.3.13
-Date: Thu, 18 Dec 2025 21:50:47 +0000
-Message-ID: <472182.c3672398701@nixpkgs.nixlore.dev>
-In-Reply-To: <472182@nixpkgs.nixlore.dev>
-References: <472182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.submitit: 1.5.3 -> 1.5.4
+Date: Thu, 18 Dec 2025 21:51:35 +0000
+Message-ID: <472118.r3595207315@nixpkgs.nixlore.dev>
+In-Reply-To: <472118@nixpkgs.nixlore.dev>
+References: <472118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472182#issuecomment-3672398701
-X-GitHub-Login: istudyatuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472118#pullrequestreview-3595207315
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Todo: change owner in fetchFromGitHub to frederik-uni
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
