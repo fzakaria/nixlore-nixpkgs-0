@@ -1,15 +1,43 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/43] linux/common-config: fix for Linux 6.1.y (#471732)
-Date: Thu, 18 Dec 2025 15:18:56 +0000
-Message-ID: <472073.patch.e63da883e536@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/43] linux/common-config: fix for Linux 5.10.y on aarch64
+Date: Thu, 18 Dec 2025 15:18:57 +0000
+Message-ID: <472073.patch.409317adb30b@nixpkgs.nixlore.dev>
 In-Reply-To: <472073@nixpkgs.nixlore.dev>
 References: <472073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472073/commits/e63da883e536c4039127264b7790b6c203a4e67e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472073/commits/409317adb30b74fbf552294eae3760f2bbb85283
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e63da883e536c4039127264b7790b6c203a4e67e is a merge and has no patch of its own.]
+Until 5.15, HYPERV only supports x86, so forcing module broke
+configuration of 5.10 on aarch64.  Our kernel configuration script
+sets every module it can to "m" anyway, so it was redundant and
+breakage-prone to set any value here for pre-6.18.
+
+I've confiremd that HYPERV is still set to "m" on 6.12 after this
+change.
+
+Fixes: e9b977bc41dc ("linux/common-config: update for 6.18")
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 5f285fa3eb5f..c41023c8cd4d 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -567,10 +567,7 @@ let
+           (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
+           {
+             # Enable Hyper-V guest stuff
+-            HYPERV = lib.mkMerge [
+-              (whenOlder "6.18" module)
+-              (whenAtLeast "6.18" yes)
+-            ];
++            HYPERV = whenAtLeast "6.18" yes;
+             # Enable Hyper-V Synthetic DRM Driver
+             DRM_HYPERV = whenAtLeast "5.14" module;
+             # And disable the legacy framebuffer driver when we have the new one
