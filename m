@@ -1,25 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] vimPlugins: adjust nvim-treesitter dependencies
-Date: Thu, 18 Dec 2025 23:53:16 +0000
-Message-ID: <472194.rc2633052478@nixpkgs.nixlore.dev>
-In-Reply-To: <472194.rc2633022670@nixpkgs.nixlore.dev>
-References: <472194@nixpkgs.nixlore.dev> <472194.rc2633022670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Firefox: 146.0 -> 146.0.1
+Date: Thu, 18 Dec 2025 23:56:13 +0000
+Message-ID: <472174.merged.1766102173@nixpkgs.nixlore.dev>
+In-Reply-To: <472174@nixpkgs.nixlore.dev>
+References: <472174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472194#discussion_r2633052478
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472174
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1512,9 +1507,13 @@ assertNoAdditions {
->    };
->  
->    indent-tools-nvim = super.indent-tools-nvim.overrideAttrs {
-> +    checkInputs = [
-> +      # nvim-treesitter-textobjects dep
-> +      self.nvim-treesitter
-> +    ];
-
-Outstanding bug with our dependencies not propagating their dependencies in the check phase.
+Merged into master as f030e163b51a8b7b8d3ba19068f08d56be158430.
