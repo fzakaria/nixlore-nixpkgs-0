@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.25.2 -> 1.25.3
-Date: Thu, 18 Dec 2025 22:16:33 +0000
-Message-ID: <472161.merged.1766096193@nixpkgs.nixlore.dev>
-In-Reply-To: <472161@nixpkgs.nixlore.dev>
-References: <472161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.10.0 -> 6.11.0
+Date: Thu, 18 Dec 2025 22:16:45 +0000
+Message-ID: <472193.closed.1766096205@nixpkgs.nixlore.dev>
+In-Reply-To: <472193@nixpkgs.nixlore.dev>
+References: <472193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472161
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472193
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1604f0d5dc651e09ebf297d87afcc59cb3444a28.
+Closed without merging.
