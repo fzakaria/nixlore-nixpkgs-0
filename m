@@ -1,17 +1,24 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
-Date: Thu, 18 Dec 2025 13:59:45 +0000
-Message-ID: <471911.r3593141588@nixpkgs.nixlore.dev>
-In-Reply-To: <471911@nixpkgs.nixlore.dev>
-References: <471911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] {workflows/lint,ci/github-script}: lint commit messages
+Date: Thu, 18 Dec 2025 14:00:08 +0000
+Message-ID: <472009.c3670421913@nixpkgs.nixlore.dev>
+In-Reply-To: <472009@nixpkgs.nixlore.dev>
+References: <472009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#pullrequestreview-3593141588
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472009#issuecomment-3670421913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-472009-to-release-25.05 origin/release-25.05
+cd .worktree/backport-472009-to-release-25.05
+git switch --create backport-472009-to-release-25.05
+git cherry-pick -x fde57d8b9933362edb2417ccbcbe331c9118ee0e
+```
