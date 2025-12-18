@@ -1,38 +1,27 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vector: Tweak journald/clickhouse test to check the absence of zero results instead
-Date: Thu, 18 Dec 2025 14:54:41 +0000
-Message-ID: <472055.patch.b330f72bafdc@nixpkgs.nixlore.dev>
-In-Reply-To: <472055@nixpkgs.nixlore.dev>
-References: <472055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.11] pnpm: refactor fetchDeps and configHook to top-level attributes
+Date: Thu, 18 Dec 2025 15:02:46 +0000
+Message-ID: <472017.rc2631449535@nixpkgs.nixlore.dev>
+In-Reply-To: <472017.rc2631159020@nixpkgs.nixlore.dev>
+References: <472017@nixpkgs.nixlore.dev> <472017.rc2631159020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472055/commits/b330f72bafdc5734c336ca456ecf9bca1155a98e
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472017#discussion_r2631449535
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes small race-condition between database being ready and Vector being
-able to log into it and then the result number changing
----
- nixos/tests/vector/journald-clickhouse.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+> @@ -12,6 +12,13 @@ pnpmConfigHook() {
+> [...]
+>  
+> +    if ! command -v "pnpm" &> /dev/null; then
+> +      echo "Error: 'pnpm' binary not found in PATH. Consider adding 'pkgs.pnpm' to 'nativeBuildInputs'." >&2
+> +      exit 1
+> +    fi
+> +
+> +    echo "Found 'pnpm' with version '$(pnpm --version)'"
+> +
 
-diff --git a/nixos/tests/vector/journald-clickhouse.nix b/nixos/tests/vector/journald-clickhouse.nix
-index 2cef987d5676..640fdf947ab3 100644
---- a/nixos/tests/vector/journald-clickhouse.nix
-+++ b/nixos/tests/vector/journald-clickhouse.nix
-@@ -199,11 +199,11 @@ in
-         )
- 
-       clickhouse.fail(
--        "cat ${selectQuery} | clickhouse-client --user vector --password helloclickhouseworld | grep 2"
-+        "cat ${selectQuery} | clickhouse-client --user vector --password helloclickhouseworld | grep -v 0"
-       )
- 
-       clickhouse.wait_until_succeeds(
--        "cat ${selectQuery} | clickhouse-client --user grafana --password helloclickhouseworld2 | grep 2"
-+        "cat ${selectQuery} | clickhouse-client --user grafana --password helloclickhouseworld2 | grep -v 0"
-       )
-     '';
- }
+It is intended. As (downstream) packages may use the top-level attributes, this is something that should be caught I think
