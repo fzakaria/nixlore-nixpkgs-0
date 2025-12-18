@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva: 2.22.0 -> 2.23.0
-Date: Thu, 18 Dec 2025 13:48:04 +0000
-Message-ID: <471989.r3593092256@nixpkgs.nixlore.dev>
-In-Reply-To: <471989@nixpkgs.nixlore.dev>
-References: <471989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] TEST: Test commit linting in practice
+Date: Thu, 18 Dec 2025 13:50:35 +0000
+Message-ID: <472024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471989#pullrequestreview-3593092256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472024
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See https://github.com/NixOS/nixpkgs/pull/470523
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472024
+base-commit: f009a35a94a785b1292a4bcf78480d1101316a1c
