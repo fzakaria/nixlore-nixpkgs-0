@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subliminal: 2.4.0 -> 2.5.0
-Date: Thu, 18 Dec 2025 11:32:00 +0000
-Message-ID: <471833.merged.1766057520@nixpkgs.nixlore.dev>
-In-Reply-To: <471833@nixpkgs.nixlore.dev>
-References: <471833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: fix build
+Date: Thu, 18 Dec 2025 12:27:40 +0000
+Message-ID: <471726.merged.1766060860@nixpkgs.nixlore.dev>
+In-Reply-To: <471726@nixpkgs.nixlore.dev>
+References: <471726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471833
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471726
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a9557c7b8bb86e16515f455e0698bbd3a760891.
+Merged into master as 44e71ebdc223d403289892f7d3bdfe0b639f6ef5.
