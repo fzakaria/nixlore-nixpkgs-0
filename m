@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsimd: 13.2.0 -> 14.0.0
-Date: Thu, 18 Dec 2025 17:17:36 +0000
-Message-ID: <467112.c3671295461@nixpkgs.nixlore.dev>
-In-Reply-To: <467112@nixpkgs.nixlore.dev>
-References: <467112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charis-sil: 6.200 -> 7.000, modernize and rename to charis
+Date: Thu, 18 Dec 2025 18:19:37 +0000
+Message-ID: <467431.c3671548807@nixpkgs.nixlore.dev>
+In-Reply-To: <467431@nixpkgs.nixlore.dev>
+References: <467431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467112#issuecomment-3671295461
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467431#issuecomment-3671548807
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing it right this time:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- https://github.com/NixOS/nixpkgs/pull/472110
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6178
