@@ -1,23 +1,34 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] apache-airflow: 2.10.5 -> 3.1.6
-Date: Thu, 18 Dec 2025 11:14:55 +0000
-Message-ID: <434461.rc2630629720@nixpkgs.nixlore.dev>
-In-Reply-To: <434461.patch.6efd19704d83@nixpkgs.nixlore.dev>
-References: <434461@nixpkgs.nixlore.dev> <434461.patch.6efd19704d83@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 11:19:21 +0000
+Message-ID: <434461.rc2630643706@nixpkgs.nixlore.dev>
+In-Reply-To: <434461.patch.af47bd53b675@nixpkgs.nixlore.dev>
+References: <434461@nixpkgs.nixlore.dev> <434461.patch.af47bd53b675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461#discussion_r2630629720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461#discussion_r2630643706
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/svcs/default.nix b/pkgs/development/python-modules/svcs/default.nix
+> diff --git a/pkgs/development/python-modules/greenback/default.nix b/pkgs/development/python-modules/greenback/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  pname = "greenback";
+> +  version = "1.2.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "oremanj";
+> +    repo = "greenback";
+> +    rev = "v${version}";
 
-No need for the empty list, also the comment seems to be out of place:
+These are tags upstream as well, so:
 
 
 ```suggestion
-  # Disable failing aiohttp tests on Darwin due to permission errors when binding to localhost
-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+    tag = "v${version}";
 ```
+
+Avoids problems when upstream (accidentally) pushes a branch with the same name.
