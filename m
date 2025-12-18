@@ -1,61 +1,167 @@
-From: "Guruk13" <Guruk13@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] Update Weston 14.0.1 -> 14.0.2
-Date: Thu, 18 Dec 2025 14:21:26 +0000
-Message-ID: <472040@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] {workflows/lint,ci/github-script}: lint commit messages
+Date: Thu, 18 Dec 2025 14:21:27 +0000
+Message-ID: <472040.patch.815c8b1be4de@nixpkgs.nixlore.dev>
+In-Reply-To: <472040@nixpkgs.nixlore.dev>
+References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/815c8b1be4de51e147b32dbcac46b66e64d7805e
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update version
-Removed a patch that has been merged : https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1732
-
-I opened an issue that should be closed with this pr,
-this is a simple update , I do not know how to generate the sha256 for the package, i tried locally with the 14.0.1 but couldn't manage to get the same signature ...
-
-Could someone help me update the signature ?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .github/workflows/lint.yml       | 22 ++++++++
+ ci/github-script/lint-commits.js | 90 ++++++++++++++++++++++++++++++++
+ ci/github-script/run             | 11 ++++
+ 3 files changed, 123 insertions(+)
+ create mode 100644 ci/github-script/lint-commits.js
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472040
-base-commit: fe17732c30a65edbd3f101db6aa6f76a38e21ac2
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 4c18d3f7d1b6..c0e82c194eae 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -124,3 +124,25 @@ jobs:
+             echo "If you're having trouble, ping @NixOS/nixpkgs-vet"
+             exit "$exitCode"
+           fi
++
++  commits:
++    runs-on: ubuntu-slim
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
++        with:
++          persist-credentials: false
++          path: trusted
++          sparse-checkout: |
++            ci/github-script
++      - name: Check commit messages
++        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
++        with:
++          script: |
++            const checkCommitMessages = require('./trusted/ci/github-script/lint-commits.js')
++
++            checkCommitMessages({
++              github,
++              context,
++              core,
++            })
+diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+new file mode 100644
+index 000000000000..1824c538b22f
+--- /dev/null
++++ b/ci/github-script/lint-commits.js
+@@ -0,0 +1,90 @@
++// @ts-check
++const { classify } = require('../supportedBranches.js')
++
++/**
++ * @param {{
++ *  github: InstanceType<import('@actions/github/lib/utils').GitHub>,
++ *  context: import('@actions/github/lib/context').Context
++ *  core: import('@actions/core')
++ * }} CheckCommitMessagesProps
++ */
++async function checkCommitMessages({ github, context, core }) {
++  // Do not run on merge groups: it'd be much harder, and there is no need
++  // (changes to the target branch can't change commit messages on the base branch).
++  const pull_number = context.payload.pull_request?.number
++  if (!pull_number) {
++    core.info('This is not a pull request. Skipping checks.')
++    return
++  }
++
++  const pr = (
++    await github.rest.pulls.get({
++      ...context.repo,
++      pull_number,
++    })
++  ).data
++
++  const baseBranchType = classify(
++    pr.base.ref.replace(/^refs\/heads\//, ''),
++  ).type
++  const headBranchType = classify(
++    pr.head.ref.replace(/^refs\/heads\//, ''),
++  ).type
++
++  if (
++    baseBranchType.includes('development') &&
++    headBranchType.includes('development')
++  ) {
++    // This matches, for example, PRs from staging-next to master, or vice versa.
++    // Ignore them: we should only care about PRs introducing *new* commits.
++    core.info(
++      'This PR is from one development branch to another. Skipping checks.',
++    )
++    return
++  }
++
++  const commits = await github.paginate(github.rest.pulls.listCommits, {
++    ...context.repo,
++    pull_number,
++  })
++
++  const failures = new Set()
++
++  for (const commit of commits) {
++    const message = commit.commit.message
++    const firstLine = message.split('\n')[0]
++
++    const logMsgStart = `Commit ${commit.sha}'s message's subject ("${firstLine}")`
++
++    if (!firstLine.includes(':')) {
++      core.error(
++        `${logMsgStart} was detected as not meeting our guidelines because ` +
++          'it does not contain a colon. There are likely other issues as well.',
++      )
++      failures.add(commit.sha)
++    }
++
++    if (firstLine.endsWith('.')) {
++      core.error(
++        `${logMsgStart} was detected as not meeting our guidelines because ` +
++          'it ends in a period. There may be other issues as well.',
++      )
++      failures.add(commit.sha)
++    }
++
++    if (!failures.has(commit.sha)) {
++      core.info(`${logMsgStart} passed our automated checks!`)
++    }
++  }
++
++  if (failures.size !== 0) {
++    core.error(
++      'Please review the guidelines at ' +
++        'https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions, ' +
++        'as well as the applicable area-specific guidelines linked there.',
++    )
++    core.setFailed('Committers: merging is discouraged.')
++  }
++}
++
++module.exports = checkCommitMessages
+diff --git a/ci/github-script/run b/ci/github-script/run
+index 8a2906606cac..095768f317da 100755
+--- a/ci/github-script/run
++++ b/ci/github-script/run
+@@ -94,4 +94,15 @@ program
+     await run(getTeams, owner, repo, undefined, { ...options, outFile })
+   })
+ 
++program
++  .command('lint-commits')
++  .description('Lint for common errors in commit messages')
++  .argument('<owner>', 'Owner of the GitHub repository to run on (Example: NixOS)')
++  .argument('<repo>', 'Name of the GitHub repository to run on (Example: nixpkgs)')
++  .argument('<pr>', 'Number of the Pull Request to run on')
++  .action(async (owner, repo, pr, options) => {
++    const checkCommitMessages = (await import('./lint-commits.js')).default
++    await run(checkCommitMessages, owner, repo, pr, options)
++  })
++
+ await program.parse()
