@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 2.0.7 -> 2.0.12
-Date: Thu, 18 Dec 2025 17:30:19 +0000
-Message-ID: <471908.merged.1766079019@nixpkgs.nixlore.dev>
-In-Reply-To: <471908@nixpkgs.nixlore.dev>
-References: <471908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat-web: remove reference to rust sysroot
+Date: Thu, 18 Dec 2025 17:34:20 +0000
+Message-ID: <472031.c3671361633@nixpkgs.nixlore.dev>
+In-Reply-To: <472031@nixpkgs.nixlore.dev>
+References: <472031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471908
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472031#issuecomment-3671361633
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 139db78a4715f44d48ca0ca7450220518acaa3b1.
+Thank you!
