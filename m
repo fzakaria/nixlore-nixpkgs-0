@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Thu, 18 Dec 2025 14:00:47 +0000
-Message-ID: <463029.rc2631217446@nixpkgs.nixlore.dev>
-In-Reply-To: <463029.patch.385085d8f016@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev> <463029.patch.385085d8f016@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 14:01:44 +0000
+Message-ID: <463029.rc2631220529@nixpkgs.nixlore.dev>
+In-Reply-To: <463029.rc2631217446@nixpkgs.nixlore.dev>
+References: <463029@nixpkgs.nixlore.dev> <463029.rc2631217446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2631217446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2631220529
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    try:
 > +        journalctl = run_wrapper_bg(
 
-It seems we are not handling the case where `systemd` is not available in the system. This is something we need to handle for the cases where someone is running a system without systemd (e.g., `nixos-enter` where we chroot to a new root during `nixos-install`).
+BTW, the whole code that handles those logs are really complex. Can we move this to an internal function (e.g., `_handle_switch_to_configuration_logs`).
