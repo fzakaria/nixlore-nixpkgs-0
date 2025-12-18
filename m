@@ -1,16 +1,28 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-router: 1.0.64 -> 1.0.73
-Date: Thu, 18 Dec 2025 01:27:46 +0000
-Message-ID: <470607.c3667893916@nixpkgs.nixlore.dev>
-In-Reply-To: <470607@nixpkgs.nixlore.dev>
-References: <470607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homerow: init at 1.5.3
+Date: Thu, 18 Dec 2025 04:13:44 +0000
+Message-ID: <470905.c3668279328@nixpkgs.nixlore.dev>
+In-Reply-To: <470905@nixpkgs.nixlore.dev>
+References: <470905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470607#issuecomment-3667893916
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470905#issuecomment-3668279328
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems to use nodejs_20:
-https://github.com/musistudio/claude-code-router/blob/8dc0651c123079ed0666b2c9759b5d42d3fdc564/Dockerfile#L1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470905`
+Commit: `5197fc8d840cf2189c2f5f94150521c1ab74e1e1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- homerow
+- nixpkgs-manual
