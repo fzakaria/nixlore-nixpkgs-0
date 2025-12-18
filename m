@@ -1,52 +1,69 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] keycloak.plugins.keycloak-magic-link: 0.38 -> 0.52
-Date: Thu, 18 Dec 2025 23:39:40 +0000
-Message-ID: <472219.patch.e78cce18cf3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] keycloak.plugins.keycloak-metrics-spi: 6.0.0 -> 7.0.0
+Date: Thu, 18 Dec 2025 23:39:41 +0000
+Message-ID: <472219.patch.38699d9c3e54@nixpkgs.nixlore.dev>
 In-Reply-To: <472219@nixpkgs.nixlore.dev>
 References: <472219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219/commits/e78cce18cf3a3783548abc419b18f8f146efc35c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219/commits/38699d9c3e54fbe6c57ff84cac2d6f185769d673
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ke/keycloak/keycloak-magic-link/default.nix       | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../keycloak/keycloak-metrics-spi/default.nix | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-magic-link/default.nix b/pkgs/by-name/ke/keycloak/keycloak-magic-link/default.nix
-index 8d0c2999fdd0..5db1733749cb 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-magic-link/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-magic-link/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
+index 49acf107c312..2b7e478215d9 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
+@@ -1,21 +1,30 @@
+ {
+   maven,
+   lib,
++  stdenv,
+   fetchFromGitHub,
  }:
+-
  maven.buildMavenPackage rec {
-   pname = "keycloak-magic-link";
--  version = "0.38";
-+  version = "0.52";
+   pname = "keycloak-metrics-spi";
+-  version = "6.0.0";
++  version = "7.0.0";
  
    src = fetchFromGitHub {
-     owner = "p2-inc";
-     repo = "keycloak-magic-link";
-     tag = "v${version}";
--    hash = "sha256-+fhWxAUlt9UVM81Ua2Mwek3D5Kzzk/Tsugbo0fLyxiA=";
-+    hash = "sha256-giKhcK/bRSYUfix0ttuk9gs2q3A+4dDlayN15tuJhcY=";
+     owner = "aerogear";
+     repo = "keycloak-metrics-spi";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-MMonBRau8FpfCqija6NEdvp4zJfEub2Kwk4MA7FYWHI=";
++    tag = version;
++    hash = "sha256-C6ueYhSMVMGpjHF5QQj9jfaS9sGTZ3wKZq2xmNgTmAg=";
    };
  
--  mvnHash = "sha256-edBdooR+KqY0JKwxdwTd5AxJ0qn3MV9xLrqYukIq2oY=";
-+  mvnHash = "sha256-x9o83Azzep27jQXjxJoTga6B+mELSAtho568yHKz42k=";
+-  mvnHash = "sha256-u+UAbKDqtlBEwrzh6LRgs8sZfMZ1u2TAluzOxsBrb/k=";
++  mvnHash =
++    let
++      mvnHashes = {
++        "aarch64-darwin" = "sha256-L+LVJGBVhkaWOdXpHep9f2s7hLr3enf5POm8U+Y7I1w=";
++        "x86_64-darwin" = "sha256-G/e0mgAGP+6zvX3b0EuI95bdLT7Bzwh1GgcAfxzsIhE=";
++        "aarch64-linux" = "sha256-Nrs+gqRYPKXWRr0COAsKmOrNaza2fxhEAJ5x896tKvA=";
++        "x86_64-linux" = "sha256-oHMkzXHR4mETH6VsxhFuap3AcjvTXytNkKlLY/mzT3g=";
++      };
++    in
++    mvnHashes.${stdenv.hostPlatform.system};
  
    installPhase = ''
      runHook preInstall
-@@ -29,6 +29,9 @@ maven.buildMavenPackage rec {
-     homepage = "https://github.com/p2-inc/keycloak-magic-link";
-     description = "Magic Link Authentication for Keycloak";
-     license = lib.licenses.elastic20;
--    maintainers = with lib.maintainers; [ lykos153 ];
+@@ -27,7 +36,9 @@ maven.buildMavenPackage rec {
+     homepage = "https://github.com/aerogear/keycloak-metrics-spi";
+     description = "Keycloak Service Provider that adds a metrics endpoint";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ benley ];
+-    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [
-+      lykos153
++      benley
 +      anish
 +    ];
    };
