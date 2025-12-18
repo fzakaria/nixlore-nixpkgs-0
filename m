@@ -1,40 +1,40 @@
 From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] medio: update moved src.url, make meta.homepage https
-Date: Thu, 18 Dec 2025 04:57:04 +0000
-Message-ID: <471884.patch.7354963a212a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] fa_1: update moved src.url, make meta.homepage https
+Date: Thu, 18 Dec 2025 04:57:05 +0000
+Message-ID: <471884.patch.498a6ff4ebee@nixpkgs.nixlore.dev>
 In-Reply-To: <471884@nixpkgs.nixlore.dev>
 References: <471884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471884/commits/7354963a212a514a6126337b570e9e090e6a5fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471884/commits/498a6ff4ebeee6abbe282f3103a308a9f209fb81
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/medio/package.nix | 4 ++--
+ pkgs/by-name/fa/fa_1/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/medio/package.nix b/pkgs/by-name/me/medio/package.nix
-index 185d7e4d1171..1009530b6b9a 100644
---- a/pkgs/by-name/me/medio/package.nix
-+++ b/pkgs/by-name/me/medio/package.nix
+diff --git a/pkgs/by-name/fa/fa_1/package.nix b/pkgs/by-name/fa/fa_1/package.nix
+index 7d9d296dca24..433225f080c0 100644
+--- a/pkgs/by-name/fa/fa_1/package.nix
++++ b/pkgs/by-name/fa/fa_1/package.nix
 @@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
    version = "${majorVersion}.${minorVersion}";
  
    src = fetchzip {
--    url = "https://dotcolon.net/download/fonts/medio_${majorVersion}${minorVersion}.zip";
-+    url = "https://dotcolon.net/files/fonts/medio_${majorVersion}${minorVersion}.zip";
-     hash = "sha256-S+CcwD4zGVk7cIFD6K4NnpE/0mrJq4RnDJC576rhcLQ=";
+-    url = "https://dotcolon.net/download/fonts/fa_1_${majorVersion}${minorVersion}.zip";
++    url = "https://dotcolon.net/files/fonts/fa_1_${majorVersion}${minorVersion}.zip";
+     hash = "sha256-BPJ+wZMYXY/yg5oEgBc5YnswA6A7w6V0gdv+cac0qdc=";
      stripRoot = false;
    };
 @@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
    '';
  
    meta = {
--    homepage = "http://dotcolon.net/font/medio/";
-+    homepage = "https://dotcolon.net/font/medio/";
-     description = "Serif font designed by Sora Sagano";
-     longDescription = ''
-       Medio is a serif font designed by Sora Sagano, based roughly
+-    homepage = "http://dotcolon.net/font/fa_1/";
++    homepage = "https://dotcolon.net/font/fa_1/";
+     description = "Weighted decorative font";
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ minijackson ];
