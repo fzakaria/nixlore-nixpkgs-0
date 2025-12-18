@@ -1,52 +1,38 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] vencord: combine overridden attributes for fetchPnpmDeps
-Date: Thu, 18 Dec 2025 14:21:35 +0000
-Message-ID: <472040.patch.1ff8d84b8926@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] libva-utils: 2.22.0 -> 2.23.0
+Date: Thu, 18 Dec 2025 14:21:36 +0000
+Message-ID: <472040.patch.db46ccff7e91@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/1ff8d84b8926dae01332a29c18bb0f37019bcb44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/db46ccff7e91d8939da28eed63a446aa76560a71
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchPnpmDeps` accepts all kinds of attributes, so overriding them is
-almost never necessary.
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ve/vencord/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libva/utils.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 3fc05a8b92c4..dff8ccb349e8 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -35,14 +35,17 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail '"@types/react": "18.3.1"' '"@types/react": "19.0.12"'
-   '';
+diff --git a/pkgs/development/libraries/libva/utils.nix b/pkgs/development/libraries/libva/utils.nix
+index 945eab0f15b1..f511599899d3 100644
+--- a/pkgs/development/libraries/libva/utils.nix
++++ b/pkgs/development/libraries/libva/utils.nix
+@@ -15,13 +15,13 @@
  
--  pnpmDeps =
--    (fetchPnpmDeps {
--      inherit (finalAttrs) pname src;
--      pnpm = pnpm_10;
--      fetcherVersion = 2;
--      hash = "sha256-M9yZxBtuZg5KwG2Sli+f6Ionwccq7F7tI8/FnP1iObA=";
--    }).overrideAttrs
--      { inherit (finalAttrs) patches postPatch; };
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      src
-+      patches
-+      postPatch
-+      ;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 2;
-+    hash = "sha256-M9yZxBtuZg5KwG2Sli+f6Ionwccq7F7tI8/FnP1iObA=";
-+  };
+ stdenv.mkDerivation rec {
+   pname = "libva-utils";
+-  version = "2.22.0";
++  version = "2.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "libva-utils";
+     rev = version;
+-    sha256 = "sha256-CmhdhNNRO2j8lH7awp9YiKWMvV17GTBsXdrNY06jT2w=";
++    sha256 = "sha256-losxOPCrLCjtRKJ8RuwkjRllYYtJluKhscNfdxpC/xg=";
+   };
  
    nativeBuildInputs = [
-     git
