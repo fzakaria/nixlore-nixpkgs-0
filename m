@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ludtwig: 0.10.0 -> 0.11.0
-Date: Thu, 18 Dec 2025 01:46:08 +0000
-Message-ID: <471857.patch.381cb055ca9a@nixpkgs.nixlore.dev>
-In-Reply-To: <471857@nixpkgs.nixlore.dev>
-References: <471857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
+Date: Thu, 18 Dec 2025 01:48:02 +0000
+Message-ID: <471851.rc2629204111@nixpkgs.nixlore.dev>
+In-Reply-To: <471851.patch.fc180191def1@nixpkgs.nixlore.dev>
+References: <471851@nixpkgs.nixlore.dev> <471851.patch.fc180191def1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471857/commits/381cb055ca9a1a9badf6d5516221c899724ace9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#discussion_r2629204111
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/ludtwig/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -124,10 +124,10 @@ tryHashedMirrors() {
+>  # URL list may contain ?. No glob expansion for that, please
+>  set -o noglob
+>  
+> -urls2=
+> -for url in $urls; do
+> +urlsResolved=()
 
-diff --git a/pkgs/by-name/lu/ludtwig/package.nix b/pkgs/by-name/lu/ludtwig/package.nix
-index 085295467698..c16097ef05b6 100644
---- a/pkgs/by-name/lu/ludtwig/package.nix
-+++ b/pkgs/by-name/lu/ludtwig/package.nix
-@@ -6,18 +6,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ludtwig";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "MalteJanz";
-     repo = "ludtwig";
-     rev = "v${version}";
--    hash = "sha256-3E1W6AlGQ9AhMzLvTV5KBjlKiWXyi7rFwHOdU3CIp60=";
-+    hash = "sha256-V0T+yinjTVkAXA604bfEGDzpCd0saNt5S71XFaFqdxg=";
-   };
- 
-   checkType = "debug";
- 
--  cargoHash = "sha256-00JHtrDffFl3h3IOH+h491qGOSfXIJH9NBmaqqUtQ6k=";
-+  cargoHash = "sha256-qR7V7fvWsDsLDRwfvM5UV7iKLGxE722eXvYrZTBtGpQ=";
- 
-   meta = {
-     description = "Linter / Formatter for Twig template files which respects HTML and your time";
+I was initially confused by `` fetchurl: builder.sh: handle `urls` as a Bash array ``'s message. The line wrapping makes it look like the commit is about `` use __structuredAttrs = true and pass curlOptsList directly") ``, however that is a fragment of the referenced commit's summary.
+
+Maybe wrapping it as:
+
+> Clean up leftover for commit cd13136f036deb139311bbbb1d18544af42eec24
+> ("fetchurl: use __structuredAttrs = true and pass curlOptsList directly")
+
+would be clearer?
