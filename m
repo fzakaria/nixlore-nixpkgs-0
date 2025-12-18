@@ -1,27 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [25.11] pnpm: refactor fetchDeps and configHook to top-level attributes
-Date: Thu, 18 Dec 2025 13:43:19 +0000
-Message-ID: <472017.rc2631159020@nixpkgs.nixlore.dev>
-In-Reply-To: <472017.patch.a9d0a5c11f60@nixpkgs.nixlore.dev>
-References: <472017@nixpkgs.nixlore.dev> <472017.patch.a9d0a5c11f60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-sweep: init at 0.8.0
+Date: Thu, 18 Dec 2025 13:43:23 +0000
+Message-ID: <472014.rc2631159211@nixpkgs.nixlore.dev>
+In-Reply-To: <472014.patch.6b906cc026c0@nixpkgs.nixlore.dev>
+References: <472014@nixpkgs.nixlore.dev> <472014.patch.6b906cc026c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472017#discussion_r2631159020
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472014#discussion_r2631159211
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-> @@ -12,6 +12,13 @@ pnpmConfigHook() {
-> [...]
->  
-> +    if ! command -v "pnpm" &> /dev/null; then
-> +      echo "Error: 'pnpm' binary not found in PATH. Consider adding 'pkgs.pnpm' to 'nativeBuildInputs'." >&2
-> +      exit 1
-> +    fi
+> diff --git a/pkgs/by-name/ni/nix-sweep/package.nix b/pkgs/by-name/ni/nix-sweep/package.nix
+> @@ -0,0 +1,53 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  installShellFiles,
+> +}:
 > +
-> +    echo "Found 'pnpm' with version '$(pnpm --version)'"
-> +
+> +rustPlatform.buildRustPackage rec {
 
-I think this is causing rebuilds to all pnpm packages, is it intended?
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+
+While not being official, `finalAttrs` seems to be the preferred way, see #315337
