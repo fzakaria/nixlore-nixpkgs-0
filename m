@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] korrect: 0.3.3 -> 0.3.4
-Date: Thu, 18 Dec 2025 19:50:32 +0000
-Message-ID: <472144.patch.ceba9349b61c@nixpkgs.nixlore.dev>
-In-Reply-To: <472144@nixpkgs.nixlore.dev>
-References: <472144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taradino: add update script, 20251031 -> 20251222
+Date: Thu, 18 Dec 2025 19:56:47 +0000
+Message-ID: <472133.c3672000885@nixpkgs.nixlore.dev>
+In-Reply-To: <472133@nixpkgs.nixlore.dev>
+References: <472133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472144/commits/ceba9349b61c81a78f284dda150837a5170ee2ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472133#issuecomment-3672000885
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/korrect/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/korrect/package.nix b/pkgs/by-name/ko/korrect/package.nix
-index 270825731b78..9d935cf19abe 100644
---- a/pkgs/by-name/ko/korrect/package.nix
-+++ b/pkgs/by-name/ko/korrect/package.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "korrect";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-iEbzYcWxDAumGLsr7MlqOrTEj3SwGFmdvw15M5Fz9cs=";
-+    hash = "sha256-AOYwknKVtvw/gQ10gwHTNFQ2KvPuldRk8UxRcbkO6tE=";
-   };
--  cargoHash = "sha256-RIa1rn74I/DQktjtY4BTWiYIBO1aLpXcKtXMBOAogvE=";
-+  cargoHash = "sha256-2od1FlV7yx9bAV1eSvTVeJfm7FsGtFGTzsBPh6Of+SU=";
- 
-   # Tests create a local http server to check the download functionality
-   __darwinAllowLocalNetworking = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472133`
+Commit: [`1a3be11dc24ab8a1e3a8800319791489494d4c3d`](https://github.com/NixOS/nixpkgs/commit/1a3be11dc24ab8a1e3a8800319791489494d4c3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a3be11dc24ab8a1e3a8800319791489494d4c3d..pull/472133/head))
+Merge: [`2a5b75b51b7fe9575d58a851994fa4752eb0ee8d`](https://github.com/NixOS/nixpkgs/commit/2a5b75b51b7fe9575d58a851994fa4752eb0ee8d)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/20349283057
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- taradino
+- taradino-shareware
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- taradino
+- taradino-shareware
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- taradino
+- taradino-shareware
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- taradino
+- taradino-shareware
