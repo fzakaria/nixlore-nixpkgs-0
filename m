@@ -1,20 +1,18 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tray-tui: 0.3.2 -> 0.3.3
-Date: Thu, 18 Dec 2025 23:05:10 +0000
-Message-ID: <472128.r3595578083@nixpkgs.nixlore.dev>
-In-Reply-To: <472128@nixpkgs.nixlore.dev>
-References: <472128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] vimPlugins: adjust nvim-treesitter dependencies
+Date: Thu, 18 Dec 2025 23:06:34 +0000
+Message-ID: <472194.c3672635009@nixpkgs.nixlore.dev>
+In-Reply-To: <472194@nixpkgs.nixlore.dev>
+References: <472194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472128#pullrequestreview-3595578083
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472194#issuecomment-3672635009
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Make sure nvim-treesitter is loaded, which populates vim.treesitter's ft_to_lang table
 
-thanks
-approved automatically by [`nixpkgs-review-gha`](https://github.com/adamperkowski/nixpkgs-review-gha)
-
-Reviewed-by: koibtw <koibtw@users.noreply.github.com>
+It looks like that's [an outdated comment that was left over](https://github.com/cshuaimin/ssr.nvim/pull/35#pullrequestreview-1663146372).
+I think searching for `require`s should be enough.
