@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] bcachefs-tools: 1.33.1 -> 1.33.2
-Date: Thu, 18 Dec 2025 11:04:51 +0000
-Message-ID: <471973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcachefs-tools: 1.33.1 -> 1.33.2
+Date: Thu, 18 Dec 2025 11:04:52 +0000
+Message-ID: <471973.patch.dd84aab00b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <471973@nixpkgs.nixlore.dev>
+References: <471973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471973/commits/dd84aab00b0cc567824acc8a6c596b3936cedf79
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471958.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/koverstreet/bcachefs-tools/compare/v1.33.1...v1.33.2
+(cherry picked from commit 03ced8646b3ea8835af63c846165fd444440b556)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/471973
-base-commit: 7e1f28a609313b3dc97f8c7245780b38e8e1717f
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 5ee6afb93623..d2c25c3a33ec 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.33.1";
++  version = "1.33.2";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t5dJSTkv12pfWH7TV/PKpgMdyML+Y7y3P30NmW2H7C8=";
++    hash = "sha256-L7Ir5oOKMxgHWxdRBhM9VVGWMu/ePmezkUy4pHoMB2M=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
