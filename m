@@ -1,15 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-yaml: 0.7.1 -> 0.7.2
-Date: Thu, 18 Dec 2025 18:45:56 +0000
-Message-ID: <471750.merged.1766083556@nixpkgs.nixlore.dev>
-In-Reply-To: <471750@nixpkgs.nixlore.dev>
-References: <471750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-pgn: 1.2.12 -> 1.4.2
+Date: Thu, 18 Dec 2025 18:48:30 +0000
+Message-ID: <471749.merged.1766083710@nixpkgs.nixlore.dev>
+In-Reply-To: <471749@nixpkgs.nixlore.dev>
+References: <471749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471749
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaba24fa79483fec119c6a4564c30453df4d98f6.
+Merged into master as a39375e8cd20822a9749199a60914e5aa633bde5.
