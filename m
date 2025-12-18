@@ -1,33 +1,36 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] vimPlugins.neotest-mocha: remove `nvim-treesitter` dependency
-Date: Thu, 18 Dec 2025 21:52:05 +0000
-Message-ID: <472194.patch.446b2e96edc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] vimPlugins.nvim-trevJ-lua: remove `nvim-treesitter` dependency
+Date: Thu, 18 Dec 2025 21:52:06 +0000
+Message-ID: <472194.patch.b097c26d6f28@nixpkgs.nixlore.dev>
 In-Reply-To: <472194@nixpkgs.nixlore.dev>
 References: <472194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472194/commits/446b2e96edc186661d2476469f5ec539a8c79490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472194/commits/b097c26d6f28f16db2d1c9a79f220e22bd235d7f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses the `neotest.lib.treesitter` api.
+Uses the `vim.treesitter` api.
 
 Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index ef0c909230fb..ac55a8a9d41c 100644
+index ac55a8a9d41c..4c66a11e5222 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2215,7 +2215,6 @@ assertNoAdditions {
-     dependencies = with self; [
-       neotest
-       nvim-nio
--      nvim-treesitter
-       plenary-nvim
-     ];
+@@ -2748,10 +2748,6 @@ assertNoAdditions {
+     dependencies = [ self.nvim-treesitter ];
+   };
+ 
+-  nvim-trevJ-lua = super.nvim-trevJ-lua.overrideAttrs {
+-    dependencies = [ self.nvim-treesitter ];
+-  };
+-
+   nvim-ufo = super.nvim-ufo.overrideAttrs {
+     dependencies = [ self.promise-async ];
    };
