@@ -1,15 +1,15 @@
-From: "criyle" <criyle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.9.10 -> 1.10.0
-Date: Thu, 18 Dec 2025 20:31:39 +0000
-Message-ID: <471853.c3672112854@nixpkgs.nixlore.dev>
-In-Reply-To: <471853@nixpkgs.nixlore.dev>
-References: <471853@nixpkgs.nixlore.dev>
+Subject: Re: nixos/home-assistant: 'server_host' option is deprecated
+Date: Thu, 18 Dec 2025 20:48:36 +0000
+Message-ID: <471940.closed.1766090916@nixpkgs.nixlore.dev>
+In-Reply-To: <471940@nixpkgs.nixlore.dev>
+References: <471940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471853#issuecomment-3672112854
-X-GitHub-Login: criyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471940
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm cancel
+Closed.
