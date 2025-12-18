@@ -1,19 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Thu, 18 Dec 2025 12:01:26 +0000
-Message-ID: <471851.r3592371112@nixpkgs.nixlore.dev>
-In-Reply-To: <471851@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
+Date: Thu, 18 Dec 2025 12:07:07 +0000
+Message-ID: <471911.c3669971269@nixpkgs.nixlore.dev>
+In-Reply-To: <471911@nixpkgs.nixlore.dev>
+References: <471911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#pullrequestreview-3592371112
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3669971269
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. The test failures seem to be darwin-specific network issues? I wonder if `sandbox = off` would resolve them?
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Looks like a submodule fetch error on my end. I reran it and got a matching hash now.
