@@ -1,55 +1,80 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] vmTools: add Rocky Linux 10
-Date: Thu, 18 Dec 2025 06:23:01 +0000
-Message-ID: <471901.patch.0101fa5e711f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] vmTools: add Alma Linux 9 and 10
+Date: Thu, 18 Dec 2025 06:23:02 +0000
+Message-ID: <471901.patch.e2127eb5d0c3@nixpkgs.nixlore.dev>
 In-Reply-To: <471901@nixpkgs.nixlore.dev>
 References: <471901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901/commits/0101fa5e711fd129d51d659525cfafd487ac87ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901/commits/e2127eb5d0c3d67afab05ba2a36b06c5b1b944ce
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/vm/default.nix | 29 +++++++++++++++++++++++++++++
- pkgs/build-support/vm/test.nix    |  1 +
- 2 files changed, 30 insertions(+)
+ pkgs/build-support/vm/default.nix | 60 +++++++++++++++++++++++++++++++
+ pkgs/build-support/vm/test.nix    |  2 ++
+ 2 files changed, 62 insertions(+)
 
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index fc8b44baf1a3..c493248c61ff 100644
+index c493248c61ff..31a5a9e65054 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -1133,6 +1133,35 @@ let
+@@ -1162,6 +1162,60 @@ let
        ];
        unifiedSystemDir = true;
      };
 +
-+    # Rocky Linux's /pub/rocky/10/ URL is rolling and changes with each minor release. We use the
-+    # vault instead, which provides stable URLs for specific minor versions.
-+    rocky10x86_64 = {
-+      name = "rocky-10.0-x86_64";
-+      fullName = "Rocky Linux 10.0 (x86_64)";
++    alma9x86_64 = {
++      name = "alma-9-x86_64";
++      fullName = "AlmaLinux 9 (x86_64)";
 +      packagesLists = [
 +        (fetchurl {
-+          url = "https://dl.rockylinux.org/vault/rocky/10.0/BaseOS/x86_64/os/repodata/484d5c43cdb1058dd1328a6b891f45c85f1cb2620c528f2ef423d4b9feb9e2f0-primary.xml.gz";
-+          hash = "sha256-SE1cQ82xBY3RMopriR9FyF8csmIMUo8u9CPUuf654vA=";
++          url = "https://repo.almalinux.org/almalinux/9/BaseOS/x86_64/os/repodata/e7e7e537062ffd6778b5190b7b6785086efab6647401014d1985c10a0d3de609-primary.xml.gz";
++          hash = "sha256-5+flNwYv/Wd4tRkLe2eFCG76tmR0AQFNGYXBCg095gk=";
 +        })
 +        (fetchurl {
-+          url = "https://dl.rockylinux.org/vault/rocky/10.0/AppStream/x86_64/os/repodata/32c93064142d89f3f19c11e92642c5abd8368418f7ab3f3bdd752e4afa9b5b23-primary.xml.gz";
-+          hash = "sha256-MskwZBQtifPxnBHpJkLFq9g2hBj3qz873XUuSvqbWyM=";
++          url = "https://repo.almalinux.org/almalinux/9/AppStream/x86_64/os/repodata/e61f480b84cb0a671452c21cbd52930a6fa111e7fb3407ed75cabff71c1a07b7-primary.xml.gz";
++          hash = "sha256-5h9IC4TLCmcUUsIcvVKTCm+hEef7NAftdcq/9xwaB7c=";
 +        })
 +      ];
 +      urlPrefixes = [
-+        "https://dl.rockylinux.org/vault/rocky/10.0/BaseOS/x86_64/os"
-+        "https://dl.rockylinux.org/vault/rocky/10.0/AppStream/x86_64/os"
++        "https://repo.almalinux.org/almalinux/9/BaseOS/x86_64/os"
++        "https://repo.almalinux.org/almalinux/9/AppStream/x86_64/os"
 +      ];
 +      archs = [
 +        "noarch"
 +        "x86_64"
 +      ];
-+      packages = commonRockyPackages ++ [
++      packages = commonAlmaPackages ++ [
++        "annobin"
++      ];
++      unifiedSystemDir = true;
++    };
++
++    alma10x86_64 = {
++      name = "alma-10-x86_64";
++      fullName = "AlmaLinux 10 (x86_64)";
++      packagesLists = [
++        (fetchurl {
++          url = "https://repo.almalinux.org/almalinux/10/BaseOS/x86_64/os/repodata/e0a4a18c4f302fa3188b757197b81d606199eccddd8480602c378def572fabbf-primary.xml.gz";
++          hash = "sha256-4KShjE8wL6MYi3Vxl7gdYGGZ7M3dhIBgLDeN71cvq78=";
++        })
++        (fetchurl {
++          url = "https://repo.almalinux.org/almalinux/10/AppStream/x86_64/os/repodata/fb3e7acc93f1b0969c3c00dc3bc4364d4f5837d11274cae650c34cf71c0f80ae-primary.xml.gz";
++          hash = "sha256-+z56zJPxsJacPADcO8Q2TU9YN9ESdMrmUMNM9xwPgK4=";
++        })
++      ];
++      urlPrefixes = [
++        "https://repo.almalinux.org/almalinux/10/BaseOS/x86_64/os"
++        "https://repo.almalinux.org/almalinux/10/AppStream/x86_64/os"
++      ];
++      archs = [
++        "noarch"
++        "x86_64"
++      ];
++      packages = commonAlmaPackages ++ [
 +        "annobin-plugin-gcc"
 +      ];
 +      unifiedSystemDir = true;
@@ -57,14 +82,28 @@ index fc8b44baf1a3..c493248c61ff 100644
    };
  
    # The set of supported Dpkg-based distributions.
+@@ -1409,6 +1463,12 @@ let
+     "rocky-release"
+   ];
+ 
++  commonAlmaPackages = baseRHELFamilyPackages ++ [
++    "almalinux-release"
++    "gcc-plugin-annobin"
++    "pkgconf"
++  ];
++
+   # Common packages for openSUSE images.
+   commonOpenSUSEPackages = [
+     "aaa_base"
 diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
-index e308a5a58771..c0c7ae41cd7a 100644
+index c0c7ae41cd7a..1d712c0650d2 100644
 --- a/pkgs/build-support/vm/test.nix
 +++ b/pkgs/build-support/vm/test.nix
-@@ -51,5 +51,6 @@ in
-   testCentOSStream9Image = makeImageTestScript diskImages.centosStream9x86_64;
+@@ -52,5 +52,7 @@ in
    testCentOSStream10Image = makeImageTestScript diskImages.centosStream10x86_64;
    testRocky9Image = makeImageTestScript diskImages.rocky9x86_64;
-+  testRocky10Image = makeImageTestScript diskImages.rocky10x86_64;
+   testRocky10Image = makeImageTestScript diskImages.rocky10x86_64;
++  testAlma9Image = makeImageTestScript diskImages.alma9x86_64;
++  testAlma10Image = makeImageTestScript diskImages.alma10x86_64;
    testUbuntuImage = makeImageTestScript diskImages.ubuntu2404x86_64;
  }
