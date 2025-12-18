@@ -1,97 +1,55 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Thu, 18 Dec 2025 12:56:00 +0000
-Message-ID: <471851.c3670158620@nixpkgs.nixlore.dev>
-In-Reply-To: <471851@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deploy-rs: 0-unstable-2024-06-05 -> 0-unstable-2025-12-18
+Date: Thu, 18 Dec 2025 12:57:33 +0000
+Message-ID: <472011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#issuecomment-3670158620
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472011
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/serokell/deploy-rs/compare/6bc76b872374845ba9d645a2f012b764fecd765f...d5eff7f948535b9c723d60cd8239f8f11ddc90fa
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 471851`
-Commit: [`65a6b72802a240b549d9444715446fef505b8a8d`](https://github.com/NixOS/nixpkgs/commit/65a6b72802a240b549d9444715446fef505b8a8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65a6b72802a240b549d9444715446fef505b8a8d..pull/471851/head))
-Merge: [`f2656102259f5b6c63f1baad529d0f94c3c9ed35`](https://github.com/NixOS/nixpkgs/commit/f2656102259f5b6c63f1baad529d0f94c3c9ed35)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/20337053410
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 68 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- tests.fetchDebianPatch.libPackage
-- tests.fetchDebianPatch.simple
-- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
-- tests.fetchFromBitbucket.withEncodedWhitespace
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromBitbucket.withoutWhitespace
-- tests.fetchFromGitHub.dumb-http-signed-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.simple
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchNextcloudApp.simple-sha256
-- tests.fetchNextcloudApp.simple-sha512
-- tests.fetchPypiLegacy.fetchSimple
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchpatch.decode
-- tests.fetchpatch.fileWithApostrophe
-- tests.fetchpatch.fileWithSpace
-- tests.fetchpatch.full
-- tests.fetchpatch.hunks
-- tests.fetchpatch.relative
-- tests.fetchpatch.simple
-- tests.fetchpatch2.decode
-- tests.fetchpatch2.fileWithApostrophe
-- tests.fetchpatch2.fileWithSpace
-- tests.fetchpatch2.full
-- tests.fetchpatch2.hunks
-- tests.fetchpatch2.relative
-- tests.fetchpatch2.simple
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
-- tests.fetchzip.hiddenDir
-- tests.fetchzip.postFetch
-- tests.fetchzip.simple
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
-- tests.testers.runCommand.dns-resolution
-- tests.testers.runCommand.nonDefault-hash
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472011
+base-commit: e97d1c56ad83836b356de761efdb4301b155f0b1
