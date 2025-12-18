@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.filelock: fix TOCTOU symlink vulnerability
-Date: Thu, 18 Dec 2025 00:17:31 +0000
-Message-ID: <471844.closed.1766017051@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 00:17:33 +0000
+Message-ID: <471844.reopened.1766017053@nixpkgs.nixlore.dev>
 In-Reply-To: <471844@nixpkgs.nixlore.dev>
 References: <471844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
