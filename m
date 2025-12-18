@@ -1,55 +1,53 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nodePackages.grunt-cli: drop
-Date: Thu, 18 Dec 2025 15:15:51 +0000
-Message-ID: <472069.patch.158fc4d1067c@nixpkgs.nixlore.dev>
-In-Reply-To: <472069@nixpkgs.nixlore.dev>
-References: <472069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iftop: fix build with gcc 15
+Date: Thu, 18 Dec 2025 15:16:02 +0000
+Message-ID: <472070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472069/commits/158fc4d1067c7e825fc9803a981e3acc2f4845fa
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472070
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/aliases.nix        | 1 +
- pkgs/development/node-packages/main-programs.nix  | 1 -
- pkgs/development/node-packages/node-packages.json | 1 -
- 3 files changed, 1 insertion(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 9cb5a2685750..faf60bfc8526 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -192,6 +192,7 @@ mapAliases {
-   inherit (pkgs) graphite-cli; # added 2024-01-25
-   inherit (pkgs) graphql-language-service-cli; # added 2025-03-17
-   inherit (pkgs) graphqurl; # added 2023-08-19
-+  inherit (pkgs) grunt-cli; # added 2025-12-29
-   gtop = pkgs.gtop; # added 2023-07-31
-   gulp = self.gulp-cli; # Added 2025-11-04
-   he = throw "'he' has been removed because it was unmaintained upstream"; # Added 2025-11-14
-diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-index 9b9f1484f26d..dfa8fb93794a 100644
---- a/pkgs/development/node-packages/main-programs.nix
-+++ b/pkgs/development/node-packages/main-programs.nix
-@@ -5,6 +5,5 @@
- 
-   # Packages that provide a single executable.
-   "@angular/cli" = "ng";
--  aws-cdk = "cdk";
-   gulp-cli = "gulp";
- }
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 46b3f6a85d37..e25e01ee4200 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -13,7 +13,6 @@
- , "dotenv-vault"
- , "elasticdump"
- , "esy"
--, "grunt-cli"
- , "gulp-cli"
- , "js-yaml"
- , "lcov-result-merger"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472070
+base-commit: fe17732c30a65edbd3f101db6aa6f76a38e21ac2
