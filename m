@@ -1,53 +1,68 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] input-remapper: decouple routine install checks from upstream checks and use `versionCheckHook`
-Date: Thu, 18 Dec 2025 10:39:39 +0000
-Message-ID: <471966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] input-remapper: decouple routine install checks from the flaky upstream check
+Date: Thu, 18 Dec 2025 10:39:40 +0000
+Message-ID: <471966.patch.228cc82dde19@nixpkgs.nixlore.dev>
+In-Reply-To: <471966@nixpkgs.nixlore.dev>
+References: <471966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471966/commits/228cc82dde1915d8574347530870901aa2d99312
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../inputmethods/input-remapper/default.nix     | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471966
-base-commit: b40377cde1dfc16b738474163bc30fc8ec4e8b62
+diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+index 719953dc2c7e..dcd83870d094 100644
+--- a/pkgs/tools/inputmethods/input-remapper/default.nix
++++ b/pkgs/tools/inputmethods/input-remapper/default.nix
+@@ -66,7 +66,6 @@ in
+     glib
+     gobject-introspection
+     pygobject3
+-    udevCheckHook
+   ]
+   ++ maybeXmodmap;
+ 
+@@ -81,9 +80,11 @@ in
+     psutil
+   ];
+ 
+-  doCheck = withDoCheck;
+-
+-  nativeCheckInputs = [ psutil ];
++  # buildPythonApplication maps nativeCheckInputs to nativeInstallCheckInputs.
++  nativeCheckInputs = [
++    udevCheckHook
++  ]
++  ++ lib.optionals withDoCheck [ psutil ];
+ 
+   pythonImportsCheck = [
+     "evdev"
+@@ -115,9 +116,7 @@ in
+   # We only run tests in the unit folder, integration tests require UI
+   # To allow tests which access the system and session DBUS to run, we start a dbus session
+   # and bind it to both the system and session buses
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
++  upstreamCheck = lib.optionalString withDoCheck ''
+     echo "<busconfig>
+       <type>session</type>
+       <listen>unix:tmpdir=$TMPDIR</listen>
+@@ -145,7 +144,11 @@ in
+       DBUS_SYSTEM_BUS_ADDRESS=unix:path=/build/system_bus_socket \
+       ${dbus}/bin/dbus-run-session --config-file dbus.cfg \
+       python tests/test.py --start-dir unit
++  '';
+ 
++  installCheckPhase = ''
++    runHook preInstallCheck
++    eval "$upstreamCheck"
+     runHook postInstallCheck
+   '';
+ 
