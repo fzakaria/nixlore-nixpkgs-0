@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlit-tui: init at 1.0.1
-Date: Thu, 18 Dec 2025 23:14:53 +0000
-Message-ID: <472154.rc2632954334@nixpkgs.nixlore.dev>
-In-Reply-To: <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
-References: <472154@nixpkgs.nixlore.dev> <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtui: init at 3.0.1
+Date: Thu, 18 Dec 2025 23:17:42 +0000
+Message-ID: <472210.c3672672627@nixpkgs.nixlore.dev>
+In-Reply-To: <472210@nixpkgs.nixlore.dev>
+References: <472210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472154#discussion_r2632954334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472210#issuecomment-3672672627
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlit-tui/package.nix b/pkgs/by-name/sq/sqlit-tui/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  pythonRelaxDeps = [
-> +    "paramiko"
-> +  ];
-> +
-> +  nativeCheckInputs = with python3Packages; [
-> +    pytestCheckHook
-> +    pytest-asyncio
-> +    uv
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Why is `uv` needed at test time?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6179
