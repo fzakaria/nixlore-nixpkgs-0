@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 404 -> 406
-Date: Thu, 18 Dec 2025 17:15:05 +0000
-Message-ID: <471788.c3671286047@nixpkgs.nixlore.dev>
-In-Reply-To: <471788@nixpkgs.nixlore.dev>
-References: <471788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsStatic.onetbb: mark unsupported
+Date: Thu, 18 Dec 2025 17:18:06 +0000
+Message-ID: <471845.r3594055968@nixpkgs.nixlore.dev>
+In-Reply-To: <471845@nixpkgs.nixlore.dev>
+References: <471845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471788#issuecomment-3671286047
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471845#pullrequestreview-3594055968
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2699
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
