@@ -1,27 +1,24 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tree-sitter-grammars: Start specifying maintainers?
-Date: Thu, 18 Dec 2025 06:20:10 +0000
-Message-ID: <471795.c3668581181@nixpkgs.nixlore.dev>
-In-Reply-To: <471795@nixpkgs.nixlore.dev>
-References: <471795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: 0.2.5 -> 0.2.11
+Date: Thu, 18 Dec 2025 06:23:42 +0000
+Message-ID: <471733.rc2629737597@nixpkgs.nixlore.dev>
+In-Reply-To: <471733.rc2629035283@nixpkgs.nixlore.dev>
+References: <471733@nixpkgs.nixlore.dev> <471733.rc2629035283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471795#issuecomment-3668581181
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471733#discussion_r2629737597
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you mean by
-> 
-> > which does mean having broken grammars and reverts
-> 
-> ?
-> 
-> building the grammars look quite easy.
+> diff --git a/pkgs/by-name/at/atuin-desktop/package.nix b/pkgs/by-name/at/atuin-desktop/package.nix
+> @@ -68,6 +69,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      tauriBuildFlags+=(
+>        "--config"
+>        "$tauriConfPath"
+> +      # Skips the version mismatch check (and accepts the consequences)
+> +      # ref: https://github.com/atuinsh/desktop/issues/313
+> +      "--ignore-version-mismatches"
 
-Basically it seems every Tree-sitter update means broken grammars, from what I've seen. Or at least that was the case at one point. Tests would of course also be great. 
-
-> I am not a proponent of "maintainers" in general (apart for critical packages like ssh) but anyone is free to volunteer (and that's better ofc).
-
-I think the functionality of "maintainers" is less to be responsible for maintaining but to at least have someone to ping for confirmation and testing who uses the program and knows how it should function. That's how it seems to go in nixpkgs from what I've seen, generally.
+Yeah. Sadly, Atuin-desktop does not have any CLI as of now. A CLI runner is in development, but it will only be available in the future updates.
