@@ -1,38 +1,15 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] python3Packages.filelock: 3.20.0 -> 3.20.1
-Date: Thu, 18 Dec 2025 14:07:10 +0000
-Message-ID: <472033.patch.f495cf4d8205@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] Merge staging-next into staging
+Date: Thu, 18 Dec 2025 14:07:11 +0000
+Message-ID: <472033.patch.1cfe75103d56@nixpkgs.nixlore.dev>
 In-Reply-To: <472033@nixpkgs.nixlore.dev>
 References: <472033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472033/commits/f495cf4d820537a06cda31cdf7334e5bba812a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472033/commits/1cfe75103d56ffa610ec8168d1510096f1e0b83c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tox-dev/py-filelock/releases/tag/3.20.1
----
- pkgs/development/python-modules/filelock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-index 926bc2ad5cfd..760286a19faf 100644
---- a/pkgs/development/python-modules/filelock/default.nix
-+++ b/pkgs/development/python-modules/filelock/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "filelock";
--  version = "3.20.0";
-+  version = "3.20.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cR6UO07GvkLh1OZpC0jcF1yCKWdGa7McDCk/NDNME/Q=";
-+    hash = "sha256-uDYJSLNRuA9CCHjYUWUZoiBLB6783P0kkSpdMxJ/GIw=";
-   };
- 
-   build-system = [
+[nixlore: commit 1cfe75103d56ffa610ec8168d1510096f1e0b83c is a merge and has no patch of its own.]
