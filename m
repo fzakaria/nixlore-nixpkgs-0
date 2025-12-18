@@ -1,55 +1,78 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "Haonan Chen" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/slurm: add extraFlags option to slurmctld service
-Date: Thu, 18 Dec 2025 12:10:33 +0000
-Message-ID: <471996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/slurm: add extraFlags option to slurmctld service
+Date: Thu, 18 Dec 2025 12:10:34 +0000
+Message-ID: <471996.patch.b740fb3106c5@nixpkgs.nixlore.dev>
+In-Reply-To: <471996@nixpkgs.nixlore.dev>
+References: <471996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471996/commits/b740fb3106c5a63ed6dd2b6d368b6e57303bb2b7
 X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add option `server.extraFlags` to allow passing command-line flags to slurmctld daemon.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/computing/slurm/slurm.nix        | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/471996
-base-commit: 905105f25fcc57e2f6fa96cef09a7899870cb08a
+diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+index 52e6ef873f17..f6f3fac6c5f0 100644
+--- a/nixos/modules/services/computing/slurm/slurm.nix
++++ b/nixos/modules/services/computing/slurm/slurm.nix
+@@ -3,6 +3,7 @@
+   lib,
+   options,
+   pkgs,
++  utils,
+   ...
+ }:
+ let
+@@ -83,6 +84,28 @@ in
+             slurm to work properly (see `services.munge.password`).
+           '';
+         };
++
++        flags = lib.mkOption {
++          type = lib.types.attrsOf (
++            lib.types.oneOf [
++              lib.types.str
++              lib.types.bool
++              lib.types.float
++              lib.types.int
++            ]
++          );
++          default = { };
++          example = {
++            "i" = true;
++            "systemd" = true;
++            "L" = "/var/log/file with space.log";
++            "n" = 10;
++          };
++          description = ''
++            Flags passed to `slurmctld` daemon, see {manpage}`slurmctld(8)`.
++            Special characters are properly escaped.
++          '';
++        };
+       };
+ 
+       dbdserver = {
+@@ -484,7 +507,17 @@ in
+ 
+           serviceConfig = {
+             Type = "forking";
+-            ExecStart = "${wrappedSlurm}/bin/slurmctld";
++            ExecStart =
++              let
++                isLong = optionName: builtins.stringLength optionName > 1;
++                flagFormat = optionName: {
++                  option = if isLong optionName then "--${optionName}" else "-${optionName}";
++                  sep = null;
++                  explicitBool = false;
++                };
++                cli = [ "${wrappedSlurm}/bin/slurmctld" ] ++ lib.cli.toCommandLine flagFormat cfg.server.flags;
++              in
++              utils.escapeSystemdExecArgs cli;
+             PIDFile = "/run/slurmctld.pid";
+             ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+           };
