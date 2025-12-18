@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.28.2 -> 4.29.0
-Date: Thu, 18 Dec 2025 21:53:12 +0000
-Message-ID: <472165.merged.1766094792@nixpkgs.nixlore.dev>
-In-Reply-To: <472165@nixpkgs.nixlore.dev>
-References: <472165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.10.0 -> 6.11.0
+Date: Thu, 18 Dec 2025 21:54:30 +0000
+Message-ID: <472193.c3672408919@nixpkgs.nixlore.dev>
+In-Reply-To: <472193@nixpkgs.nixlore.dev>
+References: <472193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472165
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472193#issuecomment-3672408919
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9f4c901ec55c6a207d927de087d0b9bc627ab47.
+duplicate of https://github.com/NixOS/nixpkgs/pull/472152 :smiley: 
+
+BTW, would you mind taking a look at https://github.com/NixOS/nixpkgs/pull/472154 ?
+
+Thanks
