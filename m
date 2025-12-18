@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esp-generate: 1.0.1 -> 1.1.0
-Date: Thu, 18 Dec 2025 20:19:36 +0000
-Message-ID: <472141.merged.1766089176@nixpkgs.nixlore.dev>
-In-Reply-To: <472141@nixpkgs.nixlore.dev>
-References: <472141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Thu, 18 Dec 2025 20:19:56 +0000
+Message-ID: <472119.rc2632509892@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.patch.1ba246a93fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632509892
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 307ed0891794d58ed3ed8734ed1ef1741319217d.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2504,7 +2504,7 @@ assertNoAdditions {
+>    };
+>  
+>    nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs {
+> -    dependencies = [ self.nvim-treesitter ];
+> +    dependencies = [ self.nvim-treesitter-legacy ];
+
+This plugin has NOT been updated to work with new API.
