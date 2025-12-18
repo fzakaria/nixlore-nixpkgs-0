@@ -1,58 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] python3Packages.python-matter-server: take PAA certs from home-assistant-chip-wheels
-Date: Thu, 18 Dec 2025 14:21:47 +0000
-Message-ID: <472040.patch.4dcbc23deed8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] home-assistant-custom-components.frigate: 5.11.0 -> 5.13.0
+Date: Thu, 18 Dec 2025 14:21:48 +0000
+Message-ID: <472040.patch.d322c09b455e@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/4dcbc23deed8d310e5203ee627ada3642ad1320f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/d322c09b455e1c3c3f17a944d88be838af0a065c
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.12.0
+https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.13.0
 ---
- .../python-matter-server/default.nix              | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../home-assistant/custom-components/frigate/package.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 25b8939309bf..e7115136791b 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -7,6 +7,7 @@
-   replaceVars,
-   buildNpmPackage,
-   python,
-+  home-assistant-chip-wheels,
+diff --git a/pkgs/servers/home-assistant/custom-components/frigate/package.nix b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+index d303600c28a5..8c1cbc8afd82 100644
+--- a/pkgs/servers/home-assistant/custom-components/frigate/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/frigate/package.nix
+@@ -18,13 +18,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "blakeblackshear";
+   domain = "frigate";
+-  version = "5.11.0";
++  version = "5.13.0";
  
-   # build
-   setuptools,
-@@ -45,22 +46,18 @@ let
-     hash = "sha256-vnI57h/aesnaDYorq1PzcMCLmV0z0ZBJvMg4Nzh1Dtc=";
+   src = fetchFromGitHub {
+     owner = "blakeblackshear";
+     repo = "frigate-hass-integration";
+     tag = "v${version}";
+-    hash = "sha256-cXjf5e4gbkvRS43xnpmL1lSaSvhts4eMetEqTP/RCOo=";
++    hash = "sha256-etYPrWa4xzfFm1QQuxh+rJqeoQ3P/nITM6GxJA/tPAA=";
    };
  
--  paaCerts = stdenvNoCC.mkDerivation rec {
-+  paaCerts = stdenvNoCC.mkDerivation {
-     pname = "matter-server-paa-certificates";
--    version = "1.4.0.0";
-+    inherit (home-assistant-chip-wheels) version src;
- 
--    src = fetchFromGitHub {
--      owner = "project-chip";
--      repo = "connectedhomeip";
--      rev = "refs/tags/v${version}";
--      hash = "sha256-uJyStkwynPCm1B2ZdnDC6IAGlh+BKGfJW7tU4tULHFo=";
--    };
-+    dontConfigure = true;
-+    dontBuild = true;
- 
-     installPhase = ''
-       runHook preInstall
- 
-       mkdir -p $out
--      cp $src/credentials/development/paa-root-certs/* $out/
-+      cp connectedhomeip/credentials/development/paa-root-certs/* $out/
- 
-       runHook postInstall
-     '';
+   dependencies = [ hass-web-proxy-lib ];
