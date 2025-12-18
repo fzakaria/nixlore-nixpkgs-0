@@ -1,15 +1,15 @@
-From: "IsmaelBPS" <IsmaelBPS@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.17.1 -> 0.21.1
-Date: Thu, 18 Dec 2025 00:20:11 +0000
-Message-ID: <471837.closed.1766017211@nixpkgs.nixlore.dev>
-In-Reply-To: <471837@nixpkgs.nixlore.dev>
-References: <471837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin-desktop: 0.2.5 -> 0.2.11
+Date: Thu, 18 Dec 2025 00:22:36 +0000
+Message-ID: <471733.merged.1766017356@nixpkgs.nixlore.dev>
+In-Reply-To: <471733@nixpkgs.nixlore.dev>
+References: <471733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471837
-X-GitHub-Login: IsmaelBPS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471733
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ee90e75dd6f228f35234e69a2a91a8677556e245.
