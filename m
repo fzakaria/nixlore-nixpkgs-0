@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-query: 0.5.0 -> 0.8.0
-Date: Thu, 18 Dec 2025 00:37:27 +0000
-Message-ID: <471752.merged.1766018247@nixpkgs.nixlore.dev>
-In-Reply-To: <471752@nixpkgs.nixlore.dev>
-References: <471752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python3Packages.filelock: fix TOCTOU symlink vulnerability
+Date: Thu, 18 Dec 2025 00:40:24 +0000
+Message-ID: <471844.closed.1766018424@nixpkgs.nixlore.dev>
+In-Reply-To: <471844@nixpkgs.nixlore.dev>
+References: <471844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471752
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471844
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d640c73373afee4c2a0ba24d649803d491762210.
+Closed without merging.
