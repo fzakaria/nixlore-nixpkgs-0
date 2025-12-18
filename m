@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlit-tui: init at 1.0.1
-Date: Thu, 18 Dec 2025 22:16:29 +0000
-Message-ID: <472154.rc2632819189@nixpkgs.nixlore.dev>
-In-Reply-To: <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
-References: <472154@nixpkgs.nixlore.dev> <472154.patch.c6b1a63a10c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.25.2 -> 1.25.3
+Date: Thu, 18 Dec 2025 22:16:33 +0000
+Message-ID: <472161.merged.1766096193@nixpkgs.nixlore.dev>
+In-Reply-To: <472161@nixpkgs.nixlore.dev>
+References: <472161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472154#discussion_r2632819189
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlit-tui/package.nix b/pkgs/by-name/sq/sqlit-tui/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "The lazygit of SQL databases - a lightweight TUI for SQL Server, PostgreSQL, MySQL, SQLite, and more";
-> +    homepage = "https://github.com/Maxteabag/sqlit";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ gaelj ];
-> +    mainProgram = "sqlit";
-
-Have you tried adding `versionCheckHook` to `nativeCheckInputs`?
+Merged into master as 1604f0d5dc651e09ebf297d87afcc59cb3444a28.
