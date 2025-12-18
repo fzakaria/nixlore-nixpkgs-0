@@ -1,61 +1,55 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Thu, 18 Dec 2025 11:43:20 +0000
-Message-ID: <471851.rc2630716390@nixpkgs.nixlore.dev>
-In-Reply-To: <471851.patch.1e5ca4eadb86@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev> <471851.patch.1e5ca4eadb86@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: improve support for structuredAttrs
+Date: Thu, 18 Dec 2025 11:49:39 +0000
+Message-ID: <471993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#discussion_r2630716390
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471993
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-> @@ -35,6 +35,18 @@ let
->    # "gnu", etc.).
->    sites = builtins.attrNames mirrors;
->  
-> +  resolveUrl =
+Trying to extract changes from my config to make this work - some variant of gcc fails with `__structuredAttrs = true;` and this fixes it, but only if indeed this is forced to be true. This now breaks the escaping of the `makeFlags`.
 
-I almost commented:
+## Things done
 
-```suggestion
-  resolvedUrls =
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-...until I remembered this is a _function_ not the resolved list.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Is it worth adding a doc-comment to remind skim-readers that this is a function, and also to serve as a reference?
+Add a :+1: [reaction] to [pull requests you find important].
 
-Here's a starting point, although you could probably shorten it and/or clarify any inaccuracies:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-```suggestion
-  /**
-    Resolve a URL against the available mirrors.
-    
-    If the input is a `"mirror://"` URL, it is normalized.
-    If no corresponding mirror is found, an error is thrown.
-    Otherwise, the URL is returned unmodified in a singleton list.
-    
-    Mirror URLs should be formatted as:
-    ```
-    mirror://{mirror_name}/{path}
-    ```
-
-    The specified `mirror_name` must correspond to an entry in `pkgs/build-support/fetchurl/mirrors.nix`, otherwise an error is thrown.
-    
-    # Inputs
-    
-    `url` (String)
-    : A (possibly `"mirror://"`) URL to resolve.
-    
-    # Output
-    
-    A list of resolved URLs.
-  */
-  resolveUrl =
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/471993
+base-commit: c15019e98daefd1a3c409323b9e740edef16186f
