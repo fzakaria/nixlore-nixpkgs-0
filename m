@@ -1,15 +1,17 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.7.3851.61 -> 7.7.3851.66
-Date: Thu, 18 Dec 2025 11:13:29 +0000
-Message-ID: <471941.reopened.1766056409@nixpkgs.nixlore.dev>
-In-Reply-To: <471941@nixpkgs.nixlore.dev>
-References: <471941@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_akkoma-fe:_3.12.0_=E2=86=92_3.12.0-unstable-202?= =?utf-8?q?5-12-07?=
+Date: Thu, 18 Dec 2025 11:15:36 +0000
+Message-ID: <471972.c3669791454@nixpkgs.nixlore.dev>
+In-Reply-To: <471972@nixpkgs.nixlore.dev>
+References: <471972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471941
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471972#issuecomment-3669791454
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I don’t expect this to break anything, but I’ll check that it also builds on `aarch64-linux` and none of the related tests fail.
+
+CC: @snaakey, @cyclic-pentane, feel free to support if you have spare capacity.
