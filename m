@@ -1,44 +1,30 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.submitit: cleanup dependencies and disabled tests
-Date: Thu, 18 Dec 2025 23:41:58 +0000
-Message-ID: <472221.patch.acfa1f8b5bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.submitit: add nickcao to maintainers
+Date: Thu, 18 Dec 2025 23:41:59 +0000
+Message-ID: <472221.patch.29ccf96a4a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <472221@nixpkgs.nixlore.dev>
 References: <472221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472221/commits/acfa1f8b5bc3c1fcb7e6823e9c46de2bb394a5d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472221/commits/29ccf96a4a5cb436b49c8a38034d60903f2d6615
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/submitit/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/python-modules/submitit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/submitit/default.nix b/pkgs/development/python-modules/submitit/default.nix
-index 550db28bdfe4..cf15989cdc91 100644
+index cf15989cdc91..799043833101 100644
 --- a/pkgs/development/python-modules/submitit/default.nix
 +++ b/pkgs/development/python-modules/submitit/default.nix
-@@ -30,7 +30,6 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    # event_loop was removed in pytest-asyncio 1.x
-     pytest-asyncio
-   ];
- 
-@@ -40,13 +39,7 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # These tests are broken
--    "test_snapshot"
--    "test_snapshot_excludes"
--    "test_job_use_snapshot_cwd"
--    "test_job_use_snapshot_modules"
--    "test_nested_pickling"
-     "test_setup"
--    "test_requeuing"
-   ];
- 
-   meta = {
+@@ -47,6 +47,6 @@ buildPythonPackage rec {
+     description = "Python 3.8+ toolbox for submitting jobs to Slurm";
+     homepage = "https://github.com/facebookincubator/submitit";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.nickcao ];
+   };
+ }
