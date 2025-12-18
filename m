@@ -1,31 +1,16 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "Guruk13" <Guruk13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-tera: 0-unstable-2025-07-22 -> 0.1.0
-Date: Thu, 18 Dec 2025 13:27:06 +0000
-Message-ID: <471812.c3670294742@nixpkgs.nixlore.dev>
-In-Reply-To: <471812@nixpkgs.nixlore.dev>
-References: <471812@nixpkgs.nixlore.dev>
+Subject: Re: Update weston 14.0.1 -> 14.0.2
+Date: Thu, 18 Dec 2025 13:42:06 +0000
+Message-ID: <471688.c3670352719@nixpkgs.nixlore.dev>
+In-Reply-To: <471688@nixpkgs.nixlore.dev>
+References: <471688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471812#issuecomment-3670294742
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471688#issuecomment-3670352719
+X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471812`
-Commit: `0003d8709e9416b3a3991ea3af1fad32ce5b226e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- python312Packages.tree-sitter-grammars.tree-sitter-tera
-- python312Packages.tree-sitter-grammars.tree-sitter-tera.dist
-- python313Packages.tree-sitter-grammars.tree-sitter-tera
-- python313Packages.tree-sitter-grammars.tree-sitter-tera.dist
-- tree-sitter-grammars.tree-sitter-tera
+changelog found 
+https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1732
