@@ -1,24 +1,18 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: filter broken grammars
-Date: Thu, 18 Dec 2025 12:42:34 +0000
-Message-ID: <471954.rc2630915562@nixpkgs.nixlore.dev>
-In-Reply-To: <471954.rc2630491815@nixpkgs.nixlore.dev>
-References: <471954@nixpkgs.nixlore.dev> <471954.rc2630491815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] faust2: 2.81.10 -> 2.83.1, unpin LLVM
+Date: Thu, 18 Dec 2025 12:44:18 +0000
+Message-ID: <471911.c3670110605@nixpkgs.nixlore.dev>
+In-Reply-To: <471911@nixpkgs.nixlore.dev>
+References: <471911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471954#discussion_r2630915562
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471911#issuecomment-3670110605
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -67,7 +66,9 @@ let
-> 
->      Use pkgs.tree-sitter-grammars.<name> to access.
->    */
-> -  builtGrammars = lib.mapAttrs (_: lib.makeOverridable buildGrammar) grammars;
-> +  builtGrammars = lib.mapAttrs (_: lib.makeOverridable buildGrammar) (
-> +    lib.filterAttrs (_: g: !(g.meta.broken or false)) grammars
+So far the builds are not doing great: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20336464409/job/58424241323
+I haven't looked into why yet, maybe you want to.
 
-It's not obvious to me why that's a bad thing? Your suggestion still leads to other broken packages that use `builtGrammars` (`pythonPackages.tree-sitter-grammars`, top-level `tree-sitter-grammars`, `diffsitter`, `nvim-treesitter`). The idea was to filter at the source, to avoid having this redundant filter everywhere `builtGrammars` is used.
+I'm also building locally, and so far guile doesn't build.
