@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pueblo: 0.0.12 -> 0.0.13
-Date: Thu, 18 Dec 2025 18:41:35 +0000
-Message-ID: <472129.patch.1f2a5024648f@nixpkgs.nixlore.dev>
-In-Reply-To: <472129@nixpkgs.nixlore.dev>
-References: <472129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Thu, 18 Dec 2025 18:45:58 +0000
+Message-ID: <472119.rc2632253072@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.rc2632066991@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.rc2632066991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472129/commits/1f2a5024648f9c613c97e869ba821e9499f8894e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2632253072
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pueblo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -778,7 +778,7 @@ assertNoAdditions {
+>      };
+>  
+>    codewindow-nvim = super.codewindow-nvim.overrideAttrs {
+> -    dependencies = [ self.nvim-treesitter ];
+> +    dependencies = [ self.nvim-treesitter-legacy ];
 
-diff --git a/pkgs/development/python-modules/pueblo/default.nix b/pkgs/development/python-modules/pueblo/default.nix
-index df2733f43ea7..ced6d1bbd072 100644
---- a/pkgs/development/python-modules/pueblo/default.nix
-+++ b/pkgs/development/python-modules/pueblo/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pueblo";
--  version = "0.0.12";
-+  version = "0.0.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   # should work for us as well.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oo2RNJQUVDqxhfBI6h1KCAgsMjDe7ns3F9qD4eKLVic=";
-+    hash = "sha256-EewRittG90ZHRklGtXHtEJ83DWzA6f0iKfX87YlmVgY=";
-   };
- 
-   build-system = [
+I just assume, it is not enough time since the release to assume otherwise
