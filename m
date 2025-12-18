@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.frigate: 5.11.0 -> 5.13.0
-Date: Thu, 18 Dec 2025 14:26:46 +0000
-Message-ID: <471850.merged.1766068006@nixpkgs.nixlore.dev>
-In-Reply-To: <471850@nixpkgs.nixlore.dev>
-References: <471850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-sans-flex: init
+Date: Thu, 18 Dec 2025 14:53:49 +0000
+Message-ID: <471699.r3593418956@nixpkgs.nixlore.dev>
+In-Reply-To: <471699@nixpkgs.nixlore.dev>
+References: <471699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471850
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471699#pullrequestreview-3593418956
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d87474ed3d2be9df232a5ef07cad9973daba35.
+Approved.
+
+Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>
