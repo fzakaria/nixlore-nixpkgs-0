@@ -1,15 +1,21 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.46 -> 1.47
-Date: Thu, 18 Dec 2025 07:56:51 +0000
-Message-ID: <471904.merged.1766044611@nixpkgs.nixlore.dev>
-In-Reply-To: <471904@nixpkgs.nixlore.dev>
-References: <471904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brax: 0.13.0 -> 0.14.0
+Date: Thu, 18 Dec 2025 08:01:35 +0000
+Message-ID: <471915.r3591294523@nixpkgs.nixlore.dev>
+In-Reply-To: <471915@nixpkgs.nixlore.dev>
+References: <471915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471904
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471915#pullrequestreview-3591294523
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 90ade44b3021e4acb1ddb1a301455e0cdef11c27.
+Approved.
+
+I'd be happier with a changelog, but since no package depend on this yet, I guess we can go ahead.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
