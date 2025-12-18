@@ -1,60 +1,47 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] keycloak.plugins: use tag instead of rev
-Date: Thu, 18 Dec 2025 23:39:45 +0000
-Message-ID: <472219.patch.7b6ad04342f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] keycloak.plugins: throw on unsupported platforms
+Date: Thu, 18 Dec 2025 23:39:46 +0000
+Message-ID: <472219.patch.3d00fdf5d729@nixpkgs.nixlore.dev>
 In-Reply-To: <472219@nixpkgs.nixlore.dev>
 References: <472219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219/commits/7b6ad04342f34d551aeae3a08e9fe7919d0f419c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219/commits/3d00fdf5d7290167b3d351152d7a9a3700d3b79a
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/ke/keycloak/keycloak-discord/default.nix           | 2 +-
- .../ke/keycloak/keycloak-remember-me-authenticator/default.nix  | 2 +-
- .../ke/keycloak/scim-keycloak-user-storage-spi/default.nix      | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ke/keycloak/keycloak-discord/default.nix     | 3 ++-
+ pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-index be305b2ffd15..7e43e863d8bb 100644
+index 7e43e863d8bb..0e85c71c99a7 100644
 --- a/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
 +++ b/pkgs/by-name/ke/keycloak/keycloak-discord/default.nix
-@@ -11,7 +11,7 @@ maven.buildMavenPackage rec {
-   src = fetchFromGitHub {
-     owner = "wadahiro";
-     repo = "keycloak-discord";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-BA7x28k/aMI3VPQmEgNhKD9N34DdYqadAD/m4cxLSYg=";
-   };
+@@ -24,7 +24,8 @@ maven.buildMavenPackage rec {
+         "x86_64-linux" = "sha256-uhm++MGgTN32/xbHNd+Z3Hes9Q5tl8ztIQ92LxMWKjg=";
+       };
+     in
+-    mvnHashes.${stdenv.hostPlatform.system};
++    mvnHashes.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix b/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix
-index a0e810f7ade2..bfca258c77d6 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-remember-me-authenticator/default.nix
-@@ -10,7 +10,7 @@ maven.buildMavenPackage rec {
-   src = fetchFromGitHub {
-     owner = "Herdo";
-     repo = "keycloak-remember-me-authenticator";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-zIFWbv02wbf3D6Weyc8N4YM+fFFxnve0ti5yS52KN3c=";
-   };
+   installPhase = ''
+     runHook preInstall
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
+index 2b7e478215d9..7ae12fc8023a 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
+@@ -24,7 +24,8 @@ maven.buildMavenPackage rec {
+         "x86_64-linux" = "sha256-oHMkzXHR4mETH6VsxhFuap3AcjvTXytNkKlLY/mzT3g=";
+       };
+     in
+-    mvnHashes.${stdenv.hostPlatform.system};
++    mvnHashes.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-diff --git a/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix b/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix
-index 3be683858f69..63ce83c62778 100644
---- a/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix
-+++ b/pkgs/by-name/ke/keycloak/scim-keycloak-user-storage-spi/default.nix
-@@ -10,7 +10,7 @@ maven.buildMavenPackage rec {
-   src = fetchFromGitHub {
-     owner = "justin-stephenson";
-     repo = "scim-keycloak-user-storage-spi";
--    rev = version;
-+    tag = version;
-     hash = "sha256-xEnYblL5lxs1pebxGy4pXiZrMJT0KwIZqB4dztRyz/A=";
-   };
- 
+   installPhase = ''
+     runHook preInstall
