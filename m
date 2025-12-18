@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.5 -> 0.2.11
-Date: Thu, 18 Dec 2025 07:56:39 +0000
-Message-ID: <471902.c3668881580@nixpkgs.nixlore.dev>
-In-Reply-To: <471902@nixpkgs.nixlore.dev>
-References: <471902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.46 -> 1.47
+Date: Thu, 18 Dec 2025 07:56:51 +0000
+Message-ID: <471904.merged.1766044611@nixpkgs.nixlore.dev>
+In-Reply-To: <471904@nixpkgs.nixlore.dev>
+References: <471904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471902#issuecomment-3668881580
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471904
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as 90ade44b3021e4acb1ddb1a301455e0cdef11c27.
