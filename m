@@ -1,57 +1,103 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rita: rename to rita-legacy, update src attribute
-Date: Thu, 18 Dec 2025 23:02:23 +0000
-Message-ID: <472209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rita: rename to rita-legacy, update src attribute
+Date: Thu, 18 Dec 2025 23:02:24 +0000
+Message-ID: <472209.patch.92610c8086d9@nixpkgs.nixlore.dev>
+In-Reply-To: <472209@nixpkgs.nixlore.dev>
+References: <472209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472209/commits/92610c8086d908501222209b79bd1440c6be1f20
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/activecm/rita has been moved to https://github.com/activecm/rita-legacy. This PR renames it to rita-legacy (in case we ever package rita), and updates the src accordingly
-
-Partially addresses #471645
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ri/rita-legacy/package.nix | 35 +++++++++++++++++++++++++
+ pkgs/by-name/ri/rita/package.nix        | 35 -------------------------
+ 2 files changed, 35 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/ri/rita-legacy/package.nix
+ delete mode 100644 pkgs/by-name/ri/rita/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472209
-base-commit: 6bc541c468c2b028db3027803a8e5f4d87a1d141
+diff --git a/pkgs/by-name/ri/rita-legacy/package.nix b/pkgs/by-name/ri/rita-legacy/package.nix
+new file mode 100644
+index 000000000000..00d8d8e97398
+--- /dev/null
++++ b/pkgs/by-name/ri/rita-legacy/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "rita-legacy";
++  version = "4.8.1";
++
++  src = fetchFromGitHub {
++    owner = "activecm";
++    repo = "rita-legacy";
++    tag = "v${version}";
++    hash = "sha256-By0JvQ4LTm+NEnRMadE1x2PiiYqnJQCsF3Fy+gHulXs=";
++  };
++
++  vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/activecm/rita/config.Version=${version}"
++    "-X=github.com/activecm/rita/config.ExactVersion=${version}"
++  ];
++
++  meta = {
++    description = "Framework for detecting command and control communication through network traffic analysis";
++    homepage = "https://github.com/activecm/rita-legacy";
++    changelog = "https://github.com/activecm/rita-legacy/releases/tag/v${version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "rita";
++  };
++}
+diff --git a/pkgs/by-name/ri/rita/package.nix b/pkgs/by-name/ri/rita/package.nix
+deleted file mode 100644
+index c6ede0f19ee5..000000000000
+--- a/pkgs/by-name/ri/rita/package.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
+-
+-buildGoModule rec {
+-  pname = "rita";
+-  version = "4.8.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "activecm";
+-    repo = "rita";
+-    tag = "v${version}";
+-    hash = "sha256-By0JvQ4LTm+NEnRMadE1x2PiiYqnJQCsF3Fy+gHulXs=";
+-  };
+-
+-  vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=github.com/activecm/rita/config.Version=${version}"
+-    "-X=github.com/activecm/rita/config.ExactVersion=${version}"
+-  ];
+-
+-  meta = {
+-    description = "Framework for detecting command and control communication through network traffic analysis";
+-    homepage = "https://github.com/activecm/rita";
+-    changelog = "https://github.com/activecm/rita/releases/tag/v${version}";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ fab ];
+-    mainProgram = "rita";
+-  };
+-}
