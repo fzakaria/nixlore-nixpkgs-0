@@ -1,17 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.clang-tools: add support for -cxx-isystem
-Date: Thu, 18 Dec 2025 00:57:21 +0000
-Message-ID: <462747.c3667798603@nixpkgs.nixlore.dev>
-In-Reply-To: <462747@nixpkgs.nixlore.dev>
-References: <462747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
+Date: Thu, 18 Dec 2025 09:45:33 +0000
+Message-ID: <463029.rc2630318474@nixpkgs.nixlore.dev>
+In-Reply-To: <463029.rc2542633126@nixpkgs.nixlore.dev>
+References: <463029@nixpkgs.nixlore.dev> <463029.rc2542633126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462747#issuecomment-3667798603
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2630318474
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s currently going through staging-next.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
 
-https://nixpkgs-tracker.ocfox.me/?pr=462747
+(re)added an automated test for this, #471632
