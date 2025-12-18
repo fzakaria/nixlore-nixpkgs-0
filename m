@@ -1,17 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-10 -> 7.1.2-11
-Date: Thu, 18 Dec 2025 23:13:56 +0000
-Message-ID: <472170.r3595604013@nixpkgs.nixlore.dev>
-In-Reply-To: <472170@nixpkgs.nixlore.dev>
-References: <472170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 6.10.0 -> 6.11.0
+Date: Thu, 18 Dec 2025 23:14:07 +0000
+Message-ID: <472152.merged.1766099647@nixpkgs.nixlore.dev>
+In-Reply-To: <472152@nixpkgs.nixlore.dev>
+References: <472152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472170#pullrequestreview-3595604013
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472152
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Merged into master as 1874d1a13934688436e2de139d0ccad35eaefcc8.
