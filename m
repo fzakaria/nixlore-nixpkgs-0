@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-12-10 -> 0-unstable-2025-12-16
-Date: Thu, 18 Dec 2025 15:46:19 +0000
-Message-ID: <471668.merged.1766072779@nixpkgs.nixlore.dev>
-In-Reply-To: <471668@nixpkgs.nixlore.dev>
-References: <471668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.4 -> 1.3.5
+Date: Thu, 18 Dec 2025 16:00:40 +0000
+Message-ID: <471778.r3593726216@nixpkgs.nixlore.dev>
+In-Reply-To: <471778@nixpkgs.nixlore.dev>
+References: <471778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471668
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471778#pullrequestreview-3593726216
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498ab1cdedd370fd9a3bfbaec0d509cdea9119d6.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
