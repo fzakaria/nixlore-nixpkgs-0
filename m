@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.217.1 -> 0.217.2
+Subject: Re: [PATCH 0/1] kdePackages.kirigami: backport another rendering fix
 Date: Thu, 18 Dec 2025 10:55:59 +0000
-Message-ID: <471856.merged.1766055359@nixpkgs.nixlore.dev>
-In-Reply-To: <471856@nixpkgs.nixlore.dev>
-References: <471856@nixpkgs.nixlore.dev>
+Message-ID: <471961.merged.1766055359@nixpkgs.nixlore.dev>
+In-Reply-To: <471961@nixpkgs.nixlore.dev>
+References: <471961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471856
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471961
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c25c077b86e7043e71035db63b874adbb4b96b5.
+Merged into master as f179c39ae3616d4c4b6c19ae4c648156efde5c43.
