@@ -1,46 +1,69 @@
-From: "Guruk13" <marwane.elaouni@gmail.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] Weston: 14.0.1 -> 14.0.2 https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1732
-Date: Thu, 18 Dec 2025 14:21:44 +0000
-Message-ID: <472040.patch.20c1b0fd184f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] ocamlPackages.buildDunePackage: Use overriden pname and version
+Date: Thu, 18 Dec 2025 14:21:45 +0000
+Message-ID: <472040.patch.dd016c8997e8@nixpkgs.nixlore.dev>
 In-Reply-To: <472040@nixpkgs.nixlore.dev>
 References: <472040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/20c1b0fd184f94f6336bddd5d63f0b14c3861ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472040/commits/dd016c8997e8e504bb54bf04d70ba2464a74a602
 X-GitHub-Login: Guruk13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/weston/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/build-support/ocaml/dune.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
-index 4096661b660f..ffd3d2ef61c0 100644
---- a/pkgs/by-name/we/weston/package.nix
-+++ b/pkgs/by-name/we/weston/package.nix
-@@ -49,22 +49,13 @@
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+index cbd1957dc2a8..a5f72dd37968 100644
+--- a/pkgs/build-support/ocaml/dune.nix
++++ b/pkgs/build-support/ocaml/dune.nix
+@@ -37,10 +37,10 @@ lib.extendMkDerivation {
+     in
  
- stdenv.mkDerivation rec {
-   pname = "weston";
--  version = "14.0.1";
-+  version = "14.0.2";
+     if args ? minimalOCamlVersion && lib.versionOlder ocaml.version args.minimalOCamlVersion then
+-      throw "${pname}-${version} is not available for OCaml ${ocaml.version}"
++      throw "${finalAttrs.pname}-${finalAttrs.version} is not available for OCaml ${ocaml.version}"
+     else
+       {
+-        name = "ocaml${ocaml.version}-${pname}-${version}";
++        name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
  
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/wayland/weston/-/releases/${version}/downloads/weston-${version}.tar.xz";
-     hash = "sha256-qBUFBbEmpZ33gf6MMMjm+H2nAT4XkDnrhEpbu8x8ebM=";
-   };
+         strictDeps = true;
  
--  patches = [
--    (fetchpatch2 {
--      # vnc: Allow neatvnc in version 0.9.0
--      # https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1649
--      url = "https://gitlab.freedesktop.org/wayland/weston/-/commit/b4386289d614f26e89e1c6eb17e048826e925ed1.patch";
--      hash = "sha256-mkIOup44C9Kp42tFMXz8Sis4URmPi4t605MQG672nJU=";
--    })
--  ];
--
-   depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
-     meson
+@@ -58,14 +58,14 @@ lib.extendMkDerivation {
+         buildPhase =
+           args.buildPhase or ''
+             runHook preBuild
+-            dune build -p ${pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
++            dune build -p ${finalAttrs.pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
+             runHook postBuild
+           '';
+ 
+         installPhase =
+           args.installPhase or ''
+             runHook preInstall
+-            dune install --prefix $out --libdir $OCAMLFIND_DESTDIR ${pname} \
++            dune install --prefix $out --libdir $OCAMLFIND_DESTDIR ${finalAttrs.pname} \
+              ${
+                if lib.versionAtLeast Dune.version "2.9" then
+                  "--docdir $out/share/doc --mandir $out/share/man"
+@@ -78,11 +78,15 @@ lib.extendMkDerivation {
+         checkPhase =
+           args.checkPhase or ''
+             runHook preCheck
+-            dune runtest -p ${pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
++            dune runtest -p ${finalAttrs.pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
+             runHook postCheck
+           '';
+ 
+         meta = (args.meta or { }) // {
++          # TODO: ocaml.meta.platforms is where the compiler can run
++          # Package's meta.platforms are where the compiler can target.
++          #
++          # See: rustc.targetPlatforms
+           platforms = args.meta.platforms or ocaml.meta.platforms;
+         };
+       };
