@@ -1,155 +1,114 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] motif: fix build with GCC 15
-Date: Thu, 18 Dec 2025 06:32:16 +0000
-Message-ID: <471861.c3668614906@nixpkgs.nixlore.dev>
-In-Reply-To: <471861@nixpkgs.nixlore.dev>
-References: <471861@nixpkgs.nixlore.dev>
+Subject: nixos/nextcloud: override.config.php still garbage collected
+Date: Thu, 18 Dec 2025 06:36:12 +0000
+Message-ID: <471903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471861#issuecomment-3668614906
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471903
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 471861`
-Commit: `0c90beea4c56b907fb1ee26a2ffed92905996672`
+### Describe the bug
+
+Despite the efforts in #169733, it seems like my configuration is still garbage collected.
+I don't get any errors regarding ownership, `systemd-tmpfiles --create` works fine each time I run it as root (when the issue  happens), and the permissions seems to be just fine.
+
+```
+> ls -al /media/nextcloud
+total 26
+drwxr-xr-x  4 nextcloud nextcloud  4 Mar 27  2022 .
+drwxr-xr-x  9 root      root       9 Sep 14 11:58 ..
+drwxr-x---  2 nextcloud nextcloud  5 Dec 18 06:20 config
+drwxr-x--- 12 nextcloud nextcloud 16 Nov  6  2024 data
+```
+
+The parent `/media` is owned by `root:root`, `/media/nextcloud` is owned by `nextcloud:nextcloud`, and the configuration directory is as well. Here is how the config folder looks.
+
+```
+> ls -al /media/nextcloud/config
+total 15
+drwxr-x--- 2 nextcloud nextcloud    5 Dec 18 06:20 .
+drwxr-xr-x 4 nextcloud nextcloud    4 Mar 27  2022 ..
+-rw-r----- 1 nextcloud nextcloud 2333 Dec 18 06:20 config.php
+-rw-r--r-- 1 nextcloud nextcloud    2 Nov  1 10:27 mimetypemapping.json
+lrwxrwxrwx 1 root      root        64 Dec 18 06:20 override.config.php -> /nix/store/b24bbp4xyrbfhq2rybyak455nj0f9sc7-nextcloud-config.php
+```
+
+Yet `override.config.php` is still garbage collected. The only thing I can think of, is that something funky is happening because `/media/nextcloud` is mounted.
+
+```
+> df -h | grep -i nextcloud
+rbackup/nextcloud                       2,1T  326G  1,8T  16% /media/nextcloud
+```
+
+I have other servers where it just works, but I can't really figure out why. 
+
+### Steps to reproduce
+
+Setup Nextcloud, wait some days, observe the config file be GC'ed. 
+
+### Expected behaviour
+
+That the config file does not get GC'ed.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.57, NixOS, 26.05 (Yarara), 26.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/eyjhb/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/eyjhb/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/eyjhb/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/eyjhb/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/w7x0993gjpy31k5v5xklnqmd8q0br8h0-lix-2.93.3/share`
+ - nixpkgs: `/nix/store/3akz6qzfhq20j23ixvc5bjsj22xall5b-pkgs-unstable-patched
+
+### Notify maintainers
+
+@bachp @britter @dotlambda @Ma27 @provokateurin
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- alliance
-- cdesktopenv
-- cernlib
-- nedit
-- xastir
-- xephem
 
-  :white_check_mark: 6 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- catclock
-- ddd
-- motif
-- snd
-- soxt
-- xbill
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-alliance
-<pre>/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DPACKAGE_NAME=\&quot;\&quot; -DPACKAGE_TARNAME=\&quot;\&quot; -DPACKAGE_VERSION=\&quot;\&quot; -DPACKAGE_STRING=\&quot;\&quot; -DPACKAGE_BUGREPORT=\&quot;\&quot; -DPACKAGE_URL=\&quot;\&quot; -DPACKAGE=\&quot;alliance\&quot; -DVERSION=\&quot;5.0\&quot; -DYYTEXT_POINTER=1 -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\&quot;.libs/\&quot; -DHAVE_FCNTL_H=1 -DHAVE_MALLOC_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE_STRINGS_H=1 -DHAVE_UNISTD_H=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_FORK=1 -DHAVE_VFORK=1 -DHAVE_WORKING_VFORK=1 -DHAVE_WORKING_FORK=1 -DHAVE_SYS_WAIT_H=1 -DRETSIGTYPE=void -DHAVE_MOTIF=1 -DHAVE_XPM=1 -DHAVE_XPM=1 -DHAVE_X11_XPM_H=1 -DHAVE_XP=1 -DHAVE_MOTIF=1 -DHAVE_XMUSEVERSION=1 -DHAVE_XMINSTALLIMAGE=1 -DALLIANCE_VERSION=\&quot;5.0\&quot; -DALLIANCE_TOP=\&quot;\&quot; -I.    -DTECHNO=\&quot;symbolic_cmos\&quot; -g -O2 -c -o mbk_sys.lo mbk_sys.c
-libtool: compile:  gcc -DPACKAGE_NAME=\&quot;\&quot; -DPACKAGE_TARNAME=\&quot;\&quot; -DPACKAGE_VERSION=\&quot;\&quot; -DPACKAGE_STRING=\&quot;\&quot; -DPACKAGE_BUGREPORT=\&quot;\&quot; -DPACKAGE_URL=\&quot;\&quot; -DPACKAGE=\&quot;alliance\&quot; -DVERSION=\&quot;5.0\&quot; -DYYTEXT_POINTER=1 -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\&quot;.libs/\&quot; -DHAVE_FCNTL_H=1 -DHAVE_MALLOC_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE_STRINGS_H=1 -DHAVE_UNISTD_H=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_FORK=1 -DHAVE_VFORK=1 -DHAVE_WORKING_VFORK=1 -DHAVE_WORKING_FORK=1 -DHAVE_SYS_WAIT_H=1 -DRETSIGTYPE=void -DHAVE_MOTIF=1 -DHAVE_XPM=1 -DHAVE_XPM=1 -DHAVE_X11_XPM_H=1 -DHAVE_XP=1 -DHAVE_MOTIF=1 -DHAVE_XMUSEVERSION=1 -DHAVE_XMINSTALLIMAGE=1 -DALLIANCE_VERSION=\&quot;5.0\&quot; -DALLIANCE_TOP=\&quot;\&quot; -I. -DTECHNO=\&quot;symbolic_cmos\&quot; -g -O2 -c mbk_sys.c  -fPIC -DPIC -o .libs/mbk_sys.o
-/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash ../../libtool  --tag=CC   --mode=compile gcc -DPACKAGE_NAME=\&quot;\&quot; -DPACKAGE_TARNAME=\&quot;\&quot; -DPACKAGE_VERSION=\&quot;\&quot; -DPACKAGE_STRING=\&quot;\&quot; -DPACKAGE_BUGREPORT=\&quot;\&quot; -DPACKAGE_URL=\&quot;\&quot; -DPACKAGE=\&quot;alliance\&quot; -DVERSION=\&quot;5.0\&quot; -DYYTEXT_POINTER=1 -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\&quot;.libs/\&quot; -DHAVE_FCNTL_H=1 -DHAVE_MALLOC_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE_STRINGS_H=1 -DHAVE_UNISTD_H=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_FORK=1 -DHAVE_VFORK=1 -DHAVE_WORKING_VFORK=1 -DHAVE_WORKING_FORK=1 -DHAVE_SYS_WAIT_H=1 -DRETSIGTYPE=void -DHAVE_MOTIF=1 -DHAVE_XPM=1 -DHAVE_XPM=1 -DHAVE_X11_XPM_H=1 -DHAVE_XP=1 -DHAVE_MOTIF=1 -DHAVE_XMUSEVERSION=1 -DHAVE_XMINSTALLIMAGE=1 -DALLIANCE_VERSION=\&quot;5.0\&quot; -DALLIANCE_TOP=\&quot;\&quot; -I.    -DTECHNO=\&quot;symbolic_cmos\&quot; -g -O2 -c -o mbk_util.lo mbk_util.c
-libtool: compile:  gcc -DPACKAGE_NAME=\&quot;\&quot; -DPACKAGE_TARNAME=\&quot;\&quot; -DPACKAGE_VERSION=\&quot;\&quot; -DPACKAGE_STRING=\&quot;\&quot; -DPACKAGE_BUGREPORT=\&quot;\&quot; -DPACKAGE_URL=\&quot;\&quot; -DPACKAGE=\&quot;alliance\&quot; -DVERSION=\&quot;5.0\&quot; -DYYTEXT_POINTER=1 -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\&quot;.libs/\&quot; -DHAVE_FCNTL_H=1 -DHAVE_MALLOC_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE_STRINGS_H=1 -DHAVE_UNISTD_H=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_LIBM=1 -DHAVE_FORK=1 -DHAVE_VFORK=1 -DHAVE_WORKING_VFORK=1 -DHAVE_WORKING_FORK=1 -DHAVE_SYS_WAIT_H=1 -DRETSIGTYPE=void -DHAVE_MOTIF=1 -DHAVE_XPM=1 -DHAVE_XPM=1 -DHAVE_X11_XPM_H=1 -DHAVE_XP=1 -DHAVE_MOTIF=1 -DHAVE_XMUSEVERSION=1 -DHAVE_XMINSTALLIMAGE=1 -DALLIANCE_VERSION=\&quot;5.0\&quot; -DALLIANCE_TOP=\&quot;\&quot; -I. -DTECHNO=\&quot;symbolic_cmos\&quot; -g -O2 -c mbk_util.c  -fPIC -DPIC -o .libs/mbk_util.o
-mbk_util.c:1476:6: error: conflicting types for &#x27;viewht&#x27;; have &#x27;void(ht *, char * (*)(void *))&#x27; {aka &#x27;void(struct htable *, char * (*)(void *))&#x27;}
- 1476 | void viewht(ht *pTable, char *(*pout)(void *))
-      |      ^~~~~~
-In file included from mbk_util.c:43:
-mut.h:295:26: note: previous declaration of &#x27;viewht&#x27; with type &#x27;void(ht *, char * (*)(void))&#x27; {aka &#x27;void(struct htable *, char * (*)(void))&#x27;}
-  295 |   extern           void  viewht __P((ht *pTable, char *(*pout)()));
-      |                          ^~~~~~
-mbk_util.c: In function &#x27;mbkexit&#x27;:
-mbk_util.c:1731:6: error: too many arguments to function &#x27;MBK_EXIT_FUNCTION&#x27;; expected 0, have 1
- 1731 |     (*MBK_EXIT_FUNCTION)( ExitValue );
-      |     ~^~~~~~~~~~~~~~~~~~~  ~~~~~~~~~
-make[2]: *** [Makefile:809: mbk_util.lo] Error 1
-make[2]: Leaving directory &#x27;/build/src/mbk/src&#x27;
-make[1]: *** [Makefile:530: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/build/src/mbk&#x27;
-make: *** [Makefile:579: all-recursive] Error 1</pre>
-
-cdesktopenv
-<pre>   36 | typedef int bool;
-      | ^~~~~~~
-make[2]: *** [Makefile:462: directive.o] Error 1
-make[2]: *** [Makefile:462: eval.o] Error 1
-make[2]: *** [Makefile:462: place.o] Error 1
-make[2]: *** [Makefile:462: main.o] Error 1
-In file included from files.c:37:
-bool.h:36:13: error: &#x27;bool&#x27; cannot be defined via &#x27;typedef&#x27;
-   36 | typedef int bool;
-      |             ^~~~
-bool.h:36:13: note: &#x27;bool&#x27; is a keyword with &#x27;-std=c23&#x27; onwards
-bool.h:36:1: warning: useless type name in empty declaration
-   36 | typedef int bool;
-      | ^~~~~~~
-make[2]: *** [Makefile:462: macro.o] Error 1
-make[2]: *** [Makefile:462: files.o] Error 1
-make[2]: Leaving directory &#x27;/build/cde-2.5.1/util/tradcpp&#x27;
-make[1]: *** [Makefile:438: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/build/cde-2.5.1/util&#x27;
-make: *** [Makefile:586: all-recursive] Error 1</pre>
-
-cernlib
-<pre>[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/gen/v/nranf.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/gen/v/norranux.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/gen/x/erprip.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/gen/x/pripar.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/gen/x/strag.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/gen/x/vomas.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hbnsum.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdbaop.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdbcop.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdbini.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdbprf.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdbsop.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdiff.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hdiffb.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hgcont.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hlbino.F.o
-[ 12%] Building Fortran object mathlib/CMakeFiles/mathlib_static.dir/hbook/hdiff/hlnfct.F.o
-[ 12%] Linking Fortran static library libmathlib.a
-[ 12%] Built target mathlib_static
-make: *** [Makefile:146: all] Error 2</pre>
-
-nedit
-<pre>no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-build flags: SHELL=/nix/store/lw117lsr8d585xs63kx5k233impyrq7q-bash-5.3p3/bin/bash linux
-(cd util; \
-    make -f Makefile.linux libNUtil.a)
-make[1]: Entering directory &#x27;/build/nedit-5.7/util&#x27;
-cc -O -I/usr/X11R6/include -DUSE_DIRENT -DUSE_LPR_PRINT_CMD   -c -o DialogF.o DialogF.c
-cc -O -I/usr/X11R6/include -DUSE_DIRENT -DUSE_LPR_PRINT_CMD   -c -o getfiles.o getfiles.c
-getfiles.c: In function &#x27;replacementDirSearchProc&#x27;:
-getfiles.c:1076:6: error: too many arguments to function &#x27;OrigDirSearchProc&#x27;; expected 0, have 2
- 1076 |     (*OrigDirSearchProc)(w, searchData);
-      |     ~^~~~~~~~~~~~~~~~~~~ ~
-getfiles.c: In function &#x27;replacementFileSearchProc&#x27;:
-getfiles.c:1092:6: error: too many arguments to function &#x27;OrigFileSearchProc&#x27;; expected 0, have 2
- 1092 |     (*OrigFileSearchProc)(w, searchData);
-      |     ~^~~~~~~~~~~~~~~~~~~~ ~
-make[1]: *** [&lt;builtin&gt;: getfiles.o] Error 1
-make[1]: Leaving directory &#x27;/build/nedit-5.7/util&#x27;
-make: *** [Makefile:25: linux] Error 2</pre>
-
-xephem
-<pre>explodegif.c:83:14: note: declared here
-   83 | static void  DoInterlace();
-      |              ^~~~~~~~~~~
-explodegif.c:540:53: error: too many arguments to function &#x27;DoInterlace&#x27;; expected 0, have 1
-  540 |                 else  for (i=OutCount-1; i&gt;=0; i--) DoInterlace(OutCode[i]);
-      |                                                     ^~~~~~~~~~~ ~~~~~~~~~~
-explodegif.c:83:14: note: declared here
-   83 | static void  DoInterlace();
-      |              ^~~~~~~~~~~
-explodegif.c: In function &#x27;DoInterlace&#x27;:
-explodegif.c:607:13: warning: old-style function definition [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-old-style-definition-Wold-style-definition8;;]
-  607 | static void DoInterlace(Index)
-      |             ^~~~~~~~~~~
-explodegif.c: In function &#x27;gifError&#x27;:
-explodegif.c:657:12: warning: old-style function definition [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-old-style-definition-Wold-style-definition8;;]
-  657 | static int gifError(pinfo, st)
-      |            ^~~~~~~~
-make[1]: *** [&lt;builtin&gt;: explodegif.o] Error 1
-make[1]: Leaving directory &#x27;/build/source/libip&#x27;
-make: *** [Makefile:205: libs] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/471903
