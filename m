@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: fix cargoDeps inherited attribute overriding
-Date: Thu, 18 Dec 2025 11:26:11 +0000
-Message-ID: <435239.rc2630665139@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 11:47:11 +0000
+Message-ID: <435239.rc2630727287@nixpkgs.nixlore.dev>
 In-Reply-To: <435239.rc2428294045@nixpkgs.nixlore.dev>
 References: <435239@nixpkgs.nixlore.dev> <435239.rc2428294045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435239#discussion_r2630665139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435239#discussion_r2630727287
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      // {
 > +      name = args.name or "${finalAttrs.pname}-${finalAttrs.version}";
 
-Second update:
+The path change turns out to be inevitable due to how `rustPlatform.fetchCargoVendor` handle the names. It needs to add prefixes to its name, and changing this behavior results in mass rebuilds.
 
-You are right. Let's inherit `name`, `pname` and `version` from the main package's `finalAttrs` and specify custom name for `cargoDeps` only when `cargoDepsName` is specified non-`null`.
+Luckly, we can keep our current simplification.
