@@ -1,42 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.msgraph-sdk: 1.50.0 -> 1.51.0
-Date: Thu, 18 Dec 2025 11:16:46 +0000
-Message-ID: <471976.patch.d293e0d04bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <471976@nixpkgs.nixlore.dev>
-References: <471976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_akkoma-fe:_3.12.0_=E2=86=92_3.12.0-unstable-202?= =?utf-8?q?5-12-07?=
+Date: Thu, 18 Dec 2025 11:16:49 +0000
+Message-ID: <471972.c3669796105@nixpkgs.nixlore.dev>
+In-Reply-To: <471972@nixpkgs.nixlore.dev>
+References: <471972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471976/commits/d293e0d04bf4e6c03649d518c6cd49db1d29d3bb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471972#issuecomment-3669796105
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/v1.50.0...v1.51.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.51.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471972`
+Commit: `818310f871249aa4365b46dd1ba2bfbf083fccaf`
+
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 26d06c8fc579..366580a3211e 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.50.0";
-+  version = "1.51.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     tag = "v${version}";
--    hash = "sha256-pSyqU8sUIK+axSu5JoI/ARkhiDxTahpqgcMqLhBvmpw=";
-+    hash = "sha256-ZpzbDQ+HF49WJdXeyKcUs6wgmy0/YLNFH21wQ9bE0/o=";
-   };
- 
-   build-system = [ flit-core ];
+  :white_check_mark: 1 package built:
+
+- akkoma-fe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- akkoma-fe
