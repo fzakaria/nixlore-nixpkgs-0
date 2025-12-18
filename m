@@ -1,25 +1,50 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Insufficiently_specific_bounds_checking_on_authorization_header?= =?utf-8?q?_could_lead_to_=E2=80=A6?=
-Date: Thu, 18 Dec 2025 10:03:26 +0000
-Message-ID: <471947@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] akkoma: 3.15.2 -> 3.17.0
+Date: Thu, 18 Dec 2025 10:03:27 +0000
+Message-ID: <471946.patch.f8b5b9ef63fa@nixpkgs.nixlore.dev>
+In-Reply-To: <471946@nixpkgs.nixlore.dev>
+References: <471946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471947
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471946/commits/f8b5b9ef63fa661f947ecd516935d66f2af75b06
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-8396](https://nvd.nist.gov/vuln/detail/CVE-2025-8396)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2025-0015)
-- affected package maintainers: cc @jpds
-
-## Description
-
-Insufficiently specific bounds checking on authorization header could lead to denial of service in the Temporal server on all platforms due to excessive memory allocation.This issue affects all platforms and versions of OSS Server prior to 1.26.3, 1.27.3, and 1.28.1 (i.e., fixed in 1.26.3, 1.27.3, and 1.28.1 and later). Temporal Cloud services are not impacted.
-
-Affected packages
-- `temporal`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/471947
+ pkgs/by-name/ak/akkoma/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
+index 24b91973a4ed..2d8638393cff 100644
+--- a/pkgs/by-name/ak/akkoma/package.nix
++++ b/pkgs/by-name/ak/akkoma/package.nix
+@@ -10,14 +10,16 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "akkoma";
+-  version = "3.15.2";
++  version = "3.17.0";
+ 
+   src = fetchFromGitea {
+     domain = "akkoma.dev";
+     owner = "AkkomaGang";
+     repo = "akkoma";
+     tag = "v${version}";
+-    hash = "sha256-GW86OyO/XPIrCS+cPKQ8LG8PdhhfA2rNH1FXFiuL6vM=";
++    hash = "sha256-RXKqeaS+cvOGQNMU/g2lbAk/V1JbkU2XXqITqv1U/wU=";
++    # archive export endpoint on akkoma.dev 500s
++    forceFetchGit = true;
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -36,7 +38,7 @@ beamPackages.mixRelease rec {
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-ygRj0s9J2/nBXR5s9CE7eMRBxsRhKlV/IZrkwPpco14=";
++    hash = "sha256-DqSeMjom9UjgGjjfJomWCr7jQhXEkqVrDCvW3+pDtcQ=";
+ 
+     postInstall = ''
+       substituteInPlace "$out/http_signatures/mix.exs" \
