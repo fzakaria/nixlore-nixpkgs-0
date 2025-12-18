@@ -1,15 +1,30 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.2.15 -> 0.3.0
-Date: Thu, 18 Dec 2025 18:58:58 +0000
-Message-ID: <471965.c3671775746@nixpkgs.nixlore.dev>
-In-Reply-To: <471965@nixpkgs.nixlore.dev>
-References: <471965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-google-genai: 4.0.0 -> 4.1.1
+Date: Thu, 18 Dec 2025 19:00:26 +0000
+Message-ID: <471910.c3671781872@nixpkgs.nixlore.dev>
+In-Reply-To: <471910@nixpkgs.nixlore.dev>
+References: <471910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471965#issuecomment-3671775746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471910#issuecomment-3671781872
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #472132
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471910`
+Commit: `8687e962dc81d96d9199f8266673961aef17a3a9`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.langchain-google-genai
+- python312Packages.langchain-google-genai.dist
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-google-genai.dist
