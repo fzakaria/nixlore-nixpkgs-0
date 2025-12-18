@@ -1,15 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.43 -> 0.8.44
-Date: Thu, 18 Dec 2025 20:19:49 +0000
-Message-ID: <471875.c3672079007@nixpkgs.nixlore.dev>
-In-Reply-To: <471875@nixpkgs.nixlore.dev>
-References: <471875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.9.10 -> 1.10.0
+Date: Thu, 18 Dec 2025 20:28:55 +0000
+Message-ID: <471853.c3672105097@nixpkgs.nixlore.dev>
+In-Reply-To: <471853@nixpkgs.nixlore.dev>
+References: <471853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471875#issuecomment-3672079007
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471853#issuecomment-3672105097
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+@NixOS/nixpkgs-merge-bot merge
