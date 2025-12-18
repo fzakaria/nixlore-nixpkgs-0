@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlwrap: 0.46.2 -> 0.48
-Date: Wed, 17 Dec 2025 17:53:45 +0000
-Message-ID: <452874.merged.1765994025@nixpkgs.nixlore.dev>
-In-Reply-To: <452874@nixpkgs.nixlore.dev>
-References: <452874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
+Date: Thu, 18 Dec 2025 16:11:46 +0000
+Message-ID: <452978.c3671030994@nixpkgs.nixlore.dev>
+In-Reply-To: <452978@nixpkgs.nixlore.dev>
+References: <452978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978#issuecomment-3671030994
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 233f4672b905e51077ecd1dccf6dde02e5f3c3c6.
+Have you tested the package? If so, rebase and update the commit message so I can merge it
