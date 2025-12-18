@@ -1,15 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: nixos-rebuild to remote host with password-based login
-Date: Thu, 18 Dec 2025 12:36:21 +0000
-Message-ID: <471632.merged.1766061381@nixpkgs.nixlore.dev>
-In-Reply-To: <471632@nixpkgs.nixlore.dev>
-References: <471632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-tera: 0-unstable-2025-07-22 -> 0.1.0
+Date: Thu, 18 Dec 2025 13:27:06 +0000
+Message-ID: <471812.c3670294742@nixpkgs.nixlore.dev>
+In-Reply-To: <471812@nixpkgs.nixlore.dev>
+References: <471812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471632
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471812#issuecomment-3670294742
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fa7d7718776e23760d5f88dbcd3b3741cd1fa90.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471812`
+Commit: `0003d8709e9416b3a3991ea3af1fad32ce5b226e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.tree-sitter-grammars.tree-sitter-tera
+- python312Packages.tree-sitter-grammars.tree-sitter-tera.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-tera
+- python313Packages.tree-sitter-grammars.tree-sitter-tera.dist
+- tree-sitter-grammars.tree-sitter-tera
