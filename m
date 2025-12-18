@@ -1,85 +1,78 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pell: drop
-Date: Thu, 18 Dec 2025 10:43:44 +0000
-Message-ID: <471970.patch.96aa7a295d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] usync: drop
+Date: Thu, 18 Dec 2025 10:43:45 +0000
+Message-ID: <471970.patch.52130821e6a8@nixpkgs.nixlore.dev>
 In-Reply-To: <471970@nixpkgs.nixlore.dev>
 References: <471970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471970/commits/96aa7a295d22f1cced792f6630e19516f2a0195e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471970/commits/52130821e6a898957b1cb23b17876347ad87fa12
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/pell/package.nix | 47 --------------------------------
- pkgs/top-level/aliases.nix       |  1 +
- 2 files changed, 1 insertion(+), 47 deletions(-)
- delete mode 100644 pkgs/by-name/pe/pell/package.nix
+ pkgs/by-name/us/usync/package.nix | 40 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/us/usync/package.nix
 
-diff --git a/pkgs/by-name/pe/pell/package.nix b/pkgs/by-name/pe/pell/package.nix
+diff --git a/pkgs/by-name/us/usync/package.nix b/pkgs/by-name/us/usync/package.nix
 deleted file mode 100644
-index 548a328d4006..000000000000
---- a/pkgs/by-name/pe/pell/package.nix
+index 64cddf861a1b..000000000000
+--- a/pkgs/by-name/us/usync/package.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
 -  scsh,
--  sox,
--  libnotify,
+-  rsync,
+-  unison,
 -}:
 -
 -stdenv.mkDerivation {
--  pname = "pell";
--  version = "0.0.4";
+-  pname = "usync";
+-  version = "0.0.3";
 -
 -  src = fetchFromGitHub {
 -    owner = "ebzzry";
--    repo = "pell";
--    rev = "3b8a9a59c4a8671705805edb7be7c35b1654971f";
--    sha256 = "0k8m1lv2kyrs8fylxmbgxg3jn65g57frf2bndc82gkr5svwb554a";
+-    repo = "usync";
+-    rev = "99f11b0c196a81843f55ca3456abcb85149b6d51";
+-    sha256 = "16i1q8f0jmfd43rb8d70l2b383vr5ib4kh7iq3yd345q7xjz9c2j";
 -  };
 -
 -  installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/share
--    cp pell $out/bin
--    cp resources/online.mp3 $out/share
--    cp resources/offline.mp3 $out/share
--    chmod +x $out/bin/pell
+-    install -m 555 -Dt $out/bin $pname
 -  '';
 -
 -  postFixup = ''
--    substituteInPlace $out/bin/pell --replace "/usr/bin/env scsh" "${scsh}/bin/scsh"
--    substituteInPlace $out/bin/pell --replace "(play " "(${sox}/bin/play "
--    substituteInPlace $out/bin/pell --replace "(notify-send " "(${libnotify}/bin/notify-send "
--    substituteInPlace $out/bin/pell --replace "/usr/share/pell/online.mp3" "$out/share/online.mp3"
--    substituteInPlace $out/bin/pell --replace "/usr/share/pell/offline.mp3" "$out/share/offline.mp3"
+-    substituteInPlace $out/bin/$pname --replace "/usr/bin/env scsh" "${scsh}/bin/scsh"
+-    substituteInPlace $out/bin/$pname --replace "(rsync " "(${rsync}/bin/rsync "
+-    substituteInPlace $out/bin/$pname --replace "(unison " "(${unison}/bin/unison "
 -  '';
 -
 -  meta = {
--    homepage = "https://github.com/ebzzry/pell";
--    description = "Simple host availability monitor";
+-    homepage = "https://github.com/ebzzry/usync";
+-    description = "Simple site-to-site synchronization tool";
 -    license = lib.licenses.mit;
 -    platforms = lib.platforms.unix;
--    mainProgram = "pell";
+-    mainProgram = "usync";
 -  };
 -
 -  dontBuild = true;
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f6c6d8202003..1629f037c09d 100644
+index 1629f037c09d..d03a80ed8074 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1271,6 +1271,7 @@ mapAliases {
-   pds = warnAlias "'pds' has been renamed to 'bluesky-pds'" bluesky-pds; # Added 2025-08-20
-   pdsadmin = warnAlias "'pdsadmin' has been renamed to 'bluesky-pdsadmin'" bluesky-pdsadmin; # Added 2025-08-20
-   peach = throw "'peach' has been renamed to/replaced by 'asouldocs'"; # Converted to throw 2025-10-27
-+  pell = throw "'pell' has been removed as it is unused and unmaintained upstream"; # Added 2025-12-18
-   pentablet-driver = throw "'pentablet-driver' has been renamed to/replaced by 'xp-pen-g430-driver'"; # Converted to throw 2025-10-27
-   perceptual-diff = throw "perceptual-diff was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
-   percona-server_innovation = throw "'percona-server_innovation' has been renamed to/replaced by 'percona-server'"; # Converted to throw 2025-10-27
+@@ -1657,6 +1657,7 @@ mapAliases {
+   unicap = throw "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
+   unifi-poller = throw "'unifi-poller' has been renamed to/replaced by 'unpoller'"; # Converted to throw 2025-10-27
+   unzoo = throw "'unzoo' has been removed since it is unmaintained upstream and doesn't compile with newer versions of GCC anymore"; # Removed 2025-05-24
++  usync = throw "'usync' has been removed as it is unused and unmaintained upstream"; # Added 2025-12-18
+   util-linuxCurses = throw "'util-linuxCurses' has been renamed to/replaced by 'util-linux'"; # Converted to throw 2025-10-27
+   utillinux = warnAlias "'utillinux' has been renamed to/replaced by 'util-linux'" util-linux; # Converted to warning 2025-10-28
+   vaapiIntel = throw "'vaapiIntel' has been renamed to/replaced by 'intel-vaapi-driver'"; # Converted to throw 2025-10-27
