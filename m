@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 4.5.0 -> 4.5.1
-Date: Thu, 18 Dec 2025 21:11:42 +0000
-Message-ID: <471895.r3595071825@nixpkgs.nixlore.dev>
-In-Reply-To: <471895@nixpkgs.nixlore.dev>
-References: <471895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.12.1 -> 0.12.3
+Date: Thu, 18 Dec 2025 21:12:26 +0000
+Message-ID: <471896.r3595073605@nixpkgs.nixlore.dev>
+In-Reply-To: <471896@nixpkgs.nixlore.dev>
+References: <471896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471895#pullrequestreview-3595071825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471896#pullrequestreview-3595073605
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
