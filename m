@@ -1,23 +1,15 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yara-x: add `versionCheckHook`, enable fat LTO
-Date: Fri, 19 Dec 2025 16:46:44 +0000
-Message-ID: <463750.rc2635693463@nixpkgs.nixlore.dev>
-In-Reply-To: <463750.rc2634631941@nixpkgs.nixlore.dev>
-References: <463750@nixpkgs.nixlore.dev> <463750.rc2634631941@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 16:52:31 +0000
+Message-ID: <463750.merged.1766163151@nixpkgs.nixlore.dev>
+In-Reply-To: <463750@nixpkgs.nixlore.dev>
+References: <463750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463750#discussion_r2635693463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463750
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-> @@ -23,6 +22,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    cargoHash = "sha256-CT+walpFIFTaO480ATHO1E38K9Tw14QqLRYzztWQmeA=";
->  
-> +  CARGO_PROFILE_RELEASE_LTO = "fat";
-> +  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
-
-Oh yeah OK the `setup-hook` does not handle it correctly due to the dash. Let's go with that for now then
+Merged into master as 1577496c68a40fef4b60511edd0315cf36ad086e.
