@@ -1,17 +1,17 @@
-From: "asininemonkey" <asininemonkey@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.15.1 -> 0.15.2
-Date: Fri, 19 Dec 2025 21:36:01 +0000
-Message-ID: <472476.r3600206855@nixpkgs.nixlore.dev>
-In-Reply-To: <472476@nixpkgs.nixlore.dev>
-References: <472476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thumper: init at 0.2.1
+Date: Fri, 19 Dec 2025 21:36:09 +0000
+Message-ID: <472319.r3600201966@nixpkgs.nixlore.dev>
+In-Reply-To: <472319@nixpkgs.nixlore.dev>
+References: <472319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472476#pullrequestreview-3600206855
-X-GitHub-Login: asininemonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472319#pullrequestreview-3600201966
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: asininemonkey <asininemonkey@users.noreply.github.com>
+very nice work! just a few suggestions. thanks for your contribution
