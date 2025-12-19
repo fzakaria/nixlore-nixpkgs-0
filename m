@@ -1,15 +1,27 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbit-manage: init at 4.6.5
-Date: Fri, 19 Dec 2025 14:28:33 +0000
-Message-ID: <466747.c3675279071@nixpkgs.nixlore.dev>
-In-Reply-To: <466747@nixpkgs.nixlore.dev>
-References: <466747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyk: 3.44.0 -> 3.45.0
+Date: Fri, 19 Dec 2025 18:00:03 +0000
+Message-ID: <466858.rc2635871175@nixpkgs.nixlore.dev>
+In-Reply-To: <466858.rc2633388247@nixpkgs.nixlore.dev>
+References: <466858@nixpkgs.nixlore.dev> <466858.rc2633388247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747#issuecomment-3675279071
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466858#discussion_r2635871175
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, with the qbittorrent service it might be possible. I wrote the, maybe over extensive, tests for the qbittorrent module. Take a look there: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/qbittorrent.nix. Should give enough inspiration for how to setup a qbit instance :).
+> diff --git a/pkgs/by-name/an/anyk/package.nix b/pkgs/by-name/an/anyk/package.nix
+> @@ -26,39 +25,33 @@ let
+> [...]
+> -    '')
+> -  ];
+> +  # Binary patch ÁNYK so it works with the JARs we fetch above (removing .internal. from some package names).
+> +  anykSoapPatch = runCommandLocal "anyk-patch" { } ''
+> +    mkdir $out
+> +    cd $out
+> +    ${unzip}/bin/unzip ${src}/application/abevjava.jar \
+> +      hu/piller/enykp/niszws/ClientStubBuilder.class
+
+I prefer the explicit path if that's ok. :)
