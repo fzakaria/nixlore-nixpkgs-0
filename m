@@ -1,36 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PSanetra" <PSanetra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osinfo-db: 20250606 -> 20251212
-Date: Fri, 19 Dec 2025 09:45:00 +0000
-Message-ID: <472330.patch.aeaf0986eae3@nixpkgs.nixlore.dev>
-In-Reply-To: <472330@nixpkgs.nixlore.dev>
-References: <472330@nixpkgs.nixlore.dev>
+Subject: zoom-us: bwrap error on ubuntu with home-manager
+Date: Fri, 19 Dec 2025 09:45:06 +0000
+Message-ID: <472331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472330/commits/aeaf0986eae306eee2e8769f105dd1d9733496b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472331
+X-GitHub-Login: PSanetra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osinfo-db/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/os/osinfo-db/package.nix b/pkgs/by-name/os/osinfo-db/package.nix
-index 3105e22f841d..8518b3b78304 100644
---- a/pkgs/by-name/os/osinfo-db/package.nix
-+++ b/pkgs/by-name/os/osinfo-db/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "osinfo-db";
--  version = "20250606";
-+  version = "20251212";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
--    hash = "sha256-mUCqR98pgHPFHc+KTcyFX0lKuGTCTNvaRr2JeVc1f+E=";
-+    hash = "sha256-BjeSUMkTBsmMuXJq9E6uWQnf3VRJ+QMx6QSuEiHY1ec=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Describe the bug
+
+I am trying to install zoom-us using home-manager on ubuntu, but after installation zoom can not be started and simply prints the follwing error:
+
+```
+bwrap: setting up uid map: Permission denied
+```
+
+I guess it has something to do with the apparmor configuration on ubuntu. See also this blog post: https://funos.org/solve-bwrap-permission-denied/
+
+I am not sure how to configure the apparmor profile as the path to the bwrap binary in the nix store would always change, right? Would it be possible instead to remove bwrap from the zoom package? I am not sure why bwrap is needed for zoom to run.
+
+### Steps to reproduce
+
+Install zoom using home-manager on ubuntu 24.04 and try to run it.
+
+### Expected behaviour
+
+Zoom should start without the observed bwrap error.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-90-generic, Ubuntu, 24.04.3 LTS (Noble Numbat), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/psanetra/.nix-defexpr/channels/nixpkgs`
+
+### Notify maintainers
+
+@philiptaron @ryan4yin @Yarny0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/472331
