@@ -1,39 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.zabbix-utils: remove disabled
-Date: Fri, 19 Dec 2025 23:06:32 +0000
-Message-ID: <472542.patch.8489766554e1@nixpkgs.nixlore.dev>
-In-Reply-To: <472542@nixpkgs.nixlore.dev>
-References: <472542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gridix: init at 3.0.0
+Date: Fri, 19 Dec 2025 23:09:38 +0000
+Message-ID: <472483.c3676964005@nixpkgs.nixlore.dev>
+In-Reply-To: <472483@nixpkgs.nixlore.dev>
+References: <472483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472542/commits/8489766554e1043c338206330e499554072bc719
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472483#issuecomment-3676964005
+X-GitHub-Login: MCB-SMART-BOY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zabbix-utils/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> 干得漂亮。现在，你需要将维护者的提交拆分成一个单独的提交，并重新排序，使其排在第一位，然后将你的软件包提交（所有当前提交合并在一起）排在第二位。
+> 
+> 我这里有一份指南： https://ethancedwards.com/blog/howto-git-rebase
+> 
+> 或者您可以使用 https://git-rebase.io/
 
-diff --git a/pkgs/development/python-modules/zabbix-utils/default.nix b/pkgs/development/python-modules/zabbix-utils/default.nix
-index ae5a76062317..a6cc3ecaea6d 100644
---- a/pkgs/development/python-modules/zabbix-utils/default.nix
-+++ b/pkgs/development/python-modules/zabbix-utils/default.nix
-@@ -4,7 +4,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -13,8 +12,6 @@ buildPythonPackage rec {
-   version = "2.0.4";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "zabbix";
-     repo = "python-zabbix-utils";
+just like this?
