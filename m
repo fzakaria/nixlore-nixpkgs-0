@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langfuse: 3.10.6 -> 3.11.0
-Date: Fri, 19 Dec 2025 08:53:41 +0000
-Message-ID: <472309.patch.a75b8487de04@nixpkgs.nixlore.dev>
-In-Reply-To: <472309@nixpkgs.nixlore.dev>
-References: <472309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymoo: 0.6.1.5 -> 0.6.1.6
+Date: Fri, 19 Dec 2025 08:53:56 +0000
+Message-ID: <472178.rc2634248764@nixpkgs.nixlore.dev>
+In-Reply-To: <472178.rc2632981384@nixpkgs.nixlore.dev>
+References: <472178@nixpkgs.nixlore.dev> <472178.rc2632981384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472309/commits/a75b8487de0435eb2f7f1364878295f254f5df2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472178#discussion_r2634248764
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/moocore/default.nix b/pkgs/development/python-modules/moocore/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    # Require downloading data from the internet
+> +    "test_read_datasets_data"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Core Mathematical Functions for Multi-Objective Optimization";
+> +    homepage = "https://github.com/multi-objective/moocore/tree/main/python";
+> +    license = lib.licenses.lgpl21Only;
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index 6bbc429a5351..13040be3fbb6 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "langfuse";
--  version = "3.10.6";
-+  version = "3.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langfuse";
-     repo = "langfuse-python";
-     tag = "v${version}";
--    hash = "sha256-1rBgHbYlqxeiA3R70KsDt8FKicJbi5CbFNvDJXr1HBs=";
-+    hash = "sha256-3hL29Gu1lonkWAOyTqH2q03joXwVQimbVF0R2nYZUIs=";
-   };
- 
-   build-system = [ poetry-core ];
+Indeed, fixed!
