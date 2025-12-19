@@ -1,58 +1,24 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcp: fix build
-Date: Fri, 19 Dec 2025 14:42:34 +0000
-Message-ID: <472407.patch.637008b3e415@nixpkgs.nixlore.dev>
-In-Reply-To: <472407@nixpkgs.nixlore.dev>
-References: <472407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netdata: 2.8.0 -> 2.8.4
+Date: Fri, 19 Dec 2025 14:46:37 +0000
+Message-ID: <472408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472407/commits/637008b3e415b004720fc5c16d7f7aabae81aaa7
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failure was caused by a trailing semicolon in a macro used as
-expressions, which would be rejected by future Rust compilers.
+Bot-based backport to `release-25.11`, triggered by a label in #463836.
 
-Closes #471144
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../fc/fcp/0002-trailing-semicolon-in-macro.patch   | 13 +++++++++++++
- pkgs/by-name/fc/fcp/package.nix                     |  4 ++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch
-
-diff --git a/pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch b/pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch
-new file mode 100644
-index 000000000000..829ad178ab70
---- /dev/null
-+++ b/pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/filesystem.rs b/src/filesystem.rs
-+index 28c2a01..cfc8fcb 100644
-+--- a/src/filesystem.rs
-++++ b/src/filesystem.rs
-+@@ -44,7 +44,7 @@ wrap2!(copy, fs, u64);
-+ 
-+ macro_rules! make_error_message {
-+     ($path:ident) => {
-+-        |err| Error::new(format!("{}: {}", $path.display(), err));
-++        |err| Error::new(format!("{}: {}", $path.display(), err))
-+     };
-+ }
-+ 
-diff --git a/pkgs/by-name/fc/fcp/package.nix b/pkgs/by-name/fc/fcp/package.nix
-index 5cfc14a9b027..2c1894fc3117 100644
---- a/pkgs/by-name/fc/fcp/package.nix
-+++ b/pkgs/by-name/fc/fcp/package.nix
-@@ -18,6 +18,10 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "0f242n8w88rikg1srimdifadhggrb2r1z0g65id60ahb4bjm8a0x";
-   };
- 
-+  patches = [
-+    ./0002-trailing-semicolon-in-macro.patch
-+  ];
-+
-   cargoPatches = [
-     (fetchpatch {
-       url = "https://github.com/Svetlitski/fcp/commit/1988f88be54a507b804b037cb3887fecf11bb571.patch";
+GitHub: https://github.com/NixOS/nixpkgs/pull/472408
+base-commit: 7a0f7bfacda008fcd0ae46ef106d7c7dfe53596e
