@@ -1,84 +1,70 @@
 From: "Ethan P." <eth-p+git@hidden.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kdePackages.kwin-better-blur-dx: init at 2.0.0
-Date: Fri, 19 Dec 2025 21:38:47 +0000
-Message-ID: <472520.patch.5470f3afce03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kdePackages.kwin-better-blur-dx-x11: init at 2.0.0
+Date: Fri, 19 Dec 2025 21:38:48 +0000
+Message-ID: <472520.patch.3beedc465382@nixpkgs.nixlore.dev>
 In-Reply-To: <472520@nixpkgs.nixlore.dev>
 References: <472520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472520/commits/5470f3afce034572214eb630c2893d50e2cbfa7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472520/commits/3beedc465382f2e0eb6d4a2bf31112e576561f80
 X-GitHub-Login: eth-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a variant of `kwin-better-blur-dx` that uses `kwin-x11`
+instead of `kwin` as a build input.
 ---
- pkgs/kde/default.nix                          |  1 +
- .../kwin-better-blur-dx/default.nix           | 46 +++++++++++++++++++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/kde/third-party/kwin-better-blur-dx/default.nix
+ pkgs/kde/default.nix                                 |  3 +++
+ pkgs/kde/third-party/kwin-better-blur-dx/default.nix | 12 +++++++++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index cbb0d5fff6cf..917af7018ef3 100644
+index 917af7018ef3..7ec079fd53cf 100644
 --- a/pkgs/kde/default.nix
 +++ b/pkgs/kde/default.nix
-@@ -95,6 +95,7 @@ let
-         karousel = self.callPackage ./third-party/karousel { };
+@@ -96,6 +96,9 @@ let
          koi = self.callPackage ./third-party/koi { };
          krohnkite = self.callPackage ./third-party/krohnkite { };
-+        kwin-better-blur-dx = self.callPackage ./third-party/kwin-better-blur-dx { };
+         kwin-better-blur-dx = self.callPackage ./third-party/kwin-better-blur-dx { };
++        kwin-better-blur-dx-x11 = self.callPackage ./third-party/kwin-better-blur-dx {
++          withKwinX11 = true;
++        };
          kzones = self.callPackage ./third-party/kzones { };
          wallpaper-engine-plugin = self.callPackage ./third-party/wallpaper-engine-plugin { };
        }
 diff --git a/pkgs/kde/third-party/kwin-better-blur-dx/default.nix b/pkgs/kde/third-party/kwin-better-blur-dx/default.nix
-new file mode 100644
-index 000000000000..bcfc2edd1498
---- /dev/null
+index bcfc2edd1498..bbd71a400562 100644
+--- a/pkgs/kde/third-party/kwin-better-blur-dx/default.nix
 +++ b/pkgs/kde/third-party/kwin-better-blur-dx/default.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  wrapQtAppsHook,
-+  cmake,
-+  extra-cmake-modules,
-+  kwin,
-+  qttools,
-+}:
+@@ -7,11 +7,14 @@
+   cmake,
+   extra-cmake-modules,
+   kwin,
++  kwin-x11,
+   qttools,
 +
-+stdenv.mkDerivation rec {
-+  pname = "kwin-better-blur-dx";
-+  version = "2.0.0";
++  withKwinX11 ? false,
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "kwin-better-blur-dx";
++  pname = "kwin-better-blur-dx" + lib.optionalString withKwinX11 "-x11";
+   version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+@@ -28,9 +31,12 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    kwin
+     qttools
+-  ];
++  ]
++  ++ lib.optional withKwinX11 kwin-x11
++  ++ lib.optional (!withKwinX11) kwin;
 +
-+  src = fetchFromGitHub {
-+    owner = "xarblu";
-+    repo = "kwin-effects-better-blur-dx";
-+    tag = "v${version}";
-+    hash = "sha256-e9Al48mFQF8Kefmw8WyhGNTKcXZs51hKJCRAjzhMvTs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kwin
-+    qttools
-+  ];
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  meta = {
-+    description = "Fork of the Plasma 6 blur effect with additional features and bug fixes";
-+    homepage = "https://github.com/xarblu/kwin-effects-better-blur-dx";
-+    license = with lib.licenses; [
-+      gpl2Plus # Some files: https://github.com/search?q=repo%3Axarblu%2Fkwin-effects-better-blur-dx%20SPDX-License-Identifier&type=code
-+      gpl3Only # Project: https://github.com/xarblu/kwin-effects-better-blur-dx/blob/main/LICENSE
-+    ];
-+    maintainers = with lib.maintainers; [ eth-p ];
-+  };
-+}
++  cmakeFlags = lib.optional withKwinX11 "-DBETTERBLUR_X11=on";
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
