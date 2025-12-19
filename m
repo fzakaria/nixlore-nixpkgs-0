@@ -1,33 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle-unwrapped: 8.14.4 -> 9.4.1
-Date: Fri, 19 Dec 2025 14:30:37 +0000
-Message-ID: <472402.patch.c943d9d0c97e@nixpkgs.nixlore.dev>
-In-Reply-To: <472402@nixpkgs.nixlore.dev>
-References: <472402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sub-store: init at 2.20.61; sub-store-frontend: init at 2.15.85
+Date: Fri, 19 Dec 2025 14:31:45 +0000
+Message-ID: <472396.c3675291541@nixpkgs.nixlore.dev>
+In-Reply-To: <472396@nixpkgs.nixlore.dev>
+References: <472396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472402/commits/c943d9d0c97e231c2af4d9df6ab6f5406b38962e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472396#issuecomment-3675291541
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 1d6b9f25ddac..2c199380cb71 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -369,8 +369,8 @@ rec {
-     defaultJava = jdk21;
-   };
-   gradle_8 = mkGradle {
--    version = "8.14.4";
--    hash = "sha256-8XcSmKcPbbWina9iN4xOGKF/wzybprFDYuDN9AYQOA0=";
-+    version = "9.4.1";
-+    hash = "sha256-KrKVjyoeURIMMmytbzhRU7sR7pOzwhbF/M6/37t+xss=";
-     defaultJava = jdk21;
-     # Only enable this on *one* version to avoid duplicate PRs.
-     enableUpdateScript = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472396`
+Commit: [`18695b9c1b9b93cc4005eeb6bb0b8be61795b80d`](https://github.com/NixOS/nixpkgs/commit/18695b9c1b9b93cc4005eeb6bb0b8be61795b80d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18695b9c1b9b93cc4005eeb6bb0b8be61795b80d..pull/472396/head))
+Merge: [`adff58a086602bcdecdde7dbd1c9edcda0df83ac`](https://github.com/NixOS/nixpkgs/commit/adff58a086602bcdecdde7dbd1c9edcda0df83ac)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20372570451
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sub-store
+- sub-store-frontend
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sub-store
+- sub-store-frontend
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- sub-store
+- sub-store-frontend
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- sub-store
+- sub-store-frontend
