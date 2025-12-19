@@ -1,27 +1,23 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
-Date: Fri, 19 Dec 2025 14:59:48 +0000
-Message-ID: <472380.rc2635366507@nixpkgs.nixlore.dev>
-In-Reply-To: <472380.patch.688c34105ce3@nixpkgs.nixlore.dev>
-References: <472380@nixpkgs.nixlore.dev> <472380.patch.688c34105ce3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Fri, 19 Dec 2025 15:00:16 +0000
+Message-ID: <472119.rc2635368156@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.rc2632551235@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.rc2632551235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#discussion_r2635366507
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2635368156
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  preBuild = ''
-> +    export OPENSSL_DIR=${lib.getDev openssl}
-> +    export OPENSSL_LIB_DIR=${lib.getLib openssl}/lib
-> +
-> +    export PROTOC=${protobuf}/bin/protoc
-> +    export PROTOC_INCLUDE="${protobuf}/include";
-> +
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3994,7 +3999,7 @@ assertNoAdditions {
+>  
+>    vim-illuminate = super.vim-illuminate.overrideAttrs {
+>      # Optional treesitter integration
+> -    checkInputs = [ self.nvim-treesitter ];
+> +    checkInputs = [ self.nvim-treesitter-legacy ];
 
-These are not used (since 6.1.0 or so iirc, so you should be able to delete these two in both packages)
+Removed in https://github.com/NixOS/nixpkgs/pull/472194
