@@ -1,39 +1,37 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libredirect: add 'listxattr'
-Date: Fri, 19 Dec 2025 11:06:21 +0000
-Message-ID: <472352.patch.bb92c283dee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] libredirect: add 'chmod'
+Date: Fri, 19 Dec 2025 11:06:22 +0000
+Message-ID: <472352.patch.21bd98adb3d2@nixpkgs.nixlore.dev>
 In-Reply-To: <472352@nixpkgs.nixlore.dev>
 References: <472352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/bb92c283dee35001050d7f52e303518173635b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/21bd98adb3d28aac25d7885d96332a4d8eec9623
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libredirect/libredirect.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/li/libredirect/libredirect.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/li/libredirect/libredirect.c b/pkgs/by-name/li/libredirect/libredirect.c
-index c3790026e240..fe5a916f5a69 100644
+index fe5a916f5a69..cc614f264823 100644
 --- a/pkgs/by-name/li/libredirect/libredirect.c
 +++ b/pkgs/by-name/li/libredirect/libredirect.c
-@@ -324,6 +324,16 @@ WRAPPER(DIR *, opendir)(const char * path)
+@@ -420,6 +420,14 @@ WRAPPER(int, chdir)(const char *path)
  }
- WRAPPER_DEF(opendir)
+ WRAPPER_DEF(chdir);
  
-+#if !defined(__APPLE__)
-+WRAPPER(ssize_t, listxattr)(const char * path, char * list, size_t size)
++WRAPPER(int, chmod)(const char * path, mode_t mode)
 +{
-+    int (*listxattr_real) (const char *, char *, size_t) = LOOKUP_REAL(listxattr);
++    int (*chmod_real) (const char *, mode_t) = LOOKUP_REAL(chmod);
 +    char buf[PATH_MAX];
-+    return listxattr_real(rewrite(path, buf), list, size);
++    return chmod_real(rewrite(path, buf), mode);
 +}
-+WRAPPER_DEF(listxattr);
-+#endif
++WRAPPER_DEF(chmod)
 +
- #if !defined(__APPLE__)
- WRAPPER(ssize_t, llistxattr)(const char * path, char * list, size_t size)
+ WRAPPER(int, mkdir)(const char *path, mode_t mode)
  {
+     int (*mkdir_real) (const char *path, mode_t mode) = LOOKUP_REAL(mkdir);
