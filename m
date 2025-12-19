@@ -1,47 +1,55 @@
-From: "skiinganchor" <skiinganchor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/nextcloud: add option to disable apps
-Date: Fri, 19 Dec 2025 19:31:32 +0000
-Message-ID: <472486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpir: fix build with GCC 15
+Date: Fri, 19 Dec 2025 19:31:41 +0000
+Message-ID: <472428.c3676285208@nixpkgs.nixlore.dev>
+In-Reply-To: <472428@nixpkgs.nixlore.dev>
+References: <472428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472486
-X-GitHub-Login: skiinganchor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472428#issuecomment-3676285208
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the proposed module
-
-Today there is no option to disable that came built-in such as AppAPI. Add an option that is a list of apps to disable them.
-
-Ideally is should be a list of app names to disable.
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this module does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+module+%28new%29%22) or in [NixOS Unstable](https://search.nixos.org/options?channel=unstable).
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+module+%28new%29%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 472428`
+Commit: `c0ccd9e7933b10001f81deb7eb9d975fa488b100`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/472486
+### `x86_64-linux`
+
+  :x: 15 packages failed to build:
+
+- gnss-sdr
+- gnuradio
+- gnuradio.man
+- gnuradioPackages.bladeRF
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- polymake
+- qradiolink
+- sage
+- sageWithDoc
+- singular
+- trunk-recorder
+
+  :white_check_mark: 11 packages built:
+
+- alkimia
+- gfan
+- gnuradioMinimal
+- gnuradioMinimal.man
+- gnuradioPackages.fosphor
+- gnuradioPackages.gr-difi
+- gnuradioPackages.lora_sdr
+- gnuradioPackages.lora_sdr.dev
+- inspectrum
+- kmymoney
+- mpir
