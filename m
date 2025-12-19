@@ -1,38 +1,36 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] subconverter: init at 0.9.0-unstable-2025-11-08
-Date: Fri, 19 Dec 2025 22:57:23 +0000
-Message-ID: <472539.rc2636517174@nixpkgs.nixlore.dev>
-In-Reply-To: <472539.patch.b171533ebde4@nixpkgs.nixlore.dev>
-References: <472539@nixpkgs.nixlore.dev> <472539.patch.b171533ebde4@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 22:57:24 +0000
+Message-ID: <472539.r3600388091@nixpkgs.nixlore.dev>
+In-Reply-To: <472539@nixpkgs.nixlore.dev>
+References: <472539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472539#discussion_r2636517174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472539#pullrequestreview-3600388091
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/subconverter/package.nix b/pkgs/by-name/su/subconverter/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  # Fix link error by aliasing the unhandled promise API to the legacy symbol.
-> +  #   undefined reference to `JS_SetHostUnhandledPromiseRejectionTracker'
-> +  cmakeFlags = [
-> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DJS_SetHostUnhandledPromiseRejectionTracker=JS_SetHostPromiseRejectionTracker")
-> +  ];
-> +
-> +  # to fix `realpath` buffer overflow detection crash
+## Pull request overview
 
-Disabling fortify hardening to work around a buffer overflow detection is a security concern. This suggests there may be an underlying buffer overflow issue in the code. Consider investigating the root cause of the realpath buffer overflow and either fixing it upstream or using a safer alternative. If this workaround is necessary, it should be documented with more detail about which specific code path triggers the issue and why it's a false positive.
-```suggestion
-  # Work around a crash caused by glibc FORTIFY_SOURCE detecting a buffer overflow
-  # in an upstream realpath(...) call used during startup to resolve configuration
-  # and asset paths. With fortify enabled, the binary aborts early instead of
-  # running; disabling fortify here restores upstream behavior at the cost of
-  # reduced hardening for this package.
-  #
-  # Long term, this should be fixed in upstream subconverter (e.g. by using a
-  # safer realpath wrapper or avoiding fixed-size buffers). Until then, we keep
-  # this localized hardening exception so the package remains usable.
-```
+This PR introduces three new packages to nixpkgs: `libcron` (a C++ scheduling library), `quickjspp` (a QuickJS C++ wrapper), and `subconverter` (a utility to convert between various subscription formats). These packages form a dependency chain, with `subconverter` depending on both `libcron` and `quickjspp`.
+
+Key changes:
+- Added three new package definitions following the `pkgs/by-name` structure
+- Configured appropriate update scripts for each package
+- Applied a workaround to disable fortify hardening for `subconverter` and a CMake flag workaround for a QuickJS API compatibility issue
+
+### Reviewed changes
+
+Copilot reviewed 3 out of 3 changed files in this pull request and generated 3 comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/li/libcron/package.nix | New package for libcron v1.3.3, a C++ scheduling library using cron formatting |
+| pkgs/by-name/qu/quickjspp/package.nix | New package for quickjspp, a C++ wrapper around QuickJS |
+| pkgs/by-name/su/subconverter/package.nix | Main package for subconverter subscription format converter with custom installation and configuration handling |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
