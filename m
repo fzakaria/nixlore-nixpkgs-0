@@ -1,34 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] cargo-sweep: prepare for structuredAttrs
-Date: Fri, 19 Dec 2025 15:54:40 +0000
-Message-ID: <472429.patch.a716df626478@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] cargo-valgrind: prepare for structuredAttrs
+Date: Fri, 19 Dec 2025 15:54:41 +0000
+Message-ID: <472429.patch.04ccd2813705@nixpkgs.nixlore.dev>
 In-Reply-To: <472429@nixpkgs.nixlore.dev>
 References: <472429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429/commits/a716df62647847c8f86b3607eec9294ab00ca8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429/commits/04ccd2813705cbd3ae18919d2dac5f8b12952139
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-sweep/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-valgrind/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-sweep/package.nix b/pkgs/by-name/ca/cargo-sweep/package.nix
-index 03ae04c8b331..2ef3124650aa 100644
---- a/pkgs/by-name/ca/cargo-sweep/package.nix
-+++ b/pkgs/by-name/ca/cargo-sweep/package.nix
-@@ -19,9 +19,9 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/ca/cargo-valgrind/package.nix b/pkgs/by-name/ca/cargo-valgrind/package.nix
+index 7d99d1afc462..a9d021379ac8 100644
+--- a/pkgs/by-name/ca/cargo-valgrind/package.nix
++++ b/pkgs/by-name/ca/cargo-valgrind/package.nix
+@@ -33,9 +33,9 @@ rustPlatform.buildRustPackage rec {
+   '';
  
    checkFlags = [
-     # Requires a rustup toolchain to be installed.
--    "--skip check_toolchain_listing_on_multiple_projects"
-+    "--skip=check_toolchain_listing_on_multiple_projects"
-     # Does not work with a `--target` build in the environment
--    "--skip empty_project_output"
-+    "--skip=empty_project_output"
+-    "--skip tests_are_runnable"
+-    "--skip default_cargo_project_reports_no_violations"
+-    "--skip empty_tests_not_leak_in_release_mode"
++    "--skip=tests_are_runnable"
++    "--skip=default_cargo_project_reports_no_violations"
++    "--skip=empty_tests_not_leak_in_release_mode"
    ];
  
    meta = {
