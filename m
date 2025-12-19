@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchPpdFilesHook: fix path (and use `getExe'`)
-Date: Fri, 19 Dec 2025 21:14:30 +0000
-Message-ID: <472356.c3676647285@nixpkgs.nixlore.dev>
-In-Reply-To: <472356@nixpkgs.nixlore.dev>
-References: <472356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: 0.8.9 -> 0.8.10
+Date: Fri, 19 Dec 2025 21:15:31 +0000
+Message-ID: <472323.merged.1766178931@nixpkgs.nixlore.dev>
+In-Reply-To: <472323@nixpkgs.nixlore.dev>
+References: <472323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472356#issuecomment-3676647285
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472323
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I searched /share/ppd is indeed correct, I am running nixpkgs-review on aarch64-linux after it succeeds I am merging it
+Merged into master as 6284a03883fb084cfe9d721ab50a40775d873140.
