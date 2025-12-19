@@ -1,58 +1,53 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] prisma_6: drop `prisma init` in test which now requires internet access
-Date: Fri, 19 Dec 2025 13:19:36 +0000
-Message-ID: <472380.patch.43c53fdeddbf@nixpkgs.nixlore.dev>
-In-Reply-To: <472380@nixpkgs.nixlore.dev>
-References: <472380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcppt: 4.2.1 -> 5.0.0
+Date: Fri, 19 Dec 2025 13:19:45 +0000
+Message-ID: <472381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380/commits/43c53fdeddbf00e5a98308edf4d74edf4437b991
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472381
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Later versions of Prisma 6 seem to require internet
-access on the first run of `prisma init` to fetch
-updates to the subcommand.
+## Things done
 
-This fails in the test environment, but since we
-are already sketching out the test schema structure
-manually, we can drop that in favour of just creating
-the prisma/ directory.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pr/prisma_6/test-cli.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prisma_6/test-cli.nix b/pkgs/by-name/pr/prisma_6/test-cli.nix
-index 72f0f22af251..3c6198294935 100644
---- a/pkgs/by-name/pr/prisma_6/test-cli.nix
-+++ b/pkgs/by-name/pr/prisma_6/test-cli.nix
-@@ -4,6 +4,7 @@
-   prisma_6,
-   prisma-engines_6,
-   sqlite-interactive,
-+  openssl,
- }:
- 
- let
-@@ -15,6 +16,7 @@ runCommand "prisma-cli-tests"
-     nativeBuildInputs = [
-       prisma_6
-       sqlite-interactive
-+      openssl
-     ];
-     meta.timeout = 60;
-   }
-@@ -30,8 +32,9 @@ runCommand "prisma-cli-tests"
-     # Ensure CLI runs
-     prisma --help > /dev/null
- 
--    # Init a new project
--    prisma init > /dev/null
-+    # Init a new project without prisma init, which needs
-+    # network access
-+    mkdir prisma
- 
-     # Create a simple data model
-     cat << EOF > prisma/schema.prisma
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472381
+base-commit: 0a89da2c4eeb13ebe6fd96c3ec7d70e2d42ca7c4
