@@ -1,27 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libxc: init at 7.0.0
-Date: Fri, 19 Dec 2025 13:54:07 +0000
-Message-ID: <471599.rc2635176324@nixpkgs.nixlore.dev>
-In-Reply-To: <471599.patch.ed9857820a18@nixpkgs.nixlore.dev>
-References: <471599@nixpkgs.nixlore.dev> <471599.patch.ed9857820a18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redlib: 0.36.0-unstable-2025-09-09 -> 0.36.0-unstable-2025-12-16
+Date: Fri, 19 Dec 2025 13:59:57 +0000
+Message-ID: <471574.c3675188885@nixpkgs.nixlore.dev>
+In-Reply-To: <471574@nixpkgs.nixlore.dev>
+References: <471574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471599#discussion_r2635176324
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471574#issuecomment-3675188885
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libxc/python.nix b/pkgs/by-name/li/libxc/python.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    cmake
-> +  ];
-> +
-> +  dependencies = [
-> +    numpy
-> +  ];
-> +
-> +  dontUseCmakeConfigure = true;
+> @Guanran928 I would be happy to replace you in `meta.maintainers` if you could provide me with some guidance on how to get started. I am not yet a nixpkgs maintainer.
 
-Do we need to fix cmake even? (see comment above?)
+It’s actually quite simple! You can add yourself to ./maintainers/maintainer-list.nix (and to meta.maintainers in this package), then open a PR. Once the PR is merged, you’ll be automatically invited to the NixOS GitHub organization.
