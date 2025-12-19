@@ -1,38 +1,50 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/39] rustus: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
-Date: Fri, 19 Dec 2025 22:21:20 +0000
-Message-ID: <472529.patch.ad30a0e87bbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/39] snarkos: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
+Date: Fri, 19 Dec 2025 22:21:21 +0000
+Message-ID: <472529.patch.b7d31e9b8c63@nixpkgs.nixlore.dev>
 In-Reply-To: <472529@nixpkgs.nixlore.dev>
 References: <472529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/ad30a0e87bbec1f0555ca682a93844be560601b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/b7d31e9b8c6300474709a9fda5cafeb685c964fa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rustus/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/sn/snarkos/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rustus/package.nix b/pkgs/by-name/ru/rustus/package.nix
-index 5d1ef6a5fbd6..ae922f1c300d 100644
---- a/pkgs/by-name/ru/rustus/package.nix
-+++ b/pkgs/by-name/ru/rustus/package.nix
-@@ -24,10 +24,12 @@ rustPlatform.buildRustPackage {
+diff --git a/pkgs/by-name/sn/snarkos/package.nix b/pkgs/by-name/sn/snarkos/package.nix
+index 89841d77db3b..f3b949f37ee6 100644
+--- a/pkgs/by-name/sn/snarkos/package.nix
++++ b/pkgs/by-name/sn/snarkos/package.nix
+@@ -27,16 +27,18 @@ rustPlatform.buildRustPackage rec {
+     rustPlatform.bindgenHook
+   ];
  
-   cargoHash = "sha256-df92+gp/DtdHwPxJF89zKHjmVWzfrjnD8wAlrPRyyxk=";
- 
--  env.OPENSSL_NO_VENDOR = 1;
+-  # Needed to get openssl-sys to use pkg-config.
+-  OPENSSL_NO_VENDOR = 1;
+-  OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
+-  OPENSSL_DIR = "${lib.getDev openssl}";
 +  env = {
++    # Needed to get openssl-sys to use pkg-config.
 +    OPENSSL_NO_VENDOR = 1;
++    OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
++    OPENSSL_DIR = "${lib.getDev openssl}";
  
--  # needed to dynamically link rdkafka
--  CARGO_FEATURE_DYNAMIC_LINKING = 1;
-+    # needed to dynamically link rdkafka
-+    CARGO_FEATURE_DYNAMIC_LINKING = 1;
+-  # TODO check why rust compilation fails by including the rocksdb from nixpkgs
+-  # Used by build.rs in the rocksdb-sys crate. If we don't set these, it would
+-  # try to build RocksDB from source.
+-  # ROCKSDB_INCLUDE_DIR="${rocksdb}/include";
+-  # ROCKSDB_LIB_DIR="${rocksdb}/lib";
++    # TODO check why rust compilation fails by including the rocksdb from nixpkgs
++    # Used by build.rs in the rocksdb-sys crate. If we don't set these, it would
++    # try to build RocksDB from source.
++    # ROCKSDB_INCLUDE_DIR="${rocksdb}/include";
++    # ROCKSDB_LIB_DIR="${rocksdb}/lib";
 +  };
  
-   nativeBuildInputs = [
-     pkg-config
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     curl
