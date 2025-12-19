@@ -1,53 +1,119 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "staticdev" <staticdev-support@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nextcloud: add an disableApps option
-Date: Fri, 19 Dec 2025 20:22:15 +0000
-Message-ID: <472499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nextcloud: add an disableApps option
+Date: Fri, 19 Dec 2025 20:22:16 +0000
+Message-ID: <472499.patch.c4365b91bef8@nixpkgs.nixlore.dev>
+In-Reply-To: <472499@nixpkgs.nixlore.dev>
+References: <472499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472499/commits/c4365b91bef848f8782cd04b3634ce2ac0ddf7a1
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/doc/manual/redirects.json                |  3 +++
+ nixos/modules/services/web-apps/nextcloud.md   | 15 +++++++++++++++
+ nixos/modules/services/web-apps/nextcloud.nix  | 18 ++++++++++++++++++
+ .../with-declarative-redis-and-secrets.nix     |  4 ++++
+ 4 files changed, 40 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472499
-base-commit: dd78924ffad8cbe9702b3b1d6c70faa9f1bf1d45
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 654debde8da7..38b337d2cbbb 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -701,6 +701,9 @@
+   "module-services-nextcloud-occ": [
+     "index.html#module-services-nextcloud-occ"
+   ],
++  "disabling-apps-nextcloud": [
++    "index.html#disabling-apps-nextcloud"
++  ],
+   "installing-apps-php-extensions-nextcloud": [
+     "index.html#installing-apps-php-extensions-nextcloud"
+   ],
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index e142630d8b98..f3e762e9146a 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -234,6 +234,21 @@ However, it's possible to use e.g. `httpd` by explicitly disabling
+ settings `listen.owner` &amp; `listen.group` in the
+ [`phpfpm` pool `nextcloud`](#opt-services.phpfpm.pools).
+ 
++## Disabling Apps {#disabling-apps-nextcloud}
++
++Nextcloud apps are disabled statefully through the web interface.
++Apps including built-in apps need the app-id to be disabled.
++
++With this optional you can send a list of app-ids and they will all be disabled:
++
++```nix
++{ config, pkgs, ... }:
++[
++  "app_api"
++  "contacts"
++]
++```
++
+ ## Installing Apps and PHP extensions {#installing-apps-php-extensions-nextcloud}
+ 
+ Nextcloud apps are installed statefully through the web interface.
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 6e50d5e517a1..cbf56444e7a3 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -412,6 +412,19 @@ in
+         }
+       '';
+     };
++    disableApps = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
++      default = [ ];
++      description = ''
++        Apps to disable. Should be a list of appid to packages generated by fetchNextcloudApp.
++        The appid must be identical to the "id" value in the apps appinfo/info.xml.
++      '';
++      example = lib.literalExpression ''
++        [
++          "app_api"
++        ]
++      '';
++    };
+     extraApps = lib.mkOption {
+       type = lib.types.attrsOf lib.types.package;
+       default = { };
+@@ -1456,6 +1469,11 @@ in
+                   $OCC_BIN app:enable ${lib.concatStringsSep " " (lib.attrNames cfg.extraApps)}
+                 ''}
+ 
++                ${lib.optionalString (cfg.disableApps != [ ]) ''
++                  # Try to disable apps
++                  $OCC_BIN app:disable ${lib.concatStringsSep " " cfg.disableApps}
++                ''}
++
+                 ${occSetTrustedDomainsCmd}
+               '';
+               serviceConfig.Type = "oneshot";
+diff --git a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+index 336cdbc3db84..5f929ed3f79c 100644
+--- a/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
++++ b/nixos/tests/nextcloud/with-declarative-redis-and-secrets.nix
+@@ -35,6 +35,7 @@ runTest (
+               logLevel = "debug";
+             };
+             extraAppsEnable = true;
++            disableApps = [ "app_api" ];
+             # This test also validates that we can use an "external" database
+             database.createLocally = false;
+             config = {
+@@ -93,6 +94,9 @@ runTest (
+     };
+ 
+     test-helpers.extraTests = ''
++      with subtest("disable-apps unit contains disable command"):
++          nextcloud.succeed('grep -F "app:disable app_api" /etc/systemd/system/nextcloud-setup.service')
++
+       with subtest("non-empty redis cache"):
+           # redis cache should not be empty
+           assert nextcloud.succeed('redis-cli --pass secret --json KEYS "*" | jq length').strip() != "0", """
