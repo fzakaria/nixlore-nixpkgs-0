@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb-connector-java: 3.5.6 -> 3.5.7
-Date: Fri, 19 Dec 2025 22:31:55 +0000
-Message-ID: <472531.patch.ba822f7ebc2a@nixpkgs.nixlore.dev>
-In-Reply-To: <472531@nixpkgs.nixlore.dev>
-References: <472531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-12 -> 0.2.0-nightly-2025-12-19
+Date: Fri, 19 Dec 2025 22:31:59 +0000
+Message-ID: <472242.merged.1766183519@nixpkgs.nixlore.dev>
+In-Reply-To: <472242@nixpkgs.nixlore.dev>
+References: <472242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472531/commits/ba822f7ebc2ae2af014c9259a21afd316a50e180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mariadb-corporation/mariadb-connector-j/compare/3.5.6...3.5.7
----
- pkgs/by-name/ma/mariadb-connector-java/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mariadb-connector-java/package.nix b/pkgs/by-name/ma/mariadb-connector-java/package.nix
-index bd47c48aacd7..c354e2578df9 100644
---- a/pkgs/by-name/ma/mariadb-connector-java/package.nix
-+++ b/pkgs/by-name/ma/mariadb-connector-java/package.nix
-@@ -7,16 +7,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "mariadb-connector-java";
--  version = "3.5.6";
-+  version = "3.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "mariadb-corporation";
-     repo = "mariadb-connector-j";
-     tag = version;
--    hash = "sha256-vBrXK8g+eAxD85iIEtJhTZ4sdohcdjhtzojS+JScLos=";
-+    hash = "sha256-ScdrBSJKbVyD/omPrxiZvuaa5uOo2d3SqX/ozalMWHk=";
-   };
- 
--  mvnHash = "sha256-q61OyBg84Zaf9prM6J3lUVsJXEnmoptcq2EuNs+faDc=";
-+  mvnHash = "sha256-pQYLMsxNVdby4WkO/dznIqqeu2dTtiBjrpJ/A3MuJ5Y=";
- 
-   doCheck = false; # Requires networking
- 
+Merged into master as 3eb6c51f25955007554cc159c85b41c487460852.
