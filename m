@@ -1,15 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_losslesscut-bin_3.64.0_=E2=86=92_3.68.0?=
-Date: Fri, 19 Dec 2025 22:49:28 +0000
-Message-ID: <471862.c3676925036@nixpkgs.nixlore.dev>
-In-Reply-To: <471862@nixpkgs.nixlore.dev>
-References: <471862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.11] pnpm: refactor fetchDeps and configHook to top-level attributes
+Date: Fri, 19 Dec 2025 23:24:43 +0000
+Message-ID: <472017.r3600440287@nixpkgs.nixlore.dev>
+In-Reply-To: <472017@nixpkgs.nixlore.dev>
+References: <472017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471862#issuecomment-3676925036
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472017#pullrequestreview-3600440287
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will update it.
+Approved.
+
+Diff looks good, I'm running nixpkgs-review currently.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
