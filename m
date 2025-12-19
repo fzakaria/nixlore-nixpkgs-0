@@ -1,17 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "pierreis" <pierreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.telescope-hierarchy-nvim: init at 2025-12-19
+Subject: [PATCH 0/1] bun: 1.3.4 -> 1.3.5
 Date: Fri, 19 Dec 2025 23:18:47 +0000
-Message-ID: <472541.r3600423357@nixpkgs.nixlore.dev>
-In-Reply-To: <472541@nixpkgs.nixlore.dev>
-References: <472541@nixpkgs.nixlore.dev>
+Message-ID: <472546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472541#pullrequestreview-3600423357
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472546
+X-GitHub-Login: pierreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://bun.sh/blog/bun-v1.3.5                                   
+                                                                      
+## Things done                                                   
+                                                                      
+- Built on platform:                                             
+  - [x] x86_64-linux                                             
+  - [ ] aarch64-linux                                            
+  - [ ] x86_64-darwin                                            
+  - [ ] aarch64-darwin                                           
+                                                                      
+*(Hashes verified for all platforms)*
 
-Please use the updater script from the master, it will not update the entire file
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472546
+base-commit: 7f085c1facb20de283285e31c122513529b21ddf
