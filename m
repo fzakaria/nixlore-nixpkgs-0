@@ -1,12 +1,12 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] libredirect: add 'chmod'
-Date: Fri, 19 Dec 2025 11:06:22 +0000
-Message-ID: <472352.patch.21bd98adb3d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] libredirect: add 'remove'
+Date: Fri, 19 Dec 2025 11:06:23 +0000
+Message-ID: <472352.patch.f9be01f4c036@nixpkgs.nixlore.dev>
 In-Reply-To: <472352@nixpkgs.nixlore.dev>
 References: <472352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/21bd98adb3d28aac25d7885d96332a4d8eec9623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/f9be01f4c03636c1765e46a144498339c66baf64
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/li/libredirect/libredirect.c b/pkgs/by-name/li/libredirect/libredirect.c
-index fe5a916f5a69..cc614f264823 100644
+index cc614f264823..89ca4844dd67 100644
 --- a/pkgs/by-name/li/libredirect/libredirect.c
 +++ b/pkgs/by-name/li/libredirect/libredirect.c
-@@ -420,6 +420,14 @@ WRAPPER(int, chdir)(const char *path)
+@@ -460,6 +460,14 @@ WRAPPER(int, unlinkat)(int dirfd, const char *path, int flags)
  }
- WRAPPER_DEF(chdir);
+ WRAPPER_DEF(unlinkat)
  
-+WRAPPER(int, chmod)(const char * path, mode_t mode)
++WRAPPER(int, remove)(const char *path)
 +{
-+    int (*chmod_real) (const char *, mode_t) = LOOKUP_REAL(chmod);
++    int (*remove_real) (const char *path) = LOOKUP_REAL(remove);
 +    char buf[PATH_MAX];
-+    return chmod_real(rewrite(path, buf), mode);
++    return remove_real(rewrite(path, buf));
 +}
-+WRAPPER_DEF(chmod)
++WRAPPER_DEF(remove)
 +
- WRAPPER(int, mkdir)(const char *path, mode_t mode)
+ WRAPPER(int, rmdir)(const char *path)
  {
-     int (*mkdir_real) (const char *path, mode_t mode) = LOOKUP_REAL(mkdir);
+     int (*rmdir_real) (const char *path) = LOOKUP_REAL(rmdir);
