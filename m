@@ -1,21 +1,17 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "loispostula" <loispostula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo-runner: 11.3.1 -> 12.2.0
-Date: Fri, 19 Dec 2025 08:51:30 +0000
-Message-ID: <468244.c3674151945@nixpkgs.nixlore.dev>
-In-Reply-To: <468244@nixpkgs.nixlore.dev>
-References: <468244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 1.12.0 -> 1.14.2
+Date: Fri, 19 Dec 2025 08:59:55 +0000
+Message-ID: <468259.r3597634539@nixpkgs.nixlore.dev>
+In-Reply-To: <468259@nixpkgs.nixlore.dev>
+References: <468259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468244#issuecomment-3674151945
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468259#pullrequestreview-3597634539
+X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have addressed @emilylange's comments:
+Approved.
 
-- Squashed the two version bump commits
-- Replaced `--prefix` with `--suffix` in the wrapper
-- Replaced `git` with `gitMinimal`
-
-Changes are force pushed.
+Reviewed-by: loispostula <loispostula@users.noreply.github.com>
