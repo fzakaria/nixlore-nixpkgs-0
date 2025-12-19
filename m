@@ -1,36 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipopt: add optional dependencies back
-Date: Fri, 19 Dec 2025 21:07:00 +0000
-Message-ID: <472511.rc2636307730@nixpkgs.nixlore.dev>
-In-Reply-To: <472511.patch.bec673f23351@nixpkgs.nixlore.dev>
-References: <472511@nixpkgs.nixlore.dev> <472511.patch.bec673f23351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smug: 0.3.12 -> 0.3.13
+Date: Fri, 19 Dec 2025 21:07:37 +0000
+Message-ID: <472334.r3600129367@nixpkgs.nixlore.dev>
+In-Reply-To: <472334@nixpkgs.nixlore.dev>
+References: <472334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472511#discussion_r2636307730
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472334#pullrequestreview-3600129367
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ip/ipopt/package.nix b/pkgs/by-name/ip/ipopt/package.nix
-> @@ -40,17 +42,18 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> +  configureFlags =
-> +    lib.optional enableAMPL "--with-asl-lflags=-lamplsolver"
-> +    ++ lib.optionals enableMUMPS [
-> +      "--with-mumps-cflags=-I${lib.getDev mumps}/include/mumps_seq"
-> +      "--with-mumps-lflags=-ldmumps"
-> +    ]
-> +    ++ lib.optional enableSPRAL "--with-spral-lflags=-lspral";
+Approved.
 
-```suggestion
-  configureFlags =
-    lib.optionals enableMUMPS [
-      "--with-mumps-cflags=-I${lib.getDev mumps}/include/mumps_seq"
-      "--with-mumps-lflags=-ldmumps"
-    ]
-    ++ lib.optional enableAMPL "--with-asl-lflags=-lamplsolver"
-    ++ lib.optional enableSPRAL "--with-spral-lflags=-lspral";
-```
-maybe looks better if we put mumps first?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
