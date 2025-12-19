@@ -1,53 +1,97 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sub-store: init at 2.20.61; sub-store-frontend: init at 2.15.85
-Date: Fri, 19 Dec 2025 14:12:23 +0000
-Message-ID: <472396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sub-store: init at 2.20.61
+Date: Fri, 19 Dec 2025 14:12:24 +0000
+Message-ID: <472396.patch.d30f406254bc@nixpkgs.nixlore.dev>
+In-Reply-To: <472396@nixpkgs.nixlore.dev>
+References: <472396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472396/commits/d30f406254bca447c4b9273c7d69bcc4ed5c6f10
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/su/sub-store/package.nix | 72 +++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/su/sub-store/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472396
-base-commit: 9a7ded1cac5996234901a184e3c5f70468181705
+diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
+new file mode 100644
+index 000000000000..cd1c85e268f4
+--- /dev/null
++++ b/pkgs/by-name/su/sub-store/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++
++  pnpm_10,
++  pnpm ? pnpm_10,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  makeBinaryWrapper,
++  nix-update-script,
++
++  nodejs,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "sub-store";
++  version = "2.20.61";
++
++  src = fetchFromGitHub {
++    owner = "sub-store-org";
++    repo = "Sub-Store";
++    tag = finalAttrs.version;
++    hash = "sha256-6NHPVCIlModWXzKOJnPwA41cHrNWy6yXUEwoKpbwpmw=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/backend";
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pnpm
++  ];
++
++  npmDeps = null;
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      sourceRoot
++      ;
++    inherit pnpm;
++    fetcherVersion = 3;
++    hash = "sha256-VsK6qvBeOF2smXRFmMk4gWxQgAD1GG/ExvZdIERdz9g=";
++  };
++
++  npmConfigHook = pnpmConfigHook;
++  npmBuildScript = "bundle:esbuild";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share
++    cp -r dist $out/share/sub-store
++    makeWrapper ${lib.getExe nodejs} $out/bin/sub-store \
++      --add-flags "$out/share/sub-store/sub-store.bundle.js"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Advanced Subscription Manager for QX, Loon, Surge, Stash, Egern and Shadowrocket";
++    homepage = "https://github.com/sub-store-org/Sub-Store";
++    changelog = "https://github.com/sub-store-org/Sub-Store/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "sub-store";
++    platforms = nodejs.meta.platforms;
++  };
++})
