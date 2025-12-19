@@ -1,31 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] monolith: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
-Date: Fri, 19 Dec 2025 22:21:11 +0000
-Message-ID: <472529.patch.25bbcbd5f0dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] nearcore: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
+Date: Fri, 19 Dec 2025 22:21:12 +0000
+Message-ID: <472529.patch.8daf6d426f51@nixpkgs.nixlore.dev>
 In-Reply-To: <472529@nixpkgs.nixlore.dev>
 References: <472529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/25bbcbd5f0dd933e28b13208453e8cbc7c68cfe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/8daf6d426f516ea78ddc929deec21471ebc155cc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/monolith/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ne/nearcore/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monolith/package.nix b/pkgs/by-name/mo/monolith/package.nix
-index 908004029fbd..23a98083071d 100644
---- a/pkgs/by-name/mo/monolith/package.nix
-+++ b/pkgs/by-name/mo/monolith/package.nix
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/ne/nearcore/package.nix b/pkgs/by-name/ne/nearcore/package.nix
+index 5bb712ce75e4..0d1be4a5d9c3 100644
+--- a/pkgs/by-name/ne/nearcore/package.nix
++++ b/pkgs/by-name/ne/nearcore/package.nix
+@@ -29,11 +29,13 @@ rustPlatform.buildRustPackage rec {
+       --replace 'get_git_version()?' '"nix:${version}"'
+   '';
  
-   cargoHash = "sha256-rIwlNXe7me3Ehj1EIYiOYo12FQqovmZT0ui58gFRWWw=";
+-  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+-  CARGO_PROFILE_RELEASE_LTO = "fat";
+-  NEAR_RELEASE_BUILD = "release";
++  env = {
++    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
++    CARGO_PROFILE_RELEASE_LTO = "fat";
++    NEAR_RELEASE_BUILD = "release";
  
--  OPENSSL_NO_VENDOR = true;
-+  env.OPENSSL_NO_VENDOR = true;
+-  OPENSSL_NO_VENDOR = 1; # we want to link to OpenSSL provided by Nix
++    OPENSSL_NO_VENDOR = 1; # we want to link to OpenSSL provided by Nix
++  };
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+   # don't build SDK samples that require wasm-enabled rust
+   buildAndTestSubdir = "neard";
