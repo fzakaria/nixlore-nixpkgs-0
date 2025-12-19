@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.8.1 -> 5.8.2
-Date: Fri, 19 Dec 2025 06:21:44 +0000
-Message-ID: <472286.patch.c539824a2e56@nixpkgs.nixlore.dev>
-In-Reply-To: <472286@nixpkgs.nixlore.dev>
-References: <472286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 26.1.2-57293 -> 26.2.0-57363
+Date: Fri, 19 Dec 2025 06:23:45 +0000
+Message-ID: <472214.merged.1766125425@nixpkgs.nixlore.dev>
+In-Reply-To: <472214@nixpkgs.nixlore.dev>
+References: <472214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472286/commits/c539824a2e56612fced7d56c4cdb1c681cddfaff
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472214
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/tukaani-project/xz/releases/tag/v5.8.2
----
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index b89d3d79b4bf..ed8fc7a0bab6 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xz";
--  version = "5.8.1";
-+  version = "5.8.2";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
--    hash = "sha256-C1T3nfhZElBN4LFK7Hlx4/lkSRrxgS2DRHAFgHUTzZ4=";
-+    hash = "sha256-iQlm7D9dXMFRB3h54VfAWTUApSL0E6xQuibSKpoUUhQ=";
-   };
- 
-   strictDeps = true;
+Merged into master as 7d853e518814cca2a657b72eeba67ae20ebf7059.
