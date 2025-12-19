@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] railway: 4.12.0 -> 4.16.1
-Date: Fri, 19 Dec 2025 15:55:19 +0000
-Message-ID: <472430.patch.751750b710f4@nixpkgs.nixlore.dev>
-In-Reply-To: <472430@nixpkgs.nixlore.dev>
-References: <472430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
+Date: Fri, 19 Dec 2025 15:58:17 +0000
+Message-ID: <472380.rc2635537078@nixpkgs.nixlore.dev>
+In-Reply-To: <472380.rc2635429856@nixpkgs.nixlore.dev>
+References: <472380@nixpkgs.nixlore.dev> <472380.rc2635429856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472430/commits/751750b710f4f65c18b09a5c69eec203dac9ce5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#discussion_r2635537078
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/railway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/prisma-engines_6/package.nix b/pkgs/by-name/pr/prisma-engines_6/package.nix
+> @@ -12,14 +11,14 @@
+> [...]
+>      owner = "prisma";
+>      repo = "prisma-engines";
+>      rev = version;
+> -    hash = "sha256-icFgoKIrr3fGSVmSczlMJiT5KSb746kVldtrk+Q0wW8=";
+> +    hash = "sha256-z3GdnrLEMJIGPKXXbz2wrbiGpuNlgYxqg3iYINYTnPI=";
+>    };
+>  
+>    cargoHash = "sha256-PgCfBcmK9RCA5BMacJ5oYEpo2DnBKx2xPbdLb79yCCY=";
 
-diff --git a/pkgs/by-name/ra/railway/package.nix b/pkgs/by-name/ra/railway/package.nix
-index 7a05ec034c07..740cb40dde2a 100644
---- a/pkgs/by-name/ra/railway/package.nix
-+++ b/pkgs/by-name/ra/railway/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "railway";
--  version = "4.12.0";
-+  version = "4.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-ViafZYAQCEfNJZpJgWVHG55+Ylkl3xndqT+zuNUDF04=";
-+    hash = "sha256-ylmSsBGmYFLQExwFtI7gFwGmZeuIJy+QXQeCRdL669Y=";
-   };
- 
--  cargoHash = "sha256-CaB6sobEw+Z/R/zjGNonVhIiuX676P/4SA6nwoWWA7g=";
-+  cargoHash = "sha256-Fk+2QRNJr2zFIKHOuEjoZbnwloGPCXP0Ilc26iKNI64=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+This could be because of umami, I'm pinning 6.19.0 there
