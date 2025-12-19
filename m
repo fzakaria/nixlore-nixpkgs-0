@@ -1,15 +1,15 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "ChaseKnowlden" <ChaseKnowlden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mistral-vibe: init at 1.1.3
-Date: Fri, 19 Dec 2025 14:29:09 +0000
-Message-ID: <470305.c3675280916@nixpkgs.nixlore.dev>
-In-Reply-To: <470305@nixpkgs.nixlore.dev>
-References: <470305@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustup
+Date: Fri, 19 Dec 2025 16:31:29 +0000
+Message-ID: <470496.c3675715663@nixpkgs.nixlore.dev>
+In-Reply-To: <470496@nixpkgs.nixlore.dev>
+References: <470496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470305#issuecomment-3675280916
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470496#issuecomment-3675715663
+X-GitHub-Login: ChaseKnowlden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hoh done 👍
+Built successfully for me.
