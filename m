@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.91.1 -> 1.92.0
-Date: Fri, 19 Dec 2025 03:14:21 +0000
-Message-ID: <470993.c3673309422@nixpkgs.nixlore.dev>
-In-Reply-To: <470993@nixpkgs.nixlore.dev>
-References: <470993@nixpkgs.nixlore.dev>
+Subject: Re: libsoup-2.74.3: Can't get rid of it after upgrading to 25.11
+Date: Fri, 19 Dec 2025 06:56:19 +0000
+Message-ID: <471013.c3673830265@nixpkgs.nixlore.dev>
+In-Reply-To: <471013@nixpkgs.nixlore.dev>
+References: <471013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470993#issuecomment-3673309422
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471013#issuecomment-3673830265
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built fd on aarch64-linux, aarch64-darwin, x86_64-darwin.
+Hi @IncredibleLaser ,
+> :D `--show-trace` would have probably solved the issue with your initial commands as well.
+ Sure!
+
+> Anyhow, happy you were able to solve this
+
+THX for your help!
