@@ -1,29 +1,21 @@
-From: "danberdev" <danberdev@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hp-unified-linux-driver: init at 1.00.39.12_00.15
-Date: Fri, 19 Dec 2025 02:34:07 +0000
-Message-ID: <468537.rc2633360697@nixpkgs.nixlore.dev>
-In-Reply-To: <468537.rc2632735477@nixpkgs.nixlore.dev>
-References: <468537@nixpkgs.nixlore.dev> <468537.rc2632735477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo-runner: 11.3.1 -> 12.2.0
+Date: Fri, 19 Dec 2025 08:51:30 +0000
+Message-ID: <468244.c3674151945@nixpkgs.nixlore.dev>
+In-Reply-To: <468244@nixpkgs.nixlore.dev>
+References: <468244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468537#discussion_r2633360697
-X-GitHub-Login: danberdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468244#issuecomment-3674151945
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hp/hp-unified-linux-driver/package.nix b/pkgs/by-name/hp/hp-unified-linux-driver/package.nix
-> @@ -0,0 +1,151 @@
-> [...]
-> +let
-> +  version = "1.00.39.12_00.15";
-> +  hpUldPlatforms = {
-> +    x86_64-linux = "x86_64";
-> +    i686-linux = "i386";
-> +  };
-> +  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
-> +  installationPath = hpUldPlatforms.${stdenv.hostPlatform.system} or throwSystem;
+I have addressed @emilylange's comments:
 
-Thank you for your review! 
+- Squashed the two version bump commits
+- Replaced `--prefix` with `--suffix` in the wrapper
+- Replaced `git` with `gitMinimal`
 
-Added all the suggestions.
+Changes are force pushed.
