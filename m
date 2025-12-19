@@ -1,66 +1,61 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "zSuperx" <zSuperx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] libredirect: add test for 'connect'
-Date: Fri, 19 Dec 2025 11:06:28 +0000
-Message-ID: <472352.patch.03f7190cab88@nixpkgs.nixlore.dev>
-In-Reply-To: <472352@nixpkgs.nixlore.dev>
-References: <472352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Create bore nixos module
+Date: Fri, 19 Dec 2025 11:13:17 +0000
+Message-ID: <472353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/03f7190cab88f8fffbcf4fea3c1084484028736c
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472353
+X-GitHub-Login: zSuperx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libredirect/test.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+This PR creates a NixOS module for `bore`, a TCP tunneling program. More can be read about bore [here](https://github.com/ekzhang/bore). While Bore is already packaged within `nixpkgs` (available at `pkgs.bore-cli`), its functionality can be greatly improved if integrated as a full NixOS module.
 
-diff --git a/pkgs/by-name/li/libredirect/test.c b/pkgs/by-name/li/libredirect/test.c
-index 02233f0274e0..6d8d3494c2fe 100644
---- a/pkgs/by-name/li/libredirect/test.c
-+++ b/pkgs/by-name/li/libredirect/test.c
-@@ -34,6 +34,35 @@ void test_bind(void) {
-     close(fd);
- }
- 
-+void test_connect(void) {
-+    // server
-+    int server_fd = socket(AF_UNIX, SOCK_STREAM, 0);
-+    assert(server_fd != -1);
-+    struct sockaddr_un server_addr = {
-+        .sun_family = AF_UNIX,
-+        .sun_path = TESTSOCK,
-+    };
-+    unlink(TESTSOCK);
-+    int bind_ret = bind(server_fd, (struct sockaddr *)&server_addr, sizeof(server_addr));
-+    assert(bind_ret == 0);
-+    int listen_ret = listen(server_fd, 5);
-+    assert(listen_ret == 0);
-+
-+    // client
-+    int client_fd = socket(AF_UNIX, SOCK_STREAM, 0);
-+    assert(client_fd != -1);
-+    struct sockaddr_un client_addr = {
-+        .sun_family = AF_UNIX,
-+        .sun_path = TESTSOCK,
-+    };
-+    int connect_ret = connect(client_fd, (struct sockaddr *)&client_addr, sizeof(client_addr));
-+    assert(connect_ret == 0);
-+
-+    // clean up
-+    close(server_fd);
-+    close(client_fd);
-+}
-+
- void test_spawn(void) {
-     pid_t pid;
-     int ret;
-@@ -177,6 +206,7 @@ int main(int argc, char *argv[])
-     assert_mktemp_path(TESTDIR "/temp", "", buf);
- 
-     test_bind();
-+    test_connect();
-     test_spawn();
-     test_system();
-     test_stat_with_null_path();
+This PR creates said module, exposing options like `services.bore.servers` and `services.bore.local`. Each `.<name>` entry within these attribute sets corresponds to a separate systemd service running `bore [local|server] ...`.
+
+As for the checklist below, I have tried running `nixpkgs-review`, but it seems to kill my tmux terminal pane before showing any kind of useful output. I can debug & rerun it if needed for this PR. Additionally, I have not written official NixOS tests for this module yet (since I have yet to learn the necessary syntax for doing so), though I have tested the options thoroughly on my own servers. Writing the tests is something I plan on doing in the coming days (as I figure out how to do so, and also depending on the reception of this PR).
+
+EDIT: I have written NixOS tests and ensured they are passing.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472353
+base-commit: bd1ec1e43487f9bda8a4d8da71d70716aad36fca
