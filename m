@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] Firefox: 146.0 -> 146.0.1
-Date: Fri, 19 Dec 2025 03:25:27 +0000
-Message-ID: <472225.merged.1766114727@nixpkgs.nixlore.dev>
-In-Reply-To: <472225@nixpkgs.nixlore.dev>
-References: <472225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.369 -> 0.0.371
+Date: Fri, 19 Dec 2025 03:26:45 +0000
+Message-ID: <472258.r3596630602@nixpkgs.nixlore.dev>
+In-Reply-To: <472258@nixpkgs.nixlore.dev>
+References: <472258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472225
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472258#pullrequestreview-3596630602
+X-GitHub-Login: dbreyfogle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6e1976eaea2dcf4ff2d41701b615921ee3ec3cd2.
+@NixOS/nixpkgs-merge-bot merge
