@@ -1,17 +1,27 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Fri, 19 Dec 2025 09:42:28 +0000
-Message-ID: <463029.c3674319381@nixpkgs.nixlore.dev>
-In-Reply-To: <463029@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 09:47:00 +0000
+Message-ID: <463029.rc2634412097@nixpkgs.nixlore.dev>
+In-Reply-To: <463029.rc2631226640@nixpkgs.nixlore.dev>
+References: <463029@nixpkgs.nixlore.dev> <463029.rc2631226640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-3674319381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2634412097
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason why your test cases couldn't be integrated into the NixOS test?
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+> @@ -102,6 +103,75 @@ def cleanup_ssh() -> None:
+> [...]
+> +    )
+> +
+> +    if r.stdin and process_input:
+> +        r.stdin.write(process_input)
+> +        r.stdin.write("\n")
+> +        r.stdin.close()
+> +
+> +    return r
 
-I did PR #471632 . The tests I created specifically for the scenario where the connection is interrupted during switch were very helpful during development, but also quite convoluted and somewhat messy - I'm not sure they're high-quality enough to be part of the main suite.
+I've factored out the preparation of the args/env/input, that removes most duplication and leaves mainly 'meaningful' differences between the regular and background case.
