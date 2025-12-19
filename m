@@ -1,57 +1,44 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compilers/ghc/common-hadrian: expand flags for structuredAttrs
-Date: Fri, 19 Dec 2025 21:33:28 +0000
-Message-ID: <472517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler: expand hadrianFlags / configureFlags for structuredAttrs
+Date: Fri, 19 Dec 2025 21:33:29 +0000
+Message-ID: <472517.patch.2f79de946a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <472517@nixpkgs.nixlore.dev>
+References: <472517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472517/commits/2f79de946a5bd9fd7caa250d8934877017e4ca37
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise we lose all flags apart from the first.
-
-This results in a `__structuredAttrs = true;` build trying to find xelatex while it is not available.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/compilers/ghc/common-hadrian.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472517
-base-commit: 46348ac75e41cf5f05cae792bd896bab139fb45e
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index e32880fb02b7..5cfdf674d20b 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -753,10 +753,10 @@ stdenv.mkDerivation (
+       runHook preBuild
+ 
+       # hadrianFlagsArray is created in preConfigure
+-      echo "hadrianFlags: $hadrianFlags ''${hadrianFlagsArray[@]}"
++      echo "hadrianFlags: ''${hadrianFlags[@]} ''${hadrianFlagsArray[@]}"
+ 
+       # We need to go via the bindist for installing
+-      hadrian $hadrianFlags "''${hadrianFlagsArray[@]}" binary-dist-dir
++      hadrian ''${hadrianFlags[@]} "''${hadrianFlagsArray[@]}" binary-dist-dir
+ 
+       runHook postBuild
+     '';
+@@ -796,7 +796,7 @@ stdenv.mkDerivation (
+       export OtoolCmd=$OTOOL
+     ''
+     + ''
+-      $configureScript $configureFlags "''${configureFlagsArray[@]}"
++      $configureScript ''${configureFlags[@]} "''${configureFlagsArray[@]}"
+     '';
+ 
+     postInstall = ''
