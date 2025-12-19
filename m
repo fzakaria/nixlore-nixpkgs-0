@@ -1,49 +1,24 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.openafs: Patch for Linux kernel 6.18
-Date: Fri, 19 Dec 2025 02:21:02 +0000
-Message-ID: <472248.patch.47fa36b5ade3@nixpkgs.nixlore.dev>
-In-Reply-To: <472248@nixpkgs.nixlore.dev>
-References: <472248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxPackages.openafs: Patch for Linux kernel 6.18
+Date: Fri, 19 Dec 2025 02:21:16 +0000
+Message-ID: <472249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472248/commits/47fa36b5ade3a751f137e2ba585a33bdec60953a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472249
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit c64e25a8f46c8137f46612ed857c74947c0d0250)
----
- pkgs/servers/openafs/1.8/module.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #469698.
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 93987d4d2023..2cc96785e622 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -109,6 +109,24 @@ stdenv.mkDerivation {
-       decode = "base64 -d";
-       hash = "sha256-Y6xPjNM0J1DpJ62stnEaB+mJsa9kq89TGMxZkIk9334=";
-     })
-+    # Linux: mount_nodev removed, use new mount API
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16646/revisions/93db75395149e1f0dbdc3a0572f58449dd9da98d/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-5eYliZV3WPjbQ3WGvZuqzeu060MHRof2yozSWPn+Njg=";
-+    })
-+    # Linux: Rename LINUX_WRITEPAGES_USES_FOLIOS
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16650/revisions/1e5801afe3069a9ca586c745ae1e26feb8f1048f/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-qtqe64qhRwNBwfKkGhuEAKFDMFDirFxz9M0Wvtk+r1Q=";
-+    })
-+    # Linux: Don't use write_cache_pages for writepages
-+    (fetchpatch {
-+      url = "https://gerrit.openafs.org/changes/16648/revisions/652674cec6c6c7349709dc080b6a2db3253424e6/patch";
-+      decode = "base64 -d";
-+      hash = "sha256-5T4hOge3U5uk3NSFxocYEjgfXU1Se5FkQk2rCRZDlfU=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472249
+base-commit: e0948130cea2710cdd42145ba9493eaae8bc1bd6
