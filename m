@@ -1,56 +1,72 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.treesitter-modules-nvim: init at 0-unstable-2025-12-15
-Date: Fri, 19 Dec 2025 19:43:07 +0000
-Message-ID: <472491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.treesitter-modules-nvim: init at 0-unstable-2025-12-15
+Date: Fri, 19 Dec 2025 19:43:08 +0000
+Message-ID: <472491.patch.26d2953e2962@nixpkgs.nixlore.dev>
+In-Reply-To: <472491@nixpkgs.nixlore.dev>
+References: <472491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472491/commits/26d2953e2962ab8aeb291a058f17da4baed8844e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Depends on https://github.com/NixOS/nixpkgs/pull/470883 (uses main branch API)
-
-https://github.com/MeanderingProgrammer/treesitter-modules.nvim provides a master branch API feature set basically.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472491
-base-commit: 3ace3e7db2bd08ab02f75547a382dbffb55c25ee
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ee587083d0ec..d18e3d04106e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15807,6 +15807,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  treesitter-modules-nvim = buildVimPlugin {
++    pname = "treesitter-modules.nvim";
++    version = "0-unstable-2025-12-15";
++    src = fetchFromGitHub {
++      owner = "MeanderingProgrammer";
++      repo = "treesitter-modules.nvim";
++      rev = "dcb5030422732af54631083316887e512e4a79a3";
++      hash = "sha256-AkyzqsYlSuGKrBEPQahP02TGay+g5TRhYcxYIGR8+9Y=";
++    };
++    meta.homepage = "https://github.com/MeanderingProgrammer/treesitter-modules.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   treesj = buildVimPlugin {
+     pname = "treesj";
+     version = "0-unstable-2025-12-08";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 22f31c8adb4d..5522547730aa 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3580,6 +3580,10 @@ assertNoAdditions {
+     ];
+   };
+ 
++  treesitter-modules-nvim = super.treesitter-modules-nvim.overrideAttrs {
++    dependencies = [ self.nvim-treesitter ];
++  };
++
+   triptych-nvim = super.triptych-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 0f354e6b5181..474eaef8c93f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1213,6 +1213,7 @@ https://github.com/markonm/traces.vim/,,
+ https://github.com/LeonHeidelbach/trailblazer.nvim/,HEAD,
+ https://github.com/tjdevries/train.nvim/,,
+ https://github.com/xiyaowong/transparent.nvim/,HEAD,
++https://github.com/MeanderingProgrammer/treesitter-modules.nvim/,HEAD,
+ https://github.com/Wansmer/treesj/,main,
+ https://github.com/aaronik/treewalker.nvim/,HEAD,
+ https://github.com/tremor-rs/tremor-vim/,,
