@@ -1,17 +1,15 @@
 From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/limine: add uki support
-Date: Fri, 19 Dec 2025 21:24:55 +0000
-Message-ID: <471408.c3676674928@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 21:29:46 +0000
+Message-ID: <471408.c3676685682@nixpkgs.nixlore.dev>
 In-Reply-To: <471408@nixpkgs.nixlore.dev>
 References: <471408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471408#issuecomment-3676674928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471408#issuecomment-3676685682
 X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As UKIs can be multi profile a possible extension to this could be to put every generation and specialisation that shares a kernel and initrd into the same UKI.
-
-Of course this would remove the ability to directly boot into a generation of choice from the firmware.
+Also maybe changing the filename of the UKIs to something representing their profile, generation and specialisation in a human readable way, so it can be booted from the firmware menu.
