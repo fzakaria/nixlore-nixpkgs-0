@@ -1,15 +1,15 @@
-From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gallia: 2.0.0b3 -> 2.0.1
-Date: Fri, 19 Dec 2025 10:35:43 +0000
-Message-ID: <472347.c3674539818@nixpkgs.nixlore.dev>
-In-Reply-To: <472347@nixpkgs.nixlore.dev>
-References: <472347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 143.0.3650.80 -> 143.0.3650.96
+Date: Fri, 19 Dec 2025 10:38:15 +0000
+Message-ID: <472320.merged.1766140695@nixpkgs.nixlore.dev>
+In-Reply-To: <472320@nixpkgs.nixlore.dev>
+References: <472320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472347#issuecomment-3674539818
-X-GitHub-Login: rumpelsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472320
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`more-itertools` can be dropped as a dependency. This is only required for a windows only module and Python < 3.12.
+Merged into master as 92c9224abc3fe530a08f4675df5944623f475099.
