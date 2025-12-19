@@ -1,55 +1,56 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustPackage: use cargoHash from finalAttrs
-Date: Fri, 19 Dec 2025 06:37:20 +0000
-Message-ID: <472287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustPackage: use cargoHash from finalAttrs
+Date: Fri, 19 Dec 2025 06:37:21 +0000
+Message-ID: <472287.patch.5c9949667461@nixpkgs.nixlore.dev>
+In-Reply-To: <472287@nixpkgs.nixlore.dev>
+References: <472287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287/commits/5c994966746172d392b671b2f1da84b0c3090ae5
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #415397.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/rust/build-rust-package/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472287
-base-commit: 3eaedee5825614e0d57e2abe6ecb0c88761b1401
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index be511e775784..73692a928685 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -58,6 +58,7 @@ lib.extendMkDerivation {
+       meta ? { },
+       useFetchCargoVendor ? true,
+       cargoDeps ? null,
++      cargoHash ? null,
+       cargoLock ? null,
+       cargoVendorDir ? null,
+       checkType ? buildType,
+@@ -108,7 +109,7 @@ lib.extendMkDerivation {
+           cargoDeps
+         else if cargoLock != null then
+           importCargoLock cargoLock
+-        else if args.cargoHash or null == null then
++        else if finalAttrs.cargoHash == null then
+           throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set"
+         else
+           fetchCargoVendor (
+@@ -127,11 +128,14 @@ lib.extendMkDerivation {
+             // {
+               ${if cargoDepsName != null then "name" else null} = cargoDepsName;
+               patches = cargoPatches;
+-              hash = args.cargoHash;
++              hash = finalAttrs.cargoHash;
+             }
+             // depsExtraArgs
+           );
+-      inherit buildAndTestSubdir;
++      inherit
++        buildAndTestSubdir
++        cargoHash
++        ;
+ 
+       cargoBuildType = buildType;
+ 
