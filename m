@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1765512638-g55c240 -> 0.0.1766030962-g4f8aa0
-Date: Fri, 19 Dec 2025 09:07:21 +0000
-Message-ID: <471888.merged.1766135241@nixpkgs.nixlore.dev>
-In-Reply-To: <471888@nixpkgs.nixlore.dev>
-References: <471888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.11.0 -> 0.11.4
+Date: Fri, 19 Dec 2025 09:09:44 +0000
+Message-ID: <471959.c3674208719@nixpkgs.nixlore.dev>
+In-Reply-To: <471959@nixpkgs.nixlore.dev>
+References: <471959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471888
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471959#issuecomment-3674208719
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 334284dea7c23461acb5e0547e136464b781ed7a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471959`
+Commit: `c6e835c569d1ba15649b1a9302202872ed4123d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustical
