@@ -1,44 +1,28 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] input-remapper: use versionCheckHook
-Date: Fri, 19 Dec 2025 19:35:12 +0000
-Message-ID: <472487.patch.1f64bd1cd8a4@nixpkgs.nixlore.dev>
-In-Reply-To: <472487@nixpkgs.nixlore.dev>
-References: <472487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.16.1 -> 0.16.2
+Date: Fri, 19 Dec 2025 19:35:32 +0000
+Message-ID: <472449.c3676294849@nixpkgs.nixlore.dev>
+In-Reply-To: <472449@nixpkgs.nixlore.dev>
+References: <472449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472487/commits/1f64bd1cd8a4b8d379f6750eba1cdabb6bbbf081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472449#issuecomment-3676294849
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a140832e209decb59711712b0912d56ce96647e)
----
- pkgs/tools/inputmethods/input-remapper/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
-index 97f013c9aa8a..1c12fd3425ce 100644
---- a/pkgs/tools/inputmethods/input-remapper/default.nix
-+++ b/pkgs/tools/inputmethods/input-remapper/default.nix
-@@ -20,6 +20,7 @@
-   gtksourceview4,
-   bash,
-   udevCheckHook,
-+  versionCheckHook,
-   nixosTests,
-   # Change the default log level to debug for easier debugging of package issues
-   withDebugLogLevel ? false,
-@@ -83,9 +84,12 @@ in
-   # buildPythonApplication maps nativeCheckInputs to nativeInstallCheckInputs.
-   nativeCheckInputs = [
-     udevCheckHook
-+    versionCheckHook
-   ]
-   ++ lib.optionals withDoCheck [ psutil ];
- 
-+  versionCheckProgram = "${placeholder "out"}/bin/input-remapper-control";
-+
-   pythonImportsCheck = [
-     "evdev"
-     "inputremapper"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472449`
+Commit: `7ad6758dfc79c7911f0a8cb5cbd1a681bd3cee90`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastly
+- viceroy
