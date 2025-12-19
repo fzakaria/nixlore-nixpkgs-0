@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.50.1 -> 0.50.2
-Date: Fri, 19 Dec 2025 15:04:40 +0000
-Message-ID: <472379.c3675411104@nixpkgs.nixlore.dev>
-In-Reply-To: <472379@nixpkgs.nixlore.dev>
-References: <472379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Fri, 19 Dec 2025 15:04:41 +0000
+Message-ID: <472119.rc2635382365@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.rc2632432174@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.rc2632432174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472379#issuecomment-3675411104
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2635382365
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+
+Adjusted in https://github.com/NixOS/nixpkgs/pull/472194
