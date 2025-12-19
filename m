@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LucienDufour" <LucienDufour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] level-zero: 1.26.1 -> 1.26.2
-Date: Fri, 19 Dec 2025 07:32:41 +0000
-Message-ID: <471807.merged.1766129561@nixpkgs.nixlore.dev>
-In-Reply-To: <471807@nixpkgs.nixlore.dev>
-References: <471807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.html2pdf4doc: 0.0.21 -> 0.0.25
+Date: Fri, 19 Dec 2025 07:55:58 +0000
+Message-ID: <471689.c3673985108@nixpkgs.nixlore.dev>
+In-Reply-To: <471689@nixpkgs.nixlore.dev>
+References: <471689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471807
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471689#issuecomment-3673985108
+X-GitHub-Login: LucienDufour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a972face15ad5ad1196a9676a7847ff59275e2b.
+Now it should be ready :)
