@@ -1,27 +1,27 @@
-From: "MCB-SMART-BOY" <MCB-SMART-BOY@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gridix: init at 3.0.0
-Date: Fri, 19 Dec 2025 21:59:09 +0000
-Message-ID: <472483.rc2636415552@nixpkgs.nixlore.dev>
-In-Reply-To: <472483.rc2636350284@nixpkgs.nixlore.dev>
-References: <472483@nixpkgs.nixlore.dev> <472483.rc2636350284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipopt: add optional dependencies back
+Date: Fri, 19 Dec 2025 22:01:47 +0000
+Message-ID: <472511.rc2636420394@nixpkgs.nixlore.dev>
+In-Reply-To: <472511.patch.bec673f23351@nixpkgs.nixlore.dev>
+References: <472511@nixpkgs.nixlore.dev> <472511.patch.bec673f23351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472483#discussion_r2636415552
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472511#discussion_r2636420394
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gridix/package.nix b/pkgs/by-name/gr/gridix/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/ip/ipopt/package.nix b/pkgs/by-name/ip/ipopt/package.nix
+> @@ -40,17 +42,18 @@ stdenv.mkDerivation rec {
 > [...]
-> +      PostgreSQL, and MySQL. Features include SSH tunneling, SSL/TLS encryption,
-> +      AES-256-GCM encrypted password storage, 19 built-in themes, and Helix/Vim-style
-> +      keybindings for efficient navigation and editing.
-> +    '';
-> +    homepage = "https://github.com/MCB-SMART-BOY/Gridix";
-> +    changelog = "https://github.com/MCB-SMART-BOY/Gridix/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ ];
+> -    mumps
+> -    spral
+> -    libamplsolver
+> -  ];
+> +  ]
+> +  ++ lib.optional enableAMPL libamplsolver
+> +  ++ lib.optional enableMUMPS mumps
+> +  ++ lib.optional enableSPRAL spral;
 
-I will.
+mumps first then spral and then libamplsovler so as to trigger zero hydra rebuild.
