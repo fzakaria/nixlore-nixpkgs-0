@@ -1,55 +1,69 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-sync-readme: drop
-Date: Fri, 19 Dec 2025 02:16:52 +0000
-Message-ID: <472247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-sync-readme: drop
+Date: Fri, 19 Dec 2025 02:16:53 +0000
+Message-ID: <472247.patch.90c1310f04fd@nixpkgs.nixlore.dev>
+In-Reply-To: <472247@nixpkgs.nixlore.dev>
+References: <472247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472247/commits/90c1310f04fd7156f5fda2cfbcaf9baa31315fd5
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Repository is a 404, so I think we should drop
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/cargo-sync-readme/package.nix | 31 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/cargo-sync-readme/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472247
-base-commit: c6b2ed05d1d7fc95e6ada856da9fe95c9a39c61b
+diff --git a/pkgs/by-name/ca/cargo-sync-readme/package.nix b/pkgs/by-name/ca/cargo-sync-readme/package.nix
+deleted file mode 100644
+index 659e9844f56f..000000000000
+--- a/pkgs/by-name/ca/cargo-sync-readme/package.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cargo-sync-readme";
+-  version = "1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "phaazon";
+-    repo = "cargo-sync-readme";
+-    tag = version;
+-    sha256 = "sha256-n9oIWblTTuXFFQFN6mpQiCH5N7yg5fAp8v9vpB5/DAo=";
+-  };
+-
+-  cargoHash = "sha256-A1LZKENNOcgUz6eacUo9WCKIZWA7dJa0zuZrgzRr/Js=";
+-
+-  meta = {
+-    description = "Cargo plugin that generates a Markdown section in your README based on your Rust documentation";
+-    mainProgram = "cargo-sync-readme";
+-    homepage = "https://github.com/phaazon/cargo-sync-readme";
+-    changelog = "https://github.com/phaazon/cargo-sync-readme/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [
+-      b4dm4n
+-      matthiasbeyer
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6a29a1e02b88..c091833b3c3e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -385,6 +385,7 @@ mapAliases {
+   canonicalize-jars-hook = throw "'canonicalize-jars-hook' has been renamed to/replaced by 'stripJavaArchivesHook'"; # Converted to throw 2025-10-27
+   cardboard = throw "cardboard has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+   cargo-espflash = throw "'cargo-espflash' has been renamed to/replaced by 'espflash'"; # Converted to throw 2025-10-27
++  cargo-sync-readme = throw "'cargo-sync-readme' has been removed because upstream 404s"; # Converted to throw 2025-12-18
+   cargonode = throw "'cargonode' has been removed due to lack of upstream maintenance"; # Added 2025-06-18
+   cask = throw "'cask' has been renamed to/replaced by 'emacs.pkgs.cask'"; # Converted to throw 2025-10-27
+   catalyst-browser = throw "'catalyst-browser' has been removed due to a lack of maintenance and not satisfying our security criteria for browsers."; # Added 2025-06-25
