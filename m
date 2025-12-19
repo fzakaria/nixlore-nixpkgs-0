@@ -1,45 +1,25 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certgraph: move to tag without 404
-Date: Fri, 19 Dec 2025 02:09:26 +0000
-Message-ID: <472244.patch.35bbb919588c@nixpkgs.nixlore.dev>
-In-Reply-To: <472244@nixpkgs.nixlore.dev>
-References: <472244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: fix error when sendmail is not configured and zed is enabled
+Date: Fri, 19 Dec 2025 02:14:36 +0000
+Message-ID: <472235.rc2633322960@nixpkgs.nixlore.dev>
+In-Reply-To: <472235.patch.91731180346c@nixpkgs.nixlore.dev>
+References: <472235@nixpkgs.nixlore.dev> <472235.patch.91731180346c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472244/commits/35bbb919588c1f0e3f1c1df06466e2e4d5834836
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472235#discussion_r2633322960
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/certgraph/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -819,7 +819,7 @@ in
+>        };
+>  
+>        services.zfs.zed.settings = {
+> -        ZED_EMAIL_PROG = lib.mkIf cfgZED.enableMail (
+> +        ZED_EMAIL_PROG = lib.mkIf (cfgZED.enableMail && config.services.mail.sendmailSetuidWrapper.enable) (
 
-diff --git a/pkgs/by-name/ce/certgraph/package.nix b/pkgs/by-name/ce/certgraph/package.nix
-index ddf6ebe2b302..d14f5094c930 100644
---- a/pkgs/by-name/ce/certgraph/package.nix
-+++ b/pkgs/by-name/ce/certgraph/package.nix
-@@ -6,16 +6,18 @@
- 
- buildGoModule rec {
-   pname = "certgraph";
--  version = "20220513";
-+  version = "20220513.20220514.0";
- 
-   src = fetchFromGitHub {
-     owner = "lanrat";
-     repo = "certgraph";
--    rev = version;
--    sha256 = "sha256-7tvPiJHZE9X7I79DFNF1ZAQiaAkrtrXiD2fY7AkbWMk=";
-+    tag = "v${version}";
-+    sha256 = "sha256-OQkPWImUPgn8kQ1Ong1D+0y/rUjHitsE4UPwMcrKbvc=";
-   };
- 
--  vendorHash = "sha256-ErTn7pUCtz6ip2kL8FCe+3Rhs876xtqto+z5nZqQ6cI=";
-+  proxyVendor = true;
-+
-+  vendorHash = "sha256-l1tjBG9qXCtys6WIT7JysWQZjMje7lXmXmvyMrpNj9U=";
- 
-   meta = {
-     description = "Intelligence tool to crawl the graph of certificate alternate names";
+This should be an assertion instead, otherwise we silently ignore `enableMail = true`. Especially as the default value for `enableMail` is already `config.services.mail.sendmailSetuidWrapper.enable != null`. Possibly also that default should additionally check against `.enable` (either that or the `enable` is not necessary here…either way the default and assertion should match).
+
+I’m also curious what your config was.
