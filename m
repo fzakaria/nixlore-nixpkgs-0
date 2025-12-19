@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.makeOverridable: propagate .override
-Date: Wed, 10 Dec 2025 20:14:11 +0000
-Message-ID: <441853.closed.1765397651@nixpkgs.nixlore.dev>
-In-Reply-To: <441853@nixpkgs.nixlore.dev>
-References: <441853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siril: 1.2.6 -> 1.4.0
+Date: Fri, 19 Dec 2025 02:45:59 +0000
+Message-ID: <441906.merged.1766112359@nixpkgs.nixlore.dev>
+In-Reply-To: <441906@nixpkgs.nixlore.dev>
+References: <441906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441853
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441906
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 50fc636d0636420adcfedf22af6c5727a11fb761.
