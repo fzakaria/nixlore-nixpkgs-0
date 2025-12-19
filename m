@@ -1,53 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zug: fix build with GCC 15
-Date: Fri, 19 Dec 2025 17:25:17 +0000
-Message-ID: <472457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zug: fix build with GCC 15
+Date: Fri, 19 Dec 2025 17:25:18 +0000
+Message-ID: <472457.patch.44b203ef00c6@nixpkgs.nixlore.dev>
+In-Reply-To: <472457@nixpkgs.nixlore.dev>
+References: <472457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472457/commits/44b203ef00c6eda584686b3e7af2d5e31f5213c5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/zu/zug/gcc15.patch | 15 +++++++++++++++
+ pkgs/by-name/zu/zug/package.nix |  3 +++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/zu/zug/gcc15.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472457
-base-commit: acd4201a3f446eab0e5569da3ef83c5bea07576e
+diff --git a/pkgs/by-name/zu/zug/gcc15.patch b/pkgs/by-name/zu/zug/gcc15.patch
+new file mode 100644
+index 000000000000..b0e44a4b7b1d
+--- /dev/null
++++ b/pkgs/by-name/zu/zug/gcc15.patch
+@@ -0,0 +1,15 @@
++diff --git a/zug/sequence.hpp b/zug/sequence.hpp
++index d7ac093..bffb771 100644
++--- a/zug/sequence.hpp
+++++ b/zug/sequence.hpp
++@@ -76,8 +76,9 @@ struct sequence_data
++ 
++     sequence_data& operator=(sequence_data&& other)
++     {
++-        impl_ = std::move(other.impl);
+++        impl_ = std::move(other.impl_);
++         impl_.reductor.current(this);
+++        return *this;
++     }
++ 
++     sequence_data& operator=(const sequence_data& other)
+diff --git a/pkgs/by-name/zu/zug/package.nix b/pkgs/by-name/zu/zug/package.nix
+index 95c9d82f06aa..97eb691bbb90 100644
+--- a/pkgs/by-name/zu/zug/package.nix
++++ b/pkgs/by-name/zu/zug/package.nix
+@@ -24,6 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/arximboldi/zug/commit/c8c74ada30d931e40636c13763b892f20d3ce1ae.patch";
+       hash = "sha256-0x+ScRnziBeyHWYJowcVb2zahkcK2qKrMVVk2twhtHA=";
+     })
++
++    # https://github.com/arximboldi/zug/issues/45
++    ./gcc15.patch
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
