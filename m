@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 7.13.0 -> 7.14.1
-Date: Fri, 19 Dec 2025 20:53:15 +0000
-Message-ID: <472469.merged.1766177595@nixpkgs.nixlore.dev>
-In-Reply-To: <472469@nixpkgs.nixlore.dev>
-References: <472469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-docs: 0.20.0 -> 0.21.0
+Date: Fri, 19 Dec 2025 20:53:31 +0000
+Message-ID: <472227.r3600092372@nixpkgs.nixlore.dev>
+In-Reply-To: <472227@nixpkgs.nixlore.dev>
+References: <472227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472469
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472227#pullrequestreview-3600092372
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fffaacc4178b00279aeebc0ac03120759c64c30.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
