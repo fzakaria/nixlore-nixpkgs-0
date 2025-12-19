@@ -1,57 +1,58 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcp: fix build
-Date: Fri, 19 Dec 2025 14:42:33 +0000
-Message-ID: <472407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcp: fix build
+Date: Fri, 19 Dec 2025 14:42:34 +0000
+Message-ID: <472407.patch.637008b3e415@nixpkgs.nixlore.dev>
+In-Reply-To: <472407@nixpkgs.nixlore.dev>
+References: <472407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472407/commits/637008b3e415b004720fc5c16d7f7aabae81aaa7
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The build failure was caused by a trailing semicolon in a macro used as expressions, which would be rejected by future Rust compilers.
+The build failure was caused by a trailing semicolon in a macro used as
+expressions, which would be rejected by future Rust compilers.
 
 Closes #471144
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../fc/fcp/0002-trailing-semicolon-in-macro.patch   | 13 +++++++++++++
+ pkgs/by-name/fc/fcp/package.nix                     |  4 ++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472407
-base-commit: e12bd7899ba80f629728b75e8a645f69523be2f8
+diff --git a/pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch b/pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch
+new file mode 100644
+index 000000000000..829ad178ab70
+--- /dev/null
++++ b/pkgs/by-name/fc/fcp/0002-trailing-semicolon-in-macro.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/filesystem.rs b/src/filesystem.rs
++index 28c2a01..cfc8fcb 100644
++--- a/src/filesystem.rs
+++++ b/src/filesystem.rs
++@@ -44,7 +44,7 @@ wrap2!(copy, fs, u64);
++ 
++ macro_rules! make_error_message {
++     ($path:ident) => {
++-        |err| Error::new(format!("{}: {}", $path.display(), err));
+++        |err| Error::new(format!("{}: {}", $path.display(), err))
++     };
++ }
++ 
+diff --git a/pkgs/by-name/fc/fcp/package.nix b/pkgs/by-name/fc/fcp/package.nix
+index 5cfc14a9b027..2c1894fc3117 100644
+--- a/pkgs/by-name/fc/fcp/package.nix
++++ b/pkgs/by-name/fc/fcp/package.nix
+@@ -18,6 +18,10 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "0f242n8w88rikg1srimdifadhggrb2r1z0g65id60ahb4bjm8a0x";
+   };
+ 
++  patches = [
++    ./0002-trailing-semicolon-in-macro.patch
++  ];
++
+   cargoPatches = [
+     (fetchpatch {
+       url = "https://github.com/Svetlitski/fcp/commit/1988f88be54a507b804b037cb3887fecf11bb571.patch";
