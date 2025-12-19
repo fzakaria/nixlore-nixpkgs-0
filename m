@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfel: 1.3.4 -> 1.3.5
-Date: Fri, 19 Dec 2025 10:23:08 +0000
-Message-ID: <472343.patch.a753aefc3def@nixpkgs.nixlore.dev>
-In-Reply-To: <472343@nixpkgs.nixlore.dev>
-References: <472343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] discord-ptb: 0.0.169 -> 0.0.171
+Date: Fri, 19 Dec 2025 10:23:20 +0000
+Message-ID: <472344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472343/commits/a753aefc3def4b4340b3b0968759f8b61fc2377e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470314.
 
-diff --git a/pkgs/by-name/xf/xfel/package.nix b/pkgs/by-name/xf/xfel/package.nix
-index 17e7e0e17170..675d3229e7ff 100644
---- a/pkgs/by-name/xf/xfel/package.nix
-+++ b/pkgs/by-name/xf/xfel/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xfel";
--  version = "1.3.4";
-+  version = "1.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "xboot";
-     repo = "xfel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3eWVIPfUpa8ZJjce2F6eLdLttmoBI47VQ0IheSSgGmU=";
-+    hash = "sha256-a9g5dywILcacxnNPlZMgC0ZnG2Qkophsb53ePXIbq+4=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472344
+base-commit: 77aec6c71e9521cafade0e3998d04f1a9961aeab
