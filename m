@@ -1,35 +1,31 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamlcore: init at 0.0.4
-Date: Fri, 19 Dec 2025 08:41:32 +0000
-Message-ID: <471711.rc2634213403@nixpkgs.nixlore.dev>
-In-Reply-To: <471711.patch.7e5998202e2e@nixpkgs.nixlore.dev>
-References: <471711@nixpkgs.nixlore.dev> <471711.patch.7e5998202e2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-css: 0.23.2 -> 0.25.0
+Date: Fri, 19 Dec 2025 08:41:51 +0000
+Message-ID: <471767.c3674124215@nixpkgs.nixlore.dev>
+In-Reply-To: <471767@nixpkgs.nixlore.dev>
+References: <471767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471711#discussion_r2634213403
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471767#issuecomment-3674124215
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yamlcore/default.nix b/pkgs/development/python-modules/yamlcore/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  dependencies = [
-> +    pyyaml
-> +  ];
-> +
+## `nixpkgs-review` result
 
-Please [enable tests](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pytestcheckhook-using-pytestcheckhook)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 471767`
+Commit: `9543699d7f61e66a3a94fd204f854a7688824996`
 
-```suggestion
+---
+### `x86_64-linux`
 
-  nativeCheckInputs = [ pytestCheckHook ];
-  enabledTestPaths = [ "tests/*.py" ];
+  :white_check_mark: 5 packages built:
 
-```
+- python312Packages.tree-sitter-grammars.tree-sitter-css
+- python312Packages.tree-sitter-grammars.tree-sitter-css.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-css
+- python313Packages.tree-sitter-grammars.tree-sitter-css.dist
+- tree-sitter-grammars.tree-sitter-css
