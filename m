@@ -1,59 +1,34 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "bas" <github.plated100@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cambia: fix build error
-Date: Fri, 19 Dec 2025 08:48:49 +0000
-Message-ID: <472305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cambia: fix build error
+Date: Fri, 19 Dec 2025 08:48:50 +0000
+Message-ID: <472305.patch.c7905d8ffbc6@nixpkgs.nixlore.dev>
+In-Reply-To: <472305@nixpkgs.nixlore.dev>
+References: <472305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472305/commits/c7905d8ffbc68de3bb4c3621b93344ae4dff038e
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`tailwind.config.ts` was causing a build error, as can be seen in e.g. this build: https://hydra.nixos.org/build/314315038. A small change to one of the imports fixed it.
-
-I don't have much experience with the application. I did test it with one log after building and that worked fine.
-
-@ambroisie please take a look :)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ca/cambia/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472305
-base-commit: 02b40e42ce574a122f23a20bd774f01e794d4a4a
+diff --git a/pkgs/by-name/ca/cambia/package.nix b/pkgs/by-name/ca/cambia/package.nix
+index 6134050d9e90..3ce48cbbb013 100644
+--- a/pkgs/by-name/ca/cambia/package.nix
++++ b/pkgs/by-name/ca/cambia/package.nix
+@@ -32,6 +32,11 @@ let
+     inherit version;
+ 
+     src = "${src}/web";
++    postPatch = ''
++      substituteInPlace tailwind.config.ts \
++        --replace-fail "import { cambiaTheme } from './cambia-theme'" \
++        "import { cambiaTheme } from './cambia-theme.ts'"
++    '';
+     npmDepsHash = "sha256-U+2YfsC4u6rJdeMo2zxWiXGM3061MKCcFl0oZt0ug6o=";
+ 
+     installPhase = ''
