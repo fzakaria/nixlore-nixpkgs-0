@@ -1,44 +1,32 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler: expand hadrianFlags / configureFlags for structuredAttrs
-Date: Fri, 19 Dec 2025 21:33:29 +0000
-Message-ID: <472517.patch.2f79de946a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <472517@nixpkgs.nixlore.dev>
-References: <472517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thumper: init at 0.2.1
+Date: Fri, 19 Dec 2025 21:33:39 +0000
+Message-ID: <472319.rc2636362544@nixpkgs.nixlore.dev>
+In-Reply-To: <472319.patch.3b9033a12a08@nixpkgs.nixlore.dev>
+References: <472319@nixpkgs.nixlore.dev> <472319.patch.3b9033a12a08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472517/commits/2f79de946a5bd9fd7caa250d8934877017e4ca37
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472319#discussion_r2636362544
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/common-hadrian.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/th/thumper/package.nix b/pkgs/by-name/th/thumper/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  cargoHash = "sha256-m8B0+w0BddK8wQgaFfVUUPYdSDvqfs++A0a0WTIF5Qo=";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "A tool to sync files from a local folder into a folder in a BunnyCDN Storage Zone";
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index e32880fb02b7..5cfdf674d20b 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -753,10 +753,10 @@ stdenv.mkDerivation (
-       runHook preBuild
- 
-       # hadrianFlagsArray is created in preConfigure
--      echo "hadrianFlags: $hadrianFlags ''${hadrianFlagsArray[@]}"
-+      echo "hadrianFlags: ''${hadrianFlags[@]} ''${hadrianFlagsArray[@]}"
- 
-       # We need to go via the bindist for installing
--      hadrian $hadrianFlags "''${hadrianFlagsArray[@]}" binary-dist-dir
-+      hadrian ''${hadrianFlags[@]} "''${hadrianFlagsArray[@]}" binary-dist-dir
- 
-       runHook postBuild
-     '';
-@@ -796,7 +796,7 @@ stdenv.mkDerivation (
-       export OtoolCmd=$OTOOL
-     ''
-     + ''
--      $configureScript $configureFlags "''${configureFlagsArray[@]}"
-+      $configureScript ''${configureFlags[@]} "''${configureFlagsArray[@]}"
-     '';
- 
-     postInstall = ''
+```suggestion
+    description = "Tool to sync files from a local folder into a folder in a BunnyCDN Storage Zone";
+```
+https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#description-var-meta-description
+
+we generally avoid starting description with an article
