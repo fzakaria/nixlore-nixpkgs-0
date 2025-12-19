@@ -1,27 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Nindouja" <Nindouja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-runner: 11.3.1 -> 12.2.0
-Date: Fri, 19 Dec 2025 16:15:43 +0000
-Message-ID: <472367.c3675646291@nixpkgs.nixlore.dev>
-In-Reply-To: <472367@nixpkgs.nixlore.dev>
-References: <472367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] managarr: 0.6.1 -> 0.6.3
+Date: Fri, 19 Dec 2025 16:16:45 +0000
+Message-ID: <472255.c3675649753@nixpkgs.nixlore.dev>
+In-Reply-To: <472255@nixpkgs.nixlore.dev>
+References: <472255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472367#issuecomment-3675646291
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472255#issuecomment-3675649753
+X-GitHub-Login: Nindouja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 472367`
-Commit: `5339acbc74f8cd94cc3affd597c12ed2e64670ed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- forgejo-runner
+@NixOS/nixpkgs-merge-bot merge
