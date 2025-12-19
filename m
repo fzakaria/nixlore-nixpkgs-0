@@ -1,42 +1,27 @@
-From: "MCB-SMART-BOY" <2720838051@qq.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gridix: init at 3.0.0
-Date: Fri, 19 Dec 2025 19:25:04 +0000
-Message-ID: <472483.patch.3551e47e3b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <472483@nixpkgs.nixlore.dev>
-References: <472483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
+Date: Fri, 19 Dec 2025 19:25:28 +0000
+Message-ID: <472380.rc2636058539@nixpkgs.nixlore.dev>
+In-Reply-To: <472380.rc2636045283@nixpkgs.nixlore.dev>
+References: <472380@nixpkgs.nixlore.dev> <472380.rc2636045283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472483/commits/3551e47e3b3cec0ffb4fb48276bea3a545fa0b57
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#discussion_r2636058539
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gridix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    export GIT_HASH=0000000000000000000000000000000000000000
+> +  '';
+> +
+> +  cargoBuildFlags = [
+> +    "-p"
+> +    "schema-engine-cli"
+> +    "-p"
+> +    "prisma-fmt"
 
-diff --git a/pkgs/by-name/gr/gridix/package.nix b/pkgs/by-name/gr/gridix/package.nix
-index a49e46ce4411..805bf218d12c 100644
---- a/pkgs/by-name/gr/gridix/package.nix
-+++ b/pkgs/by-name/gr/gridix/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gridix";
--  version = "2.0.2";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "MCB-SMART-BOY";
-     repo = "Gridix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lW32q+zpcSSd+dJduTqzYqtdyz1HnaK/BjwhhruWY/E=";
-+    hash = "sha256-wi1XALHo8B8GZyaHDGht3cg9afxojfNbXYoDrr0Yh8k=";
-   };
- 
--  cargoHash = "sha256-7MPtDK8Ghp5C+11S2EpWSJFewQHfYF8ijILgI5GS1K0=";
-+  cargoHash = "sha256-x7yaHKalDX7UQk2P62F2jHMXeL3oBh/5QgCOb/tzZCw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Fixed in https://github.com/NixOS/nixpkgs/pull/472380/commits/688c34105ce3ae93675b898f725f8d52d1124bdf
