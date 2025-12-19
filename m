@@ -1,21 +1,19 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
-Date: Fri, 19 Dec 2025 11:31:20 +0000
-Message-ID: <471327.c3674715024@nixpkgs.nixlore.dev>
-In-Reply-To: <471327@nixpkgs.nixlore.dev>
-References: <471327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2025-11-27 -> 0-unstable-2025-12-16
+Date: Fri, 19 Dec 2025 11:55:31 +0000
+Message-ID: <471544.r3598328463@nixpkgs.nixlore.dev>
+In-Reply-To: <471544@nixpkgs.nixlore.dev>
+References: <471544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#issuecomment-3674715024
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471544#pullrequestreview-3598328463
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zspher cool, I didn't know this was happening since I've never used razor. It's true that the current roslyn-ls doesn't know anything about razorExtensions.
+Approved.
 
-It looks like we could add this support; maybe we could hide it under an override. We'll see. We should create an issue for that.
+@NixOS/nixpkgs-merge-bot merge
 
-I also see that some potentially working workarounds for Nix users have been posted, so while this should be added, it's not critical at the moment.
-
-https://github.com/NixOS/nixpkgs/issues/472357#issue-3747186340
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
