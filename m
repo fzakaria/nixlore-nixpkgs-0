@@ -1,72 +1,88 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "497a" <497a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.treesitter-modules-nvim: init at 0-unstable-2025-12-15
-Date: Fri, 19 Dec 2025 19:43:08 +0000
-Message-ID: <472491.patch.26d2953e2962@nixpkgs.nixlore.dev>
-In-Reply-To: <472491@nixpkgs.nixlore.dev>
-References: <472491@nixpkgs.nixlore.dev>
+Subject: openssl: Not using /etc/
+Date: Fri, 19 Dec 2025 19:45:48 +0000
+Message-ID: <472492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472491/commits/26d2953e2962ab8aeb291a058f17da4baed8844e
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472492
+X-GitHub-Login: 497a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 3 files changed, 18 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index ee587083d0ec..d18e3d04106e 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -15807,6 +15807,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  treesitter-modules-nvim = buildVimPlugin {
-+    pname = "treesitter-modules.nvim";
-+    version = "0-unstable-2025-12-15";
-+    src = fetchFromGitHub {
-+      owner = "MeanderingProgrammer";
-+      repo = "treesitter-modules.nvim";
-+      rev = "dcb5030422732af54631083316887e512e4a79a3";
-+      hash = "sha256-AkyzqsYlSuGKrBEPQahP02TGay+g5TRhYcxYIGR8+9Y=";
-+    };
-+    meta.homepage = "https://github.com/MeanderingProgrammer/treesitter-modules.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   treesj = buildVimPlugin {
-     pname = "treesj";
-     version = "0-unstable-2025-12-08";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 22f31c8adb4d..5522547730aa 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -3580,6 +3580,10 @@ assertNoAdditions {
-     ];
-   };
- 
-+  treesitter-modules-nvim = super.treesitter-modules-nvim.overrideAttrs {
-+    dependencies = [ self.nvim-treesitter ];
-+  };
-+
-   triptych-nvim = super.triptych-nvim.overrideAttrs {
-     dependencies = [ self.plenary-nvim ];
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 0f354e6b5181..474eaef8c93f 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1213,6 +1213,7 @@ https://github.com/markonm/traces.vim/,,
- https://github.com/LeonHeidelbach/trailblazer.nvim/,HEAD,
- https://github.com/tjdevries/train.nvim/,,
- https://github.com/xiyaowong/transparent.nvim/,HEAD,
-+https://github.com/MeanderingProgrammer/treesitter-modules.nvim/,HEAD,
- https://github.com/Wansmer/treesj/,main,
- https://github.com/aaronik/treewalker.nvim/,HEAD,
- https://github.com/tremor-rs/tremor-vim/,,
+- Unstable (26.05)
+
+### Describe the bug
+
+openssl does not use the config at `/etc/ssl/openssl.cnf` but instead uses a built in config. This is an issue as soon as one wants to change said config. Though it technically possible through the `conf` override, doing so triggers a mass rebuild that beyond anything that is reasonable or even feasible (for me it was 3000+ packages that take several tens of hours on 8 builders, plus several dependencies failing to build at all).
+
+### Steps to reproduce
+
+```sh
+~$ strace openssl list -providers 2>&1 | grep etc
+
+access("/etc/ld-nix.so.preload", R_OK)  = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/nix/store/61i74yjkj9p1qphfl7018ja4sdwkipx0-openssl-3.6.0/etc/ssl/openssl.cnf", O_RDONLY) = 3
+```
+
+### Expected behaviour
+
+Openssl should read `/etc/ssl/openssl.cnf`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.1, NixOS, 26.05 (Yarara), 26.05.20251217.af84f9d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/void/.config/nix/nix.conf:/nix/store/lpf46bniz5m04p9w21rcnqdnp170hsqy-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/void/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/void/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/void/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/w7x0993gjpy31k5v5xklnqmd8q0br8h0-lix-2.93.3/share`
+ - nixpkgs: `/nix/store/krhf9igjyi7h8c5mlddxd8fhwv1ljmzm-source`
+
+### Notify maintainers
+
+@thillux @ulrikstrid
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/472492
