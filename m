@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libepoxy: include egl in cflags for pkg-config based builds
-Date: Fri, 19 Dec 2025 19:17:23 +0000
-Message-ID: <472431.closed.1766171843@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 19:17:24 +0000
+Message-ID: <472431.reopened.1766171844@nixpkgs.nixlore.dev>
 In-Reply-To: <472431@nixpkgs.nixlore.dev>
 References: <472431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
