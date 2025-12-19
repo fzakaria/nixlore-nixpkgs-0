@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] readline: update mingw patches
-Date: Fri, 19 Dec 2025 00:48:18 +0000
-Message-ID: <472232.r3595925678@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 00:50:53 +0000
+Message-ID: <472232.c3672936278@nixpkgs.nixlore.dev>
 In-Reply-To: <472232@nixpkgs.nixlore.dev>
 References: <472232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472232#pullrequestreview-3595925678
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472232#issuecomment-3672936278
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Would be nice to finish up https://github.com/NixOS/nixpkgs/pull/280119 so that this doesn't continue biting us.
