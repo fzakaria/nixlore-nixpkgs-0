@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-nextest: 0.9.114 -> 0.9.115
-Date: Fri, 19 Dec 2025 07:53:02 +0000
-Message-ID: <472298.patch.b0620b457c11@nixpkgs.nixlore.dev>
-In-Reply-To: <472298@nixpkgs.nixlore.dev>
-References: <472298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sync-readme: drop
+Date: Fri, 19 Dec 2025 07:54:35 +0000
+Message-ID: <472247.c3673982066@nixpkgs.nixlore.dev>
+In-Reply-To: <472247@nixpkgs.nixlore.dev>
+References: <472247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472298/commits/b0620b457c115408ba8c9a48117bc55c2904b842
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472247#issuecomment-3673982066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-nextest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-nextest/package.nix b/pkgs/by-name/ca/cargo-nextest/package.nix
-index 06f03bf68fc8..b2f5b3e8e615 100644
---- a/pkgs/by-name/ca/cargo-nextest/package.nix
-+++ b/pkgs/by-name/ca/cargo-nextest/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-nextest";
--  version = "0.9.114";
-+  version = "0.9.115";
- 
-   src = fetchFromGitHub {
-     owner = "nextest-rs";
-     repo = "nextest";
-     rev = "cargo-nextest-${version}";
--    hash = "sha256-0l8+YKIdKhvwdEbvSgYcX1deq+aRZkxXUCw2zMSO4cU=";
-+    hash = "sha256-Xsej4/GalmC6LIhR3xy+9phPsK5z8tPP8ALFpug4QAA=";
-   };
- 
-   # FIXME: we don't support dtrace probe generation on macOS until we have a dtrace build: https://github.com/NixOS/nixpkgs/pull/392918
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-     ./no-dtrace-macos.patch
-   ];
- 
--  cargoHash = "sha256-3KiPuDck8THwrOPRpIKhaRZIFO4EoppMDfsm1H4SBoI=";
-+  cargoHash = "sha256-7pvHeyS9gBBq9TtsmiHxTd+wbIm96jPIYuHlNgUH4aM=";
- 
-   cargoBuildFlags = [
-     "-p"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
