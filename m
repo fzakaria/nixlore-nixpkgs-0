@@ -1,19 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchPpdFilesHook: fix path (and use `getExe'`)
-Date: Fri, 19 Dec 2025 20:58:30 +0000
-Message-ID: <472356.r3600104666@nixpkgs.nixlore.dev>
-In-Reply-To: <472356@nixpkgs.nixlore.dev>
-References: <472356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marksman: 2025-11-30 -> 2025-12-13
+Date: Fri, 19 Dec 2025 20:59:40 +0000
+Message-ID: <472299.merged.1766177980@nixpkgs.nixlore.dev>
+In-Reply-To: <472299@nixpkgs.nixlore.dev>
+References: <472299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472356#pullrequestreview-3600104666
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472299
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Merged into master as 49dd2bafa7b8033b18d118ee5ed108a9b52d397c.
