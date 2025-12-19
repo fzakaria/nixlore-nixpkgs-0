@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymoo: 0.6.1.5 -> 0.6.1.6
-Date: Fri, 19 Dec 2025 08:53:56 +0000
-Message-ID: <472178.rc2634248764@nixpkgs.nixlore.dev>
-In-Reply-To: <472178.rc2632981384@nixpkgs.nixlore.dev>
-References: <472178@nixpkgs.nixlore.dev> <472178.rc2632981384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.35 -> 0.3.36
+Date: Fri, 19 Dec 2025 08:54:57 +0000
+Message-ID: <472283.merged.1766134497@nixpkgs.nixlore.dev>
+In-Reply-To: <472283@nixpkgs.nixlore.dev>
+References: <472283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472178#discussion_r2634248764
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/moocore/default.nix b/pkgs/development/python-modules/moocore/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    # Require downloading data from the internet
-> +    "test_read_datasets_data"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Core Mathematical Functions for Multi-Objective Optimization";
-> +    homepage = "https://github.com/multi-objective/moocore/tree/main/python";
-> +    license = lib.licenses.lgpl21Only;
-
-Indeed, fixed!
+Merged into master as 6613cdcd7f13b7784dca3a08b732eb5f1f5c8b32.
