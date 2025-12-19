@@ -1,19 +1,26 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "labellson" <labellson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: remove python dependency
-Date: Fri, 19 Dec 2025 11:58:52 +0000
-Message-ID: <472079.r3598341097@nixpkgs.nixlore.dev>
-In-Reply-To: <472079@nixpkgs.nixlore.dev>
-References: <472079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkman: 2.0.1 -> 2.2.0
+Date: Fri, 19 Dec 2025 11:58:53 +0000
+Message-ID: <472351.c3674803846@nixpkgs.nixlore.dev>
+In-Reply-To: <472351@nixpkgs.nixlore.dev>
+References: <472351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472079#pullrequestreview-3598341097
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472351#issuecomment-3674803846
+X-GitHub-Login: labellson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: taranarmo <taranarmo@users.noreply.github.com>
+I trierd to run `nixpkgs-review` but it is failing. I am not sure what the issue is:
+```sh
+~/s/f/nixpkgs ❯ nix run nixpkgs#nixpkgs-review -- pr --print-result https://github.com/NixOS/nixpkgs/pull/472351
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/472351/head:refs/nixpkgs-review/1
+$ git worktree add /home/labellson/.cache/nixpkgs-review/pr-472351-2/nixpkgs 007e6ccf11c5526e62b534f7360336b9b3b86e20
+Preparing worktree (detached HEAD 007e6ccf11c5)
+Updating files: 100% (50285/50285), done.
+HEAD is now at 007e6ccf11c5 codex-acp: 0.6.0 -> 0.7.3 (#472223)
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/labellson/.cache/nixpkgs-review/pr-472351-2/nixpkgs nixpkgs-overlays=/tmp/tmpcvbw0zwx -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
+https://github.com/NixOS/nixpkgs/pull/472351 failed to build: Failed to list packages: nix-env failed with exit code -9
+$ git worktree remove -f /home/labellson/.cache/nixpkgs-review/pr-472351-2/nixpkgs
+```
