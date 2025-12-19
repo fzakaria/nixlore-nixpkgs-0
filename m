@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.107.0 -> 1.107.1
-Date: Fri, 19 Dec 2025 04:11:35 +0000
-Message-ID: <471985.merged.1766117495@nixpkgs.nixlore.dev>
-In-Reply-To: <471985@nixpkgs.nixlore.dev>
-References: <471985@nixpkgs.nixlore.dev>
+Subject: Re: copilot-cli: Incorrect installation
+Date: Fri, 19 Dec 2025 04:49:22 +0000
+Message-ID: <471997.c3673467784@nixpkgs.nixlore.dev>
+In-Reply-To: <471997@nixpkgs.nixlore.dev>
+References: <471997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471985
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471997#issuecomment-3673467784
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1f741379b9f44daf8bf140adcc74c487843832.
+That's weird. The only differences seems to be manually make vs prebuilt binaries from github.
