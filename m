@@ -1,53 +1,50 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "Philipp Middendorf" <philipp.middendorf@desy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcppt: 4.2.1 -> 5.0.0
-Date: Fri, 19 Dec 2025 13:19:45 +0000
-Message-ID: <472381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcppt: 4.2.1 -> 5.0.0
+Date: Fri, 19 Dec 2025 13:19:46 +0000
+Message-ID: <472381.patch.3799a6831300@nixpkgs.nixlore.dev>
+In-Reply-To: <472381@nixpkgs.nixlore.dev>
+References: <472381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472381/commits/3799a6831300fca80fd5e0609bab7bdacd655f54
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fc/fcppt/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472381
-base-commit: 0a89da2c4eeb13ebe6fd96c3ec7d70e2d42ca7c4
+diff --git a/pkgs/by-name/fc/fcppt/package.nix b/pkgs/by-name/fc/fcppt/package.nix
+index bc83eafb1f7a..75b8bebddc3d 100644
+--- a/pkgs/by-name/fc/fcppt/package.nix
++++ b/pkgs/by-name/fc/fcppt/package.nix
+@@ -4,23 +4,23 @@
+   fetchFromGitHub,
+   cmake,
+   boost,
+-  catch2,
++  catch2_3,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "fcppt";
+-  version = "4.2.1";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "freundlich";
+     repo = "fcppt";
+     rev = version;
+-    sha256 = "1pcmi2ck12nanw1rnwf8lmyx85iq20897k6daxx3hw5f23j1kxv6";
++    hash = "sha256-8dBG6LdSngsutBboqb3WVVg3ylayoUYDOJV6p/ZFkoE=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [
+     boost
+-    catch2
++    catch2_3
+   ];
+ 
+   cmakeFlags = [
