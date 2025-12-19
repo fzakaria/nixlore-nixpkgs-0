@@ -1,57 +1,99 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "randoneering" <justin@randoneering.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fresh-editor:init at 0.1.56
-Date: Fri, 19 Dec 2025 05:08:13 +0000
-Message-ID: <472278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fresh-editor:init at 0.1.56
+Date: Fri, 19 Dec 2025 05:08:14 +0000
+Message-ID: <472278.patch.412a90923fdf@nixpkgs.nixlore.dev>
+In-Reply-To: <472278@nixpkgs.nixlore.dev>
+References: <472278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472278/commits/412a90923fdf25cc887787049aff6b2753c72078
 X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fresh is a rust based terminal text editor that is open-source, built for speed, easy of use, and provides full mouse support.
-
-https://sinelaw.github.io/fresh/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fr/fresh-editor/package.nix | 74 ++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/fr/fresh-editor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472278
-base-commit: 4930931c997bcfea0429e76e315abf12819c5738
+diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+new file mode 100644
+index 000000000000..31b4406c5419
+--- /dev/null
++++ b/pkgs/by-name/fr/fresh-editor/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchurl,
++  pkg-config,
++  openssl,
++  gzip,
++  git,
++  makeBinaryWrapper,
++  writableTmpDirAsHomeHook,
++}:
++
++let
++  # Pre-fetch the V8 binary that rusty_v8 wants to download
++  rusty_v8_archive = fetchurl {
++    url = "https://github.com/denoland/rusty_v8/releases/download/v142.2.0/librusty_v8_release_x86_64-unknown-linux-gnu.a.gz";
++    hash = "sha256-xHmofo8wTNg88/TuC2pX2OHDRYtHncoSvSBnTV65o+0=";
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "fresh";
++  version = "0.1.56";
++
++  src = fetchFromGitHub {
++    owner = "sinelaw";
++    repo = "fresh";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-prgTX6nPWqVqvQkxkWrMLF5pB6vSJ+TKzM41coC5otk=";
++  };
++
++  cargoHash = "sha256-efGrh4ToPypQoPZ3sSj62UcJTFFirAfraZkKI1CH5Tw=";
++
++  nativeBuildInputs = [
++    pkg-config
++    gzip
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeCheckInputs = [
++    git
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  # Due to issues with incorrect import paths with the actual app, I have disabled the checks below. Need to report upstream.
++  checkFlags = [
++    "--skip=e2e::"
++  ];
++  cargoTestFlags = [
++    "--lib"
++    "--bins"
++  ];
++
++  # Provide the pre-downloaded V8 binary to the build
++  preBuild = ''
++    mkdir -p $HOME/.cargo/.rusty_v8
++    mkdir -p $out/share/fresh-editor/plugins/examples
++    cp ${rusty_v8_archive} $HOME/.cargo/.rusty_v8/https___github_com_denoland_rusty_v8_releases_download_v142_2_0_librusty_v8_release_x86_64_unknown_linux_gnu_a_gz
++  '';
++
++  meta = {
++    description = "Terminal-based text editor with LSP support and TypeScript plugins";
++    homepage = "https://github.com/sinelaw/fresh";
++    changelog = "https://github.com/sinelaw/fresh/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ randoneering ];
++    mainProgram = "fresh";
++    platforms = lib.platforms.linux;
++  };
++})
