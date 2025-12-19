@@ -1,43 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] surrealdb: 2.3.5 -> 2.3.7
-Date: Fri, 19 Dec 2025 07:48:21 +0000
-Message-ID: <472297.patch.366a68f20454@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] surrealdb: modernize
+Date: Fri, 19 Dec 2025 07:48:22 +0000
+Message-ID: <472297.patch.d3281515b8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <472297@nixpkgs.nixlore.dev>
 References: <472297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472297/commits/366a68f20454855f9640eac3a0745720449d1f57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472297/commits/d3281515b8b6d716ab9b472db5e948942f3f99de
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ecec2474efbd31d3dfdb2b6db94eab4b30e6ecd)
+(cherry picked from commit c02c28168d13a2cb0cd7138702dca76f4d715006)
 ---
- pkgs/by-name/su/surrealdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/su/surrealdb/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
-index 79c6d2c28081..977ec9c7d509 100644
+index 977ec9c7d509..04f0c3f1fb84 100644
 --- a/pkgs/by-name/su/surrealdb/package.nix
 +++ b/pkgs/by-name/su/surrealdb/package.nix
-@@ -11,16 +11,16 @@
+@@ -6,17 +6,16 @@
+   openssl,
+   rocksdb,
+   testers,
+-  surrealdb,
+   protobuf,
  }:
- rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
    pname = "surrealdb";
--  version = "2.3.5";
-+  version = "2.3.7";
+   version = "2.3.7";
  
    src = fetchFromGitHub {
      owner = "surrealdb";
      repo = "surrealdb";
-     tag = "v${version}";
--    hash = "sha256-7Rv57D966TQFHbZKmtnt1XWuNOwD+r175iUVJiVho/0=";
-+    hash = "sha256-gZICuvgMOdwa39i+5ETUDuFfBtSiZuuFOYW5pHPkoms=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-gZICuvgMOdwa39i+5ETUDuFfBtSiZuuFOYW5pHPkoms=";
    };
  
--  cargoHash = "sha256-JENp5g1as1RS9fdV5qepEAhE9/SJ8lbMiwyk3YDeu5k=";
-+  cargoHash = "sha256-KndVaz7o0kMtMvQf4NK0pNMaC518keWddmGkYtemeWg=";
+@@ -54,19 +53,19 @@ rustPlatform.buildRustPackage rec {
+   __darwinAllowLocalNetworking = true;
  
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+   passthru.tests.version = testers.testVersion {
+-    package = surrealdb;
++    package = finalAttrs.finalPackage;
+     command = "surreal version";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Scalable, distributed, collaborative, document-graph database, for the realtime web";
+     homepage = "https://surrealdb.com/";
+     mainProgram = "surreal";
+-    license = licenses.bsl11;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsl11;
++    maintainers = with lib.maintainers; [
+       sikmir
+       happysalada
+       siriobalmelli
+     ];
+   };
+-}
++})
