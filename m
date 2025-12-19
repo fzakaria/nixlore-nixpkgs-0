@@ -1,55 +1,83 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] censor: init at 0.3.0
-Date: Fri, 19 Dec 2025 09:51:45 +0000
-Message-ID: <472335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] censor: init at 0.3.0
+Date: Fri, 19 Dec 2025 09:51:46 +0000
+Message-ID: <472335.patch.87a93ea2d254@nixpkgs.nixlore.dev>
+In-Reply-To: <472335@nixpkgs.nixlore.dev>
+References: <472335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472335/commits/87a93ea2d254161c2f7b5079cb6dd6a51a8ea14b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding censor, PDF Document Redaction for the GNOME Desktop https://codeberg.org/censor/Censor
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ce/censor/package.nix | 58 ++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/ce/censor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472335
-base-commit: 68543e026a582f36eb137cbc0a347b9324ac2764
+diff --git a/pkgs/by-name/ce/censor/package.nix b/pkgs/by-name/ce/censor/package.nix
+new file mode 100644
+index 000000000000..6aa4cebf3ac0
+--- /dev/null
++++ b/pkgs/by-name/ce/censor/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  fetchFromGitea,
++  python3Packages,
++  wrapGAppsHook4,
++  gobject-introspection,
++  libadwaita,
++  meson,
++  ninja,
++  pkg-config,
++  desktop-file-utils,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "censor";
++  version = "0.3.0";
++  pyproject = false;
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "censor";
++    repo = "Censor";
++    tag = "v${version}";
++    hash = "sha256-16Cy9yNOLvdVZ234kTB8fa585eI4f7yVnbMoPcHtGHk=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    wrapGAppsHook4
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    libadwaita
++  ];
++
++  dependencies = with python3Packages; [
++    pygobject3
++    pymupdf
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    description = "PDF document redaction for the GNOME desktop";
++    homepage = "https://codeberg.org/censor/Censor";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ onny ];
++    mainProgram = "censor";
++  };
++}
