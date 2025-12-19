@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sthetz" <sthetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-modprobe: 590.44.01 -> 590.48.01
-Date: Fri, 19 Dec 2025 14:17:42 +0000
-Message-ID: <472398.patch.301ae8d7b04d@nixpkgs.nixlore.dev>
-In-Reply-To: <472398@nixpkgs.nixlore.dev>
-References: <472398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xone{,-dongle-firmware}: various fixes and updates
+Date: Fri, 19 Dec 2025 14:18:23 +0000
+Message-ID: <472163.c3675246420@nixpkgs.nixlore.dev>
+In-Reply-To: <472163@nixpkgs.nixlore.dev>
+References: <472163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472398/commits/301ae8d7b04d321a208ae747926d6b29eb5d83ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472163#issuecomment-3675246420
+X-GitHub-Login: sthetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvidia-modprobe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello! I had to rename prefix from `xow_dongle_*` to `xone_dongle_*` for it to work on my system, not sure why. `dmesg` was saying that it looked for `xone_` blobs, not `xow_`. 
 
-diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-index 7c0d54187797..5567889efc80 100644
---- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
-+++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nvidia-modprobe";
--  version = "590.44.01";
-+  version = "590.48.01";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "nvidia-modprobe";
-     rev = version;
--    hash = "sha256-KEg5sLiCDKNmKtzqYXIDaCU8lbunQumrqlxHQ8F07fw=";
-+    hash = "sha256-Vtp5FDDmzbwtDe11O0w/S8Mptpp8Li21/gBfJzfE0/g=";
-   };
- 
-   nativeBuildInputs = [ gnum4 ];
+Not sure if that's helpful info, but anyway, here's what worked for me: 
+
+```
+hardware.xone.enable = true;
+nixpkgs.overlays = [
+    (final: prev: {
+      xow_dongle-firmware = prev.xow_dongle-firmware.overrideAttrs (old: {
+        version = "0-unstable-2025-12-18";
+
+        srcs = [
+          (prev.fetchurl {
+            url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/03/2ea9591b-f751-442c-80ce-8f4692cdc67b_6b555a3a288153cf04aec6e03cba360afe2fce34.cab";
+            hash = "sha256-2Jpy6NwQt8TxbVyIf+f1TDTCIAWsHzYHBNXZRiJY7zI=";
+          })
+          (prev.fetchurl {
+            url = "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
+            hash = "sha256-ZXNqhP9ANmRbj47GAr7ZGrY1MBnJyzIz3sq5/uwPbwQ=";
+          })
+          (prev.fetchurl {
+            url = "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/06/1dbd7cb4-53bc-4857-a5b0-5955c8acaf71_9081931e7d664429a93ffda0db41b7545b7ac257.cab";
+            hash = "sha256-kN2R+2dGDTh0B/2BCcDn0PGPS2Wb4PYtuFihhJ6tLuA=";
+          })
+          (prev.fetchurl {
+            url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/08/aeff215c-3bc4-4d36-a3ea-e14bfa8fa9d2_e58550c4f74a27e51e5cb6868b10ff633fa77164.cab";
+            hash = "sha256-Wo+62VIeWMxpeoc0cgykl2cwmAItYdkaiL5DMALM2PI=";
+          })
+        ];
+
+        unpackPhase = ''
+          srcs=($srcs)
+          cabextract -F FW_ACC_00U.bin ''${srcs[0]}
+          mv FW_ACC_00U.bin xone_dongle_02e6.bin
+          cabextract -F FW_ACC_00U.bin ''${srcs[1]}
+          mv FW_ACC_00U.bin xone_dongle_02fe.bin
+          cabextract -F FW_ACC_CL.bin ''${srcs[2]}
+          mv FW_ACC_CL.bin xone_dongle_02f9.bin
+          cabextract -F FW_ACC_BR.bin ''${srcs[3]}
+          mv FW_ACC_BR.bin xone_dongle_091e.bin
+        '';
+
+        installPhase = ''
+          mkdir -p $out/lib/firmware/
+          cp xone_dongle_*.bin $out/lib/firmware/
+        '';
+      });
+    })
+  ];
+```
