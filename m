@@ -1,61 +1,60 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsCross.x86_64-freebsd.pkgsStatic.ghc: fix build
-Date: Fri, 19 Dec 2025 11:51:39 +0000
-Message-ID: <472361.patch.8797be3f9e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <472361@nixpkgs.nixlore.dev>
-References: <472361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 143.0.7499.146 -> 143.0.7499.169
+Date: Fri, 19 Dec 2025 11:55:54 +0000
+Message-ID: <472239.r3598330267@nixpkgs.nixlore.dev>
+In-Reply-To: <472239@nixpkgs.nixlore.dev>
+References: <472239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472361/commits/8797be3f9e9db0db2cb2d4f3f34d84cffdc6975d
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472239#pullrequestreview-3598330267
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/common-hadrian.nix      | 10 ++++++++++
- .../compilers/llvm/common/compiler-rt/default.nix      | 10 +++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index e32880fb02b7..cac579d7d67a 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -606,6 +606,16 @@ stdenv.mkDerivation (
-         "-j$NIX_BUILD_CORES"
-         ${lib.escapeShellArgs hadrianSettings}
-       )
-+    ''
-+    # Configure tests the C compiler by building and linking. This works mostly fine,
-+    # even in pkgsStatic, even though the makeStatic adapater doesn't actually take
-+    # effect for the target platform here. This only works, because stdenv provides
-+    # some core libraries as shared objects in pkgsStatic as well.
-+    # FreeBSD has disabled this entirely, and thus configure would fail this step.
-+    # Only provide -static for non-darwin, because on darwin we only build mostly-static
-+    # binaries anyway, which don't use -static.
-+    + lib.optionalString (targetPlatform.isStatic && !targetPlatform.isDarwin) ''
-+      export NIX_CFLAGS_LINK_FOR_TARGET+=" -static"
-     '';
- 
-     ${if targetPlatform.isGhcjs then "configureScript" else null} = "emconfigure ./configure";
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index a81e79aad26c..bcb1cec0fc61 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -94,9 +94,13 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ jq ];
--  buildInputs =
--    lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
--    ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
-+  buildInputs = lib.optional (
-+    stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV
-+  ) linuxHeaders;
-+
-+  # Not adding this to buildInputs to avoid propagation when isStatic. Propagation would break
-+  # the correct order of header lookup paths in NIX_CFLAGS_COMPILE for libcxx.
-+  depsHostHost = lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
- 
-   env = {
-     NIX_CFLAGS_COMPILE = toString (
+~~~shellSession
+$ nix-build -A stable nixos/tests/chromium.nix
+/nix/store/vf0cnszlmx7gafz290k69lh4nv02mfr3-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472239 --skip-package sitespeed-io`
+Commit: `531fd23b3166926c90a542d6df9cab131978c105`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
