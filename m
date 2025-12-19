@@ -1,10 +1,10 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: matrix-appservice-discord
-Date: Fri, 19 Dec 2025 02:14:37 +0000
-Message-ID: <472245@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: meshcentral
+Date: Fri, 19 Dec 2025 02:16:30 +0000
+Message-ID: <472246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472246
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Unstable (26.05)
 
 ### Introduction
 
-Building **matrix-appservice-discord** multiple times does not yield bit-by-bit identical
+Building **meshcentral** multiple times does not yield bit-by-bit identical
 results, complicating the detection of Continuous Integration (CI) breaches. For
 more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
 
@@ -33,11 +33,11 @@ to keep the build artifacts so we can compare them in case of differences.
 
 Execute the following command:
 ```
-nix-build '<nixpkgs>' -A matrix-appservice-discord && nix-build '<nixpkgs>' -A matrix-appservice-discord --check --keep-failed
+nix-build '<nixpkgs>' -A meshcentral && nix-build '<nixpkgs>' -A meshcentral --check --keep-failed
 ```
 Or using the new command line style:
 ```
-nix build nixpkgs#matrix-appservice-discord && nix build nixpkgs#matrix-appservice-discord --rebuild --keep-failed
+nix build nixpkgs#meshcentral && nix build nixpkgs#meshcentral --rebuild --keep-failed
 ```
 ### 2. Compare the build artifacts
 
@@ -55,95 +55,19 @@ nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> 
 
 To examine the build log, use:
 ```
-nix-store --read-log $(nix-instantiate '<nixpkgs>' -A PACKAGENAME)
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A meshcentral)
 ```
 Or with the new command line style:
 ```
-nix log $(nix path-info --derivation nixpkgs#PACKAGENAME)
+nix log $(nix path-info --derivation nixpkgs#meshcentral)
 ```
 ### Diffoscope log
-```console
-diffoscope /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0 /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check
---- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0
-+++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check
-│   --- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0/libexec
-├── +++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check/libexec
-│ │   --- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0/libexec/matrix-appservice-discord
-│ ├── +++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check/libexec/matrix-appservice-discord
-│ │ │   --- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0/libexec/matrix-appservice-discord/deps
-│ │ ├── +++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check/libexec/matrix-appservice-discord/deps
-│ │ │ │   --- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0/libexec/matrix-appservice-discord/deps/matrix-appservice-discord
-│ │ │ ├── +++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check/libexec/matrix-appservice-discord/deps/matrix-appservice-discord
-│ │ │ │ ├── file list
-│ │ │ │ │ @@ -12,15 +12,15 @@
-│ │ │ │ │  Dockerfile
-│ │ │ │ │  LICENSE
-│ │ │ │ │  README.md
-│ │ │ │ │  build
-│ │ │ │ │  changelog.d
-│ │ │ │ │  config
-│ │ │ │ │  docs
-│ │ │ │ │ -logfile.log.2025-12-01
-│ │ │ │ │ +logfile.log.2025-12-19
-│ │ │ │ │  matrix-appservice-discord
-│ │ │ │ │  node_modules
-│ │ │ │ │  package.json
-│ │ │ │ │  pyproject.toml
-│ │ │ │ │  screenshot.png
-│ │ │ │ │  scripts
-│ │ │ │ │  src
-│ │ │ │ │   --- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0/libexec/matrix-appservice-discord/deps/matrix-appservice-discord/.37ec5faa293b715c445fafaae07781261dc2f969-audit.json
-│ │ │ │ ├── +++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check/libexec/matrix-appservice-discord/deps/matrix-appservice-discord/.37ec5faa293b715c445fafaae07781261dc2f969-audit.json
-│ │ │ │ │ ├── Pretty-printed
-│ │ │ │ │ │┄ Similarity: 0.9375%
-│ │ │ │ │ │┄ Differences: {"'files'": "{0: {'date': 1766110047409, 'name': 'logfile.log.2025-12-19', 'hash': "
-│ │ │ │ │ │┄             "'aad0dd7430463339eb5a73ef24933517a6426d6350fa75cb9671cff9c38d3929'}}"}
-│ │ │ │ │ │ @@ -1,14 +1,14 @@
-│ │ │ │ │ │  {
-│ │ │ │ │ │      "auditLog": ".37ec5faa293b715c445fafaae07781261dc2f969-audit.json",
-│ │ │ │ │ │      "files": [
-│ │ │ │ │ │          {
-│ │ │ │ │ │ -            "date": 1764550922219,
-│ │ │ │ │ │ -            "hash": "5ff8dd58f5a51d1637316e5c8143a1782fde9a5b663d4ac397a435fc5ad366bb",
-│ │ │ │ │ │ -            "name": "logfile.log.2025-12-01"
-│ │ │ │ │ │ +            "date": 1766110047409,
-│ │ │ │ │ │ +            "hash": "aad0dd7430463339eb5a73ef24933517a6426d6350fa75cb9671cff9c38d3929",
-│ │ │ │ │ │ +            "name": "logfile.log.2025-12-19"
-│ │ │ │ │ │          }
-│ │ │ │ │ │      ],
-│ │ │ │ │ │      "hashType": "sha256",
-│ │ │ │ │ │      "keep": {
-│ │ │ │ │ │          "amount": 14,
-│ │ │ │ │ │          "days": true
-│ │ │ │ │ │      }
-│ │ │ │ │   --- /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0/libexec/matrix-appservice-discord/deps/matrix-appservice-discord/.d7c3ffb48f8d3b8fbc179b9fa04fc22561131634-audit.json
-│ │ │ │ ├── +++ /nix/store/6pmci27g5snja25wlg6rs93cj70jmxap-matrix-appservice-discord-4.0.0.check/libexec/matrix-appservice-discord/deps/matrix-appservice-discord/.d7c3ffb48f8d3b8fbc179b9fa04fc22561131634-audit.json
-│ │ │ │ │ ├── Pretty-printed
-│ │ │ │ │ │┄ Similarity: 0.9375%
-│ │ │ │ │ │┄ Differences: {"'files'": "{0: {'date': 1766110047403, 'name': 'logfile.log.2025-12-19', 'hash': "
-│ │ │ │ │ │┄             "'3a0b62cbda76f5b1c95ffc50a4e7b23086d6153001b60109cb7bbdc31b13b996'}}"}
-│ │ │ │ │ │ @@ -1,14 +1,14 @@
-│ │ │ │ │ │  {
-│ │ │ │ │ │      "auditLog": ".d7c3ffb48f8d3b8fbc179b9fa04fc22561131634-audit.json",
-│ │ │ │ │ │      "files": [
-│ │ │ │ │ │          {
-│ │ │ │ │ │ -            "date": 1764550922214,
-│ │ │ │ │ │ -            "hash": "aad39cf5c3b638f63b9d7833d14c4375e7a4faeb375bb7bf964e50a3bd9b6af9",
-│ │ │ │ │ │ -            "name": "logfile.log.2025-12-01"
-│ │ │ │ │ │ +            "date": 1766110047403,
-│ │ │ │ │ │ +            "hash": "3a0b62cbda76f5b1c95ffc50a4e7b23086d6153001b60109cb7bbdc31b13b996",
-│ │ │ │ │ │ +            "name": "logfile.log.2025-12-19"
-│ │ │ │ │ │          }
-│ │ │ │ │ │      ],
-│ │ │ │ │ │      "hashType": "sha256",
-│ │ │ │ │ │      "keep": {
-│ │ │ │ │ │          "amount": 14,
-│ │ │ │ │ │          "days": true
-│ │ │ │ │ │      }
-```
+
+Too long, see https://gist.github.com/mdaniels5757/88d3e64b817985d22a6952b8ce640eba. It shows the diff of a tarball contained in the package with timestamps in its directory listing.
+
 ### Notify maintainers
 
-@pacien
+@Ma27
 
 ---
 
@@ -162,4 +86,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/472245
+GitHub: https://github.com/NixOS/nixpkgs/issues/472246
