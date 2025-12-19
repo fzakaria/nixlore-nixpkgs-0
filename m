@@ -1,17 +1,67 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "lgehr" <lgehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/sunshine: sunshine cannot launch any app
-Date: Fri, 19 Dec 2025 22:42:55 +0000
-Message-ID: <463989.c3676913169@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 22:53:30 +0000
+Message-ID: <463989.c3676933981@nixpkgs.nixlore.dev>
 In-Reply-To: <463989@nixpkgs.nixlore.dev>
 References: <463989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463989#issuecomment-3676913169
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463989#issuecomment-3676933981
+X-GitHub-Login: lgehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can say [this formulation](https://github.com/devusb/nix-config/blob/d64295b022c7b67030093a6014f126fcce802c70/hosts/tomservo/default.nix#L91) has been working for me for desktop mode + using application variants to change resolution since I started using the module. I _think_ I tried big picture mode once and never got it to work, figured it was a NixOS eccentricity but never had the drive to figure out why. 
+``` 
+ services.sunshine = {
+    enable = true;
+    autoStart = false;
+    capSysAdmin = true;
+    openFirewall = true;
 
-As for the config not being in `ExecStart`, it should be there as long as you have one setting that isn't `port` in `cfg.settings` or the `applications.apps` list isn't empty. If you want to share your `service.sunshine` section can see if that looks right.
+		settings = {
+			sunshine_name = "sunny_eishalle";
+		};
+
+    applications = {
+      env = {
+        PATH = "$(PATH):$(HOME)/.local/bin";
+      };
+      apps = [
+        {
+          name = "Launch BigSteam";
+          detached = [
+            "${lib.getExe pkgs.steam} steam://open/bigpicture"
+          ];
+					undo = "${lib.getExe pkgs.steam} steam://close/bigpicture";
+          auto-detach = true;
+          wait-all = true;
+          exit-timeout = 5;
+          image-path = "steam.png";
+        }
+      ];
+    };
+  };
+```
+
+but 
+
+```
+cat /etc/systemd/user/sunshine.nix
+
+[Unit]
+ After=graphical-session.target
+ Description=Self-hosted game stream host for Moonlight
+ PartOf=graphical-session.target
+ StartLimitBurst=5
+ StartLimitIntervalSec=500
+ Wants=graphical-session.target
+
+  [Service]
+ Environment="LOCALE_ARCHIVE=/nix/store/3bhbi8r5dx9xj6h6gz1zd62cd315z39y-glibc-locales-2.40-66/lib/locale/locale-archive"
+ Environment="TZDIR=/nix/store/xaa75rd44q62nc9mrbvym9d1m6gy0fj8-tzdata-2025b/share/zoneinfo"
+ ExecStart="/run/wrappers/bin/sunshine"
+ Restart=on-failure
+ RestartSec=5s
+
+```
