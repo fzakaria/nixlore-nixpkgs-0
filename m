@@ -1,15 +1,35 @@
-From: "Nindouja" <Nindouja@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] managarr: 0.6.1 -> 0.6.3
-Date: Fri, 19 Dec 2025 16:16:45 +0000
-Message-ID: <472255.c3675649753@nixpkgs.nixlore.dev>
-In-Reply-To: <472255@nixpkgs.nixlore.dev>
-References: <472255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
+Date: Fri, 19 Dec 2025 16:17:07 +0000
+Message-ID: <472380.c3675651016@nixpkgs.nixlore.dev>
+In-Reply-To: <472380@nixpkgs.nixlore.dev>
+References: <472380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472255#issuecomment-3675649753
-X-GitHub-Login: Nindouja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#issuecomment-3675651016
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472380`
+Commit: `312848e061354d892094e1ca564e4e49738c17fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- documenso
+- ghostfolio
+- linkwarden
+- prisma-engines_6
+- prisma-engines_7
+- prisma_6
+- prisma_7
+- umami
+- zipline
