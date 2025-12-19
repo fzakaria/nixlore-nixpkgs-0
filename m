@@ -1,54 +1,46 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readline: update mingw patches
-Date: Fri, 19 Dec 2025 00:37:21 +0000
-Message-ID: <472232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readline: update mingw patches
+Date: Fri, 19 Dec 2025 00:37:22 +0000
+Message-ID: <472232.patch.6c77c252ed88@nixpkgs.nixlore.dev>
+In-Reply-To: <472232@nixpkgs.nixlore.dev>
+References: <472232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472232/commits/6c77c252ed88657c6773671d9671d8eab6f7ce82
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulls upstream changes [^]
+Pulls upstream changes [^].
 
 [^]: https://github.com/msys2/MINGW-packages/commit/13d7fe6618496d509bce96e1852e943096cba6fb.
-
-## Things done
-
-- Built on platform:
-  - [x] `pkgsCross.mingw32.readline` and `pkgsCross.mingwW64.readline`
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/libraries/readline/8.3.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472232
-base-commit: 998ba3a05362fcc3eb86bafb0356aed40be91ad3
+diff --git a/pkgs/development/libraries/readline/8.3.nix b/pkgs/development/libraries/readline/8.3.nix
+index dff9335377f6..c25c2007da03 100644
+--- a/pkgs/development/libraries/readline/8.3.nix
++++ b/pkgs/development/libraries/readline/8.3.nix
+@@ -61,15 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
+       })
+       (fetchpatch {
+         name = "0002-event-hook.patch";
+-        url = "https://github.com/msys2/MINGW-packages/raw/3476319d2751a676b911f3de9e1ec675081c03b8/mingw-w64-readline/0002-event-hook.patch";
++        url = "https://github.com/msys2/MINGW-packages/raw/13d7fe6618496d509bce96e1852e943096cba6fb/mingw-w64-readline/0002-event-hook.patch";
+         stripLen = 1;
+-        hash = "sha256-F8ytYuIjBtH83ZCJdf622qjwSw+wZEVyu53E/mPsoAo=";
++        hash = "sha256-KXI85yKedS/eQ3W0a9rhG9zzN/IQT58qhPdWC2kU0Kw=";
+       })
+       (fetchpatch {
+-        name = "0003-fd_set.patch";
+-        url = "https://github.com/msys2/MINGW-packages/raw/35830ab27e5ed35c2a8d486961ab607109f5af50/mingw-w64-readline/0003-fd_set.patch";
++        name = "0003-no-winsize.patch";
++        url = "https://github.com/msys2/MINGW-packages/raw/13d7fe6618496d509bce96e1852e943096cba6fb/mingw-w64-readline/0003-no-winsize.patch";
+         stripLen = 1;
+-        hash = "sha256-UiaXZRPjKecpSaflBMCphI2kqOlcz1JkymlCrtpMng4=";
++        hash = "sha256-+z2ak32RnDIlGbz1RwQAf4r9Scn/C3lNyEpFB5rQ5s8=";
+       })
+       (fetchpatch {
+         name = "0004-locale.patch";
