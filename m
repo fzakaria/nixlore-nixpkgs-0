@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treemd: 0.2.1 -> 0.5.4
-Date: Fri, 19 Dec 2025 05:14:32 +0000
-Message-ID: <464189.merged.1766121272@nixpkgs.nixlore.dev>
-In-Reply-To: <464189@nixpkgs.nixlore.dev>
-References: <464189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Julia_112-bin: 1.12.1 -> 1.12.3
+Date: Fri, 19 Dec 2025 06:18:02 +0000
+Message-ID: <464242.r3597046175@nixpkgs.nixlore.dev>
+In-Reply-To: <464242@nixpkgs.nixlore.dev>
+References: <464242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464189
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464242#pullrequestreview-3597046175
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f7ecfd0645b2bd1c07ebaf4c7efc5e70f45e029.
+Approved.
+
+Builds on my x86_64-linux machine (although it also builds without modifying the ignored tests...)
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
