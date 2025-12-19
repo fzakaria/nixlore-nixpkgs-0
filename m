@@ -1,39 +1,31 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.alembic: 1.16.4 -> 1.17.2
-Date: Fri, 19 Dec 2025 01:54:12 +0000
-Message-ID: <472241.patch.be3b2d3cf300@nixpkgs.nixlore.dev>
-In-Reply-To: <472241@nixpkgs.nixlore.dev>
-References: <472241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.220.0 -> 0.221.0
+Date: Fri, 19 Dec 2025 02:00:41 +0000
+Message-ID: <472162.c3673130435@nixpkgs.nixlore.dev>
+In-Reply-To: <472162@nixpkgs.nixlore.dev>
+References: <472162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472241/commits/be3b2d3cf30067a15ef7fa24c800f19792d4ae44
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472162#issuecomment-3673130435
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://alembic.sqlalchemy.org/en/latest/changelog.html#changelog-1-17-2
-Diff: https://github.com/sqlalchemy/alembic/compare/rel_1_16_4...rel_1_17_2
----
- pkgs/development/python-modules/alembic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@xrelkd wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
-index 983c7e0dede4..35c72db050ed 100644
---- a/pkgs/development/python-modules/alembic/default.nix
-+++ b/pkgs/development/python-modules/alembic/default.nix
-@@ -20,12 +20,12 @@
- 
- buildPythonPackage rec {
-   pname = "alembic";
--  version = "1.16.4";
-+  version = "1.17.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-76tq2g3Q+uLJIGCADgv1wdwmrxWhDgL7S6v/FktHJeI=";
-+    hash = "sha256-u+l1FwXF4PFId/AtRsU9EIheN349kO2oEKAW+bqhno4=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xrelkd is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
