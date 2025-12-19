@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.164 -> 1.0.180
-Date: Fri, 19 Dec 2025 16:32:50 +0000
-Message-ID: <472312.rc2635634732@nixpkgs.nixlore.dev>
-In-Reply-To: <472312.patch.52dc1c701168@nixpkgs.nixlore.dev>
-References: <472312@nixpkgs.nixlore.dev> <472312.patch.52dc1c701168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-runner: 11.3.1 -> 12.2.0
+Date: Fri, 19 Dec 2025 16:33:50 +0000
+Message-ID: <472367.merged.1766162030@nixpkgs.nixlore.dev>
+In-Reply-To: <472367@nixpkgs.nixlore.dev>
+References: <472367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472312#discussion_r2635634732
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -179,27 +184,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->    '';
->  
->    passthru = {
-> -    tests.version = testers.testVersion {
-> -      package = finalAttrs.finalPackage;
-> -      command = "HOME=$(mktemp -d) opencode --version";
-> -      inherit (finalAttrs) version;
-> -    };
-
-Why removing `tests.version`?
+Merged into release-25.11 as c86f4fc20406f05861deca8e9c57feafa2b9c310.
