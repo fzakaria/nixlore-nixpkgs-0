@@ -1,15 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jellyfin-media-player_1.12.0_=E2=86=92_jell?= =?utf-8?q?yfin-desktop_2.0.0?=
-Date: Fri, 19 Dec 2025 16:54:07 +0000
-Message-ID: <470865.closed.1766163247@nixpkgs.nixlore.dev>
-In-Reply-To: <470865@nixpkgs.nixlore.dev>
-References: <470865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.91.1 -> 1.92.0
+Date: Fri, 19 Dec 2025 17:37:21 +0000
+Message-ID: <470993.r3599478079@nixpkgs.nixlore.dev>
+In-Reply-To: <470993@nixpkgs.nixlore.dev>
+References: <470993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470865
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470993#pullrequestreview-3599478079
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
