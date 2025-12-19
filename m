@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustfmt: init at unstable-2025-10-29
-Date: Thu, 18 Dec 2025 14:22:26 +0000
-Message-ID: <456764.c3670534316@nixpkgs.nixlore.dev>
-In-Reply-To: <456764@nixpkgs.nixlore.dev>
-References: <456764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: add configurability, fix missing pulseaudio
+Date: Fri, 19 Dec 2025 00:59:03 +0000
+Message-ID: <456781.c3672969761@nixpkgs.nixlore.dev>
+In-Reply-To: <456781@nixpkgs.nixlore.dev>
+References: <456781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456764#issuecomment-3670534316
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456781#issuecomment-3672969761
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame When I add a new reviewer, the github UI removes you, not sure why...
-Nothing personal, feel free to review anyway!  :smiley:
+I am going to close this since there was no response since 2 months and the current approach with one option for everything does not scale for nixpkgs. If there are key features used in other packages, then we can add picked features for them.
