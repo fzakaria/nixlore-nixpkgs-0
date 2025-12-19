@@ -1,26 +1,15 @@
-From: "labellson" <labellson@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darkman: 2.0.1 -> 2.2.0
-Date: Fri, 19 Dec 2025 11:58:53 +0000
-Message-ID: <472351.c3674803846@nixpkgs.nixlore.dev>
-In-Reply-To: <472351@nixpkgs.nixlore.dev>
-References: <472351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 143.0.7499.146 -> 143.0.7499.169
+Date: Fri, 19 Dec 2025 12:01:04 +0000
+Message-ID: <472239.merged.1766145664@nixpkgs.nixlore.dev>
+In-Reply-To: <472239@nixpkgs.nixlore.dev>
+References: <472239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472351#issuecomment-3674803846
-X-GitHub-Login: labellson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472239
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I trierd to run `nixpkgs-review` but it is failing. I am not sure what the issue is:
-```sh
-~/s/f/nixpkgs ❯ nix run nixpkgs#nixpkgs-review -- pr --print-result https://github.com/NixOS/nixpkgs/pull/472351
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/472351/head:refs/nixpkgs-review/1
-$ git worktree add /home/labellson/.cache/nixpkgs-review/pr-472351-2/nixpkgs 007e6ccf11c5526e62b534f7360336b9b3b86e20
-Preparing worktree (detached HEAD 007e6ccf11c5)
-Updating files: 100% (50285/50285), done.
-HEAD is now at 007e6ccf11c5 codex-acp: 0.6.0 -> 0.7.3 (#472223)
-$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/labellson/.cache/nixpkgs-review/pr-472351-2/nixpkgs nixpkgs-overlays=/tmp/tmpcvbw0zwx -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
-https://github.com/NixOS/nixpkgs/pull/472351 failed to build: Failed to list packages: nix-env failed with exit code -9
-$ git worktree remove -f /home/labellson/.cache/nixpkgs-review/pr-472351-2/nixpkgs
-```
+Merged into release-25.11 as 83c03d611de3c35f1acf045d5e1fede263ad7b0f.
