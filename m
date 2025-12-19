@@ -1,37 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gpgmepp: propagate gpgme and libgpg-error
-Date: Fri, 19 Dec 2025 15:19:35 +0000
-Message-ID: <472418.patch.73ff618e5894@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qt6Packages.qgpgme: propagate gpgmepp
+Date: Fri, 19 Dec 2025 15:19:36 +0000
+Message-ID: <472418.patch.50c498c0418a@nixpkgs.nixlore.dev>
 In-Reply-To: <472418@nixpkgs.nixlore.dev>
 References: <472418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472418/commits/73ff618e58942edfe11d3043a24c872ace86edb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472418/commits/50c498c0418ae7f04a0ceb79747edf53d4db5f8a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It specifies
-
-    find_dependency(LibGpgError "1.47")
-    find_dependency(Gpgme "2.0.0")
-
-in lib/cmake/Gpgmepp/GpgmeppConfig.cmake.
 ---
- pkgs/by-name/gp/gpgmepp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/qgpgme/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpgmepp/package.nix b/pkgs/by-name/gp/gpgmepp/package.nix
-index 217732a67240..2d8312a8dd60 100644
---- a/pkgs/by-name/gp/gpgmepp/package.nix
-+++ b/pkgs/by-name/gp/gpgmepp/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
+diff --git a/pkgs/development/libraries/qgpgme/default.nix b/pkgs/development/libraries/qgpgme/default.nix
+index e8644c8ccb9e..0dccab277e1b 100644
+--- a/pkgs/development/libraries/qgpgme/default.nix
++++ b/pkgs/development/libraries/qgpgme/default.nix
+@@ -1,10 +1,8 @@
+ {
+   cmake,
+   fetchurl,
+-  gpgme,
+   gpgmepp,
+   lib,
+-  libgpg-error,
+   qtbase,
+   stdenv,
+   which,
+@@ -24,12 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
--  buildInputs = [
-+  propagatedBuildInputs = [
-     gpgme
-     libgpg-error
+   buildInputs = [
+-    gpgme
+-    gpgmepp
+-    libgpg-error
+     qtbase
    ];
+ 
++  propagatedBuildInputs = [
++    gpgmepp
++  ];
++
+   dontWrapQtApps = true;
+ 
+   meta = {
