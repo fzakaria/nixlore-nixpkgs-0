@@ -1,55 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpir: fix build with GCC 15
-Date: Fri, 19 Dec 2025 19:31:41 +0000
-Message-ID: <472428.c3676285208@nixpkgs.nixlore.dev>
-In-Reply-To: <472428@nixpkgs.nixlore.dev>
-References: <472428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] input-remapper: decouple routine install checks from upstream checks and use `versionCheckHook`
+Date: Fri, 19 Dec 2025 19:35:10 +0000
+Message-ID: <472487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472428#issuecomment-3676285208
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #471966.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 472428`
-Commit: `c0ccd9e7933b10001f81deb7eb9d975fa488b100`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :x: 15 packages failed to build:
-
-- gnss-sdr
-- gnuradio
-- gnuradio.man
-- gnuradioPackages.bladeRF
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- polymake
-- qradiolink
-- sage
-- sageWithDoc
-- singular
-- trunk-recorder
-
-  :white_check_mark: 11 packages built:
-
-- alkimia
-- gfan
-- gnuradioMinimal
-- gnuradioMinimal.man
-- gnuradioPackages.fosphor
-- gnuradioPackages.gr-difi
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.lora_sdr.dev
-- inspectrum
-- kmymoney
-- mpir
+GitHub: https://github.com/NixOS/nixpkgs/pull/472487
+base-commit: ed24d8c88b511003c5418e3ac454023ae5103874
