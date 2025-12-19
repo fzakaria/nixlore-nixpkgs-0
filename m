@@ -1,28 +1,17 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maccy: 2.5.1 -> 2.6.1
-Date: Fri, 19 Dec 2025 04:15:45 +0000
-Message-ID: <472266.c3673411648@nixpkgs.nixlore.dev>
-In-Reply-To: <472266@nixpkgs.nixlore.dev>
-References: <472266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-12 -> 0.2.0-nightly-2025-12-19
+Date: Fri, 19 Dec 2025 04:16:27 +0000
+Message-ID: <472242.c3673412861@nixpkgs.nixlore.dev>
+In-Reply-To: <472242@nixpkgs.nixlore.dev>
+References: <472242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472266#issuecomment-3673411648
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472242#issuecomment-3673412861
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog; https://github.com/ruffle-rs/ruffle/compare/nightly-2025-12-12...nightly-2025-12-19
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 472266`
-Commit: `9ccc4f514369dd2e94af75d0132772f5927e26bb`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- maccy
-- nixpkgs-manual
+Nothing interesting, but we could look into packaging the web subpackage if it's interesting.
