@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk3: fix pkg-config wayland and zlib dependencies
-Date: Fri, 19 Dec 2025 19:15:57 +0000
-Message-ID: <472434.closed.1766171757@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 19:15:59 +0000
+Message-ID: <472434.reopened.1766171759@nixpkgs.nixlore.dev>
 In-Reply-To: <472434@nixpkgs.nixlore.dev>
 References: <472434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
