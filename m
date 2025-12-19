@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] idmail: fix for structuredAttrs
-Date: Fri, 19 Dec 2025 13:11:38 +0000
-Message-ID: <472376.patch.e54090b5683a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] kind2: fix for structuredAttrs
+Date: Fri, 19 Dec 2025 13:11:39 +0000
+Message-ID: <472376.patch.7d43c3b49586@nixpkgs.nixlore.dev>
 In-Reply-To: <472376@nixpkgs.nixlore.dev>
 References: <472376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472376/commits/e54090b5683a20042fc53768bad6dd107058d446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472376/commits/7d43c3b49586f78f370a328c5c1498de628438e7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/idmail/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ki/kind2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/id/idmail/package.nix b/pkgs/by-name/id/idmail/package.nix
-index 7c955fd469d1..41b05845bccf 100644
---- a/pkgs/by-name/id/idmail/package.nix
-+++ b/pkgs/by-name/id/idmail/package.nix
-@@ -34,8 +34,10 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/ki/kind2/package.nix b/pkgs/by-name/ki/kind2/package.nix
+index 34ae627b4597..c571fd6d0058 100644
+--- a/pkgs/by-name/ki/kind2/package.nix
++++ b/pkgs/by-name/ki/kind2/package.nix
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+   '';
  
-   cargoHash = "sha256-UcS2gAoa2fzPu6hh8I5sXSHHbAmzsecT44Ju2CVsK0Q=";
+   # requires nightly features
+-  RUSTC_BOOTSTRAP = true;
++  env.RUSTC_BOOTSTRAP = true;
  
--  RUSTC_BOOTSTRAP = 1;
--  RUSTFLAGS = "--cfg=web_sys_unstable_apis";
-+  env = {
-+    RUSTC_BOOTSTRAP = 1;
-+    RUSTFLAGS = "--cfg=web_sys_unstable_apis";
-+  };
- 
-   nativeBuildInputs = [
-     wasm-bindgen-cli_0_2_100
+   meta = {
+     description = "Functional programming language and proof assistant";
