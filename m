@@ -1,32 +1,31 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thumper: init at 0.2.1
-Date: Fri, 19 Dec 2025 21:33:39 +0000
-Message-ID: <472319.rc2636362544@nixpkgs.nixlore.dev>
-In-Reply-To: <472319.patch.3b9033a12a08@nixpkgs.nixlore.dev>
-References: <472319@nixpkgs.nixlore.dev> <472319.patch.3b9033a12a08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs-plugin-update: improve commit message generation
+Date: Fri, 19 Dec 2025 21:33:40 +0000
+Message-ID: <472423.rc2636362602@nixpkgs.nixlore.dev>
+In-Reply-To: <472423.patch.dedf21dc6ae8@nixpkgs.nixlore.dev>
+References: <472423@nixpkgs.nixlore.dev> <472423.patch.dedf21dc6ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472319#discussion_r2636362544
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472423#discussion_r2636362602
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thumper/package.nix b/pkgs/by-name/th/thumper/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py b/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/src/nixpkgs_plugin_update/__init__.py
+> @@ -1192,22 +1212,30 @@ def update_plugins(editor: Editor, args):
 > [...]
-> +  cargoHash = "sha256-m8B0+w0BddK8wQgaFfVUUPYdSDvqfs++A0a0WTIF5Qo=";
+> +                repo = git.Repo(os.getcwd())
 > +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "A tool to sync files from a local folder into a folder in a BunnyCDN Storage Zone";
+> +                if len(updated_plugins) == 1:
+> +                    name, old_ver, new_ver = updated_plugins[0]
+> +                    message = f"{editor.attr_path}.{name}: {old_ver} -> {new_ver}"
+> +                else:
+> +                    updated = datetime.now(tz=UTC).strftime("%Y-%m-%d")
+> +                    message = f"{editor.attr_path}: update on {updated}"
+
+`str(datetime.date)` already transforms it into `%Y-%m-%d` format, so no need for `strftime`. And timezone for days is not that useful, even if ruff enforces it
 
 ```suggestion
-    description = "Tool to sync files from a local folder into a folder in a BunnyCDN Storage Zone";
+                    message = f"{editor.attr_path}: update on {date.today()}"
 ```
-https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#description-var-meta-description
-
-we generally avoid starting description with an article
