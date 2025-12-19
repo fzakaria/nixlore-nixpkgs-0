@@ -1,42 +1,92 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.1.14 -> 3.1.15
-Date: Fri, 19 Dec 2025 12:08:39 +0000
-Message-ID: <472364.patch.bf867d7e73ad@nixpkgs.nixlore.dev>
-In-Reply-To: <472364@nixpkgs.nixlore.dev>
-References: <472364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymoo: 0.6.1.5 -> 0.6.1.6
+Date: Fri, 19 Dec 2025 12:09:07 +0000
+Message-ID: <472178.c3674837616@nixpkgs.nixlore.dev>
+In-Reply-To: <472178@nixpkgs.nixlore.dev>
+References: <472178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472364/commits/bf867d7e73ada88cbb8ffb1f0f18f881cefea6b8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472178#issuecomment-3674837616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.14...3.1.15
+## `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.15/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472178`
+Commit: `4f8cf6044743a8b41737df3d510c27c761e73783`
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 2e70055e79e9..65daebe28503 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.14";
-+  version = "3.1.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-cWboLD9kjy7GZepBrIClnbSPto1lTyt0Rwj2AedoihY=";
-+    hash = "sha256-Q8AwLuS9+5j0EDQCHNpBJBaM3leHynwFGkBPOkzAh/g=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 12 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.moocore
+- python312Packages.moocore.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.moocore
+- python312Packages.moocore.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.moocore
+- python312Packages.moocore.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.moocore
+- python312Packages.moocore.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.moocore
+- python313Packages.moocore.dist
+- python313Packages.pymoo
+- python313Packages.pymoo.dist
