@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] input-remapper: decouple routine install checks from upstream checks and use `versionCheckHook`
-Date: Fri, 19 Dec 2025 19:07:16 +0000
-Message-ID: <471966.rc2636017802@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 19:28:38 +0000
+Message-ID: <471966.rc2636066446@nixpkgs.nixlore.dev>
 In-Reply-To: <471966.rc2635684043@nixpkgs.nixlore.dev>
 References: <471966@nixpkgs.nixlore.dev> <471966.rc2635684043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471966#discussion_r2636017802
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471966#discussion_r2636066446
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ]
 > +  ++ lib.optionals withDoCheck [ psutil ];
 
-maybe `withTests`? idk if it's worth renaming though, definitely not blocking feedback.
+Anyway. Maybe we just merge this. If there is a need of renaming, we could do it in another PR.
