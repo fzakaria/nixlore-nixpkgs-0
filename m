@@ -1,31 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argon: 2.0.26 -> 2.0.27
-Date: Fri, 19 Dec 2025 19:14:07 +0000
-Message-ID: <472463.c3676214944@nixpkgs.nixlore.dev>
-In-Reply-To: <472463@nixpkgs.nixlore.dev>
-References: <472463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix pkg-config wayland and zlib dependencies
+Date: Fri, 19 Dec 2025 19:15:57 +0000
+Message-ID: <472434.closed.1766171757@nixpkgs.nixlore.dev>
+In-Reply-To: <472434@nixpkgs.nixlore.dev>
+References: <472434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472463#issuecomment-3676214944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472434
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@StayBlue wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: StayBlue is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: StayBlue is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Closed without merging.
