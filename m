@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-pod2daemon: 3.31.2 -> 3.31.3
-Date: Fri, 19 Dec 2025 20:53:55 +0000
-Message-ID: <472509.patch.efadbb5231b7@nixpkgs.nixlore.dev>
-In-Reply-To: <472509@nixpkgs.nixlore.dev>
-References: <472509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: 1.18.1 -> 1.18.2
+Date: Fri, 19 Dec 2025 20:54:34 +0000
+Message-ID: <472275.merged.1766177674@nixpkgs.nixlore.dev>
+In-Reply-To: <472275@nixpkgs.nixlore.dev>
+References: <472275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472509/commits/efadbb5231b7dd19b39cbc52f7284f30ad18b622
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472275
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 8854fa0e1973..07390f2e637f 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -14,16 +14,16 @@ builtins.mapAttrs
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "3.31.2";
-+      version = "3.31.3";
- 
-       src = fetchFromGitHub {
-         owner = "projectcalico";
-         repo = "calico";
-         rev = "v${version}";
--        hash = "sha256-kbyKWvuK68ObFcOh9oYrY0oabRpzaS8lCuq80US9e3M=";
-+        hash = "sha256-w+dStKYbytNekl3HxBAek8kS+FC5Aeu7OEU4SIFLURY=";
-       };
- 
--      vendorHash = "sha256-vBFL9HOV93PLy0NkA6sIPDpwsRRpnhAQxRK1ggSqGAk=";
-+      vendorHash = "sha256-J9X7W7UozsxNlXQwXYeDi++KkyjxwtnYvs4EkUq4Vec=";
- 
-       inherit doCheck subPackages;
- 
+Merged into master as b4f2e6c7fd62f5d3e7d77ffcf3356e3673b5f443.
