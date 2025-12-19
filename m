@@ -1,50 +1,24 @@
-From: "emilylange" <git@emilylange.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium,chromedriver: 143.0.7499.146 -> 143.0.7499.169
-Date: Fri, 19 Dec 2025 01:14:43 +0000
-Message-ID: <472238.patch.2d64a8adc3f8@nixpkgs.nixlore.dev>
-In-Reply-To: <472238@nixpkgs.nixlore.dev>
-References: <472238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 143.0.7499.146 -> 143.0.7499.169
+Date: Fri, 19 Dec 2025 01:15:00 +0000
+Message-ID: <472239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472238/commits/2d64a8adc3f895349c637d5ae5777aaad5642f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472239
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/12/stable-channel-update-for-desktop_18.html
-(cherry picked from commit f0b456eca147e4dda11bc0db360745b430a29d9a)
----
- .../networking/browsers/chromium/info.json           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472207.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index a8a654c819c3..cee508371f11 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
--    "version": "143.0.7499.146",
-+    "version": "143.0.7499.169",
-     "chromedriver": {
--      "version": "143.0.7499.147",
--      "hash_darwin": "sha256-bsyTxvmiIDdV/ivUjbLk3K+Ve03DvVZG3HF/y4X9JUU=",
--      "hash_darwin_aarch64": "sha256-j5PbvqUsR+XlYZU7xB2MTPJncfSgCIy9tE298ww8Ux4="
-+      "version": "143.0.7499.170",
-+      "hash_darwin": "sha256-1/wdCF7ADdn3JL2ZIxdpjxMqCdLB00vXjXI9vSrPk2I=",
-+      "hash_darwin_aarch64": "sha256-aKOt2lgQ3133kDFDfHnvUhEycw8aYMgg/uJQHtiud7c="
-     },
-     "deps": {
-       "depot_tools": {
-@@ -21,8 +21,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "c1224fc40c96e7f17f0cdeb87a8f4c64b93c0d74",
--        "hash": "sha256-Sn4j7vs7g/D9GnL+BMCyg73iEeGn7Miq0k42mV6Z3hM=",
-+        "rev": "164b20aab62509dad21fd46383951aeec084ad1e",
-+        "hash": "sha256-WqpZXjcklOyPIvEmWi23bC8D/vVXMLkAmFrQQ13Iy6o=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472239
+base-commit: 9f607352cf5ef608e40c99c2956c3459d3826b78
