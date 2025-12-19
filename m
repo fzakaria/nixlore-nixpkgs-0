@@ -1,28 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-12 -> 0.2.0-nightly-2025-12-19
-Date: Fri, 19 Dec 2025 22:26:39 +0000
-Message-ID: <472242.c3676883599@nixpkgs.nixlore.dev>
-In-Reply-To: <472242@nixpkgs.nixlore.dev>
-References: <472242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipopt: add optional dependencies back
+Date: Fri, 19 Dec 2025 22:28:48 +0000
+Message-ID: <472511.c3676889211@nixpkgs.nixlore.dev>
+In-Reply-To: <472511@nixpkgs.nixlore.dev>
+References: <472511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472242#issuecomment-3676883599
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472511#issuecomment-3676889211
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@normalcea wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: normalcea is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 472511 -p ipopt`
+Commit: [`bec673f23351c544be2f87b116e863bba7b657a5`](https://github.com/NixOS/nixpkgs/commit/bec673f23351c544be2f87b116e863bba7b657a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bec673f23351c544be2f87b116e863bba7b657a5..pull/472511/head))
+Merge: [`db5d68044004753656b22516806cd8298eff86a0`](https://github.com/NixOS/nixpkgs/commit/db5d68044004753656b22516806cd8298eff86a0)
+
+Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/20383883523
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ipopt
+- ipopt.bin (ipopt.bin.bin, ipopt.bin.dev, ipopt.bin.doc)
+- ipopt.dev (ipopt.dev.bin, ipopt.dev.dev, ipopt.dev.doc)
+- ipopt.doc (ipopt.doc.bin, ipopt.doc.dev, ipopt.doc.doc)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ipopt
+- ipopt.bin (ipopt.bin.bin, ipopt.bin.dev, ipopt.bin.doc)
+- ipopt.dev (ipopt.dev.bin, ipopt.dev.dev, ipopt.dev.doc)
+- ipopt.doc (ipopt.doc.bin, ipopt.doc.dev, ipopt.doc.doc)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- ipopt
+- ipopt.bin (ipopt.bin.bin, ipopt.bin.dev, ipopt.bin.doc)
+- ipopt.dev (ipopt.dev.bin, ipopt.dev.dev, ipopt.dev.doc)
+- ipopt.doc (ipopt.doc.bin, ipopt.doc.dev, ipopt.doc.doc)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- ipopt
+- ipopt.bin (ipopt.bin.bin, ipopt.bin.dev, ipopt.bin.doc)
+- ipopt.dev (ipopt.dev.bin, ipopt.dev.dev, ipopt.dev.doc)
+- ipopt.doc (ipopt.doc.bin, ipopt.doc.dev, ipopt.doc.doc)
