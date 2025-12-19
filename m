@@ -1,12 +1,12 @@
 From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deno: 2.5.6 -> 2.6.3
-Date: Fri, 19 Dec 2025 14:53:36 +0000
-Message-ID: <472362.c3675363175@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 14:53:49 +0000
+Message-ID: <472362.c3675363822@nixpkgs.nixlore.dev>
 In-Reply-To: <472362@nixpkgs.nixlore.dev>
 References: <472362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472362#issuecomment-3675363175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472362#issuecomment-3675363822
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,37 +20,54 @@ Command: `nixpkgs-review pr 472362`
 Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
-  :x: 9 packages failed to build:
+  :fast_forward: 4 packages marked as broken and skipped:
 
-- gpodder
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- pinchflat
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- rstudio
-- rstudioWrapper
-- switchfin
+- clipgrab
+- stremio
+- tartube
+- tartube.dist
 
-  :white_check_mark: 286 packages built:
+  :x: 8 packages failed to build:
 
+- castero
+- castero.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- qtgreet
+- sharedown
+
+  :white_check_mark: 392 packages built:
+
+- adl
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
+- alpaca
 - ani-cli
+- anime-downloader
+- anime-downloader.dist
 - auto-editor
 - backgroundremover
 - backgroundremover.dist
+- bluebubbles
+- bluebubbles.debug
+- bluebubbles.pubcache
 - botamusique
 - catt
 - catt.dist
+- celluloid
+- clapper
+- clapper-enhancers
 - cplay-ng
 - cplay-ng.dist
 - curseradio
 - curseradio.dist
+- delfin
 - deno
 - dmlive
 - dra-cla
@@ -62,41 +79,87 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - gleam
 - gonic
 - gophertube
+- gpodder
 - gtk-pipe-viewer
 - gtk-pipe-viewer.devdoc
+- haruna
+- home-assistant-component-tests.media_extractor
 - hydrus
 - hydrus.doc
+- hypnotix
 - invidtui
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
 - jellyfin-tui
 - jellytui
+- jftui
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kikoplay
+- klipperscreen
 - kodiPackages.sendtokodi
+- liquidsoap
+- lollypop
+- memento
+- minari (python313Packages.minari)
+- minari.dist (python313Packages.minari.dist)
+- minitube
+- monophony
+- monophony.dist
 - moodle-dl
 - moodle-dl.dist
 - mopidy-youtube (mopidyPackages.mopidy-youtube)
 - mopidy-youtube.dist (mopidyPackages.mopidy-youtube.dist)
 - mov-cli
 - mov-cli.dist
+- mpc-qt
 - mpv
+- mpv-handler
 - mpvScripts.mpv-playlistmanager
+- mpvpaper
+- newelle
+- parabolic
 - parrot
 - persepolis
+- photoqt
+- pinchflat
 - pipe-viewer
 - pipe-viewer.devdoc
+- plex-mpv-shim
+- plex-mpv-shim.dist
 - previewqt
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
 - python312Packages.baselines
 - python312Packages.baselines.dist
 - python312Packages.bgutil-ytdlp-pot-provider
 - python312Packages.bgutil-ytdlp-pot-provider.dist
+- python312Packages.brax
+- python312Packages.brax.dist
 - python312Packages.bsuite
 - python312Packages.bsuite.dist
 - python312Packages.cltk
 - python312Packages.cltk.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
 - python312Packages.fastai
 - python312Packages.fastai.dist
 - python312Packages.gym
 - python312Packages.gym.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.kokoro
+- python312Packages.kokoro.dist
 - python312Packages.llama-cloud-services
 - python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
@@ -156,6 +219,8 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-milvus
 - python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
@@ -165,6 +230,10 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - python312Packages.moviepy.dist
 - python312Packages.mpv
 - python312Packages.mpv.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
 - python312Packages.skrl
 - python312Packages.skrl.dist
 - python312Packages.spacy
@@ -177,32 +246,48 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - python312Packages.spacy-transformers
 - python312Packages.spacy-transformers.dist
 - python312Packages.spacy.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
 - python312Packages.textacy
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
 - python312Packages.tubeup
 - python312Packages.tubeup.dist
+- python312Packages.vmas
+- python312Packages.vmas.dist
 - python312Packages.wandb
 - python312Packages.wandb.dist
 - python312Packages.yark
 - python312Packages.yark.dist
 - python312Packages.yt-dlp
 - python312Packages.yt-dlp.dist
+- python313Packages.ale-py
+- python313Packages.ale-py.dist
 - python313Packages.baselines
 - python313Packages.baselines.dist
 - python313Packages.bgutil-ytdlp-pot-provider
 - python313Packages.bgutil-ytdlp-pot-provider.dist
+- python313Packages.brax
+- python313Packages.brax.dist
 - python313Packages.bsuite
 - python313Packages.bsuite.dist
 - python313Packages.cltk
 - python313Packages.cltk.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
 - python313Packages.fastai
 - python313Packages.fastai.dist
 - python313Packages.gym
 - python313Packages.gym.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
+- python313Packages.gymnasium
+- python313Packages.gymnasium.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
 - python313Packages.llama-cloud-services
 - python313Packages.llama-cloud-services.dist
 - python313Packages.llama-index
@@ -260,6 +345,8 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - python313Packages.llama-index-vector-stores-google.dist
 - python313Packages.llama-index-vector-stores-milvus
 - python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
@@ -269,6 +356,10 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - python313Packages.moviepy.dist
 - python313Packages.mpv
 - python313Packages.mpv.dist
+- python313Packages.pettingzoo
+- python313Packages.pettingzoo.dist
+- python313Packages.shimmy
+- python313Packages.shimmy.dist
 - python313Packages.skrl
 - python313Packages.skrl.dist
 - python313Packages.spacy
@@ -281,34 +372,55 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 - python313Packages.spacy-transformers
 - python313Packages.spacy-transformers.dist
 - python313Packages.spacy.dist
+- python313Packages.stable-baselines3
+- python313Packages.stable-baselines3.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
 - python313Packages.textnets
 - python313Packages.textnets.dist
+- python313Packages.tianshou
+- python313Packages.tianshou.dist
 - python313Packages.tubeup
 - python313Packages.tubeup.dist
+- python313Packages.vmas
+- python313Packages.vmas.dist
 - python313Packages.wandb
 - python313Packages.wandb.dist
 - python313Packages.yark
 - python313Packages.yark.dist
 - yt-dlp (python313Packages.yt-dlp)
 - yt-dlp.dist (python313Packages.yt-dlp.dist)
+- qimgv
 - quarto
 - quartoMinimal
 - radio-cli
+- radioboat
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
 - shira
 - shira.dist
 - silverbullet
+- simple-live-app
+- simple-live-app.debug
+- simple-live-app.pubcache
 - somafm-cli
 - spotdl
 - spotdl.dist
 - subtitleedit
+- switchfin
 - szurubooru.server
 - szurubooru.server.dist
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
 - tomato-c
-- tts
-- tts.dist
+- tuba
+- varia
+- vidcutter
+- vidcutter.dist
 - video-downloader
+- windmill
 - wtwitch
 - yewtube
 - yewtube.dist
@@ -325,70 +437,70 @@ Commit: `fe8934200e9f49f52b1b873e44986174c497126f`
 
 ---
 
-Error logs: `aarch64-darwin`
+Error logs: `aarch64-linux`
 
-gpodder
-<pre>
-                    if sys.platform == &quot;darwin&quot; and port == 5000:
-                        print(
-                            &quot;On macOS, try disabling the &#x27;AirPlay Receiver&#x27; service&quot;
-                            &quot; from System Preferences -&gt; General -&gt; AirDrop &amp; Handoff.&quot;,
-                            file=sys.stderr,
-                        )
+castero
+<pre>  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 367 in pytest_runtestloop
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py&quot;, line 121 in _multicall
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 343 in _main
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 289 in wrap_session
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/main.py&quot;, line 336 in pytest_cmdline_main
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py&quot;, line 121 in _multicall
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/3c1sq9g250pk6ys2ybaahllnhk5vz9b5-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/config/__init__.py&quot;, line 175 in main
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/config/__init__.py&quot;, line 201 in console_main
+  File &quot;/nix/store/xgsrb1vzrvgpwsk2mhjj83mmwkjndv5n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/pytest/__main__.py&quot;, line 9 in &lt;module&gt;
+  File &quot;&lt;frozen runpy&gt;&quot;, line 88 in _run_code
+  File &quot;&lt;frozen runpy&gt;&quot;, line 198 in _run_module_as_main
 
-&gt;               sys.exit(1)
-E               SystemExit: 1
+Extension modules: greenlet._greenlet, zope.interface._zope_interface_coptimizations, gevent.libev.corecext, gevent._gevent_c_greenlet_primitives, gevent._gevent_c_hub_local, gevent._gevent_c_waiter, gevent._gevent_c_hub_primitives, gevent._gevent_c_ident, gevent._gevent_cgreenlet, gevent._gevent_c_abstract_linkable, gevent._gevent_cevent, gevent._gevent_cqueue, charset_normalizer.md, requests.packages.charset_normalizer.md, requests.packages.chardet.md, gevent._gevent_c_semaphore, gevent._gevent_c_imap, lxml._elementpath, lxml.etree (total: 19)
+/nix/store/cpzcpwvpwi1vpn5qn8fiyz44lc233gin-pytest-check-hook/nix-support/setup-hook: line 23:   315 Segmentation fault         /nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
 
-/nix/store/5i1435mb86fcmqqxzdijxkvigsjjrvax-python3.13-werkzeug-3.1.3/lib/python3.13/site-packages/werkzeug/serving.py:782: SystemExit
----------------------------- Captured stderr setup -----------------------------
-Operation not permitted
+python312Packages.lerobot
+<pre>adding &#x27;lerobot/utils/logging_utils.py&#x27;
+adding &#x27;lerobot/utils/random_utils.py&#x27;
+adding &#x27;lerobot/utils/robot_utils.py&#x27;
+adding &#x27;lerobot/utils/rotation.py&#x27;
+adding &#x27;lerobot/utils/train_utils.py&#x27;
+adding &#x27;lerobot/utils/transition.py&#x27;
+adding &#x27;lerobot/utils/utils.py&#x27;
+adding &#x27;lerobot/utils/visualization_utils.py&#x27;
+adding &#x27;lerobot-0.4.0.dist-info/licenses/LICENSE&#x27;
+adding &#x27;lerobot-0.4.0.dist-info/METADATA&#x27;
+adding &#x27;lerobot-0.4.0.dist-info/WHEEL&#x27;
+adding &#x27;lerobot-0.4.0.dist-info/entry_points.txt&#x27;
+adding &#x27;lerobot-0.4.0.dist-info/top_level.txt&#x27;
+adding &#x27;lerobot-0.4.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-aarch64/wheel
+Successfully built lerobot-0.4.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/lerobot-0.4.0...OK
+sed: couldn&#x27;t write 104 items to unpacked/lerobot-0.4.0/lerobot-0.4.0.dist-info/sed9TnbzQ: No space left on device</pre>
+
+python312Packages.minari
+<pre>        saved_metadata.update(metadata)
+&gt;       with open(self.data_path.joinpath(METADATA_FILE_NAME), &quot;w&quot;) as file:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OSError: [Errno 28] No space left on device
+
+minari/dataset/minari_storage.py:243: OSError
+=============================== warnings summary ===============================
+tests/utils/test_dataset_creation.py::test_record_infos_collector_env[info_override2]
+tests/utils/test_dataset_creation.py::test_record_infos_collector_env[info_override5]
+  /build/source/minari/dataset/minari_storage.py:174: UserWarning: env_spec is not serializable as Object of type ndarray is not JSON serializable. You will not be able to recover the environment from the dataset.
+    warnings.warn(
+
+tests/utils/test_dataset_creation.py: 51 warnings
+  /build/source/minari/utils.py:305: UserWarning: env_spec is None, no environment spec is provided during collection for this dataset
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
-ERROR tests/test_feedcore.py::test_easy - SystemExit: 1
-ERROR tests/test_feedcore.py::test_redirect - SystemExit: 1
-ERROR tests/test_feedcore.py::test_redirect_loop - SystemExit: 1
-ERROR tests/test_feedcore.py::test_temporary_error_retry - SystemExit: 1
-============================== 4 errors in 0.56s ===============================</pre>
-
-pinchflat
-<pre>    (public_key 1.20) pubkey_os_cacerts.erl:301: :pubkey_os_cacerts.conv_error_reason(:no_cacerts_found)
-    (public_key 1.20) pubkey_os_cacerts.erl:56: :pubkey_os_cacerts.get/0
-    (esbuild 0.10.0) lib/esbuild/npm_registry.ex:101: Esbuild.NpmRegistry.do_fetch/1
-    (esbuild 0.10.0) lib/esbuild/npm_registry.ex:67: Esbuild.NpmRegistry.fetch_file!/2
-    (esbuild 0.10.0) lib/esbuild/npm_registry.ex:46: Esbuild.NpmRegistry.fetch_package!/2
-    (esbuild 0.10.0) lib/esbuild.ex:241: Esbuild.install/0
-    (elixir 1.18.4) lib/task/supervised.ex:101: Task.Supervised.invoke_mfa/2
-Function: #Function&lt;1.110144940/0 in Esbuild.install&gt;
-    Args: []
-
-14:19:12.908 [debug] Downloading esbuild from https://registry.npmjs.org/@esbuild/darwin-arm64/0.17.11
-** (ErlangError) Erlang error: :enoent
-    :erlang.open_port({:spawn_executable, ~c&quot;/nix/var/nix/b/3bak88kp2m597mz204m9xcdlqv/source/_build/esbuild-darwin-arm64&quot;}, [:use_stdio, :stderr_to_stdout, {:env, [{~c&quot;NODE_PATH&quot;, ~c&quot;/nix/var/nix/b/3bak88kp2m597mz204m9xcdlqv/source/deps&quot;}]}, {:cd, &quot;/nix/var/nix/b/3bak88kp2m597mz204m9xcdlqv/source/assets&quot;}, :exit_status, :binary, :hide, {:args, [&quot;js/app.js&quot;, &quot;--bundle&quot;, &quot;--target=es2017&quot;, &quot;--outdir=../priv/static/assets&quot;, &quot;--external:/fonts/*&quot;, &quot;--external:/images/*&quot;, &quot;--minify&quot;]}])
-    (elixir 1.18.4) lib/system.ex:1131: System.do_cmd/3
-    (esbuild 0.10.0) lib/esbuild.ex:184: Esbuild.run/2
-    (esbuild 0.10.0) lib/mix/tasks/esbuild.ex:56: Mix.Tasks.Esbuild.install_and_run/1
-    (mix 1.18.4) lib/mix/task.ex:495: anonymous fn/3 in Mix.Task.run_task/5
-    (elixir 1.18.4) lib/enum.ex:987: Enum.&quot;-each/2-lists^foreach/1-0-&quot;/2
-    (mix 1.18.4) lib/mix/task.ex:495: anonymous fn/3 in Mix.Task.run_task/5
-    (mix 1.18.4) lib/mix/cli.ex:107: Mix.CLI.run_task/2</pre>
-
-switchfin
-<pre>[ 93%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/presenter.cpp.o
-[ 94%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/recycling_grid.cpp.o
-[ 94%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/recyling_video.cpp.o
-[ 95%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/search_list.cpp.o
-[ 96%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/selector_cell.cpp.o
-[ 96%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/svg_image.cpp.o
-[ 97%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/text_box.cpp.o
-[ 97%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_card.cpp.o
-1 warning generated.
-[ 98%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_profile.cpp.o
-[ 98%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_progress_slider.cpp.o
-[ 99%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_source.cpp.o
-[ 99%] Building CXX object CMakeFiles/Switchfin.dir/app/src/view/video_view.cpp.o
-Copying OS X content Switchfin.app/Contents/Resources/app.icns
-[100%] Linking CXX executable Switchfin.app/Contents/MacOS/Switchfin
-ld: library not found for -lstdc++fs
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-make[2]: *** [CMakeFiles/Switchfin.dir/build.make:1187: Switchfin.app/Contents/MacOS/Switchfin] Error 1
-make[1]: *** [CMakeFiles/Makefile2:238: CMakeFiles/Switchfin.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2</pre>
+FAILED tests/dataset/test_minari_dataset.py::test_update_dataset_from_collector_env[arrow-nested/namespace/dummy-dict/test-v0-DummyDictEnv-v0] - OSError: [Errno 28] No space left on device
+= 1 failed, 521 passed, 3 skipped, 21 deselected, 53 warnings in 188.11s (0:03:08) =</pre>
