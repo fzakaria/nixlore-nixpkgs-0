@@ -1,31 +1,31 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libparse-python: init at 0-unstable-2025-12-15
-Date: Fri, 19 Dec 2025 08:51:54 +0000
-Message-ID: <471693.rc2634242635@nixpkgs.nixlore.dev>
-In-Reply-To: <471693.patch.3c05bbcfd5d0@nixpkgs.nixlore.dev>
-References: <471693@nixpkgs.nixlore.dev> <471693.patch.3c05bbcfd5d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-comment: 0.1.0 -> 0.3.0
+Date: Fri, 19 Dec 2025 08:52:22 +0000
+Message-ID: <471758.c3674154255@nixpkgs.nixlore.dev>
+In-Reply-To: <471758@nixpkgs.nixlore.dev>
+References: <471758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471693#discussion_r2634242635
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471758#issuecomment-3674154255
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libparse-python/package.nix b/pkgs/development/python-modules/libparse-python/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    pkgs.yosys
-> +  ];
-> +
-> +  meta = with pkgs.lib; {
-> +    description = "A Python library for parsing Yosys output for LibreLane";
+## `nixpkgs-review` result
 
-I don't think the library is targeted at `LibreLane`, right?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    description = "Python library for parsing Yosys output";
-```
+Command: `nixpkgs-review pr 471758`
+Commit: `b15b6a7ccbe651d8e1325fa84d7b90b47cb28f2f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python312Packages.tree-sitter-grammars.tree-sitter-comment
+- python312Packages.tree-sitter-grammars.tree-sitter-comment.dist
+- python313Packages.tree-sitter-grammars.tree-sitter-comment
+- python313Packages.tree-sitter-grammars.tree-sitter-comment.dist
+- tree-sitter-grammars.tree-sitter-comment
