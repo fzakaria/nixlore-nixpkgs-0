@@ -1,35 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readstat: fix stringop-truncation error
-Date: Fri, 19 Dec 2025 15:40:15 +0000
-Message-ID: <472422.patch.d30669dbc3c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readstat: fix stringop-truncation error
+Date: Fri, 19 Dec 2025 15:40:34 +0000
+Message-ID: <472422.r3599065909@nixpkgs.nixlore.dev>
 In-Reply-To: <472422@nixpkgs.nixlore.dev>
 References: <472422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472422/commits/d30669dbc3c93f725943afe41e3ccc0bee39d923
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472422#pullrequestreview-3599065909
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/readstat/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/re/readstat/package.nix b/pkgs/by-name/re/readstat/package.nix
-index ba0e9097d245..f1861768ce6e 100644
---- a/pkgs/by-name/re/readstat/package.nix
-+++ b/pkgs/by-name/re/readstat/package.nix
-@@ -39,6 +39,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/WizardMac/ReadStat/commit/718d49155e327471ed9bf4a8c157f849f285b46c.patch";
-       hash = "sha256-9hmuFa05b4JlxSzquIxXArOGhbi27A+3y5gH1IDg+R0=";
-     })
-+
-+    # fix stringop-truncation warning
-+    (fetchpatch {
-+      url = "https://github.com/WizardMac/ReadStat/commit/43d4cdec6783b29d0f1d0ae9564507739cd27567.patch";
-+      hash = "sha256-LZtdFdru2y89NvmLqa1sryhfzZX09jEeC2qWJpDS/kI=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `staging-next`, but 42 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto acd4201a3f446eab0e5569da3ef83c5bea07576e d87546cfd0a2bdcbfdc64ebd3348bf3df4fcdae9
+  git push --force-with-lease
+  ```
