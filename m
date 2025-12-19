@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 19.5 -> 19.6
-Date: Fri, 19 Dec 2025 20:57:14 +0000
-Message-ID: <472212.r3600101968@nixpkgs.nixlore.dev>
-In-Reply-To: <472212@nixpkgs.nixlore.dev>
-References: <472212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.75.0 -> 0.76.0
+Date: Fri, 19 Dec 2025 20:57:49 +0000
+Message-ID: <472508.c3676599215@nixpkgs.nixlore.dev>
+In-Reply-To: <472508@nixpkgs.nixlore.dev>
+References: <472508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472212#pullrequestreview-3600101968
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472508#issuecomment-3676599215
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472508`
+Commit: `6d44f0387b97a8f0dd01d0682d129961998761c5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
