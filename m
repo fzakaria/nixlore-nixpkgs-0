@@ -1,36 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/39] squawk: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
-Date: Fri, 19 Dec 2025 22:21:23 +0000
-Message-ID: <472529.patch.7b8ea7963252@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/39] svix-server: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
+Date: Fri, 19 Dec 2025 22:21:24 +0000
+Message-ID: <472529.patch.bd553fbac150@nixpkgs.nixlore.dev>
 In-Reply-To: <472529@nixpkgs.nixlore.dev>
 References: <472529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/7b8ea79632523b4f6a3e91f037cf1b5f1b50d295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/bd553fbac1505646a82b6213ac253a0fd884dd61
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/squawk/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/sv/svix-server/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sq/squawk/package.nix b/pkgs/by-name/sq/squawk/package.nix
-index c043e62664f2..847fbd7e55b0 100644
---- a/pkgs/by-name/sq/squawk/package.nix
-+++ b/pkgs/by-name/sq/squawk/package.nix
-@@ -31,9 +31,11 @@ rustPlatform.buildRustPackage rec {
-     openssl
+diff --git a/pkgs/by-name/sv/svix-server/package.nix b/pkgs/by-name/sv/svix-server/package.nix
+index f1c6934e241e..63fa60e06814 100644
+--- a/pkgs/by-name/sv/svix-server/package.nix
++++ b/pkgs/by-name/sv/svix-server/package.nix
+@@ -30,11 +30,13 @@ rustPlatform.buildRustPackage rec {
+     protobuf
    ];
  
--  OPENSSL_NO_VENDOR = 1;
+-  # needed for internal protobuf c wrapper library
+-  PROTOC = "${protobuf}/bin/protoc";
+-  PROTOC_INCLUDE = "${protobuf}/include";
 +  env = {
-+    OPENSSL_NO_VENDOR = 1;
++    # needed for internal protobuf c wrapper library
++    PROTOC = "${protobuf}/bin/protoc";
++    PROTOC_INCLUDE = "${protobuf}/include";
  
--  LIBPG_QUERY_PATH = libpg_query;
-+    LIBPG_QUERY_PATH = libpg_query;
+-  OPENSSL_NO_VENDOR = 1;
++    OPENSSL_NO_VENDOR = 1;
 +  };
  
-   checkFlags = [
-     # depends on the PostgreSQL version
+   # disable tests because they require postgres and redis to be running
+   doCheck = false;
