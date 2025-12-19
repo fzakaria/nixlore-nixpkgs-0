@@ -1,27 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
-Date: Fri, 19 Dec 2025 15:26:59 +0000
-Message-ID: <472380.rc2635450551@nixpkgs.nixlore.dev>
-In-Reply-To: <472380.rc2635429856@nixpkgs.nixlore.dev>
-References: <472380@nixpkgs.nixlore.dev> <472380.rc2635429856@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.lazygit:_0-unstable-2025-08-06_?= =?utf-8?q?=E2=86=92_0-unstable-2025-12-19?=
+Date: Fri, 19 Dec 2025 15:27:07 +0000
+Message-ID: <472414.c3675493343@nixpkgs.nixlore.dev>
+In-Reply-To: <472414@nixpkgs.nixlore.dev>
+References: <472414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#discussion_r2635450551
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472414#issuecomment-3675493343
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma-engines_6/package.nix b/pkgs/by-name/pr/prisma-engines_6/package.nix
-> @@ -12,14 +11,14 @@
-> [...]
->      owner = "prisma";
->      repo = "prisma-engines";
->      rev = version;
-> -    hash = "sha256-icFgoKIrr3fGSVmSczlMJiT5KSb746kVldtrk+Q0wW8=";
-> +    hash = "sha256-z3GdnrLEMJIGPKXXbz2wrbiGpuNlgYxqg3iYINYTnPI=";
->    };
->  
->    cargoHash = "sha256-PgCfBcmK9RCA5BMacJ5oYEpo2DnBKx2xPbdLb79yCCY=";
-
-Hmm, seems the same to me - just tried to update it and got the same hash :-)
+@NixOS/nixpkgs-merge-bot merge
