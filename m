@@ -1,29 +1,15 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rgl: init at 0.17.0
-Date: Fri, 19 Dec 2025 11:39:46 +0000
-Message-ID: <469914.rc2634821854@nixpkgs.nixlore.dev>
-In-Reply-To: <469914.patch.78d939d62468@nixpkgs.nixlore.dev>
-References: <469914@nixpkgs.nixlore.dev> <469914.patch.78d939d62468@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 11:40:20 +0000
+Message-ID: <469914.c3674740546@nixpkgs.nixlore.dev>
+In-Reply-To: <469914@nixpkgs.nixlore.dev>
+References: <469914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914#discussion_r2634821854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469914#issuecomment-3674740546
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rg/rgl/package.nix b/pkgs/by-name/rg/rgl/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  cargoHash = "sha256-/BeT18tIucgq1b5js+7QX0d1OyF5drNWMAFtv+g/XtM=";
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doInstallCheck = true;
-> +
-> +  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-> +  versionCheckProgramArg = "--version";
-
-This line also.
-
-Reference: https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+Please take a moment and answer questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package.
