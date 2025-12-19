@@ -1,68 +1,63 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] prisma_6, prisma-engines_6: 6.19.0 -> 6.19.1
-Date: Fri, 19 Dec 2025 13:19:29 +0000
-Message-ID: <472380.patch.d2cb87074d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] prisma-engines_6, prisma-engines_7: remove unused `protobuf`
+Date: Fri, 19 Dec 2025 13:19:30 +0000
+Message-ID: <472380.patch.37bba76c4447@nixpkgs.nixlore.dev>
 In-Reply-To: <472380@nixpkgs.nixlore.dev>
 References: <472380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380/commits/d2cb87074d81fe8c6fc4e3eb5a650d7535d5469f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380/commits/37bba76c4447543beb0f764b4a433ab9d9d135cd
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prisma-engines_6/package.nix | 4 ++--
- pkgs/by-name/pr/prisma_6/package.nix         | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/pr/prisma-engines_6/package.nix | 4 ----
+ pkgs/by-name/pr/prisma-engines_7/package.nix | 4 ----
+ 2 files changed, 8 deletions(-)
 
 diff --git a/pkgs/by-name/pr/prisma-engines_6/package.nix b/pkgs/by-name/pr/prisma-engines_6/package.nix
-index e1194e4781ec..fad8f70a5ec2 100644
+index fad8f70a5ec2..555be469683f 100644
 --- a/pkgs/by-name/pr/prisma-engines_6/package.nix
 +++ b/pkgs/by-name/pr/prisma-engines_6/package.nix
-@@ -13,13 +13,13 @@
- # function correctly.
- rustPlatform.buildRustPackage rec {
-   pname = "prisma-engines_6";
--  version = "6.19.0";
-+  version = "6.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma-engines";
-     rev = version;
--    hash = "sha256-icFgoKIrr3fGSVmSczlMJiT5KSb746kVldtrk+Q0wW8=";
-+    hash = "sha256-z3GdnrLEMJIGPKXXbz2wrbiGpuNlgYxqg3iYINYTnPI=";
-   };
- 
-   cargoHash = "sha256-PgCfBcmK9RCA5BMacJ5oYEpo2DnBKx2xPbdLb79yCCY=";
-diff --git a/pkgs/by-name/pr/prisma_6/package.nix b/pkgs/by-name/pr/prisma_6/package.nix
-index 9ff844a86b17..6fa48e1cd119 100644
---- a/pkgs/by-name/pr/prisma_6/package.nix
-+++ b/pkgs/by-name/pr/prisma_6/package.nix
-@@ -14,13 +14,13 @@
+@@ -3,7 +3,6 @@
+   lib,
+   openssl,
+   pkg-config,
+-  protobuf,
+   rustPlatform,
+   stdenv,
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prisma_6";
--  version = "6.19.0";
-+  version = "6.19.1";
+@@ -35,9 +34,6 @@ rustPlatform.buildRustPackage rec {
+     export OPENSSL_DIR=${lib.getDev openssl}
+     export OPENSSL_LIB_DIR=${lib.getLib openssl}/lib
  
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma";
-     rev = finalAttrs.version;
--    hash = "sha256-lFPAu296cQMDnEcLTReSHuLuOz13kd7n0GV+ifcX+lQ=";
-+    hash = "sha256-73cnyg3NnQi2TLcGGhNYs95DRiVPz1LYStNsRw2EBNE=";
-   };
+-    export PROTOC=${protobuf}/bin/protoc
+-    export PROTOC_INCLUDE="${protobuf}/include";
+-
+     export SQLITE_MAX_VARIABLE_NUMBER=250000
+     export SQLITE_MAX_EXPR_DEPTH=10000
  
-   nativeBuildInputs = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 1;
--    hash = "sha256-9v30vhclD+sPcui/VG8dwaC8XGU6QFs/Gu8rjjoQy/w=";
-+    hash = "sha256-y0gxeOeQNZZu3/UEI/DmdhVD8kSrUnK5G/n/WLhiLZ4=";
-   };
+diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
+index 38fb086cc11f..cd6e290704d9 100644
+--- a/pkgs/by-name/pr/prisma-engines_7/package.nix
++++ b/pkgs/by-name/pr/prisma-engines_7/package.nix
+@@ -3,7 +3,6 @@
+   lib,
+   openssl,
+   pkg-config,
+-  protobuf,
+   rustPlatform,
+ }:
  
-   patchPhase = ''
+@@ -34,9 +33,6 @@ rustPlatform.buildRustPackage rec {
+     export OPENSSL_DIR=${lib.getDev openssl}
+     export OPENSSL_LIB_DIR=${lib.getLib openssl}/lib
+ 
+-    export PROTOC=${protobuf}/bin/protoc
+-    export PROTOC_INCLUDE="${protobuf}/include";
+-
+     export SQLITE_MAX_VARIABLE_NUMBER=250000
+     export SQLITE_MAX_EXPR_DEPTH=10000
+ 
