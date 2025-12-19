@@ -1,27 +1,28 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
-Date: Fri, 19 Dec 2025 15:08:11 +0000
-Message-ID: <472380.rc2635392579@nixpkgs.nixlore.dev>
-In-Reply-To: <472380.rc2635380372@nixpkgs.nixlore.dev>
-References: <472380@nixpkgs.nixlore.dev> <472380.rc2635380372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: 0.50.1 -> 0.50.2
+Date: Fri, 19 Dec 2025 15:08:24 +0000
+Message-ID: <472379.c3675424073@nixpkgs.nixlore.dev>
+In-Reply-To: <472379@nixpkgs.nixlore.dev>
+References: <472379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#discussion_r2635392579
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472379#issuecomment-3675424073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Collection of engines that power the core stack for Prisma";
-> +    homepage = "https://www.prisma.io/";
-> +    license = licenses.asl20;
-> +    platforms = platforms.unix;
-> +    mainProgram = "prisma";
-> +    maintainers = with maintainers; [
-> +      tomhoule
+@matthiasbeyer wants to merge this PR.
 
-Removed in https://github.com/NixOS/nixpkgs/pull/472380/commits/daeb6e4836b8cd7b0c2c21dcc06d9d615503933a
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
