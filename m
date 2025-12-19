@@ -1,31 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/39] garage: prepare for structuredAttrs by moving OPENSSL_NO_VENDOR into env
-Date: Fri, 19 Dec 2025 22:21:32 +0000
-Message-ID: <472529.patch.8b9cfbf362c3@nixpkgs.nixlore.dev>
-In-Reply-To: <472529@nixpkgs.nixlore.dev>
-References: <472529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-12 -> 0.2.0-nightly-2025-12-19
+Date: Fri, 19 Dec 2025 22:26:39 +0000
+Message-ID: <472242.c3676883599@nixpkgs.nixlore.dev>
+In-Reply-To: <472242@nixpkgs.nixlore.dev>
+References: <472242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472529/commits/8b9cfbf362c330592af0f2c5f6752263af77c5bd
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472242#issuecomment-3676883599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/garage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@normalcea wants to merge this PR.
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index afca90bbf4ed..393fdd0cedcb 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -45,7 +45,7 @@ let
-         cacert
-       ];
- 
--      OPENSSL_NO_VENDOR = true;
-+      env.OPENSSL_NO_VENDOR = true;
- 
-       # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.1.0/nix/compile.nix#L71-L78
-       # on version changes for checking if changes are required here
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: normalcea is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
