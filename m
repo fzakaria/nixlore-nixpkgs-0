@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] treewide: prepare Rust packages for structuredAttrs by fixing checkFlags
-Date: Fri, 19 Dec 2025 18:26:30 +0000
-Message-ID: <472429.c3676081396@nixpkgs.nixlore.dev>
-In-Reply-To: <472429@nixpkgs.nixlore.dev>
-References: <472429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20250606 -> 20251212
+Date: Fri, 19 Dec 2025 18:27:17 +0000
+Message-ID: <472330.merged.1766168837@nixpkgs.nixlore.dev>
+In-Reply-To: <472330@nixpkgs.nixlore.dev>
+References: <472330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429#issuecomment-3676081396
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472330
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as f1132de3edd383d708572838593a87c85c81a168.
