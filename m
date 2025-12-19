@@ -1,35 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] proot: prepare for structuredAttrs
-Date: Fri, 19 Dec 2025 16:11:04 +0000
-Message-ID: <472437.patch.6a5365973563@nixpkgs.nixlore.dev>
-In-Reply-To: <472437@nixpkgs.nixlore.dev>
-References: <472437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
+Date: Fri, 19 Dec 2025 16:12:27 +0000
+Message-ID: <472380.rc2635575821@nixpkgs.nixlore.dev>
+In-Reply-To: <472380.rc2635543978@nixpkgs.nixlore.dev>
+References: <472380@nixpkgs.nixlore.dev> <472380.rc2635543978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472437/commits/6a5365973563b18123901c76ca9126fcfa43b8f7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#discussion_r2635575821
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pr/prisma-engines_6/package.nix b/pkgs/by-name/pr/prisma-engines_6/package.nix
+> @@ -12,14 +11,14 @@
+> [...]
+> -  version = "6.19.0";
+> +  pname = "prisma-engines_6";
+> +  version = "6.19.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "prisma";
+>      repo = "prisma-engines";
+>      rev = version;
 
-diff --git a/pkgs/by-name/pr/proot/package.nix b/pkgs/by-name/pr/proot/package.nix
-index 02766094fbf8..85f06e549fc8 100644
---- a/pkgs/by-name/pr/proot/package.nix
-+++ b/pkgs/by-name/pr/proot/package.nix
-@@ -43,10 +43,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  makeFlags = [ "-C src" ];
-+  makeFlags = [ "--directory=src" ];
- 
-   postBuild = ''
--    make -C doc proot/man.1
-+    make --directory=doc proot/man.1
-   '';
- 
-   installFlags = [ "PREFIX=${placeholder "out"}" ];
+Done! https://github.com/NixOS/nixpkgs/pull/472380/commits/312848e061354d892094e1ca564e4e49738c17fd
