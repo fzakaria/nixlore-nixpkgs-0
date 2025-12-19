@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flclash: 0.8.90 -> 0.8.91
-Date: Fri, 19 Dec 2025 02:40:42 +0000
-Message-ID: <470096.rc2633378731@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 02:42:07 +0000
+Message-ID: <470096.rc2633381020@nixpkgs.nixlore.dev>
 In-Reply-To: <470096.rc2629554349@nixpkgs.nixlore.dev>
 References: <470096@nixpkgs.nixlore.dev> <470096.rc2629554349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470096#discussion_r2633378731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470096#discussion_r2633381020
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tag = "v${version}";
 > +    preFetch = ''
 
-Please tell upstream, that using git ssh urls in submodules is not suitable for CI systems.
+Not using overrideAttrs is actually an improvment. Also not always is tha majority code correct.
