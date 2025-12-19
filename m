@@ -1,23 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphonePackages.linphone-desktop: build failure on linux-x86_64
-Date: Fri, 19 Dec 2025 13:33:03 +0000
-Message-ID: <470112.c3675107142@nixpkgs.nixlore.dev>
-In-Reply-To: <470112@nixpkgs.nixlore.dev>
-References: <470112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.yojson:_2.2.2_=E2=86=92_3.0.0?=
+Date: Fri, 19 Dec 2025 13:45:05 +0000
+Message-ID: <470071.merged.1766151905@nixpkgs.nixlore.dev>
+In-Reply-To: <470071@nixpkgs.nixlore.dev>
+References: <470071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470112#issuecomment-3675107142
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470071
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> primary problem
-
-There are two problems. I don't know that one of them is primary.
-
-@Naxdy thanks for looking into (and keeping an eye) on this. I was also suspecting AI scrapers, though it's not more than a gut feeling.
-
-> If this is the same thing that is referred to in...
-
-It seems different than just hash instability to me, though I don't know what that issue is about. Indeed it would be good to hear from someone who has seen submodule hash instability elsewhere about whether this is the same issue and what the current state of a fix is.
+Merged into master as e6e7366b0685e13db79a9a71d424f1f0019652cb.
