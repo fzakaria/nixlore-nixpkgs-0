@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katex: 0.16.25 -> 0.16.27
-Date: Fri, 19 Dec 2025 07:38:56 +0000
-Message-ID: <472296.patch.2b0f81cdee82@nixpkgs.nixlore.dev>
-In-Reply-To: <472296@nixpkgs.nixlore.dev>
-References: <472296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: fix arrow-azurefs-test
+Date: Fri, 19 Dec 2025 07:43:14 +0000
+Message-ID: <472089.merged.1766130194@nixpkgs.nixlore.dev>
+In-Reply-To: <472089@nixpkgs.nixlore.dev>
+References: <472089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472296/commits/2b0f81cdee82bb1609f59abf070a34fc94237186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472089
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ka/katex/package.nix b/pkgs/by-name/ka/katex/package.nix
-index 3c01de945680..3510d173bbf6 100644
---- a/pkgs/by-name/ka/katex/package.nix
-+++ b/pkgs/by-name/ka/katex/package.nix
-@@ -10,18 +10,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "katex";
--  version = "0.16.25";
-+  version = "0.16.27";
- 
-   src = fetchFromGitHub {
-     owner = "katex";
-     repo = "katex";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XwKjoXkn96YNxrBv2qcUSqKMtHxz9+levevc4Rz1SYw=";
-+    hash = "sha256-bw5W8TkM31aeqQ6eJae8voW75RvvUjeTdu7aPQ+lAa0=";
-   };
- 
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-vPYzt+ZBbi1sR7T1I08f/syTnN8hnUTqH4fKCBiFIM0=";
-+    hash = "sha256-bRzYuiYDAz9LTcaUgI0dvfxU/eo0uTSz0pPP7dH5XW8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging-next as c3f33f45e89a8cb8e505f5f23afc13023c1b0d1e.
