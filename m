@@ -1,19 +1,21 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.torchao, python3Packages.torchtune: disable tests that fail on darwin, adopt
-Date: Fri, 19 Dec 2025 13:05:01 +0000
-Message-ID: <471546.c3675008361@nixpkgs.nixlore.dev>
-In-Reply-To: <471546@nixpkgs.nixlore.dev>
-References: <471546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25603.1 -> 5.3.0-2.25604.5
+Date: Fri, 19 Dec 2025 13:58:03 +0000
+Message-ID: <471327.r3598718722@nixpkgs.nixlore.dev>
+In-Reply-To: <471327@nixpkgs.nixlore.dev>
+References: <471327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471546#issuecomment-3675008361
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471327#pullrequestreview-3598718722
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this, I also have tests failing (hanging forever) on x86-64 Linux/NixOS.
+Approved.
 
-```shell
-nix-build -I nixpkgs=. --arg config '{ allowUnfree = true; cudaSupport = true; openclSupport = true; rocmSupport = false;}' --option allow-import-from-derivation false -A python313Packages.torchao
-```
+LGTM.  I guess we could improve dotnet-hook to make this sort of patching less hacky.
+
+I guess in theory this could be backported since it shouldn't break with old-sdk projects, but it seems a little risky.  Maybe we should wait a bit?
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
