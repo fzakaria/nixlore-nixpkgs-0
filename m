@@ -1,16 +1,19 @@
-From: "lopter" <lopter@users.noreply.github.com>
+From: "Louis Opter" <louis@andyl.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.exceptiongroup: 1.3.0 -> 1.3.1 (fix build on Python 3.14)
-Date: Fri, 19 Dec 2025 20:44:19 +0000
-Message-ID: <472504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.exceptiongroup: 1.3.0 -> 1.3.1 (fix build on Python 3.14)
+Date: Fri, 19 Dec 2025 20:44:20 +0000
+Message-ID: <472504.patch.f9489b4b1058@nixpkgs.nixlore.dev>
+In-Reply-To: <472504@nixpkgs.nixlore.dev>
+References: <472504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472504/commits/f9489b4b105874bd6551a91e734dfafcc9e66171
 X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This new version includes a fix for the following build failure:
+
 ```
 ============================= test session starts ==============================
 platform linux -- Python 3.14.0, pytest-8.4.2, pluggy-1.6.0
@@ -50,49 +53,34 @@ FAILED tests/test_exceptions.py::DeepRecursionInSplitAndSubgroup::test_deep_spli
 FAILED tests/test_exceptions.py::DeepRecursionInSplitAndSubgroup::test_deep_subgroup - AssertionError: RecursionError not raised
 =================== 2 failed, 89 passed, 11 skipped in 1.35s ===================
 ```
+
 See:
 
 - https://github.com/agronholm/exceptiongroup/issues/148
 - https://github.com/agronholm/exceptiongroup/releases/tag/1.3.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/exceptiongroup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472504
-base-commit: d8adca8ee99413b91973248963988c92c94f51c3
+diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
+index 2e8cdbff1c70..6f995ae21551 100644
+--- a/pkgs/development/python-modules/exceptiongroup/default.nix
++++ b/pkgs/development/python-modules/exceptiongroup/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "exceptiongroup";
+-  version = "1.3.0";
++  version = "1.3.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = "exceptiongroup";
+     tag = version;
+-    hash = "sha256-b3Z1NsYKp0CecUq8kaC/j3xR/ZZHDIw4MhUeadizz88=";
++    hash = "sha256-3WInufN+Pp6vB/Gik6e8V1a34Dr/oiH3wDMB+2lHRMM=";
+   };
+ 
+   build-system = [ flit-scm ];
