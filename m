@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] holo-daemon: fix for structuredAttrs
-Date: Fri, 19 Dec 2025 13:11:37 +0000
-Message-ID: <472376.patch.4e1c5fce6dd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] idmail: fix for structuredAttrs
+Date: Fri, 19 Dec 2025 13:11:38 +0000
+Message-ID: <472376.patch.e54090b5683a@nixpkgs.nixlore.dev>
 In-Reply-To: <472376@nixpkgs.nixlore.dev>
 References: <472376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472376/commits/4e1c5fce6dd537166f39e8f8ecbdb978981cdcaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472376/commits/e54090b5683a20042fc53768bad6dd107058d446
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/holo-daemon/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/id/idmail/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ho/holo-daemon/package.nix b/pkgs/by-name/ho/holo-daemon/package.nix
-index c71f737c54f8..10b86b93b7a1 100644
---- a/pkgs/by-name/ho/holo-daemon/package.nix
-+++ b/pkgs/by-name/ho/holo-daemon/package.nix
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-YZ2c6W6CCqgyN+6i7Vh5fWLKw8L4pUqvq/tDO/Q/kf0=";
+diff --git a/pkgs/by-name/id/idmail/package.nix b/pkgs/by-name/id/idmail/package.nix
+index 7c955fd469d1..41b05845bccf 100644
+--- a/pkgs/by-name/id/idmail/package.nix
++++ b/pkgs/by-name/id/idmail/package.nix
+@@ -34,8 +34,10 @@ rustPlatform.buildRustPackage rec {
  
-   # Use rust nightly features
+   cargoHash = "sha256-UcS2gAoa2fzPu6hh8I5sXSHHbAmzsecT44Ju2CVsK0Q=";
+ 
 -  RUSTC_BOOTSTRAP = 1;
-+  env.RUSTC_BOOTSTRAP = 1;
+-  RUSTFLAGS = "--cfg=web_sys_unstable_apis";
++  env = {
++    RUSTC_BOOTSTRAP = 1;
++    RUSTFLAGS = "--cfg=web_sys_unstable_apis";
++  };
  
    nativeBuildInputs = [
-     cmake
+     wasm-bindgen-cli_0_2_100
