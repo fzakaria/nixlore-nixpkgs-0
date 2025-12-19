@@ -1,17 +1,23 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cosmic: missing panel icons
-Date: Fri, 19 Dec 2025 13:03:59 +0000
-Message-ID: <470057.c3675005498@nixpkgs.nixlore.dev>
-In-Reply-To: <470057@nixpkgs.nixlore.dev>
-References: <470057@nixpkgs.nixlore.dev>
+Subject: Re: linphonePackages.linphone-desktop: build failure on linux-x86_64
+Date: Fri, 19 Dec 2025 13:33:03 +0000
+Message-ID: <470112.c3675107142@nixpkgs.nixlore.dev>
+In-Reply-To: <470112@nixpkgs.nixlore.dev>
+References: <470112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470057#issuecomment-3675005498
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470112#issuecomment-3675107142
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Findings so far: 
-- Yes, the issue is reproducible with the snippet you gave.
-- I downgraded `cosmic-panel` to `beta.8` and yet this isn't resolved. It seems to me that this is influenced by change in another core COSMIC package.
+> primary problem
+
+There are two problems. I don't know that one of them is primary.
+
+@Naxdy thanks for looking into (and keeping an eye) on this. I was also suspecting AI scrapers, though it's not more than a gut feeling.
+
+> If this is the same thing that is referred to in...
+
+It seems different than just hash instability to me, though I don't know what that issue is about. Indeed it would be good to hear from someone who has seen submodule hash instability elsewhere about whether this is the same issue and what the current state of a fix is.
