@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moor: 2.9.5 -> 2.9.6
-Date: Fri, 19 Dec 2025 09:03:06 +0000
-Message-ID: <472317.patch.0eb8987a95ae@nixpkgs.nixlore.dev>
-In-Reply-To: <472317@nixpkgs.nixlore.dev>
-References: <472317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slmd: init at 0.1.5
+Date: Fri, 19 Dec 2025 09:05:22 +0000
+Message-ID: <472313.c3674194191@nixpkgs.nixlore.dev>
+In-Reply-To: <472313@nixpkgs.nixlore.dev>
+References: <472313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472317/commits/0eb8987a95aeb18d82a95b5af893d382c13f35a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472313#issuecomment-3674194191
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moor/package.nix b/pkgs/by-name/mo/moor/package.nix
-index 61acea869d88..22f2bd1c46df 100644
---- a/pkgs/by-name/mo/moor/package.nix
-+++ b/pkgs/by-name/mo/moor/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "moor";
--  version = "2.9.5";
-+  version = "2.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "moor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oyxDVhP2pzHqaDyGrKPNRGzvMH3Bwdi6tYYCjo+CweQ=";
-+    hash = "sha256-bvfbdNZvixfrCcN1oKBcKKWDolw/1H+GxRDrjKRkUQ0=";
-   };
- 
--  vendorHash = "sha256-l1XeVZ4FyQDu2sKo4/SieBbwUicq3gNE3D/0m6fcGt8=";
-+  vendorHash = "sha256-Zz0k/N5GnKTj+4h4l8sddJgFowB0obNTDHke1sETbaE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472313`
+Commit: `c4ff9675d6ee073fd5aaf14c5d9b89d0a1a3e75e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.slmd
+- python312Packages.slmd.dist
+- python313Packages.slmd
+- python313Packages.slmd.dist
