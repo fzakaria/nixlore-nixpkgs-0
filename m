@@ -1,40 +1,211 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.galois: 0.4.7 -> 0.4.10
-Date: Fri, 19 Dec 2025 16:45:52 +0000
-Message-ID: <472443.patch.b975cf986388@nixpkgs.nixlore.dev>
-In-Reply-To: <472443@nixpkgs.nixlore.dev>
-References: <472443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages: update on 2025-12-19
+Date: Fri, 19 Dec 2025 16:46:42 +0000
+Message-ID: <472413.c3675775439@nixpkgs.nixlore.dev>
+In-Reply-To: <472413@nixpkgs.nixlore.dev>
+References: <472413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472443/commits/b975cf986388172f04e05a122e1e4e6f7e3ec0f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472413#issuecomment-3675775439
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/galois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/galois/default.nix b/pkgs/development/python-modules/galois/default.nix
-index 4931d8b2e7b1..1c2f3b3f30c7 100644
---- a/pkgs/development/python-modules/galois/default.nix
-+++ b/pkgs/development/python-modules/galois/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "galois";
--  version = "0.4.7";
-+  version = "0.4.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "mhostetter";
-     repo = "galois";
-     tag = "v${version}";
--    hash = "sha256-YVAmjmkAhU518x+eCCgA6RY99XPQ5s+xvonkaoc5t8A=";
-+    hash = "sha256-0Fj/KYfR6SVfG7/uTo0mNrU1mv/QkKD8ja1dyDYVG/0=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472413`
+Commit: `77a1bc61a2258d967470bd50f8e73df5f81dd9ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 42 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.mini-test
+- lua51Packages.moonscript
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.mini-test (lua52Packages.mini-test)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.lze
+- lua53Packages.mini-test
+- lua53Packages.moonscript
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.lze
+- lua54Packages.mini-test
+- lua54Packages.moonscript
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.mini-test
+- luajitPackages.moonscript
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- mpvScripts.mpv-webm
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.mini-test
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 41 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.mini-test
+- lua51Packages.moonscript
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.mini-test (lua52Packages.mini-test)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.lze
+- lua53Packages.mini-test
+- lua53Packages.moonscript
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.lze
+- lua54Packages.mini-test
+- lua54Packages.moonscript
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.mini-test
+- luajitPackages.moonscript
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- mpvScripts.mpv-webm
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.mini-test
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 42 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.mini-test
+- lua51Packages.moonscript
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.mini-test (lua52Packages.mini-test)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.lze
+- lua53Packages.mini-test
+- lua53Packages.moonscript
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.lze
+- lua54Packages.mini-test
+- lua54Packages.moonscript
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.mini-test
+- luajitPackages.moonscript
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- mpvScripts.mpv-webm
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.mini-test
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 42 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.lze
+- lua51Packages.lzextras
+- lua51Packages.mini-test
+- lua51Packages.moonscript
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.lze (lua52Packages.lze)
+- luaPackages.mini-test (lua52Packages.mini-test)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.lze
+- lua53Packages.mini-test
+- lua53Packages.moonscript
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.lze
+- lua54Packages.mini-test
+- lua54Packages.moonscript
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.lze
+- luajitPackages.lzextras
+- luajitPackages.mini-test
+- luajitPackages.moonscript
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- mpvScripts.mpv-webm
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lze
+- vimPlugins.lzextras
+- vimPlugins.mini-test
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.vectorcode-nvim
