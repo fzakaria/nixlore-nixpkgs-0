@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calico-typha: 3.31.2 -> 3.31.3
-Date: Fri, 19 Dec 2025 20:51:59 +0000
-Message-ID: <472507.patch.a05672ee5128@nixpkgs.nixlore.dev>
-In-Reply-To: <472507@nixpkgs.nixlore.dev>
-References: <472507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly-qt5: 0.5.28 -> 0.5.29
+Date: Fri, 19 Dec 2025 20:52:01 +0000
+Message-ID: <472289.r3600087105@nixpkgs.nixlore.dev>
+In-Reply-To: <472289@nixpkgs.nixlore.dev>
+References: <472289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472507/commits/a05672ee51289fbf9a26e16647023cc5c49c5f18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472289#pullrequestreview-3600087105
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 8854fa0e1973..07390f2e637f 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -14,16 +14,16 @@ builtins.mapAttrs
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "3.31.2";
-+      version = "3.31.3";
- 
-       src = fetchFromGitHub {
-         owner = "projectcalico";
-         repo = "calico";
-         rev = "v${version}";
--        hash = "sha256-kbyKWvuK68ObFcOh9oYrY0oabRpzaS8lCuq80US9e3M=";
-+        hash = "sha256-w+dStKYbytNekl3HxBAek8kS+FC5Aeu7OEU4SIFLURY=";
-       };
- 
--      vendorHash = "sha256-vBFL9HOV93PLy0NkA6sIPDpwsRRpnhAQxRK1ggSqGAk=";
-+      vendorHash = "sha256-J9X7W7UozsxNlXQwXYeDi++KkyjxwtnYvs4EkUq4Vec=";
- 
-       inherit doCheck subPackages;
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
