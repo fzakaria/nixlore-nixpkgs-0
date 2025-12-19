@@ -1,27 +1,19 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-runner: 11.3.1 -> 12.2.0
-Date: Fri, 19 Dec 2025 15:31:24 +0000
-Message-ID: <472367.c3675506711@nixpkgs.nixlore.dev>
-In-Reply-To: <472367@nixpkgs.nixlore.dev>
-References: <472367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 49.0 -> 50.0
+Date: Fri, 19 Dec 2025 15:32:48 +0000
+Message-ID: <472306.r3599041143@nixpkgs.nixlore.dev>
+In-Reply-To: <472306@nixpkgs.nixlore.dev>
+References: <472306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472367#issuecomment-3675506711
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472306#pullrequestreview-3599041143
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for the quick update. Looks good.
 
-Command: `nixpkgs-review pr 472367`
-Commit: `5339acbc74f8cd94cc3affd597c12ed2e64670ed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- forgejo-runner
+Reviewed-by: snue <snue@users.noreply.github.com>
