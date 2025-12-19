@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: 6.1.1 -> 6.1.2
-Date: Fri, 19 Dec 2025 00:38:22 +0000
-Message-ID: <472211.r3595885264@nixpkgs.nixlore.dev>
-In-Reply-To: <472211@nixpkgs.nixlore.dev>
-References: <472211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readline: update mingw patches
+Date: Fri, 19 Dec 2025 00:40:17 +0000
+Message-ID: <472232.c3672890916@nixpkgs.nixlore.dev>
+In-Reply-To: <472232@nixpkgs.nixlore.dev>
+References: <472232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472211#pullrequestreview-3595885264
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472232#issuecomment-3672890916
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+cc @trofi
