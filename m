@@ -1,23 +1,19 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
-Date: Fri, 19 Dec 2025 15:01:52 +0000
-Message-ID: <472119.rc2635374294@nixpkgs.nixlore.dev>
-In-Reply-To: <472119.rc2632546702@nixpkgs.nixlore.dev>
-References: <472119@nixpkgs.nixlore.dev> <472119.rc2632546702@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 15:02:08 +0000
+Message-ID: <472119.rc2635375238@nixpkgs.nixlore.dev>
+In-Reply-To: <472119.rc2632544737@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev> <472119.rc2632544737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2635374294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#discussion_r2635375238
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -3107,7 +3112,7 @@ assertNoAdditions {
->  
->    refactoring-nvim = super.refactoring-nvim.overrideAttrs {
->      dependencies = with self; [
-> -      nvim-treesitter
-> +      nvim-treesitter-legacy
+> @@ -3023,7 +3028,7 @@ assertNoAdditions {
+>    playground = super.playground.overrideAttrs {
 
-Removed in https://github.com/NixOS/nixpkgs/pull/472194
+Removed in https://github.com/NixOS/nixpkgs/pull/472206
