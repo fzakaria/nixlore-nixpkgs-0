@@ -1,15 +1,17 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: 2.8.0 -> 2.9.0
-Date: Fri, 19 Dec 2025 17:32:21 +0000
-Message-ID: <472442.c3675934652@nixpkgs.nixlore.dev>
-In-Reply-To: <472442@nixpkgs.nixlore.dev>
-References: <472442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gjs: add gtk3 and gtk4 to buildInputs
+Date: Fri, 19 Dec 2025 17:32:34 +0000
+Message-ID: <472400.r3599466262@nixpkgs.nixlore.dev>
+In-Reply-To: <472400@nixpkgs.nixlore.dev>
+References: <472400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472442#issuecomment-3675934652
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472400#pullrequestreview-3599466262
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, nvm, it completed successfully for me, the heck
+Changes requested.
+
+Those are test only dependencies, Just add `(lib.mesonBool "skip_gtk_tests" finalAttrs.finalPackage.doCheck)`  to `mesonFlags` or something.
