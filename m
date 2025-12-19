@@ -1,26 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixpkgs-plugin-update: improve commit message generation
+Subject: [PATCH 0/1] [release-25.11] pretix: 2025.9.2 -> 2025.9.3
 Date: Fri, 19 Dec 2025 15:41:31 +0000
-Message-ID: <472423@nixpkgs.nixlore.dev>
+Message-ID: <472424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472423
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472424
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enhance commit messages to differentiate between single plugin updates and bulk updates. Single plugin updates now show version transitions (e.g., "vimPlugins.telescope-nvim: 1.0 -> 1.1"), while bulk updates use a date-based format.
+https://pretix.eu/about/en/blog/20251219-release-2025-10-1/
+
+Fixes: CVE-2025-14881
 
 ## Things done
 
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -51,5 +53,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/472423
-base-commit: 6aea433cd4bb90511f905fdab83c1bcb8cba234f
+GitHub: https://github.com/NixOS/nixpkgs/pull/472424
+base-commit: 7a0f7bfacda008fcd0ae46ef106d7c7dfe53596e
