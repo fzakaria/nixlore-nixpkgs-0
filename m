@@ -1,42 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.asteval: 1.0.7 -> 1.0.8
-Date: Fri, 19 Dec 2025 10:40:25 +0000
-Message-ID: <472304.c3674554775@nixpkgs.nixlore.dev>
-In-Reply-To: <472304@nixpkgs.nixlore.dev>
-References: <472304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gophie: init at 2.3.3
+Date: Fri, 19 Dec 2025 10:42:43 +0000
+Message-ID: <472348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472304#issuecomment-3674554775
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472348
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In this PR, I add [Gophie](https://github.com/jankammerath/gophie), a modern, graphical and cross-platform client for the Gopher protocol.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 472304`
-Commit: `910138b43c65a86bc66b9b98b665bc2fec060e32`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- checkov
-- checkov.dist
-- hledger-utils (python313Packages.hledger-utils)
-- hledger-utils.dist (python313Packages.hledger-utils.dist)
-- jrnl
-- jrnl.dist
-- python312Packages.asteval
-- python312Packages.asteval.dist
-- python312Packages.hledger-utils
-- python312Packages.hledger-utils.dist
-- python312Packages.lmfit
-- python312Packages.lmfit.dist
-- python313Packages.asteval
-- python313Packages.asteval.dist
-- python313Packages.lmfit
-- python313Packages.lmfit.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472348
+base-commit: 8b5979d6d5fcbaa997a03d79b9cfbe3f5314d011
