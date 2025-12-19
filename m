@@ -1,28 +1,17 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lx-music-desktop: add desktop item and icons
-Date: Fri, 19 Dec 2025 14:01:25 +0000
-Message-ID: <472389.c3675193393@nixpkgs.nixlore.dev>
-In-Reply-To: <472389@nixpkgs.nixlore.dev>
-References: <472389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corretto25: init at 25.0.1.9.1
+Date: Fri, 19 Dec 2025 14:02:14 +0000
+Message-ID: <472392.rc2635198665@nixpkgs.nixlore.dev>
+In-Reply-To: <472392.patch.0798dd88d03c@nixpkgs.nixlore.dev>
+References: <472392@nixpkgs.nixlore.dev> <472392.patch.0798dd88d03c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472389#issuecomment-3675193393
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472392#discussion_r2635198665
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 472389`
-Commit: `e08e9750cbeed8227faa3ca99a2bb65742fd0281`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lx-music-desktop
-- nixpkgs-manual
+Instead of adding `extraNativeBuildInputs`, I might as well simply add `pandoc` to all corretto builds, eventhough it is only used starting at v25. 🤔
