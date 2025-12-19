@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figuld" <figuld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ban.spellright: 3.0.146 -> 3.0.148
-Date: Fri, 19 Dec 2025 22:04:57 +0000
-Message-ID: <472524.patch.ebe398333ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <472524@nixpkgs.nixlore.dev>
-References: <472524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncer-{client,ui-qt}: 1.5.3-qt6 -> 1.5.5-qt6
+Date: Fri, 19 Dec 2025 22:05:40 +0000
+Message-ID: <472416.c3676800984@nixpkgs.nixlore.dev>
+In-Reply-To: <472416@nixpkgs.nixlore.dev>
+References: <472416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472524/commits/ebe398333ecda262082a684331a3a26bed64b3b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472416#issuecomment-3676800984
+X-GitHub-Login: figuld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> What have you tested?
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 73878424cfc4..6cc231582ce7 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -481,8 +481,8 @@ let
-         mktplcRef = {
-           publisher = "ban";
-           name = "spellright";
--          version = "3.0.146";
--          hash = "sha256-gvj5vWA8VAy5Ohtkn9vsx7MswgVAcxYOLm+ifKhjLz0=";
-+          version = "3.0.148";
-+          hash = "sha256-h1xKEpKg4j7mGw3EQQDPZBDBDY/xjk2lsGk0ktd2ems=";
-         };
-         meta = {
-           description = "Visual Studio Code extension for Spellchecker";
+I launched the game, it works.
+
+> And could you add yourself to maintainers (in a following commit) too?
+
+I don't think I would have the time and commitment to do more update for the package in the future.
+Maybe the author @ChristopherHX would be interested, if he is still using NixOS.
