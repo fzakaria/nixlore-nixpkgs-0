@@ -1,15 +1,27 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] fluffychat-web: remove reference to rust sysroot
-Date: Fri, 19 Dec 2025 16:13:30 +0000
-Message-ID: <472116.c3675638978@nixpkgs.nixlore.dev>
-In-Reply-To: <472116@nixpkgs.nixlore.dev>
-References: <472116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-runner: 11.3.1 -> 12.2.0
+Date: Fri, 19 Dec 2025 16:15:43 +0000
+Message-ID: <472367.c3675646291@nixpkgs.nixlore.dev>
+In-Reply-To: <472367@nixpkgs.nixlore.dev>
+References: <472367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472116#issuecomment-3675638978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472367#issuecomment-3675646291
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472367`
+Commit: `5339acbc74f8cd94cc3affd597c12ed2e64670ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-runner
