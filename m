@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfel: 1.3.4 -> 1.3.5
-Date: Fri, 19 Dec 2025 21:08:11 +0000
-Message-ID: <472343.merged.1766178491@nixpkgs.nixlore.dev>
-In-Reply-To: <472343@nixpkgs.nixlore.dev>
-References: <472343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talhelper: 3.0.41 -> 3.0.42
+Date: Fri, 19 Dec 2025 21:08:16 +0000
+Message-ID: <472336.r3600131095@nixpkgs.nixlore.dev>
+In-Reply-To: <472336@nixpkgs.nixlore.dev>
+References: <472336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472336#pullrequestreview-3600131095
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52d754acb256afd86a43f04b2bf25fa0b08bd116.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
