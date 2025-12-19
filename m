@@ -1,15 +1,17 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphonePackages.linphone-desktop: build failure on linux-x86_64
-Date: Fri, 19 Dec 2025 12:50:37 +0000
-Message-ID: <470112.c3674967805@nixpkgs.nixlore.dev>
-In-Reply-To: <470112@nixpkgs.nixlore.dev>
-References: <470112@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic: missing panel icons
+Date: Fri, 19 Dec 2025 13:03:59 +0000
+Message-ID: <470057.c3675005498@nixpkgs.nixlore.dev>
+In-Reply-To: <470057@nixpkgs.nixlore.dev>
+References: <470057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470112#issuecomment-3674967805
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470057#issuecomment-3675005498
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is the same thing that is referred to in [this comment](https://github.com/NixOS/nixpkgs/pull/444603#discussion_r2365634607), then it's already a known issue. Perhaps @philiptaron can shed some light on this? And also whether this issue is already tracked somewhere.
+Findings so far: 
+- Yes, the issue is reproducible with the snippet you gave.
+- I downgraded `cosmic-panel` to `beta.8` and yet this isn't resolved. It seems to me that this is influenced by change in another core COSMIC package.
