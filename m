@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-12-19
-Date: Fri, 19 Dec 2025 16:30:56 +0000
-Message-ID: <472399.c3675712748@nixpkgs.nixlore.dev>
-In-Reply-To: <472399@nixpkgs.nixlore.dev>
-References: <472399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.5.5 -> 0.5.6
+Date: Fri, 19 Dec 2025 16:32:28 +0000
+Message-ID: <472436.c3675720044@nixpkgs.nixlore.dev>
+In-Reply-To: <472436@nixpkgs.nixlore.dev>
+References: <472436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472399#issuecomment-3675712748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472436#issuecomment-3675720044
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,88 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 472399`
-Commit: `9db45a04b5a916ebc07a18c686f5553a52eaccf3`
+Command: `nixpkgs-review pr 472436`
+Commit: `b8e032d57ff9eb1208e9714ec7a8d801e77de9d6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 1 package built:
 
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 15 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 15 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.avante-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.vectorcode-nvim
+- serie
