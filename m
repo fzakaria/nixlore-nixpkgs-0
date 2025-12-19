@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.453 -> 0.0.456
-Date: Fri, 19 Dec 2025 21:28:22 +0000
-Message-ID: <472489.r3600190859@nixpkgs.nixlore.dev>
-In-Reply-To: <472489@nixpkgs.nixlore.dev>
-References: <472489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.bsnes: 0-unstable-2025-11-14 -> 0-unstable-2025-12-19
+Date: Fri, 19 Dec 2025 21:29:30 +0000
+Message-ID: <472501.r3600193153@nixpkgs.nixlore.dev>
+In-Reply-To: <472501@nixpkgs.nixlore.dev>
+References: <472501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472489#pullrequestreview-3600190859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472501#pullrequestreview-3600193153
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
