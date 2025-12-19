@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitex: 0.15.2 -> 0.15.3
-Date: Fri, 19 Dec 2025 09:00:04 +0000
-Message-ID: <472314.patch.839cf7f26e26@nixpkgs.nixlore.dev>
-In-Reply-To: <472314@nixpkgs.nixlore.dev>
-References: <472314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512181 -> 0.1.202512191
+Date: Fri, 19 Dec 2025 09:01:23 +0000
+Message-ID: <472301.merged.1766134883@nixpkgs.nixlore.dev>
+In-Reply-To: <472301@nixpkgs.nixlore.dev>
+References: <472301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472314/commits/839cf7f26e269511f1d728f36eb5ccd9f82b88ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kitex/package.nix b/pkgs/by-name/ki/kitex/package.nix
-index be6a542796d8..807cd4dbfe2b 100644
---- a/pkgs/by-name/ki/kitex/package.nix
-+++ b/pkgs/by-name/ki/kitex/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kitex";
--  version = "0.15.2";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "cloudwego";
-     repo = "kitex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1nEyjEnG58+5Xnxcd4XCyTTa17nJfeHr2KJCaPcazhE=";
-+    hash = "sha256-ynWtLQjiBDPYQ8YgjdiGCR/dI5krLyFFdv4kyEcCRYI=";
-   };
- 
--  vendorHash = "sha256-9o+9HVC6WRhKhAKnN6suumNBKS2y392A6vQCQYtRsfM=";
-+  vendorHash = "sha256-CldQslLyPOr8b6Mskuvoe+5AyXNxyLOmIjCw0vi73xk=";
- 
-   subPackages = [ "tool/cmd/kitex" ];
- 
+Merged into master as 9523588f995b925bf0110deb8ba49305e965a8d4.
