@@ -1,48 +1,47 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] libredirect: add 'connect' for AF_UNIX
-Date: Fri, 19 Dec 2025 11:06:25 +0000
-Message-ID: <472352.patch.599a2f2fbe70@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] libredirect: add 'openat64'
+Date: Fri, 19 Dec 2025 11:06:26 +0000
+Message-ID: <472352.patch.ee4dd307bb6f@nixpkgs.nixlore.dev>
 In-Reply-To: <472352@nixpkgs.nixlore.dev>
 References: <472352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/599a2f2fbe701b9ca2f12e9a97b77fc878e4cd0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472352/commits/ee4dd307bb6f366c87d4b408025ed909e55a168f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libredirect/libredirect.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/by-name/li/libredirect/libredirect.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/by-name/li/libredirect/libredirect.c b/pkgs/by-name/li/libredirect/libredirect.c
-index 15dd549a6bcb..bb88453216a6 100644
+index bb88453216a6..011b5e6965c5 100644
 --- a/pkgs/by-name/li/libredirect/libredirect.c
 +++ b/pkgs/by-name/li/libredirect/libredirect.c
-@@ -130,6 +130,25 @@ WRAPPER(int, bind)(int socket, const struct sockaddr *addr, socklen_t addr_len)
+@@ -197,6 +197,24 @@ WRAPPER(int, openat)(int dirfd, const char * path, int flags, ...)
  }
- WRAPPER_DEF(bind)
+ WRAPPER_DEF(openat)
  
-+WRAPPER(int, connect)(int socket, const struct sockaddr *addr, socklen_t addr_len)
++// In musl libc, openat64 is simply a macro for openat
++#if !defined(__APPLE__) && !defined(openat64)
++WRAPPER(int, openat64)(int dirfd, const char * path, int flags, ...)
 +{
-+    int (*connect_real) (int, const struct sockaddr *, socklen_t) = LOOKUP_REAL(connect);
-+    char buf[PATH_MAX];
-+    const struct sockaddr *real_addr = addr;
-+    if (addr->sa_family == AF_UNIX) {
-+	    struct sockaddr_un real_addr_un = *(struct sockaddr_un *)addr;
-+	    const char *sun_path = rewrite(real_addr_un.sun_path, buf);
-+	    if (sun_path != real_addr_un.sun_path) {
-+		    strncpy(real_addr_un.sun_path, buf, sizeof(real_addr_un.sun_path) - 1);
-+		    real_addr_un.sun_path[sizeof(real_addr_un.sun_path) - 1] = '\0';
-+		    real_addr = (struct sockaddr *)&real_addr_un;
-+		    addr_len = offsetof(struct sockaddr_un, sun_path) + strlen(real_addr_un.sun_path) + 1;
-+	    }
++    int (*openat64_real) (int, const char *, int, ...) = LOOKUP_REAL(openat64);
++    mode_t mode = 0;
++    if (open_needs_mode(flags)) {
++        va_list ap;
++        va_start(ap, flags);
++        mode = va_arg(ap, mode_t);
++        va_end(ap);
 +    }
-+    return connect_real(socket, real_addr, addr_len);
++    char buf[PATH_MAX];
++    return openat64_real(dirfd, rewrite(path, buf), flags, mode);
 +}
-+WRAPPER_DEF(connect)
++WRAPPER_DEF(openat64)
++#endif
 +
- WRAPPER(int, open)(const char * path, int flags, ...)
+ WRAPPER(FILE *, fopen)(const char * path, const char * mode)
  {
-     int (*open_real) (const char *, int, ...) = LOOKUP_REAL(open);
+     FILE * (*fopen_real) (const char *, const char *) = LOOKUP_REAL(fopen);
