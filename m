@@ -1,35 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libparse-python: init at 0-unstable-2025-12-15
-Date: Fri, 19 Dec 2025 09:03:20 +0000
-Message-ID: <471693.rc2634273507@nixpkgs.nixlore.dev>
-In-Reply-To: <471693.patch.3c05bbcfd5d0@nixpkgs.nixlore.dev>
-References: <471693@nixpkgs.nixlore.dev> <471693.patch.3c05bbcfd5d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-comment: 0.1.0 -> 0.3.0
+Date: Fri, 19 Dec 2025 09:04:07 +0000
+Message-ID: <471758.merged.1766135047@nixpkgs.nixlore.dev>
+In-Reply-To: <471758@nixpkgs.nixlore.dev>
+References: <471758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471693#discussion_r2634273507
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471758
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libparse-python/package.nix b/pkgs/development/python-modules/libparse-python/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    setuptools
-> +    pybind11
-> +  ];
-> +
-> +  buildInputs = [
-> +    pkgs.yosys
-> +  ];
-> +
-
-```suggestion
-
-  nativeCheckInputs = with python3Packages; [
-    pytestCheckHook
-  ];
-
-  pythonImportsCheck = [ "libparse" ];
-    
-```
+Merged into master as 63e3cd6fb8cc5526803bef33309a6d425cdf34e3.
