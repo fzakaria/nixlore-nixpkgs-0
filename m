@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] oxker: prepare for structuredAttrs
-Date: Fri, 19 Dec 2025 15:54:53 +0000
-Message-ID: <472429.patch.e628e08c41ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/27] phira-unwrapped: prepare for structuredAttrs
+Date: Fri, 19 Dec 2025 15:54:54 +0000
+Message-ID: <472429.patch.999d4028d853@nixpkgs.nixlore.dev>
 In-Reply-To: <472429@nixpkgs.nixlore.dev>
 References: <472429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429/commits/e628e08c41ef5b4a8dcb1f0624266d24c93611c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429/commits/999d4028d8536913adbfd766c55e09bc6f3f793d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ph/phira-unwrapped/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ox/oxker/package.nix b/pkgs/by-name/ox/oxker/package.nix
-index 07037c28429a..61c330f71359 100644
---- a/pkgs/by-name/ox/oxker/package.nix
-+++ b/pkgs/by-name/ox/oxker/package.nix
-@@ -20,9 +20,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-X5iNAwp0DcXoT82ZLq37geifztvJ/zZgOgM3SycAazA=";
+diff --git a/pkgs/by-name/ph/phira-unwrapped/package.nix b/pkgs/by-name/ph/phira-unwrapped/package.nix
+index 0aaeb78b1638..ee551e73766c 100644
+--- a/pkgs/by-name/ph/phira-unwrapped/package.nix
++++ b/pkgs/by-name/ph/phira-unwrapped/package.nix
+@@ -57,7 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-6mRb3M56G20fA+px1cZyrGpel0v54qoVAQK2ZgTzkmI=";
  
-   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
--    "--skip ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_one_definition"
--    "--skip ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_two_definitions"
--    "--skip ui::draw_blocks::help::tests::test_draw_blocks_help_one_and_two_definitions"
-+    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_one_definition"
-+    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_two_definitions"
-+    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_one_and_two_definitions"
-   ];
+   # The developer put assets necessary for this test in gitignore, so it cannot run.
+-  checkFlags = [ "--skip test_parse_chart" ];
++  checkFlags = [ "--skip=test_parse_chart" ];
  
-   passthru.updateScript = nix-update-script { };
+   desktopItems = [
+     (makeDesktopItem {
