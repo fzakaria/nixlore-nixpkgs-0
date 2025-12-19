@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] c-ares: 1.34.5 -> 1.34.6
-Date: Fri, 19 Dec 2025 03:44:53 +0000
-Message-ID: <472260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] c-ares: 1.34.5 -> 1.34.6
+Date: Fri, 19 Dec 2025 03:44:54 +0000
+Message-ID: <472260.patch.d3e1989d57dc@nixpkgs.nixlore.dev>
+In-Reply-To: <472260@nixpkgs.nixlore.dev>
+References: <472260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472260/commits/d3e1989d57dce9a7e0700e01d713a7ac8813e766
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #469130.
+https://c-ares.org/changelog.html#1_34_6
+https://github.com/c-ares/c-ares/security/advisories/GHSA-jq53-42q6-pqr5
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2025-62408
+(cherry picked from commit 9999bd59d0785859cf4472900448f98ae533c634)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/472260
-base-commit: ae731bf8d6e0dbdbdfcdcd6c432caf5c68c41eec
+ pkgs/development/libraries/c-ares/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+index 03cebad99942..4e7a3b2e97ba 100644
+--- a/pkgs/development/libraries/c-ares/default.nix
++++ b/pkgs/development/libraries/c-ares/default.nix
+@@ -18,12 +18,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "c-ares";
+-  version = "1.34.5";
++  version = "1.34.6";
+ 
+   src = fetchurl {
+     # Note: tag name varies in some versions, e.g. v1.30.0, c-ares-1_17_0.
+     url = "https://github.com/c-ares/c-ares/releases/download/v${version}/c-ares-${version}.tar.gz";
+-    hash = "sha256-fZNXkOmvCBwlxJX9E8LPzaR5KYNBjpY1jvbnMg7gY0Y=";
++    hash = "sha256-kS3XzDs+innFL9f7nA9Ozwqqc+Re/aiAJmotbia4TvU=";
+   };
+ 
+   outputs = [
