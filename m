@@ -1,36 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/27] gitlab-clippy: prepare for structuredAttrs
-Date: Fri, 19 Dec 2025 15:54:44 +0000
-Message-ID: <472429.patch.5b52f8245199@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/27] grcov: prepare for structuredAttrs
+Date: Fri, 19 Dec 2025 15:54:45 +0000
+Message-ID: <472429.patch.876443bf9adc@nixpkgs.nixlore.dev>
 In-Reply-To: <472429@nixpkgs.nixlore.dev>
 References: <472429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429/commits/5b52f8245199c01aa4884d608bc7f576671de964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429/commits/876443bf9adcf98497cb692999b7ce4970268a95
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitlab-clippy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gr/grcov/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-clippy/package.nix b/pkgs/by-name/gi/gitlab-clippy/package.nix
-index 8ab667701379..afc3a0dfcbaf 100644
---- a/pkgs/by-name/gi/gitlab-clippy/package.nix
-+++ b/pkgs/by-name/gi/gitlab-clippy/package.nix
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-O3Pey0XwZITePTiVHrG5EVZpIp96sRWjUf1vzZ/JnCw=";
- 
--  # TODO re-add theses tests once they get fixed in upstream
-+  # TODO re-add these tests once they get fixed in upstream
-   checkFlags = [
--    "--skip cli::converts_error_from_pipe"
--    "--skip cli::converts_warnings_from_pipe"
-+    "--skip=cli::converts_error_from_pipe"
-+    "--skip=cli::converts_warnings_from_pipe"
-   ];
+diff --git a/pkgs/by-name/gr/grcov/package.nix b/pkgs/by-name/gr/grcov/package.nix
+index 2197d4fafd72..1444dea0bf22 100644
+--- a/pkgs/by-name/gr/grcov/package.nix
++++ b/pkgs/by-name/gr/grcov/package.nix
+@@ -30,9 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         "test_integration_zip_dir"
+         "test_integration_zip_zip"
+       ];
+-      skipFlag = test: "--skip " + test;
+     in
+-    builtins.concatStringsSep " " (map skipFlag skipList);
++    builtins.map (x: "--skip=" + x) skipList;
  
    meta = {
+     description = "Rust tool to collect and aggregate code coverage data for multiple source files";
