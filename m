@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202512181 -> 0.1.202512191
-Date: Fri, 19 Dec 2025 08:40:59 +0000
-Message-ID: <472301.patch.3fc4399071d2@nixpkgs.nixlore.dev>
-In-Reply-To: <472301@nixpkgs.nixlore.dev>
-References: <472301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtui: init at 3.0.1
+Date: Fri, 19 Dec 2025 08:41:24 +0000
+Message-ID: <472210.c3674122722@nixpkgs.nixlore.dev>
+In-Reply-To: <472210@nixpkgs.nixlore.dev>
+References: <472210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472301/commits/3fc4399071d25d1327889fc07e3bc7fef2b15d12
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472210#issuecomment-3674122722
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512181...v0.1.202512191
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512191
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472210`
+Commit: `faf321dcba7cff02cd82057b1eadf3de7014ba8c`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 7c7684cd07d1..fc0f452219d5 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512181";
-+  version = "0.1.202512191";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-DcDoFNfPZoZnBilBhfdoV0SnmLDyL0gmF+3joWLoZFI=";
-+    hash = "sha256-HW6xdGLAVuziYwR5NWkjfc4S0LPJ5wjIhnnUtvrrtwk=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  :white_check_mark: 1 package built:
+
+- dtui
