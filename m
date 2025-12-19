@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.asteval: 1.0.7 -> 1.0.8
+Subject: Re: [PATCH 0/1] python3Packages.langfuse: 3.10.6 -> 3.11.0
 Date: Fri, 19 Dec 2025 21:12:52 +0000
-Message-ID: <472304.merged.1766178772@nixpkgs.nixlore.dev>
-In-Reply-To: <472304@nixpkgs.nixlore.dev>
-References: <472304@nixpkgs.nixlore.dev>
+Message-ID: <472309.merged.1766178772@nixpkgs.nixlore.dev>
+In-Reply-To: <472309@nixpkgs.nixlore.dev>
+References: <472309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472309
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4da60559e3a649f429e0297c522e6dca92e3ef00.
+Merged into master as 72df7208c0c810238edc208c021160e471f3cabd.
