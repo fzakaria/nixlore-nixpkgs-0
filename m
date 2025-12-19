@@ -1,13 +1,13 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
-Date: Fri, 19 Dec 2025 15:30:14 +0000
-Message-ID: <472380.c3675503159@nixpkgs.nixlore.dev>
-In-Reply-To: <472380@nixpkgs.nixlore.dev>
-References: <472380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] forgejo-runner: 11.3.1 -> 12.2.0
+Date: Fri, 19 Dec 2025 15:31:24 +0000
+Message-ID: <472367.c3675506711@nixpkgs.nixlore.dev>
+In-Reply-To: <472367@nixpkgs.nixlore.dev>
+References: <472367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#issuecomment-3675503159
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472367#issuecomment-3675506711
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 472380`
-Commit: `c6508a8c664a774eec9f707328526c23503e7a7a`
+Command: `nixpkgs-review pr 472367`
+Commit: `5339acbc74f8cd94cc3affd597c12ed2e64670ed`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 1 package built:
 
-- documenso
-- ghostfolio
-- linkwarden
-- prisma-engines_6
-- prisma-engines_7
-- prisma_6
-- prisma_7
-- umami
-- zipline
+- forgejo-runner
