@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "unhammer" <unhammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.27.0 -> 4.29.0
-Date: Thu, 18 Dec 2025 16:20:28 +0000
-Message-ID: <459026.c3671069149@nixpkgs.nixlore.dev>
-In-Reply-To: <459026@nixpkgs.nixlore.dev>
-References: <459026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
+Date: Fri, 19 Dec 2025 12:30:21 +0000
+Message-ID: <458819.c3674904357@nixpkgs.nixlore.dev>
+In-Reply-To: <458819@nixpkgs.nixlore.dev>
+References: <458819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459026#issuecomment-3671069149
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#issuecomment-3674904357
+X-GitHub-Login: unhammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #472093
+Is there anything blocking the queued borg checks, or is there simply so much in the queue one has to wait a few months?
