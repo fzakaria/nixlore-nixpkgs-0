@@ -1,97 +1,50 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Fri, 19 Dec 2025 11:31:08 +0000
-Message-ID: <471851.c3674714491@nixpkgs.nixlore.dev>
-In-Reply-To: <471851@nixpkgs.nixlore.dev>
-References: <471851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docutils: 0.21.2 -> 0.22.3
+Date: Fri, 19 Dec 2025 11:42:04 +0000
+Message-ID: <471917.c3674746749@nixpkgs.nixlore.dev>
+In-Reply-To: <471917@nixpkgs.nixlore.dev>
+References: <471917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#issuecomment-3674714491
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471917#issuecomment-3674746749
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 471851`
-Commit: [`65a6b72802a240b549d9444715446fef505b8a8d`](https://github.com/NixOS/nixpkgs/commit/65a6b72802a240b549d9444715446fef505b8a8d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65a6b72802a240b549d9444715446fef505b8a8d..pull/471851/head))
-Merge: [`f2656102259f5b6c63f1baad529d0f94c3c9ed35`](https://github.com/NixOS/nixpkgs/commit/f2656102259f5b6c63f1baad529d0f94c3c9ed35)
-
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/20336998231
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 68 packages built:
-
-- tests.fetchDebianPatch.libPackage
-- tests.fetchDebianPatch.simple
-- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
-- tests.fetchFromBitbucket.withEncodedWhitespace
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromBitbucket.withoutWhitespace
-- tests.fetchFromGitHub.dumb-http-signed-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.simple
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchNextcloudApp.simple-sha256
-- tests.fetchNextcloudApp.simple-sha512
-- tests.fetchPypiLegacy.fetchSimple
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchpatch.decode
-- tests.fetchpatch.fileWithApostrophe
-- tests.fetchpatch.fileWithSpace
-- tests.fetchpatch.full
-- tests.fetchpatch.hunks
-- tests.fetchpatch.relative
-- tests.fetchpatch.simple
-- tests.fetchpatch2.decode
-- tests.fetchpatch2.fileWithApostrophe
-- tests.fetchpatch2.fileWithSpace
-- tests.fetchpatch2.full
-- tests.fetchpatch2.hunks
-- tests.fetchpatch2.relative
-- tests.fetchpatch2.simple
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
-- tests.fetchzip.hiddenDir
-- tests.fetchzip.postFetch
-- tests.fetchzip.simple
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
-- tests.testers.runCommand.dns-resolution
-- tests.testers.runCommand.nonDefault-hash
+This breaks `sphinx 8.2.3` (snipped log output):
+```
+building '/nix/store/h2k25v2a8x3myiv36dkxz9wpq4khhv56-python3.13-sphinx-8.2.3.drv'...
+error: Cannot build '/nix/store/h2k25v2a8x3myiv36dkxz9wpq4khhv56-python3.13-sphinx-8.2.3.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/g18yr34b83gd15plfk3wd4msfx0kfnfw-python3.13-sphinx-8.2.3
+         /nix/store/y2cz3mfb7310lfwh6vxlk15zvjhap9jc-python3.13-sphinx-8.2.3-dist
+       Last 25 log lines:
+       > Sourcing python-namespaces-hook
+       > Sourcing python-catch-conflicts-hook.sh
+       > Sourcing pytest-check-hook
+       > Using pytestCheckPhase
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/b0sgr1krn74v6slldz06dd3zk8fmplx5-source
+       > source root is source
+       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/utils/release-checklist.rst"
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Executing pypaBuildPhase
+       > Creating a wheel...
+       > pypa build flags: --no-isolation --outdir dist/ --wheel
+       > * Getting build dependencies for wheel...
+       > * Building wheel...
+       > Successfully built sphinx-8.2.3-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for sphinx-8.2.3-py3-none-any.whl
+       >   - docutils<0.22,>=0.20 not satisfied by version 0.22.3
+```
+and sadly, updating sphinx isn't trivial.
