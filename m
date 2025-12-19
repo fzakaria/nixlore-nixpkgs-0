@@ -1,64 +1,54 @@
-From: "sthetz" <sthetz@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xone{,-dongle-firmware}: various fixes and updates
-Date: Fri, 19 Dec 2025 14:18:23 +0000
-Message-ID: <472163.c3675246420@nixpkgs.nixlore.dev>
-In-Reply-To: <472163@nixpkgs.nixlore.dev>
-References: <472163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update on 2025-12-19
+Date: Fri, 19 Dec 2025 14:18:44 +0000
+Message-ID: <472399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472163#issuecomment-3675246420
-X-GitHub-Login: sthetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472399
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! I had to rename prefix from `xow_dongle_*` to `xone_dongle_*` for it to work on my system, not sure why. `dmesg` was saying that it looked for `xone_` blobs, not `xow_`. 
+## Things done
+Follow up to https://github.com/NixOS/nixpkgs/pull/472206
 
-Not sure if that's helpful info, but anyway, here's what worked for me: 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```
-hardware.xone.enable = true;
-nixpkgs.overlays = [
-    (final: prev: {
-      xow_dongle-firmware = prev.xow_dongle-firmware.overrideAttrs (old: {
-        version = "0-unstable-2025-12-18";
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-        srcs = [
-          (prev.fetchurl {
-            url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/03/2ea9591b-f751-442c-80ce-8f4692cdc67b_6b555a3a288153cf04aec6e03cba360afe2fce34.cab";
-            hash = "sha256-2Jpy6NwQt8TxbVyIf+f1TDTCIAWsHzYHBNXZRiJY7zI=";
-          })
-          (prev.fetchurl {
-            url = "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/07/1cd6a87c-623f-4407-a52d-c31be49e925c_e19f60808bdcbfbd3c3df6be3e71ffc52e43261e.cab";
-            hash = "sha256-ZXNqhP9ANmRbj47GAr7ZGrY1MBnJyzIz3sq5/uwPbwQ=";
-          })
-          (prev.fetchurl {
-            url = "https://catalog.s.download.windowsupdate.com/c/msdownload/update/driver/drvs/2017/06/1dbd7cb4-53bc-4857-a5b0-5955c8acaf71_9081931e7d664429a93ffda0db41b7545b7ac257.cab";
-            hash = "sha256-kN2R+2dGDTh0B/2BCcDn0PGPS2Wb4PYtuFihhJ6tLuA=";
-          })
-          (prev.fetchurl {
-            url = "https://catalog.s.download.windowsupdate.com/d/msdownload/update/driver/drvs/2017/08/aeff215c-3bc4-4d36-a3ea-e14bfa8fa9d2_e58550c4f74a27e51e5cb6868b10ff633fa77164.cab";
-            hash = "sha256-Wo+62VIeWMxpeoc0cgykl2cwmAItYdkaiL5DMALM2PI=";
-          })
-        ];
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-        unpackPhase = ''
-          srcs=($srcs)
-          cabextract -F FW_ACC_00U.bin ''${srcs[0]}
-          mv FW_ACC_00U.bin xone_dongle_02e6.bin
-          cabextract -F FW_ACC_00U.bin ''${srcs[1]}
-          mv FW_ACC_00U.bin xone_dongle_02fe.bin
-          cabextract -F FW_ACC_CL.bin ''${srcs[2]}
-          mv FW_ACC_CL.bin xone_dongle_02f9.bin
-          cabextract -F FW_ACC_BR.bin ''${srcs[3]}
-          mv FW_ACC_BR.bin xone_dongle_091e.bin
-        '';
+---
 
-        installPhase = ''
-          mkdir -p $out/lib/firmware/
-          cp xone_dongle_*.bin $out/lib/firmware/
-        '';
-      });
-    })
-  ];
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472399
+base-commit: e3a6b831829bcaa93aed85c6b8dd2fcf0904f4db
