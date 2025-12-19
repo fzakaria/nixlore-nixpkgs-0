@@ -1,15 +1,21 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.164 -> 1.0.180
-Date: Fri, 19 Dec 2025 11:27:13 +0000
-Message-ID: <472312.c3674702914@nixpkgs.nixlore.dev>
-In-Reply-To: <472312@nixpkgs.nixlore.dev>
-References: <472312@nixpkgs.nixlore.dev>
+Subject: roslyn-ls: include razor extensions
+Date: Fri, 19 Dec 2025 11:31:05 +0000
+Message-ID: <472357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472312#issuecomment-3674702914
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472357
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this resolves my issue https://github.com/NixOS/nixpkgs/issues/472229. Just tested and yaml is now interpreted
+Integrate razor extensions (needed for cohosting) since rzls will be depreciated in favor of using cohosting.
+
+See:
+- https://github.com/NixOS/nixpkgs/pull/471327#issuecomment-3672860369
+- https://github.com/seblyng/roslyn.nvim/issues/267
+- https://github.com/seblyng/roslyn.nvim/issues/272
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/472357
