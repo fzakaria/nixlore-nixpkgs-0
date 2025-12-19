@@ -1,23 +1,28 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.278.0 -> 0.281.0
-Date: Fri, 19 Dec 2025 23:03:15 +0000
-Message-ID: <468939.rc2636523660@nixpkgs.nixlore.dev>
-In-Reply-To: <468939.rc2635953337@nixpkgs.nixlore.dev>
-References: <468939@nixpkgs.nixlore.dev> <468939.rc2635953337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] freebsd.{various}: init and incremental upgrade
+Date: Fri, 19 Dec 2025 23:24:48 +0000
+Message-ID: <468621.c3676989781@nixpkgs.nixlore.dev>
+In-Reply-To: <468621@nixpkgs.nixlore.dev>
+References: <468621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468939#discussion_r2636523660
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621#issuecomment-3676989781
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
-> @@ -10,13 +10,13 @@
->  
->  buildGoModule (finalAttrs: {
->    pname = "databricks-cli";
-> -  version = "0.278.0";
-> +  version = "0.279.0";
+Where does `libbsddialog come from? It completely fails the eval (on `linux` or not):
 
-We could but it should update automatically by r-ryantm bot, basically this PR just disables another one failing test. I can bump version tomorrow.
+```
+$ nix build --no-link -f. freebsd.kbdmap
+error:
+       … while calling the 'abort' builtin
+         at /home/slyfox/dev/git/nixpkgs-master/lib/customisation.nix:323:7:
+          322|     else
+          323|       abort "lib.customisation.callPackageWith: ${error}";
+             |       ^
+          324|
+
+       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "libbsddialog" at /home/slyfox/dev/git/nixpkgs-master/pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix:4'
+```
