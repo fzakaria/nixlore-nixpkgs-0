@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.114 -> 0.9.115
-Date: Fri, 19 Dec 2025 08:35:10 +0000
-Message-ID: <472298.merged.1766133310@nixpkgs.nixlore.dev>
-In-Reply-To: <472298@nixpkgs.nixlore.dev>
-References: <472298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] pkgsStatic.onetbb: mark unsupported
+Date: Fri, 19 Dec 2025 08:35:37 +0000
+Message-ID: <472293.c3674105656@nixpkgs.nixlore.dev>
+In-Reply-To: <472293@nixpkgs.nixlore.dev>
+References: <472293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472298
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472293#issuecomment-3674105656
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be7a28208e30e1190c669333dc915e4b651ab91f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472293`
+Commit: `80fcaec6f5c9e34a1e1ac37f05108d0bef9dc28a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixStatic
+- nixStatic.dev
+- nixStatic.doc
+- nixStatic.man
+- nixpkgs-manual
