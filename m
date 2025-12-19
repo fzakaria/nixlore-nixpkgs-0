@@ -1,51 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wazero: 1.10.1 -> 1.11.0
-Date: Fri, 19 Dec 2025 19:13:32 +0000
-Message-ID: <472473.c3676212937@nixpkgs.nixlore.dev>
-In-Reply-To: <472473@nixpkgs.nixlore.dev>
-References: <472473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argon: 2.0.26 -> 2.0.27
+Date: Fri, 19 Dec 2025 19:14:07 +0000
+Message-ID: <472463.c3676214944@nixpkgs.nixlore.dev>
+In-Reply-To: <472463@nixpkgs.nixlore.dev>
+References: <472463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472473#issuecomment-3676212937
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472463#issuecomment-3676214944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@StayBlue wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: StayBlue is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: StayBlue is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 472473`
-Commit: [`f8c2634f853b422ad09c53f3de0d6d660fa06b12`](https://github.com/NixOS/nixpkgs/commit/f8c2634f853b422ad09c53f3de0d6d660fa06b12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8c2634f853b422ad09c53f3de0d6d660fa06b12..pull/472473/head))
-Merge: [`3c25604c5a0b1f086803fe1f5792aaecd916775e`](https://github.com/NixOS/nixpkgs/commit/3c25604c5a0b1f086803fe1f5792aaecd916775e)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/20379807135
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wazero
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wazero
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- wazero
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- wazero
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
