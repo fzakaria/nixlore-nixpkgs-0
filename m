@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatbox: 1.18.1 -> 1.18.2
-Date: Fri, 19 Dec 2025 04:44:48 +0000
-Message-ID: <472275.patch.1617d1342923@nixpkgs.nixlore.dev>
-In-Reply-To: <472275@nixpkgs.nixlore.dev>
-References: <472275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stable-diffusion-cpp-cuda: master-406-d939f6e -> master-427-78e15bd
+Date: Fri, 19 Dec 2025 04:49:14 +0000
+Message-ID: <472268.c3673467547@nixpkgs.nixlore.dev>
+In-Reply-To: <472268@nixpkgs.nixlore.dev>
+References: <472268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472275/commits/1617d13429233feb837e35b24d5c62918675964f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472268#issuecomment-3673467547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@adrlau wants to merge this PR.
 
-diff --git a/pkgs/by-name/ch/chatbox/package.nix b/pkgs/by-name/ch/chatbox/package.nix
-index 4f95cf65a8ed..6a3561e7260e 100644
---- a/pkgs/by-name/ch/chatbox/package.nix
-+++ b/pkgs/by-name/ch/chatbox/package.nix
-@@ -6,11 +6,11 @@
- }:
- let
-   pname = "chatbox";
--  version = "1.18.1";
-+  version = "1.18.2";
- 
-   src = fetchurl {
-     url = "https://download.chatboxai.app/releases/Chatbox-${version}-x86_64.AppImage";
--    hash = "sha256-ZrMG/MxpJqByrST4IXufayw0Hg9t35nfvvIS2MrLcw8=";
-+    hash = "sha256-5SDoObRi+Zwq4ZvnPz1dYvjhU5oLHbbAG4X4E8KfFbA=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: adrlau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: adrlau is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
