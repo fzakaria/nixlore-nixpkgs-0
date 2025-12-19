@@ -1,15 +1,17 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 9.0.5 -> 9.0.6
-Date: Wed, 17 Dec 2025 19:17:20 +0000
-Message-ID: <458106.closed.1765999040@nixpkgs.nixlore.dev>
-In-Reply-To: <458106@nixpkgs.nixlore.dev>
-References: <458106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amf-headers: 1.4.36 -> 1.5.0
+Date: Fri, 19 Dec 2025 03:16:44 +0000
+Message-ID: <458365.r3596603362@nixpkgs.nixlore.dev>
+In-Reply-To: <458365@nixpkgs.nixlore.dev>
+References: <458365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458106
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458365#pullrequestreview-3596603362
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
