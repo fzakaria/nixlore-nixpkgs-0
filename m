@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/formats: toml format type is not nullable
-Date: Fri, 19 Dec 2025 14:31:42 +0000
-Message-ID: <471967.r3598829333@nixpkgs.nixlore.dev>
-In-Reply-To: <471967@nixpkgs.nixlore.dev>
-References: <471967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchurl: builder.sh: handle `urls` as a Bash array
+Date: Fri, 19 Dec 2025 14:39:25 +0000
+Message-ID: <471851.rc2635304988@nixpkgs.nixlore.dev>
+In-Reply-To: <471851.rc2630940440@nixpkgs.nixlore.dev>
+References: <471851@nixpkgs.nixlore.dev> <471851.rc2630940440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471967#pullrequestreview-3598829333
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471851#discussion_r2635304988
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -142,18 +142,20 @@ for url in "${urls[@]}"; do
+> [...]
+> +unset urlsResolved
+>  
+>  # Restore globbing settings
+>  set +o noglob
+>  
+>  if test -n "$showURLs"; then
+> -    echo "$urls" > $out
+> +    echo "$urls[*]" > $out
 
-Please test as part of https://github.com/NixOS/nixpkgs/pull/470842
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Addressed and added `tests.fetchurl.showURLs-urls-mirrors` by improving `testers.invalidateFetcherByDrvHash`.
