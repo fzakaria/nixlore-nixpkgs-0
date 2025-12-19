@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Fri, 19 Dec 2025 15:45:57 +0000
-Message-ID: <463029.rc2635502882@nixpkgs.nixlore.dev>
+Date: Fri, 19 Dec 2025 15:54:19 +0000
+Message-ID: <463029.rc2635525923@nixpkgs.nixlore.dev>
 In-Reply-To: <463029.rc2631226640@nixpkgs.nixlore.dev>
 References: <463029@nixpkgs.nixlore.dev> <463029.rc2631226640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2635502882
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#discussion_r2635525923
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    return r
 
-Huh... I see, that makes sense.
-
-There is one way to do it using overloads: https://typing.python.org/en/latest/spec/overload.html. I am not sure if I prefer this way or not though.
+hmm, that's neat (I didn't know about it) - though in this particular case it's perhaps actually clearer to have different method names for the different cases?
