@@ -1,31 +1,103 @@
-From: "Vladislav Grechannik" <vgrechannik@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lk-jwt-service: fix deprecated envvar
-Date: Fri, 19 Dec 2025 16:28:57 +0000
-Message-ID: <472440.patch.b50fb0fd52f4@nixpkgs.nixlore.dev>
-In-Reply-To: <472440@nixpkgs.nixlore.dev>
-References: <472440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-12-19
+Date: Fri, 19 Dec 2025 16:30:56 +0000
+Message-ID: <472399.c3675712748@nixpkgs.nixlore.dev>
+In-Reply-To: <472399@nixpkgs.nixlore.dev>
+References: <472399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472440/commits/b50fb0fd52f4ddfe63db6fafae64e3797fe8eaab
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472399#issuecomment-3675712748
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/matrix/lk-jwt-service.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-index 2be1fe806d5c..6adc0465e9df 100644
---- a/nixos/modules/services/matrix/lk-jwt-service.nix
-+++ b/nixos/modules/services/matrix/lk-jwt-service.nix
-@@ -50,7 +50,7 @@ in
-       after = [ "network-online.target" ];
-       environment = {
-         LIVEKIT_URL = cfg.livekitUrl;
--        LIVEKIT_JWT_PORT = toString cfg.port;
-+        LIVEKIT_JWT_BIND = ":${toString cfg.port}";
-         LIVEKIT_KEY_FILE = "/run/credentials/lk-jwt-service.service/livekit-secrets";
-       };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472399`
+Commit: `9db45a04b5a916ebc07a18c686f5553a52eaccf3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 15 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.vectorcode-nvim
