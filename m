@@ -1,19 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linphonePackages: revert to cached version
-Date: Fri, 19 Dec 2025 11:45:53 +0000
-Message-ID: <472359.r3598298144@nixpkgs.nixlore.dev>
-In-Reply-To: <472359@nixpkgs.nixlore.dev>
-References: <472359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.66 -> 0.16.67
+Date: Fri, 19 Dec 2025 11:46:54 +0000
+Message-ID: <472337.merged.1766144814@nixpkgs.nixlore.dev>
+In-Reply-To: <472337@nixpkgs.nixlore.dev>
+References: <472337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472359#pullrequestreview-3598298144
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems like the best option for now.
-
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+Merged into master as ea52fa5a5801dc4cf2aa931de906424be1382b36.
