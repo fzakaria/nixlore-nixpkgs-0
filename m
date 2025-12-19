@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.approvaltests: 16.2.0 -> 16.2.1
-Date: Fri, 19 Dec 2025 04:34:10 +0000
-Message-ID: <472273.patch.e44e7f5634d2@nixpkgs.nixlore.dev>
-In-Reply-To: <472273@nixpkgs.nixlore.dev>
-References: <472273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix typo: `fetchFromGithub` -> `fetchFromGitHub`
+Date: Fri, 19 Dec 2025 04:39:24 +0000
+Message-ID: <472197.r3596781612@nixpkgs.nixlore.dev>
+In-Reply-To: <472197@nixpkgs.nixlore.dev>
+References: <472197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472273/commits/e44e7f5634d2861aa2262b681ded96d5d991604e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472197#pullrequestreview-3596781612
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index dfd246335670..fd4777bd6b00 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "16.2.0";
-+  version = "16.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     tag = "v${version}";
--    hash = "sha256-SAevC6yIDndtNRakyzsRNw4vM2wLc/Qbs3ZlmXEa+40=";
-+    hash = "sha256-gu9Wa52yekUmFg1zlVtLSN18hUuqVOUCN7krUh0m1m0=";
-   };
- 
-   postPatch = ''
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
