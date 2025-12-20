@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ksnip-bin: init at 1.10.1
-Date: Sat, 20 Dec 2025 04:13:07 +0000
-Message-ID: <469134.c3677355687@nixpkgs.nixlore.dev>
-In-Reply-To: <469134@nixpkgs.nixlore.dev>
-References: <469134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-rounded-corners: 0.8.5 -> 0.8.6
+Date: Sat, 20 Dec 2025 09:48:33 +0000
+Message-ID: <469225.c3677661221@nixpkgs.nixlore.dev>
+In-Reply-To: <469225@nixpkgs.nixlore.dev>
+References: <469225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469134#issuecomment-3677355687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469225#issuecomment-3677661221
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try building the package from source? Is that easily possible? Where did you get stuck?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469225`
+Commit: `73fabe0b60b68b13c05f69de47b98e80cdc4acad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kde-rounded-corners
