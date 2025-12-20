@@ -1,37 +1,24 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.6 -> 3.0.0-beta.7
-Date: Sat, 20 Dec 2025 03:43:37 +0000
-Message-ID: <471634.c3677336121@nixpkgs.nixlore.dev>
-In-Reply-To: <471634@nixpkgs.nixlore.dev>
-References: <471634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/caddy: Add more lockdown options
+Date: Sat, 20 Dec 2025 05:09:33 +0000
+Message-ID: <471670.rc2636790835@nixpkgs.nixlore.dev>
+In-Reply-To: <471670.patch.120ad0d54598@nixpkgs.nixlore.dev>
+References: <471670@nixpkgs.nixlore.dev> <471670.patch.120ad0d54598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471634#issuecomment-3677336121
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471670#discussion_r2636790835
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -449,9 +449,35 @@ in
+>            EnvironmentFile = optional (cfg.environmentFile != null) cfg.environmentFile;
+>  
+>            # TODO: attempt to upstream these options
+> +          CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+> +          MemoryDenyWriteExecute = true;
+> +          LockPersonality = true;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 471634`
-Commit: [`41fecd92af72ed0f86987dbfd0332107873ceafe`](https://github.com/NixOS/nixpkgs/commit/41fecd92af72ed0f86987dbfd0332107873ceafe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41fecd92af72ed0f86987dbfd0332107873ceafe..pull/471634/head))
-Merge: [`9a9d04c928e2412f791708672c1b2e71ad63e0b3`](https://github.com/NixOS/nixpkgs/commit/9a9d04c928e2412f791708672c1b2e71ad63e0b3)
-
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/20388583758
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- splayer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- splayer
+I also have `PrivateTmp = "disconnected";` in my config. Might be worth adding.
