@@ -1,37 +1,83 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundsource: 5.8.10 -> 6.0.2
-Date: Sat, 20 Dec 2025 13:21:07 +0000
-Message-ID: <472687.c3677819574@nixpkgs.nixlore.dev>
-In-Reply-To: <472687@nixpkgs.nixlore.dev>
-References: <472687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: enable TLS
+Date: Sat, 20 Dec 2025 13:22:26 +0000
+Message-ID: <472563.rc2637113958@nixpkgs.nixlore.dev>
+In-Reply-To: <472563.rc2636669034@nixpkgs.nixlore.dev>
+References: <472563@nixpkgs.nixlore.dev> <472563.rc2636669034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472687#issuecomment-3677819574
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472563#discussion_r2637113958
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+> @@ -90,6 +90,13 @@ let
+>  
+>                driver.find_element(By.XPATH, "//button[contains(., 'Save')]").click()
+>              '';
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Couldn't make it work.
 
-Command: `nixpkgs-review pr 472687`
-Commit: [`c96651cea1d56d3308dc6bb24b9e2141db4149df`](https://github.com/NixOS/nixpkgs/commit/c96651cea1d56d3308dc6bb24b9e2141db4149df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c96651cea1d56d3308dc6bb24b9e2141db4149df..pull/472687/head))
-Merge: [`89167f10c1aae284b15a6c8302c4ceeeb2f4c3d5`](https://github.com/NixOS/nixpkgs/commit/89167f10c1aae284b15a6c8302c4ceeeb2f4c3d5)
+## 1 try
 
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/20394898524
+- added an `acme` node (importing `common/acme/server`)
+- import `common/acme/client` on the `server` node
+- add `security.pki.certificateFiles = [ nodes.acme.test-support.acme.caCert ];` on `client` node.
 
----
-### `x86_64-darwin` (sandbox = true)
+ not working (open for response)
+```
+vm-test-run-sqlite> subtest: log in with the cli
+vm-test-run-sqlite> client: must succeed: bw --nointeraction --raw login meow@example.com also_super_secret_ZJWpBKZi668QGt
+vm-test-run-sqlite> client # Unable to fetch ServerConfig from https://server/api FetchError: request to https://server/api/config failed, reason: unable to get local issuer certificate
+vm-test-run-sqlite> client #     at ClientRequest.<anonymous> (/nix/store/67230aim3yqr2iskqzrb2dyrdv6sw3sk-bitwarden-cli-2025.11.0/lib/node_modules/@bitwarden/clients/node_modules/node-fetch/lib/index.js:1505:11)
+vm-test-run-sqlite> client #     at ClientRequest.emit (node:events:519:28)
+vm-test-run-sqlite> client #     at emitErrorEvent (node:_http_client:107:11)
+vm-test-run-sqlite> client #     at TLSSocket.socketErrorListener (node:_http_client:574:5)
+vm-test-run-sqlite> client #     at TLSSocket.emit (node:events:519:28)
+vm-test-run-sqlite> client #     at emitErrorNT (node:internal/streams/destroy:170:8)
+vm-test-run-sqlite> client #     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+vm-test-run-sqlite> client #     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+vm-test-run-sqlite> client #   type: 'system',
+vm-test-run-sqlite> client #   errno: 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY',
+vm-test-run-sqlite> client #   code: 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY'
+vm-test-run-sqlite> client # }
+vm-test-run-sqlite> client # FetchError: request to https://server/identity/accounts/prelogin failed, reason: unable to get local issuer certificate
+```
+## 2 try
 
-  :white_check_mark: 1 package built:
+- added an `acme` node (importing `common/acme/server`)
+- import `common/acme/client` on the `server` node
+- import `common/acme/client` on the `client` node
 
-- soundsource
+ not working (open for response)
+```
+vm-test-run-sqlite> subtest: log in with the cli
+vm-test-run-sqlite> client: must succeed: bw --nointeraction --raw login meow@example.com also_super_secret_ZJWpBKZi668QGt
+vm-test-run-sqlite> client # Unable to fetch ServerConfig from https://server/api FetchError: request to https://server/api/config failed, reason: unable to get local issuer certificate
+vm-test-run-sqlite> client #     at ClientRequest.<anonymous> (/nix/store/67230aim3yqr2iskqzrb2dyrdv6sw3sk-bitwarden-cli-2025.11.0/lib/node_modules/@bitwarden/clients/node_modules/node-fetch/lib/index.js:1505:11)
+vm-test-run-sqlite> client #     at ClientRequest.emit (node:events:519:28)
+vm-test-run-sqlite> client #     at emitErrorEvent (node:_http_client:107:11)
+vm-test-run-sqlite> client #     at TLSSocket.socketErrorListener (node:_http_client:574:5)
+vm-test-run-sqlite> client #     at TLSSocket.emit (node:events:519:28)
+vm-test-run-sqlite> client #     at emitErrorNT (node:internal/streams/destroy:170:8)
+vm-test-run-sqlite> client #     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+vm-test-run-sqlite> client #     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+vm-test-run-sqlite> client #   type: 'system',
+vm-test-run-sqlite> client #   errno: 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY',
+vm-test-run-sqlite> client #   code: 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY'
+vm-test-run-sqlite> client # }
+vm-test-run-sqlite> client # FetchError: request to https://server/identity/accounts/prelogin failed, reason: unable to get local issuer certificate
+```
+## 3 try
 
----
-### `aarch64-darwin` (sandbox = true)
+- import `common/acme/server` on the `server` node
+- import `common/acme/client` on the `client` node
 
-  :white_check_mark: 1 package built:
+=> not working (port 443 cant be opened by nginx)
 
-- soundsource
+I'm out of ideas.
+
+I think that the bw `client` get the caCert injected, but not the certificate from the `server` node. But in my understanding this should work, if the certificate from `server` node is signed by `acme` node, and `client` node trusts the caCert of `acme` node. 🤷
