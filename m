@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mcpelauncher-ui-qt_1.5.3-qt6_=E2=86=92_1.5.?= =?utf-8?q?5-qt6?=
-Date: Sat, 20 Dec 2025 02:21:05 +0000
-Message-ID: <469883.closed.1766197265@nixpkgs.nixlore.dev>
-In-Reply-To: <469883@nixpkgs.nixlore.dev>
-References: <469883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decent-sampler: 1.13.12 -> 1.15.0
+Date: Sat, 20 Dec 2025 10:52:37 +0000
+Message-ID: <469867.c3677722471@nixpkgs.nixlore.dev>
+In-Reply-To: <469867@nixpkgs.nixlore.dev>
+References: <469867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469883
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469867#issuecomment-3677722471
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can this get merged please (or at least explain to me why it's not being merged)? I had a previous update which was just left in limbo until it became obsolete so I had to close it.
