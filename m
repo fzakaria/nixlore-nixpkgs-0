@@ -1,17 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.libcxx: 19.1.2+apple-sdk-15.5 -> 20.1.0+apple-sdk-26.0
-Date: Sat, 20 Dec 2025 18:17:49 +0000
-Message-ID: <470724.c3678010918@nixpkgs.nixlore.dev>
-In-Reply-To: <470724@nixpkgs.nixlore.dev>
-References: <470724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moltenvk: 1.4.0 -> 1.4.1
+Date: Sat, 20 Dec 2025 18:38:51 +0000
+Message-ID: <470872.r3601222395@nixpkgs.nixlore.dev>
+In-Reply-To: <470872@nixpkgs.nixlore.dev>
+References: <470872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470724#issuecomment-3678010918
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470872#pullrequestreview-3601222395
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is just switching the SDK, which gets us some newer libc++ headers and API access.
+Approved.
 
-From what I recall, the source releases had some non-trivial changes that would require work to make build. I wouldn’t want to block this on that.
+Built successfully.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
