@@ -1,39 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release: fixup eval after changing gitlab tests
-Date: Sat, 20 Dec 2025 14:38:10 +0000
-Message-ID: <472720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release: fixup eval after changing gitlab tests
+Date: Sat, 20 Dec 2025 14:38:11 +0000
+Message-ID: <472720.patch.dd869342d9e9@nixpkgs.nixlore.dev>
+In-Reply-To: <472720@nixpkgs.nixlore.dev>
+References: <472720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472720/commits/dd869342d9e9c6943978dcf1ddb04800903871b0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing part of fallout from https://github.com/NixOS/nixpkgs/pull/441161
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/release-combined.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472720
-base-commit: 7ce3e16d392be3ac04095e614dea5959927316e4
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index da66d7c323f3..6730a9faa4d8 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -98,7 +98,8 @@ rec {
+ 
+         (onFullSupported "nixos.tests.firewall")
+         (onFullSupported "nixos.tests.fontconfig-default-fonts")
+-        (onFullSupported "nixos.tests.gitlab")
++        (onFullSupported "nixos.tests.gitlab.gitlab")
++        (onFullSupported "nixos.tests.gitlab.runner")
+         (onFullSupported "nixos.tests.gnome")
+         (onSystems [ "x86_64-linux" ] "nixos.tests.hibernate")
+         (onFullSupported "nixos.tests.i3wm")
