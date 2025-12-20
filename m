@@ -1,17 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "quinneden" <quinneden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
-Date: Fri, 19 Dec 2025 22:31:13 +0000
-Message-ID: <470797.c3676895044@nixpkgs.nixlore.dev>
-In-Reply-To: <470797@nixpkgs.nixlore.dev>
-References: <470797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun-efi: 1.15.1 -> 1.16.0
+Date: Sat, 20 Dec 2025 03:03:56 +0000
+Message-ID: <470866.c3677307322@nixpkgs.nixlore.dev>
+In-Reply-To: <470866@nixpkgs.nixlore.dev>
+References: <470866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#issuecomment-3676895044
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470866#issuecomment-3677307322
+X-GitHub-Login: quinneden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not clear for me, sorry
-
-@jtojnar what should i change to make you happy with it ? what could make you approve this PR ?
+@booxter I added an inline cross-compiled derivation for the init binary and can successfully build on aarch64-darwin now.
