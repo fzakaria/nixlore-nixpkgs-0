@@ -1,83 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] python3Packages.pynintendoauth: init at 1.0.2
-Date: Sat, 20 Dec 2025 10:31:22 +0000
-Message-ID: <472664.patch.52a24d315632@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] python3Packages.pynintendoparental: 1.1.3 -> 2.1.3
+Date: Sat, 20 Dec 2025 10:31:23 +0000
+Message-ID: <472664.patch.1c648d61510c@nixpkgs.nixlore.dev>
 In-Reply-To: <472664@nixpkgs.nixlore.dev>
 References: <472664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/52a24d3156325067d0f150d882c05e18dc389d0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/1c648d61510c2e4b38f46ef28101b87e2b68869b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pynintendoauth/default.nix | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pynintendoauth/default.nix
+Diff: https://github.com/pantherale0/pynintendoparental/compare/1.1.3...2.1.3
 
-diff --git a/pkgs/development/python-modules/pynintendoauth/default.nix b/pkgs/development/python-modules/pynintendoauth/default.nix
-new file mode 100644
-index 000000000000..c235e38e9f30
---- /dev/null
-+++ b/pkgs/development/python-modules/pynintendoauth/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pynintendoauth";
-+  version = "1.0.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pantherale0";
-+    repo = "pynintendoauth";
-+    tag = version;
-+    hash = "sha256-1GCeFaHHdU98ar6QLwyBI7Smzlj5XvyqPhC7Ev8uvmE=";
-+  };
-+
+Changelog: https://github.com/pantherale0/pynintendoparental/releases/tag/2.1.3
+---
+ .../python-modules/pynintendoparental/default.nix    | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynintendoparental/default.nix b/pkgs/development/python-modules/pynintendoparental/default.nix
+index a3c81a46cfdf..910680c6c842 100644
+--- a/pkgs/development/python-modules/pynintendoparental/default.nix
++++ b/pkgs/development/python-modules/pynintendoparental/default.nix
+@@ -3,26 +3,32 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
+-  python-dotenv,
++  pynintendoauth,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pynintendoparental";
+-  version = "1.1.3";
++  version = "2.1.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pantherale0";
+     repo = "pynintendoparental";
+     tag = version;
+-    hash = "sha256-mH34BcbK3qyB2sAmVyAQz6GhI+xWAdRHagZzLVI9gr8=";
++    hash = "sha256-47usTrCxHpbUFI2NEmjtumeliRrlYXfPz7VSUE1Vd8Q=";
+   };
+ 
 +  postPatch = ''
-+    substituteInPlace pynintendoauth/_version.py \
-+      --replace-fail '__version__ = "1.0.0"' '__version__ = "${version}"'
++    substituteInPlace pynintendoparental/_version.py \
++      --replace-fail '__version__ = "0.0.0"' '__version__ = "${version}"'
 +  '';
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+  ];
-+
-+  pythonImportsCheck = [ "pynintendoauth" ];
-+
-+  # upstream has no unit tests
-+  doCheck = false;
-+
-+  meta = {
-+    changelog = "https://github.com/pantherale0/pynintendoauth/releases/tag/${src.tag}";
-+    description = "Python module to provide APIs to authenticate with Nintendo services";
-+    homepage = "https://github.com/pantherale0/pynintendoauth";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1743ee145726..2b37e1e7c05d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13970,6 +13970,8 @@ self: super: with self; {
+   build-system = [ setuptools ];
  
-   pynina = callPackage ../development/python-modules/pynina { };
+   dependencies = [
+     aiohttp
++    pynintendoauth
+   ];
  
-+  pynintendoauth = callPackage ../development/python-modules/pynintendoauth { };
-+
-   pynintendoparental = callPackage ../development/python-modules/pynintendoparental { };
- 
-   pynipap = callPackage ../development/python-modules/pynipap { };
+   pythonImportsCheck = [ "pynintendoparental" ];
