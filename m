@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: 5.8.1 -> 5.8.2
+Subject: Re: [PATCH 0/1] cryptsetup: 2.8.1 -> 2.8.2
 Date: Sat, 20 Dec 2025 13:00:55 +0000
-Message-ID: <472286.c3677806630@nixpkgs.nixlore.dev>
-In-Reply-To: <472286@nixpkgs.nixlore.dev>
-References: <472286@nixpkgs.nixlore.dev>
+Message-ID: <472374.c3677806622@nixpkgs.nixlore.dev>
+In-Reply-To: <472374@nixpkgs.nixlore.dev>
+References: <472374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472286#issuecomment-3677806630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472374#issuecomment-3677806622
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
