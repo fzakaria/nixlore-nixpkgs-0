@@ -1,55 +1,43 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/javascript: clarify `pnpm.override` x cross-compilation
-Date: Sat, 20 Dec 2025 05:37:24 +0000
-Message-ID: <472622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/javascript: clarify `pnpm.override` x cross-compilation
+Date: Sat, 20 Dec 2025 05:37:25 +0000
+Message-ID: <472622.patch.b220855171d1@nixpkgs.nixlore.dev>
+In-Reply-To: <472622@nixpkgs.nixlore.dev>
+References: <472622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472622/commits/b220855171d1c8d282c3edc364f2a388fd14de5a
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-follow-up to https://github.com/NixOS/nixpkgs/pull/469437/changes#r2616304531, observed via `nix-build -A pkgsCross.aarch64-multiplatform.signal-desktop`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/languages-frameworks/javascript.section.md | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472622
-base-commit: 40a220c4d0ff54eb39c4b4464d828345a74d9350
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 3af4d1d86099..1b0b48f9bf1a 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -364,8 +364,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+ It is highly recommended to use a pinned version of pnpm (i.e., `pnpm_9` or `pnpm_10`), to increase future reproducibility. It might also be required to use an older version if the package needs support for a certain lock file version. To do so, you can pass the `pnpm` argument to `fetchPnpmDeps` and override the `pnpm` arg in `pnpmConfigHook`. Here are the changes in the example above to use a pinned pnpm version:
+ 
+-<!-- TODO: Does splicing still work when overriding in nativeBuildInputs here? -->
+-
+ ```diff
+  {
+    fetchPnpmDeps,
+@@ -376,9 +374,9 @@ It is highly recommended to use a pinned version of pnpm (i.e., `pnpm_9` or `pnp
+    stdenv,
+  }:
+ +let
+-+  # Optionally override pnpm to use a custom nodejs version
+++  # If necessary, override pnpm to use a custom nodejs version
+ +  # Make sure that the same nodejs version is referenced in nativeBuildInputs
+-+  # pnpm = pnpm_10.override { nodejs = nodejs_20; };
+++  # pnpm = buildPackages.pnpm_10.override { nodejs = buildPackages.nodejs_20; };
+ +in
+  stdenv.mkDerivation (finalAttrs: {
+    pname = "foo";
