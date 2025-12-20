@@ -1,19 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ark: init wrapper
-Date: Sat, 20 Dec 2025 19:04:26 +0000
-Message-ID: <471079.r3601224329@nixpkgs.nixlore.dev>
-In-Reply-To: <471079@nixpkgs.nixlore.dev>
-References: <471079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 2.3.2 -> 2.3.4
+Date: Sat, 20 Dec 2025 19:44:04 +0000
+Message-ID: <471530.c3678063774@nixpkgs.nixlore.dev>
+In-Reply-To: <471530@nixpkgs.nixlore.dev>
+References: <471530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#pullrequestreview-3601224329
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471530#issuecomment-3678063774
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think we can tweak this so there's no need to invoke `ark --install` or manually update the `kernel.json` file. Here are a few changes that help move this in that direction.
-
-I'm not using jupyter much these days so if this doesn't work with your everyday use we can adjust.
+Diff: https://github.com/turbot/steampipe/compare/v2.3.2...v2.3.4
