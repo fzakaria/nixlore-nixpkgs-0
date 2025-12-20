@@ -1,33 +1,60 @@
 From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.anthropic.claude-code: 2.0.74 -> 2.0.75
-Date: Sat, 20 Dec 2025 09:45:57 +0000
-Message-ID: <472651.patch.b86b2a80c791@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] claude-code: 2.0.73 -> 2.0.74
+Date: Sat, 20 Dec 2025 09:45:58 +0000
+Message-ID: <472651.patch.6d9aa3f80ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <472651@nixpkgs.nixlore.dev>
 References: <472651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472651/commits/b86b2a80c7914c68f3fd64342adfa3f56d2446c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472651/commits/6d9aa3f80ee6aa87b54e0786d3932e4076a0d21a
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
+ pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 087547586b3a..6eab5329cf37 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.0.74";
--    hash = "sha256-2GhutC0n56fd3+GwLJQFYKuhUOiYWW6S5M3GlsYOEMM=";
-+    version = "2.0.75";
-+    hash = "sha256-PA7eL4TZTFYVlImXnZCw6aWjrLXl7/KndnkU3D2t1jw=";
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index 889102bc4213..14fb07b88ae0 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@anthropic-ai/claude-code",
+-  "version": "2.0.73",
++  "version": "2.0.74",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@anthropic-ai/claude-code",
+-      "version": "2.0.73",
++      "version": "2.0.74",
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
+         "claude": "cli.js"
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index f96d87924592..323d75a6476e 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -11,14 +11,14 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+-  version = "2.0.73";
++  version = "2.0.74";
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
+-    hash = "sha256-kQRj8Vd735KyPzPZnoieE4TxUKHoCpnC62Blsh5dbWw=";
++    hash = "sha256-J3m1KUO8Bkzwh3fLI96LoWw6VsSwoETcSq2IufeRW9E=";
    };
  
-   meta = {
+-  npmDepsHash = "sha256-H6EqVQ7DpccxDzlMu9GuRIAQao8m3AO36mQUh1J0TRI=";
++  npmDepsHash = "sha256-kwJDSBAepJ1IVLzf4sydTZpvr6pERD9d7kr+KYC5Y/o=";
+ 
+   postPatch = ''
+     cp ${./package-lock.json} package-lock.json
