@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcuboot-imgtool: 2.2.0 -> 2.3.0
-Date: Sat, 20 Dec 2025 13:17:52 +0000
-Message-ID: <472548.c3677817584@nixpkgs.nixlore.dev>
-In-Reply-To: <472548@nixpkgs.nixlore.dev>
-References: <472548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2025-11-26 -> 0-unstable-2025-12-18
+Date: Sat, 20 Dec 2025 13:17:53 +0000
+Message-ID: <472545.c3677817594@nixpkgs.nixlore.dev>
+In-Reply-To: <472545@nixpkgs.nixlore.dev>
+References: <472545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472548#issuecomment-3677817584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472545#issuecomment-3677817594
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
