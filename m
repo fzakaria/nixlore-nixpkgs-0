@@ -1,27 +1,34 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ty: 0.0.4 -> 0.0.5
-Date: Sat, 20 Dec 2025 23:46:30 +0000
-Message-ID: <472829.rc2637440955@nixpkgs.nixlore.dev>
-In-Reply-To: <472829.patch.619fad6bce48@nixpkgs.nixlore.dev>
-References: <472829@nixpkgs.nixlore.dev> <472829.patch.619fad6bce48@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 23:50:33 +0000
+Message-ID: <472829.c3678216003@nixpkgs.nixlore.dev>
+In-Reply-To: <472829@nixpkgs.nixlore.dev>
+References: <472829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472829#discussion_r2637440955
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472829#issuecomment-3678216003
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-> @@ -14,14 +14,14 @@
-> [...]
-> -  version = "0.0.4";
-> +  version = "0.0.5";
->  
->    src = fetchFromGitHub {
->      owner = "astral-sh";
->      repo = "ty";
-> -    tag = finalAttrs.version;
-> +    rev = "d37b7dbd96d5c7ba419191171e63e237109cf620";
+## `nixpkgs-review` result
 
-why switch away from `tag`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472829`
+Commit: `114924377bb68bc2be330c342ec283725ef849d1`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ty
