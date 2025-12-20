@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq-fhs: init
-Date: Fri, 19 Dec 2025 11:40:49 +0000
-Message-ID: <446373.closed.1766144449@nixpkgs.nixlore.dev>
-In-Reply-To: <446373@nixpkgs.nixlore.dev>
-References: <446373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] unofficial-homestuck-collection: init at 2.7.2
+Date: Sat, 20 Dec 2025 22:16:09 +0000
+Message-ID: <446210.merged.1766268969@nixpkgs.nixlore.dev>
+In-Reply-To: <446210@nixpkgs.nixlore.dev>
+References: <446210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446373
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446210
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.05 as f03e59b1111c68b721b20bb72ee7d7e079d38a0f.
