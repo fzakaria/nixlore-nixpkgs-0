@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_freeradius_3.2.7_=E2=86=92_3.2.8?=
-Date: Sat, 20 Dec 2025 15:48:48 +0000
-Message-ID: <472597.closed.1766245728@nixpkgs.nixlore.dev>
-In-Reply-To: <472597@nixpkgs.nixlore.dev>
-References: <472597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/OWNERS: add pnpm maintainers to new fetch-pnpm-deps files
+Date: Sat, 20 Dec 2025 15:53:53 +0000
+Message-ID: <472699.r3601162673@nixpkgs.nixlore.dev>
+In-Reply-To: <472699@nixpkgs.nixlore.dev>
+References: <472699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472699#pullrequestreview-3601162673
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
