@@ -1,40 +1,59 @@
-From: "pmenke" <info@pmenke.de>
+From: "kevinmehall" <kevinmehall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrplay: fix missing udev rules
-Date: Sat, 20 Dec 2025 21:25:01 +0000
-Message-ID: <472818.patch.3e790fae7666@nixpkgs.nixlore.dev>
-In-Reply-To: <472818@nixpkgs.nixlore.dev>
-References: <472818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.polars: 1.31.0 -> 1.36.1
+Date: Sat, 20 Dec 2025 21:33:16 +0000
+Message-ID: <472819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472818/commits/3e790fae7666a18986f26364b7ad6a3917691f0e
-X-GitHub-Login: pmenke-de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472819
+X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-udev rules were moved from `66-mirics.rules` into `install_lib.sh` in source.
+Upstream changelog: https://github.com/pola-rs/polars/releases
 
-fixes #472729
+I was seeing segfaults in `polars.scan_csv()` that I couldn't reproduce on either version as installed by `pip`, but this update seems to fix it.
+
+The biggest change affecting the build is that they've split it into two wheels: the Rust code in `_polars_runtime_32` and the `polars` crate itself.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sd/sdrplay/linux.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sd/sdrplay/linux.nix b/pkgs/by-name/sd/sdrplay/linux.nix
-index 1f5393b5df5e..48fc7a86c692 100644
---- a/pkgs/by-name/sd/sdrplay/linux.nix
-+++ b/pkgs/by-name/sd/sdrplay/linux.nix
-@@ -43,12 +43,13 @@ stdenv.mkDerivation rec {
-   };
- 
-   installPhase = ''
--    mkdir -p $out/{bin,lib,include}
-+    mkdir -p $out/{bin,lib,include,lib/udev/rules.d}
-     libName="libsdrplay_api"
-     cp "${arch}/$libName.so.$majorMinorVersion" $out/lib/
-     ln -s "$out/lib/$libName.so.$majorMinorVersion" "$out/lib/$libName.so.$majorVersion"
-     ln -s "$out/lib/$libName.so.$majorVersion" "$out/lib/$libName.so"
-     cp "${arch}/sdrplay_apiService" $out/bin/
-     cp -r inc/* $out/include/
-+    awk 'index($0, "cat > /etc/udev/rules.d/66-sdrplay.rules"){flag=1; next} /EOF/{flag=0} flag' install_lib.sh > $out/lib/udev/rules.d/66-sdrplay.rules
-   '';
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472819
+base-commit: 94268451870a83fef381fdcec3aa4a0adf4961c4
