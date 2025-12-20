@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
-Date: Sat, 20 Dec 2025 12:18:45 +0000
-Message-ID: <472380.merged.1766233125@nixpkgs.nixlore.dev>
-In-Reply-To: <472380@nixpkgs.nixlore.dev>
-References: <472380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: use cargoHash from finalAttrs
+Date: Sat, 20 Dec 2025 12:27:41 +0000
+Message-ID: <472287.c3677784018@nixpkgs.nixlore.dev>
+In-Reply-To: <472287@nixpkgs.nixlore.dev>
+References: <472287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287#issuecomment-3677784018
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aba18066b4193d0fe35911bdd3a56ce396a62c7c.
+From my perspective, if the attr is passed to mkDerivation, then I'd default to reading it from `finalAttrs` instead of `args`. I'd need a specific reason _not_ to, rather than a specific reason _to_.
+
+In effect, the attr is already overridable. We're just asking whether _other_ parts of the package should read the original value or the final value.
