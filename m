@@ -1,50 +1,59 @@
-From: "whispers" <dawnofmidnight@duck.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgpdump: include upstream patch for gcc 15
-Date: Sat, 20 Dec 2025 00:58:55 +0000
-Message-ID: <472562.patch.1d4af10b0801@nixpkgs.nixlore.dev>
-In-Reply-To: <472562@nixpkgs.nixlore.dev>
-References: <472562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/vaultwarden: enable TLS
+Date: Sat, 20 Dec 2025 01:14:42 +0000
+Message-ID: <472563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472562/commits/1d4af10b0801d8f381d0f59e1e790a54840cb23f
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472563
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 15 defaulting to C23 broke the use of empty parameter lists to allow
-any parameters. Upstream pgpdump fixed this, but the fix is not yet
-present in a release, so we include this patch from upstream.
----
- pkgs/by-name/pg/pgpdump/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+It seems the new version of bitwarden-cli does not allow non-tls servers anymore.
+```
+subtest: log in with the cli
+client: must succeed: bw --nointeraction --raw login meow@example.com also_super_secret_ZJWpBKZi668QGt
+client # Unable to fetch ServerConfig from http://server:8080/api InsecureUrlNotAllowedError: Insecure URL not allowed. All URLs must use HTTPS.
+```
+## Things done
 
-diff --git a/pkgs/by-name/pg/pgpdump/package.nix b/pkgs/by-name/pg/pgpdump/package.nix
-index 1c0d4de41615..0bc0b051f683 100644
---- a/pkgs/by-name/pg/pgpdump/package.nix
-+++ b/pkgs/by-name/pg/pgpdump/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   supportCompressedPackets ? true,
-   zlib,
-   bzip2,
-@@ -18,6 +19,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-JKedgHCTDnvLyLR3nGl4XFAaxXDU1TgHrxPMlRFwtBo=";
-   };
- 
-+  patches = [
-+    # Fix for GCC 15. Remove on next package update.
-+    # https://github.com/kazu-yamamoto/pgpdump/pull/45
-+    (fetchpatch2 {
-+      name = "fix-c23-compatibility.patch";
-+      url = "https://github.com/kazu-yamamoto/pgpdump/commit/541442dc04259bde680b46742522177be40cc065.patch?full_index=1";
-+      hash = "sha256-ye+B8hy0etGcwCG9pD0jCnrg+U5VpFkERad61CexW9Y=";
-+    })
-+  ];
-+
-   buildInputs = lib.optionals supportCompressedPackets [
-     zlib
-     bzip2
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472563
+base-commit: 323da5838dbe0591e40eaca21557344eed2b14e3
