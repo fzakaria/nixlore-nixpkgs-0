@@ -1,32 +1,53 @@
-From: "blenderfreaky" <blenderfreaky@mailbox.org>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services/calibre-server: use cfg.package in systemPackages
-Date: Sat, 20 Dec 2025 17:42:32 +0000
-Message-ID: <472765.patch.ecce2488159d@nixpkgs.nixlore.dev>
-In-Reply-To: <472765@nixpkgs.nixlore.dev>
-References: <472765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyperfine: Add `versionCheckHook`
+Date: Sat, 20 Dec 2025 17:46:53 +0000
+Message-ID: <472766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472765/commits/ecce2488159de02122bfac50593b68a1fbe3aa94
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472766
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, when overriding `services.calibre.package` (e.g. to unset cuda/rocmSupport as it pulls in torch transitively), it still added `pkgs.calibre` to `environment.systemPackages` instead of the override. This commit makes it use `cfg.package` instead.
----
- nixos/modules/services/misc/calibre-server.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
-index 10da80b8c498..df36c41d1e71 100644
---- a/nixos/modules/services/misc/calibre-server.nix
-+++ b/nixos/modules/services/misc/calibre-server.nix
-@@ -155,7 +155,7 @@ in
- 
-     };
- 
--    environment.systemPackages = [ pkgs.calibre ];
-+    environment.systemPackages = [ cfg.package ];
- 
-     users.users = lib.optionalAttrs (cfg.user == "calibre-server") {
-       calibre-server = {
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472766
+base-commit: 3e2dc72078e0299abcc0af8d4cba5b7c64be6f7c
