@@ -1,19 +1,48 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turntable: 0.3.3 -> 0.4.0
-Date: Sat, 20 Dec 2025 10:10:58 +0000
-Message-ID: <472592.r3601019503@nixpkgs.nixlore.dev>
-In-Reply-To: <472592@nixpkgs.nixlore.dev>
-References: <472592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-12-09 -> 0.0.27-unstable-2025-12-19
+Date: Sat, 20 Dec 2025 10:12:09 +0000
+Message-ID: <472577.c3677692751@nixpkgs.nixlore.dev>
+In-Reply-To: <472577@nixpkgs.nixlore.dev>
+References: <472577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472592#pullrequestreview-3601019503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472577#issuecomment-3677692751
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Works fine on my system.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 472577`
+Commit: `257ac1945f7567077a43921f5ef8bb48f0790fdd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
