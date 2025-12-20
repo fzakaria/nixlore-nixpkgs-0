@@ -1,31 +1,24 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: init at 0.12.0
-Date: Sat, 20 Dec 2025 12:46:58 +0000
-Message-ID: <472621.rc2637097175@nixpkgs.nixlore.dev>
-In-Reply-To: <472621.patch.bfe8aa34fe27@nixpkgs.nixlore.dev>
-References: <472621@nixpkgs.nixlore.dev> <472621.patch.bfe8aa34fe27@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-unwrapped: 145.0 -> 146.0.1
+Date: Sat, 20 Dec 2025 12:47:20 +0000
+Message-ID: <472700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472621#discussion_r2637097175
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Terminal-based REST client";
-> +    homepage = "https://github.com/unkn0wn-root/resterm";
-> +    mainProgram = "resterm";
-> +    license = lib.licenses.asl20;
-> +    platforms = with lib.platforms; linux ++ darwin;
+Bot-based backport to `release-25.05`, triggered by a label in #472658.
 
-From the project README, it should also support windows, so you can add it as an available platform.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```suggestion
-    platforms = with lib.platforms; linux ++ darwin ++ windows;
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472700
+base-commit: ccad53cd79cf4cf3bc338805d007d68565e75bda
