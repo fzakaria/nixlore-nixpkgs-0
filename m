@@ -1,57 +1,85 @@
-From: "Dmitry Bogatov" <git#v1@kaction.cc>
+From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] gnum4: build offline html documentation
-Date: Sat, 20 Dec 2025 18:44:17 +0000
-Message-ID: <472785.patch.753fbd56f0f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3.pkgs.click: build offline documentation
+Date: Sat, 20 Dec 2025 18:44:18 +0000
+Message-ID: <472785.patch.ef2028dfda53@nixpkgs.nixlore.dev>
 In-Reply-To: <472785@nixpkgs.nixlore.dev>
 References: <472785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472785/commits/753fbd56f0f464acff36dfed52341945875570be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472785/commits/ef2028dfda537e7ef6ab4d7aee11f11d6e0f9951
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since GNU m4 is a bootstrap package, the documentation is built in
-separate derivation instead of being new output of main derivation.
 ---
- pkgs/by-name/gn/gnum4/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../python-modules/click/default.nix          | 46 +++++++++++++++----
+ 1 file changed, 37 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnum4/package.nix b/pkgs/by-name/gn/gnum4/package.nix
-index 7f11614842a2..6cf946fc6dc3 100644
---- a/pkgs/by-name/gn/gnum4/package.nix
-+++ b/pkgs/by-name/gn/gnum4/package.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+index 368589cac6ef..e1f20f3f6ac6 100644
+--- a/pkgs/development/python-modules/click/default.nix
++++ b/pkgs/development/python-modules/click/default.nix
+@@ -1,10 +1,17 @@
+ {
    lib,
-   stdenv,
-   fetchurl,
-+  gnum4,
-+  texinfo,
- }:
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchpatch,
+-  importlib-metadata,
+   pytestCheckHook,
++  click,
++  sphinxHook,
++  python,
++  pallets-sphinx-themes,
++  sphinxcontrib-log-cabinet,
++  sphinx-tabs,
++  myst-parser,
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -69,4 +71,23 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
-   };
+   # large-rebuild downstream dependencies and applications
+   flask,
+@@ -48,14 +55,35 @@ buildPythonPackage rec {
+     "test_file_surrogates"
+   ];
  
+-  passthru.tests = {
+-    inherit
+-      black
+-      flask
+-      magic-wormhole
+-      mitmproxy
+-      typer
+-      ;
 +  passthru = {
-+    # Separate derivation due bootstrapping and cyclic dependencies.
++    # Separate derivation; `myst-parser` indirectly depends on `click`
 +    doc = stdenv.mkDerivation {
-+      # Mimic look and feel of multiple outputs.
-+      name = "${gnum4.name}-doc";
-+      inherit (gnum4) src;
-+      dontConfigure = true;
++      inherit (click) src;
++      name = "${click.name}-doc";
 +
-+      nativeBuildInputs = [ texinfo ];
-+      buildPhase = ''
-+        makeinfo --html --no-split doc/m4.texi
-+      '';
++      nativeBuildInputs = [
++        sphinxHook
++        pallets-sphinx-themes
++        sphinxcontrib-log-cabinet
++        sphinx-tabs
++        myst-parser
++        click
++      ];
 +
-+      installPhase = ''
-+        mkdir -p $out/share/doc/${gnum4.name}
-+        cp ./m4.html $out/share/doc/${gnum4.name}/index.html
++      postInstallSphinx = ''
++        mv $out/share/doc/${click.name}-doc $out/share/doc/${click.name}
 +      '';
 +    };
-+  };
- })
++
++    tests = {
++      inherit
++        black
++        flask
++        magic-wormhole
++        mitmproxy
++        typer
++        ;
++    };
+   };
+ 
+   meta = {
