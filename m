@@ -1,39 +1,24 @@
-From: "botnk" <github-botnk@korz.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shader-slang: 2025.24.1 -> 2025.24.2
-Date: Sat, 20 Dec 2025 01:30:22 +0000
-Message-ID: <472568.patch.dfa710de2eea@nixpkgs.nixlore.dev>
-In-Reply-To: <472568@nixpkgs.nixlore.dev>
-References: <472568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.mitmproxy: add mainProgram
+Date: Sat, 20 Dec 2025 01:31:45 +0000
+Message-ID: <472569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472568/commits/dfa710de2eeac786b04c85140200a80a314b9370
-X-GitHub-Login: botnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/shader-slang/slang/releases/tag/v2025.24.2
----
- pkgs/by-name/sh/shader-slang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472346.
 
-diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-index f194bb5aa0b4..fdcca5ef6ae9 100644
---- a/pkgs/by-name/sh/shader-slang/package.nix
-+++ b/pkgs/by-name/sh/shader-slang/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shader-slang";
--  version = "2025.24.1";
-+  version = "2025.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "shader-slang";
-     repo = "slang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w99pRi03HyI8xlvxbJL+i5k6Sr0ITkh28qB9nRY2iiU=";
-+    hash = "sha256-GBiGeVboAO4XqnO7ZIWCUjsb3M/+MEtIxausOs3unyQ=";
-     fetchSubmodules = true;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472569
+base-commit: 0bee6f3f245cc0af3ef526930e27d53fff3110fb
