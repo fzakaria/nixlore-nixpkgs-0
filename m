@@ -1,30 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ark: init wrapper
-Date: Sat, 20 Dec 2025 18:47:34 +0000
-Message-ID: <471079.rc2637271958@nixpkgs.nixlore.dev>
-In-Reply-To: <471079.r3601224329@nixpkgs.nixlore.dev>
-References: <471079@nixpkgs.nixlore.dev> <471079.r3601224329@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_goverlay_1.6.1_=E2=86=92_1.6.4?=
+Date: Sat, 20 Dec 2025 18:54:37 +0000
+Message-ID: <471191.closed.1766256877@nixpkgs.nixlore.dev>
+In-Reply-To: <471191@nixpkgs.nixlore.dev>
+References: <471191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#discussion_r2637271958
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471191
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8886,6 +8886,28 @@ with pkgs;
-> [...]
-> +      nlme
-> +      nnet
-> +      rpart
-> +      spatial
-> +      survival
-> +    ];
-> +    # Override this attribute to register additional libraries.
-> +    packages = [ ];
-
-```suggestion
-    packages = [ ];
-    jupyter = jupyter;
-```
+Closed.
