@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg-server: fix runtime errors
-Date: Sat, 20 Dec 2025 10:44:44 +0000
-Message-ID: <472543.merged.1766227484@nixpkgs.nixlore.dev>
-In-Reply-To: <472543@nixpkgs.nixlore.dev>
-References: <472543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs-plugin-update: improve commit message generation
+Date: Sat, 20 Dec 2025 10:45:31 +0000
+Message-ID: <472423.r3601035797@nixpkgs.nixlore.dev>
+In-Reply-To: <472423@nixpkgs.nixlore.dev>
+References: <472423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472543
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472423#pullrequestreview-3601035797
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fb9eed2d522e5a38d759c773fa4326b326305704.
+Approved.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
