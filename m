@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.mitmproxy: add mainProgram
-Date: Sat, 20 Dec 2025 01:31:45 +0000
-Message-ID: <472569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mitmproxy: add mainProgram
+Date: Sat, 20 Dec 2025 01:31:46 +0000
+Message-ID: <472569.patch.0c43e592fa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <472569@nixpkgs.nixlore.dev>
+References: <472569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472569/commits/0c43e592fa4d591bc7a7a1bad41e9daa328e0f84
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472346.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7b91e11556cb77443ba37a80b7925b95c58c42b0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/472569
-base-commit: 0bee6f3f245cc0af3ef526930e27d53fff3110fb
+ pkgs/development/python-modules/mitmproxy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index ac8c44685f6c..018ac6209de4 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -155,5 +155,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ SuperSandro2000 ];
++    mainProgram = "mitmproxy";
+   };
+ }
