@@ -1,44 +1,22 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk=5F6=5F0:_2.50.3_=E2=86=92_2.50.4?=
-Date: Sat, 20 Dec 2025 01:41:22 +0000
-Message-ID: <472574.patch.a12325f42439@nixpkgs.nixlore.dev>
-In-Reply-To: <472574@nixpkgs.nixlore.dev>
-References: <472574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: enable TLS
+Date: Sat, 20 Dec 2025 01:41:52 +0000
+Message-ID: <472563.rc2636683319@nixpkgs.nixlore.dev>
+In-Reply-To: <472563.rc2636669034@nixpkgs.nixlore.dev>
+References: <472563@nixpkgs.nixlore.dev> <472563.rc2636669034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472574/commits/a12325f4243984a5e524372d177a19e7d0ebf00e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472563#discussion_r2636683319
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2025/12/16/webkitgtk2.50.4-released.html
-https://webkitgtk.org/security/WSA-2025-0010.html
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.3...webkitgtk-2.50.4
-(cherry picked from commit 6a9685fecd6291a4f4d3ae3c80a0f1d7d3f5d241)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+> @@ -90,6 +90,13 @@ let
+>  
+>                driver.find_element(By.XPATH, "//button[contains(., 'Save')]").click()
+>              '';
+> +
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 4415907483df..3e1a38195ac4 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -86,7 +86,7 @@ in
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.50.3";
-+  version = "2.50.4";
-   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
- 
-   outputs = [
-@@ -101,7 +101,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-cKAGtGlbtrLhV+gB9aDQKfQRDwUMbwiC3s2KO/WU1U8=";
-+    hash = "sha256-07+kc4Raz6tyY1utpeDRNP2meSxblcXFzRQbRhJb2OQ=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+I don't understand how to use this. I will need some time to figure out if this is possible.
