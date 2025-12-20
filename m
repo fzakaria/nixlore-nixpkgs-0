@@ -1,76 +1,37 @@
-From: "claymorwan" <claymorwan@fembois.dev>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sm64coopdx: desktop entry
-Date: Sat, 20 Dec 2025 13:16:17 +0000
-Message-ID: <472708.patch.e1a897b4f405@nixpkgs.nixlore.dev>
-In-Reply-To: <472708@nixpkgs.nixlore.dev>
-References: <472708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundsource: 5.8.10 -> 6.0.2
+Date: Sat, 20 Dec 2025 13:21:07 +0000
+Message-ID: <472687.c3677819574@nixpkgs.nixlore.dev>
+In-Reply-To: <472687@nixpkgs.nixlore.dev>
+References: <472687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472708/commits/e1a897b4f405920ddcc29974263390f26ab28282
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472687#issuecomment-3677819574
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/sm64coopdx/package.nix | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
-index f360d9b6da5b..e8d7f7300b76 100644
---- a/pkgs/by-name/sm/sm64coopdx/package.nix
-+++ b/pkgs/by-name/sm/sm64coopdx/package.nix
-@@ -3,6 +3,9 @@
-   lib,
-   makeWrapper,
-   writeTextFile,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  imagemagick,
- 
-   curl,
-   hexdump,
-@@ -48,7 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [ ./no-update-check.patch ];
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    copyDesktopItems
-+    imagemagick
-+  ];
- 
-   buildInputs = [
-     curl
-@@ -60,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
-     libGL
-   ];
- 
-+  icon = "${finalAttrs.src}/res/icon.ico";
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = finalAttrs.pname;
-+      desktopName = "Super Mario 64 Coop Deluxe";
-+      exec = "sm64coopdx";
-+      icon = finalAttrs.pname;
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   makeFlags = [
-@@ -92,6 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
-       cp $built/libdiscord_game_sdk* $share
-     ''}
- 
-+    magick ${finalAttrs.icon} icon.png
-+    for size in 16 24 32 48 64 128 256 512; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      magick icon-0.png -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/${finalAttrs.pname}.png
-+    done
-+
-     # coopdx always tries to load resources from the binary's directory, with no obvious way to change. Thus this small wrapper script to always run from the /share directory that has all the resources
-     mkdir -p $out/bin
-     makeWrapper $share/sm64coopdx $out/bin/sm64coopdx \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472687`
+Commit: [`c96651cea1d56d3308dc6bb24b9e2141db4149df`](https://github.com/NixOS/nixpkgs/commit/c96651cea1d56d3308dc6bb24b9e2141db4149df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c96651cea1d56d3308dc6bb24b9e2141db4149df..pull/472687/head))
+Merge: [`89167f10c1aae284b15a6c8302c4ceeeb2f4c3d5`](https://github.com/NixOS/nixpkgs/commit/89167f10c1aae284b15a6c8302c4ceeeb2f4c3d5)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/20394898524
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- soundsource
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- soundsource
