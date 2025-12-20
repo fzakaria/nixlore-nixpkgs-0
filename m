@@ -1,42 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] python3Packages.aioasuswrt: 1.5.2 -> 1.5.4
-Date: Sat, 20 Dec 2025 10:31:17 +0000
-Message-ID: <472664.patch.033dc2741d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] python3Packages.aiomealie: 1.1.0 -> 1.1.1
+Date: Sat, 20 Dec 2025 10:31:18 +0000
+Message-ID: <472664.patch.fa767810515c@nixpkgs.nixlore.dev>
 In-Reply-To: <472664@nixpkgs.nixlore.dev>
 References: <472664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/033dc2741d0a0dc8ebee2f34dd188d25982b02c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/fa767810515c5b69ba25729d0bb74bff9cadb67b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kennedyshead/aioasuswrt/compare/V1.5.2...V1.5.4
+Diff: https://github.com/joostlek/python-mealie/compare/v1.1.0...v1.1.1
 
-Changelog: https://github.com/kennedyshead/aioasuswrt/releases/tag/V1.5.4
+Changelog: https://github.com/joostlek/python-mealie/releases/tag/v1.1.1
 ---
- pkgs/development/python-modules/aioasuswrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiomealie/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioasuswrt/default.nix b/pkgs/development/python-modules/aioasuswrt/default.nix
-index 7411f98e1150..c34905445ac0 100644
---- a/pkgs/development/python-modules/aioasuswrt/default.nix
-+++ b/pkgs/development/python-modules/aioasuswrt/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+index 6c4236bbc010..e3edcf10aaad 100644
+--- a/pkgs/development/python-modules/aiomealie/default.nix
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -11,23 +11,20 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+   syrupy,
+   yarl,
+ }:
  
  buildPythonPackage rec {
-   pname = "aioasuswrt";
--  version = "1.5.2";
-+  version = "1.5.4";
+   pname = "aiomealie";
+-  version = "1.1.0";
++  version = "1.1.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.11";
+-
    src = fetchFromGitHub {
-     owner = "kennedyshead";
-     repo = "aioasuswrt";
-     tag = "V${version}";
--    hash = "sha256-vvOTHHB1FPjTenbVAHUSsFeoUVmkeGvpcXjET0Kd0Fg=";
-+    hash = "sha256-tsvtOe3EX/Z7g6Z0MM2npYOTEJoKV9wUbhkhcROILxE=";
+     owner = "joostlek";
+     repo = "python-mealie";
+     tag = "v${version}";
+-    hash = "sha256-sz/8b0iTtvS4RPBJynvGKf5oiRPJ9Lu/z6leZ1Hoqns=";
++    hash = "sha256-qiLynV/nJkejUVyS3p12bcAR3+Oj+XKp7Z/zVpxb84I=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
