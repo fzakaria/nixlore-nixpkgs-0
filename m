@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.45.5 -> 3.48.0
-Date: Sat, 20 Dec 2025 01:45:24 +0000
-Message-ID: <472575.patch.0965e23c8bc7@nixpkgs.nixlore.dev>
-In-Reply-To: <472575@nixpkgs.nixlore.dev>
-References: <472575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mate.mate-menus: 1.28.0 -> 1.28.1
+Date: Sat, 20 Dec 2025 01:45:31 +0000
+Message-ID: <472576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472575/commits/0965e23c8bc793031f0bdd5a5d4ca83a348ca109
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-task/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472386.
 
-diff --git a/pkgs/by-name/go/go-task/package.nix b/pkgs/by-name/go/go-task/package.nix
-index f437a7340213..4ea1104549d5 100644
---- a/pkgs/by-name/go/go-task/package.nix
-+++ b/pkgs/by-name/go/go-task/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-task";
--  version = "3.45.5";
-+  version = "3.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-task";
-     repo = "task";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YIsFADsGDgBR8TYrvhyz1DR1q6wZXDhjSsWi8DeijFA=";
-+    hash = "sha256-t6u2SSPDh+zj8M5aJfP3mYgSgBMNDEMNhMWEkr86M0U=";
-   };
- 
--  vendorHash = "sha256-DQqz/GwV8SIsQsyF39Rzw+ojzhVw6Ih2j5utILEomV4=";
-+  vendorHash = "sha256-v8OY4JkDaY8Xl20JvU8JbAXD43BaGrM5UmiJHnHaxek=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472576
+base-commit: 0bee6f3f245cc0af3ef526930e27d53fff3110fb
