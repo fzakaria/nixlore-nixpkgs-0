@@ -1,8 +1,8 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] subconverter: init at 0.9.0-unstable-2025-11-08
-Date: Sat, 20 Dec 2025 08:39:36 +0000
-Message-ID: <472539.closed.1766219976@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 08:39:39 +0000
+Message-ID: <472539.reopened.1766219979@nixpkgs.nixlore.dev>
 In-Reply-To: <472539@nixpkgs.nixlore.dev>
 References: <472539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
