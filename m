@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Set ProtectSystem to strict
-Date: Sat, 20 Dec 2025 21:00:19 +0000
-Message-ID: <472066.c3678114316@nixpkgs.nixlore.dev>
-In-Reply-To: <472066@nixpkgs.nixlore.dev>
-References: <472066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.13.1 -> 1.13.2
+Date: Sat, 20 Dec 2025 21:00:58 +0000
+Message-ID: <472551.r3601290935@nixpkgs.nixlore.dev>
+In-Reply-To: <472551@nixpkgs.nixlore.dev>
+References: <472551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472066#issuecomment-3678114316
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472551#pullrequestreview-3601290935
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test jenkins
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
