@@ -1,23 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapGAppsNoGuiHook: fix cross usage for networkd-dispatcher
-Date: Sat, 20 Dec 2025 07:18:02 +0000
-Message-ID: <472023.rc2636884088@nixpkgs.nixlore.dev>
-In-Reply-To: <472023.rc2636879221@nixpkgs.nixlore.dev>
-References: <472023@nixpkgs.nixlore.dev> <472023.rc2636879221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] exim: 4.99 -> 4.99.1
+Date: Sat, 20 Dec 2025 08:57:24 +0000
+Message-ID: <472012.merged.1766221044@nixpkgs.nixlore.dev>
+In-Reply-To: <472012@nixpkgs.nixlore.dev>
+References: <472012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472023#discussion_r2636884088
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472012
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -918,7 +918,7 @@ with pkgs;
->    };
->  
->    wrapGAppsNoGuiHook = callPackage ../build-support/setup-hooks/wrap-gapps-hook {
-> -    makeWrapper = makeBinaryWrapper;
-> +    makeWrapper = buildPackages.makeBinaryWrapper;
-
-oh, just look at the output of `pkgsCross.aarch64-multiplatform.networkd-dispatcher`: `result/bin/networkd-dispatcher` is x86_64; `result/bin/.networkd-dispatcher-wrapped` is aarch64.
+Merged into release-25.11 as 9e71a925edffa84f54d45766bc6e09e12a493315.
