@@ -1,15 +1,24 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 9.1.0 -> 9.2.1
-Date: Sat, 20 Dec 2025 19:08:55 +0000
-Message-ID: <472676.merged.1766257735@nixpkgs.nixlore.dev>
-In-Reply-To: <472676@nixpkgs.nixlore.dev>
-References: <472676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netron: 8.7.7 -> 8.7.8
+Date: Sat, 20 Dec 2025 19:09:09 +0000
+Message-ID: <472790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472676
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6a99d0a3057c1a66be7c30bdeed02cc997217ad.
+Bot-based backport to `release-25.11`, triggered by a label in #471619.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472790
+base-commit: bd46873befa3683b9d51677136996ccb7bf3faa5
