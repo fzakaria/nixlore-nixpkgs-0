@@ -1,27 +1,51 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reaper-sws-extension: enable Groove data, move darwin src
-Date: Sat, 20 Dec 2025 22:07:56 +0000
-Message-ID: <465495.rc2637401555@nixpkgs.nixlore.dev>
-In-Reply-To: <465495.rc2637392538@nixpkgs.nixlore.dev>
-References: <465495@nixpkgs.nixlore.dev> <465495.rc2637392538@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 22:20:44 +0000
+Message-ID: <465495.c3678165992@nixpkgs.nixlore.dev>
+In-Reply-To: <465495@nixpkgs.nixlore.dev>
+References: <465495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465495#discussion_r2637401555
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465495#issuecomment-3678165992
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reaper-sws-extension/linux.nix b/pkgs/by-name/re/reaper-sws-extension/linux.nix
-> @@ -36,4 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    buildInputs = [ gtk3 ];
->  
-> +  installPhase = ''
-> +    runHook preInstall
-> +    # This is excluded from the standard build for some reason, but we want this
-> +    cmake --install . --component grooves
-> +    runHook postInstall
-> +  '';
+## `nixpkgs-review` result for [#465495](https://github.com/NixOS/nixpkgs/pull/465495)
 
-Oh :facepalm: you're right, idk how I missed that.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 465495`
+Commit: [`6ef679f373374e7b03f705d091cc39bb90a1a739`](https://github.com/NixOS/nixpkgs/commit/6ef679f373374e7b03f705d091cc39bb90a1a739) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ef679f373374e7b03f705d091cc39bb90a1a739..pull/465495/head))
+Merge: [`5dba986606479b7e3b1243150a63fc2e0979f46f`](https://github.com/NixOS/nixpkgs/commit/5dba986606479b7e3b1243150a63fc2e0979f46f)
+
+Logs: https://github.com/mksafavi/nixpkgs-review-gha/actions/runs/20400742611
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reaper-sws-extension
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reaper-sws-extension
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- reaper-sws-extension
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- reaper-sws-extension
