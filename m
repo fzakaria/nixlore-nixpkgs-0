@@ -1,17 +1,27 @@
-From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: aws-sam-cli
-Date: Sat, 20 Dec 2025 16:23:51 +0000
-Message-ID: <472333.c3677935880@nixpkgs.nixlore.dev>
-In-Reply-To: <472333@nixpkgs.nixlore.dev>
-References: <472333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smoked-salmon: init at 0.9.7.4
+Date: Sat, 20 Dec 2025 16:27:39 +0000
+Message-ID: <472425.rc2637203023@nixpkgs.nixlore.dev>
+In-Reply-To: <472425.rc2636995367@nixpkgs.nixlore.dev>
+References: <472425@nixpkgs.nixlore.dev> <472425.rc2636995367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472333#issuecomment-3677935880
-X-GitHub-Login: mert-kurttutan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472425#discussion_r2637203023
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant points on the issue: 
-- https://github.com/aws/aws-sam-cli/issues/8502
-- The problematic line: https://github.com/aws/aws-sam-cli/blob/f37dc0951b05c5124ffb474da42e722dfa8230ff/requirements/base.txt#L2
+> diff --git a/pkgs/development/python-modules/pycambia/default.nix b/pkgs/development/python-modules/pycambia/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  pname = "pycambia";
+> +  version = "0.1.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "KyokoMiki";
+> +    repo = "pycambia";
+> +    rev = version;
+
+Yes, fixed.
