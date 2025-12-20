@@ -1,15 +1,17 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.2.0 -> 5.3.0
-Date: Sat, 20 Dec 2025 19:34:03 +0000
-Message-ID: <457476.c3678057871@nixpkgs.nixlore.dev>
-In-Reply-To: <457476@nixpkgs.nixlore.dev>
-References: <457476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpris-server: drop
+Date: Sat, 20 Dec 2025 19:35:30 +0000
+Message-ID: <457319.c3678058724@nixpkgs.nixlore.dev>
+In-Reply-To: <457319@nixpkgs.nixlore.dev>
+References: <457319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457476#issuecomment-3678057871
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457319#issuecomment-3678058724
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a PR that fixes the mismatch. But I still hope to know the reason of the issue. I would appreciate it if someone can give any pointer.
+> Thank you! Ping me after branch-off if i forget about this until then
+
+Should be after now, right? @LordGrimmauld
