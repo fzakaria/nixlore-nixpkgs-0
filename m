@@ -1,27 +1,17 @@
 From: "donn" <donn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libparse-python: init at 0-unstable-2025-12-15
-Date: Sat, 20 Dec 2025 21:42:27 +0000
-Message-ID: <471693.rc2637385388@nixpkgs.nixlore.dev>
-In-Reply-To: <471693.rc2637382846@nixpkgs.nixlore.dev>
-References: <471693@nixpkgs.nixlore.dev> <471693.rc2637382846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: init at 3.0.0.dev47-unstable-2026-01-16
+Date: Sat, 20 Dec 2025 21:50:06 +0000
+Message-ID: <471712.c3678147226@nixpkgs.nixlore.dev>
+In-Reply-To: <471712@nixpkgs.nixlore.dev>
+References: <471712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471693#discussion_r2637385388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471712#issuecomment-3678147226
 X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libparse-python/package.nix b/pkgs/development/python-modules/libparse-python/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +buildPythonPackage {
-> +  pname = "libparse-python";
-> +  version = "0-unstable-2025-08-30";
-> +
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
+Just a note: OpenROAD must be built with Python packages and the ability to load libraries and be available to LibreLane for LibreLane to actually fully work in Nix (`librelane --smoke-test` must pass.) The Python package standalone isn't useful for much unless you have Docker installed or you have all of the requisite utilities in the Nix environment.
 
-(i.e. i already handle building the source distribution necessary for this and you don't need a recursive git clone of yosys for every build)
+The overlays we use to get LibreLane working entirely in Nix are not up to nixpkgs standards and they would take a monumental effort to get them there. That's why I haven't bothered myself. https://github.com/librelane/librelane/blob/c68e32b888bb5f42fec75fa0d8bcc7fb8c994ab6/default.nix
