@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] docs: gitlab-runner with example & VM test (shell-runner & podman-runner)
-Date: Fri, 19 Dec 2025 21:10:01 +0000
-Message-ID: <441161.c3676633135@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 07:18:51 +0000
+Message-ID: <441161.c3677513814@nixpkgs.nixlore.dev>
 In-Reply-To: <441161@nixpkgs.nixlore.dev>
 References: <441161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#issuecomment-3676633135
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441161#issuecomment-3677513814
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, parts of the CI check names from commit messages before the colon, but given how you named them it checked: chore, chore.passthru.tests, doc, doc.passthru.tests, docs, docs.passthru.tests, fix, fix.passthru.tests, sync, sync.passthru.tests
+Ah, autsch, I have to read up on this behavior. So you are saying I should have included `gitlab: ...` to trigger an eval of that module?. 
+
+@vcunat where is the breaking CI run/log dor next time that I can check too?
+
+The VM test derivation should be in
+`nixosTeats.gitlab.gitlab`.
+
+So must they be flat?
+
+
+```nix
+gitlab = import ./gitlab/default.nix {
+    inherit runTest;
+  };
+```
+
+this is an attrset of two derivations: `gitlab` and `runner`.
+Probably that breaks?
+I try to fix asap this afternoon.
