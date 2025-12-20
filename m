@@ -1,45 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentofu: 1.11.1 -> 1.11.2
-Date: Sat, 20 Dec 2025 00:14:01 +0000
-Message-ID: <472555.patch.ad84bdfe71fd@nixpkgs.nixlore.dev>
-In-Reply-To: <472555@nixpkgs.nixlore.dev>
-References: <472555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.12.2-unstable-2025-09-23 -> 0.13.2-unstable-2025-12-19
+Date: Sat, 20 Dec 2025 00:18:57 +0000
+Message-ID: <472514.c3677068039@nixpkgs.nixlore.dev>
+In-Reply-To: <472514@nixpkgs.nixlore.dev>
+References: <472514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472555/commits/ad84bdfe71fda865a60ab23d9935637ebaee681c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472514#issuecomment-3677068039
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opentofu/opentofu/compare/v1.11.1...v1.11.2
+@SUPERCILEX When I run ``/nix/store/539am6kpchpkx147x32vbvjnmanq4if5-ringboard-0.13.2-unstable-2025-12-19/bin/ringboard-egui`` from the terminal and select a paste or kill it with my window-manager, the terminal command doesn't terminate.
+Is that normal?
+Maybe I shouldn't directly run the egui binary, and only call it via the .desktop file?
+When I add the ``toggle`` argument, it **does** terminate, so I guess that's how it's supposed to be used, right?
 
-Changelog: https://github.com/opentofu/opentofu/blob/v1.11.2/CHANGELOG.md
----
- pkgs/by-name/op/opentofu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index 963dedf12b48..5a1158748b9a 100644
---- a/pkgs/by-name/op/opentofu/package.nix
-+++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -16,16 +16,16 @@
- let
-   package = buildGoModule rec {
-     pname = "opentofu";
--    version = "1.11.1";
-+    version = "1.11.2";
- 
-     src = fetchFromGitHub {
-       owner = "opentofu";
-       repo = "opentofu";
-       tag = "v${version}";
--      hash = "sha256-2mtSRszdHeHDKpIu+w/Y/P8NfoSPzPBkgQ9YgKSwrls=";
-+      hash = "sha256-8yT1qzO9pa1zdp+YUNQT5Za5eOXMBC/LiGEgwc514ag=";
-     };
- 
--    vendorHash = "sha256-aPBP7mZ4NuPAYAOW20cQ6bWQUqk9mfiaeFUS/RQyW4I=";
-+    vendorHash = "sha256-WO5OtKwluks5nuSHJ4NO1+EKhtCrJE9MuMGmu5fYKM4=";
-     ldflags = [
-       "-s"
-       "-w"
+In case it helps, here is the content of ``ringboard-egui.desktop``:
+```
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Version=1.0
+Terminal=false
+Type=Application
+Name=Ringboard
+GenericName=Clipboard Manager
+Comment=A fast, efficient, and composable clipboard manager for Linux.
+Exec=/nix/store/539am6kpchpkx147x32vbvjnmanq4if5-ringboard-0.13.2-unstable-2025-12-19/bin/ringboard-egui toggle
+Icon=/nix/store/539am6kpchpkx147x32vbvjnmanq4if5-ringboard-0.13.2-unstable-2025-12-19/share/icons/hicolor/1024x1024/ringboard.jpeg
+StartupWMClass=ringboard-egui
+```
