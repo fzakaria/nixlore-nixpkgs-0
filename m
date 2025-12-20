@@ -1,18 +1,28 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: fails to install granian on nixos-25.11 (fixed in release-25.11)
-Date: Sat, 20 Dec 2025 19:44:33 +0000
-Message-ID: <472792.c3678064052@nixpkgs.nixlore.dev>
-In-Reply-To: <472792@nixpkgs.nixlore.dev>
-References: <472792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meilisearch: 1.30.0 -> 1.30.1
+Date: Sat, 20 Dec 2025 19:44:49 +0000
+Message-ID: <472795.r3601240672@nixpkgs.nixlore.dev>
+In-Reply-To: <472795@nixpkgs.nixlore.dev>
+References: <472795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472792#issuecomment-3678064052
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472795#pullrequestreview-3601240672
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://status.nixos.org/
-https://hydra.nixos.org/jobset/nixos/release-25.11 for build completion
-https://hydra.nixos.org/job/nixos/release-25.11/tested#tabs-constituents for test completion and success
-https://nixpk.gs used to allow following pr. inclusion progress, but is now down, not sure, if it still works
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472795 --additional-package meilisearch.tests`
+Commit: `7241072a8249961fcfd070a2497a84ea8d00f7f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- meilisearch
+- meilisearch.tests.meilisearch
