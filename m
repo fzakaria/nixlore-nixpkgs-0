@@ -1,29 +1,29 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.fastrlock: remove hyphon81 from maintainers
-Date: Sat, 20 Dec 2025 10:16:29 +0000
-Message-ID: <472660.patch.88ef826c56b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.filelock: remove hyphon81 from maintainers
+Date: Sat, 20 Dec 2025 10:16:30 +0000
+Message-ID: <472660.patch.0ae67bd786d4@nixpkgs.nixlore.dev>
 In-Reply-To: <472660@nixpkgs.nixlore.dev>
 References: <472660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472660/commits/88ef826c56b8e0c864c35d107d4fb12e292bccbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472660/commits/0ae67bd786d45e3d5ea69202e6a14e9d1318a130
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastrlock/default.nix | 2 +-
+ pkgs/development/python-modules/filelock/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fastrlock/default.nix b/pkgs/development/python-modules/fastrlock/default.nix
-index f6a46cbf2918..c65ca6f27686 100644
---- a/pkgs/development/python-modules/fastrlock/default.nix
-+++ b/pkgs/development/python-modules/fastrlock/default.nix
-@@ -34,6 +34,6 @@ buildPythonPackage rec {
-     description = "RLock implementation for CPython";
-     homepage = "https://github.com/scoder/fastrlock";
-     license = lib.licenses.mit;
+diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
+index 926bc2ad5cfd..347ef9ca5304 100644
+--- a/pkgs/development/python-modules/filelock/default.nix
++++ b/pkgs/development/python-modules/filelock/default.nix
+@@ -44,6 +44,6 @@ buildPythonPackage rec {
+     description = "Platform independent file lock for Python";
+     homepage = "https://github.com/benediktschmitt/py-filelock";
+     license = lib.licenses.unlicense;
 -    maintainers = with lib.maintainers; [ hyphon81 ];
 +    maintainers = [ ];
    };
