@@ -1,55 +1,41 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pnpm.fetchDeps: fix overriding pnpm version for backwards compatibility
-Date: Sat, 20 Dec 2025 11:29:04 +0000
-Message-ID: <472678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm.fetchDeps: fix overriding pnpm version for backwards compatibility
+Date: Sat, 20 Dec 2025 11:29:05 +0000
+Message-ID: <472678.patch.95d346936db5@nixpkgs.nixlore.dev>
+In-Reply-To: <472678@nixpkgs.nixlore.dev>
+References: <472678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472678/commits/95d346936db51a85fa28ea9319a7cf58825389ad
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/472669
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 65e7bdea95a0a6dacab7511ce6890a56089a8949)
 ---
+ pkgs/development/tools/pnpm/generic.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472678
-base-commit: bb4ac7e65e7d83e6990b930226c848819041057b
+diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+index 5d7c7be33574..39417c9bb00a 100644
+--- a/pkgs/development/tools/pnpm/generic.nix
++++ b/pkgs/development/tools/pnpm/generic.nix
+@@ -77,10 +77,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     {
+       fetchDeps =
+         { ... }@args:
+-        fetchPnpmDeps args
+-        // {
+-          pnpm = pnpm';
+-        };
++        fetchPnpmDeps (
++          args
++          // {
++            pnpm = pnpm';
++          }
++        );
+       configHook = pnpmConfigHook.overrideAttrs (prevAttrs: {
+         propagatedBuildInputs = prevAttrs.propagatedBuildInputs or [ ] ++ [
+           pnpm'
