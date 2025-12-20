@@ -1,27 +1,17 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde-rounded-corners: 0.8.5 -> 0.8.6
-Date: Sat, 20 Dec 2025 09:48:33 +0000
-Message-ID: <469225.c3677661221@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 09:49:02 +0000
+Message-ID: <469225.r3600930551@nixpkgs.nixlore.dev>
 In-Reply-To: <469225@nixpkgs.nixlore.dev>
 References: <469225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469225#issuecomment-3677661221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469225#pullrequestreview-3600930551
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 469225`
-Commit: `73fabe0b60b68b13c05f69de47b98e80cdc4acad`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kde-rounded-corners
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
