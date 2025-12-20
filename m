@@ -1,37 +1,31 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: 2.4.3 -> 2.4.4
-Date: Sat, 20 Dec 2025 14:58:09 +0000
-Message-ID: <472644.c3677880350@nixpkgs.nixlore.dev>
-In-Reply-To: <472644@nixpkgs.nixlore.dev>
-References: <472644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smpmgr: 0.15.0 -> 0.16.0
+Date: Sat, 20 Dec 2025 15:00:18 +0000
+Message-ID: <472692.c3677881759@nixpkgs.nixlore.dev>
+In-Reply-To: <472692@nixpkgs.nixlore.dev>
+References: <472692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472644#issuecomment-3677880350
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472692#issuecomment-3677881759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@otavio wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: otavio is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 472644`
-Commit: [`9e3883c55dde0fda22fe9e1571871db986069376`](https://github.com/NixOS/nixpkgs/commit/9e3883c55dde0fda22fe9e1571871db986069376) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e3883c55dde0fda22fe9e1571871db986069376..pull/472644/head))
-Merge: [`616df900f69eb9d055ce02d7ffabe750e362984c`](https://github.com/NixOS/nixpkgs/commit/616df900f69eb9d055ce02d7ffabe750e362984c)
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/20392414442
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-verge-rev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-verge-rev
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
