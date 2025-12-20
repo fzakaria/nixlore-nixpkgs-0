@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.19.26 -> 0.20.0
-Date: Sat, 20 Dec 2025 19:44:51 +0000
-Message-ID: <472774.c3678064195@nixpkgs.nixlore.dev>
-In-Reply-To: <472774@nixpkgs.nixlore.dev>
-References: <472774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix cygwin build
+Date: Sat, 20 Dec 2025 19:45:04 +0000
+Message-ID: <472755.c3678064350@nixpkgs.nixlore.dev>
+In-Reply-To: <472755@nixpkgs.nixlore.dev>
+References: <472755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472774#issuecomment-3678064195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472755#issuecomment-3678064350
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthonyroussel wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: anthonyroussel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: anthonyroussel is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I've added a comment to the top of the patch explaining where it comes from.  I was thinking I'd rebase and fix other versions only if we change `boost` (e.g. #460515) before upstream is fixed.
