@@ -1,15 +1,17 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: 2.5.6 -> 2.6.3
-Date: Sat, 20 Dec 2025 16:10:02 +0000
-Message-ID: <472362.c3677927201@nixpkgs.nixlore.dev>
-In-Reply-To: <472362@nixpkgs.nixlore.dev>
-References: <472362@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: aws-sam-cli
+Date: Sat, 20 Dec 2025 16:23:51 +0000
+Message-ID: <472333.c3677935880@nixpkgs.nixlore.dev>
+In-Reply-To: <472333@nixpkgs.nixlore.dev>
+References: <472333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472362#issuecomment-3677927201
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472333#issuecomment-3677935880
+X-GitHub-Login: mert-kurttutan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, pushed again
+Relevant points on the issue: 
+- https://github.com/aws/aws-sam-cli/issues/8502
+- The problematic line: https://github.com/aws/aws-sam-cli/blob/f37dc0951b05c5124ffb474da42e722dfa8230ff/requirements/base.txt#L2
