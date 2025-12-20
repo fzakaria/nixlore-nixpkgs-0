@@ -1,60 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] home-assistant: 2025.12.3 -> 2025.12.4
-Date: Sat, 20 Dec 2025 10:31:16 +0000
-Message-ID: <472664@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] python3Packages.aioasuswrt: 1.5.2 -> 1.5.4
+Date: Sat, 20 Dec 2025 10:31:17 +0000
+Message-ID: <472664.patch.033dc2741d0a@nixpkgs.nixlore.dev>
+In-Reply-To: <472664@nixpkgs.nixlore.dev>
+References: <472664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/033dc2741d0a0dc8ebee2f34dd188d25982b02c6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2025.12.3...2025.12.4
+Diff: https://github.com/kennedyshead/aioasuswrt/compare/V1.5.2...V1.5.4
 
-Changelog: https://github.com/home-assistant/core/releases/tag/2025.12.4
-
-closes https://github.com/NixOS/nixpkgs/pull/466120
-closes https://github.com/NixOS/nixpkgs/pull/471561
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/kennedyshead/aioasuswrt/releases/tag/V1.5.4
 ---
+ pkgs/development/python-modules/aioasuswrt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472664
-base-commit: 9f2af536830b62288e3babfecbf5084f9e81c08e
+diff --git a/pkgs/development/python-modules/aioasuswrt/default.nix b/pkgs/development/python-modules/aioasuswrt/default.nix
+index 7411f98e1150..c34905445ac0 100644
+--- a/pkgs/development/python-modules/aioasuswrt/default.nix
++++ b/pkgs/development/python-modules/aioasuswrt/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioasuswrt";
+-  version = "1.5.2";
++  version = "1.5.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kennedyshead";
+     repo = "aioasuswrt";
+     tag = "V${version}";
+-    hash = "sha256-vvOTHHB1FPjTenbVAHUSsFeoUVmkeGvpcXjET0Kd0Fg=";
++    hash = "sha256-tsvtOe3EX/Z7g6Z0MM2npYOTEJoKV9wUbhkhcROILxE=";
+   };
+ 
+   build-system = [ setuptools ];
