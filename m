@@ -1,28 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] freebsd.{various}: init and incremental upgrade
-Date: Fri, 19 Dec 2025 23:24:48 +0000
-Message-ID: <468621.c3676989781@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 04:05:31 +0000
+Message-ID: <468621.c3677350728@nixpkgs.nixlore.dev>
 In-Reply-To: <468621@nixpkgs.nixlore.dev>
 References: <468621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621#issuecomment-3676989781
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468621#issuecomment-3677350728
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where does `libbsddialog come from? It completely fails the eval (on `linux` or not):
+Whoops, missed that dependency. PR submitted to fix: https://github.com/NixOS/nixpkgs/pull/472604
 
-```
-$ nix build --no-link -f. freebsd.kbdmap
-error:
-       … while calling the 'abort' builtin
-         at /home/slyfox/dev/git/nixpkgs-master/lib/customisation.nix:323:7:
-          322|     else
-          323|       abort "lib.customisation.callPackageWith: ${error}";
-             |       ^
-          324|
-
-       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "libbsddialog" at /home/slyfox/dev/git/nixpkgs-master/pkgs/os-specific/bsd/freebsd/pkgs/kbdmap.nix:4'
-```
+I also ran an eval over the whole freebsd pkgset and everything seems to work with that PR.
