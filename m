@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: fix cygwin build
-Date: Sat, 20 Dec 2025 17:46:27 +0000
-Message-ID: <472495.merged.1766252787@nixpkgs.nixlore.dev>
-In-Reply-To: <472495@nixpkgs.nixlore.dev>
-References: <472495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zizmor: 1.18.0 -> 1.19.0
+Date: Sat, 20 Dec 2025 17:52:40 +0000
+Message-ID: <472550.r3601207314@nixpkgs.nixlore.dev>
+In-Reply-To: <472550@nixpkgs.nixlore.dev>
+References: <472550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472495
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472550#pullrequestreview-3601207314
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ed85ebd305ee234fbe3a90c1298fb4511e0aa3f4.
+Approved.
+
+Functional tests look good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472550`
+Commit: `d91ae2e25cdb9d15d6affdafe47a9c3f7a0d150b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zizmor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
