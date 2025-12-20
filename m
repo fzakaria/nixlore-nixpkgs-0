@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: split unwrapped package, prepare for qt6 build
-Date: Sat, 20 Dec 2025 03:57:46 +0000
-Message-ID: <471324.c3677345606@nixpkgs.nixlore.dev>
-In-Reply-To: <471324@nixpkgs.nixlore.dev>
-References: <471324@nixpkgs.nixlore.dev>
+Subject: Re: nixos/uki: the uki module depnds on the toplevel derivation
+Date: Sat, 20 Dec 2025 04:28:10 +0000
+Message-ID: <471391.c3677365079@nixpkgs.nixlore.dev>
+In-Reply-To: <471391@nixpkgs.nixlore.dev>
+References: <471391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471324#issuecomment-3677345606
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471391#issuecomment-3677365079
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is by design. This module only serves to create UKIs to be used in image builds.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6182
+To use a UKI in the normal NixOS way, the bootloader installer needs to generate it "out of band" (i.e. outside the toplevel derivation).
+
+A UKI cannot be part of the toplevel derivation because it contains the kernel commandline which in turn references the toplevel. Thus creating an infinite recursion.
