@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gui-for-clash: 1.11.0 -> 1.16.0
-Date: Sat, 20 Dec 2025 05:38:27 +0000
-Message-ID: <470972.c3677411816@nixpkgs.nixlore.dev>
-In-Reply-To: <470972@nixpkgs.nixlore.dev>
-References: <470972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiodns: 3.5.0 -> 3.6.1
+Date: Sat, 20 Dec 2025 08:42:43 +0000
+Message-ID: <470834.closed.1766220163@nixpkgs.nixlore.dev>
+In-Reply-To: <470834@nixpkgs.nixlore.dev>
+References: <470834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470972#issuecomment-3677411816
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also 1.16.0 has released.
+Closed without merging.
