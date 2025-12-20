@@ -1,32 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpspeeder: fix crash
-Date: Sat, 20 Dec 2025 12:57:04 +0000
-Message-ID: <470619.c3677804302@nixpkgs.nixlore.dev>
-In-Reply-To: <470619@nixpkgs.nixlore.dev>
-References: <470619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.libcxx: 19.1.2+apple-sdk-15.5 -> 20.1.0+apple-sdk-26.0
+Date: Sat, 20 Dec 2025 18:09:17 +0000
+Message-ID: <470724.r3601212861@nixpkgs.nixlore.dev>
+In-Reply-To: <470724@nixpkgs.nixlore.dev>
+References: <470724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470619#issuecomment-3677804302
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470724#pullrequestreview-3601212861
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stzx wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :x: Stzx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Stzx is a maintainer of all touched packages.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - Bot-wxt1221
-
-:x: Pull Request could not be merged (#305350)
+The macOS 26.1 source releases are out now; should we bump this in tandem with those?
