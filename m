@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycocotools: 2.0.10 -> 2.0.11
-Date: Sat, 20 Dec 2025 15:52:51 +0000
-Message-ID: <471928.merged.1766245971@nixpkgs.nixlore.dev>
-In-Reply-To: <471928@nixpkgs.nixlore.dev>
-References: <471928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdfgo: drop
+Date: Sat, 20 Dec 2025 16:07:58 +0000
+Message-ID: <471873.merged.1766246878@nixpkgs.nixlore.dev>
+In-Reply-To: <471873@nixpkgs.nixlore.dev>
+References: <471873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471928
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471873
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d60d1ed8a8f9526eff3143b0367bbe3d6f90ea5.
+Merged into master as e53fecd570d88b80f55ee771fc6edfda386ca945.
