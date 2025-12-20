@@ -1,17 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dee:_1.2.7+17.10.20170616-4ubuntu3_=E2=86=92_1.?= =?utf-8?q?2.7+17.10.20170616-8build1?=
-Date: Sat, 20 Dec 2025 15:25:54 +0000
-Message-ID: <472445.r3601153234@nixpkgs.nixlore.dev>
-In-Reply-To: <472445@nixpkgs.nixlore.dev>
-References: <472445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archipelago: 0.6.4 -> 0.6.5
+Date: Sat, 20 Dec 2025 15:31:34 +0000
+Message-ID: <472451.merged.1766244694@nixpkgs.nixlore.dev>
+In-Reply-To: <472451@nixpkgs.nixlore.dev>
+References: <472451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472445#pullrequestreview-3601153234
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472451
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghpzin <ghpzin@users.noreply.github.com>
+Merged into master as 40ce44ba400fc484c97ee5871cf09977c9da1cee.
