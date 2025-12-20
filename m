@@ -1,15 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mstflint: 4.34.0-1 -> 4.34.0-2
-Date: Tue, 16 Dec 2025 18:44:27 +0000
-Message-ID: <463380.closed.1765910667@nixpkgs.nixlore.dev>
-In-Reply-To: <463380@nixpkgs.nixlore.dev>
-References: <463380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yafu: init at 3.0
+Date: Sat, 20 Dec 2025 03:20:58 +0000
+Message-ID: <463065.c3677319433@nixpkgs.nixlore.dev>
+In-Reply-To: <463065@nixpkgs.nixlore.dev>
+References: <463065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463380
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463065#issuecomment-3677319433
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6181
