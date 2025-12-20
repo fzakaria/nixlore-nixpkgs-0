@@ -1,31 +1,59 @@
-From: "langsjo" <104687438+langsjo@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] breakpointHook: enter the build as nixbld instead of root
+Subject: [PATCH 0/1] mop: 1.0.0 -> 0-unstable-2025-12-20
 Date: Sat, 20 Dec 2025 19:50:11 +0000
-Message-ID: <472796.patch.e8446c8acbfd@nixpkgs.nixlore.dev>
-In-Reply-To: <472796@nixpkgs.nixlore.dev>
-References: <472796@nixpkgs.nixlore.dev>
+Message-ID: <472797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472796/commits/e8446c8acbfde8ca7318a3040285b0f62c0c4ce2
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472797
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/breakpointHook/attach.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/br/breakpointHook/attach.sh b/pkgs/by-name/br/breakpointHook/attach.sh
-index afc192342fbc..f72e822651fd 100755
---- a/pkgs/by-name/br/breakpointHook/attach.sh
-+++ b/pkgs/by-name/br/breakpointHook/attach.sh
-@@ -73,7 +73,7 @@ pwd="$(readlink /proc/$pid/cwd)"
- # bash needs to be executed with --init-file /build/env-vars to include the bash native
- #   variables like ones declared via `declare -a`.
- # If another shell is chosen via `debugShell`, it will only have simple env vars avaialable.
--exec nsenter --mount --ipc --uts --pid  --net --target "$pid" "$bashInteractive" -c "
-+exec nsenter --mount --ipc --uts --pid --user --setuid follow --setgid follow --net --target "$pid" "$bashInteractive" -c "
-   set -eu -o pipefail
-   source \"$buildDir/env-vars\"
-   cd \"$pwd\"
+Source is a 404--looks like the tag has been pulled. Not sure what rev it is so just pointed at HEAD of master.
+
+Looks like the patches are no longer needed. Also seemed like it needed `uniseg` explicitly. I'm new to go packaging, so let me know if there's a more idiomatic way to do this.
+
+Partially addresses #471645
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472797
+base-commit: 9d65256bba445891bc2c1042884ba89f34084b8a
