@@ -1,88 +1,101 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] xfce.orage: Move away from mkXfceDerivation
-Date: Sat, 20 Dec 2025 12:28:28 +0000
-Message-ID: <472696.patch.cde173d872d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] xfce.xfce4-notifyd: Build with meson
+Date: Sat, 20 Dec 2025 12:28:29 +0000
+Message-ID: <472696.patch.b52cfc6a69ec@nixpkgs.nixlore.dev>
 In-Reply-To: <472696@nixpkgs.nixlore.dev>
 References: <472696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472696/commits/cde173d872d6991872059c568f3cae1775f4713a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472696/commits/b52cfc6a69ec056a0eff4b3c00d195ae723b2a33
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reduce the diff when build system change comes.
-mkXfceDerivation is generally pointless with meson.
+Autotools support will be removed in next release.
 ---
- .../xfce/applications/orage/default.nix       | 39 ++++++++++++++++---
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ .../applications/xfce4-notifyd/default.nix    | 46 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/orage/default.nix b/pkgs/desktops/xfce/applications/orage/default.nix
-index 4e748dc96620..1088da9c4116 100644
---- a/pkgs/desktops/xfce/applications/orage/default.nix
-+++ b/pkgs/desktops/xfce/applications/orage/default.nix
-@@ -1,6 +1,11 @@
+diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+index 6a24099dd482..d046c546c25d 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+@@ -1,6 +1,12 @@
  {
 +  stdenv,
    lib,
 -  mkXfceDerivation,
 +  fetchFromGitLab,
 +  gettext,
++  meson,
++  ninja,
 +  pkg-config,
-+  xfce4-dev-tools,
 +  wrapGAppsHook3,
+   dbus,
    glib,
    gtk3,
-   libical,
-@@ -8,14 +13,27 @@
+@@ -11,17 +17,34 @@
    libxfce4ui,
    libxfce4util,
-   tzdata,
+   sqlite,
++  systemd,
+   xfce4-panel,
+   xfconf,
 +  gitUpdater,
  }:
  
 -mkXfceDerivation {
 -  category = "apps";
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "orage";
-   version = "4.20.2";
+   pname = "xfce4-notifyd";
+   version = "0.9.7";
+-  odd-unstable = false;
  
--  sha256 = "sha256-iV4eVYmOXfEpq5cnHeCXRvx0Ms0Dis3EIwbcSakGLXs=";
+-  sha256 = "sha256-pgdoy3mZOGMOBwK/cYEl8fre4fZo2lfyWzZnrSYlQ64=";
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "orage";
-+    tag = "orage-${finalAttrs.version}";
-+    hash = "sha256-iV4eVYmOXfEpq5cnHeCXRvx0Ms0Dis3EIwbcSakGLXs=";
++    repo = "xfce4-notifyd";
++    tag = "xfce4-notifyd-${finalAttrs.version}";
++    hash = "sha256-pgdoy3mZOGMOBwK/cYEl8fre4fZo2lfyWzZnrSYlQ64=";
 +  };
++
++  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    gettext
++    glib # glib-genmarshal
++    meson
++    ninja
 +    pkg-config
-+    xfce4-dev-tools
 +    wrapGAppsHook3
 +  ];
  
    buildInputs = [
-     glib
-@@ -31,9 +49,20 @@ mkXfceDerivation {
-     substituteInPlace src/tz_zoneinfo_read.c  --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
-   '';
+     dbus
+@@ -34,18 +57,21 @@ mkXfceDerivation {
+     libxfce4ui
+     libxfce4util
+     sqlite
++    systemd
+     xfce4-panel
+     xfconf
+   ];
  
-+  configureFlags = [ "--enable-maintainer-mode" ];
-+  enableParallelBuilding = true;
-+
+-  configureFlags = [
+-    "--enable-dbus-start-daemon"
+-    "--enable-sound"
+-  ];
 +  passthru.updateScript = gitUpdater {
-+    rev-prefix = "orage-";
-+    odd-unstable = true;
++    rev-prefix = "xfce4-notifyd-";
 +  };
-+
+ 
    meta = {
-     description = "Simple calendar application for Xfce";
-+    homepage = "https://gitlab.xfce.org/apps/orage";
+     description = "Simple notification daemon for Xfce";
++    homepage = "https://gitlab.xfce.org/apps/xfce4-notifyd";
 +    license = lib.licenses.gpl2Plus;
-     mainProgram = "orage";
+     mainProgram = "xfce4-notifyd-config";
 +    platforms = lib.platforms.linux;
      teams = [ lib.teams.xfce ];
    };
