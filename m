@@ -1,43 +1,17 @@
-From: "rorosen" <robert.rose@mailbox.org>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeekstd: 0.4.2 -> 0.4.3
-Date: Sat, 20 Dec 2025 21:00:28 +0000
-Message-ID: <472814.patch.5545d8ffe5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <472814@nixpkgs.nixlore.dev>
-References: <472814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: 2.5.0 -> 2.5.1
+Date: Sat, 20 Dec 2025 21:02:35 +0000
+Message-ID: <472556.r3601294755@nixpkgs.nixlore.dev>
+In-Reply-To: <472556@nixpkgs.nixlore.dev>
+References: <472556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472814/commits/5545d8ffe5e1dafe778cf4a2d5e85fb085b9af10
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472556#pullrequestreview-3601294755
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rorosen/zeekstd/releases/tag/v0.4.3-cli
----
- pkgs/by-name/ze/zeekstd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ze/zeekstd/package.nix b/pkgs/by-name/ze/zeekstd/package.nix
-index a34b5b27cdb5..f249b05ed35b 100644
---- a/pkgs/by-name/ze/zeekstd/package.nix
-+++ b/pkgs/by-name/ze/zeekstd/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zeekstd";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "rorosen";
-     repo = "zeekstd";
-     tag = "v${finalAttrs.version}-cli";
--    hash = "sha256-aht+QUprnSdBxJajBPgzqWzzOpkyrtzvJ98nqYKDCdc=";
-+    hash = "sha256-E8xOcc3gDCRSZUrnrAPOJGnx0YSK/1FxZZOgusESpeE=";
-   };
- 
--  cargoHash = "sha256-GEWCR4EaNQkB9mYxcWjlqSt75ko68RIU/10M4+zB+to=";
-+  cargoHash = "sha256-0wqRDhopbSfILABEpjuTLfOuwIH+5jzTVl9av7+7098=";
- 
-   meta = {
-     description = "CLI tool that works with the zstd seekable format";
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
