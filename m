@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapret: 72.4 -> 72.5
-Date: Sat, 20 Dec 2025 11:01:25 +0000
-Message-ID: <472672.patch.6a5bc5e96fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <472672@nixpkgs.nixlore.dev>
-References: <472672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] vlc: 3.0.21 -> 3.0.22
+Date: Sat, 20 Dec 2025 11:01:45 +0000
+Message-ID: <472668.c3677731251@nixpkgs.nixlore.dev>
+In-Reply-To: <472668@nixpkgs.nixlore.dev>
+References: <472668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472672/commits/6a5bc5e96fb328cb8310d176ac4efa4ee735a16e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472668#issuecomment-3677731251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapret/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@alois31 wants to merge this PR.
 
-diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-index aa2fde36da86..7a04d605c32d 100644
---- a/pkgs/by-name/za/zapret/package.nix
-+++ b/pkgs/by-name/za/zapret/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zapret";
--  version = "72.4";
-+  version = "72.5";
- 
-   src = fetchFromGitHub {
-     owner = "bol-van";
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
- 
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5MnJ8NNNHHC+KE0tNsw+XhNKER8YajNJCL0vnG5kQHc=";
-+    hash = "sha256-idIL7jO7bXuuE2b6fC4LvoEobCFiLoQp5R/Mxz67wVE=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: alois31 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: alois31 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
