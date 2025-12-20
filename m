@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.aiodns: 3.5.0 -> 3.6.1
-Date: Sat, 20 Dec 2025 08:42:43 +0000
-Message-ID: <470834.closed.1766220163@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 08:42:44 +0000
+Message-ID: <470834.reopened.1766220164@nixpkgs.nixlore.dev>
 In-Reply-To: <470834@nixpkgs.nixlore.dev>
 References: <470834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
