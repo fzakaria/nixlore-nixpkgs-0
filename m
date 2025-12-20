@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] node-red: 4.1.1 -> 4.1.2
-Date: Sat, 20 Dec 2025 22:49:06 +0000
-Message-ID: <472750.c3678182205@nixpkgs.nixlore.dev>
-In-Reply-To: <472750@nixpkgs.nixlore.dev>
-References: <472750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgn-extract: init at 25-01
+Date: Sat, 20 Dec 2025 22:50:34 +0000
+Message-ID: <472820.c3678183004@nixpkgs.nixlore.dev>
+In-Reply-To: <472820@nixpkgs.nixlore.dev>
+References: <472820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472750#issuecomment-3678182205
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472820#issuecomment-3678183004
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,78 +16,80 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 472750`
-Commit: [`37b82fedb0bd5af0e2a7254a8186d8ea71c80c43`](https://github.com/NixOS/nixpkgs/commit/37b82fedb0bd5af0e2a7254a8186d8ea71c80c43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37b82fedb0bd5af0e2a7254a8186d8ea71c80c43..pull/472750/head))
-Merge: [`b96679336f67769bd4751255aa5943d0b19de1df`](https://github.com/NixOS/nixpkgs/commit/b96679336f67769bd4751255aa5943d0b19de1df)
+Command: `nixpkgs-review pr 472820`
+Commit: [`13408defdaa55543a1225d60ac7a74158cecc424`](https://github.com/NixOS/nixpkgs/commit/13408defdaa55543a1225d60ac7a74158cecc424) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13408defdaa55543a1225d60ac7a74158cecc424..pull/472820/head))
+Merge: [`478de0ded4e2389099768328bda1dac07d534184`](https://github.com/NixOS/nixpkgs/commit/478de0ded4e2389099768328bda1dac07d534184)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20401022353
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/20401074138
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-472750-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/r4qpi2rxkdrwphyrj9x905j9wxn11shh-node-red-4.1.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-472750-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/vkq8xxasq9drayg6ck1lmjz30zgiw1ix-node-red-4.1.2
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-472750-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/nny71s2vvnsviij7vvrqavqrgk9fshdi-node-red-4.1.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-472750-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
-  ' \
-  /nix/store/9y7ybbbn8rqgzwhg0a2q6cgicxinjs4g-node-red-4.1.2
-```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- node-red
+- pgn-extract
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- node-red
+- pgn-extract
 
 ---
-### `x86_64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- node-red
+- pgn-extract
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Error logs: `x86_64-darwin`
 
-- node-red
+pgn-extract
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/yhclbh590r1v7n1hi40ff3hhaifv8cd2-source
+source root is source/pgn-extract
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+build flags: SHELL=/nix/store/lbkni2ik42yc5hic017z8r6h5gn1gy04-bash-5.3p3/bin/bash
+gcc -c -pedantic -Wall -Wshadow -Wformat -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wwrite-strings -Wsign-compare -Wimplicit-function-declaration -g -I/usr/local/lib/ansi-include -std=c99  -O3 grammar.c
+/nix/store/lbkni2ik42yc5hic017z8r6h5gn1gy04-bash-5.3p3/bin/bash: line 1: gcc: command not found
+make: *** [Makefile:92: grammar.o] Error 127</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- pgn-extract
+
+---
+
+Error logs: `aarch64-darwin`
+
+pgn-extract
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/yhclbh590r1v7n1hi40ff3hhaifv8cd2-source
+source root is source/pgn-extract
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+build flags: SHELL=/nix/store/p0k9r5h8qs7220xdbdihhfgzwjcly70x-bash-5.3p3/bin/bash
+gcc -c -pedantic -Wall -Wshadow -Wformat -Wpointer-arith -Wstrict-prototypes -Wmissing-prototypes -Wwrite-strings -Wsign-compare -Wimplicit-function-declaration -g -I/usr/local/lib/ansi-include -std=c99  -O3 grammar.c
+/nix/store/p0k9r5h8qs7220xdbdihhfgzwjcly70x-bash-5.3p3/bin/bash: line 1: gcc: command not found
+make: *** [Makefile:92: grammar.o] Error 127</pre>
