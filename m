@@ -1,43 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.300 -> 0.13.301
-Date: Sat, 20 Dec 2025 10:31:33 +0000
-Message-ID: <472664.patch.055538102269@nixpkgs.nixlore.dev>
-In-Reply-To: <472664@nixpkgs.nixlore.dev>
-References: <472664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cargo-deny: 0.18.6 -> 0.18.9
+Date: Sat, 20 Dec 2025 10:36:54 +0000
+Message-ID: <472665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/05553810226917a0300c22071b92feec398d0325
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.300...0.13.301
+Bot-based backport to `release-25.11`, triggered by a label in #464583.
 
-Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.301/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 0102e92a19d6..0ce170d51545 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.300";
-+  version = "0.13.301";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     tag = version;
--    hash = "sha256-8SLhkzGKfT2RLWeKq3e8SZHD2H1Pm0uX/G3OqUGICxg=";
-+    hash = "sha256-ayLMdWz2KrHkAUc46QdjsikdO96YtpaPeDNGEfkYo9w=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/472665
+base-commit: 32cddaec51bccaacfe724b1e6ab947bdb8aad88c
