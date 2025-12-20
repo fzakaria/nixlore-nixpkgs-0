@@ -1,55 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] maintainers: remove hyphon81
-Date: Sat, 20 Dec 2025 10:16:27 +0000
-Message-ID: <472660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.pysptk: remove hyphon81 from maintainers
+Date: Sat, 20 Dec 2025 10:16:28 +0000
+Message-ID: <472660.patch.8c44ebf01e60@nixpkgs.nixlore.dev>
+In-Reply-To: <472660@nixpkgs.nixlore.dev>
+References: <472660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472660/commits/8c44ebf01e601be505d1c62413a61c81e0de3681
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  hasn't been active since 2021
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pysptk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472660
-base-commit: 9f2af536830b62288e3babfecbf5084f9e81c08e
+diff --git a/pkgs/development/python-modules/pysptk/default.nix b/pkgs/development/python-modules/pysptk/default.nix
+index 977997473aab..ed981002f75a 100644
+--- a/pkgs/development/python-modules/pysptk/default.nix
++++ b/pkgs/development/python-modules/pysptk/default.nix
+@@ -44,6 +44,6 @@ buildPythonPackage rec {
+     description = "Wrapper for Speech Signal Processing Toolkit (SPTK)";
+     homepage = "https://pysptk.readthedocs.io/";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ hyphon81 ];
++    maintainers = [ ];
+   };
+ }
