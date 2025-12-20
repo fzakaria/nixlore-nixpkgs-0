@@ -1,28 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] pkgs/desktops/xfce: move panel plugins to top-level
-Date: Sat, 20 Dec 2025 06:28:49 +0000
-Message-ID: <472595.c3677467001@nixpkgs.nixlore.dev>
-In-Reply-To: <472595@nixpkgs.nixlore.dev>
-References: <472595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2025.24.1 -> 2025.24.2
+Date: Sat, 20 Dec 2025 06:48:49 +0000
+Message-ID: <472568.merged.1766213329@nixpkgs.nixlore.dev>
+In-Reply-To: <472568@nixpkgs.nixlore.dev>
+References: <472568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595#issuecomment-3677467001
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472568
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, it might take me some time to review this but this is on my roadmap. It looks like you also need to fix the aliases in `nixos/modules/services/x11/desktop-managers/xfce.nix` and in `nixos/tests/xfce.nix`.
-
-```
-nixos/modules/services/x11/desktop-managers/xfce.nix:156:        (if cfg.noDesktop then xfce.xfce4-volumed-pulse else xfce.xfce4-pulseaudio-plugin)
-nixos/tests/xfce.nix:21:      environment.systemPackages = [ pkgs.xfce.xfce4-whiskermenu-plugin ];
-```
-
-> since `mkXfceDerivation` will make others a little less trivial to review all at once
-
-I plan to remove `mkXfceDerivation` eventually since all Xfce packages are meson-only in 4.22 and there really are no Xfce specific bits involved in packaging that worth keeping `mkXfceDerivation` :shrug: I won't mind start working on it in the next few days.
-
-> This is a tiny bit annoying because...
-
-I am fine with any order as long as the PR author is fine with that...
+Merged into master as 5aa2675c9f4b650ca2942b8dc989c91ab7011c71.
