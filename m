@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faiss: 1.13.1 -> 1.13.2
-Date: Sat, 20 Dec 2025 21:06:51 +0000
-Message-ID: <472551.merged.1766264811@nixpkgs.nixlore.dev>
-In-Reply-To: <472551@nixpkgs.nixlore.dev>
-References: <472551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: 2025.12.1-4 -> 2025.12.2-5
+Date: Sat, 20 Dec 2025 21:11:22 +0000
+Message-ID: <472281.merged.1766265082@nixpkgs.nixlore.dev>
+In-Reply-To: <472281@nixpkgs.nixlore.dev>
+References: <472281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472551
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19ddf080cad1a0476b39f31cb5c4031f31175a6b.
+Merged into master as 387d7da573e52af9a370c5ed3db96021b5bfddf9.
