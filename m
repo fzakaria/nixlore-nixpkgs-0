@@ -1,15 +1,29 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: use cargoHash from finalAttrs
-Date: Sat, 20 Dec 2025 01:37:50 +0000
-Message-ID: <472287.c3677193399@nixpkgs.nixlore.dev>
-In-Reply-To: <472287@nixpkgs.nixlore.dev>
-References: <472287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kwin-better-blur-dx: init at 2.0.0
+Date: Sat, 20 Dec 2025 01:39:47 +0000
+Message-ID: <472520.rc2636682259@nixpkgs.nixlore.dev>
+In-Reply-To: <472520.patch.3beedc465382@nixpkgs.nixlore.dev>
+References: <472520@nixpkgs.nixlore.dev> <472520.patch.3beedc465382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287#issuecomment-3677193399
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472520#discussion_r2636682259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we'd allow overriding both `cargoDeps` and `cargoHash`, with the overriding `cargoDeps` take precedence over `fetchCargoVendor { hash = overriding cargoHash; }`.
+> diff --git a/pkgs/kde/third-party/kwin-better-blur-dx/default.nix b/pkgs/kde/third-party/kwin-better-blur-dx/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  kwin-x11,
+> +  qttools,
+> +
+> +  withKwinX11 ? false,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = if withKwinX11 then "kwin-better-blur-dx-x11" else "kwin-better-blur-dx";
+
+```suggestion
+  pname = "kwin-better-blur-dx" + lib.optionalString withKwinX11 "-x11";
+```
