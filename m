@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/29] vmTools: add in 9 RHEL-adjacent distros, upgrade Debian/Ubuntu
-Date: Sat, 20 Dec 2025 01:15:57 +0000
-Message-ID: <471901.rc2636666570@nixpkgs.nixlore.dev>
-In-Reply-To: <471901.rc2632768555@nixpkgs.nixlore.dev>
-References: <471901@nixpkgs.nixlore.dev> <471901.rc2632768555@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 01:16:18 +0000
+Message-ID: <471901.rc2636666783@nixpkgs.nixlore.dev>
+In-Reply-To: <471901.rc2632784107@nixpkgs.nixlore.dev>
+References: <471901@nixpkgs.nixlore.dev> <471901.rc2632784107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901#discussion_r2636666570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471901#discussion_r2636666783
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +    };
 > +
-> +    centosStream9x86_64 = {
-> +      name = "centos-stream-9-x86_64";
-> +      fullName = "CentOS Stream 9 (x86_64)";
+> +    alma9x86_64 = {
+> +      name = "alma-9-x86_64";
+> +      fullName = "AlmaLinux 9 (x86_64)";
 > +      packagesLists = [
 > +        (fetchurl {
-> +          url = "https://mirror.stream.centos.org/9-stream/BaseOS/x86_64/os/repodata/737e7bb91d5464e0cc258ff5ae5070a00d682c39fc2de0b9b55df671022ba732-primary.xml.gz";
+> +          url = "https://repo.almalinux.org/almalinux/9/BaseOS/x86_64/os/repodata/e7e7e537062ffd6778b5190b7b6785086efab6647401014d1985c10a0d3de609-primary.xml.gz";
 
-I'll roll the dice on this. Maybe a strict diet of updates will help.
+Accepted this suggestion. Way to go Alma folks.
