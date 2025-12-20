@@ -1,73 +1,55 @@
-From: "loner" <2788892716@qq.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resterm: init at 0.12.0
-Date: Sat, 20 Dec 2025 05:33:20 +0000
-Message-ID: <472621.patch.bfe8aa34fe27@nixpkgs.nixlore.dev>
-In-Reply-To: <472621@nixpkgs.nixlore.dev>
-References: <472621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/javascript: clarify `pnpm.override` x cross-compilation
+Date: Sat, 20 Dec 2025 05:37:24 +0000
+Message-ID: <472622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472621/commits/bfe8aa34fe2730a30efff6295c767b746cd5a197
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472622
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resterm/package.nix | 48 +++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/re/resterm/package.nix
+follow-up to https://github.com/NixOS/nixpkgs/pull/469437/changes#r2616304531, observed via `nix-build -A pkgsCross.aarch64-multiplatform.signal-desktop`.
 
-diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-new file mode 100644
-index 000000000000..c15bd6080c82
---- /dev/null
-+++ b/pkgs/by-name/re/resterm/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "resterm";
-+  version = "0.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "unkn0wn-root";
-+    repo = "resterm";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-fqCJXWmmvgGpdJ+mAP2rizQUX3gQdN6rYW5dqkvWFns=";
-+  };
-+
-+  vendorHash = "sha256-Kj60MkxqRYORANalbJnjgtHMDgxOUOeaF1opqcYnVww=";
-+
-+  subPackages = [ "cmd/resterm" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+    "-X main.commit=${finalAttrs.version}"
-+    "-X main.date=1970-01-01_00:00:00_UTC"
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal-based REST client";
-+    homepage = "https://github.com/unkn0wn-root/resterm";
-+    mainProgram = "resterm";
-+    license = lib.licenses.asl20;
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-+    maintainers = with lib.maintainers; [ lonerOrz ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472622
+base-commit: 40a220c4d0ff54eb39c4b4464d828345a74d9350
