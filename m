@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: fix VM tests
-Date: Sat, 20 Dec 2025 11:37:09 +0000
-Message-ID: <472675.r3601065297@nixpkgs.nixlore.dev>
-In-Reply-To: <472675@nixpkgs.nixlore.dev>
-References: <472675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] incus-ui-canonical: 0.18.3 -> 0.18.4
+Date: Sat, 20 Dec 2025 11:38:45 +0000
+Message-ID: <472684.c3677753087@nixpkgs.nixlore.dev>
+In-Reply-To: <472684@nixpkgs.nixlore.dev>
+References: <472684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472675#pullrequestreview-3601065297
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472684#issuecomment-3677753087
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472684`
+Commit: `63fd99cdf33da0b89bfb40843a8caba6600522ae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- incus-ui-canonical
