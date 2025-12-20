@@ -1,27 +1,18 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "lgehr" <lgehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] stdenv/darwin: remove workarounds and do cleanup
-Date: Sat, 20 Dec 2025 18:43:07 +0000
-Message-ID: <463900.rc2637270051@nixpkgs.nixlore.dev>
-In-Reply-To: <463900.rc2637262524@nixpkgs.nixlore.dev>
-References: <463900@nixpkgs.nixlore.dev> <463900.rc2637262524@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sunshine: sunshine cannot launch any app
+Date: Sat, 20 Dec 2025 19:23:34 +0000
+Message-ID: <463989.c3678051960@nixpkgs.nixlore.dev>
+In-Reply-To: <463989@nixpkgs.nixlore.dev>
+References: <463989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463900#discussion_r2637270051
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463989#issuecomment-3678051960
+X-GitHub-Login: lgehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -1227,27 +1143,40 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-> [...]
-> +                    };
-> +                    libclang = prevStage."llvmPackages_${llvmVersion}".libclang.override {
-> +                      inherit (finalLLVM) libllvm;
-> +                    };
-> +                    lld = prevStage."llvmPackages_${llvmVersion}".lld.override {
-> +                      inherit (finalLLVM) libllvm;
-> +                    };
-> +                  }
+Was able to make it work with the help of https://discourse.nixos.org/t/sunshine-self-hosted-game-stream/25608/32 
 
-I’ll reply more later when I’m at home, but this isn’t bootstrap avoidance. It’s so that overriding these does what you expect. Otherwise, overriding (for example) libllvm won’t rebuild dependent packages, which is surprising behavior.
+However `escapeSystemdExecArgs` still seems to be a bug. Should I make a PR?
+Also maybe we could add the hack from the forum as an option to the module? running steam is probably a common use-case
