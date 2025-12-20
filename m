@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gallia: 2.0.0b3 -> 2.0.1
-Date: Sat, 20 Dec 2025 20:10:43 +0000
-Message-ID: <472347.merged.1766261443@nixpkgs.nixlore.dev>
-In-Reply-To: <472347@nixpkgs.nixlore.dev>
-References: <472347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-java: 3.5.6 -> 3.5.7
+Date: Sat, 20 Dec 2025 20:12:51 +0000
+Message-ID: <472531.c3678081568@nixpkgs.nixlore.dev>
+In-Reply-To: <472531@nixpkgs.nixlore.dev>
+References: <472531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472347
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472531#issuecomment-3678081568
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89074b855b417f3ebd33b208300b2411d8ed2ee9.
+Looks like the downgrade is related to issue in nix-update: https://github.com/Mic92/nix-update/issues/492
