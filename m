@@ -1,36 +1,24 @@
-From: "FlameFlag" <github@flameflag.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shottr: 1.9 -> 1.9.1
-Date: Sat, 20 Dec 2025 11:31:56 +0000
-Message-ID: <472683.patch.a9919366f075@nixpkgs.nixlore.dev>
-In-Reply-To: <472683@nixpkgs.nixlore.dev>
-References: <472683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] incus-ui-canonical: 0.18.3 -> 0.18.4
+Date: Sat, 20 Dec 2025 11:32:43 +0000
+Message-ID: <472684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472683/commits/a9919366f0751f782a5afdd0f5b633d5f64a9f67
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shottr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470092.
 
-diff --git a/pkgs/by-name/sh/shottr/package.nix b/pkgs/by-name/sh/shottr/package.nix
-index e3fe73ed5427..4af3528829c5 100644
---- a/pkgs/by-name/sh/shottr/package.nix
-+++ b/pkgs/by-name/sh/shottr/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "shottr";
--  version = "1.9";
-+  version = "1.9.1";
- 
-   src = fetchurl {
-     url = "https://shottr.cc/dl/Shottr-${finalAttrs.version}.dmg";
--    hash = "sha256-Zk2VAjQGx/qH2IwUmgMC+4q0O7Sq3zx/epvJpER4BbA=";
-+    hash = "sha256-C/15fbz+xSpeEitQBirWuVSEf+O1PWdsBaxDYfUM5bM=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472684
+base-commit: bb4ac7e65e7d83e6990b930226c848819041057b
