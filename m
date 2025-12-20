@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/caddy: Add more lockdown options
-Date: Sat, 20 Dec 2025 12:10:28 +0000
-Message-ID: <471670.r3601078643@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 12:20:07 +0000
+Message-ID: <471670.c3677779312@nixpkgs.nixlore.dev>
 In-Reply-To: <471670@nixpkgs.nixlore.dev>
 References: <471670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471670#pullrequestreview-3601078643
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471670#issuecomment-3677779312
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-i would like to request we don't break the setups of our users 🙇‍♂️
-
-thanks @stepbrobd
+Agreed. Just to be clear, I do not plan to merge this given that @stepbrobd has shown it may break caddy with plugins. And thanks @aanderse to make that explicit using `request changes`.
