@@ -1,32 +1,67 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: switch broken unmaintained razor grammar to newer version
-Date: Sat, 20 Dec 2025 15:30:50 +0000
-Message-ID: <472724.c3677901433@nixpkgs.nixlore.dev>
-In-Reply-To: <472724@nixpkgs.nixlore.dev>
-References: <472724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vship: init at 4.0.2
+Date: Sat, 20 Dec 2025 15:32:44 +0000
+Message-ID: <472730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472724#issuecomment-3677901433
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472730
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR adds 2 new packages to nixpkgs:
+- vship: An easy to use, high-performance Library for GPU-accelerated visual fidelity metrics with SSIMULACRA2, Butteraugli & CVVDP.
+- ffvship: A CLI to use vship
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Both of them have an Nvidia and AMD version:
+- vship.amd vship.nvidia
+- ffvship.amd ffvship.nvidia
 
-Command: `nixpkgs-review pr 472724`
-Commit: `144ef1a2c1fe0030fe0f11b712e96af0e8525b71`
+I have tested them for both AMD and NVIDIA cards on my x86_64 computers.
+
+### How to test them:
+- FFVship --list-gpu
+- FFVship video_path1 video_path2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- diffsitter
-- python312Packages.tree-sitter-grammars.tree-sitter-razor
-- python312Packages.tree-sitter-grammars.tree-sitter-razor.dist
-- python313Packages.tree-sitter-grammars.tree-sitter-razor
-- python313Packages.tree-sitter-grammars.tree-sitter-razor.dist
-- tree-sitter-grammars.tree-sitter-razor
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472730
+base-commit: bdebce31492e188c18b6cbd508b5002994273b0e
