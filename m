@@ -1,27 +1,27 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.prettier.prettier-vscode: init at 12.0.7
-Date: Sat, 20 Dec 2025 15:49:36 +0000
-Message-ID: <468193.rc2637185321@nixpkgs.nixlore.dev>
-In-Reply-To: <468193.rc2617204701@nixpkgs.nixlore.dev>
-References: <468193@nixpkgs.nixlore.dev> <468193.rc2617204701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-igitt: 0.1.18 -> 0.1.19
+Date: Sat, 20 Dec 2025 17:35:40 +0000
+Message-ID: <468484.c3677982418@nixpkgs.nixlore.dev>
+In-Reply-To: <468484@nixpkgs.nixlore.dev>
+References: <468484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468193#discussion_r2637185321
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468484#issuecomment-3677982418
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    nativeBuildInputs = [
-> +      nodejs
-> +      nodejs.python
-> +      npmHooks.npmConfigHook
-> +    ]
-> +    ++ lib.optionals (!stdenv.isDarwin) [
-> +      pkg-config
-> +      libsecret
+## `nixpkgs-review` result
 
-@SuperSandro2000 Should I let it go to buildInputs?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468484`
+Commit: `e7592f9ea1622e0a96dd6e6068618c2eb6563fc2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-igitt
