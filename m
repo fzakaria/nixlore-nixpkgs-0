@@ -1,42 +1,54 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hyperfine: Add `versionCheckHook`
-Date: Sat, 20 Dec 2025 17:46:54 +0000
-Message-ID: <472766.patch.0950da84848f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hyperfine: Use `finalAttrs`
+Date: Sat, 20 Dec 2025 17:46:55 +0000
+Message-ID: <472766.patch.67a98ca3c464@nixpkgs.nixlore.dev>
 In-Reply-To: <472766@nixpkgs.nixlore.dev>
 References: <472766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472766/commits/0950da84848f8a6d0092af66d505c968212cd330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472766/commits/67a98ca3c464248c76cc42d8db20272b42066f2f
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyperfine/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hy/hyperfine/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/hy/hyperfine/package.nix b/pkgs/by-name/hy/hyperfine/package.nix
-index 3d7ce25bd9e3..74753af67c2e 100644
+index 74753af67c2e..ca160b11d163 100644
 --- a/pkgs/by-name/hy/hyperfine/package.nix
 +++ b/pkgs/by-name/hy/hyperfine/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   nix-update-script,
-+  versionCheckHook,
+@@ -7,14 +7,14 @@
+   versionCheckHook,
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -31,6 +32,11 @@ rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hyperfine";
+   version = "1.20.0";
  
-   passthru.updateScript = nix-update-script { };
+   src = fetchFromGitHub {
+     owner = "sharkdp";
+     repo = "hyperfine";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Ee889Fx2Mi2005SrlcKc7TwG8ZIpTqisfLebXYadvSg=";
+   };
  
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
    meta = {
      description = "Command-line benchmarking tool";
      homepage = "https://github.com/sharkdp/hyperfine";
+-    changelog = "https://github.com/sharkdp/hyperfine/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/sharkdp/hyperfine/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       asl20 # or
+       mit
+@@ -51,4 +51,4 @@ rustPlatform.buildRustPackage rec {
+     ];
+     mainProgram = "hyperfine";
+   };
+-}
++})
