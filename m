@@ -1,99 +1,44 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.121 -> 3.3.125
-Date: Sat, 20 Dec 2025 01:53:20 +0000
-Message-ID: <471784.c3677208126@nixpkgs.nixlore.dev>
-In-Reply-To: <471784@nixpkgs.nixlore.dev>
-References: <471784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.20.2 -> 0.22.2
+Date: Sat, 20 Dec 2025 02:29:34 +0000
+Message-ID: <471854.c3677244673@nixpkgs.nixlore.dev>
+In-Reply-To: <471854@nixpkgs.nixlore.dev>
+References: <471854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471784#issuecomment-3677208126
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471854#issuecomment-3677244673
+X-GitHub-Login: ljxfstorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 471784`
-Commit: `e2fab1d3939cb2504c63e345172d53bdba9c8f94`
+Command: `nixpkgs-review pr 471854`
+Commit: [`d193ce311bd02bd9676784594691d1c2c4ce7fbd`](https://github.com/NixOS/nixpkgs/commit/d193ce311bd02bd9676784594691d1c2c4ce7fbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d193ce311bd02bd9676784594691d1c2c4ce7fbd..pull/471854/head))
+Merge: [`63896eaef90af8c3754e546893c3714079acbe92`](https://github.com/NixOS/nixpkgs/commit/63896eaef90af8c3754e546893c3714079acbe92)
+
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/20387702068
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- silice
-
-  :white_check_mark: 41 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- fusesoc
-- fusesoc.dist
-- glasgow
-- glasgow.dist
-- gtkwave
-- mcy
-- openroad
-- python312Packages.amaranth
-- python312Packages.amaranth-boards
-- python312Packages.amaranth-boards.dist
-- python312Packages.amaranth-soc
-- python312Packages.amaranth-soc.dist
-- python312Packages.amaranth.dist
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-- python312Packages.edalize
-- python312Packages.edalize.dist
-- python312Packages.luna-soc
-- python312Packages.luna-soc.dist
-- python312Packages.luna-usb
-- python312Packages.luna-usb.dist
-- python312Packages.yosys
-- python313Packages.amaranth
-- python313Packages.amaranth-boards
-- python313Packages.amaranth-boards.dist
-- python313Packages.amaranth-soc
-- python313Packages.amaranth-soc.dist
-- python313Packages.amaranth.dist
-- python313Packages.edalize
-- python313Packages.edalize.dist
-- python313Packages.luna-soc
-- python313Packages.luna-soc.dist
-- python313Packages.luna-usb
-- python313Packages.luna-usb.dist
-- yosys (python313Packages.yosys)
-- sby
-- yosys-bluespec
-- yosys-ghdl
-- yosys-synlig
+- gemini-cli-bin
 
 ---
+### `aarch64-linux`
 
-Error logs: `x86_64-linux`
+  :white_check_mark: 1 package built:
 
-silice
-<pre>CMake Deprecation Warning at src/libs/lua/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
-  Compatibility with CMake &lt; 3.10 will be removed from a future version of
-  CMake.
-
-  Update the VERSION argument &lt;min&gt; value.  Or, use the &lt;min&gt;...&lt;max&gt; syntax
-  to tell CMake that the project requires at least &lt;min&gt; but has been updated
-  to work with policies introduced by &lt;max&gt; or earlier.
-
-CMake Deprecation Warning at src/libs/luabind-deboostified/CMakeLists.txt:6 (cmake_minimum_required):
-  Compatibility with CMake &lt; 3.10 will be removed from a future version of
-  CMake.
-
-  Update the VERSION argument &lt;min&gt; value.  Or, use the &lt;min&gt;...&lt;max&gt; syntax
-  to tell CMake that the project requires at least &lt;min&gt; but has been updated
-  to work with policies introduced by &lt;max&gt; or earlier.
-
--- Linking with: stdc++fs
--- Configuring incomplete, errors occurred!</pre>
+- gemini-cli-bin
 
 ---
+### `aarch64-darwin` (sandbox = relaxed)
 
-`silice` fails with cmake error on `master`
+  :white_check_mark: 1 package built:
+
+- gemini-cli-bin
