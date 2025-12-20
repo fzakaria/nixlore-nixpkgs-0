@@ -1,27 +1,30 @@
 From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixosTests.gitlab.runner: add gitlab runner tests & docs (without IFD)
-Date: Sat, 20 Dec 2025 17:35:41 +0000
-Message-ID: <472761.rc2637238370@nixpkgs.nixlore.dev>
-In-Reply-To: <472761.patch.8fa348c4ba66@nixpkgs.nixlore.dev>
-References: <472761@nixpkgs.nixlore.dev> <472761.patch.8fa348c4ba66@nixpkgs.nixlore.dev>
+Date: Sat, 20 Dec 2025 17:35:42 +0000
+Message-ID: <472761.rc2637238371@nixpkgs.nixlore.dev>
+In-Reply-To: <472761.patch.1cbd52c09b24@nixpkgs.nixlore.dev>
+References: <472761@nixpkgs.nixlore.dev> <472761.patch.1cbd52c09b24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472761#discussion_r2637238370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472761#discussion_r2637238371
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.md b/nixos/modules/services/misc/gitlab.md
-> @@ -116,6 +119,116 @@ will have to run the command as the user that you configured to run
+> diff --git a/nixos/tests/gitlab/runner/podman-runner/default.nix b/nixos/tests/gitlab/runner/podman-runner/default.nix
+> @@ -0,0 +1,442 @@
 > [...]
-> +
-> +The
-> +[services.gitlab-runner.services](https://search.nixos.org/options?query=services.gitlab-runner.services)
-> +documents a number of typical setups to configure multiple runners with
-> +different executors.
-> +
-> +The [below example](#ex-gitlab-runner-podman) gives a **more elaborate** example how to
-> +configure a Gitlab Runner with caching and reasonably good security practices.
+> +#
+> +# - To run a job container use:
+> +#   ```bash
+> +#      podman run --rm -it
+> +#      --volumes-from 'nix-daemon-container'
+> +#      -v "podman-daemon-socket:/run/podman"
+> +#      "local/alpine" \
+> +#      bash -c "export CI_PIPkELINE_ID=123456 && gitlab-runner-prebuild-script; echo hello"
 
-Inconsistent capitalization. Uses 'Gitlab runner' but should use 'GitLab runner' to match the official GitLab branding (with capital L).
+Typo in comment: 'PIPkELINE_ID' should be 'PIPELINE_ID'. The capital 'k' appears to be a typo.
+```suggestion
+#      bash -c "export CI_PIPELINE_ID=123456 && gitlab-runner-prebuild-script; echo hello"
+```
