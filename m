@@ -1,37 +1,66 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bind: 9.20.16 -> 9.20.17
-Date: Sat, 20 Dec 2025 09:41:56 +0000
-Message-ID: <472649.patch.3ba8e8f94cd4@nixpkgs.nixlore.dev>
-In-Reply-To: <472649@nixpkgs.nixlore.dev>
-References: <472649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suricata: 7.0.10 -> 8.0.2
+Date: Sat, 20 Dec 2025 09:44:06 +0000
+Message-ID: <472650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472649/commits/3ba8e8f94cd4b0231647e3552c8e71a474e2a5f4
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472650
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://downloads.isc.org/isc/bind9/cur/9.20/doc/arm/html/notes.html#notes-for-bind-9-20-17
----
- pkgs/by-name/bi/bind/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix : https://github.com/NixOS/nixpkgs/issues/438416
+Diff : https://github.com/OISF/suricata/compare/suricata-7.0.10...suricata-8.0.2
+Changelog : https://forum.suricata.io/t/suricata-8-0-2-and-7-0-13-released/6100
 
-diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index 208db30f4350..6eb8f91e4c1d 100644
---- a/pkgs/by-name/bi/bind/package.nix
-+++ b/pkgs/by-name/bi/bind/package.nix
-@@ -29,11 +29,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bind";
--  version = "9.20.16";
-+  version = "9.20.17";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
--    hash = "sha256-A//Mek/LfDm4KzS+G6K1n2wZG8eVxZNVMNXr5jCjUtY=";
-+    hash = "sha256-XMiaCdoJF+sd32QMwHwXL/RPqbvzo0raS2ovfucP8cg=";
-   };
- 
-   outputs = [
+CVEs :
+CVE-2025-64344
+CVE-2025-64333
+CVE-2025-64332
+CVE-2025-64331
+CVE-2025-64330
+CVE-2025-64335
+CVE-2025-64334
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472650
+base-commit: 964df80fb95216c56887ff2c306b208435168f60
