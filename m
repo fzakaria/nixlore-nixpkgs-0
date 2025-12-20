@@ -1,17 +1,27 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: init at 0.12.0
-Date: Sat, 20 Dec 2025 14:23:24 +0000
-Message-ID: <472621.c3677858277@nixpkgs.nixlore.dev>
-In-Reply-To: <472621@nixpkgs.nixlore.dev>
-References: <472621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picoshare: init at 1.5.1
+Date: Sat, 20 Dec 2025 14:27:03 +0000
+Message-ID: <472616.rc2637144282@nixpkgs.nixlore.dev>
+In-Reply-To: <472616.rc2637124961@nixpkgs.nixlore.dev>
+References: <472616@nixpkgs.nixlore.dev> <472616.rc2637124961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472621#issuecomment-3677858277
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472616#discussion_r2637144282
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can also add a `versionCheckHook`
+> diff --git a/pkgs/by-name/pi/picoshare/package.nix b/pkgs/by-name/pi/picoshare/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  ldflags = [
+> +    # make sure build time is always set to 0 to make the build reproducible
+> +    "-X github.com/mtlynch/picoshare/v2/build.unixTime=0"
+> +    # the app displays the version in the "system > information" menu
+> +    "-X github.com/mtlynch/picoshare/v2/build.Version=${finalAttrs.version}"
+> +  ];
+> +
+> +  buildInputs = lib.optional litestreamSupport litestream;
 
-Done！
+Ah, fair. Makes sense. Thanks for checking.
