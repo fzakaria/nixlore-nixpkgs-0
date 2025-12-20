@@ -1,27 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compilers/ghc/common-hadrian: expand flags for structuredAttrs
-Date: Sat, 20 Dec 2025 22:58:50 +0000
-Message-ID: <472517.rc2637424755@nixpkgs.nixlore.dev>
-In-Reply-To: <472517.rc2637416379@nixpkgs.nixlore.dev>
-References: <472517@nixpkgs.nixlore.dev> <472517.rc2637416379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create bore nixos module
+Date: Sat, 20 Dec 2025 23:45:25 +0000
+Message-ID: <472353.c3678213369@nixpkgs.nixlore.dev>
+In-Reply-To: <472353@nixpkgs.nixlore.dev>
+References: <472353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472517#discussion_r2637424755
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472353#issuecomment-3678213369
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -757,10 +753,10 @@ stdenv.mkDerivation (
-> [...]
->  
->        # hadrianFlagsArray is created in preConfigure
-> -      echo "hadrianFlags: $hadrianFlags ''${hadrianFlagsArray[@]}"
-> +      echo "hadrianFlags: ''${hadrianFlags[@]} ''${hadrianFlagsArray[@]}"
->  
->        # We need to go via the bindist for installing
-> -      hadrian $hadrianFlags "''${hadrianFlagsArray[@]}" binary-dist-dir
-> +      hadrian "''${hadrianFlags[@]}" "''${hadrianFlagsArray[@]}" binary-dist-dir
+> I have tried running `nixpkgs-review`, but it seems to kill my tmux terminal pane before showing any kind of useful output. I can debug & rerun it if needed for this PR.
 
-Done, Stage1 still successfully starts building for `__structuredAttrs`.
+nixpkgs-review builds all packages that were "changed" by a PR. You can view what was added, removed, and changed in the "eval summary" [CI results](https://github.com/NixOS/nixpkgs/actions/runs/20387583913?pr=472353). In this case:
+
+1. [nixos-install-tools](https://search.nixos.org/packages?channel=unstable&show=nixos-install-tools&from=0&size=50&sort=relevance&type=packages&query=nixos-install-tools)
+2. [tests.nixos-functions.nixos-test](https://search.nixos.org/packages?channel=unstable&show=tests.nixos-functions.nixos-test&from=0&size=50&sort=relevance&type=packages&query=tests.nixos-functions.nixos-test)
+
+I don't think running nixpkgs-review adds any value in this case.
