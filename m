@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yafu: init at 3.0
-Date: Sat, 20 Dec 2025 03:20:58 +0000
-Message-ID: <463065.c3677319433@nixpkgs.nixlore.dev>
-In-Reply-To: <463065@nixpkgs.nixlore.dev>
-References: <463065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifyd: 0.4.1 -> 0.4.2
+Date: Sat, 20 Dec 2025 12:32:07 +0000
+Message-ID: <463287.r3601086852@nixpkgs.nixlore.dev>
+In-Reply-To: <463287@nixpkgs.nixlore.dev>
+References: <463287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463065#issuecomment-3677319433
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463287#pullrequestreview-3601086852
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6181
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
