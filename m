@@ -1,106 +1,101 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vlc: build from source code
-Date: Sat, 20 Dec 2025 10:46:53 +0000
-Message-ID: <472668.patch.8f987225b37e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vlc: 3.0.21 -> 3.0.22
+Date: Sat, 20 Dec 2025 10:46:54 +0000
+Message-ID: <472668.patch.777c2537ab30@nixpkgs.nixlore.dev>
 In-Reply-To: <472668@nixpkgs.nixlore.dev>
 References: <472668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472668/commits/8f987225b37e05af0d66ba9747a0b37d2330eb08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472668/commits/777c2537ab30c722347fe8a6601f0a25d6aa2a4f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release tarball contains a bunch of binaries, such as generated lexers and
-parsers (along with less relevant stuff like unused images), that are not found
-in the version-controlled source code. Switch the build to the latter, which
-also makes building intermediate versions easier.
-
-(cherry picked from commit 82b11a05eeb67a95a51b7452773f82bde5136631)
+(cherry picked from commit b48eda5990d302b3128089120970323cb8978977)
 ---
- pkgs/by-name/vl/vlc/package.nix | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ pkgs/by-name/vl/vlc/package.nix | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index 750b99136e61..923215f8394d 100644
+index 923215f8394d..d95ae06be8f2 100644
 --- a/pkgs/by-name/vl/vlc/package.nix
 +++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -4,21 +4,22 @@
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  a52dec,
    alsa-lib,
    autoreconfHook,
    avahi,
-+  bison,
-   cairo,
-   curl,
-   dbus,
+@@ -11,8 +10,7 @@
    faad2,
-+  fetchFromGitLab,
+   fetchFromGitLab,
    fetchpatch,
--  fetchurl,
-   # Please unpin FFmpeg on the next upstream release.
-   ffmpeg_6,
+-  # Please unpin FFmpeg on the next upstream release.
+-  ffmpeg_6,
++  ffmpeg_7,
    flac,
-+  flex,
+   flex,
    fluidsynth,
-   fontconfig,
-   freefont_ttf,
-   freetype,
-   fribidi,
--  genericUpdater,
-   gnutls,
-   harfbuzz,
-   libGL,
-@@ -66,6 +67,7 @@
-   live555,
-   lua5,
-   ncurses,
-+  nix-update-script,
-   perl,
-   pkg-config,
-   pkgsBuildBuild,
-@@ -106,15 +108,20 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -45,7 +43,6 @@
+   libmatroska,
+   libmicrodns,
+   libmodplug,
+-  libmpeg2,
+   libmtp,
+   libogg,
+   libopus,
+@@ -106,14 +103,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
    pname = "${optionalString onlyLibVLC "lib"}vlc";
-   version = "3.0.21";
+-  version = "3.0.21";
++  version = "3.0.22";
  
--  src = fetchurl {
--    url = "https://get.videolan.org/vlc/${finalAttrs.version}/vlc-${finalAttrs.version}.tar.xz";
--    hash = "sha256-JNu+HX367qCZTV3vC73iABdzRxNtv+Vz9bakzuJa+7A=";
-+  src = fetchFromGitLab {
-+    domain = "code.videolan.org";
-+    owner = "videolan";
-+    repo = "vlc";
-+    rev = finalAttrs.version;
-+    hash = "sha256-whid+CqDxn9+lkqsL41iU8LTkqLJYVmzl/hh0BUkQJk=";
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+     repo = "vlc";
+     rev = finalAttrs.version;
+-    hash = "sha256-whid+CqDxn9+lkqsL41iU8LTkqLJYVmzl/hh0BUkQJk=";
++    hash = "sha256-EI8w8Nep8Vhgp+5wKOdtbFHiSkURnGqb/AjTfELTq1w=";
    };
  
    depsBuildBuild = optionals waylandSupport [ pkg-config ];
- 
-   nativeBuildInputs = [
-     autoreconfHook
-+    bison
-+    flex
-     lua5
-     perl
-     pkg-config
-@@ -248,6 +255,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
-+    echo "$version" > src/revision.txt
-     substituteInPlace modules/text_renderer/freetype/platform_fonts.h \
-       --replace \
-         /usr/share/fonts/truetype/freefont \
-@@ -312,11 +320,7 @@ stdenv.mkDerivation (finalAttrs: {
-     remove-references-to -t "${libsForQt5.qtbase.dev}" $out/lib/vlc/plugins/gui/libqt_plugin.so
-   '';
- 
--  passthru.updateScript = genericUpdater {
--    versionLister = writeShellScript "vlc-versionLister" ''
--      ${curl}/bin/curl -s https://get.videolan.org/vlc/ | sed -En 's/^.*href="([0-9]+(\.[0-9]+)+)\/".*$/\1/p'
--    '';
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Cross-platform media player and streaming server";
+@@ -139,13 +136,12 @@ stdenv.mkDerivation (finalAttrs: {
+   # which are not included here for no other reason that nobody has mentioned
+   # needing them
+   buildInputs = [
+-    a52dec
+     alsa-lib
+     avahi
+     cairo
+     dbus
+     faad2
+-    ffmpeg_6
++    ffmpeg_7
+     flac
+     fluidsynth
+     fontconfig
+@@ -172,7 +168,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libmad
+     libmatroska
+     libmodplug
+-    libmpeg2
+     libmtp
+     libogg
+     libopus
+@@ -243,12 +238,6 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://code.videolan.org/videolan/vlc/uploads/eb1c313d2d499b8a777314f789794f9d/0001-Add-lssl-and-lcrypto-to-liblive555_plugin_la_LIBADD.patch";
+       hash = "sha256-qs3gY1ksCZlf931TSZyMuT2JD0sqrmcRCZwL+wVG0U8=";
+     })
+-    # support VAAPI hardware video decoding with newer ffmpeg
+-    # upstream merge request: https://code.videolan.org/videolan/vlc/-/merge_requests/6606 (will be included in the next release)
+-    (fetchpatch {
+-      url = "https://code.videolan.org/videolan/vlc/-/commit/ba5dc03aecc1d96f81b76838f845ebde7348cf62.diff";
+-      hash = "sha256-s6AI9O0V3AKOyw9LbQ9CgjaCi5m5+nLacKNLl5ZLC6Q=";
+-    })
+     # make the plugins.dat file generation reproducible
+     # upstream merge request: https://code.videolan.org/videolan/vlc/-/merge_requests/7149
+     ./deterministic-plugin-cache.diff
