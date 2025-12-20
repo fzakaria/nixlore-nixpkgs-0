@@ -1,15 +1,23 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] vlc: 3.0.21 -> 3.0.22
-Date: Sat, 20 Dec 2025 10:54:00 +0000
-Message-ID: <472668.c3677724165@nixpkgs.nixlore.dev>
-In-Reply-To: <472668@nixpkgs.nixlore.dev>
-References: <472668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm.fetchDeps: fix overriding pnpm version for backwards compatibility
+Date: Sat, 20 Dec 2025 10:54:53 +0000
+Message-ID: <472669.c3677725225@nixpkgs.nixlore.dev>
+In-Reply-To: <472669@nixpkgs.nixlore.dev>
+References: <472669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472668#issuecomment-3677724165
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472669#issuecomment-3677725225
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+You also mentioned the customization interface which seems to work well too:
+
+```nix
+            (fetchPnpmDeps args).override {
+              pnpm = pnpm';
+            }
+```
+
+I prefer the current approach, it also saves some small unnecessary evaluation.
