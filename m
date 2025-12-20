@@ -1,28 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] vlc: 3.0.21 -> 3.0.22
-Date: Sat, 20 Dec 2025 11:01:45 +0000
-Message-ID: <472668.c3677731251@nixpkgs.nixlore.dev>
-In-Reply-To: <472668@nixpkgs.nixlore.dev>
-References: <472668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 7.0.10 -> 8.0.2
+Date: Sat, 20 Dec 2025 11:02:13 +0000
+Message-ID: <472650.c3677731730@nixpkgs.nixlore.dev>
+In-Reply-To: <472650@nixpkgs.nixlore.dev>
+References: <472650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472668#issuecomment-3677731251
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472650#issuecomment-3677731730
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alois31 wants to merge this PR.
+Hi,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: alois31 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: alois31 is a maintainer of all touched packages.
+@GaetanLepage if you have time too look on this package ?
+I have some questions, for example, is Rust really optional in v8 since several modules are now 100% in Rust?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Best Regards
