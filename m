@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.knx-frontend: 2025.10.31.195356 -> 2025.12.25.200238
-Date: Sat, 20 Dec 2025 02:51:56 +0000
-Message-ID: <472593.patch.8e0030089a38@nixpkgs.nixlore.dev>
-In-Reply-To: <472593@nixpkgs.nixlore.dev>
-References: <472593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtree: init at 1.0.0-unstable-2022-05-19
+Date: Sat, 20 Dec 2025 02:57:12 +0000
+Message-ID: <472558.c3677302254@nixpkgs.nixlore.dev>
+In-Reply-To: <472558@nixpkgs.nixlore.dev>
+References: <472558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472593/commits/8e0030089a38b3341a3393a8dfb84b5f6359b076
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472558#issuecomment-3677302254
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index 499006aca930..6e336f100900 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "knx-frontend";
--  version = "2025.10.31.195356";
-+  version = "2025.12.25.200238";
-   pyproject = true;
- 
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit version;
--    hash = "sha256-m490gincBGm5qN1ndVfw8HZYnIh9RNLHQkW6w4duTTE=";
-+    hash = "sha256-xE54xdF/+6Un8VmdqBoqYopngIafEwU5IdtkOyxbuFI=";
-   };
- 
-   build-system = [ setuptools ];
+I didn't know about that! Let me take a look.
