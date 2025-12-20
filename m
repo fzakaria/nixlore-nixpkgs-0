@@ -1,55 +1,57 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] xfce4-mpc-plugin: move to top-level
-Date: Sat, 20 Dec 2025 03:02:11 +0000
-Message-ID: <472595.patch.eea3c253b030@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] xfce4-netload-plugin: move to top-level
+Date: Sat, 20 Dec 2025 03:02:12 +0000
+Message-ID: <472595.patch.748910ec1081@nixpkgs.nixlore.dev>
 In-Reply-To: <472595@nixpkgs.nixlore.dev>
 References: <472595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595/commits/eea3c253b0304b61087abf067c061aa0038cf943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595/commits/748910ec108142d9de11b4e36ea02a2f76468f44
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfce4-mpc-plugin/package.nix  | 57 +++++++++++++++++++
+ .../xf/xfce4-netload-plugin/package.nix       | 55 +++++++++++++++++++
  pkgs/desktops/xfce/default.nix                |  3 +-
- .../xfce4-mpc-plugin/default.nix              | 57 -------------------
- 3 files changed, 58 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-mpc-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix
+ .../xfce4-netload-plugin/default.nix          | 55 -------------------
+ 3 files changed, 56 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-netload-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-mpc-plugin/package.nix b/pkgs/by-name/xf/xfce4-mpc-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-netload-plugin/package.nix b/pkgs/by-name/xf/xfce4-netload-plugin/package.nix
 new file mode 100644
-index 000000000000..38ef33ee1a0a
+index 000000000000..43d64ea5672a
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-mpc-plugin/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/xf/xfce4-netload-plugin/package.nix
+@@ -0,0 +1,55 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchurl,
++  lib,
++  fetchFromGitLab,
 +  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  libmpd,
-+  libxfce4util,
-+  xfce4-panel,
-+  libxfce4ui,
 +  glib,
 +  gtk3,
++  libxfce4ui,
++  libxfce4util,
++  xfce4-panel,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-mpc-plugin";
-+  version = "0.6.0";
++  pname = "xfce4-netload-plugin";
++  version = "1.5.0";
 +
-+  src = fetchurl {
-+    url = "mirror://xfce/src/panel-plugins/xfce4-mpc-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-mpc-plugin-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-3uW8wFZrotyVucO0yt1eizuyeYpUoqjYZScIkV/kXVA=";
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "panel-plugins";
++    repo = "xfce4-netload-plugin";
++    tag = "xfce4-netload-plugin-${finalAttrs.version}";
++    hash = "sha256-iZnfPCOHg0+eo8ubfIsweH2T/DSLeL2Q+giWK/Vkpko=";
 +  };
 +
 +  strictDeps = true;
@@ -62,77 +64,75 @@ index 000000000000..38ef33ee1a0a
 +  ];
 +
 +  buildInputs = [
-+    libmpd
-+    libxfce4util
-+    libxfce4ui
-+    xfce4-panel
 +    glib
 +    gtk3
++    libxfce4ui
++    libxfce4util
++    xfce4-panel
 +  ];
 +
-+  passthru.updateScript = gitUpdater {
-+    url = "https://gitlab.xfce.org/panel-plugins/xfce4-mpc-plugin";
-+    rev-prefix = "xfce4-mpc-plugin-";
-+  };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-netload-plugin-"; };
 +
 +  meta = {
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mpc-plugin";
-+    description = "MPD plugin for Xfce panel";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.bsd0;
++    description = "Internet load speed plugin for Xfce4 panel";
++    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin";
++    license = lib.licenses.gpl2Plus;
 +    teams = [ lib.teams.xfce ];
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 44436e144077..9df116b35e73 100644
+index 9df116b35e73..47b7369329d9 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -93,8 +93,6 @@ makeScopeWithSplicing' {
+@@ -89,8 +89,6 @@ makeScopeWithSplicing' {
  
+       #### PANEL PLUGINS
+ 
+-      xfce4-netload-plugin = callPackage ./panel-plugins/xfce4-netload-plugin { };
+-
        xfce4-notes-plugin = callPackage ./panel-plugins/xfce4-notes-plugin { };
  
--      xfce4-mpc-plugin = callPackage ./panel-plugins/xfce4-mpc-plugin { };
--
        xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin {
-         libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
-       };
-@@ -159,5 +157,6 @@ makeScopeWithSplicing' {
-   xfce4-genmon-plugin = lib.warnOnInstantiate "‘xfce.xfce4-genmon-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-genmon-plugin’ directly" pkgs.xfce4-genmon-plugin; # Added on 2025-12-19
+@@ -158,5 +156,6 @@ makeScopeWithSplicing' {
    xfce4-i3-workspaces-plugin = lib.warnOnInstantiate "‘xfce.xfce4-i3-workspaces-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-i3-workspaces-plugin’ directly" pkgs.xfce4-i3-workspaces-plugin; # Added on 2025-12-19
    xfce4-mailwatch-plugin = lib.warnOnInstantiate "‘xfce.xfce4-mailwatch-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-mailwatch-plugin’ directly" pkgs.xfce4-mailwatch-plugin; # Added on 2025-12-19
-+  xfce4-mpc-plugin = lib.warnOnInstantiate "‘xfce.xfce4-mpc-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-mpc-plugin’ directly" pkgs.xfce4-mpc-plugin; # Added on 2025-12-19
+   xfce4-mpc-plugin = lib.warnOnInstantiate "‘xfce.xfce4-mpc-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-mpc-plugin’ directly" pkgs.xfce4-mpc-plugin; # Added on 2025-12-19
++  xfce4-netload-plugin = lib.warnOnInstantiate "‘xfce.xfce4-netload-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-netload-plugin’ directly" pkgs.xfce4-netload-plugin; # Added on 2025-12-19
  
  }
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
 deleted file mode 100644
-index 38ef33ee1a0a..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix
+index 43d64ea5672a..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,55 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchurl,
+-  lib,
+-  fetchFromGitLab,
 -  gettext,
 -  meson,
 -  ninja,
 -  pkg-config,
--  libmpd,
--  libxfce4util,
--  xfce4-panel,
--  libxfce4ui,
 -  glib,
 -  gtk3,
+-  libxfce4ui,
+-  libxfce4util,
+-  xfce4-panel,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-mpc-plugin";
--  version = "0.6.0";
+-  pname = "xfce4-netload-plugin";
+-  version = "1.5.0";
 -
--  src = fetchurl {
--    url = "mirror://xfce/src/panel-plugins/xfce4-mpc-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-mpc-plugin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3uW8wFZrotyVucO0yt1eizuyeYpUoqjYZScIkV/kXVA=";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.xfce.org";
+-    owner = "panel-plugins";
+-    repo = "xfce4-netload-plugin";
+-    tag = "xfce4-netload-plugin-${finalAttrs.version}";
+-    hash = "sha256-iZnfPCOHg0+eo8ubfIsweH2T/DSLeL2Q+giWK/Vkpko=";
 -  };
 -
 -  strictDeps = true;
@@ -145,24 +145,20 @@ index 38ef33ee1a0a..000000000000
 -  ];
 -
 -  buildInputs = [
--    libmpd
--    libxfce4util
--    libxfce4ui
--    xfce4-panel
 -    glib
 -    gtk3
+-    libxfce4ui
+-    libxfce4util
+-    xfce4-panel
 -  ];
 -
--  passthru.updateScript = gitUpdater {
--    url = "https://gitlab.xfce.org/panel-plugins/xfce4-mpc-plugin";
--    rev-prefix = "xfce4-mpc-plugin-";
--  };
+-  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-netload-plugin-"; };
 -
 -  meta = {
--    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mpc-plugin";
--    description = "MPD plugin for Xfce panel";
--    platforms = lib.platforms.linux;
--    license = lib.licenses.bsd0;
+-    description = "Internet load speed plugin for Xfce4 panel";
+-    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-netload-plugin";
+-    license = lib.licenses.gpl2Plus;
 -    teams = [ lib.teams.xfce ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
