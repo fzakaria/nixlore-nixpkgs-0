@@ -1,32 +1,28 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/sandhole: init module
-Date: Sat, 20 Dec 2025 18:24:34 +0000
-Message-ID: <472775.c3678014993@nixpkgs.nixlore.dev>
-In-Reply-To: <472775@nixpkgs.nixlore.dev>
-References: <472775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github/labeler: auto-tag backports for labeler
+Date: Sat, 20 Dec 2025 18:25:55 +0000
+Message-ID: <472781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472775#issuecomment-3678014993
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472781
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The labeler reads its config from the PR's base branch. Therefore, its config files need to be kept in sync across development branches, like other CI files.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+See discussion: https://github.com/NixOS/nixpkgs/pull/472196#issuecomment-3675933613
 
-Command: `nixpkgs-review pr 472775`
-Commit: `efb894432efdb618cd5a1062e5275d169d95791b`
+After this PR, we will need to manually backport `master`'s copy of the labeler config files to the release branches.
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 1 package built:
-
-- sandhole
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472781
+base-commit: cab52b36dca5a5a368f05bd03fca0b543b5b9a3e
