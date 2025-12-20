@@ -1,190 +1,204 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] xfce4-pulseaudio-plugin: move to top-level
-Date: Sat, 20 Dec 2025 03:02:22 +0000
-Message-ID: <472595.patch.cf8506348249@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] xfce4-sensors-plugin: move to top-level
+Date: Sat, 20 Dec 2025 03:02:23 +0000
+Message-ID: <472595.patch.cb03cee58fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <472595@nixpkgs.nixlore.dev>
 References: <472595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595/commits/cf85063482499df1ce6aabef60484b60eea1ff61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595/commits/cb03cee58fbd8dc1de7519b31bad2703aa227005
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xf/xfce4-pulseaudio-plugin/package.nix    | 68 +++++++++++++++++++
- pkgs/desktops/xfce/default.nix                |  3 +-
- .../xfce4-pulseaudio-plugin/default.nix       | 68 -------------------
- 3 files changed, 69 insertions(+), 70 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-pulseaudio-plugin/package.nix
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+ .../xf/xfce4-sensors-plugin/package.nix       | 73 +++++++++++++++++++
+ pkgs/desktops/xfce/default.nix                |  7 +-
+ .../xfce4-sensors-plugin/default.nix          | 73 -------------------
+ 3 files changed, 74 insertions(+), 79 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-pulseaudio-plugin/package.nix b/pkgs/by-name/xf/xfce4-pulseaudio-plugin/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix b/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
 new file mode 100644
-index 000000000000..36bcd05f03f3
+index 000000000000..7a9a7e5689e1
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-pulseaudio-plugin/package.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/xf/xfce4-sensors-plugin/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  stdenv,
 +  lib,
-+  fetchFromGitLab,
-+  xfce4-exo,
-+  gtk3,
-+  libcanberra,
-+  libpulseaudio,
-+  libnotify,
-+  libxfce4ui,
-+  libxfce4util,
-+  libxfce4windowing,
++  fetchurl,
++  gettext,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  xfce4-panel,
-+  xfconf,
-+  keybinder3,
++  wrapGAppsHook3,
 +  glib,
++  gtk3,
++  libX11,
++  libXext,
++  libxfce4ui,
++  libxfce4util,
++  xfce4-panel,
++  libnotify,
++  lm_sensors,
++  linuxPackages,
++  nvidiaSupport ? lib.meta.availableOn stdenv.hostPlatform linuxPackages.nvidia_x11.settings.libXNVCtrl,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-pulseaudio-plugin";
-+  version = "0.5.1";
++  pname = "xfce4-sensors-plugin";
++  version = "1.5.0";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "panel-plugins";
-+    repo = "xfce4-pulseaudio-plugin";
-+    tag = "xfce4-pulseaudio-plugin-${finalAttrs.version}";
-+    hash = "sha256-068+lp1X2W201zWN15dklsfEy4Hdy3aOEqC/ic5fMNs=";
++  src = fetchurl {
++    url = "mirror://xfce/src/panel-plugins/xfce4-sensors-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-sensors-plugin-${finalAttrs.version}.tar.xz";
++    hash = "sha256-hARCuH/d3NhZW9n4Pqi4H3cf4pa7nSq/Dhl54ghyeuk=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    glib # glib-compile-resources
++    gettext
 +    meson
 +    ninja
 +    pkg-config
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
-+    xfce4-exo
 +    glib
 +    gtk3
-+    keybinder3
-+    libcanberra
-+    libnotify
-+    libpulseaudio
++    libX11
++    libXext
 +    libxfce4ui
 +    libxfce4util
-+    libxfce4windowing
 +    xfce4-panel
-+    xfconf
++    libnotify
++    lm_sensors
++  ]
++  ++ lib.optionals nvidiaSupport [ linuxPackages.nvidia_x11.settings.libXNVCtrl ];
++
++  mesonFlags = [
++    (lib.mesonEnable "xnvctrl" nvidiaSupport)
 +  ];
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-pulseaudio-plugin-"; };
++  passthru.updateScript = gitUpdater {
++    url = "https://gitlab.xfce.org/panel-plugins/xfce4-sensors-plugin";
++    rev-prefix = "xfce4-sensors-plugin-";
++  };
 +
 +  meta = {
-+    description = "Adjust the audio volume of the PulseAudio sound system";
-+    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-pulseaudio-plugin";
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
++    description = "Panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
++    mainProgram = "xfce4-sensors";
 +    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.xfce ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 1e0920bf5aef..865b450b02bd 100644
+index 865b450b02bd..0db4340eed19 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
-@@ -93,8 +93,6 @@ makeScopeWithSplicing' {
-         libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
-       };
+@@ -87,12 +87,6 @@ makeScopeWithSplicing' {
  
--      xfce4-pulseaudio-plugin = callPackage ./panel-plugins/xfce4-pulseaudio-plugin { };
+       xfwm4-themes = callPackage ./art/xfwm4-themes { };
+ 
+-      #### PANEL PLUGINS
+-
+-      xfce4-sensors-plugin = callPackage ./panel-plugins/xfce4-sensors-plugin {
+-        libXNVCtrl = linuxPackages.nvidia_x11.settings.libXNVCtrl;
+-      };
 -
      }
      // lib.optionalAttrs config.allowAliases {
        #### ALIASES
-@@ -148,5 +146,6 @@ makeScopeWithSplicing' {
-   xfce4-weather-plugin = lib.warnOnInstantiate "‘xfce.xfce4-weather-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-weather-plugin’ directly" pkgs.xfce4-weather-plugin; # Added on 2025-12-19
+@@ -147,5 +141,6 @@ makeScopeWithSplicing' {
    xfce4-whiskermenu-plugin = lib.warnOnInstantiate "‘xfce.xfce4-whiskermenu-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-whiskermenu-plugin’ directly" pkgs.xfce4-whiskermenu-plugin; # Added on 2025-12-19
    xfce4-windowck-plugin = lib.warnOnInstantiate "‘xfce.xfce4-windowck-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-windowck-plugin’ directly" pkgs.xfce4-windowck-plugin; # Added on 2025-12-19
-+  xfce4-pulseaudio-plugin = lib.warnOnInstantiate "‘xfce.xfce4-pulseaudio-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-pulseaudio-plugin’ directly" pkgs.xfce4-pulseaudio-plugin; # Added on 2025-12-19
+   xfce4-pulseaudio-plugin = lib.warnOnInstantiate "‘xfce.xfce4-pulseaudio-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-pulseaudio-plugin’ directly" pkgs.xfce4-pulseaudio-plugin; # Added on 2025-12-19
++  xfce4-sensors-plugin = lib.warnOnInstantiate "‘xfce.xfce4-sensors-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-sensors-plugin’ directly" pkgs.xfce4-sensors-plugin; # Added on 2025-12-19
  
  }
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 deleted file mode 100644
-index 36bcd05f03f3..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+index a0d57d814510..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
+@@ -1,73 +0,0 @@
 -{
 -  stdenv,
 -  lib,
--  fetchFromGitLab,
--  xfce4-exo,
--  gtk3,
--  libcanberra,
--  libpulseaudio,
--  libnotify,
--  libxfce4ui,
--  libxfce4util,
--  libxfce4windowing,
+-  fetchurl,
+-  gettext,
 -  meson,
 -  ninja,
 -  pkg-config,
--  xfce4-panel,
--  xfconf,
--  keybinder3,
+-  wrapGAppsHook3,
 -  glib,
+-  gtk3,
+-  libX11,
+-  libXext,
+-  libxfce4ui,
+-  libxfce4util,
+-  xfce4-panel,
+-  libnotify,
+-  lm_sensors,
+-  libXNVCtrl,
+-  nvidiaSupport ? lib.meta.availableOn stdenv.hostPlatform libXNVCtrl,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-pulseaudio-plugin";
--  version = "0.5.1";
+-  pname = "xfce4-sensors-plugin";
+-  version = "1.5.0";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.xfce.org";
--    owner = "panel-plugins";
--    repo = "xfce4-pulseaudio-plugin";
--    tag = "xfce4-pulseaudio-plugin-${finalAttrs.version}";
--    hash = "sha256-068+lp1X2W201zWN15dklsfEy4Hdy3aOEqC/ic5fMNs=";
+-  src = fetchurl {
+-    url = "mirror://xfce/src/panel-plugins/xfce4-sensors-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-sensors-plugin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-hARCuH/d3NhZW9n4Pqi4H3cf4pa7nSq/Dhl54ghyeuk=";
 -  };
 -
 -  strictDeps = true;
 -
 -  nativeBuildInputs = [
--    glib # glib-compile-resources
+-    gettext
 -    meson
 -    ninja
 -    pkg-config
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
--    xfce4-exo
 -    glib
 -    gtk3
--    keybinder3
--    libcanberra
--    libnotify
--    libpulseaudio
+-    libX11
+-    libXext
 -    libxfce4ui
 -    libxfce4util
--    libxfce4windowing
 -    xfce4-panel
--    xfconf
+-    libnotify
+-    lm_sensors
+-  ]
+-  ++ lib.optionals nvidiaSupport [ libXNVCtrl ];
+-
+-  mesonFlags = [
+-    (lib.mesonEnable "xnvctrl" nvidiaSupport)
 -  ];
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-pulseaudio-plugin-"; };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://gitlab.xfce.org/panel-plugins/xfce4-sensors-plugin";
+-    rev-prefix = "xfce4-sensors-plugin-";
+-  };
 -
 -  meta = {
--    description = "Adjust the audio volume of the PulseAudio sound system";
--    homepage = "https://gitlab.xfce.org/panel-plugins/xfce4-pulseaudio-plugin";
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-sensors-plugin";
+-    description = "Panel plug-in for different sensors using acpi, lm_sensors and hddtemp";
+-    mainProgram = "xfce4-sensors";
 -    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.xfce ];
--    platforms = lib.platforms.linux;
 -  };
 -})
