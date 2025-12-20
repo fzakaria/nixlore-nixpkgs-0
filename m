@@ -1,55 +1,49 @@
-From: "mik-wright" <mik-wright@users.noreply.github.com>
+From: "Michael Wright" <33989104+mik-wright@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update Synology Drive Client to version 4.0.1-17885
-Date: Sat, 20 Dec 2025 19:59:26 +0000
-Message-ID: <472798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update Synology Drive Client to version 4.0.1-17885
+Date: Sat, 20 Dec 2025 19:59:27 +0000
+Message-ID: <472798.patch.7b98714dc9fa@nixpkgs.nixlore.dev>
+In-Reply-To: <472798@nixpkgs.nixlore.dev>
+References: <472798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472798/commits/7b98714dc9fa618885fdcd1607bad39def080aa4
 X-GitHub-Login: mik-wright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes the issue ["Synology Drive error: incompatible server version"](https://community.synology.com/enu/forum/1/post/195299) Added the latest version and SHA256 hash.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sy/synology-drive-client/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472798
-base-commit: c6f52ebd45e5925c188d1a20119978aa4ffd5ef6
+diff --git a/pkgs/by-name/sy/synology-drive-client/package.nix b/pkgs/by-name/sy/synology-drive-client/package.nix
+index 6e0d223348db..069bbf99e0eb 100644
+--- a/pkgs/by-name/sy/synology-drive-client/package.nix
++++ b/pkgs/by-name/sy/synology-drive-client/package.nix
+@@ -17,7 +17,7 @@
+ let
+   pname = "synology-drive-client";
+   baseUrl = "https://global.synologydownload.com/download/Utility/SynologyDriveClient";
+-  version = "3.5.1-16101";
++  version = "4.0.1-17885";
+   buildNumber = lib.last (lib.splitString "-" version);
+   meta = {
+     description = "Desktop application to synchronize files and folders between the computer and the Synology Drive server";
+@@ -57,7 +57,7 @@ let
+ 
+     src = fetchurl {
+       url = "${baseUrl}/${version}/Ubuntu/Installer/synology-drive-client-${buildNumber}.x86_64.deb";
+-      sha256 = "sha256-VeS5bPcMM4JDCSH5GXkl4OgQjrPKaNDh5PfX28/zqaU=";
++      sha256 = "0cc1ea87ca344649d64f27003526cca498f5df7fcc67cb99d7ccad0d955a28c8";
+     };
+ 
+     nativeBuildInputs = [
+@@ -101,7 +101,7 @@ let
+ 
+     src = fetchurl {
+       url = "${baseUrl}/${version}/Mac/Installer/synology-drive-client-${buildNumber}.dmg";
+-      sha256 = "sha256-VyhROpQCeVHNxxYgPUZdAlng15aJ1/IYadz30FThlsw=";
++      sha256 = "0cc1ea87ca344649d64f27003526cca498f5df7fcc67cb99d7ccad0d955a28c8";
+     };
+ 
+     nativeBuildInputs = [
