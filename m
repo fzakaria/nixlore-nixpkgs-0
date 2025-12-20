@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bburdette" <bburdette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] projtlauncher: init at 0.0.3
-Date: Sat, 20 Dec 2025 15:39:23 +0000
-Message-ID: <472712.r3601157976@nixpkgs.nixlore.dev>
-In-Reply-To: <472712@nixpkgs.nixlore.dev>
-References: <472712@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: unable to specify android sdk 36, always get 36.1
+Date: Sat, 20 Dec 2025 15:40:01 +0000
+Message-ID: <472561.c3677907552@nixpkgs.nixlore.dev>
+In-Reply-To: <472561@nixpkgs.nixlore.dev>
+References: <472561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472712#pullrequestreview-3601157976
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472561#issuecomment-3677907552
+X-GitHub-Login: bburdette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is just reopening https://github.com/NixOS/nixpkgs/pull/463237, https://github.com/NixOS/nixpkgs/pull/464679, and https://github.com/NixOS/nixpkgs/pull/469082.
+probably relevant to point out that tauri projects that point at 34 are able to build (with nixpkgs 25.05).
