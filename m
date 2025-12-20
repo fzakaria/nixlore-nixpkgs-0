@@ -1,22 +1,39 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: 0.24.2 -> 0.24.3
-Date: Sat, 20 Dec 2025 14:37:57 +0000
-Message-ID: <472588.r3601133527@nixpkgs.nixlore.dev>
-In-Reply-To: <472588@nixpkgs.nixlore.dev>
-References: <472588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release: fixup eval after changing gitlab tests
+Date: Sat, 20 Dec 2025 14:38:10 +0000
+Message-ID: <472720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472588#pullrequestreview-3601133527
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472720
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixing part of fallout from https://github.com/NixOS/nixpkgs/pull/441161
 
-✔️ Tested `/nix/store/1xfj0z8s48kag30k8ssnibbckjc1g2bz-lazydocker-0.24.3/bin/lazydocker`. Seems to work.  
-:shrug: I didn't test `vimPlugins.lazydocker-nvim`.
+## Things done
 
-@NixOS/nixpkgs-merge-bot merge
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472720
+base-commit: 7ce3e16d392be3ac04095e614dea5959927316e4
