@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: fix cygwin build
-Date: Sat, 20 Dec 2025 18:25:14 +0000
-Message-ID: <472401.r3601217862@nixpkgs.nixlore.dev>
-In-Reply-To: <472401@nixpkgs.nixlore.dev>
-References: <472401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/labeler: do not auto-tag backports for backport
+Date: Sat, 20 Dec 2025 18:26:08 +0000
+Message-ID: <472196.c3678016003@nixpkgs.nixlore.dev>
+In-Reply-To: <472196@nixpkgs.nixlore.dev>
+References: <472196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472401#pullrequestreview-3601217862
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472196#issuecomment-3678016003
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+I've opened https://github.com/NixOS/nixpkgs/pull/472781
