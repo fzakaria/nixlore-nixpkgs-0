@@ -1,81 +1,47 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] television: install generated completion instead
-Date: Sat, 20 Dec 2025 02:18:57 +0000
-Message-ID: <472586.patch.02ff23113ad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/television: use pre-generated completions with keybindings
+Date: Sat, 20 Dec 2025 02:18:58 +0000
+Message-ID: <472586.patch.6d0f63344e65@nixpkgs.nixlore.dev>
 In-Reply-To: <472586@nixpkgs.nixlore.dev>
 References: <472586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472586/commits/02ff23113ad96329fab23a3deef266c225d9a7f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472586/commits/6d0f63344e655c6c20f7cf2114c92fefdc23e84e
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/television/package.nix | 35 ++++++++------------------
- 1 file changed, 10 insertions(+), 25 deletions(-)
+ nixos/modules/programs/television.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-index d42137fa558d..f6ec6930f2bf 100644
---- a/pkgs/by-name/te/television/package.nix
-+++ b/pkgs/by-name/te/television/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   callPackage,
-   installShellFiles,
-+  writableTmpDirAsHomeHook,
-   nix-update-script,
-   testers,
-   targetPackages,
-@@ -33,41 +34,25 @@ let
-     strictDeps = true;
-     nativeBuildInputs = [
-       installShellFiles
-+      writableTmpDirAsHomeHook
-     ];
+diff --git a/nixos/modules/programs/television.nix b/nixos/modules/programs/television.nix
+index 1989df2b925b..51685f04d733 100644
+--- a/nixos/modules/programs/television.nix
++++ b/nixos/modules/programs/television.nix
+@@ -7,7 +7,6 @@
+ let
+   inherit (lib.options) mkEnableOption mkPackageOption;
+   inherit (lib.modules) mkIf;
+-  inherit (lib.meta) getExe;
  
-     # TODO(@getchoo): Investigate selectively disabling some tests, or fixing them
-     # https://github.com/NixOS/nixpkgs/pull/423662#issuecomment-3156362941
-     doCheck = false;
+   cfg = config.programs.television;
+ in
+@@ -26,13 +25,13 @@ in
  
--    postPatch = ''
--      # Remove keybinding overrides from shell completion scripts
--      # Users should configure their own keybindings
--
--      # Bash: Remove bind commands
--      sed -i '/^# Bind the functions to key combinations/,$d' \
--        television/utils/shell/completion.bash
--
--      # Fish: Remove bind commands for both modes
--      sed -i '/^for mode in default insert/,$d' \
--        television/utils/shell/completion.fish
--
--      # Nushell: Remove keybinding configuration
--      sed -i '/^# Bind custom keybindings/,$d' \
--        television/utils/shell/completion.nu
--
--      # Zsh: Remove zle and bindkey commands
--      sed -i '/^zle -N tv-smart-autocomplete/,$d' \
--        television/utils/shell/completion.zsh
--    '';
--
-     postInstall = ''
-       installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1
+     programs = {
+       zsh.interactiveShellInit = mkIf cfg.enableZshIntegration ''
+-        eval "$(${getExe cfg.package} init zsh)"
++        source ${cfg.package}/share/television/completion.zsh
+       '';
+       bash.interactiveShellInit = mkIf cfg.enableBashIntegration ''
+-        eval "$(${getExe cfg.package} init bash)"
++        source ${cfg.package}/share/television/completion.bash
+       '';
+       fish.interactiveShellInit = mkIf cfg.enableFishIntegration ''
+-        ${getExe cfg.package} init fish | source
++        source ${cfg.package}/share/television/completion.fish
+       '';
+     };
  
-+      # These are actually shell integrations with keybindings
-+      install -Dm644 television/utils/shell/completion.* -t $out/share/television/
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-       installShellCompletion --cmd tv \
--        television/utils/shell/completion.bash \
--        television/utils/shell/completion.fish \
--        television/utils/shell/completion.nu \
--        television/utils/shell/completion.zsh
-+        --bash <($out/bin/tv init bash) \
-+        --fish <($out/bin/tv init fish) \
-+        --zsh <($out/bin/tv init zsh) \
-+        --nushell <($out/bin/tv init nu)
-     '';
- 
-     passthru = {
