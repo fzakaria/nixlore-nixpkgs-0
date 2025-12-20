@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-angry: init at 0-unstable-2014-03-10
-Date: Sat, 20 Dec 2025 19:00:55 +0000
-Message-ID: <472770.merged.1766257255@nixpkgs.nixlore.dev>
-In-Reply-To: <472770@nixpkgs.nixlore.dev>
-References: <472770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lib4sbom: 0.9.3 -> 0.9.4
+Date: Sat, 20 Dec 2025 19:01:23 +0000
+Message-ID: <472662.r3601228655@nixpkgs.nixlore.dev>
+In-Reply-To: <472662@nixpkgs.nixlore.dev>
+References: <472662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472770
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472662#pullrequestreview-3601228655
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5e1765b22238c423f2b6d3d0f78ba693277fe6.
+Approved.
+
+Reviewed-by: teatwig <teatwig@users.noreply.github.com>
