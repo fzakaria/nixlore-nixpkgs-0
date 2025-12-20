@@ -1,53 +1,76 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "claymorwan" <claymorwan@fembois.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sm64coopdx: desktop entry
-Date: Sat, 20 Dec 2025 13:16:16 +0000
-Message-ID: <472708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sm64coopdx: desktop entry
+Date: Sat, 20 Dec 2025 13:16:17 +0000
+Message-ID: <472708.patch.e1a897b4f405@nixpkgs.nixlore.dev>
+In-Reply-To: <472708@nixpkgs.nixlore.dev>
+References: <472708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472708/commits/e1a897b4f405920ddcc29974263390f26ab28282
 X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Added a desktop entry
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sm/sm64coopdx/package.nix | 26 +++++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472708
-base-commit: aa48368a1019f596fdeb0fd4c76eb8bf21d753d1
+diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
+index f360d9b6da5b..e8d7f7300b76 100644
+--- a/pkgs/by-name/sm/sm64coopdx/package.nix
++++ b/pkgs/by-name/sm/sm64coopdx/package.nix
+@@ -3,6 +3,9 @@
+   lib,
+   makeWrapper,
+   writeTextFile,
++  copyDesktopItems,
++  makeDesktopItem,
++  imagemagick,
+ 
+   curl,
+   hexdump,
+@@ -48,7 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [ ./no-update-check.patch ];
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++    imagemagick
++  ];
+ 
+   buildInputs = [
+     curl
+@@ -60,6 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libGL
+   ];
+ 
++  icon = "${finalAttrs.src}/res/icon.ico";
++  desktopItems = [
++    (makeDesktopItem {
++      name = finalAttrs.pname;
++      desktopName = "Super Mario 64 Coop Deluxe";
++      exec = "sm64coopdx";
++      icon = finalAttrs.pname;
++      categories = [ "Game" ];
++    })
++  ];
++
+   enableParallelBuilding = true;
+ 
+   makeFlags = [
+@@ -92,6 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
+       cp $built/libdiscord_game_sdk* $share
+     ''}
+ 
++    magick ${finalAttrs.icon} icon.png
++    for size in 16 24 32 48 64 128 256 512; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      magick icon-0.png -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/${finalAttrs.pname}.png
++    done
++
+     # coopdx always tries to load resources from the binary's directory, with no obvious way to change. Thus this small wrapper script to always run from the /share directory that has all the resources
+     mkdir -p $out/bin
+     makeWrapper $share/sm64coopdx $out/bin/sm64coopdx \
