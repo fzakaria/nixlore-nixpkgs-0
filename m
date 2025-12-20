@@ -1,54 +1,156 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] pkgs/desktops/xfce: move panel plugins to top-level
-Date: Sat, 20 Dec 2025 03:01:59 +0000
-Message-ID: <472595@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] xfce4-alsa-plugin: move to top-level
+Date: Sat, 20 Dec 2025 03:02:00 +0000
+Message-ID: <472595.patch.c206733e8d2b@nixpkgs.nixlore.dev>
+In-Reply-To: <472595@nixpkgs.nixlore.dev>
+References: <472595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595/commits/c206733e8d2b9d9bec6329156f7b7e87b1f324cf
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to the dissolution of the gnome scope, figured we'd probably want to do similar for Xfce. Started with the panel plugins, since `mkXfceDerivation` will make others a little less trivial to review all at once.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xf/xfce4-alsa-plugin/package.nix | 51 +++++++++++++++++++
+ pkgs/desktops/xfce/default.nix                |  4 +-
+ .../xfce4-alsa-plugin/default.nix             | 51 -------------------
+ 3 files changed, 53 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-alsa-plugin/package.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472595
-base-commit: 1245fad6f48490d7b69238ff809e95fe843fa043
+diff --git a/pkgs/by-name/xf/xfce4-alsa-plugin/package.nix b/pkgs/by-name/xf/xfce4-alsa-plugin/package.nix
+new file mode 100644
+index 000000000000..ab02e517467e
+--- /dev/null
++++ b/pkgs/by-name/xf/xfce4-alsa-plugin/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  vala,
++  pkg-config,
++  gettext,
++  ninja,
++  alsa-lib,
++  xfce4-panel,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xfce4-alsa-plugin";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "equeim";
++    repo = "xfce4-alsa-plugin";
++    tag = finalAttrs.version;
++    hash = "sha256-95uVHDyXji8dut7qfE5V/uBBt6DPYF/YfudHe7HJcE8=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    vala
++    pkg-config
++    gettext
++    ninja
++  ];
++
++  buildInputs = [
++    alsa-lib
++    xfce4-panel
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/equeim/xfce4-alsa-plugin";
++    description = "Simple ALSA volume control for xfce4-panel";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ ProxyVT ];
++    teams = [ lib.teams.xfce ];
++  };
++})
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index a232610d7bcb..049b4c7111e6 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -89,8 +89,6 @@ makeScopeWithSplicing' {
+ 
+       #### PANEL PLUGINS
+ 
+-      xfce4-alsa-plugin = callPackage ./panel-plugins/xfce4-alsa-plugin { };
+-
+       xfce4-battery-plugin = callPackage ./panel-plugins/xfce4-battery-plugin { };
+ 
+       xfce4-clipman-plugin = callPackage ./panel-plugins/xfce4-clipman-plugin { };
+@@ -170,4 +168,6 @@ makeScopeWithSplicing' {
+   xfce4-dev-tools = lib.warnOnInstantiate "‘xfce.xfce4-dev-tools’ was moved to top-level. Please use ‘pkgs.xfce4-dev-tools’ directly" pkgs.xfce4-dev-tools; # Added on 2025-12-23
+   xfce4-panel = lib.warnOnInstantiate "‘xfce.xfce4-panel’ was moved to top-level. Please use ‘pkgs.xfce4-panel’ directly" pkgs.xfce4-panel; # Added on 2025-12-23
+   xfconf = lib.warnOnInstantiate "‘xfce.xfconf’ was moved to top-level. Please use ‘pkgs.xfconf’ directly" pkgs.xfconf; # Added on 2025-12-23
++
++  xfce4-alsa-plugin = lib.warnOnInstantiate "‘xfce.xfce4-alsa-plugin’ was moved to top-level. Please use ‘pkgs.xfce4-alsa-plugin’ directly" pkgs.xfce4-alsa-plugin; # Added on 2025-12-19
+ }
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix
+deleted file mode 100644
+index ab02e517467e..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-alsa-plugin/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  vala,
+-  pkg-config,
+-  gettext,
+-  ninja,
+-  alsa-lib,
+-  xfce4-panel,
+-  nix-update-script,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xfce4-alsa-plugin";
+-  version = "0.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "equeim";
+-    repo = "xfce4-alsa-plugin";
+-    tag = finalAttrs.version;
+-    hash = "sha256-95uVHDyXji8dut7qfE5V/uBBt6DPYF/YfudHe7HJcE8=";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    meson
+-    vala
+-    pkg-config
+-    gettext
+-    ninja
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    xfce4-panel
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    homepage = "https://github.com/equeim/xfce4-alsa-plugin";
+-    description = "Simple ALSA volume control for xfce4-panel";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ ProxyVT ];
+-    teams = [ lib.teams.xfce ];
+-  };
+-})
