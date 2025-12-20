@@ -1,19 +1,21 @@
-From: "ChristopherHX" <ChristopherHX@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpelauncer-{client,ui-qt}: 1.5.3-qt6 -> 1.5.5-qt6
-Date: Sat, 20 Dec 2025 13:49:04 +0000
-Message-ID: <472416.c3677835807@nixpkgs.nixlore.dev>
-In-Reply-To: <472416@nixpkgs.nixlore.dev>
-References: <472416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: use cargoHash from finalAttrs
+Date: Sat, 20 Dec 2025 13:55:13 +0000
+Message-ID: <472287.c3677839631@nixpkgs.nixlore.dev>
+In-Reply-To: <472287@nixpkgs.nixlore.dev>
+References: <472287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472416#issuecomment-3677835807
-X-GitHub-Login: ChristopherHX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287#issuecomment-3677839631
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe the author @ChristopherHX would be interested, if he is still using NixOS
+> So we are limiting the overrideAttrs interface to `cargoHash` and `cargoHash` (and the shared unpacking and patcching attributes). Is that correct?
 
-I had never installed NixOS, testing every existing prebuilds is not feasible for me.
+I'm rather new to this field so please take my words with a grain of salt.
 
-For me is only automating preparing PRs a feasible solution, but this does not cover testing if the game can be launched unless this can be tested on CI.
+My anticipation is that we do the following:
+- make `fetchCargoVendor` `override`-able, so we can do `package.overrideAttrs { cargoDeps = previousAttrs.cargoDeps.override { hash = ""; } }`
+- let `buildRustPackage` construct `cargoDeps` from `finalAttrs`, so just changing `cargoHash` and friends would work, while when also overriding `cargoDeps`, the user provided will take precedence over the one we constructed.
