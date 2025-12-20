@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 2.0.4 -> 2.0.5
-Date: Sat, 20 Dec 2025 08:04:43 +0000
-Message-ID: <472455.merged.1766217883@nixpkgs.nixlore.dev>
-In-Reply-To: <472455@nixpkgs.nixlore.dev>
-References: <472455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-ctranslate2: 0.5.5 -> 0.5.6
+Date: Sat, 20 Dec 2025 08:08:04 +0000
+Message-ID: <472549.merged.1766218084@nixpkgs.nixlore.dev>
+In-Reply-To: <472549@nixpkgs.nixlore.dev>
+References: <472549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472549
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dff7529a84e0c18841e31506ab207bdc87c8125.
+Merged into master as d10d9933b1c206f9b2950e5e1d68268c5ed0a3c7.
