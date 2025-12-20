@@ -1,20 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero-beta: 7.0.0-beta.111+b4f6c050e -> 8.0-beta.20+1233fd5a7
-Date: Sat, 20 Dec 2025 00:22:31 +0000
-Message-ID: <472322.c3677072138@nixpkgs.nixlore.dev>
-In-Reply-To: <472322@nixpkgs.nixlore.dev>
-References: <472322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.12.2-unstable-2025-09-23 -> 0.13.2-unstable-2025-12-19
+Date: Sat, 20 Dec 2025 00:24:43 +0000
+Message-ID: <472514.closed.1766190283@nixpkgs.nixlore.dev>
+In-Reply-To: <472514@nixpkgs.nixlore.dev>
+References: <472514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472322#issuecomment-3677072138
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472514
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt
-do you think it is reasonable we do
-```
-patchelf --add-rpath ${lib.makeLibraryPath [ libGL pciutils ]} $out/lib/firefox/glxtest
-```
-in buildMozillaMach since libGL and libpci are required/dlopened at runtime by glxtest.
+Closed without merging.
