@@ -1,29 +1,24 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.vscode-js-profile-table: init at 1.0.10
-Date: Sat, 20 Dec 2025 16:10:28 +0000
-Message-ID: <472738.patch.531e19a034c5@nixpkgs.nixlore.dev>
-In-Reply-To: <472738@nixpkgs.nixlore.dev>
-References: <472738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vlc: 3.0.22 -> 3.0.23
+Date: Sat, 20 Dec 2025 16:14:18 +0000
+Message-ID: <472739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472738/commits/531e19a034c5f122447a0fa42b282c4219f6ec31
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472739
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bot-based backport to `release-25.11`, triggered by a label in #471714.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../editors/vscode/extensions/default.nix     |    2 +
- .../default.nix                               |   83 +
- .../package-lock-json.patch                   | 6017 +++++++++++++++++
- 3 files changed, 6102 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vscode.vscode-js-profile-table/default.nix
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vscode.vscode-js-profile-table/package-lock-json.patch
-
-[nixlore: this patch is 264437 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.vscode-js-profile-table/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.vscode-js-profile-table/default.nix
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.vscode-js-profile-table/package-lock-json.patch b/pkgs/applications/editors/vscode/extensions/ms-vscode.vscode-js-profile-table/package-lock-json.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/531e19a034c5f122447a0fa42b282c4219f6ec31.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/472739
+base-commit: 82c6e615cc771b3a2eae0c4a541e221ea98998d8
