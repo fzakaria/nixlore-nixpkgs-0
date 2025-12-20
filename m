@@ -1,35 +1,55 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: fix VM tests
-Date: Sat, 20 Dec 2025 11:28:26 +0000
-Message-ID: <472675.r3601063066@nixpkgs.nixlore.dev>
-In-Reply-To: <472675@nixpkgs.nixlore.dev>
-References: <472675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pnpm.fetchDeps: fix overriding pnpm version for backwards compatibility
+Date: Sat, 20 Dec 2025 11:29:04 +0000
+Message-ID: <472678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472675#pullrequestreview-3601063066
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472678
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+Backport of https://github.com/NixOS/nixpkgs/pull/472669
 
-This PR fixes incorrect import paths in the GitLab VM test files that were preventing tests from running correctly on nixos-unstable.
+## Things done
 
-### Key Changes
-- Corrected import path for `ssh-keys.nix` from `./ssh-keys.nix` to `../ssh-keys.nix` in `gitlab.nix`
-- Fixed import path for `common/user-account.nix` from relative to parent-relative (`../common/user-account.nix`) in `gitlab.nix`
-- Simplified import statement in `all-tests.nix` from `./gitlab/default.nix` to `./gitlab` (standard Nix convention)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Reviewed changes
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
-
-| File | Description |
-| ---- | ----------- |
-| nixos/tests/gitlab/gitlab.nix | Fixed two incorrect import paths: changed `./ssh-keys.nix` to `../ssh-keys.nix` and `common/user-account.nix` to `../common/user-account.nix` to correctly reference files in the parent `nixos/tests` directory |
-| nixos/tests/all-tests.nix | Simplified the gitlab import from `./gitlab/default.nix` to `./gitlab`, following Nix convention where directories automatically import their `default.nix` file |
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472678
+base-commit: bb4ac7e65e7d83e6990b930226c848819041057b
