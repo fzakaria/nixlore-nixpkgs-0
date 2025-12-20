@@ -1,120 +1,55 @@
-From: "bburdette" <bburdette@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: androidenv: unable to specify android sdk 36, always get 36.1
-Date: Sat, 20 Dec 2025 00:56:35 +0000
-Message-ID: <472561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] pgpdump: include upstream patch for gcc 15
+Date: Sat, 20 Dec 2025 00:58:54 +0000
+Message-ID: <472562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472561
-X-GitHub-Login: bburdette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472562
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+GCC 15 defaulting to C23 broke the use of empty parameter lists to allow any parameters. Upstream pgpdump fixed this, but the fix is not yet present in a release, so we include this patch from upstream.
 
-- Unstable (26.05)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I'm attempting to build a project in tauri.  It fails like so:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-> Failed to find target with hash string 'android-36' in: /nix/store/p6q63798rvb97llm69cd259a9idnc9v1-androidsdk/libexec/android-sdk
-```
-
-And 
-
-```
-$ ls /nix/store/p6q63798rvb97llm69cd259a9idnc9v1-androidsdk/libexec/android-sdk/platforms/
-android-36.1
-```
-
-Near as I can tell, it looks like the platform versions are going through a function `coerceIntVersion`  in `compose-android-packages.nix`.  But since I don't get android-36, I assume its bumping up to the latest 36, which is android-36.1.  
-
-There doesn't seem to be a way to specify plain android-36 rather than android-36.1.  
-
-I'm trying to figure out how to point tauri at 36.1, but no success so far.  Would be nice if 36 was possible in androidenv.
-
-### Steps to reproduce
-
-1) call composeAndroidPackages like so:
-
-```
-        androidComposition = androidEnv.composeAndroidPackages {
-          includeNDK = true;
-          platformToolsVersion = "36.0.1";
-          buildToolsVersions = [ "36.0.0" "35.0.0" "34.0.0" ];
-          platformVersions = [ "36" ];
-          # maxPlatformVersion = "36";
-          # platformVersions = [];
-          # platformToolsVersion = "36.0.2";
-          # buildToolsVersions = [ "36.1.0" "35.0.0" ];
-          # platformVersions = [ "36" ];
-          extraLicenses = [
-            "android-googletv-license"
-            "android-sdk-arm-dbt-license"
-            "android-sdk-license"
-            "android-sdk-preview-license"
-            "google-gdk-license"
-            "intel-android-extra-license"
-            "intel-android-sysimage-license"
-            "mips-android-sysimage-license"
-          ];
-        };
-```
-
-2) find that /libexec/android-sdk/platforms/ contains android-36.1 and not android-36
-
-### Expected behaviour
-
-would like to get /libexec/android-sdk/platforms/android-36
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.20251202.1aab892`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.32.4`
- - channels(root): `""`
- - nixpkgs: `/nix/store/nkr0b18rq2fm67mxv5w26sf03p2bbxqb-source`
-
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/472561
+GitHub: https://github.com/NixOS/nixpkgs/pull/472562
+base-commit: ff78aa99936c2228a77652c9b9e54f7db22ce364
