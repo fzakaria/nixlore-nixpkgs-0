@@ -1,15 +1,15 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-bin-unwrapped: 143.0.4-1 -> 146.0.1-1
-Date: Sat, 20 Dec 2025 17:32:54 +0000
-Message-ID: <464467.c3677980754@nixpkgs.nixlore.dev>
-In-Reply-To: <464467@nixpkgs.nixlore.dev>
-References: <464467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.74.0 -> 1.80.4
+Date: Sat, 20 Dec 2025 18:49:16 +0000
+Message-ID: <464267.c3678030653@nixpkgs.nixlore.dev>
+In-Reply-To: <464267@nixpkgs.nixlore.dev>
+References: <464267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464467#issuecomment-3677980754
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464267#issuecomment-3678030653
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we drop the bin package.
+@NixOS/nixpkgs-merge-bot merge
