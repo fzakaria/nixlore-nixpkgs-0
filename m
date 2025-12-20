@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-datastore: 2.21.0 -> 2.23.0
-Date: Sat, 20 Dec 2025 23:54:55 +0000
-Message-ID: <472839.patch.98d559f95c80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.google-cloud-datastore: remove disabled
+Date: Sat, 20 Dec 2025 23:54:56 +0000
+Message-ID: <472839.patch.32184dd73bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <472839@nixpkgs.nixlore.dev>
 References: <472839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472839/commits/98d559f95c80f8eb3320e0153dd9a641c072478e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472839/commits/32184dd73bfef495423637b07c226c7afe4c5482
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-datastore/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-datastore/default.nix          | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index d545c499af3a..a54e3e3a157f 100644
+index a54e3e3a157f..71644be67711 100644
 --- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -17,7 +17,7 @@
+@@ -11,7 +11,6 @@
+   protobuf,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "google-cloud-datastore";
--  version = "2.21.0";
-+  version = "2.23.0";
+@@ -20,8 +19,6 @@ buildPythonPackage rec {
+   version = "2.23.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      pname = "google_cloud_datastore";
      inherit version;
--    hash = "sha256-7uRU3UpV9bMn+fNEko/xoJpvd8I9Xj2QitMaE8wvQHM=";
-+    hash = "sha256-gASYg6Suko/cxmG6aAPsJnZl3A5vPOLakUQQeaa7Y4c=";
-   };
- 
-   build-system = [ setuptools ];
