@@ -1,27 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smoked-salmon: init at 0.9.7.4
-Date: Sat, 20 Dec 2025 19:11:22 +0000
-Message-ID: <472425.rc2637281826@nixpkgs.nixlore.dev>
-In-Reply-To: <472425.rc2637001299@nixpkgs.nixlore.dev>
-References: <472425@nixpkgs.nixlore.dev> <472425.rc2637001299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor:init at 0.1.56
+Date: Sat, 20 Dec 2025 19:24:54 +0000
+Message-ID: <472278.rc2637288101@nixpkgs.nixlore.dev>
+In-Reply-To: <472278.rc2636944799@nixpkgs.nixlore.dev>
+References: <472278@nixpkgs.nixlore.dev> <472278.rc2636944799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472425#discussion_r2637281826
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472278#discussion_r2637288101
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycambia/default.nix b/pkgs/development/python-modules/pycambia/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "KyokoMiki";
-> +    repo = "pycambia";
-> +    rev = version;
-> +    hash = "sha256-ZflLy6Qa4tBlPZkTya3ELu463qcnRcMS57a6FfHpSNE=";
-> +  };
+> +    # rusty_v8 expects the file with a URL-encoded name and still compressed
+> +    cp ${rusty_v8_archive} $HOME/.cargo/.rusty_v8/https___github_com_denoland_rusty_v8_releases_download_v142_2_0_librusty_v8_release_x86_64_unknown_linux_gnu_a_gz
+> +  '';
 > +
-> +  patches = [ ./add-Cargo.lock.patch ];
+> +  # Install example plugins
+> +  postInstall = ''
+> +    mkdir -p $out/share/fresh-editor/plugins/examples
+> +    if [ -d plugins/examples ]; then
 
-Ah forgot to add that you should use `fetchpatch` to download the commit adding the lock file (we'd rather avoid vendoring it in-tree).
+I was using it because it worked-was trying to avoid being complicated. But I have resolved this regardless.
