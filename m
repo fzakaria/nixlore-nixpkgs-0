@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat: 11.0.14 -> 11.0.15
-Date: Sat, 20 Dec 2025 20:05:05 +0000
-Message-ID: <470661.c3678076266@nixpkgs.nixlore.dev>
-In-Reply-To: <470661@nixpkgs.nixlore.dev>
-References: <470661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.libcxx: 19.1.2+apple-sdk-15.5 -> 20.1.0+apple-sdk-26.0
+Date: Sat, 20 Dec 2025 22:14:17 +0000
+Message-ID: <470724.r3601347679@nixpkgs.nixlore.dev>
+In-Reply-To: <470724@nixpkgs.nixlore.dev>
+References: <470724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470661#issuecomment-3678076266
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470724#pullrequestreview-3601347679
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #472801
+Approved.
+
+Fair enough – we could update the SDK to 26.1 separately, too, but I agree there’s no point blocking here.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
