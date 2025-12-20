@@ -1,17 +1,27 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodejs{,-slim}:_22_LTS_=E2=86=92_24_LTS?=
-Date: Sat, 20 Dec 2025 01:53:31 +0000
-Message-ID: <462407.c3677208282@nixpkgs.nixlore.dev>
-In-Reply-To: <462407@nixpkgs.nixlore.dev>
-References: <462407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: Apply patches to fix PPC64 ELFv2 support
+Date: Sat, 20 Dec 2025 08:28:29 +0000
+Message-ID: <462247.rc2636935068@nixpkgs.nixlore.dev>
+In-Reply-To: <462247.rc2635787778@nixpkgs.nixlore.dev>
+References: <462247@nixpkgs.nixlore.dev> <462247.rc2635787778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462407#issuecomment-3677208282
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462247#discussion_r2636935068
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebased + added release notes pointing to the upstream migration article.
+> diff --git a/pkgs/development/compilers/ghc/ghc-9.4-PPC-Support-ELF-v2-on-powerpc64-big-endian.patch b/pkgs/development/compilers/ghc/ghc-9.4-PPC-Support-ELF-v2-on-powerpc64-big-endian.patch
+> @@ -0,0 +1,222 @@
+> [...]
+> +@@ -68,8 +68,8 @@ StgReturn:
+> +         b _restfpr_14
+> +
+> + 	.section	.note.GNU-stack,"",@progbits
+> +-# else // linux_HOST_OS
+> +-# error Only Linux support for power64 little endian right now.
+> ++# else // Not ELF v2
+> ++# error Only ELF v2 supported.
 
-Thank you!
+Seems to work, undrafting again.
