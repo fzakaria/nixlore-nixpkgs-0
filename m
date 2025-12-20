@@ -1,39 +1,39 @@
 From: "Kevin Mehall" <km@kevinmehall.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.sqlframe: 3.43.7 -> 3.43.8
-Date: Sat, 20 Dec 2025 21:33:19 +0000
-Message-ID: <472819.patch.d7e458617f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.sqlglot: 27.28.1 -> 27.29.0
+Date: Sat, 20 Dec 2025 21:33:20 +0000
+Message-ID: <472819.patch.f98d5cbabc6a@nixpkgs.nixlore.dev>
 In-Reply-To: <472819@nixpkgs.nixlore.dev>
 References: <472819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472819/commits/d7e458617f70fa65f56a126b8f9fbfada34d588d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472819/commits/f98d5cbabc6af39e43c4f6cbbb4a349432ced7af
 X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlframe/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlglot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlframe/default.nix b/pkgs/development/python-modules/sqlframe/default.nix
-index d9ef407e6dcd..d3306e2b2f66 100644
---- a/pkgs/development/python-modules/sqlframe/default.nix
-+++ b/pkgs/development/python-modules/sqlframe/default.nix
-@@ -38,14 +38,14 @@
+diff --git a/pkgs/development/python-modules/sqlglot/default.nix b/pkgs/development/python-modules/sqlglot/default.nix
+index 35e507549ccf..969ba7fc18ec 100644
+--- a/pkgs/development/python-modules/sqlglot/default.nix
++++ b/pkgs/development/python-modules/sqlglot/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "sqlframe";
--  version = "3.43.7";
-+  version = "3.43.8";
+   pname = "sqlglot";
+-  version = "27.28.1";
++  version = "27.29.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "eakmanrq";
-     repo = "sqlframe";
+     repo = "sqlglot";
+     owner = "tobymao";
      tag = "v${version}";
--    hash = "sha256-qrKNn13wFEqvMQYzHH8T1pga1EUaVIt701p0k4eXw9c=";
-+    hash = "sha256-gsWA3aBolsR2zPwseHnQXSJRngXUHFGvi55UPevgUHw=";
+-    hash = "sha256-DGpxKIlSRwKKXhZGDTTQb8a3iAzy8a7h9/PKHPCuq+g=";
++    hash = "sha256-kqtsZRtIIgQ0cTbhG5K4N+c3cq7I+Uvd+3s+b0CYLtg=";
    };
  
-   build-system = [ setuptools-scm ];
+   build-system = [
