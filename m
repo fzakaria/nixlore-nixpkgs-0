@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.10.0 -> 1.11.0
-Date: Sat, 20 Dec 2025 20:33:40 +0000
-Message-ID: <472803.c3678094423@nixpkgs.nixlore.dev>
-In-Reply-To: <472803@nixpkgs.nixlore.dev>
-References: <472803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2025.12.3 -> 2025.12.12
+Date: Sat, 20 Dec 2025 20:33:55 +0000
+Message-ID: <472589.merged.1766262835@nixpkgs.nixlore.dev>
+In-Reply-To: <472589@nixpkgs.nixlore.dev>
+References: <472589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472803#issuecomment-3678094423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472589
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@criyle wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: criyle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: criyle is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 2a53fd22da942943ca3045728d175d5e08de94b4.
