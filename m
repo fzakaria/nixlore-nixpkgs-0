@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "elijah629" <62805599+elijah629@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] librewolf-unwrapped: 145.0.1 -> 146.0.1
-Date: Sat, 20 Dec 2025 17:22:03 +0000
-Message-ID: <472756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librewolf-unwrapped: 145.0.1 -> 146.0
+Date: Sat, 20 Dec 2025 17:22:04 +0000
+Message-ID: <472756.patch.66a78fa34467@nixpkgs.nixlore.dev>
+In-Reply-To: <472756@nixpkgs.nixlore.dev>
+References: <472756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472756/commits/66a78fa344678be579f4e0ed53287c4e5f3ea60e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #471511.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 72701633f01c5fe780a983e8da00aa703c81f175)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/472756
-base-commit: e0152fefc835d88862d548b3b5cfc38b9ecbe178
+ .../networking/browsers/librewolf/src.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index 477ac94f345e..ac179edd82f8 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "145.0.1-2",
++  "packageVersion": "146.0-2",
+   "source": {
+-    "rev": "145.0.1-2",
+-    "hash": "sha256-yqOl0kPaRdthFHopGsPs4patzTmy0mzGaUg0sab5LG4="
++    "rev": "146.0-2",
++    "hash": "sha256-dH1z8mzAV0H/DSfsJrikNQKbRoPMuQob40GDG+IC0XQ="
+   },
+   "firefox": {
+-    "version": "145.0.1",
+-    "hash": "sha512-bgUv7kbDGyaWulQD+QXguUsIzjVFiM1jFdVO4dz/m4KDXWTqWldZbfsYZt0VGKKZZv2qvbTDg4EDNEvS3BjHLQ=="
++    "version": "146.0",
++    "hash": "sha512-22ZkMQzc3t6DKynepTOzRaOshvnfeBMRjUSx7CxKMuTeK26YBEOFym9gJus6mZTEhqHduLb0rnWJ7UaxIsBWMA=="
+   }
+ }
