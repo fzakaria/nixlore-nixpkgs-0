@@ -1,15 +1,15 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbdd: unstable-2021-04-26 -> 0.7.1; adopted
-Date: Sat, 20 Dec 2025 13:14:57 +0000
-Message-ID: <471552.closed.1766236497@nixpkgs.nixlore.dev>
-In-Reply-To: <471552@nixpkgs.nixlore.dev>
-References: <471552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kdenlive: add missing dependencies
+Date: Sat, 20 Dec 2025 13:17:28 +0000
+Message-ID: <471522.merged.1766236648@nixpkgs.nixlore.dev>
+In-Reply-To: <471522@nixpkgs.nixlore.dev>
+References: <471522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471552
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471522
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7957875be04fd842b1c75f68cf82632917286c0b.
