@@ -1,51 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] python3Packages.aiomealie: 1.1.0 -> 1.1.1
-Date: Sat, 20 Dec 2025 10:31:18 +0000
-Message-ID: <472664.patch.fa767810515c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] python3Packages.bellows: 0.48.0 -> 0.48.2
+Date: Sat, 20 Dec 2025 10:31:19 +0000
+Message-ID: <472664.patch.7e86f3f271bb@nixpkgs.nixlore.dev>
 In-Reply-To: <472664@nixpkgs.nixlore.dev>
 References: <472664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/fa767810515c5b69ba25729d0bb74bff9cadb67b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664/commits/7e86f3f271bbfa568704926b48457547da8aba00
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joostlek/python-mealie/compare/v1.1.0...v1.1.1
+Diff: https://github.com/zigpy/bellows/compare/0.48.0...0.48.2
 
-Changelog: https://github.com/joostlek/python-mealie/releases/tag/v1.1.1
+Changelog: https://github.com/zigpy/bellows/releases/tag/0.48.2
 ---
- pkgs/development/python-modules/aiomealie/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/bellows/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
-index 6c4236bbc010..e3edcf10aaad 100644
---- a/pkgs/development/python-modules/aiomealie/default.nix
-+++ b/pkgs/development/python-modules/aiomealie/default.nix
-@@ -11,23 +11,20 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
--  pythonOlder,
-   syrupy,
-   yarl,
- }:
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 1eeb8456090a..076bfe9388a8 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "aiomealie";
--  version = "1.1.0";
-+  version = "1.1.1";
+   pname = "bellows";
+-  version = "0.48.0";
++  version = "0.48.2";
    pyproject = true;
  
--  disabled = pythonOlder "3.11";
--
    src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-mealie";
-     tag = "v${version}";
--    hash = "sha256-sz/8b0iTtvS4RPBJynvGKf5oiRPJ9Lu/z6leZ1Hoqns=";
-+    hash = "sha256-qiLynV/nJkejUVyS3p12bcAR3+Oj+XKp7Z/zVpxb84I=";
+     owner = "zigpy";
+     repo = "bellows";
+     tag = version;
+-    hash = "sha256-KZ4VmtHQnQ+t9q/ZtzmlObpnBIxlgkT44nt11f/1FpQ=";
++    hash = "sha256-igv/F65oZKYj8hd9KCYlbz6Yf9Ny1lnW4yFs0XT4waQ=";
    };
  
-   build-system = [ poetry-core ];
+   postPatch = ''
