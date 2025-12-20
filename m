@@ -1,41 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aracnoss" <Aracnoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapret: 72.4 -> 72.5
-Date: Sat, 20 Dec 2025 17:09:59 +0000
-Message-ID: <472752.patch.dd48d66c30a1@nixpkgs.nixlore.dev>
-In-Reply-To: <472752@nixpkgs.nixlore.dev>
-References: <472752@nixpkgs.nixlore.dev>
+Subject: Re: proton-ge-bin: not being added to Steam when used with programs.steam.extraCompatPackages
+Date: Sat, 20 Dec 2025 17:10:09 +0000
+Message-ID: <472746.c3677966521@nixpkgs.nixlore.dev>
+In-Reply-To: <472746@nixpkgs.nixlore.dev>
+References: <472746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472752/commits/dd48d66c30a138f5a41ec44ec1136ecf470669b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472746#issuecomment-3677966521
+X-GitHub-Login: Aracnoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a5bc5e96fb328cb8310d176ac4efa4ee735a16e)
----
- pkgs/by-name/za/zapret/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you for responding!
+This is all the active configuration relating to Steam within my configuration:
+```
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
+{
+  options.modules.apps.gaming.launchers = {
+    steam.enable = lib.mkEnableOption "Enable Steam";
+  };
+  config = lib.mkIf config.modules.apps.gaming.launchers.steam.enable {
+    environment = {
+      systemPackages = with pkgs; [
+        steam
+      ];
+    };
 
-diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-index aa2fde36da86..7a04d605c32d 100644
---- a/pkgs/by-name/za/zapret/package.nix
-+++ b/pkgs/by-name/za/zapret/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zapret";
--  version = "72.4";
-+  version = "72.5";
- 
-   src = fetchFromGitHub {
-     owner = "bol-van";
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
- 
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5MnJ8NNNHHC+KE0tNsw+XhNKER8YajNJCL0vnG5kQHc=";
-+    hash = "sha256-idIL7jO7bXuuE2b6fC4LvoEobCFiLoQp5R/Mxz67wVE=";
-   };
- 
-   buildInputs = [
+    hardware.steam-hardware.enable = true;
+
+    programs = {
+      steam = {
+        enable = true;
+        remotePlay.openFirewall = true;
+        localNetworkGameTransfers.openFirewall = true;
+        extraCompatPackages = with pkgs; [ proton-ge-bin ];
+      };
+    };
+  };
+}
+```
+and for home-manager:
+```
+{
+  lib,
+  nixConfig,
+  ...
+}:
+{
+  config.home.sessionVariables = (lib.mkIf nixConfig.modules.apps.gaming.launchers.steam.enable) {
+    STEAM_EXTRA_COMPAT_TOOLS_PATHS = "\${HOME}/.steam/root/compatabilitytools.d";
+  };
+}
+```
+This is my list of compat options, with no GE-Proton available:
+https://github.com/user-attachments/assets/5e3c0717-44bc-4985-96bc-48081dcae425
