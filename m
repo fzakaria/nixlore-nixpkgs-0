@@ -2,11 +2,11 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixosTests.gitlab.runner: add gitlab runner tests & docs (without IFD)
 Date: Sat, 20 Dec 2025 17:35:43 +0000
-Message-ID: <472761.rc2637238377@nixpkgs.nixlore.dev>
+Message-ID: <472761.rc2637238379@nixpkgs.nixlore.dev>
 In-Reply-To: <472761.patch.8fa348c4ba66@nixpkgs.nixlore.dev>
 References: <472761@nixpkgs.nixlore.dev> <472761.patch.8fa348c4ba66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472761#discussion_r2637238377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472761#discussion_r2637238379
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/gitlab.md b/nixos/modules/services/misc/gitlab.md
 > @@ -116,6 +119,116 @@ will have to run the command as the user that you configured to run
 > [...]
-> +different executors.
+> +## Runner {#module-services-gitlab-runner}
 > +
-> +The [below example](#ex-gitlab-runner-podman) gives a **more elaborate** example how to
-> +configure a Gitlab Runner with caching and reasonably good security practices.
-> +
-> +::: {#ex-gitlab-runner-podman .example}
-> +
-> +## Example: Gitlab Runner with `podman` and Nix Store Caching
+> +GitLab Runner is a CI runner which is an executable which you can host yourself.
+> +A Gitlab pipeline runs operations over a Gitlab Runner. These can include
+> +building an executable, running a test suite, pushing a docker image, etc. The
+> +Gitlab Runner receives jobs from Gitlab which it then dispatches to the
+> +configured executors
+> +([`docker` (`podman`), or `shell` or `kubernetes`](https://docs.gitlab.com/runner/executors)).
 
-Inconsistent capitalization in section title. The section title uses 'Gitlab Runner' but the official brand name is 'GitLab Runner' (with capital L). This should be consistent with the official GitLab branding.
+Inconsistent capitalization. The section uses 'Gitlab Runner' and 'Gitlab pipeline' but should use 'GitLab Runner' and 'GitLab pipeline' to match the official GitLab branding (with capital L).
