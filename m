@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 3.0.46 -> 3.0.47
-Date: Sat, 20 Dec 2025 20:09:30 +0000
-Message-ID: <471923.merged.1766261370@nixpkgs.nixlore.dev>
-In-Reply-To: <471923@nixpkgs.nixlore.dev>
-References: <471923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiosendspin: init at 1.1.4; python3Packages.aiovban: init at 0.6.2
+Date: Sat, 20 Dec 2025 20:50:21 +0000
+Message-ID: <472048.r3601278001@nixpkgs.nixlore.dev>
+In-Reply-To: <472048@nixpkgs.nixlore.dev>
+References: <472048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471923
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472048#pullrequestreview-3601278001
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 906dde518d900223afdcdec93478ef469b2fcf8b.
+Approved.
+
+Thanks!
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
