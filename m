@@ -1,15 +1,19 @@
-From: "lucg" <lucg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys-slang: init at 0-unstable-2025-12-15
-Date: Sat, 20 Dec 2025 20:06:46 +0000
-Message-ID: <472800.c3678077385@nixpkgs.nixlore.dev>
-In-Reply-To: <472800@nixpkgs.nixlore.dev>
-References: <472800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.7.3 -> 1.7.4
+Date: Sat, 20 Dec 2025 20:07:00 +0000
+Message-ID: <472596.r3601246443@nixpkgs.nixlore.dev>
+In-Reply-To: <472596@nixpkgs.nixlore.dev>
+References: <472596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472800#issuecomment-3678077385
-X-GitHub-Login: lucg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472596#pullrequestreview-3601246443
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(fixing commit history)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
