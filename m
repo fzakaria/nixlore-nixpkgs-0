@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pfgw: init at 4.1.5
-Date: Sat, 20 Dec 2025 23:46:18 +0000
-Message-ID: <472590.rc2637440924@nixpkgs.nixlore.dev>
-In-Reply-To: <472590.patch.280eb44b7ecf@nixpkgs.nixlore.dev>
-References: <472590@nixpkgs.nixlore.dev> <472590.patch.280eb44b7ecf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.4 -> 0.0.5
+Date: Sat, 20 Dec 2025 23:46:30 +0000
+Message-ID: <472829.rc2637440955@nixpkgs.nixlore.dev>
+In-Reply-To: <472829.patch.619fad6bce48@nixpkgs.nixlore.dev>
+References: <472829@nixpkgs.nixlore.dev> <472829.patch.619fad6bce48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472590#discussion_r2637440924
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472829#discussion_r2637440955
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pf/pfgw/package.nix b/pkgs/by-name/pf/pfgw/package.nix
+> diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+> @@ -14,14 +14,14 @@
+> [...]
+> -  version = "0.0.4";
+> +  version = "0.0.5";
+>  
+>    src = fetchFromGitHub {
+>      owner = "astral-sh";
+>      repo = "ty";
+> -    tag = finalAttrs.version;
+> +    rev = "d37b7dbd96d5c7ba419191171e63e237109cf620";
 
-```suggestion
-      --replace-fail "CXXFLAGS += -g" ""
-```
+why switch away from `tag`?
