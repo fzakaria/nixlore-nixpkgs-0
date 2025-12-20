@@ -1,40 +1,53 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] norwester-font: fix src and homepage 404
-Date: Sat, 20 Dec 2025 16:32:37 +0000
-Message-ID: <472744.patch.cac51c361a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <472744@nixpkgs.nixlore.dev>
-References: <472744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simplex-chat-desktop: enable on aarch64-linux
+Date: Sat, 20 Dec 2025 16:33:46 +0000
+Message-ID: <472745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472744/commits/cac51c361a2db3cfc9737f8c366720937209572b
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472745
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/norwester-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/no/norwester-font/package.nix b/pkgs/by-name/no/norwester-font/package.nix
-index fb8ef1ab1e73..53a7579374b5 100644
---- a/pkgs/by-name/no/norwester-font/package.nix
-+++ b/pkgs/by-name/no/norwester-font/package.nix
-@@ -9,7 +9,7 @@ stdenvNoCC.mkDerivation rec {
-   version = "1.2";
- 
-   src = fetchzip {
--    url = "http://jamiewilson.io/norwester/assets/norwester.zip";
-+    url = "https://jamiewilson.github.io/norwester/assets/norwester.zip";
-     stripRoot = false;
-     hash = "sha256-Ak/nobrQE/XYGWs/IhlZlTp74ff+s4adUR6Sht5Yf8g=";
-   };
-@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = "http://jamiewilson.io/norwester";
-+    homepage = "https://jamiewilson.github.io/norwester/";
-     description = "Condensed geometric sans serif by Jamie Wilson";
-     license = lib.licenses.ofl;
-     platforms = lib.platforms.all;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472745
+base-commit: 4420c74f96435aed92863b1d3ab693f6eaf51844
