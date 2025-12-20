@@ -1,15 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtree: init at 1.0.0-unstable-2022-05-19
-Date: Sat, 20 Dec 2025 02:57:12 +0000
-Message-ID: <472558.c3677302254@nixpkgs.nixlore.dev>
-In-Reply-To: <472558@nixpkgs.nixlore.dev>
-References: <472558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] code: 0.2.188 -> 0.6.5
+Date: Sat, 20 Dec 2025 02:59:03 +0000
+Message-ID: <472594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472558#issuecomment-3677302254
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know about that! Let me take a look.
+Bot-based backport to `release-25.11`, triggered by a label in #456104.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472594
+base-commit: f4e975bff26764bd96e378b8c36cd037af4f72b6
