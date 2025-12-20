@@ -1,17 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eth-hash: fix build with structuredAttrs
-Date: Sat, 20 Dec 2025 02:20:49 +0000
-Message-ID: <471526.r3600622696@nixpkgs.nixlore.dev>
-In-Reply-To: <471526@nixpkgs.nixlore.dev>
-References: <471526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
+Date: Sat, 20 Dec 2025 03:19:52 +0000
+Message-ID: <471340.r3600678343@nixpkgs.nixlore.dev>
+In-Reply-To: <471340@nixpkgs.nixlore.dev>
+References: <471340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471526#pullrequestreview-3600622696
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340#pullrequestreview-3600678343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+works on our setup after removing serices.knot-resolver.package optinon.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
