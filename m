@@ -1,53 +1,61 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] daikhan: 0.1-alpha4 -> 0.1-alpha5
-Date: Sat, 20 Dec 2025 15:09:49 +0000
-Message-ID: <472726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] daikhan: 0.1-alpha4 -> 0.1-alpha5
+Date: Sat, 20 Dec 2025 15:09:50 +0000
+Message-ID: <472726.patch.e9064d8feada@nixpkgs.nixlore.dev>
+In-Reply-To: <472726@nixpkgs.nixlore.dev>
+References: <472726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472726/commits/e9064d8feadad5f87cd97f69b0776d11f4f87990
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/da/daikhan/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472726
-base-commit: 5ca3ba97c2a0078621c0b7e7b5ea496d12313130
+diff --git a/pkgs/by-name/da/daikhan/package.nix b/pkgs/by-name/da/daikhan/package.nix
+index 136a40931a14..ec7c62f5e3f8 100644
+--- a/pkgs/by-name/da/daikhan/package.nix
++++ b/pkgs/by-name/da/daikhan/package.nix
+@@ -12,19 +12,21 @@
+   blueprint-compiler,
+   wrapGAppsHook4,
+   libadwaita,
++  libgee,
+   gst_all_1,
++  sqlite,
+   xxHash,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "daikhan";
+-  version = "0.1-alpha4";
++  version = "0.1-alpha5";
+ 
+   src = fetchFromGitLab {
+     owner = "daikhan";
+     repo = "daikhan";
+     tag = finalAttrs.version;
+-    hash = "sha256-ocaeAm7ug56v9x4oPsfSeKp151OU1HuXkvm1WBazCC4=";
++    hash = "sha256-pnvpjb/NqktZJJp3pkVpgYnJJzq+790CcmiVbDUQ4bs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,12 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libadwaita
++    libgee
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-ugly
+     gst_all_1.gst-plugins-rs
++    sqlite
+     xxHash
+   ];
+ 
