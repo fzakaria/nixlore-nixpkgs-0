@@ -1,57 +1,37 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "Marien Zwart" <marienz@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.treesit-grammars.with-all-grammars: exclude broken
-Date: Sat, 20 Dec 2025 04:46:31 +0000
-Message-ID: <472609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs-treesit-grammars: exclude broken grammars
+Date: Sat, 20 Dec 2025 04:46:32 +0000
+Message-ID: <472609.patch.6d5de68fcbd0@nixpkgs.nixlore.dev>
+In-Reply-To: <472609@nixpkgs.nixlore.dev>
+References: <472609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472609/commits/6d5de68fcbd0861aa1970c7307f8a7f502060638
 X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 9bfc2e203bf0b72c5c52f70c1261c36b86d73eb1 marked the tree-sitter-razor grammar as broken. This breaks building emacsPackages.treesit-grammars.with-all-grammars as it pulls in that broken grammar.
+Commit 9bfc2e203bf0b72c5c52f70c1261c36b86d73eb1 marked the
+tree-sitter-razor grammar as broken. This breaks building
+emacsPackages.treesit-grammars.with-all-grammars as it pulls in that
+broken grammar.
 
-Excluding broken grammars from with-all-grammars seems more useful than forcing its users to work around this (by either accepting the broken grammar or manually excluding it using treesit-grammars.with-grammars).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Excluding broken grammars from with-all-grammars seems more useful than
+forcing its users to work around this (by either accepting the broken
+grammar or manually excluding it using treesit-grammars.with-grammars).
 ---
+ .../elisp-packages/manual-packages/treesit-grammars/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472609
-base-commit: 6aea433cd4bb90511f905fdab83c1bcb8cba234f
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
+index d38046fe571a..3b349ed571e7 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
+@@ -20,5 +20,5 @@ in
+ {
+   inherit with-grammars;
+ 
+-  with-all-grammars = with-grammars builtins.attrValues;
++  with-all-grammars = with-grammars (ps: lib.filter (p: !p.meta.broken) (lib.attrValues ps));
+ }
