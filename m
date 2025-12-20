@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pnpm.fetchDeps: fix overriding pnpm version for backwards compatibility
-Date: Sat, 20 Dec 2025 11:41:34 +0000
-Message-ID: <472678.c3677754866@nixpkgs.nixlore.dev>
-In-Reply-To: <472678@nixpkgs.nixlore.dev>
-References: <472678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: fix VM tests
+Date: Sat, 20 Dec 2025 11:42:33 +0000
+Message-ID: <472675.merged.1766230953@nixpkgs.nixlore.dev>
+In-Reply-To: <472675@nixpkgs.nixlore.dev>
+References: <472675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472678#issuecomment-3677754866
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472675
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebuilt `wealthfolio.pnpmDeps` after reverting it to `pnpm.fetchDeps`, should be good to go.
+Merged into master as 1ef95e4553b70930ecfdd5d6ca537e7526446189.
