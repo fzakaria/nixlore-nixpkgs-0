@@ -1,23 +1,21 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: 7.0.10 -> 8.0.2
-Date: Sat, 20 Dec 2025 11:15:33 +0000
-Message-ID: <472650.c3677740038@nixpkgs.nixlore.dev>
-In-Reply-To: <472650@nixpkgs.nixlore.dev>
-References: <472650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/OWNERS: add pnpm maintainers to new fetch-pnpm-deps files
+Date: Sat, 20 Dec 2025 11:24:35 +0000
+Message-ID: <472671.r3601061628@nixpkgs.nixlore.dev>
+In-Reply-To: <472671@nixpkgs.nixlore.dev>
+References: <472671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472650#issuecomment-3677740038
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472671#pullrequestreview-3601061628
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I have some questions, for example, is Rust really optional in v8 since several modules are now 100% in Rust?
-> 
-> Not sure about this. Oh, this package has no maintainer :/
+Approved.
 
-Hi,
+Thanks!
 
-I'm willing to volunteer if no one else wants to do it.
+I was thinking of updating the labeler too, but it is [already included](https://github.com/NixOS/nixpkgs/blob/master/.github/labeler.yml#L368).
 
-Best Regards
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
