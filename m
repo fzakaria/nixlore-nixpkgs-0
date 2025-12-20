@@ -1,19 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rocmPackages: 6.4.3 -> 7.0.2
-Date: Sat, 20 Dec 2025 11:30:26 +0000
-Message-ID: <469378.c3677748423@nixpkgs.nixlore.dev>
-In-Reply-To: <469378@nixpkgs.nixlore.dev>
-References: <469378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] flake-checker: 0.2.8 -> 0.2.10
+Date: Sat, 20 Dec 2025 18:25:04 +0000
+Message-ID: <469287.c3678015272@nixpkgs.nixlore.dev>
+In-Reply-To: <469287@nixpkgs.nixlore.dev>
+References: <469287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378#issuecomment-3677748423
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469287#issuecomment-3678015272
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23
+## `nixpkgs-review` result
 
-> shine_mdct_initialise
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This looks like an unrelated issue in libshine due to the GCC version 15 bump included in the current staging cycle. Was just fixed in #471362
+Command: `nixpkgs-review pr 469287`
+Commit: `b2c2c9e1f1b1d18a797c97b7ac3dee51fe7bba3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flake-checker
