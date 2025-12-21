@@ -1,107 +1,177 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/nix-daemon: remove obsolete compatibility code
-Date: Sun, 21 Dec 2025 08:53:29 +0000
-Message-ID: <472912.patch.902ebf72bbd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/lix: init
+Date: Sun, 21 Dec 2025 08:53:30 +0000
+Message-ID: <472912.patch.8f144d184a98@nixpkgs.nixlore.dev>
 In-Reply-To: <472912@nixpkgs.nixlore.dev>
 References: <472912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472912/commits/902ebf72bbd79f87c07137c90366af87db3218d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472912/commits/8f144d184a980251da5c40be6b9836977565e56f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* util-linux was used for ionice, replaced by systemd directives in 2012 [1].
-* gzip was used for compressing stuff sent over ssh, replaced by the `-C`
-  option in Nix 1.8 [2].
-* Conditionals for versions less than 2.8 (or 2.3) can be removed, as they are
-  not supported any more [3].
-* Some systemd directives are already in the upstream service file of all
-  supported Nix and Lix versions, and are removed. For cgroup delegation, this
-  is only strictly true for Lix ≥2.94; Lix 2.93 does not support it at all yet,
-  and Nix doesn't use the supervisor group at all (I haven't investigated
-  whether it creates one itself or is just broken entirely, but in any case the
-  creation of the empty cgroup in the module will not help).
+Over time, it is expected that the setups for Lix and Nix will diverge in some
+ways. To prevent cluttering the modules too much, we will introduce a separate
+Lix module. It begins its existence as a fork of the nix-daemon module, right
+now without major changes, although this will change soon. It is also slightly
+weird due to not having any option definitions on its own and instead
+dispatching on the pname of `nix.package`, which is done for backwards
+compatibility (particularly on 25.11), and will also change soon by the gradual
+introduction of a separate `programs.lix` option subtree.
 
-[1] https://github.com/NixOS/nixpkgs/commit/88f94d76bcce27b42c748e6f2a7691d0659e5513
-[2] https://github.com/NixOS/nix/commit/7f7d4ab68649b2f5530143e8cfa95fc785ae9937
-[3] https://github.com/NixOS/nixpkgs/commit/fa0cba1c398faad0b810555daea3bfeb05719a8c
-
-(cherry picked from commit 8165c8d96a0a114b6455cce23d31f94e26eee63f)
+(cherry picked from commit a6c7a5b4b5f7df210bbe079fa649dc96e0f8518f)
 ---
- nixos/modules/services/system/nix-daemon.nix | 29 ++------------------
- 1 file changed, 3 insertions(+), 26 deletions(-)
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/programs/lix.nix               | 115 +++++++++++++++++++
+ nixos/modules/services/system/nix-daemon.nix |   2 +-
+ 3 files changed, 117 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/programs/lix.nix
 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 50323f0dd888..8c298322ec7d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -255,6 +255,7 @@
+   ./programs/less.nix
+   ./programs/liboping.nix
+   ./programs/light.nix
++  ./programs/lix.nix
+   ./programs/localsend.nix
+   ./programs/mdevctl.nix
+   ./programs/mepo.nix
+diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
+new file mode 100644
+index 000000000000..7499121b862a
+--- /dev/null
++++ b/nixos/modules/programs/lix.nix
+@@ -0,0 +1,115 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++
++  cfg = config.nix;
++
++  nixPackage = cfg.package.out;
++
++  makeNixBuildUser = nr: {
++    name = "nixbld${toString nr}";
++    value = {
++      description = "Lix build user ${toString nr}";
++      uid = builtins.add config.ids.uids.nixbld nr;
++      isSystemUser = true;
++      group = "nixbld";
++      extraGroups = [ "nixbld" ];
++    };
++  };
++
++  nixbldUsers = lib.listToAttrs (map makeNixBuildUser (lib.range 1 cfg.nrBuildUsers));
++
++in
++
++{
++  config = lib.mkIf (cfg.enable && nixPackage.pname == "lix") {
++    environment.systemPackages = [
++      nixPackage
++      pkgs.nix-info
++    ]
++    ++ lib.optional (config.programs.bash.completion.enable) pkgs.nix-bash-completions;
++
++    systemd.packages = [ nixPackage ];
++
++    systemd.tmpfiles.packages = [ nixPackage ];
++
++    systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
++
++    systemd.services.nix-daemon = {
++      path = [
++        nixPackage
++        config.programs.ssh.package
++      ];
++
++      environment =
++        cfg.envVars
++        // {
++          CURL_CA_BUNDLE = config.security.pki.caBundle;
++        }
++        // config.networking.proxy.envVars;
++
++      serviceConfig = {
++        CPUSchedulingPolicy = cfg.daemonCPUSchedPolicy;
++        IOSchedulingClass = cfg.daemonIOSchedClass;
++        IOSchedulingPriority = cfg.daemonIOSchedPriority;
++      };
++
++      restartTriggers = [ config.environment.etc."nix/nix.conf".source ];
++
++      # `stopIfChanged = false` changes to switch behavior
++      # from   stop -> update units -> start
++      #   to   update units -> restart
++      #
++      # The `stopIfChanged` setting therefore controls a trade-off between a
++      # more predictable lifecycle, which runs the correct "version" of
++      # the `ExecStop` line, and on the other hand the availability of
++      # sockets during the switch, as the effectiveness of the stop operation
++      # depends on the socket being stopped as well.
++      #
++      # As `nix-daemon.service` does not make use of `ExecStop`, we prefer
++      # to keep the socket up and available. This is important for machines
++      # that run Nix-based services, such as automated build, test, and deploy
++      # services, that expect the daemon socket to be available at all times.
++      #
++      # Notably, the Nix client does not retry on failure to connect to the
++      # daemon socket, and the in-process RemoteStore instance will disable
++      # itself. This makes retries infeasible even for services that are
++      # aware of the issue. Failure to connect can affect not only new client
++      # processes, but also new RemoteStore instances in existing processes,
++      # as well as existing RemoteStore instances that have not saturated
++      # their connection pool.
++      #
++      # Also note that `stopIfChanged = true` does not kill existing
++      # connection handling daemons, as one might wish to happen before a
++      # breaking Nix upgrade (which is rare). The daemon forks that handle
++      # the individual connections split off into their own sessions, causing
++      # them not to be stopped by systemd.
++      # If a Nix upgrade does require all existing daemon processes to stop,
++      # nix-daemon must do so on its own accord, and only when the new version
++      # starts and detects that Nix's persistent state needs an upgrade.
++      stopIfChanged = false;
++
++    };
++
++    # Set up the environment variables for running Nix.
++    environment.sessionVariables = cfg.envVars;
++
++    nix.nrBuildUsers = lib.mkDefault (
++      if cfg.settings.auto-allocate-uids or false then
++        0
++      else
++        lib.max 32 (if cfg.settings.max-jobs == "auto" then 0 else cfg.settings.max-jobs)
++    );
++
++    users.users = nixbldUsers;
++
++    services.displayManager.hiddenUsers = lib.attrNames nixbldUsers;
++
++    # Legacy configuration conversion.
++    nix.settings.sandbox-fallback = false;
++  };
++}
 diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index 2c4769da5764..9c3fba3f6dba 100644
+index 9c3fba3f6dba..ef740b9ba8d9 100644
 --- a/nixos/modules/services/system/nix-daemon.nix
 +++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -16,10 +16,6 @@ let
+@@ -183,7 +183,7 @@ in
  
-   nixPackage = cfg.package.out;
+   ###### implementation
  
--  # nixVersion is an attribute which defines the implementation version.
--  # This is useful for Nix implementations which don't follow Nix's versioning.
--  isNixAtLeast = lib.versionAtLeast (nixPackage.nixVersion or (lib.getVersion nixPackage));
--
-   makeNixBuildUser = nr: {
-     name = "nixbld${toString nr}";
-     value = {
-@@ -196,26 +192,15 @@ in
- 
-     systemd.packages = [ nixPackage ];
- 
--    systemd.tmpfiles = lib.mkMerge [
--      (lib.mkIf (isNixAtLeast "2.8") {
--        packages = [ nixPackage ];
--      })
--      (lib.mkIf (!isNixAtLeast "2.8") {
--        rules = [
--          "d /nix/var/nix/daemon-socket 0755 root root - -"
--        ];
--      })
--    ];
-+    systemd.tmpfiles.packages = [ nixPackage ];
- 
-     systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
- 
-     systemd.services.nix-daemon = {
-       path = [
-         nixPackage
--        pkgs.util-linux
-         config.programs.ssh.package
--      ]
--      ++ lib.optionals cfg.distributedBuilds [ pkgs.gzip ];
-+      ];
- 
-       environment =
-         cfg.envVars
-@@ -224,15 +209,10 @@ in
-         }
-         // config.networking.proxy.envVars;
- 
--      unitConfig.RequiresMountsFor = "/nix/store";
--
-       serviceConfig = {
-         CPUSchedulingPolicy = cfg.daemonCPUSchedPolicy;
-         IOSchedulingClass = cfg.daemonIOSchedClass;
-         IOSchedulingPriority = cfg.daemonIOSchedPriority;
--        LimitNOFILE = 1048576;
--        Delegate = "yes";
--        DelegateSubgroup = "supervisor";
-       };
- 
-       restartTriggers = [ config.environment.etc."nix/nix.conf".source ];
-@@ -287,10 +267,7 @@ in
-     services.displayManager.hiddenUsers = lib.attrNames nixbldUsers;
- 
-     # Legacy configuration conversion.
--    nix.settings = lib.mkMerge [
--      (lib.mkIf (isNixAtLeast "2.3pre") { sandbox-fallback = false; })
--    ];
--
-+    nix.settings.sandbox-fallback = false;
-   };
- 
- }
+-  config = lib.mkIf cfg.enable {
++  config = lib.mkIf (cfg.enable && nixPackage.pname != "lix") {
+     environment.systemPackages = [
+       nixPackage
+       pkgs.nix-info
