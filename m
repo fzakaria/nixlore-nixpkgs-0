@@ -1,84 +1,55 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: qcdnum
-Date: Sun, 21 Dec 2025 22:46:07 +0000
-Message-ID: <473102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nifty8: skip failing test on darwin
+Date: Sun, 21 Dec 2025 22:50:49 +0000
+Message-ID: <473103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473102
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473103
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Things done
 
-- Stable (25.11)
+cc @phiadaarr
 
-### Steps to reproduce
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-build the src attribute
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-✦2 ❯ nix-build --expr 'with import /home/jrestivo/dev/nixpkgs2 {config.allowUnfree = true;}; qcdnum.src' --substituters ""
-this derivation will be built:
-  /nix/store/1qzhdc6ji6c0y2pz1l47l448s2jw1g66-qcdnum-18-00-00.tar.gz.drv
-building '/nix/store/1qzhdc6ji6c0y2pz1l47l448s2jw1g66-qcdnum-18-00-00.tar.gz.drv'...
-structuredAttrs is enabled
-
-trying https://lcgpackages.web.cern.ch/tarFiles/sources/qcdnum-18-00-00.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
-Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
-Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries
-Warning: left.
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
-Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retry left.
-```
-
-### Additional context
-
-The source is a 404. I'm not sure where to find the new source--might make sense to drop it if there is no mirror anywhere
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@veprbl 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/473102
+GitHub: https://github.com/NixOS/nixpkgs/pull/473103
+base-commit: e91f053f158b3f07f8a12b324093b66da4861b7e
