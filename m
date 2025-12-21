@@ -1,26 +1,19 @@
 From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: enable TLS
-Date: Sun, 21 Dec 2025 23:11:32 +0000
-Message-ID: <472563.rc2638179752@nixpkgs.nixlore.dev>
-In-Reply-To: <472563.rc2636669034@nixpkgs.nixlore.dev>
-References: <472563@nixpkgs.nixlore.dev> <472563.rc2636669034@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 23:23:46 +0000
+Message-ID: <472563.c3679684788@nixpkgs.nixlore.dev>
+In-Reply-To: <472563@nixpkgs.nixlore.dev>
+References: <472563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472563#discussion_r2638179752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472563#issuecomment-3679684788
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-> @@ -90,6 +90,13 @@ let
->  
->                driver.find_element(By.XPATH, "//button[contains(., 'Save')]").click()
->              '';
-> +
+> There currently isn't a very clear guidance whether `nixosTests.xxx` or `nixos/tests` is better. People use both. But IMO `nixosTests.xxx` is actually right, as the nixos test is a derivation, and the modules are not. At least for ofborg this makes a difference. cc #387072
 
-Thank you, I verified you changes work. It seems I totally misunderstood `nixos/tests/common/acme` I thought it is a let's encrypt mock, which nginx uses to sign it's certificates, and by importing `acme`'s CA the client node would be able to accept tls traffic from the `server` node.
+I personally don't care. I understood the [README.md](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions) like this, and followed the commit messages of the maintainers of these tests. 🤷 I do what ever the person who is capable to merge this pull request wants me to prefix this commit. 
 
-Anyway, it's working now, and I know how to use this certificate. Thank you very much @leona-ya
-
-(I put your changes in my single commit, I hope this ok with you, because github won't give you props)
+But yes a small and easy to understand rule set on how to write commits would be great.
