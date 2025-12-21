@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 4.2.2 -> 4.2.4
-Date: Sun, 21 Dec 2025 15:07:56 +0000
-Message-ID: <472332.merged.1766329676@nixpkgs.nixlore.dev>
-In-Reply-To: <472332@nixpkgs.nixlore.dev>
-References: <472332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add an disableApps option
+Date: Sun, 21 Dec 2025 15:10:54 +0000
+Message-ID: <472499.r3601751799@nixpkgs.nixlore.dev>
+In-Reply-To: <472499@nixpkgs.nixlore.dev>
+References: <472499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472332
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472499#pullrequestreview-3601751799
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291c2a0bc9f0828d5dbf6f0b97bee8877cef8c79.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
