@@ -1,61 +1,58 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r2mod_cli: 1.3.3.1 -> 1.3.3
-Date: Sun, 21 Dec 2025 23:15:43 +0000
-Message-ID: <473111.patch.656dc460f548@nixpkgs.nixlore.dev>
-In-Reply-To: <473111@nixpkgs.nixlore.dev>
-References: <473111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.parquet: cleanup, fix hash
+Date: Sun, 21 Dec 2025 23:17:54 +0000
+Message-ID: <473112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473111/commits/656dc460f548746328a1d47164126b011e048476
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473112
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/r2/r2mod_cli/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/r2/r2mod_cli/package.nix b/pkgs/by-name/r2/r2mod_cli/package.nix
-index 49fba2aedb72..2c5bbc119f24 100644
---- a/pkgs/by-name/r2/r2mod_cli/package.nix
-+++ b/pkgs/by-name/r2/r2mod_cli/package.nix
-@@ -1,22 +1,22 @@
- {
--  fetchFromGitHub,
-   bashInteractive,
-   jq,
-   makeWrapper,
-   p7zip,
-   lib,
-   stdenv,
-+  fetchzip,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "r2mod_cli";
--  version = "1.3.3.1";
-+  version = "1.3.3";
- 
--  src = fetchFromGitHub {
--    owner = "Foldex";
--    repo = "r2mod_cli";
--    rev = "v${version}";
--    sha256 = "sha256-Y9ZffztxfGYiUSphqwhe3rTbnJ/vmGGi1pLml+1tLP8=";
-+  src = fetchzip {
-+    url = "https://thunderstore.io/package/download/Foldex/r2mod_cli/${version}/";
-+    hash = "sha256-J7ybNZa44/H+AjQ7L949I3iClXoDwinl/ITMK/QsTR0=";
-+    extension = "zip";
-+    stripRoot = false;
-   };
- 
-   buildInputs = [ bashInteractive ];
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Risk of Rain 2 Mod Manager in Bash";
--    homepage = "https://github.com/foldex/r2mod_cli";
-+    homepage = "https://thunderstore.io/package/Foldex/r2mod_cli";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.reedrw ];
-     mainProgram = "r2mod";
+- **python3Packages.parquet: cleanup**
+- **python3Packages.parquet: fix hash**
+
+cc @veprbl
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473112
+base-commit: 2d79d2f19b9394f32bdcc3ab3372bf0d9655d64f
