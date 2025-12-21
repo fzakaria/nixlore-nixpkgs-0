@@ -1,26 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.12.6 -> 1.12.7
-Date: Sun, 21 Dec 2025 15:30:40 +0000
-Message-ID: <472977.rc2637898127@nixpkgs.nixlore.dev>
-In-Reply-To: <472977.rc2637897425@nixpkgs.nixlore.dev>
-References: <472977@nixpkgs.nixlore.dev> <472977.rc2637897425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waybar-lyric: 0.12.2 -> 0.14.3
+Date: Sun, 21 Dec 2025 15:31:00 +0000
+Message-ID: <472931.rc2637898333@nixpkgs.nixlore.dev>
+In-Reply-To: <472931.patch.897d6d6f5ba4@nixpkgs.nixlore.dev>
+References: <472931@nixpkgs.nixlore.dev> <472931.patch.897d6d6f5ba4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472977#discussion_r2637898127
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472931#discussion_r2637898333
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
-> @@ -23,9 +22,6 @@ let
->    inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
->    executableName = "element-desktop";
->    electron = electron_38;
-> -  keytar = callPackage ./keytar {
-> -    inherit electron;
-> -  };
+> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+> @@ -1,22 +1,38 @@
+> [...]
+>  
+> -  vendorHash = "sha256-JpAlpTHPxPWHBCeegnUVYsM9LjUCuvfFd0JjQpCccaM=";
+> +  vendorHash = "sha256-TeAZDSiww9/v3uQl8THJZdN/Ffp+FsZ3TsRStE3ndKA=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.Version=${finalAttrs.version}"
 
-> This release removes the deprecated keytar dependency.
-
-https://github.com/element-hq/element-desktop/commit/c827e806ea0281ec8a22e38e6cf323f43cb4eb3e
+Good catch, but please also add `versionCheckHook` to avoid regressions
