@@ -1,28 +1,55 @@
-From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: enable on aarch64-linux
-Date: Sun, 21 Dec 2025 13:26:35 +0000
-Message-ID: <472745.c3678795225@nixpkgs.nixlore.dev>
-In-Reply-To: <472745@nixpkgs.nixlore.dev>
-References: <472745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komikku: 1.97.0 -> 1.98.0
+Date: Sun, 21 Dec 2025 13:28:44 +0000
+Message-ID: <472959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472745#issuecomment-3678795225
-X-GitHub-Login: TerryGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472959
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thank you for your contribution. I think it is a good idea to enable support for the aarch64 platform. Your changes look good, but one of the required checks failed. They are the "no PR failures" and the "PR / Lint / treefmt (pull_request_target)" checks.  Look at the logs for more information. I have pulled this out of the logs:
+https://codeberg.org/valos/Komikku/compare/v1.97.0...v1.98.0
 
-```
-Some files are not properly formatted
-Please format them by going to the Nixpkgs root directory and running one of:
-  nix-shell --run treefmt
-  nix develop --command treefmt
-  nix fmt
-Make sure your branch is up to date with master; rebase if not.
-If you're having trouble, please ping @NixOS/nix-formatting
-Error: Process completed with exit code 1.
-```
+## Things done
 
-So, maybe try that, commit and push the changes, and if the checks pass then I will approve it so we can get this merged.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472959
+base-commit: afc77fabfb841301ba3f6d27ed0b070ab4ddce91
