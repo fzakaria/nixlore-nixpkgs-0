@@ -1,257 +1,173 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] jetbrains: update basic source dependencies and patches
-Date: Sun, 21 Dec 2025 16:04:02 +0000
-Message-ID: <472992.patch.4ec5cb128166@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] jetbrains: source builds: auto-update jps & restarter hashes
+Date: Sun, 21 Dec 2025 16:04:03 +0000
+Message-ID: <472992.patch.086b59de23f2@nixpkgs.nixlore.dev>
 In-Reply-To: <472992@nixpkgs.nixlore.dev>
 References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/4ec5cb128166b5a767013e8110534d0b59546c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/086b59de23f23eccac58331326a5ba9b58fefb87
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../patches/bump-jackson-core-in-source.patch |  2 +-
- .../jetbrains/patches/kotlinc-path.patch      | 14 +++-
- .../jetbrains/patches/no-download.patch       | 78 +++++++++++--------
- pkgs/applications/editors/jetbrains/readme.md |  3 +-
- .../editors/jetbrains/source/build.nix        | 10 +--
- 5 files changed, 62 insertions(+), 45 deletions(-)
+ .../editors/jetbrains/source/build.nix        | 21 +---------
+ .../editors/jetbrains/source/jps_repo.nix     | 26 ++++++++++++
+ .../editors/jetbrains/source/update.py        | 41 ++++++++++++++++---
+ 3 files changed, 64 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/applications/editors/jetbrains/source/jps_repo.nix
 
-diff --git a/pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source.patch b/pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source.patch
-index 2bf5569fe56e..83f94d73a60e 100644
---- a/pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source.patch
-+++ b/pkgs/applications/editors/jetbrains/patches/bump-jackson-core-in-source.patch
-@@ -5,7 +5,7 @@
-  )
-  
- -private val mavenTelemetryDependencies = listOf("com.fasterxml.jackson.core:jackson-core:2.16.0")
--+private val mavenTelemetryDependencies = listOf("com.fasterxml.jackson.core:jackson-core:2.17.0")
-++private val mavenTelemetryDependencies = listOf("com.fasterxml.jackson.core:jackson-core:2.19.0")
-  
-  object BundledMavenDownloader {
-    private val mutex = Mutex()
-diff --git a/pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch b/pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch
-index 2106611bb412..5a984b42375b 100644
---- a/pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch
-+++ b/pkgs/applications/editors/jetbrains/patches/kotlinc-path.patch
-@@ -1,7 +1,7 @@
- --- a/src/main/java/org/jetbrains/jpsBootstrap/KotlinCompiler.kt
- +++ b/src/main/java/org/jetbrains/jpsBootstrap/KotlinCompiler.kt
--@@ -14,19 +14,7 @@
--     "https://cache-redirector.jetbrains.com/maven.pkg.jetbrains.space/kotlin/p/kotlin/kotlin-ide-plugin-dependencies"
-+@@ -30,25 +30,7 @@
-+ 
-  
-    fun downloadAndExtractKotlinCompiler(communityRoot: BuildDependenciesCommunityRoot): Path {
- -    // We already have kotlin JPS in the classpath, fetch version from it
-@@ -10,12 +10,18 @@
- -    info("Kotlin compiler version is $kotlincVersion")
- -
- -    val kotlincUrl = getUriForMavenArtifact(
---      KOTLIN_IDE_MAVEN_REPOSITORY_URL,
-+-      getMavenRepositoryUrl(),
- -      "org.jetbrains.kotlin",
- -      "kotlin-dist-for-ide",
- -      kotlincVersion,
- -      "jar")
---    val kotlincDist = downloadFileToCacheLocation(communityRoot, kotlincUrl)
-+-    val kotlincDist = if (shouldUseMavenLocal()) {
-+-      val path = kotlincUrl.toPath()
-+-      check(path.exists()) { "kotlin-dist-for-ide was not found in the local Maven repository" }
-+-      path
-+-    } else {
-+-      downloadFileToCacheLocation(communityRoot, kotlincUrl)
-+-    }
- -    val kotlinc = extractFileToCacheLocation(communityRoot, kotlincDist)
- +    val kotlinc = Path.of("KOTLIN_PATH_HERE")
-      verbose("Kotlin compiler is at $kotlinc")
-diff --git a/pkgs/applications/editors/jetbrains/patches/no-download.patch b/pkgs/applications/editors/jetbrains/patches/no-download.patch
-index 050cd2e57c26..8981d32e4dba 100644
---- a/pkgs/applications/editors/jetbrains/patches/no-download.patch
-+++ b/pkgs/applications/editors/jetbrains/patches/no-download.patch
-@@ -46,60 +46,58 @@
-      return URI.create("${base}/${groupStr}/${artifactId}/${version}/${artifactId}-${version}${classifierStr}.${packaging}")
- --- a/platform/build-scripts/downloader/src/org/jetbrains/intellij/build/dependencies/JdkDownloader.kt
- +++ b/platform/build-scripts/downloader/src/org/jetbrains/intellij/build/dependencies/JdkDownloader.kt
--@@ -59,11 +59,7 @@
-+@@ -71,9 +71,7 @@
-      infoLog: (String) -> Unit,
-    ): Path {
-      val effectiveVariation = if (isMusl) null else variation
- -    val jdkUrl = getUrl(communityRoot = communityRoot, os = os, arch = arch, isMusl = isMusl, jdkBuildNumber = jdkBuildNumber, variation = effectiveVariation)
---    val jdkArchive = downloadFileToCacheLocation(url = jdkUrl.toString(), communityRoot = communityRoot)
---    val jdkExtracted = BuildDependenciesDownloader.extractFileToCacheLocation(communityRoot = communityRoot,
---                                                                              archiveFile = jdkArchive,
---                                                                              BuildDependenciesExtractOptions.STRIP_ROOT)
-+-    val jdkArchive = downloadFileToCacheLocation(url = jdkUrl, communityRoot = communityRoot)
-+-    val jdkExtracted = extractFileToCacheLocation(communityRoot = communityRoot, archiveFile = jdkArchive, stripRoot = true)
- +    val jdkExtracted = Path.of("JDK_PATH_HERE")
-      val jdkHome = if (os == OS.MACOSX) jdkExtracted.resolve("Contents").resolve("Home") else jdkExtracted
-      infoLog("JPS-bootstrap JDK (jdkHome=$jdkHome, executable=${getJavaExecutable(jdkHome)})")
-      return jdkHome
- --- a/platform/build-scripts/src/org/jetbrains/intellij/build/LinuxDistributionCustomizer.kt
- +++ b/platform/build-scripts/src/org/jetbrains/intellij/build/LinuxDistributionCustomizer.kt
--@@ -46,7 +46,7 @@
-+@@ -62,7 +62,7 @@
-    /**
--    * If `true`, a separate *[org.jetbrains.intellij.build.impl.LinuxDistributionBuilder.NO_RUNTIME_SUFFIX].tar.gz artifact without a runtime will be produced.
-+    * If `true`, a separate `*[org.jetbrains.intellij.build.impl.LinuxDistributionBuilder.NO_RUNTIME_SUFFIX].tar.gz` artifact without a runtime will be produced.
-     */
---  var buildArtifactWithoutRuntime = false
--+  var buildArtifactWithoutRuntime = true
-+-  var buildArtifactWithoutRuntime: Boolean = false
-++  var buildArtifactWithoutRuntime: Boolean = true
-  
-    /**
-     * Set both properties if a .snap package should be produced.
- --- a/platform/build-scripts/src/org/jetbrains/intellij/build/impl/LinuxDistributionBuilder.kt
- +++ b/platform/build-scripts/src/org/jetbrains/intellij/build/impl/LinuxDistributionBuilder.kt
--@@ -50,7 +50,7 @@
-+@@ -76,7 +76,7 @@
-          val distBinDir = targetPath.resolve("bin")
-          val sourceBinDir = context.paths.communityHomeDir.resolve("bin/linux")
--         addNativeLauncher(distBinDir, targetPath, arch)
-+         addNativeLauncher(distBinDir = distBinDir, targetPath = targetPath, arch = arch, context = context)
- -        copyFileToDir(NativeBinaryDownloader.getRestarter(context, OsFamily.LINUX, arch), distBinDir)
- +        copyFileToDir(sourceBinDir.resolve("${arch.dirName}/restarter"), distBinDir)
-          copyFileToDir(sourceBinDir.resolve("${arch.dirName}/fsnotifier"), distBinDir)
--         generateBuildTxt(context, targetPath)
--         copyDistFiles(context, targetPath, OsFamily.LINUX, arch)
--@@ -85,6 +85,8 @@
-+         generateBuildTxt(context = context, targetDirectory = targetPath)
-+         copyDistFiles(context = context, newDir = targetPath, os = OsFamily.LINUX, arch = arch, libcImpl = targetLibcImpl)
-+@@ -132,6 +132,8 @@
-+           }
-          }
-        }
-- 
-++      
- +      return@executeStep
--+
--       val runtimeDir = context.bundledRuntime.extract(os = OsFamily.LINUX, arch = arch)
-+ 
-+       val runtimeDir = context.bundledRuntime.extract(OsFamily.LINUX, arch, targetLibcImpl)
-        updateExecutablePermissions(runtimeDir, executableFileMatchers)
--       val tarGzPath = buildTarGz(arch = arch, runtimeDir = runtimeDir, unixDistPath = osAndArchSpecificDistPath, suffix = suffix(arch))
--@@ -383,7 +385,8 @@
--   }
-+@@ -422,7 +424,8 @@
-+ }
-  
--   private suspend fun addNativeLauncher(distBinDir: Path, targetPath: Path, arch: JvmArchitecture) {
---    val (execPath, licensePath) = NativeBinaryDownloader.getLauncher(context, OsFamily.LINUX, arch)
--+    val execPath = Path.of("XPLAT_LAUNCHER_PREBUILT_PATH_HERE/Linux-${arch.archName}/xplat-launcher")
--+    val licensePath = Path.of("XPLAT_LAUNCHER_PREBUILT_PATH_HERE/license/xplat-launcher-third-party-licenses.html")
--     copyFile(execPath, distBinDir.resolve(context.productProperties.baseFileName))
--     copyFile(licensePath, targetPath.resolve("license/launcher-third-party-libraries.html"))
--   }
-+ private suspend fun addNativeLauncher(distBinDir: Path, targetPath: Path, arch: JvmArchitecture, context: BuildContext) {
-+-  val (execPath, licensePath) = NativeBinaryDownloader.getLauncher(context, OsFamily.LINUX, arch)
-++  val execPath = Path.of("XPLAT_LAUNCHER_PREBUILT_PATH_HERE/Linux-${arch.archName}/xplat-launcher")
-++  val licensePath = Path.of("XPLAT_LAUNCHER_PREBUILT_PATH_HERE/license/xplat-launcher-third-party-licenses.html")
-+   copyFile(execPath, distBinDir.resolve(context.productProperties.baseFileName))
-+   copyFile(licensePath, targetPath.resolve("license/launcher-third-party-libraries.html"))
-+ }
- --- a/platform/build-scripts/src/org/jetbrains/intellij/build/impl/brokenPlugins.kt
- +++ b/platform/build-scripts/src/org/jetbrains/intellij/build/impl/brokenPlugins.kt
- @@ -9,6 +9,8 @@
-@@ -122,20 +120,32 @@
-    }
- --- a/platform/build-scripts/src/org/jetbrains/intellij/build/kotlin/KotlinCompilerDependencyDownloader.kt
- +++ b/platform/build-scripts/src/org/jetbrains/intellij/build/kotlin/KotlinCompilerDependencyDownloader.kt
--@@ -23,31 +23,11 @@
-+@@ -44,45 +44,11 @@
-+ 
-  
-- object KotlinCompilerDependencyDownloader {
-    fun downloadAndExtractKotlinCompiler(communityRoot: BuildDependenciesCommunityRoot): Path {
- -    val kotlinJpsPluginVersion = getKotlinJpsPluginVersion(communityRoot)
---    val kotlinDistUrl = getUriForMavenArtifact(MAVEN_REPOSITORY_URL, ARTIFACT_GROUP_ID, "kotlin-dist-for-ide", kotlinJpsPluginVersion, "jar")
---    val kotlinDistJar = downloadFileToCacheLocation(communityRoot, kotlinDistUrl)
-+-    val kotlinDistUrl = getUriForMavenArtifact(getMavenRepositoryUrl(), ARTIFACT_GROUP_ID, "kotlin-dist-for-ide", kotlinJpsPluginVersion, "jar")
-+-    val kotlinDistJar = if (shouldUseMavenLocal()) {
-+-      val path = kotlinDistUrl.toPath()
-+-      check(path.exists()) { "kotlin-dist-for-ide was not found in the local Maven repository" }
-+-      path
-+-    } else {
-+-      downloadFileToCacheLocation(communityRoot, kotlinDistUrl)
-+-    }
- -    return extractFileToCacheLocation(communityRoot, kotlinDistJar)
- +    return Path.of("KOTLIN_PATH_HERE")
-    }
-  
-    suspend fun downloadKotlinJpsPlugin(communityRoot: BuildDependenciesCommunityRoot): Path = withContext(Dispatchers.IO) {
- -    val kotlinJpsPluginVersion = getKotlinJpsPluginVersion(communityRoot)
---    val kotlinJpsPluginUrl = getUriForMavenArtifact(MAVEN_REPOSITORY_URL, ARTIFACT_GROUP_ID, "kotlin-jps-plugin-classpath", kotlinJpsPluginVersion, "jar")
-+-    val kotlinJpsPluginUrl = getUriForMavenArtifact(getMavenRepositoryUrl(), ARTIFACT_GROUP_ID, "kotlin-jps-plugin-classpath", kotlinJpsPluginVersion, "jar")
-+-
-+-    if (shouldUseMavenLocal()) {
-+-      val kotlinJpsPluginJar = kotlinJpsPluginUrl.toPath()
-+-      check(kotlinJpsPluginJar.exists()) { "kotlin-jps-plugin-classpath was not found in the local Maven repository" }
-+-      return@withContext kotlinJpsPluginJar
-+-    }
- -
- -    val cacheLocation = getTargetFile(communityRoot, kotlinJpsPluginUrl.toString())
- -    if (cacheLocation.exists()) {
-@@ -148,7 +158,9 @@
- -    println(" * Downloading $kotlinJpsPluginUrl")
- -    val tmpLocation = Files.createTempFile(cacheLocation.parent, cacheLocation.name, ".tmp")
- -    retryWithExponentialBackOff {
---      FileUtils.copyURLToFile(kotlinJpsPluginUrl.toURL(), tmpLocation.toFile())
-+-      kotlinJpsPluginUrl.toURL().openStream().use {
-+-        Files.copy(it, tmpLocation, StandardCopyOption.REPLACE_EXISTING)
-+-      }
- -    }
- -    Files.move(tmpLocation, cacheLocation, StandardCopyOption.ATOMIC_MOVE)
- -    return@withContext cacheLocation
-diff --git a/pkgs/applications/editors/jetbrains/readme.md b/pkgs/applications/editors/jetbrains/readme.md
-index 3d322bdec91f..f234441ec402 100644
---- a/pkgs/applications/editors/jetbrains/readme.md
-+++ b/pkgs/applications/editors/jetbrains/readme.md
-@@ -29,9 +29,8 @@ The jdk is in `pkgs/development/compilers/jetbrains-jdk`.
-      - `nix build .#jetbrains.idea-oss.src.src && ./source/build_maven.py source/idea_maven_artefacts.json result/` for IDEA
-      - `nix build .#jetbrains.pycharm-oss.src.src && ./source/build_maven.py source/pycharm_maven_artefacts.json result/` for PyCharm
-    - Update `brokenPlugins` timestamp and hash (from https://web.archive.org/web/*/https://plugins.jetbrains.com/files/brokenPlugins.json)
-+   - Fill out `restarterHash` and `jpsHash` in `./source/sources.json` and make sure the Kotlin version used is correct.
-    - Do a test build
--     - Notice that sometimes a newer Kotlin version is required to build from source, if build fails, first check the recommended Kotlin version in `.idea/kotlinc.xml` in the IDEA source root
--     - Feel free to update the Kotlin version to a compatible one
-    - If it succeeds, make a commit
-    - Run ./plugins/update_plugins.py, this will update plugins and automatically commit them
-    - make a PR/merge
 diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
-index 525ee53dc51c..77097bab15fe 100644
+index 77097bab15fe..875ba7e6850e 100644
 --- a/pkgs/applications/editors/jetbrains/source/build.nix
 +++ b/pkgs/applications/editors/jetbrains/source/build.nix
-@@ -37,14 +37,14 @@
+@@ -9,6 +9,7 @@
+   stdenv,
+   stdenvNoCC,
+   rustPlatform,
++  callPackage,
  
- let
-   kotlin' = kotlin.overrideAttrs (oldAttrs: {
--    version = "2.1.10";
-+    version = "2.2.20";
-     src = fetchurl {
-       url = oldAttrs.src.url;
--      sha256 = "sha256-xuniY2iJgo4ZyIEdWriQhiU4yJ3CoxAZVt/uPCqLprE=";
-+      hash = "sha256-gfAmTJBztcu9s/+EGM8sXawHaHn8FW+hpkYvWlrMRCA=";
-     };
-   });
- 
--  jbr = jetbrains.jdk-no-jcef-17;
-+  jbr = jetbrains.jdk-no-jcef;
- 
-   ideaSrc = fetchFromGitHub {
-     owner = "jetbrains";
-@@ -238,8 +238,8 @@ let
+   ant,
+   cmake,
+@@ -134,25 +135,7 @@ let
+     ];
    };
  
-   brokenPlugins = fetchurl {
--    url = "https://web.archive.org/web/20250509141038/https://downloads.marketplace.jetbrains.com/files/brokenPlugins.json";
--    hash = "sha256-FzYANZSTasCdVEu9jLF1+2PEH8SadUddaIaec5vhKH8=";
-+    url = "https://web.archive.org/web/20251129133142/https://downloads.marketplace.jetbrains.com/files/brokenPlugins.json";
-+    hash = "sha256-PUnSxLFkavhwrWNGyZmpy9IrKZ7F1TBeXqiB5VcM5tE=";
-   };
+-  jpsRepo =
+-    runCommand "jps-bootstrap-repository"
+-      {
+-        outputHashAlgo = "sha256";
+-        outputHashMode = "recursive";
+-        outputHash = jpsHash;
+-        nativeBuildInputs = [
+-          ant
+-          jbr
+-        ];
+-      }
+-      ''
+-        ant -Duser.home=$out -Dbuild.dir=/build/tmp -f ${src}/platform/jps-bootstrap/jps-bootstrap-classpath.xml
+-        find $out -type f \( \
+-          -name \*.lastUpdated \
+-          -o -name resolver-status.properties \
+-          -o -name _remote.repositories \) \
+-          -delete
+-      '';
++  jpsRepo = callPackage ./jps_repo.nix { inherit jpsHash src jbr; };
  
- in
+   jps-bootstrap = stdenvNoCC.mkDerivation {
+     pname = "jps-bootstrap";
+diff --git a/pkgs/applications/editors/jetbrains/source/jps_repo.nix b/pkgs/applications/editors/jetbrains/source/jps_repo.nix
+new file mode 100644
+index 000000000000..21e95592fb66
+--- /dev/null
++++ b/pkgs/applications/editors/jetbrains/source/jps_repo.nix
+@@ -0,0 +1,26 @@
++{
++  runCommand,
++  ant,
++  jbr,
++
++  jpsHash,
++  src,
++}:
++runCommand "jps-bootstrap-repository"
++  {
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = jpsHash;
++    nativeBuildInputs = [
++      ant
++      jbr
++    ];
++  }
++  ''
++    ant -Duser.home=$out -Dbuild.dir=/build/tmp -f ${src}/platform/jps-bootstrap/jps-bootstrap-classpath.xml
++    find $out -type f \( \
++      -name \*.lastUpdated \
++      -o -name resolver-status.properties \
++      -o -name _remote.repositories \) \
++      -delete
++  ''
+diff --git a/pkgs/applications/editors/jetbrains/source/update.py b/pkgs/applications/editors/jetbrains/source/update.py
+index a89600a0fa1b..8a5678ac82c3 100755
+--- a/pkgs/applications/editors/jetbrains/source/update.py
++++ b/pkgs/applications/editors/jetbrains/source/update.py
+@@ -1,8 +1,9 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i python3 -p python3 python3.pkgs.xmltodict
++#! nix-shell -i python3 -p python3 python3.pkgs.xmltodict nurl
+ import os
+ import subprocess
+ import pprint
++import pathlib
+ from argparse import ArgumentParser
+ from xmltodict import parse
+ from json import dump, loads
+@@ -80,6 +81,32 @@ def prefetch_android(variant: str, buildNumber: str) -> str:
+     return convert_hash_to_sri(prefetch.stdout.strip())
+ 
+ 
++def generate_restarter_hash(nixpkgs_path: str, root_path: str) -> str:
++    print("* Generating restarter Cargo hash...")
++    root_name = pathlib.Path(root_path).name
++    output = subprocess.run(["nurl", "--expr", f'''
++        (import {nixpkgs_path} {{}}).rustPlatform.buildRustPackage {{
++            name = "restarter";
++            src = {root_path};
++            sourceRoot = "{root_name}/native/restarter";
++            cargoHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++        }}
++    '''], capture_output=True, check=True, text=True)
++    return output.stdout.strip()
++
++
++def generate_jps_hash(nixpkgs_path: str, root_path: str) -> str:
++    print("* Generating jps repo hash...")
++    jps_repo_nix = pathlib.Path(__file__).parent.joinpath("jps_repo.nix").resolve()
++    output = subprocess.run(["nurl", "--expr", f'''
++        (import {nixpkgs_path} {{}}).callPackage {jps_repo_nix} {{
++            jbr = (import {nixpkgs_path} {{}}).jetbrains.jdk-no-jcef;
++            src = {root_path};
++            jpsHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++        }}
++    '''], capture_output=True, check=True, text=True)
++    return output.stdout.strip()
++
+ def get_args() -> (str, str):
+     parser = ArgumentParser(
+         description="Updates the IDEA / PyCharm source build infomations"
+@@ -96,6 +123,10 @@ def main():
+     idea_data = versions['x86_64-linux']['idea']
+     pycharm_data = versions['x86_64-linux']['pycharm']
+ 
++    #                                     source<jetbr.<editr.<applc.<pkgs  <nixpkgs
++    nixpkgs_path = pathlib.Path(__file__).parent.parent.parent.parent.parent.parent.resolve()
++    assert nixpkgs_path.joinpath("pkgs").is_dir(), f"nixpkgs_path ({nixpkgs_path}) doesn't seem to point to the root of the repo, please check if things were moved."
++
+     result = { 'idea-oss': {}, 'pycharm-oss': {} }
+     result['idea-oss']['version'] = idea_data['version']
+     result['idea-oss']['buildNumber'] = idea_data['build_number']
+@@ -106,8 +137,8 @@ def main():
+     print('Fetching IDEA info...')
+     result['idea-oss']['ideaHash'], ideaOutPath = prefetch_intellij_community('idea', result['idea-oss']['buildNumber'])
+     result['idea-oss']['androidHash'] = prefetch_android('idea', result['idea-oss']['buildNumber'])
+-    result['idea-oss']['jpsHash'] = ''
+-    result['idea-oss']['restarterHash'] = ''
++    result['idea-oss']['jpsHash'] = generate_jps_hash(nixpkgs_path, ideaOutPath)
++    result['idea-oss']['restarterHash'] = generate_restarter_hash(nixpkgs_path, ideaOutPath)
+     result['idea-oss']['mvnDeps'] = 'idea_maven_artefacts.json'
+     result['idea-oss']['repositories'] = jar_repositories(ideaOutPath)
+     result['idea-oss']['kotlin-jps-plugin'] = {}
+@@ -117,8 +148,8 @@ def main():
+     print('Fetching PyCharm info...')
+     result['pycharm-oss']['ideaHash'], pycharmOutPath = prefetch_intellij_community('pycharm', result['pycharm-oss']['buildNumber'])
+     result['pycharm-oss']['androidHash'] = prefetch_android('pycharm', result['pycharm-oss']['buildNumber'])
+-    result['pycharm-oss']['jpsHash'] = ''
+-    result['pycharm-oss']['restarterHash'] = ''
++    result['pycharm-oss']['jpsHash'] = generate_jps_hash(nixpkgs_path, pycharmOutPath)
++    result['pycharm-oss']['restarterHash'] = generate_restarter_hash(nixpkgs_path, pycharmOutPath)
+     result['pycharm-oss']['mvnDeps'] = 'pycharm_maven_artefacts.json'
+     result['pycharm-oss']['repositories'] = jar_repositories(pycharmOutPath)
+     result['pycharm-oss']['kotlin-jps-plugin'] = {}
