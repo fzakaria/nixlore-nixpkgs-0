@@ -1,58 +1,111 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.X11XCB: fix runtime errors
-Date: Sun, 21 Dec 2025 01:41:38 +0000
-Message-ID: <472854.patch.bd06ff7cf1cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.X11XCB: fix runtime errors
+Date: Sun, 21 Dec 2025 01:51:12 +0000
+Message-ID: <472854.c3678348096@nixpkgs.nixlore.dev>
 In-Reply-To: <472854@nixpkgs.nixlore.dev>
 References: <472854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472854/commits/bd06ff7cf1cc73e047e5a3a64af062cd6e9174e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472854#issuecomment-3678348096
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch reverting upstream commit that added XComposite support:
-https://github.com/zhmylove/X11-XCB/commit/b78e33f7cdf8141b085a4f8773adda6c4a4870c3
+## `nixpkgs-review` result
 
-Fixes build failure of `i3` that uses X11XCB in tests:
-```
-Running phase: checkPhase
-Can't load
-'/nix/store/...-perl5.42.0-X11-XCB-0.24/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi/auto/X11/XCB/XCB.so'
-for module X11::XCB:
-/nix/store/...-perl5.42.0-X11-XCB-0.24/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi/auto/X11/XCB/XCB.so:
-undefined symbol: xcb_composite_unredirect_window at /nix/store/...-perl-5.42.0/lib/perl5/5.42.0/XSLoader.pm line 94.
-at /nix/store/...-perl5.42.0-X11-XCB-0.24/lib/perl5/site_perl/5.42.0/x86_64-linux-thread-multi/X11/XCB.pm line 16.
-Compilation failed in require at /build/source/testcases/lib/i3test/Util.pm line 8.
-BEGIN failed--compilation aborted at /build/source/testcases/lib/i3test/Util.pm line 8.
-Compilation failed in require at ./complete-run.pl line 22.
-BEGIN failed--compilation aborted at ./complete-run.pl line 22.
-***** Error: complete-run.pl returned 2
-===== Test log =====
-cat: latest/complete-run.log: No such file or directory
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472854`
+Commit: `bd06ff7cf1cc73e047e5a3a64af062cd6e9174e6`
+
 ---
- pkgs/top-level/perl-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6107601bb2ac..7f9b9dd29b46 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -38248,6 +38248,15 @@ with self;
-       url = "mirror://cpan/authors/id/Z/ZH/ZHMYLOVE/X11-XCB-0.24.tar.gz";
-       hash = "sha256-eIUZZzpDxHUecwYaiCG2WPyV8G1cGcnx3rtgX7ILoEU=";
-     };
-+    patches = [
-+      # Fix "undefined symbol: xcb_composite_unredirect_window"
-+      (fetchpatch {
-+        url = "https://github.com/zhmylove/X11-XCB/commit/b78e33f7cdf8141b085a4f8773adda6c4a4870c3.patch";
-+        hash = "sha256-r1X/tGCALZOS35fNx/9udznNvLxC73o7M2U1MVqXcf0=";
-+        revert = true;
-+        excludes = [ "lib/X11/XCB.pm" ];
-+      })
-+    ];
-     env.AUTOMATED_TESTING = false;
-     nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = [
+  :x: 5 packages failed to build:
+
+- flashfocus
+- flashfocus.dist
+- nwg-panel
+- nwg-panel.dist
+- polybarFull
+
+  :white_check_mark: 43 packages built:
+
+- autotiling
+- autotiling.dist
+- i3
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-layout-manager
+- i3-resurrect
+- i3-resurrect.dist
+- i3-rounded
+- i3-rounded.debug
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3.debug
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- kitti3
+- kitti3.dist
+- nwg-displays
+- nwg-displays.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- perlPackages.X11XCB (perl5Packages.X11XCB)
+- perlPackages.X11XCB.devdoc (perl5Packages.X11XCB.devdoc)
+- powerline (python313Packages.powerline)
+- powerline.dist (python313Packages.powerline.dist)
+- python313Packages.i3ipc
+- python313Packages.i3ipc.dist
+- python313Packages.py3status
+- python313Packages.py3status.dist
+- python314Packages.i3ipc
+- python314Packages.i3ipc.dist
+- python314Packages.powerline
+- python314Packages.powerline.dist
+- python314Packages.py3status
+- python314Packages.py3status.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency
+- xkb-switch-i3
+
+---
+
+Error logs: `x86_64-linux`
+
+polybarFull
+<pre>   28 |   vector&lt;uint8_t&gt; encode(const type_t type, const string&amp; payload) {
+      |                 ^
+/build/source/src/ipc/encoder.cpp:28:17: error: template argument 2 is invalid
+/build/source/src/ipc/encoder.cpp:28:32: error: &#x27;type_t&#x27; does not name a type; did you mean &#x27;time_t&#x27;?
+   28 |   vector&lt;uint8_t&gt; encode(const type_t type, const string&amp; payload) {
+      |                                ^~~~~~
+      |                                time_t
+make[2]: *** [bin/CMakeFiles/poly.dir/build.make:401: bin/CMakeFiles/poly.dir/ipc/encoder.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+In file included from /build/source/src/ipc/util.cpp:9:
+/build/source/include/utils/string.hpp:48:3: error: &#x27;uint32_t&#x27; does not name a type
+   48 |   uint32_t codepoint{0};
+      |   ^~~~~~~~
+/build/source/include/utils/string.hpp:4:1: note: &#x27;uint32_t&#x27; is defined in header &#x27;&lt;cstdint&gt;&#x27;; this is probably fixable by adding &#x27;#include &lt;cstdint&gt;&#x27;
+    3 | #include &lt;sstream&gt;
+  +++ |+#include &lt;cstdint&gt;
+    4 |
+make[2]: *** [bin/CMakeFiles/poly.dir/build.make:415: bin/CMakeFiles/poly.dir/ipc/util.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:663: bin/CMakeFiles/poly.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2</pre>
+
+---
+
+`flashfocus` failed on `netcat-openbsd` because of gcc15
+`nwg-panel` failed on `xcur2png` because of gcc15
+`polybarFull` failed because of gcc15
+
+All seem unrelated.
