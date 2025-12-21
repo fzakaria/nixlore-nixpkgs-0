@@ -1,27 +1,15 @@
-From: "donn" <donn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libparse-python: init at 0-unstable-2025-12-15
-Date: Sun, 21 Dec 2025 13:07:32 +0000
-Message-ID: <471693.rc2637812862@nixpkgs.nixlore.dev>
-In-Reply-To: <471693.rc2637382846@nixpkgs.nixlore.dev>
-References: <471693@nixpkgs.nixlore.dev> <471693.rc2637382846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 5.0.11 -> 5.1.0
+Date: Sun, 21 Dec 2025 14:05:59 +0000
+Message-ID: <471825.merged.1766325959@nixpkgs.nixlore.dev>
+In-Reply-To: <471825@nixpkgs.nixlore.dev>
+References: <471825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471693#discussion_r2637812862
-X-GitHub-Login: donn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471825
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libparse-python/package.nix b/pkgs/development/python-modules/libparse-python/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +buildPythonPackage {
-> +  pname = "libparse-python";
-> +  version = "0-unstable-2025-08-30";
-> +
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-
-Ah… fair enough.
+Merged into master as ecae0463c21733772fd88525494353258770e171.
