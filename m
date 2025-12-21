@@ -1,29 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modrinth-app-unwrapped: 0.10.5 -> 0.10.23
-Date: Sun, 21 Dec 2025 21:03:39 +0000
-Message-ID: <466573.c3679472601@nixpkgs.nixlore.dev>
-In-Reply-To: <466573@nixpkgs.nixlore.dev>
-References: <466573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyk: 3.44.0 -> 3.45.0
+Date: Sun, 21 Dec 2025 21:51:23 +0000
+Message-ID: <466858.rc2638136458@nixpkgs.nixlore.dev>
+In-Reply-To: <466858.rc2633388247@nixpkgs.nixlore.dev>
+References: <466858@nixpkgs.nixlore.dev> <466858.rc2633388247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466573#issuecomment-3679472601
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466858#discussion_r2638136458
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/an/anyk/package.nix b/pkgs/by-name/an/anyk/package.nix
+> @@ -26,39 +25,33 @@ let
+> [...]
+> -    '')
+> -  ];
+> +  # Binary patch ÁNYK so it works with the JARs we fetch above (removing .internal. from some package names).
+> +  anykSoapPatch = runCommandLocal "anyk-patch" { } ''
+> +    mkdir $out
+> +    cd $out
+> +    ${unzip}/bin/unzip ${src}/application/abevjava.jar \
+> +      hu/piller/enykp/niszws/ClientStubBuilder.class
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 466573`
-Commit: `9886c55c71da9f00295d25af884be66afef1cc14`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- modrinth-app
-- modrinth-app-unwrapped
-- nixpkgs-manual
+@SuperSandro2000 ok!
