@@ -1,22 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.x86_64-freebsd.pkgsStatic.ghc: fix build
-Date: Sun, 21 Dec 2025 13:01:50 +0000
-Message-ID: <472361.c3678776747@nixpkgs.nixlore.dev>
-In-Reply-To: <472361@nixpkgs.nixlore.dev>
-References: <472361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] c-ares: 1.34.5 -> 1.34.6
+Date: Sun, 21 Dec 2025 13:26:10 +0000
+Message-ID: <472260.merged.1766323570@nixpkgs.nixlore.dev>
+In-Reply-To: <472260@nixpkgs.nixlore.dev>
+References: <472260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472361#issuecomment-3678776747
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472260
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gives me a static hello binary now :tada:
-
-```
-% file /nix/store/3h0b3fsdbmkmwbpc88f751wdy5gvprfn-hello-static-x86_64-unknown-freebsd-1.0.0.2/bin/hello
-/nix/store/3h0b3fsdbmkmwbpc88f751wdy5gvprfn-hello-static-x86_64-unknown-freebsd-1.0.0.2/bin/hello: ELF 64-bit LSB executable, x86-64, version 1 (FreeBSD), statically linked, for FreeBSD 15.0 (1500068), FreeBSD-style, stripped
-```
-
-Edit: unfortunately the regular, non-static build fails :D. Not sure whether that was the case before already or not.
+Merged into staging-25.11 as c6a2ae619b94bae833bfc6c8f295890767d69a36.
