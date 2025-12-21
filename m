@@ -1,30 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mangowc: add module
-Date: Sun, 21 Dec 2025 21:05:45 +0000
-Message-ID: <473047.rc2638108101@nixpkgs.nixlore.dev>
-In-Reply-To: <473047.patch.0f6411596efe@nixpkgs.nixlore.dev>
-References: <473047@nixpkgs.nixlore.dev> <473047.patch.0f6411596efe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cwl-upgrader: 1.2.12 -> 1.2.14
+Date: Sun, 21 Dec 2025 21:07:41 +0000
+Message-ID: <472945.c3679478491@nixpkgs.nixlore.dev>
+In-Reply-To: <472945@nixpkgs.nixlore.dev>
+References: <472945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473047#discussion_r2638108101
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472945#issuecomment-3679478491
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/mangowc.nix b/nixos/modules/programs/wayland/mangowc.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    # Necessary Wayland plumbing
-> +    xdg.portal = {
-> +      enable = lib.mkDefault true;
+## `nixpkgs-review` result
 
-```suggestion
-      enable = true;
-```
-if it is necessary, it should not be off
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472945`
+Commit: `989761275924946b87fc94d4f7078083cff9eac4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- cwltool
+- cwltool.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python313Packages.cwl-upgrader
+- python313Packages.cwl-upgrader.dist
+- python313Packages.cwl-utils
+- python313Packages.cwl-utils.dist
