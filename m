@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 4.2.330 -> 4.2.367
-Date: Sun, 21 Dec 2025 16:36:40 +0000
-Message-ID: <473009.patch.d20dcbbdf8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <473009@nixpkgs.nixlore.dev>
-References: <473009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breakpointHook: enter the build as nixbld instead of root
+Date: Sun, 21 Dec 2025 16:38:23 +0000
+Message-ID: <472796.c3679079517@nixpkgs.nixlore.dev>
+In-Reply-To: <472796@nixpkgs.nixlore.dev>
+References: <472796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473009/commits/d20dcbbdf8c37dc011655373c251cc266d1270a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472796#issuecomment-3679079517
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested. Works as expected:
 
-diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-index 7171dc913724..5a4f2a4cc8c5 100644
---- a/pkgs/by-name/be/beeper/package.nix
-+++ b/pkgs/by-name/be/beeper/package.nix
-@@ -9,10 +9,10 @@
- }:
- let
-   pname = "beeper";
--  version = "4.2.330";
-+  version = "4.2.367";
-   src = fetchurl {
-     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
--    hash = "sha256-7Jf/dKShD7UBiv2CHj+cYaojqlpfshG1D09beX79g4o=";
-+    hash = "sha256-t2knYAy6G/Xd/dOAvqA+wiTa6K//maHiwjY7Apshjhk=";
-   };
-   appimageContents = appimageTools.extract {
-     inherit pname version src;
+```
+[root@eliza:~]# sudo /nix/store/phqmsvx2hk10731pa2q7r1f3x8dyy2pz-attach/bin/attach 3288198
+bash-5.3$ id
+uid=1000(nixbld) gid=100(nixbld) groups=100(nixbld)
+bash-5.3$
+```
