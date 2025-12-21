@@ -1,17 +1,28 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.2.1 -> 1.3.0
-Date: Sun, 21 Dec 2025 19:39:39 +0000
-Message-ID: <472659.rc2638057697@nixpkgs.nixlore.dev>
-In-Reply-To: <472659.rc2638036015@nixpkgs.nixlore.dev>
-References: <472659@nixpkgs.nixlore.dev> <472659.rc2638036015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs/mangowc: 0.10.7 -> 0.10.8
+Date: Sun, 21 Dec 2025 19:40:26 +0000
+Message-ID: <473045.rc2638058105@nixpkgs.nixlore.dev>
+In-Reply-To: <473045.patch.39bc29f05be9@nixpkgs.nixlore.dev>
+References: <473045@nixpkgs.nixlore.dev> <473045.patch.39bc29f05be9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472659#discussion_r2638057697
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473045#discussion_r2638058105
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+> diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
+> @@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      xwayland
+>    ];
+>  
+> +  NIX_CFLAGS_COMPILE = [
+> +    "-USYSCONFDIR"
+> +    "-DSYSCONFDIR=\"${placeholder "out"}/etc\""
+> +  ];
+> +
 
-I am unavailable until the new year, I'm happy for @witchof0x20 or a committer to make the change but I cannot do so (and I would rather this didn't block merge)
+let's
+1. separate this into its own commit, as it's unrelated to the update
+2. and move it to the module ~~commit~~ PR, as it'll make more sense there
