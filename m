@@ -1,17 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove remaining 'with [a-zA-Z]*lib;' from pkgs
-Date: Sun, 21 Dec 2025 20:03:55 +0000
-Message-ID: <473062.rc2638072169@nixpkgs.nixlore.dev>
-In-Reply-To: <473062.patch.c539fa85e319@nixpkgs.nixlore.dev>
-References: <473062@nixpkgs.nixlore.dev> <473062.patch.c539fa85e319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mkchromecast-unstable: 2022-10-31 -> 2025-12-21
+Date: Sun, 21 Dec 2025 20:05:37 +0000
+Message-ID: <473070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473062#discussion_r2638072169
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473070
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/river-ultitile/build.zig.zon.nix b/pkgs/by-name/ri/river-ultitile/build.zig.zon.nix
+## Summary
+- Updates mkchromecast to the latest upstream commit (2025-06-01)
+- Migrates runtime dependency from `youtube-dl` to `yt-dlp`
+- Adds patch from upstream PR https://github.com/muammar/mkchromecast/pull/480 to update README documentation
 
-auto-generated, but should persist.
+## Details
+The upstream codebase was updated to use `yt-dlp` instead of `youtube-dl` in July 2024, but the README still referenced the old tool. This update:
+1. Updates to the latest commit (6e583366ae23b56a33c1ad4ca164e04d64174538)
+2. Replaces `youtube-dl` with `yt-dlp` in the package dependencies
+3. Applies a patch to sync README documentation with the codebase changes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473070
+base-commit: 4420c74f96435aed92863b1d3ab693f6eaf51844
