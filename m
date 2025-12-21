@@ -1,16 +1,17 @@
-From: "baongoc124" <baongoc124@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maccy: 2.5.1 -> 2.6.1
-Date: Sun, 21 Dec 2025 09:36:20 +0000
-Message-ID: <472266.c3678638243@nixpkgs.nixlore.dev>
-In-Reply-To: <472266@nixpkgs.nixlore.dev>
-References: <472266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iftop: fix build with gcc 15
+Date: Sun, 21 Dec 2025 09:46:45 +0000
+Message-ID: <472070.r3601624530@nixpkgs.nixlore.dev>
+In-Reply-To: <472070@nixpkgs.nixlore.dev>
+References: <472070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472266#issuecomment-3678638243
-X-GitHub-Login: baongoc124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472070#pullrequestreview-3601624530
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Built locally fine.
-@shunueda Thank you for the PR.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
