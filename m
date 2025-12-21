@@ -1,37 +1,33 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-backup-extractor: 0-unstable-2025-01-15 -> 0-unstable-2025-10-27
-Date: Sun, 21 Dec 2025 04:15:35 +0000
-Message-ID: <472875.patch.fe4e3de9d2b6@nixpkgs.nixlore.dev>
-In-Reply-To: <472875@nixpkgs.nixlore.dev>
-References: <472875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vship: init at 4.0.2
+Date: Sun, 21 Dec 2025 04:15:52 +0000
+Message-ID: <472730.rc2637533766@nixpkgs.nixlore.dev>
+In-Reply-To: <472730.patch.ff52b63e29b1@nixpkgs.nixlore.dev>
+References: <472730@nixpkgs.nixlore.dev> <472730.patch.ff52b63e29b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472875/commits/fe4e3de9d2b6afcf2bc4828322e79455bc76b1a4
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472730#discussion_r2637533766
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/android-backup-extractor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/vship/vship.nix b/pkgs/development/libraries/vship/vship.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ]
+> +  ++ lib.optional (!nvidia) rocmPackages.clr
+> +  ++ lib.optional nvidia cudaPackages.cuda_nvcc
+> +  ++ lib.optional nvidia cudaPackages.cuda_cudart
+> +  ++ lib.optional nvidia autoAddDriverRunpath;
 
-diff --git a/pkgs/by-name/an/android-backup-extractor/package.nix b/pkgs/by-name/an/android-backup-extractor/package.nix
-index 4a3f1873c12c..c656777b25b2 100644
---- a/pkgs/by-name/an/android-backup-extractor/package.nix
-+++ b/pkgs/by-name/an/android-backup-extractor/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation {
-   pname = "android-backup-extractor";
--  version = "0-unstable-2025-01-15";
-+  version = "0-unstable-2025-10-27";
- 
-   src = fetchurl {
--    url = "https://github.com/nelenkov/android-backup-extractor/releases/download/latest/abe-62310d4.jar";
--    hash = "sha256-KY85I8OJCH7z6U6y9UbelFb3rvBVCid+AjJcucNGLdA=";
-+    url = "https://github.com/nelenkov/android-backup-extractor/releases/download/latest/abe-540a57d.jar";
-+    hash = "sha256-7RAJLOZJ8/TXN7boS0w1t4r/wHu/RwN3/N6HGmTMfhM=";
-   };
- 
-   dontUnpack = true;
+```suggestion
+  ++ lib.optionals nvidia [
+    cudaPackages.cuda_nvcc
+    cudaPackages.cuda_cudart
+    autoAddDriverRunpath
+  ];
+```
