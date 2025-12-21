@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
-Date: Sun, 21 Dec 2025 18:33:22 +0000
-Message-ID: <473038.merged.1766342002@nixpkgs.nixlore.dev>
-In-Reply-To: <473038@nixpkgs.nixlore.dev>
-References: <473038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.17.12 -> 6.17.13
+Date: Sun, 21 Dec 2025 18:35:41 +0000
+Message-ID: <472961.merged.1766342141@nixpkgs.nixlore.dev>
+In-Reply-To: <472961@nixpkgs.nixlore.dev>
+References: <472961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472961
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as d92256549272af008b834ebcea159b5d11e7fdea.
+Merged into master as f3cb2bba8eed8e63686b2f8f38f44c6b8cb42ebb.
