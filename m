@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gat: 0.25.8 -> 0.26.0
-Date: Sun, 21 Dec 2025 17:32:48 +0000
-Message-ID: <472898.c3679137785@nixpkgs.nixlore.dev>
-In-Reply-To: <472898@nixpkgs.nixlore.dev>
-References: <472898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: fix model linking
+Date: Sun, 21 Dec 2025 17:32:55 +0000
+Message-ID: <472784.rc2637980868@nixpkgs.nixlore.dev>
+In-Reply-To: <472784.rc2637809759@nixpkgs.nixlore.dev>
+References: <472784@nixpkgs.nixlore.dev> <472784.rc2637809759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472898#issuecomment-3679137785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472784#discussion_r2637980868
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheMaxMur wants to merge this PR.
+> diff --git a/pkgs/by-name/ph/photoprism/package.nix b/pkgs/by-name/ph/photoprism/package.nix
+> @@ -84,10 +84,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    mkdir -p ${assets_path}/models
+> +    ln -s ${frontend}/assets/models/* ${assets_path}/models
+> +
+>      # install tensorflow models
+> -    ln -s ${nasnet}/nasnet ${assets_path}
+> -    ln -s ${nsfw}/nsfw ${assets_path}
+> -    ln -s ${facenet}/facenet ${assets_path}
+> +    ln -s ${nasnet}/nasnet ${assets_path}/models
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: TheMaxMur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: TheMaxMur is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Done!
