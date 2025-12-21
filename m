@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maccy: 2.5.1 -> 2.6.1
-Date: Sun, 21 Dec 2025 10:13:37 +0000
-Message-ID: <472266.c3678662188@nixpkgs.nixlore.dev>
-In-Reply-To: <472266@nixpkgs.nixlore.dev>
-References: <472266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ringboard: 0.12.2-unstable-2025-09-23 -> 0.13.2-unstable-2025-12-19
+Date: Sun, 21 Dec 2025 10:14:47 +0000
+Message-ID: <472514.c3678662863@nixpkgs.nixlore.dev>
+In-Reply-To: <472514@nixpkgs.nixlore.dev>
+References: <472514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472266#issuecomment-3678662188
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472514#issuecomment-3678662863
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baongoc124 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: baongoc124 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: baongoc124 is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+@magnetophon were you able to test this update on your system?
