@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] pizauth: fix updateScript; 1.0.8 -> 1.0.9
-Date: Sun, 21 Dec 2025 16:07:20 +0000
-Message-ID: <472991.c3679005955@nixpkgs.nixlore.dev>
-In-Reply-To: <472991@nixpkgs.nixlore.dev>
-References: <472991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrdao: 1.2.5 -> 1.2.6
+Date: Sun, 21 Dec 2025 16:08:48 +0000
+Message-ID: <472764.rc2637931268@nixpkgs.nixlore.dev>
+In-Reply-To: <472764.rc2637901735@nixpkgs.nixlore.dev>
+References: <472764@nixpkgs.nixlore.dev> <472764.rc2637901735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472991#issuecomment-3679005955
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472764#discussion_r2637931268
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/pkgs/by-name/cd/cdrdao/package.nix b/pkgs/by-name/cd/cdrdao/package.nix
+> @@ -12,11 +13,13 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/cdrdao/cdrdao-${finalAttrs.version}.tar.bz2";
+> -    hash = "sha256-0ZtnyFPF26JAavqrbNeI53817r5jTKxGeVKEd8e+AbY=";
+> +  src = fetchFromGitHub {
+> +    owner = "cdrdao";
+> +    repo = "cdrdao";
+> +    rev = "rel_1_2_6";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+TIL, cool!
