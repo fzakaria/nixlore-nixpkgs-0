@@ -1,15 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] victoriametrics: fix vendor/modules.txt patching
-Date: Sun, 21 Dec 2025 09:56:06 +0000
-Message-ID: <471214.merged.1766310966@nixpkgs.nixlore.dev>
-In-Reply-To: <471214@nixpkgs.nixlore.dev>
-References: <471214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {gsoap,voms}: enable on darwin
+Date: Sun, 21 Dec 2025 10:13:48 +0000
+Message-ID: <471093.c3678662294@nixpkgs.nixlore.dev>
+In-Reply-To: <471093@nixpkgs.nixlore.dev>
+References: <471093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471214
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471093#issuecomment-3678662294
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 00cd1ea52f22a311781ef57e5e8b269f11b7bb89.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 471093 -p root`
+Commit: [`f3a668ee61a803323d40c6b64a5d16eae1189152`](https://github.com/NixOS/nixpkgs/commit/f3a668ee61a803323d40c6b64a5d16eae1189152) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f3a668ee61a803323d40c6b64a5d16eae1189152..pull/471093/head))
+Merge: [`586a2f04be1af39b73a397485f2c23ae94144069`](https://github.com/NixOS/nixpkgs/commit/586a2f04be1af39b73a397485f2c23ae94144069)
+
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/20407163914
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- root
+- root.debug (root.debug.debug)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- root
+- root.debug (root.debug.debug)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- root
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- root
