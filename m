@@ -1,33 +1,17 @@
-From: "Kuurama" <74458092+Kuurama@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains: bump dotnet version to 10
-Date: Sun, 21 Dec 2025 23:36:48 +0000
-Message-ID: <473119.patch.ad4649cfed21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: bump dotnet version to 10
+Date: Sun, 21 Dec 2025 23:36:59 +0000
+Message-ID: <473119.r3602079131@nixpkgs.nixlore.dev>
 In-Reply-To: <473119@nixpkgs.nixlore.dev>
 References: <473119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473119/commits/ad4649cfed21dc4539656ce76cc32f46c2f4e31a
-X-GitHub-Login: Kuurama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473119#pullrequestreview-3602079131
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issues when the IDE expect .net 10 assemblies in it's toolsets:
-```System.IO.FileNotFoundException: Could not load file or assembly 'System.Collections.Immutable, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. The system cannot find the file specified.```
----
- pkgs/applications/editors/jetbrains/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index a1230f66d418..2994e787f57c 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -46,7 +46,7 @@ let
- 
-   products = versions.${system} or (throw "Unsupported system: ${system}");
- 
--  dotnet-sdk = dotnetCorePackages.sdk_9_0-source;
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0-source;
- 
-   package = if stdenv.hostPlatform.isDarwin then ./bin/darwin.nix else ./bin/linux.nix;
-   mkJetBrainsProductCore = callPackage package { inherit vmopts; };
+Please target `master` instead.
