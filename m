@@ -1,27 +1,28 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qui: init service
-Date: Sun, 21 Dec 2025 16:05:00 +0000
-Message-ID: <472934.c3678989513@nixpkgs.nixlore.dev>
-In-Reply-To: <472934@nixpkgs.nixlore.dev>
-References: <472934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] pizauth: fix updateScript; 1.0.8 -> 1.0.9
+Date: Sun, 21 Dec 2025 16:07:20 +0000
+Message-ID: <472991.c3679005955@nixpkgs.nixlore.dev>
+In-Reply-To: <472991@nixpkgs.nixlore.dev>
+References: <472991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#issuecomment-3678989513
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472991#issuecomment-3679005955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 472934 --package nixosTests.qui`
-Commit: `8e8158f95dcb4f3f2f892f1bec744bc6386e255b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.qui
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
