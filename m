@@ -1,89 +1,54 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] fetchurl: builder.sh: handle `urls` as a Bash array
-Date: Sun, 21 Dec 2025 16:04:11 +0000
-Message-ID: <472992.patch.fc180191def1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] tests.fetchurl: add urls-mirrors
+Date: Sun, 21 Dec 2025 16:04:12 +0000
+Message-ID: <472992.patch.d8ac71ce9570@nixpkgs.nixlore.dev>
 In-Reply-To: <472992@nixpkgs.nixlore.dev>
 References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/fc180191def1822535c9d54e71f56574b1964fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/d8ac71ce95703c9dff55abba05850108cbc1707b
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clean up leftover for commit cd13136f036d
-("fetchurl: use __structuredAttrs = true and pass curlOptsList directly")
-
-Continue the work of commit 23236b331d06
-("fetchurl: fix handling of fallback URLs"),
-addressing a Bash array re-assignment quirk:
-when assigning a Bash array variable as if it were a plain variable,
-the value goes to the first element,
-and the rest of the array stays the same.
-
-```console
-$ foo=(a b)
-$ declare -p foo
-declare -a foo=([0]="a" [1]="b")
-$ foo="c d"
-$ declare -p foo
-declare -a foo=([0]="c d" [1]="b")
-```
-
-Don't rewrite the `${urls[@]}` with resolved URLs,
-but hold them with `${resolvedUrls[@]}` instead.
-
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
-Co-authored-by: Wolfgang Walther <walther@technowledgy.de>
 ---
- pkgs/build-support/fetchurl/builder.sh | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/build-support/fetchurl/tests.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index 9add2b27a072..228fcd2ed185 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -124,10 +124,10 @@ tryHashedMirrors() {
- # URL list may contain ?. No glob expansion for that, please
- set -o noglob
- 
--urls2=
-+resolvedUrls=()
- for url in "${urls[@]}"; do
-     if test "${url:0:9}" != "mirror://"; then
--        urls2="$urls2 $url"
-+        resolvedUrls+=("$url")
-     else
-         url2="${url:9}"; echo "${url2/\// }" > split; read site fileName < split
-         #varName="mirror_$site"
-@@ -142,18 +142,17 @@ for url in "${urls[@]}"; do
-             if test -n "${!varName}"; then mirrors="${!varName}"; fi
- 
-             for url3 in $mirrors; do
--                urls2="$urls2 $url3$fileName";
-+                resolvedUrls+=("$url3$fileName");
-             done
-         fi
-     fi
- done
--urls="$urls2"
- 
- # Restore globbing settings
- set +o noglob
- 
- if test -n "$showURLs"; then
--    echo "$urls" > $out
-+    echo "${resolvedUrls[*]}" > $out
-     exit 0
- fi
- 
-@@ -165,7 +164,7 @@ fi
- set -o noglob
- 
- success=
--for url in $urls; do
-+for url in "${resolvedUrls[@]}"; do
-     if [ -z "$postFetch" ]; then
-        case "$url" in
-            https://github.com/*/archive/*)
+diff --git a/pkgs/build-support/fetchurl/tests.nix b/pkgs/build-support/fetchurl/tests.nix
+index 0610aaf805a0..ab8a3acefe27 100644
+--- a/pkgs/build-support/fetchurl/tests.nix
++++ b/pkgs/build-support/fetchurl/tests.nix
+@@ -3,6 +3,7 @@
+   testers,
+   fetchurl,
+   writeShellScriptBin,
++  writeText,
+   jq,
+   moreutils,
+   emptyFile,
+@@ -148,4 +149,23 @@ in
+     ];
+     hash = hello.src.outputHash;
+   };
++
++  urls-mirrors = testers.invalidateFetcherByDrvHash fetchurl rec {
++    name = "test-fetchurl-urls-simple";
++    urls = [
++      "http://broken"
++    ]
++    ++ hello.src.urls;
++    hash = hello.src.outputHash;
++    postFetch = hello.postFetch or "" + ''
++      if ! diff -u ${
++        builtins.toFile "urls-resolved-by-eval" (
++          lib.concatStringsSep "\n" (lib.concatMap fetchurl.resolveUrl urls) + "\n"
++        )
++      } <(printf '%s\n' "''${resolvedUrls[@]}"); then
++        echo "ERROR: fetchurl: build-time-resolved URLs \`urls' differ from the evaluation-resolved URLs." >&2
++        exit 1
++      fi
++    '';
++  };
+ }
