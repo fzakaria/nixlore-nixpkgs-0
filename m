@@ -1,43 +1,27 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "ly: Add session_log path to ly default config (#472717)"
-Date: Sun, 21 Dec 2025 17:40:26 +0000
-Message-ID: <473033.patch.d17149a02034@nixpkgs.nixlore.dev>
-In-Reply-To: <473033@nixpkgs.nixlore.dev>
-References: <473033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.76.0 -> 0.77.0
+Date: Sun, 21 Dec 2025 17:42:31 +0000
+Message-ID: <473020.c3679168379@nixpkgs.nixlore.dev>
+In-Reply-To: <473020@nixpkgs.nixlore.dev>
+References: <473020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473033/commits/d17149a0203488c5fa0bd9c02a7932d4d94518ed
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473020#issuecomment-3679168379
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 678f9ce5b7a5e126a6c63d23d661988c77fef95b, reversing
-changes made to 87cc2ba49137c70f8f3d8450c9eed36d4b08744e.
+## `nixpkgs-review` result
 
-Ly currently can't gracefully handle the missing parent directory of the
-log file. In the commit to be reverted, the session log path is set to
-`~/.local/state/ly-session.log`. If `~/.local/state` doesn't exist,
-which is common when a new user is created with an empty home directory,
-Ly can't automatically create the parent directory for the log file,
-instead it prints a rather vague `FileNotFound` error message,
-potentially confusing nost users.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-See also the issue in the upstream repository:
-<https://codeberg.org/fairyglade/ly/issues/896>.
+Command: `nixpkgs-review pr 473020`
+Commit: `75e780cc07d60352ac4999f11ead351795706f53`
+
 ---
- nixos/modules/services/display-managers/ly.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `aarch64-darwin`
 
-diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
-index 87cb986f93d3..d9505c440a43 100644
---- a/nixos/modules/services/display-managers/ly.nix
-+++ b/nixos/modules/services/display-managers/ly.nix
-@@ -45,7 +45,6 @@ let
-     xauth_cmd = lib.optionalString xcfg.enable "${pkgs.xorg.xauth}/bin/xauth";
-     x_cmd = lib.optionalString xcfg.enable xserverWrapper;
-     setup_cmd = dmcfg.sessionData.wrapper;
--    session_log = ".local/state/ly-session.log";
-   };
- 
-   finalConfig = defaultConfig // cfg.settings;
+  :white_check_mark: 1 package built:
+
+- codex
