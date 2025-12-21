@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcur2png: fix build with gcc15
-Date: Sun, 21 Dec 2025 09:26:08 +0000
-Message-ID: <471944.merged.1766309168@nixpkgs.nixlore.dev>
-In-Reply-To: <471944@nixpkgs.nixlore.dev>
-References: <471944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/facter: add debug utilities
+Date: Sun, 21 Dec 2025 11:30:42 +0000
+Message-ID: <471995.c3678711260@nixpkgs.nixlore.dev>
+In-Reply-To: <471995@nixpkgs.nixlore.dev>
+References: <471995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471944
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471995#issuecomment-3678711260
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 78f6f17db6e6f6d75680b95a8359c4e06d4cc406.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6189
