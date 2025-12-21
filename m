@@ -1,27 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.76.0 -> 0.77.0
-Date: Sun, 21 Dec 2025 17:42:31 +0000
-Message-ID: <473020.c3679168379@nixpkgs.nixlore.dev>
-In-Reply-To: <473020@nixpkgs.nixlore.dev>
-References: <473020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gat: 0.25.8 -> 0.26.0
+Date: Sun, 21 Dec 2025 17:42:32 +0000
+Message-ID: <472898.merged.1766338952@nixpkgs.nixlore.dev>
+In-Reply-To: <472898@nixpkgs.nixlore.dev>
+References: <472898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473020#issuecomment-3679168379
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473020`
-Commit: `75e780cc07d60352ac4999f11ead351795706f53`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codex
+Merged into master as 01036d14a36a22f8305d6215b8a35db6513915be.
