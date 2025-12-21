@@ -1,17 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpi-imager: 2.0.0 -> 2.0.2
-Date: Sat, 20 Dec 2025 20:39:23 +0000
-Message-ID: <467381.r3601270855@nixpkgs.nixlore.dev>
-In-Reply-To: <467381@nixpkgs.nixlore.dev>
-References: <467381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fix cygwin build
+Date: Sun, 21 Dec 2025 02:58:27 +0000
+Message-ID: <467538.c3678390874@nixpkgs.nixlore.dev>
+In-Reply-To: <467538@nixpkgs.nixlore.dev>
+References: <467538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467381#pullrequestreview-3601270855
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467538#issuecomment-3678390874
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This PR now only contains one small change to nix packaging, which is also in https://github.com/NixOS/nix/pull/14844.
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+It won't build in master until the next (or possibly next-next) staging merge, but it should build in staging after this and the last remaining dependency PR (libidn2) makes it there.
