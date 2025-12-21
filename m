@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gh-do: init at 0.5.4
-Date: Sun, 21 Dec 2025 15:54:09 +0000
-Message-ID: <471786.merged.1766332449@nixpkgs.nixlore.dev>
-In-Reply-To: <471786@nixpkgs.nixlore.dev>
-References: <471786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser-quantum: init at 1.1.0-stable
+Date: Sun, 21 Dec 2025 16:31:31 +0000
+Message-ID: <471755.c3679075126@nixpkgs.nixlore.dev>
+In-Reply-To: <471755@nixpkgs.nixlore.dev>
+References: <471755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471786
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471755#issuecomment-3679075126
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 485186f1845aa9b10eb67622bd0c8a740d1de573.
+> Can directly use the upstream package-lock.json?
+
+The latest stable release does [not yet have an upstream package-lock](https://github.com/gtsteffaniak/filebrowser/tree/v1.0.3-stable/frontend), Im afraid
