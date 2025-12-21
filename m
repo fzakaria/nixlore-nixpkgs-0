@@ -1,16 +1,26 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: fix exploit in create_invite_route function
-Date: Sun, 21 Dec 2025 15:29:39 +0000
-Message-ID: <472955.c3678901514@nixpkgs.nixlore.dev>
-In-Reply-To: <472955@nixpkgs.nixlore.dev>
-References: <472955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.12.6 -> 1.12.7
+Date: Sun, 21 Dec 2025 15:30:40 +0000
+Message-ID: <472977.rc2637898127@nixpkgs.nixlore.dev>
+In-Reply-To: <472977.rc2637897425@nixpkgs.nixlore.dev>
+References: <472977@nixpkgs.nixlore.dev> <472977.rc2637897425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472955#issuecomment-3678901514
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472977#discussion_r2637898127
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://forgejo.ellis.link/continuwuation/continuwuity/commit/b2bead67ac8bc45de9a612578f295e5b7fc6c2b5
-- https://forgejo.ellis.link/continuwuation/continuwuity/commit/7fa4fa98628593c1a963f5aa8dbc3657d604b047
+> diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+> @@ -23,9 +22,6 @@ let
+>    inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
+>    executableName = "element-desktop";
+>    electron = electron_38;
+> -  keytar = callPackage ./keytar {
+> -    inherit electron;
+> -  };
+
+> This release removes the deprecated keytar dependency.
+
+https://github.com/element-hq/element-desktop/commit/c827e806ea0281ec8a22e38e6cf323f43cb4eb3e
