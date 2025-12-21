@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ArmelClo" <ArmelClo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.5.13 -> 3.5.15
-Date: Sun, 21 Dec 2025 13:59:58 +0000
-Message-ID: <472924.c3678819515@nixpkgs.nixlore.dev>
-In-Reply-To: <472924@nixpkgs.nixlore.dev>
-References: <472924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vship: init at 4.0.2
+Date: Sun, 21 Dec 2025 14:03:25 +0000
+Message-ID: <472730.rc2637844674@nixpkgs.nixlore.dev>
+In-Reply-To: <472730.rc2637538806@nixpkgs.nixlore.dev>
+References: <472730@nixpkgs.nixlore.dev> <472730.rc2637538806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472924#issuecomment-3678819515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472730#discussion_r2637844674
+X-GitHub-Login: ArmelClo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@surfaceflinger wants to merge this PR.
+> diff --git a/pkgs/development/libraries/vship/vship.nix b/pkgs/development/libraries/vship/vship.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  fetchFromGitHub,
+> +  rocmPackages,
+> +  cudaPackages,
+> +  autoAddDriverRunpath,
+> +  pkg-config,
+> +  ffms,
+> +  ffmpeg-headless,
+> +  nvidia ? false,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: surfaceflinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: surfaceflinger is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I have renamed `nvidia` to `gpuBackend`, it is now a enum that only accept `"cuda"` or `"rocm"`
