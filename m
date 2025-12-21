@@ -1,51 +1,95 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] xfce.*: Move away from mkXfceDerivation (part 2)
-Date: Sun, 21 Dec 2025 14:51:27 +0000
-Message-ID: <472972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] xfce.libxfce4windowing: Move away from mkXfceDerivation
+Date: Sun, 21 Dec 2025 14:51:28 +0000
+Message-ID: <472972.patch.404177e8da44@nixpkgs.nixlore.dev>
+In-Reply-To: <472972@nixpkgs.nixlore.dev>
+References: <472972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472972/commits/404177e8da440f90a930eab17e2b5c6b4e24ade5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reduce the diff when build system change comes (Xfce 4.22). `mkXfceDerivation` is generally pointless with meson.
-
-- https://github.com/NixOS/nixpkgs/pull/472595#issuecomment-3677467001
-- https://github.com/NixOS/nixpkgs/pull/472696
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+To reduce the diff when build system change comes.
+mkXfceDerivation is generally pointless with meson.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/472972
-base-commit: 7c6302d44b6480aeef8d331bac344ac269ee9d49
+ .../xfce/core/libxfce4windowing/default.nix   | 37 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
+index 2b08e334a79d..8e82630e099f 100644
+--- a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
++++ b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
+@@ -1,9 +1,12 @@
+ {
+   stdenv,
+   lib,
+-  mkXfceDerivation,
++  fetchFromGitLab,
++  gettext,
++  pkg-config,
+   python3,
+   wayland-scanner,
++  xfce4-dev-tools,
+   glib,
+   gtk3,
+   libdisplay-info,
+@@ -18,18 +21,32 @@
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   buildPackages,
+   gobject-introspection,
++  gitUpdater,
+ }:
+ 
+-mkXfceDerivation {
+-  category = "xfce";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libxfce4windowing";
+   version = "4.20.4";
+ 
+-  sha256 = "sha256-8iLkljuGyJ4giVN5yuOFuTZsrdr8U3avTS/1aRSpaxc=";
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "xfce";
++    repo = "libxfce4windowing";
++    tag = "libxfce4windowing-${finalAttrs.version}";
++    hash = "sha256-8iLkljuGyJ4giVN5yuOFuTZsrdr8U3avTS/1aRSpaxc=";
++  };
+ 
+   nativeBuildInputs = [
++    gettext
++    pkg-config
+     python3
+     wayland-scanner
++    xfce4-dev-tools
+   ]
+   ++ lib.optionals withIntrospection [
+     gobject-introspection
+@@ -51,9 +68,19 @@ mkXfceDerivation {
+     patchShebangs xdt-gen-visibility
+   '';
+ 
++  configureFlags = [ "--enable-maintainer-mode" ];
++  enableParallelBuilding = true;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "libxfce4windowing-";
++    odd-unstable = true;
++  };
++
+   meta = {
+     description = "Windowing concept abstraction library for X11 and Wayland";
++    homepage = "https://gitlab.xfce.org/xfce/libxfce4windowing";
+     license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.linux;
+     teams = [ lib.teams.xfce ];
+   };
+-}
++})
