@@ -1,15 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 15.6 -> 15.7
-Date: Sun, 21 Dec 2025 18:11:55 +0000
-Message-ID: <472999.merged.1766340715@nixpkgs.nixlore.dev>
-In-Reply-To: <472999@nixpkgs.nixlore.dev>
-References: <472999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
+Date: Sun, 21 Dec 2025 18:13:22 +0000
+Message-ID: <473038.rc2638007972@nixpkgs.nixlore.dev>
+In-Reply-To: <473038.rc2638005884@nixpkgs.nixlore.dev>
+References: <473038@nixpkgs.nixlore.dev> <473038.rc2638005884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472999
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038#discussion_r2638007972
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cd9bbc26b5193144aaec582bd4920351a2fb1de.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -1353,6 +1351,8 @@ let
+>          X86_PLATFORM_DRIVERS_DELL = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "5.12" yes);
+>          X86_PLATFORM_DRIVERS_HP = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "6.1" yes);
+>  
+> +        ARM64_PMEM = lib.mkIf (stdenv.hostPlatform == "aarch64-linux") yes;
+
+I'm kind of hoping to get rid of that entire file at some point...
