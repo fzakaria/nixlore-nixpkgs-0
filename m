@@ -1,58 +1,28 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtdialog: fix 404 src
-Date: Sun, 21 Dec 2025 04:48:40 +0000
-Message-ID: <472883.patch.798e255e3f26@nixpkgs.nixlore.dev>
-In-Reply-To: <472883@nixpkgs.nixlore.dev>
-References: <472883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfswitch: 1.10.0 -> 1.13.0
+Date: Sun, 21 Dec 2025 04:49:46 +0000
+Message-ID: <472788.c3678450653@nixpkgs.nixlore.dev>
+In-Reply-To: <472788@nixpkgs.nixlore.dev>
+References: <472788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472883/commits/798e255e3f26a8b63168e9e57cc310648f3f90fd
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472788#issuecomment-3678450653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtdialog/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+@psibi wants to merge this PR.
 
-diff --git a/pkgs/by-name/gt/gtdialog/package.nix b/pkgs/by-name/gt/gtdialog/package.nix
-index 4ccf48e8f648..55ed478ceb4e 100644
---- a/pkgs/by-name/gt/gtdialog/package.nix
-+++ b/pkgs/by-name/gt/gtdialog/package.nix
-@@ -1,22 +1,24 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-   cdk,
-   unzip,
-   gtk2,
-   glib,
-   ncurses,
-   pkg-config,
-+  fetchFromGitHub,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gtdialog";
-   version = "1.4";
- 
--  src = fetchurl {
--    url = "https://foicica.com/gtdialog/download/gtdialog_${version}.zip";
--    sha256 = "sha256-0+WBr1IZIhQjxOsKO/yuXjaTRWPObhMdGqgibcpXGtI=";
-+  src = fetchFromGitHub {
-+    owner = "orbitalquark";
-+    repo = "gtdialog";
-+    rev = "gtdialog_${finalAttrs.version}";
-+    hash = "sha256-BJZP91HzGBm/G5sbKi3jyKQ2LD7l/PC1AoljthNxWtU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,4 +43,4 @@ stdenv.mkDerivation rec {
-     homepage = "http://foicica.com/gtdialog";
-     downloadPage = "http://foicica.com/gtdialog/download";
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: psibi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
