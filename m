@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MaximilianCF" <MaximilianCF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove remaining 'with [a-zA-Z]*lib;' from pkgs
-Date: Sun, 21 Dec 2025 20:12:41 +0000
-Message-ID: <473062.r3601951854@nixpkgs.nixlore.dev>
-In-Reply-To: <473062@nixpkgs.nixlore.dev>
-References: <473062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rovium: 0.9.0 -> 0.10.0
+Date: Sun, 21 Dec 2025 20:17:30 +0000
+Message-ID: <473072.r3601964862@nixpkgs.nixlore.dev>
+In-Reply-To: <473072@nixpkgs.nixlore.dev>
+References: <473072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473062#pullrequestreview-3601951854
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473072#pullrequestreview-3601964862
+X-GitHub-Login: MaximilianCF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few similar auto-generated files indicate it'd be worth it to look at that auto-generator upstream, if you ever want to end up implementing an automated check to prevent these `with xxx`.
+Approved.
+
+Reviewed-by: MaximilianCF <MaximilianCF@users.noreply.github.com>
