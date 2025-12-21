@@ -1,18 +1,20 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "Dennis Schridde" <heri@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
-Date: Sun, 21 Dec 2025 18:01:30 +0000
-Message-ID: <473039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.meta.release-packagePlatforms: regenerate
+Date: Sun, 21 Dec 2025 18:01:31 +0000
+Message-ID: <473039.patch.11f671c1bfde@nixpkgs.nixlore.dev>
+In-Reply-To: <473039@nixpkgs.nixlore.dev>
+References: <473039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473039/commits/11f671c1bfde229bde3b2ce68cd258b88362367b
 X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like with 684545ccdafdcd88c11e3f7c3d0d1b5379f31688 or 0728c6f711049766270faadfb483f1e5ee42f055, the intention is to provide cached / binary packages via Hydra for packages depending on rocm.
-
-## Things done
+Like with 684545ccdafdcd88c11e3f7c3d0d1b5379f31688 or
+0728c6f711049766270faadfb483f1e5ee42f055, the intention is to provide
+cached / binary packages via Hydra for packages depending on rocm.
 
 I regenerated the file using:
 ```sh
@@ -20,43 +22,100 @@ cd pkgs/development/rocm-modules/6
 # Warning, this can bring a 32GiB RAM system to its limits:
 ./release-attrPaths-gen.sh
 ```
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../rocm-modules/6/release-attrPaths.json            | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473039
-base-commit: 01036d14a36a22f8305d6215b8a35db6513915be
+diff --git a/pkgs/development/rocm-modules/6/release-attrPaths.json b/pkgs/development/rocm-modules/6/release-attrPaths.json
+index f0be0f956770..c77c53292c73 100644
+--- a/pkgs/development/rocm-modules/6/release-attrPaths.json
++++ b/pkgs/development/rocm-modules/6/release-attrPaths.json
+@@ -16,6 +16,7 @@
+     "appcsxcad",
+     "arpack-mpi",
+     "audiobookshelf",
++    "babeldoc",
+     "backgroundremover",
+     "btop",
+     "btop-cuda",
+@@ -114,6 +115,7 @@
+     "magika-cli",
+     "manim",
+     "manim-slides",
++    "meshtastic",
+     "midivisualizer",
+     "migrate",
+     "minari",
+@@ -193,6 +195,7 @@
+     "python3Packages.cleanvision",
+     "python3Packages.clip",
+     "python3Packages.clip-anytorch",
++    "python3Packages.cltk",
+     "python3Packages.clu",
+     "python3Packages.cnvkit",
+     "python3Packages.colbert-ai",
+@@ -225,6 +228,7 @@
+     "python3Packages.encodec",
+     "python3Packages.envisage",
+     "python3Packages.evosax",
++    "python3Packages.executorch",
+     "python3Packages.experiment-utilities",
+     "python3Packages.ezyrb",
+     "python3Packages.f3d",
+@@ -256,6 +260,7 @@
+     "python3Packages.gradio",
+     "python3Packages.gradio-client",
+     "python3Packages.gradio-pdf",
++    "python3Packages.graphrag",
+     "python3Packages.graphtage",
+     "python3Packages.gruut",
+     "python3Packages.gstools",
+@@ -264,6 +269,7 @@
+     "python3Packages.h5io",
+     "python3Packages.h5py-mpi",
+     "python3Packages.holistic-trace-analysis",
++    "python3Packages.hoomd-blue",
+     "python3Packages.hyper-connections",
+     "python3Packages.ignite",
+     "python3Packages.imagededup",
+@@ -367,6 +373,7 @@
+     "python3Packages.openai-whisper",
+     "python3Packages.opencv4Full",
+     "python3Packages.optimum",
++    "python3Packages.optimum-onnx",
+     "python3Packages.optuna",
+     "python3Packages.optuna-dashboard",
+     "python3Packages.orbax-checkpoint",
+@@ -397,6 +404,7 @@
+     "python3Packages.pymanopt",
+     "python3Packages.pymatgen",
+     "python3Packages.pymedio",
++    "python3Packages.pymoo",
+     "python3Packages.pyotb",
+     "python3Packages.pypasser",
+     "python3Packages.pyprecice",
+@@ -432,6 +440,7 @@
+     "python3Packages.rotary-embedding-torch",
+     "python3Packages.safetensors",
+     "python3Packages.sagemaker-mlflow",
++    "python3Packages.sam2",
+     "python3Packages.scanpy",
+     "python3Packages.scikit-bio",
+     "python3Packages.scikit-survival",
+@@ -546,6 +555,8 @@
+     "slepc",
+     "spfft",
+     "spla",
++    "stable-diffusion-cpp",
++    "stable-diffusion-cpp-vulkan",
+     "superlu_dist",
+     "tabby",
+     "tests.pkg-config.defaultPkgConfigPackages.ompi",
+@@ -579,7 +590,6 @@
+     "vimPlugins.vectorcode-nvim",
+     "viskores",
+     "vllm",
+-    "vokoscreen",
+     "vtk",
+     "vtk-dicom",
+     "vtk-full",
