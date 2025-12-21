@@ -1,72 +1,19 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lmstudio: no icon
-Date: Sun, 21 Dec 2025 09:12:33 +0000
-Message-ID: <472916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 2.0.12 -> 2.0.13
+Date: Sun, 21 Dec 2025 09:16:54 +0000
+Message-ID: <472905.r3601613330@nixpkgs.nixlore.dev>
+In-Reply-To: <472905@nixpkgs.nixlore.dev>
+References: <472905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472916
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472905#pullrequestreview-3601613330
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.05)
+Tested with my current configuration, LGTM
 
-### Describe the bug
-
-no icon on nixos unstable
-
-### Steps to reproduce
-
-1. install the package
-1. see the entry on kde plasma application launcher
-1. no icon
-
-### Expected behaviour
-
-blue purple icon
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-TODO - writing on darwin
-
-### Notify maintainers
-
-lmstudio @crertel
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/472916
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
