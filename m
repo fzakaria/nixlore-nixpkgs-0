@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 60.0 -> 61.0
-Date: Sun, 21 Dec 2025 16:00:20 +0000
-Message-ID: <472952.c3678962197@nixpkgs.nixlore.dev>
-In-Reply-To: <472952@nixpkgs.nixlore.dev>
-References: <472952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pizauth: fix updateScript; 1.0.8 -> 1.0.9
+Date: Sun, 21 Dec 2025 16:01:57 +0000
+Message-ID: <472919.merged.1766332917@nixpkgs.nixlore.dev>
+In-Reply-To: <472919@nixpkgs.nixlore.dev>
+References: <472919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472952#issuecomment-3678962197
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472919
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test slurm
+Merged into master as 9a8e50c28688d7db6763d8c485c5055b6f82e56e.
