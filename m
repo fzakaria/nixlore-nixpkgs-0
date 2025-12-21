@@ -1,15 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cma: 4.4.0 -> 4.4.1 ; python312Packages.pymoo: disable test that fails on Darwin due to numeric precision differences (python 3.12 only)
-Date: Sun, 21 Dec 2025 22:10:05 +0000
-Message-ID: <471495.merged.1766355005@nixpkgs.nixlore.dev>
-In-Reply-To: <471495@nixpkgs.nixlore.dev>
-References: <471495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cma: 4.4.0 -> 4.4.1
+Date: Sun, 21 Dec 2025 22:10:07 +0000
+Message-ID: <471489.closed.1766355007@nixpkgs.nixlore.dev>
+In-Reply-To: <471489@nixpkgs.nixlore.dev>
+References: <471489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471489
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1cfeb0f2be611b7ea16adec511b541c5fb8d970.
+Closed without merging.
