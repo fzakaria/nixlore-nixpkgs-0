@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-small: 9.0.5 -> 9.0.6
-Date: Sun, 21 Dec 2025 19:30:13 +0000
-Message-ID: <473055.c3679318356@nixpkgs.nixlore.dev>
-In-Reply-To: <473055@nixpkgs.nixlore.dev>
-References: <473055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: enable on aarch64-linux
+Date: Sun, 21 Dec 2025 19:34:41 +0000
+Message-ID: <472745.rc2638053254@nixpkgs.nixlore.dev>
+In-Reply-To: <472745.rc2637871099@nixpkgs.nixlore.dev>
+References: <472745@nixpkgs.nixlore.dev> <472745.rc2637871099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473055#issuecomment-3679318356
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472745#discussion_r2638053254
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@korken89 wants to merge this PR.
+> diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+> @@ -3,17 +3,26 @@
+> [...]
+> +    };
+> +    "x86_64-linux" = fetchurl {
+> +      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+> +      hash = "sha256-2XyA4UZ9EMzFnFNFFek1ka2MURBFFKyMolGMYZPD5Zw=";
+> +    };
+>    };
+>  
+> +  src = sources.${stdenv.hostPlatform.system};
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: korken89 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: korken89 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+done
