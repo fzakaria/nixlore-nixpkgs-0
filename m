@@ -1,49 +1,57 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsvm: 3.33 -> 333
-Date: Sun, 21 Dec 2025 16:20:45 +0000
-Message-ID: <473004.patch.b6c1e422c216@nixpkgs.nixlore.dev>
-In-Reply-To: <473004@nixpkgs.nixlore.dev>
-References: <473004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbfio: 20221025 -> 20240414
+Date: Sun, 21 Dec 2025 16:23:26 +0000
+Message-ID: <473005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473004/commits/b6c1e422c2169b316c266d33770180e903fb010a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473005
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsvm/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libsvm/package.nix b/pkgs/by-name/li/libsvm/package.nix
-index 3351b4ceed7f..4347c65df84c 100644
---- a/pkgs/by-name/li/libsvm/package.nix
-+++ b/pkgs/by-name/li/libsvm/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   fixDarwinDylibNames,
-   llvmPackages,
-   withOpenMP ? true,
-@@ -9,11 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsvm";
--  version = "3.33";
-+  version = "333";
- 
--  src = fetchurl {
--    url = "https://www.csie.ntu.edu.tw/~cjlin/libsvm/libsvm-${version}.tar.gz";
--    sha256 = "sha256-1doSzMPQ7thFP732+sfZ8AUvPopfB6IXTk7wqdg9zfg=";
-+  src = fetchFromGitHub {
-+    owner = "cjlin1";
-+    repo = "libsvm";
-+    tag = "v${version}";
-+    hash = "sha256-eM7O/skOcxkKV4utlC7G9FvMO+d2yZm5D0BoIUhAPXo=";
-   };
- 
-   patches = lib.optionals withOpenMP [ ./openmp.patch ];
+Old tag is pulled. Upgrade to avoid the 404
+
+Partially addresses #471645
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473005
+base-commit: 9a3464bc35daf98831aabbbc25011921c50ce63e
