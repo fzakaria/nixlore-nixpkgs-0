@@ -1,24 +1,36 @@
 From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Sun, 21 Dec 2025 21:58:53 +0000
-Message-ID: <446307.c3679598303@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 23:42:19 +0000
+Message-ID: <446307.c3679738439@nixpkgs.nixlore.dev>
 In-Reply-To: <446307@nixpkgs.nixlore.dev>
 References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3679598303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3679738439
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@M0ustach3 may I ask why you added that many options in the `serviceConfig` for the services? For example:
+God damn it. That took a while https://tornaxo7.de/emojis/sadge.png
+
+Alright. Now after testing, if I add the following changes to one of my `nixosConfiguration`s:
+```nix
+{...}: {
+  disabledModules = [ "services/security/crowdsec.nix" ];
+
+  imports = [
+    ./crowdsec.nix
+  ];
+
+  config = {
+    services.crowdsec.enable;
+  };
+}
 ```
-              PrivateUsers = true;
-              ProtectHome = true;
-              PrivateTmp = true;
-              PrivateDevices = true;
-              ProtectHostname = true;
-              ProtectClock = true;
+Crowdsec starts with (almost) no problems on my machine.
+The only error I'm getting now is:
 ```
-Compared to the [service file](https://github.com/crowdsecurity/crowdsec/blob/master/debian/crowdsec.service) of the official repo you've added a lot more options.
+level=error msg="unable to open GeoLite2-City.mmdb : open /var/lib/crowdsec/GeoLite2-City.mmdb: no such file or directory"
+```
+but I think this is fine...
