@@ -1,19 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guitarix: 0.46.0 -> 0.47.0
-Date: Sun, 21 Dec 2025 12:56:18 +0000
-Message-ID: <472936.r3601692614@nixpkgs.nixlore.dev>
-In-Reply-To: <472936@nixpkgs.nixlore.dev>
-References: <472936@nixpkgs.nixlore.dev>
+Subject: Re: Support of Cyber Resilience Act
+Date: Sun, 21 Dec 2025 12:56:54 +0000
+Message-ID: <472828.c3678772673@nixpkgs.nixlore.dev>
+In-Reply-To: <472828@nixpkgs.nixlore.dev>
+References: <472828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472936#pullrequestreview-3601692614
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472828#issuecomment-3678772673
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also we could implement something like `pkgsSbom.<package>` to provide SBOM of the packages. I've been wanting to ask this, because as we @NixOS/nim have a `buildNimSbom` function. We want to migrate off it at some point and not rely on a seperate builder which we have to maintain. So my proposal I think I want to mention is to create a pkgsCross alternative for SBOMS.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+I think I would create an RFC issue first to discuss and improve on it before going ahead and implementing it.
