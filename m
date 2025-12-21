@@ -1,15 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2025.2.3 -> 2025.3.0.4
-Date: Sun, 21 Dec 2025 14:32:54 +0000
-Message-ID: <470379.c3678848780@nixpkgs.nixlore.dev>
-In-Reply-To: <470379@nixpkgs.nixlore.dev>
-References: <470379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bikeshed: 7.0.0 -> 7.0.5
+Date: Sun, 21 Dec 2025 17:05:17 +0000
+Message-ID: <470404.c3679100939@nixpkgs.nixlore.dev>
+In-Reply-To: <470404@nixpkgs.nixlore.dev>
+References: <470404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470379#issuecomment-3678848780
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470404#issuecomment-3679100939
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution, however it's a duplicate of #469024
+Yeah it is absolute shit that we have to work around software trying to call out to pip for updating itself.
+
+Upstream issue here: https://github.com/speced/bikeshed/issues/3173
