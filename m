@@ -1,27 +1,17 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ty: 0.0.4 -> 0.0.5
-Date: Sun, 21 Dec 2025 00:13:35 +0000
-Message-ID: <472829.c3678231163@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 00:14:30 +0000
+Message-ID: <472829.r3601379161@nixpkgs.nixlore.dev>
 In-Reply-To: <472829@nixpkgs.nixlore.dev>
 References: <472829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472829#issuecomment-3678231163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472829#pullrequestreview-3601379161
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 472829`
-Commit: `619fad6bce489f2235d59e745c5d51155772159e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
