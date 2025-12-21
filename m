@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Babbie" <Babbie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoprism: fix LoadCredential syntax
-Date: Sun, 21 Dec 2025 21:50:54 +0000
-Message-ID: <473036.c3679582815@nixpkgs.nixlore.dev>
-In-Reply-To: <473036@nixpkgs.nixlore.dev>
-References: <473036@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: unable to specify android sdk 36, always get 36.1
+Date: Sun, 21 Dec 2025 22:11:30 +0000
+Message-ID: <472561.c3679609107@nixpkgs.nixlore.dev>
+In-Reply-To: <472561@nixpkgs.nixlore.dev>
+References: <472561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473036#issuecomment-3679582815
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472561#issuecomment-3679609107
+X-GitHub-Login: Babbie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473091
+Pinging maintainers:
+@RossComputerGuy @numinit @johnrtitor @adrian-gierakowski @hadilq 
+Can also confirm I'm running into this issue.
