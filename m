@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xfs: fix xfs_scrub and include service
-Date: Sun, 21 Dec 2025 12:34:19 +0000
-Message-ID: <469878.c3678756696@nixpkgs.nixlore.dev>
-In-Reply-To: <469878@nixpkgs.nixlore.dev>
-References: <469878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nexusrpc: 1.2.0 -> 1.3.0
+Date: Sun, 21 Dec 2025 14:18:34 +0000
+Message-ID: <469852.merged.1766326714@nixpkgs.nixlore.dev>
+In-Reply-To: <469852@nixpkgs.nixlore.dev>
+References: <469852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469878#issuecomment-3678756696
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469852
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6190
+Merged into master as e2aba1243ea8a0961a59795361d0036c7f29a782.
