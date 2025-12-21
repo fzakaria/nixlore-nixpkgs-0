@@ -1,39 +1,45 @@
 From: "blenderfreaky" <blenderfreaky@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.causal-conv1d: 1.5.2 -> 1.5.4
-Date: Sun, 21 Dec 2025 21:58:30 +0000
-Message-ID: <473094.patch.918b32b5aac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.causal-conv1d: remove assert in favor of meta.broken
+Date: Sun, 21 Dec 2025 21:58:31 +0000
+Message-ID: <473094.patch.b57d9f4c232c@nixpkgs.nixlore.dev>
 In-Reply-To: <473094@nixpkgs.nixlore.dev>
 References: <473094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473094/commits/918b32b5aac60f39d6dba91322442d27cdac7e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473094/commits/b57d9f4c232cce6cffffef7b8a3f32f876264627
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixup
 ---
- pkgs/development/python-modules/causal-conv1d/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/causal-conv1d/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/causal-conv1d/default.nix b/pkgs/development/python-modules/causal-conv1d/default.nix
-index 1865164a0cf9..d4dc4cba2010 100644
+index d4dc4cba2010..8902d04fc0e9 100644
 --- a/pkgs/development/python-modules/causal-conv1d/default.nix
 +++ b/pkgs/development/python-modules/causal-conv1d/default.nix
-@@ -19,14 +19,14 @@ assert rocmSupport -> !cudaSupport;
+@@ -14,9 +14,6 @@
+   which,
+ }:
  
+-assert cudaSupport -> !rocmSupport;
+-assert rocmSupport -> !cudaSupport;
+-
  buildPythonPackage rec {
    pname = "causal-conv1d";
--  version = "1.5.2";
-+  version = "1.5.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Dao-AILab";
-     repo = "causal-conv1d";
-     tag = "v${version}";
--    hash = "sha256-B2I5QiJl0p5d1BeQcMbJBAYUb10HzqFd88QMM8Rerm0=";
-+    hash = "sha256-ELuvnKP2g1I2SuaWWiibXh/oDzp4n0vXkm4oeNPOdIw=";
+   version = "1.5.4";
+@@ -87,7 +84,9 @@ buildPythonPackage rec {
+     description = "Causal depthwise conv1d in CUDA with a PyTorch interface";
+     homepage = "https://github.com/Dao-AILab/causal-conv1d";
+     license = lib.licenses.bsd3;
+-    # The package requires CUDA or ROCm
+-    broken = !(cudaSupport || rocmSupport);
++
++    # The package requires either CUDA or ROCm.
++    # It doesn't work without either, nor with both.
++    broken = cudaSupport != rocmSupport;
    };
- 
-   build-system = [
+ }
