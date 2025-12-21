@@ -1,58 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.parquet: cleanup, fix hash
-Date: Sun, 21 Dec 2025 23:17:54 +0000
-Message-ID: <473112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.parquet: cleanup
+Date: Sun, 21 Dec 2025 23:17:55 +0000
+Message-ID: <473112.patch.57b2a0b13cd1@nixpkgs.nixlore.dev>
+In-Reply-To: <473112@nixpkgs.nixlore.dev>
+References: <473112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473112/commits/57b2a0b13cd1c43239ebd9634fa43fb477fe8485
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.parquet: cleanup**
-- **python3Packages.parquet: fix hash**
-
-cc @veprbl
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/fastparquet/default.nix    | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473112
-base-commit: 2d79d2f19b9394f32bdcc3ab3372bf0d9655d64f
+diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
+index 6f530dee5980..e4478f4d3134 100644
+--- a/pkgs/development/python-modules/fastparquet/default.nix
++++ b/pkgs/development/python-modules/fastparquet/default.nix
+@@ -1,21 +1,29 @@
+ {
+   lib,
+   buildPythonPackage,
+-  cramjam,
+-  cython,
+   fetchFromGitHub,
++
++  # build-system
++  cython,
++  setuptools,
++  setuptools-scm,
++
++  # nativeBuildInputs
++  gitMinimal,
++
++  # dependencies
++  cramjam,
+   fsspec,
+-  git,
+   numpy,
+   packaging,
+   pandas,
+-  pytestCheckHook,
++
++  # optional-dependencies
+   python-lzo,
++
++  # tests
++  pytestCheckHook,
+   python,
+-  pythonOlder,
+-  setuptools-scm,
+-  setuptools,
+-  wheel,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,8 +31,6 @@ buildPythonPackage rec {
+   version = "2025.12.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "fastparquet";
+@@ -33,15 +39,13 @@ buildPythonPackage rec {
+   };
+ 
+   build-system = [
++    cython
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+   nativeBuildInputs = [
+-    cython
+-    git
+-    numpy
++    gitMinimal
+   ];
+ 
+   dependencies = [
