@@ -1,40 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "elquike" <elquike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.x86_64-freebsd.pkgsStatic.ghc: fix build
-Date: Sun, 21 Dec 2025 16:59:16 +0000
-Message-ID: <472361.c3679092938@nixpkgs.nixlore.dev>
-In-Reply-To: <472361@nixpkgs.nixlore.dev>
-References: <472361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] netdata: 2.8.0 -> 2.8.4
+Date: Sun, 21 Dec 2025 17:05:09 +0000
+Message-ID: <472408.c3679100837@nixpkgs.nixlore.dev>
+In-Reply-To: <472408@nixpkgs.nixlore.dev>
+References: <472408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472361#issuecomment-3679092938
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472408#issuecomment-3679100837
+X-GitHub-Login: elquike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: unfortunately the regular, non-static build fails :D. Not sure whether that was the case before already or not.
+Yes I can confirm this works now.
 
-Seems like that fails before my changes already with:
+Thanks
 
-```
-Running phase: buildPhase
-Preprocessing executable 'hello' for hello-1.0.0.2...
-Building executable 'hello' for hello-1.0.0.2...
-[1 of 1] Compiling Main             ( src/hello.hs, dist/build/hello/hello-tmp/Main.o )
-[2 of 2] Linking dist/build/hello/hello
-x86_64-unknown-freebsd-ld: error: undefined symbol: pthread_condattr_init
->>> referenced by OSThreads.c
->>>               OSThreads.o:(initCondition) in archive /nix/store/qn1k3hblb6rzzd7dyc86xdd3iy2nrjjj-x86_64-unknown-freebsd-ghc-native-bignum-9.10.3/lib/x86_64-unknown-freebsd-ghc-9.10.3/lib/../lib/x86_64-freebsd-ghc-9.10.3/rts-1.0.2/libHSrts-1.0.2.a
+On Fri, 19 Dec 2025 at 23:07, Ryan Horiguchi ***@***.***>
+wrote:
 
-x86_64-unknown-freebsd-ld: error: undefined symbol: pthread_condattr_destroy
->>> referenced by OSThreads.c
->>>               OSThreads.o:(initCondition) in archive /nix/store/qn1k3hblb6rzzd7dyc86xdd3iy2nrjjj-x86_64-unknown-freebsd-ghc-native-bignum-9.10.3/lib/x86_64-unknown-freebsd-ghc-9.10.3/lib/../lib/x86_64-freebsd-ghc-9.10.3/rts-1.0.2/libHSrts-1.0.2.a
-
-x86_64-unknown-freebsd-ld: error: undefined symbol: pthread_create
->>> referenced by OSThreads.c
->>>               OSThreads.o:(createAttachedOSThread) in archive /nix/store/qn1k3hblb6rzzd7dyc86xdd3iy2nrjjj-x86_64-unknown-freebsd-ghc-native-bignum-9.10.3/lib/x86_64-unknown-freebsd-ghc-9.10.3/lib/../lib/x86_64-freebsd-ghc-9.10.3/rts-1.0.2/libHSrts-1.0.2.a
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-x86_64-unknown-freebsd-ghc-9.10.3: `x86_64-unknown-freebsd-cc' failed in phase `Linker'. (Exit code: 1)
-```
-
-That's `pkgsCross.x86_64-freebsd.haskell.packages.native-bignum.ghc910.hello` and running it on aarch64-linux, didn't test anything else.
+> *rhoriguchi* left a comment (NixOS/nixpkgs#472408)
+> <https://github.com/NixOS/nixpkgs/pull/472408#issuecomment-3676805835>
+>
+> Could you please test @elquike <https://github.com/elquike>
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/472408#issuecomment-3676805835>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/BEVC3LU5BODQCC2QHBPWYDD4CRZIXAVCNFSM6AAAAACPRRZ2SOVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTMNZWHAYDKOBTGU>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>
