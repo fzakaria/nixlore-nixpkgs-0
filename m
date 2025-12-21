@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 15.2.1 -> 15.2.2
-Date: Sun, 21 Dec 2025 09:34:39 +0000
-Message-ID: <463365.merged.1766309679@nixpkgs.nixlore.dev>
-In-Reply-To: <463365@nixpkgs.nixlore.dev>
-References: <463365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.gplane.wasm-language-tools: init at 1.16.0
+Date: Sun, 21 Dec 2025 10:31:59 +0000
+Message-ID: <463362.r3601640427@nixpkgs.nixlore.dev>
+In-Reply-To: <463362@nixpkgs.nixlore.dev>
+References: <463362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463365
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463362#pullrequestreview-3601640427
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe813755aadb6da13996a0e9b1b263fed6faf5af.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
