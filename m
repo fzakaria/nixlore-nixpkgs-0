@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
-Date: Sun, 21 Dec 2025 18:09:08 +0000
-Message-ID: <473038.rc2638005884@nixpkgs.nixlore.dev>
-In-Reply-To: <473038.patch.f93b74e538d3@nixpkgs.nixlore.dev>
-References: <473038@nixpkgs.nixlore.dev> <473038.patch.f93b74e538d3@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 18:09:48 +0000
+Message-ID: <473038.rc2638006270@nixpkgs.nixlore.dev>
+In-Reply-To: <473038.rc2638005884@nixpkgs.nixlore.dev>
+References: <473038@nixpkgs.nixlore.dev> <473038.rc2638005884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038#discussion_r2638005884
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038#discussion_r2638006270
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +        ARM64_PMEM = lib.mkIf (stdenv.hostPlatform == "aarch64-linux") yes;
 
-`stdenv.hostPlatform.isAarch64` for consistency?
+Ah sure, will do. Hadn't noticed that existed.
