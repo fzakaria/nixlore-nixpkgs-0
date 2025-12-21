@@ -1,35 +1,23 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heptabase: 1.75.7 -> 1.81.4
-Date: Sun, 21 Dec 2025 16:55:50 +0000
-Message-ID: <473016.patch.8a0a755b075c@nixpkgs.nixlore.dev>
-In-Reply-To: <473016@nixpkgs.nixlore.dev>
-References: <473016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: fix exploit in create_invite_route function
+Date: Sun, 21 Dec 2025 16:57:35 +0000
+Message-ID: <472955.rc2637957431@nixpkgs.nixlore.dev>
+In-Reply-To: <472955.patch.e1d49c752acb@nixpkgs.nixlore.dev>
+References: <472955@nixpkgs.nixlore.dev> <472955.patch.e1d49c752acb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473016/commits/8a0a755b075cb528753a43e3b0dcd56260857291
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472955#discussion_r2637957431
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heptabase/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+> @@ -87,6 +87,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-UHlKAYgIkVtZJV+H2Xl7HssV03Q3XNxluMfLRY2e+Do=";
+>    };
+>  
+> +  # this patch is probably unneeded with the next release
+> +  patches = [ ./continuwuity-exploit-fix.diff ];
 
-diff --git a/pkgs/by-name/he/heptabase/package.nix b/pkgs/by-name/he/heptabase/package.nix
-index 3215af4c1e9b..04c71c2175da 100644
---- a/pkgs/by-name/he/heptabase/package.nix
-+++ b/pkgs/by-name/he/heptabase/package.nix
-@@ -5,10 +5,10 @@
- }:
- let
-   pname = "heptabase";
--  version = "1.75.7";
-+  version = "1.81.4";
-   src = fetchurl {
-     url = "https://github.com/heptameta/project-meta/releases/download/v${version}/Heptabase-${version}.AppImage";
--    hash = "sha256-XGbkfjmceb+IFl3sERpd8zqdTQQAkpiyTxZDoIyoFmY=";
-+    hash = "sha256-DKEM/1BE4uQ3eFNMafrtRf7ZFcUCaQkif8RfmkZ5JjI=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Please `fetchpatch` from https://forgejo.ellis.link/continuwuation/continuwuity/commit/b2bead67ac8bc45de9a612578f295e5b7fc6c2b5.patch and https://forgejo.ellis.link/continuwuation/continuwuity/commit/7fa4fa98628593c1a963f5aa8dbc3657d604b047.patch
