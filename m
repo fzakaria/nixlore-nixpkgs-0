@@ -1,19 +1,44 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanri: 0.8.1 -> 0.8.2
-Date: Sun, 21 Dec 2025 17:35:58 +0000
-Message-ID: <472922.r3601851584@nixpkgs.nixlore.dev>
-In-Reply-To: <472922@nixpkgs.nixlore.dev>
-References: <472922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter.allGrammars: exclude broken grammars
+Date: Sun, 21 Dec 2025 17:40:07 +0000
+Message-ID: <472705.rc2637986307@nixpkgs.nixlore.dev>
+In-Reply-To: <472705.patch.d5501b856725@nixpkgs.nixlore.dev>
+References: <472705@nixpkgs.nixlore.dev> <472705.patch.d5501b856725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472922#pullrequestreview-3601851584
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472705#discussion_r2637986307
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
+> @@ -11,14 +11,14 @@ let
+> [...]
+>    # Usage:
+>    # treesit-grammars.with-grammars (p: [ p.tree-sitter-bash p.tree-sitter-c ... ])
+> -  with-grammars =
+> -    fn:
+> -    pkgs.linkFarm "emacs-treesit-grammars" (map grammarToAttrSet (fn pkgs.tree-sitter.builtGrammars));
+> +  with-grammars = fn: grammarPackage (fn pkgs.tree-sitter.builtGrammars);
+> +
+> +  with-all-grammars = grammarPackage pkgs.tree-sitter.allGrammars;
 
-nixpkgs-review successful and worked fine at runtime
+Typo in the commit message:
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+> ...to use treesit-grammars.allGrammars
+
+should be 
+
+> ...to use pkgs.tree-sitter.allGrammars
+
+---
+
+If you reword your commit message, I'd consider trying to structure it in a way that doesn't need a split summary line; a short singleline summary, blank line, then commit body is much more readable 😁 
+
+```md
+emacs.pkgs.treesit-grammars.with-all-grammars: simplify
+
+Use `tree-sitter.allGrammars`, instead of re-implementing its broken
+package filtering.
+```
