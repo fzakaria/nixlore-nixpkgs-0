@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcov: 2.3.2 -> 2.4
-Date: Sun, 21 Dec 2025 20:08:08 +0000
-Message-ID: <473071.patch.df92944c6ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <473071@nixpkgs.nixlore.dev>
-References: <473071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove remaining 'with [a-zA-Z]*lib;' from pkgs
+Date: Sun, 21 Dec 2025 20:08:54 +0000
+Message-ID: <473062.rc2638075274@nixpkgs.nixlore.dev>
+In-Reply-To: <473062.rc2638058194@nixpkgs.nixlore.dev>
+References: <473062@nixpkgs.nixlore.dev> <473062.rc2638058194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473071/commits/df92944c6ce033819c2ec82ff2c35d69f95ceec0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473062#discussion_r2638075274
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lc/lcov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/coq-modules/ElmExtraction/default.nix b/pkgs/development/coq-modules/ElmExtraction/default.nix
+> @@ -25,14 +24,13 @@ mkCoqDerivation {
+>          inherit out;
+>        };
+>      in
+> -    with versions;
+> -    switch
+> +    lib.switch
 
-diff --git a/pkgs/by-name/lc/lcov/package.nix b/pkgs/by-name/lc/lcov/package.nix
-index dbb78518612d..4b8d1fff9d22 100644
---- a/pkgs/by-name/lc/lcov/package.nix
-+++ b/pkgs/by-name/lc/lcov/package.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lcov";
--  version = "2.3.2";
-+  version = "2.4";
- 
-   src = fetchFromGitHub {
-     owner = "linux-test-project";
-     repo = "lcov";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-msttwM5QlSkeruKoVwZYpymz5JOJRb6QoSeF19AkEGI=";
-+    hash = "sha256-fGuOqo8Bj1kDxx7Isu3aaAIBDjoMBr7WuZ+tlErjR4Y=";
-   };
- 
-   nativeBuildInputs = [
+`lib` comes from:
+- https://github.com/NixOS/nixpkgs/blob/4420c74f96435aed92863b1d3ab693f6eaf51844/pkgs/top-level/coq-packages.nix#L29
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/coq/extra-lib.nix
+- https://github.com/NixOS/nixpkgs/blob/4420c74f96435aed92863b1d3ab693f6eaf51844/pkgs/build-support/rocq/extra-lib-common.nix#L197-L209
