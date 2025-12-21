@@ -1,54 +1,39 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] tests.fetchurl: add urls-mirrors
-Date: Sun, 21 Dec 2025 16:04:12 +0000
-Message-ID: <472992.patch.d8ac71ce9570@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] testers.invalidateFetcherByDrvHash: salt pname if presented
+Date: Sun, 21 Dec 2025 16:04:13 +0000
+Message-ID: <472992.patch.cb39a53e9f42@nixpkgs.nixlore.dev>
 In-Reply-To: <472992@nixpkgs.nixlore.dev>
 References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/d8ac71ce95703c9dff55abba05850108cbc1707b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/cb39a53e9f424742e4ed816d0f7c428f0859bf7b
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/tests.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/build-support/testers/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchurl/tests.nix b/pkgs/build-support/fetchurl/tests.nix
-index 0610aaf805a0..ab8a3acefe27 100644
---- a/pkgs/build-support/fetchurl/tests.nix
-+++ b/pkgs/build-support/fetchurl/tests.nix
-@@ -3,6 +3,7 @@
-   testers,
-   fetchurl,
-   writeShellScriptBin,
-+  writeText,
-   jq,
-   moreutils,
-   emptyFile,
-@@ -148,4 +149,23 @@ in
-     ];
-     hash = hello.src.outputHash;
-   };
-+
-+  urls-mirrors = testers.invalidateFetcherByDrvHash fetchurl rec {
-+    name = "test-fetchurl-urls-simple";
-+    urls = [
-+      "http://broken"
-+    ]
-+    ++ hello.src.urls;
-+    hash = hello.src.outputHash;
-+    postFetch = hello.postFetch or "" + ''
-+      if ! diff -u ${
-+        builtins.toFile "urls-resolved-by-eval" (
-+          lib.concatStringsSep "\n" (lib.concatMap fetchurl.resolveUrl urls) + "\n"
-+        )
-+      } <(printf '%s\n' "''${resolvedUrls[@]}"); then
-+        echo "ERROR: fetchurl: build-time-resolved URLs \`urls' differ from the evaluation-resolved URLs." >&2
-+        exit 1
-+      fi
-+    '';
-+  };
- }
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index ac31c22ab4a2..f82c41c7fe5b 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -135,8 +135,15 @@
+       drvPath = (f args).drvPath;
+       # It's safe to discard the context, because we don't access the path.
+       salt = builtins.unsafeDiscardStringContext (lib.substring 0 12 (baseNameOf drvPath));
++      saltName = name: "${name}-salted-${salt}";
++      getSaltedNames =
++        args:
++        if args.pname or null != null then
++          { pname = saltName args.pname; }
++        else
++          { name = saltName args.name or "source"; };
+       # New derivation incorporating the original drv hash in the name
+-      salted = f (args // { name = "${args.name or "source"}-salted-${salt}"; });
++      salted = f (args // getSaltedNames args);
+       # Make sure we did change the derivation. If the fetcher ignores `name`,
+       # `invalidateFetcherByDrvHash` doesn't work.
+       checked =
