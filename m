@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smile: 2.10.2 -> 2.11.0
-Date: Sun, 21 Dec 2025 04:23:32 +0000
-Message-ID: <472879.patch.f1d4232f4949@nixpkgs.nixlore.dev>
-In-Reply-To: <472879@nixpkgs.nixlore.dev>
-References: <472879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.25 -> 1.2.26
+Date: Sun, 21 Dec 2025 04:26:42 +0000
+Message-ID: <472833.rc2637536835@nixpkgs.nixlore.dev>
+In-Reply-To: <472833.patch.ff1d14b6f21b@nixpkgs.nixlore.dev>
+References: <472833@nixpkgs.nixlore.dev> <472833.patch.ff1d14b6f21b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472879/commits/f1d4232f4949cb50035e9557439e705559bda11b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472833#discussion_r2637536835
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smile/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ls/lsp-plugins/package.nix b/pkgs/by-name/ls/lsp-plugins/package.nix
+> @@ -178,6 +178,11 @@ stdenv.mkDerivation (finalAttrs: {
+>        - Send
+>        - Surge Filter
+>        - Trigger
+> +      Matcher plugins:
 
-diff --git a/pkgs/by-name/sm/smile/package.nix b/pkgs/by-name/sm/smile/package.nix
-index 202826697d14..dbc0ca526309 100644
---- a/pkgs/by-name/sm/smile/package.nix
-+++ b/pkgs/by-name/sm/smile/package.nix
-@@ -15,14 +15,14 @@
+nit:
+
+```suggestion
+      - Trigger
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "smile";
--  version = "2.10.2";
-+  version = "2.11.0";
-   pyproject = false; # Builds with meson
- 
-   src = fetchFromGitHub {
-     owner = "mijorus";
-     repo = "smile";
-     tag = version;
--    hash = "sha256-J+cCYt5ATR5xm/NsjYGkfQmHpTS5LDugj0XCphHanDc=";
-+    hash = "sha256-uggbeFcafCvIpT+qHsnULTZ9oyQkfT7phI5KW00HEXg=";
-   };
- 
-   nativeBuildInputs = [
+      Matcher plugins:
+```
