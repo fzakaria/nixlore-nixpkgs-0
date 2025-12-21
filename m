@@ -1,28 +1,28 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.6.4 -> 4.6.5
-Date: Sun, 21 Dec 2025 11:50:52 +0000
-Message-ID: <472937.c3678724327@nixpkgs.nixlore.dev>
-In-Reply-To: <472937@nixpkgs.nixlore.dev>
-References: <472937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numr: 0.2.0 -> 0.3.0
+Date: Sun, 21 Dec 2025 11:50:54 +0000
+Message-ID: <472591.c3678724342@nixpkgs.nixlore.dev>
+In-Reply-To: <472591@nixpkgs.nixlore.dev>
+References: <472591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472937#issuecomment-3678724327
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472591#issuecomment-3678724342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@matthiasbeyer wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 472937`
-Commit: `2cb99748bb392c4f74273728af535ea80449c9c8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- musescore
-- nixpkgs-manual
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
