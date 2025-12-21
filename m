@@ -1,55 +1,38 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] photoprism: fix LoadCredential syntax
-Date: Sun, 21 Dec 2025 17:52:37 +0000
-Message-ID: <473036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photoprism: fix LoadCredential syntax
+Date: Sun, 21 Dec 2025 17:52:38 +0000
+Message-ID: <473036.patch.03eacf6c968c@nixpkgs.nixlore.dev>
+In-Reply-To: <473036@nixpkgs.nixlore.dev>
+References: <473036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473036/commits/03eacf6c968c82ce3c540240acf4959cb6fb0a25
 X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[LoadCredential separates the name and path with `:` not `=`](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#LoadCredential=ID:PATH). Previously starting the service with a configured password file would emit a systemd warning that the credential is being ignored
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+LoadCredential separates the name and path with `:` not `=`. Previously
+starting the service with a configured password file would emit a
+systemd warning that the credential is being ignored
 ---
+ nixos/modules/services/web-apps/photoprism.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473036
-base-commit: 01036d14a36a22f8305d6215b8a35db6513915be
+diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
+index fc61ba7b0439..0e2bc11de04e 100644
+--- a/nixos/modules/services/web-apps/photoprism.nix
++++ b/nixos/modules/services/web-apps/photoprism.nix
+@@ -135,10 +135,10 @@ in
+         ];
+ 
+         LoadCredential = [
+-          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE=${cfg.passwordFile}")
++          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE:${cfg.passwordFile}")
+           (lib.optionalString (
+             cfg.databasePasswordFile != null
+-          ) "PHOTOPRISM_DATABASE_PASSWORD=${cfg.databasePasswordFile}")
++          ) "PHOTOPRISM_DATABASE_PASSWORD:${cfg.databasePasswordFile}")
+         ];
+ 
+         LockPersonality = true;
