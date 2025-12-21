@@ -1,34 +1,72 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asus-ec-sensors: 0.1.0-unstable-2025-01-10 -> 0.1.0-unstable-2025-12-11
-Date: Sun, 21 Dec 2025 17:12:31 +0000
-Message-ID: <473022.r3601831254@nixpkgs.nixlore.dev>
-In-Reply-To: <473022@nixpkgs.nixlore.dev>
-References: <473022@nixpkgs.nixlore.dev>
+Subject: Build failure: clipgrab
+Date: Sun, 21 Dec 2025 17:15:22 +0000
+Message-ID: <473023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473022#pullrequestreview-3601831254
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473023
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+### Nixpkgs version
 
-This PR updates the `asus-ec-sensors` kernel module to the latest upstream version from January 10, 2025 to December 11, 2025, bringing support for many additional ASUS motherboard chipsets. The update also adds a new maintainer to the package.
+- Stable (25.11)
 
-- Updates package to git revision from 2025-12-11, adding support for numerous new motherboard models
-- Adds mariolopjr as a co-maintainer of the package
-- Updates source revision hash accordingly
+### Steps to reproduce
 
-### Reviewed changes
+build src attribute
 
-Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+### Can Hydra reproduce this build failure?
 
-| File | Description |
-| ---- | ----------- |
-| pkgs/os-specific/linux/asus-ec-sensors/default.nix | Updates version string, git revision, hash, and adds new maintainer to the package |
-| maintainers/maintainer-list.nix | Adds mariolopjr to the maintainer list with proper formatting and alphabetical placement |
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+it 404s
+```
+
+### Additional context
+
+The old source seems to have been pulled. New source here: https://download.clipgrab.org/clipgrab-3.9.14.tar.gz
+
+But, there's another problem: it depends on qtwebengine, which is insecure...
+
+Since there's no maintainer, maybe it makes sense to pull?
+
+Partially addresses #471645 
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+
 
 ---
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473023
