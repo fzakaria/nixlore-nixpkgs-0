@@ -1,15 +1,16 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-cli: 3.5.3 -> 3.6.2
-Date: Sun, 21 Dec 2025 20:16:11 +0000
-Message-ID: <471167.merged.1766348171@nixpkgs.nixlore.dev>
-In-Reply-To: <471167@nixpkgs.nixlore.dev>
-References: <471167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.plasma-vault: refresh patch
+Date: Sun, 21 Dec 2025 21:52:19 +0000
+Message-ID: <471291.c3679589217@nixpkgs.nixlore.dev>
+In-Reply-To: <471291@nixpkgs.nixlore.dev>
+References: <471291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471167
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471291#issuecomment-3679589217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a21d8a7adfed95296d1f15a9789dc4790716690.
+Successfully created backport PR for `release-25.11`:
+- #473092
