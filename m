@@ -1,39 +1,49 @@
 From: =?utf-8?q?Anders_Christiansen_S=C3=B8rby?= <anders@sorby.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] guitarix: 0.46.0 -> 0.47.0
-Date: Sun, 21 Dec 2025 11:19:52 +0000
-Message-ID: <472936.patch.dc40fd333333@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add anderscs
+Date: Sun, 21 Dec 2025 11:19:53 +0000
+Message-ID: <472936.patch.59d156b0c3f5@nixpkgs.nixlore.dev>
 In-Reply-To: <472936@nixpkgs.nixlore.dev>
 References: <472936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472936/commits/dc40fd33333314b040017e2a5f474430384c3ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472936/commits/59d156b0c3f55f603cb9113ec1009bf1728aa1bc
 X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/guitarix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix              | 7 +++++++
+ pkgs/applications/audio/guitarix/default.nix | 1 +
+ 2 files changed, 8 insertions(+)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d5bb1f419f0c..344fca3cc89d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1599,6 +1599,13 @@
+     githubId = 754494;
+     name = "Anders Asheim Hennum";
+   };
++  anderscs = {
++    email = "anders@sorby.xyz";
++    github = "anderssorby";
++    githubId = 6331075;
++    matrix = "@anders:sorby.xyz";
++    name = "Anders C. Sørby";
++  };
+   andershus = {
+     email = "anders.husebo@eviny.no";
+     github = "andershus";
 diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
-index de9da8bf57e7..2113da71e7c7 100644
+index 2113da71e7c7..54ff0ff5538c 100644
 --- a/pkgs/applications/audio/guitarix/default.nix
 +++ b/pkgs/applications/audio/guitarix/default.nix
-@@ -44,14 +44,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "guitarix";
--  version = "0.46.0";
-+  version = "0.47.0";
- 
-   src = fetchFromGitHub {
-     owner = "brummer10";
-     repo = "guitarix";
-     rev = "V${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-AftC6fQEDzG/3C/83YbK/++bRgP7vPD0E2X6KEWpowc=";
-+    hash = "sha256-YQqcpdehfC9UE1OowC1/YUw2eWgbLWMbAJ3V5tVmtiU=";
+@@ -135,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       lord-valen
++      anderscs
+     ];
+     platforms = lib.platforms.linux;
    };
- 
-   sourceRoot = "${finalAttrs.src.name}/trunk";
