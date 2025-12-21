@@ -1,56 +1,65 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qes: drop
-Date: Sun, 21 Dec 2025 23:03:37 +0000
-Message-ID: <473109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qes: drop
+Date: Sun, 21 Dec 2025 23:03:38 +0000
+Message-ID: <473109.patch.ff93ab8b1520@nixpkgs.nixlore.dev>
+In-Reply-To: <473109@nixpkgs.nixlore.dev>
+References: <473109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473109/commits/ff93ab8b15203f20fa28b468bed2ba7d3f3682e2
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Looks like the repo has been deleted and it has been merged into shkd: https://github.com/astratagem/dotfield/issues/1
-
-Partially addresses https://github.com/NixOS/nixpkgs/issues/471645
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/qe/qes/package.nix | 27 ---------------------------
+ pkgs/top-level/aliases.nix      |  1 +
+ 2 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/by-name/qe/qes/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473109
-base-commit: 8b5ea670e7289d27ed7bbe7057f49c7054b1705c
+diff --git a/pkgs/by-name/qe/qes/package.nix b/pkgs/by-name/qe/qes/package.nix
+deleted file mode 100644
+index c5449b06a1aa..000000000000
+--- a/pkgs/by-name/qe/qes/package.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "qes";
+-  version = "0.0.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "koekeishiya";
+-    repo = "qes";
+-    rev = "ddedf008f0c38b134501ad9f328447b671423d34"; # no tag
+-    sha256 = "1w9ppid7jg6f4q7pq40lhm0whg7xmnxcmf3pb9xqfkq2zj2f7dxv";
+-  };
+-
+-  makeFlags = [ "BUILD_PATH=$(out)/bin" ];
+-
+-  meta = {
+-    description = "Quartz Event Synthesizer";
+-    homepage = "https://github.com/koekeishiya/qes";
+-    platforms = lib.platforms.darwin;
+-    maintainers = with lib.maintainers; [ lnl7 ];
+-    license = lib.licenses.mit;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 50ebf60ae40f..776620b7bb91 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1376,6 +1376,7 @@ mapAliases {
+   pythonFull = throw "'pythonFull' previously pointed to Python 2; use `python3` or `python2Full` if necessary"; # Converted to throw 2025-10-27
+   pythonPackages = throw "`pythonPackages` previously pointed to Python 2; use `python3Packages` or `python2.pkgs` if necessary"; # Converted to throw 2025-10-27
+   qcachegrind = throw "'qcachegrind' has been removed, as it depends on KDE Gear 5, which has reached EOL"; # Added 2025-08-20
++  qes = throw "'qes' has been removed, as it has been merged into shkd"; # Added 2025-12-21
+   qflipper = throw "'qflipper' has been renamed to/replaced by 'qFlipper'"; # Converted to throw 2025-10-27
+   qnial = throw "'qnial' has been removed due to failing to build and being unmaintained"; # Added 2025-06-26
+   qrscan = throw "qrscan has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-19
