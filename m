@@ -1,25 +1,37 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: use cargoHash from finalAttrs
-Date: Sun, 21 Dec 2025 06:36:22 +0000
-Message-ID: <472287.c3678516073@nixpkgs.nixlore.dev>
-In-Reply-To: <472287@nixpkgs.nixlore.dev>
-References: <472287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.95 -> 0.9.96
+Date: Sun, 21 Dec 2025 06:54:29 +0000
+Message-ID: <472300.c3678526965@nixpkgs.nixlore.dev>
+In-Reply-To: <472300@nixpkgs.nixlore.dev>
+References: <472300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472287#issuecomment-3678516073
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472300#issuecomment-3678526965
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GitHub UI refuses to let me comment on some non-changing code sections, so I'll explain it here:
+## `nixpkgs-review` result
 
-Here is the initial definition of `cargoDeps`:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/NixOS/nixpkgs/blob/cdb722fa01b243c104b74efcb896462d218ff8d7/pkgs/build-support/rust/build-rust-package/default.nix#L104-L130
+Command: `nixpkgs-review pr 472300`
+Commit: [`575cc27186b82514b65963fce2cc1e116efaea6d`](https://github.com/NixOS/nixpkgs/commit/575cc27186b82514b65963fce2cc1e116efaea6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/575cc27186b82514b65963fce2cc1e116efaea6d..pull/472300/head))
+Merge: [`e9056420a0664c302d2a2e6dd4e7a5fd36bb5778`](https://github.com/NixOS/nixpkgs/commit/e9056420a0664c302d2a2e6dd4e7a5fd36bb5778)
 
-The expresions after each `if` are the conditions, and the expressions after each `then` and the final `else` are the candidates of `cargoDeps` value.
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20405835009
 
-It is totally fine to reference `finalAttrs` when defining the candidates. The tricky part is when we reference `finalAttrs` in the condition, as it will switch the candidates based on `finalAttrs`.
+---
+### `x86_64-linux`
 
-Since the choice (and switching) of candidates happens *before* the overriding (tricky, but it's how `finalAttrs` works), The overriding applied to `cargoDeps` will apply to the final selected candidate. As different candidates offer different override interfaces, the overriding could fail after switching.
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
