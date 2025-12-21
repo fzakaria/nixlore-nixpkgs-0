@@ -1,76 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sagemaker-core: 1.0.71 -> 1.0.72
-Date: Sun, 21 Dec 2025 22:39:03 +0000
-Message-ID: <473025.c3679632181@nixpkgs.nixlore.dev>
-In-Reply-To: <473025@nixpkgs.nixlore.dev>
-References: <473025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: 0.654.2 -> 0.654.3
+Date: Sun, 21 Dec 2025 22:45:25 +0000
+Message-ID: <472923.c3679636293@nixpkgs.nixlore.dev>
+In-Reply-To: <472923@nixpkgs.nixlore.dev>
+References: <472923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473025#issuecomment-3679632181
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472923#issuecomment-3679636293
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 473025`
-Commit: `ab592ef8c9421cf2d2268e23d6c55df2ecb51ae0`
+Command: `nixpkgs-review pr 472923`
+Commit: [`a679f0e8ed266db67d52639c674709c57f5bc4d4`](https://github.com/NixOS/nixpkgs/commit/a679f0e8ed266db67d52639c674709c57f5bc4d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a679f0e8ed266db67d52639c674709c57f5bc4d4..pull/472923/head))
+Merge: [`f196a980f9fd3910a148f40ca83a26eea3dbf05c`](https://github.com/NixOS/nixpkgs/commit/f196a980f9fd3910a148f40ca83a26eea3dbf05c)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/20416827707
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.sagemaker
-- python312Packages.sagemaker-core
-- python312Packages.sagemaker-core.dist
-- python312Packages.sagemaker.dist
-- python313Packages.sagemaker
-- python313Packages.sagemaker-core
-- python313Packages.sagemaker-core.dist
-- python313Packages.sagemaker.dist
+- vscode-extensions.augment.vscode-augment
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.sagemaker
-- python312Packages.sagemaker-core
-- python312Packages.sagemaker-core.dist
-- python312Packages.sagemaker.dist
-- python313Packages.sagemaker
-- python313Packages.sagemaker-core
-- python313Packages.sagemaker-core.dist
-- python313Packages.sagemaker.dist
+- vscode-extensions.augment.vscode-augment
 
 ---
-### `x86_64-darwin`
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.sagemaker
-- python312Packages.sagemaker-core
-- python312Packages.sagemaker-core.dist
-- python312Packages.sagemaker.dist
-- python313Packages.sagemaker
-- python313Packages.sagemaker-core
-- python313Packages.sagemaker-core.dist
-- python313Packages.sagemaker.dist
+- vscode-extensions.augment.vscode-augment
 
 ---
-### `aarch64-darwin`
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.sagemaker
-- python312Packages.sagemaker-core
-- python312Packages.sagemaker-core.dist
-- python312Packages.sagemaker.dist
-- python313Packages.sagemaker
-- python313Packages.sagemaker-core
-- python313Packages.sagemaker-core.dist
-- python313Packages.sagemaker.dist
+- vscode-extensions.augment.vscode-augment
