@@ -1,57 +1,43 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-shelly-exporter: 1.0.0 -> 0-unstable-2025-03-19
-Date: Sun, 21 Dec 2025 21:14:58 +0000
-Message-ID: <473086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-shelly-exporter: 1.0.0 -> 0-unstable-2025-03-19
+Date: Sun, 21 Dec 2025 21:14:59 +0000
+Message-ID: <473086.patch.5c42bb011177@nixpkgs.nixlore.dev>
+In-Reply-To: <473086@nixpkgs.nixlore.dev>
+References: <473086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473086/commits/5c42bb011177e9e894ef9ab8dea8e4600f7ac9aa
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-tag has been pulled.
-
-Partially addresses #471645
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/servers/monitoring/prometheus/shelly-exporter.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473086
-base-commit: 111a4cdf6e0adf66937771678dfc061c0bcceb44
+diff --git a/pkgs/servers/monitoring/prometheus/shelly-exporter.nix b/pkgs/servers/monitoring/prometheus/shelly-exporter.nix
+index 955999592903..566d8c338077 100644
+--- a/pkgs/servers/monitoring/prometheus/shelly-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/shelly-exporter.nix
+@@ -5,15 +5,15 @@
+   nixosTests,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule {
+   pname = "shelly_exporter";
+-  version = "1.0.0";
++  version = "0-unstable-2025-03-19";
+ 
+   src = fetchFromGitHub {
+     owner = "aexel90";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-L0TuBDq5eEahQvzqd1WuvmXuQbbblCM+Nvj15IybnVo=";
++    repo = "shelly_exporter";
++    rev = "2e82fb01ec9337f6e2c68267e6d43c0f1677c481";
++    hash = "sha256-FYz0hmZiVWL6/bBccOBzFVpjN8HqbG+7+uODC2LwxZk=";
+   };
+ 
+   vendorHash = "sha256-BCrge2xLT4b4wpYA+zcsH64a/nfV8+HeZF7L49p2gEw=";
