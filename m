@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.8.4 -> 7.8.5
-Date: Sun, 21 Dec 2025 18:13:51 +0000
-Message-ID: <473043.patch.30e115e05329@nixpkgs.nixlore.dev>
-In-Reply-To: <473043@nixpkgs.nixlore.dev>
-References: <473043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
+Date: Sun, 21 Dec 2025 18:15:01 +0000
+Message-ID: <473038.closed.1766340901@nixpkgs.nixlore.dev>
+In-Reply-To: <473038@nixpkgs.nixlore.dev>
+References: <473038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473043/commits/30e115e053295166870eed45eaa9daca3d9c12ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index 3bea4d6018b3..0b9996f402a3 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule rec {
-   pname = "aws-vault";
--  version = "7.8.4";
-+  version = "7.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${version}";
--    hash = "sha256-I2FjIiPRDsOSRD/ufcmv1DRlMNMhL9QMR8CpnpjGDM8=";
-+    hash = "sha256-tJqqJl+X5LpVJXB6QGqNkjZxTSo44IK/IY/yVk2DLjQ=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-MPVssudvDjGlIgVw3ddHjQ2sJAOWy5p51hK26aVooWY=";
-+  vendorHash = "sha256-tuOrD2NjcjmjosI1bW2F7xEwGLNOMDNxFpEfODF9FHs=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Closed without merging.
