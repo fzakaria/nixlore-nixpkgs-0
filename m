@@ -1,37 +1,17 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: 2.4.3 -> 2.4.4
-Date: Sun, 21 Dec 2025 06:10:31 +0000
-Message-ID: <472644.c3678500946@nixpkgs.nixlore.dev>
-In-Reply-To: <472644@nixpkgs.nixlore.dev>
-References: <472644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: add passthru.nix-cli
+Date: Sun, 21 Dec 2025 06:24:10 +0000
+Message-ID: <472743.r3601537347@nixpkgs.nixlore.dev>
+In-Reply-To: <472743@nixpkgs.nixlore.dev>
+References: <472743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472644#issuecomment-3678500946
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472743#pullrequestreview-3601537347
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 472644`
-Commit: [`887b6b6452b836fbd317f4d3549032cdd18e88ef`](https://github.com/NixOS/nixpkgs/commit/887b6b6452b836fbd317f4d3549032cdd18e88ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/887b6b6452b836fbd317f4d3549032cdd18e88ef..pull/472644/head))
-Merge: [`71b467da2cefd9e29bafe714ebf1d0d08d58ea2b`](https://github.com/NixOS/nixpkgs/commit/71b467da2cefd9e29bafe714ebf1d0d08d58ea2b)
-
-Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/20405248445
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-verge-rev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clash-verge-rev
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
