@@ -1,27 +1,36 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3
-Date: Sun, 21 Dec 2025 16:04:06 +0000
-Message-ID: <472992.patch.c3aa3d92ab87@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] fetchurl: mirrorList: simplify expression
+Date: Sun, 21 Dec 2025 16:04:07 +0000
+Message-ID: <472992.patch.270ee9e19b1c@nixpkgs.nixlore.dev>
 In-Reply-To: <472992@nixpkgs.nixlore.dev>
 References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/c3aa3d92ab87754d733141b3520d582c88f2c5f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/270ee9e19b1cc1daf31a0aed0d9fc6c765d4c1fd
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 ---
- .../source/idea_maven_artefacts.json          | 5568 ++++++++++-------
- .../source/pycharm_maven_artefacts.json       | 5568 ++++++++++-------
- .../editors/jetbrains/source/sources.json     |   36 +-
- 3 files changed, 6308 insertions(+), 4864 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-[nixlore: this patch is 942487 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json b/pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json
-diff --git a/pkgs/applications/editors/jetbrains/source/pycharm_maven_artefacts.json b/pkgs/applications/editors/jetbrains/source/pycharm_maven_artefacts.json
-diff --git a/pkgs/applications/editors/jetbrains/source/sources.json b/pkgs/applications/editors/jetbrains/source/sources.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c3aa3d92ab87754d733141b3520d582c88f2c5f5.patch
+diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+index 7747a3a8f0fe..3e16efd619a2 100644
+--- a/pkgs/build-support/fetchurl/default.nix
++++ b/pkgs/build-support/fetchurl/default.nix
+@@ -227,11 +227,7 @@ lib.extendMkDerivation {
+         let
+           mirrorSplit = lib.match "mirror://([[:alpha:]]+)/(.+)" url;
+           mirrorName = lib.head mirrorSplit;
+-          mirrorList =
+-            if lib.hasAttr mirrorName mirrors then
+-              mirrors."${mirrorName}"
+-            else
+-              throw "unknown mirror:// site ${mirrorName}";
++          mirrorList = mirrors."${mirrorName}" or (throw "unknown mirror:// site ${mirrorName}");
+         in
+         if mirrorSplit == null || mirrorName == null then
+           url
