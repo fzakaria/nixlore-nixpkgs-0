@@ -1,48 +1,57 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jellyfin: Use `finalAttrs`
-Date: Sun, 21 Dec 2025 10:36:18 +0000
-Message-ID: <472929.patch.505db4544c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] jellyfin-web: Use `finalAttrs`
+Date: Sun, 21 Dec 2025 10:36:19 +0000
+Message-ID: <472929.patch.1f0bad4d4171@nixpkgs.nixlore.dev>
 In-Reply-To: <472929@nixpkgs.nixlore.dev>
 References: <472929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472929/commits/505db4544c65e0992baac01e526331ef1166008f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472929/commits/1f0bad4d41715c22c5814669dd966dc1a73ae765
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jellyfin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/je/jellyfin-web/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
-index 8692577f60bb..f734c79916e7 100644
---- a/pkgs/by-name/je/jellyfin/package.nix
-+++ b/pkgs/by-name/je/jellyfin/package.nix
-@@ -12,14 +12,14 @@
-   versionCheckHook,
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 42f6553147c8..a5fba27c594d 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -11,16 +11,16 @@
+   giflib,
+   jellyfin,
  }:
+-buildNpmPackage rec {
++buildNpmPackage (finalAttrs: {
+   pname = "jellyfin-web";
+   version = "10.11.5";
  
--buildDotnetModule rec {
-+buildDotnetModule (finalAttrs: {
-   pname = "jellyfin";
-   version = "10.11.5"; # ensure that jellyfin-web has matching version
+   src =
+-    assert version == jellyfin.version;
++    assert finalAttrs.version == jellyfin.version;
+     fetchFromGitHub {
+       owner = "jellyfin";
+       repo = "jellyfin-web";
+-      tag = "v${version}";
++      tag = "v${finalAttrs.version}";
+       hash = "sha256-9gDGREPORJILjVqw+Kk56+5qS/TQUd8OFmsEXL7KPAE=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-MOzMSubYkxz2kwpvamaOwz3h8drEgeSoiE9Gwassmbk=";
-   };
+@@ -28,7 +28,7 @@ buildNpmPackage rec {
  
-@@ -67,6 +67,6 @@ buildDotnetModule rec {
+   postPatch = ''
+     substituteInPlace webpack.common.js \
+-      --replace-fail "git describe --always --dirty" "echo ${src.rev}" \
++      --replace-fail "git describe --always --dirty" "echo ${finalAttrs.src.rev}" \
+   '';
+ 
+   npmDepsHash = "sha256-AYGWZ5QvmQl8+ayjzkWuBra+QUvde36ReIJ7Fxk89VM=";
+@@ -71,4 +71,4 @@ buildNpmPackage rec {
        jojosch
      ];
-     mainProgram = "jellyfin";
--    platforms = dotnet-runtime.meta.platforms;
-+    platforms = finalAttrs.dotnet-runtime.meta.platforms;
    };
 -}
 +})
