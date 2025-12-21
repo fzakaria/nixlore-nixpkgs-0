@@ -1,15 +1,58 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/os-prober.nix: fix
-Date: Sun, 21 Dec 2025 17:29:26 +0000
-Message-ID: <467245.c3679123717@nixpkgs.nixlore.dev>
-In-Reply-To: <467245@nixpkgs.nixlore.dev>
-References: <467245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prometheus-fastcom-exporter: init module
+Date: Sun, 21 Dec 2025 20:05:13 +0000
+Message-ID: <467350.c3679380190@nixpkgs.nixlore.dev>
+In-Reply-To: <467350@nixpkgs.nixlore.dev>
+References: <467350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467245#issuecomment-3679123717
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467350#issuecomment-3679380190
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will self merge soon if nobody opposes
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467350`
+Commit: `0dd6f5c53275f4362b721ceabfe860fd5af57a98`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- prometheus-fastcom-exporter
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- prometheus-fastcom-exporter
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-fastcom-exporter
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-fastcom-exporter
