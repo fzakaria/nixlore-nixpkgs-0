@@ -1,28 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.14.0 -> 0.14.1
-Date: Sun, 21 Dec 2025 14:41:53 +0000
-Message-ID: <472957.c3678856251@nixpkgs.nixlore.dev>
-In-Reply-To: <472957@nixpkgs.nixlore.dev>
-References: <472957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifm: 2015-11-08 -> 5.5
+Date: Sun, 21 Dec 2025 14:44:29 +0000
+Message-ID: <472869.rc2637868786@nixpkgs.nixlore.dev>
+In-Reply-To: <472869.patch.18f3b4922d3c@nixpkgs.nixlore.dev>
+References: <472869@nixpkgs.nixlore.dev> <472869.patch.18f3b4922d3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472957#issuecomment-3678856251
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472869#discussion_r2637868786
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@quantenzitrone wants to merge this PR.
+> diff --git a/pkgs/by-name/if/ifm/package.nix b/pkgs/by-name/if/ifm/package.nix
+> @@ -1,29 +1,33 @@
+> [...]
+> -  src = fetchzip {
+> -    url = "https://bitbucket.org/zondo/ifm/get/dca0774e4d3a.zip";
+> -    sha256 = "14af21qjd5jvsscm6vxpsdrnipdr33g6niagzmykrhyfhwcbjahi";
+> +  src = fetchFromSourcehut {
+> +    owner = "~zondo";
+> +    repo = "ifm";
+> +    tag = finalAttrs.version;
+> +    sha256 = "sha256-RA0F8hccVJTq/F4l27CwhxynTqVuLJaYBiUfd/UfvPc=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: quantenzitrone is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: quantenzitrone is a maintainer of all touched packages.
+```suggestion
+    hash = "sha256-RA0F8hccVJTq/F4l27CwhxynTqVuLJaYBiUfd/UfvPc=";
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Please avoid using `sha256`, especially with a SRI hash.
