@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
-Date: Sun, 21 Dec 2025 18:22:31 +0000
-Message-ID: <473038.r3601896397@nixpkgs.nixlore.dev>
-In-Reply-To: <473038@nixpkgs.nixlore.dev>
-References: <473038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanri: 0.8.1 -> 0.8.2
+Date: Sun, 21 Dec 2025 18:28:16 +0000
+Message-ID: <472922.c3679271767@nixpkgs.nixlore.dev>
+In-Reply-To: <472922@nixpkgs.nixlore.dev>
+References: <472922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038#pullrequestreview-3601896397
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472922#issuecomment-3679271767
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
