@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-backup: 0.57.0 -> 0.58.0
-Date: Sun, 21 Dec 2025 20:54:30 +0000
-Message-ID: <473082.patch.4c7ab1805aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <473082@nixpkgs.nixlore.dev>
-References: <473082@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] python312Packages.mypy-boto3-iot: 1.42.11 -> 1.42.14
+Date: Sun, 21 Dec 2025 20:54:31 +0000
+Message-ID: <473081.patch.d7b9e82e7fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <473081@nixpkgs.nixlore.dev>
+References: <473081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473082/commits/4c7ab1805aa21f1efa26b6219e6bf8d074c5bd26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473081/commits/d7b9e82e7fc29fd337f005076b01b0ae59a486b9
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/github-backup/package.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/github-backup/package.nix b/pkgs/by-name/gi/github-backup/package.nix
-index 9e6c2bd230f0..e06a70ba329a 100644
---- a/pkgs/by-name/gi/github-backup/package.nix
-+++ b/pkgs/by-name/gi/github-backup/package.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 844331bcbc72..ae65364c98f5 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -633,8 +633,8 @@ in
+       "sha256-rXXlHFkPI9DeMO2j+a0kLrieNt73t8//2UnUM2JskfI=";
  
- python3Packages.buildPythonApplication rec {
-   pname = "github-backup";
--  version = "0.57.0";
-+  version = "0.58.0";
-   pyproject = true;
+   mypy-boto3-iot =
+-    buildMypyBoto3Package "iot" "1.42.11"
+-      "sha256-tYIcS9H15aIWVt/dfGtBQGuQIAZbva6zDyrlT8Yytbc=";
++    buildMypyBoto3Package "iot" "1.42.14"
++      "sha256-MMdIYRtWfA+JZ9F7s3/RbswInpLbf6v4mdecmtAJahI=";
  
-   src = fetchFromGitHub {
-     owner = "josegonzalez";
-     repo = "python-github-backup";
-     tag = version;
--    hash = "sha256-ISJBa+fyj+ko8dW4x1yIo7tlWT8Jlylbo4lzq23whOg=";
-+    hash = "sha256-i1o8GX3xxWft04sLspq9Oy2a46ldJeFqs5OgEjTti4E=";
-   };
- 
-   build-system = with python3Packages; [
+   mypy-boto3-iot-data =
+     buildMypyBoto3Package "iot-data" "1.42.3"
