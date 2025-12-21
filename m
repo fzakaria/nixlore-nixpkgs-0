@@ -1,33 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] python312Packages.mypy-boto3-emr-serverless: 1.42.3 -> 1.42.14
+Subject: [PATCH 1/1] github-backup: 0.57.0 -> 0.58.0
 Date: Sun, 21 Dec 2025 20:54:30 +0000
-Message-ID: <473081.patch.016f37caf82a@nixpkgs.nixlore.dev>
-In-Reply-To: <473081@nixpkgs.nixlore.dev>
-References: <473081@nixpkgs.nixlore.dev>
+Message-ID: <473082.patch.4c7ab1805aa2@nixpkgs.nixlore.dev>
+In-Reply-To: <473082@nixpkgs.nixlore.dev>
+References: <473082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473081/commits/016f37caf82a48cb7a39f0b3ea4a985d0cc634af
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473082/commits/4c7ab1805aa21f1efa26b6219e6bf8d074c5bd26
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/by-name/gi/github-backup/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index cb8f480714a4..844331bcbc72 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -506,8 +506,8 @@ in
-       "sha256-aSceDS6MkuNWdpvaZoeYGFeE8tApcoHus7FIlIlsX3M=";
+diff --git a/pkgs/by-name/gi/github-backup/package.nix b/pkgs/by-name/gi/github-backup/package.nix
+index 9e6c2bd230f0..e06a70ba329a 100644
+--- a/pkgs/by-name/gi/github-backup/package.nix
++++ b/pkgs/by-name/gi/github-backup/package.nix
+@@ -10,14 +10,14 @@
  
-   mypy-boto3-emr-serverless =
--    buildMypyBoto3Package "emr-serverless" "1.42.3"
--      "sha256-N975AhqJFTeUcfAob8UcArGMnoDrp6T023OtmEJK4DY=";
-+    buildMypyBoto3Package "emr-serverless" "1.42.14"
-+      "sha256-YYzouh8r3aiFTMmJpKOCnzVWMRvCn2YRxzf2astHq40=";
+ python3Packages.buildPythonApplication rec {
+   pname = "github-backup";
+-  version = "0.57.0";
++  version = "0.58.0";
+   pyproject = true;
  
-   mypy-boto3-entityresolution =
-     buildMypyBoto3Package "entityresolution" "1.42.10"
+   src = fetchFromGitHub {
+     owner = "josegonzalez";
+     repo = "python-github-backup";
+     tag = version;
+-    hash = "sha256-ISJBa+fyj+ko8dW4x1yIo7tlWT8Jlylbo4lzq23whOg=";
++    hash = "sha256-i1o8GX3xxWft04sLspq9Oy2a46ldJeFqs5OgEjTti4E=";
+   };
+ 
+   build-system = with python3Packages; [
