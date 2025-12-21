@@ -1,19 +1,37 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: fix exploit in create_invite_route function
-Date: Sun, 21 Dec 2025 16:32:14 +0000
-Message-ID: <472955.r3601814912@nixpkgs.nixlore.dev>
-In-Reply-To: <472955@nixpkgs.nixlore.dev>
-References: <472955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ravedude: enable building on darwin
+Date: Sun, 21 Dec 2025 16:35:18 +0000
+Message-ID: <472986.c3679077557@nixpkgs.nixlore.dev>
+In-Reply-To: <472986@nixpkgs.nixlore.dev>
+References: <472986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472955#pullrequestreview-3601814912
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472986#issuecomment-3679077557
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Command: `nixpkgs-review pr 472986`
+Commit: [`2706482ff5d847b2b545e9e0b24116102f43512d`](https://github.com/NixOS/nixpkgs/commit/2706482ff5d847b2b545e9e0b24116102f43512d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2706482ff5d847b2b545e9e0b24116102f43512d..pull/472986/head))
+Merge: [`8a0989f0c83c3b627ffbfca3af1e16dd8f24f7de`](https://github.com/NixOS/nixpkgs/commit/8a0989f0c83c3b627ffbfca3af1e16dd8f24f7de)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20412618926
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ravedude
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ravedude
