@@ -1,36 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diylc: 5.6.0 -> 5.7.0
-Date: Sun, 21 Dec 2025 22:45:01 +0000
-Message-ID: <473101.patch.ae86f891ce3b@nixpkgs.nixlore.dev>
-In-Reply-To: <473101@nixpkgs.nixlore.dev>
-References: <473101@nixpkgs.nixlore.dev>
+Subject: Build failure: qcdnum
+Date: Sun, 21 Dec 2025 22:46:07 +0000
+Message-ID: <473102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473101/commits/ae86f891ce3b145903b0b1e8493cd58a6bd7b089
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473102
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diylc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/di/diylc/package.nix b/pkgs/by-name/di/diylc/package.nix
-index 09d87a00cc9a..46960527adc4 100644
---- a/pkgs/by-name/di/diylc/package.nix
-+++ b/pkgs/by-name/di/diylc/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "diylc";
--  version = "5.6.0";
-+  version = "5.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/bancika/diy-layout-creator/releases/download/v${finalAttrs.version}/diylc-${finalAttrs.version}-universal.zip";
--    hash = "sha256-y47md9kaiqpmx+ZNTm5PCHiNMMR9zjsvjc2xpVD6FAk=";
-+    hash = "sha256-0402HeOQrLJSor4bERyAkIO65kUYMLq2wo1ZgKLcMn4=";
-   };
- 
-   nativeBuildInputs = [
+- Stable (25.11)
+
+### Steps to reproduce
+
+build the src attribute
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+✦2 ❯ nix-build --expr 'with import /home/jrestivo/dev/nixpkgs2 {config.allowUnfree = true;}; qcdnum.src' --substituters ""
+this derivation will be built:
+  /nix/store/1qzhdc6ji6c0y2pz1l47l448s2jw1g66-qcdnum-18-00-00.tar.gz.drv
+building '/nix/store/1qzhdc6ji6c0y2pz1l47l448s2jw1g66-qcdnum-18-00-00.tar.gz.drv'...
+structuredAttrs is enabled
+
+trying https://lcgpackages.web.cern.ch/tarFiles/sources/qcdnum-18-00-00.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries
+Warning: left.
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+Warning: Problem (retrying all errors). Will retry in 4 seconds. 1 retry left.
+```
+
+### Additional context
+
+The source is a 404. I'm not sure where to find the new source--might make sense to drop it if there is no mirror anywhere
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@veprbl 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473102
