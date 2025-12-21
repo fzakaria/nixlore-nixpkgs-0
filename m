@@ -1,79 +1,21 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Sun, 21 Dec 2025 15:50:37 +0000
-Message-ID: <470774.c3678920575@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 15:50:51 +0000
+Message-ID: <470774.c3678921023@nixpkgs.nixlore.dev>
 In-Reply-To: <470774@nixpkgs.nixlore.dev>
 References: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3678920575
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3678921023
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I searched the issues and PR, and found this: https://github.com/NixOS/nixpkgs/pull/402057#pullrequestreview-2836452311
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I knew this sounded familiar... @ShadowRZ do you have an idea why this could be happening?
 
-Command: `nixpkgs-review pr 470774`
-Commit: [`7cfb37ff8bc4ac8b354ddc10c206334d4114727c`](https://github.com/NixOS/nixpkgs/commit/7cfb37ff8bc4ac8b354ddc10c206334d4114727c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cfb37ff8bc4ac8b354ddc10c206334d4114727c..pull/470774/head))
-Merge: [`ae9f35a8737cc272d4c50381fff2e2ec8646d351`](https://github.com/NixOS/nixpkgs/commit/ae9f35a8737cc272d4c50381fff2e2ec8646d351)
+What's even weirder is that I'm able to build locally just fine this time around - this time it's GHA failing. But I think there might be something deeper going on here then, that we should probably fix.
 
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/20411995826
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- jetbrains.idea-oss
-- jetbrains.pycharm-oss
-
-  :white_check_mark: 13 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- jetbrains.idea-oss
-- jetbrains.pycharm-oss
-
-  :white_check_mark: 13 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Edit: Also should have probably added you as reviewer in the first place, since you wrote the build scripts. Do you maybe want to be added as maintainer?
