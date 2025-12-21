@@ -1,15 +1,27 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashpump: fix dead src url
-Date: Sun, 21 Dec 2025 11:26:01 +0000
-Message-ID: <472928.c3678708159@nixpkgs.nixlore.dev>
-In-Reply-To: <472928@nixpkgs.nixlore.dev>
-References: <472928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.80.4 -> 0.81.0
+Date: Sun, 21 Dec 2025 11:29:13 +0000
+Message-ID: <472776.c3678710336@nixpkgs.nixlore.dev>
+In-Reply-To: <472776@nixpkgs.nixlore.dev>
+References: <472776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472928#issuecomment-3678708159
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472776#issuecomment-3678710336
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still works though and is quite useful so maybe worth keeping it on life support at least till it breaks
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472776`
+Commit: `9f8db64bd65626b3914f933de804c04957172ce2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- portfolio
