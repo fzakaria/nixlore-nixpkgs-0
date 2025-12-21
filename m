@@ -1,27 +1,28 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smoked-salmon: init at 0.9.7.4
-Date: Sun, 21 Dec 2025 10:08:57 +0000
-Message-ID: <472425.rc2637724684@nixpkgs.nixlore.dev>
-In-Reply-To: <472425.rc2637001299@nixpkgs.nixlore.dev>
-References: <472425@nixpkgs.nixlore.dev> <472425.rc2637001299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maccy: 2.5.1 -> 2.6.1
+Date: Sun, 21 Dec 2025 10:13:37 +0000
+Message-ID: <472266.c3678662188@nixpkgs.nixlore.dev>
+In-Reply-To: <472266@nixpkgs.nixlore.dev>
+References: <472266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472425#discussion_r2637724684
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472266#issuecomment-3678662188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycambia/default.nix b/pkgs/development/python-modules/pycambia/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "KyokoMiki";
-> +    repo = "pycambia";
-> +    rev = version;
-> +    hash = "sha256-ZflLy6Qa4tBlPZkTya3ELu463qcnRcMS57a6FfHpSNE=";
-> +  };
-> +
-> +  patches = [ ./add-Cargo.lock.patch ];
+@baongoc124 wants to merge this PR.
 
-Sounds good. PR has been merged. Added the patch via `fetchpatch` now. When the package gets updated the patch can be removed.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: baongoc124 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: baongoc124 is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
