@@ -1,33 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.davidanson.vscode-markdownlint: 0.60.0 -> 0.61.1
-Date: Sun, 21 Dec 2025 21:41:56 +0000
-Message-ID: <473089.patch.e1c08cf99292@nixpkgs.nixlore.dev>
-In-Reply-To: <473089@nixpkgs.nixlore.dev>
-References: <473089@nixpkgs.nixlore.dev>
+Subject: Build failure: q2pro
+Date: Sun, 21 Dec 2025 21:46:07 +0000
+Message-ID: <473090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473089/commits/e1c08cf9929215db46f0e1bf1ffa9be6dfb1e4f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473090
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 172ab4667e62..b18075249731 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1225,8 +1225,8 @@ let
-         mktplcRef = {
-           name = "vscode-markdownlint";
-           publisher = "DavidAnson";
--          version = "0.60.0";
--          hash = "sha256-Buwa63HahT96qhhuvARW7p1u9kbkoEyA9usoh60m3KE=";
-+          version = "0.61.1";
-+          hash = "sha256-3O4ii6RUuw35pv95zJwJhgnI/8ryAnSKfnHC01l3FDw=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DavidAnson.vscode-markdownlint/changelog";
+- Stable (25.11)
+
+### Steps to reproduce
+
+build the src attribute
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+✦3 ❯ nix-build --expr 'with import /home/jrestivo/dev/nixpkgs2 {config.allowUnfree = true;}; q2pro.src' --substituters ""
+this derivation will be built:
+  /nix/store/6d1c35w91b6p79fq89iixw8x1hz0fnb0-source.drv
+building '/nix/store/6d1c35w91b6p79fq89iixw8x1hz0fnb0-source.drv'...
+structuredAttrs is enabled
+
+trying https://github.com/skullernet/q2pro/archive/3aa0d40ba58935154b0d2a02116021bfbb4f17e8.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+```
+
+### Additional context
+
+Source is a 404. I'm not finding any other forks with the skuller changes. 
+
+Partially addresses #471645 
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+
+@carlossless 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473090
