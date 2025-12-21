@@ -1,55 +1,83 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <jawsi@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] muvm: 0.4.1 -> 0.5.0
-Date: Sun, 21 Dec 2025 01:56:02 +0000
-Message-ID: <472855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] muvm: 0.4.1 -> 0.5.0
+Date: Sun, 21 Dec 2025 01:56:03 +0000
+Message-ID: <472855.patch.b942e78a577a@nixpkgs.nixlore.dev>
+In-Reply-To: <472855@nixpkgs.nixlore.dev>
+References: <472855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472855/commits/b942e78a577a478f76c818a1c5848a56c6f0b546
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates muvm to 0.5.0 and also simplifies the derivation on top of that (updatescript, finalAttrs and the pre-exec script). Have tested with https://github.com/dramforever/nixos-muvm-steam/ on my asahi mba m1.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/mu/muvm/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472855
-base-commit: e4e07f83de65ea49fbb7064d08904e8fa6f93c24
+diff --git a/pkgs/by-name/mu/muvm/package.nix b/pkgs/by-name/mu/muvm/package.nix
+index fafd024a3b0e..d4e277033e87 100644
+--- a/pkgs/by-name/mu/muvm/package.nix
++++ b/pkgs/by-name/mu/muvm/package.nix
+@@ -9,11 +9,11 @@
+   systemd,
+   udev,
+   pkg-config,
+-  procps,
+   fex,
+   writeShellApplication,
+   coreutils,
+   makeBinaryWrapper,
++  nix-update-script,
+ # TODO: Enable again when sommelier is not broken.
+ # For now, don't give false impression of sommelier being supported.
+ # sommelier,
+@@ -50,25 +50,22 @@ let
+     "--execute-pre=${lib.getExe initScript}"
+   ];
+ in
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "muvm";
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AsahiLinux";
+     repo = "muvm";
+-    rev = "muvm-${version}";
+-    hash = "sha256-1XPhVEj7iqTxdWyYwNk6cbb9VRGuhpvvowYDPJb1cWU=";
++    tag = "muvm-${finalAttrs.version}";
++    hash = "sha256-k3Jj/Tzu5ZfnADMiVG7pAPqosrkZvhmehi0NMbyudN0=";
+   };
+ 
+-  cargoHash = "sha256-fkvdS0c1Ib8Kto44ou06leXy731cpMHXevyFR5RROt4=";
++  cargoHash = "sha256-jFNyQD2Hf1K5+wHDRD2WG70IJfZbL+hT/gtjeUnt5Mk=";
+ 
+   postPatch = ''
+     substituteInPlace crates/muvm/src/guest/bin/muvm-guest.rs \
+       --replace-fail "/usr/lib/systemd/systemd-udevd" "${systemd}/lib/systemd/systemd-udevd"
+-
+-    substituteInPlace crates/muvm/src/monitor.rs \
+-      --replace-fail "/sbin/sysctl" "${lib.getExe' procps "sysctl"}"
+   ''
+   # Only patch FEX path if we're aarch64, otherwise we don't want the derivation to pull in FEX in any way
+   + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+@@ -95,6 +92,10 @@ rustPlatform.buildRustPackage rec {
+     wrapProgram $out/bin/muvm ${wrapArgs}
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Run programs from your system in a microVM";
+     homepage = "https://github.com/AsahiLinux/muvm";
+@@ -106,4 +107,4 @@ rustPlatform.buildRustPackage rec {
+     inherit (libkrun.meta) platforms;
+     mainProgram = "muvm";
+   };
+-}
++})
