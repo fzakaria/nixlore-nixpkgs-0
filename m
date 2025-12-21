@@ -1,17 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failures: many packages src attribute is a 404
-Date: Sun, 21 Dec 2025 11:03:21 +0000
-Message-ID: <471645.c3678692507@nixpkgs.nixlore.dev>
-In-Reply-To: <471645@nixpkgs.nixlore.dev>
-References: <471645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: 3.3.121 -> 3.3.125
+Date: Sun, 21 Dec 2025 11:19:19 +0000
+Message-ID: <471784.merged.1766315959@nixpkgs.nixlore.dev>
+In-Reply-To: <471784@nixpkgs.nixlore.dev>
+References: <471784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471645#issuecomment-3678692507
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471784
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for the 🧹!
-
-How did you find all these packages? I'm just curious, because I like to do cleanups like these as well.
+Merged into master as 0535ac8eb942288d3afa364cb3d9ece1a1cc9222.
