@@ -1,60 +1,15 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: 2.0.74 -> 2.0.75
-Date: Sun, 21 Dec 2025 18:33:11 +0000
-Message-ID: <473049.patch.2759189fcfe5@nixpkgs.nixlore.dev>
-In-Reply-To: <473049@nixpkgs.nixlore.dev>
-References: <473049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
+Date: Sun, 21 Dec 2025 18:33:22 +0000
+Message-ID: <473038.merged.1766342002@nixpkgs.nixlore.dev>
+In-Reply-To: <473038@nixpkgs.nixlore.dev>
+References: <473038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473049/commits/2759189fcfe5c67d2f23131200d997ca7a806849
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-code/package-lock.json | 4 ++--
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index 14fb07b88ae0..abfde5d6bcd2 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@anthropic-ai/claude-code",
--  "version": "2.0.74",
-+  "version": "2.0.75",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@anthropic-ai/claude-code",
--      "version": "2.0.74",
-+      "version": "2.0.75",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 323d75a6476e..a156594d28f7 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -11,14 +11,14 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "claude-code";
--  version = "2.0.74";
-+  version = "2.0.75";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
--    hash = "sha256-J3m1KUO8Bkzwh3fLI96LoWw6VsSwoETcSq2IufeRW9E=";
-+    hash = "sha256-3BdinltHR29yYz+celc46MoZO8qAyLnRkJYhL2b7MFU=";
-   };
- 
--  npmDepsHash = "sha256-kwJDSBAepJ1IVLzf4sydTZpvr6pERD9d7kr+KYC5Y/o=";
-+  npmDepsHash = "sha256-mgIWUIUDryDbgmS7MBGmGMtYD46oxYPPybsnvwQVZFA=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+Merged into staging-nixos as d92256549272af008b834ebcea159b5d11e7fdea.
