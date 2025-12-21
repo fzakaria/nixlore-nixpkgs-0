@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-material: 9.7.1 -> 9.7.5
-Date: Sun, 21 Dec 2025 07:53:15 +0000
-Message-ID: <472902.patch.45ac3bf089ec@nixpkgs.nixlore.dev>
-In-Reply-To: <472902@nixpkgs.nixlore.dev>
-References: <472902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.85.117 -> 1.85.118
+Date: Sun, 21 Dec 2025 07:54:51 +0000
+Message-ID: <472602.c3678565824@nixpkgs.nixlore.dev>
+In-Reply-To: <472602@nixpkgs.nixlore.dev>
+References: <472602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472902/commits/45ac3bf089ecdcf49a71093e0f7783ae4adabb28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472602#issuecomment-3678565824
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index 5c3f2b43c712..cc432c147494 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocs-material";
--  version = "9.7.1";
-+  version = "9.7.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "squidfunk";
-     repo = "mkdocs-material";
-     tag = version;
--    hash = "sha256-+DMxYTj3PYjhv3M3XQS+XgLRSMFAfFeZYiMEzl7Wo6o=";
-+    hash = "sha256-oNa6yiB/+erO4wO23WXkmI8Nu6OALMAZID/Fmwof2T0=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472602`
+Commit: [`2e37276cee9d1ec1c2b7131f4f9fd3eda44f96c3`](https://github.com/NixOS/nixpkgs/commit/2e37276cee9d1ec1c2b7131f4f9fd3eda44f96c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e37276cee9d1ec1c2b7131f4f9fd3eda44f96c3..pull/472602/head))
+Merge: [`aba9448ec913c896d9855773c6bbd34890e34512`](https://github.com/NixOS/nixpkgs/commit/aba9448ec913c896d9855773c6bbd34890e34512)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/20406717645
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- brave
