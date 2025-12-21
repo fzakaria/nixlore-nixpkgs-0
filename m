@@ -1,35 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantus: init at 0.4.0
-Date: Sun, 21 Dec 2025 19:59:24 +0000
-Message-ID: <472964.rc2638069513@nixpkgs.nixlore.dev>
-In-Reply-To: <472964.patch.84664fb9bbc8@nixpkgs.nixlore.dev>
-References: <472964@nixpkgs.nixlore.dev> <472964.patch.84664fb9bbc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.geojson: jailbreak
+Date: Sun, 21 Dec 2025 20:17:26 +0000
+Message-ID: <472728.rc2638080459@nixpkgs.nixlore.dev>
+In-Reply-To: <472728.patch.cf7e37e2b425@nixpkgs.nixlore.dev>
+References: <472728@nixpkgs.nixlore.dev> <472728.patch.cf7e37e2b425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472964#discussion_r2638069513
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472728#discussion_r2638080459
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cantus/package.nix b/pkgs/by-name/ca/cantus/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    vulkan-loader
-> +  ];
-> +
-> +  buildInputs = [
-> +    stdenv.cc.cc.lib
-> +    libxkbcommon
-> +  ]
-> +  ++ runtimeDependencies;
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
 
-`runtimeDependencies` is not a standard attr, let's not use it
-```suggestion
-  buildInputs = [
-    stdenv.cc.cc.lib
-    libxkbcommon
-    wayland
-    vulkan-loader
-  ];
-```
+Instead of adding `unmarkBroken`, you'll need to run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` after removing the package from `broken.yml`.
