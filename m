@@ -1,88 +1,43 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] concurrently: 8.2.2 -> 9.2.1
-Date: Sun, 21 Dec 2025 00:51:48 +0000
-Message-ID: <472846.patch.60f97180d3aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] concurrently: add version checking
+Date: Sun, 21 Dec 2025 00:51:49 +0000
+Message-ID: <472846.patch.2bb6c99fbfeb@nixpkgs.nixlore.dev>
 In-Reply-To: <472846@nixpkgs.nixlore.dev>
 References: <472846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472846/commits/60f97180d3aa1a81f09ab72769c276649376a5ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472846/commits/2bb6c99fbfeb59fd3f7071726677404672fb7b18
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/concurrently/package.nix | 25 ++++++++----------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+ pkgs/by-name/co/concurrently/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/co/concurrently/package.nix b/pkgs/by-name/co/concurrently/package.nix
-index 90f29f095e35..0f2f9a90ee2e 100644
+index 0f2f9a90ee2e..53a929890bce 100644
 --- a/pkgs/by-name/co/concurrently/package.nix
 +++ b/pkgs/by-name/co/concurrently/package.nix
-@@ -2,23 +2,22 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   makeWrapper,
-   nodejs,
--  pnpm_8,
-+  pnpm_10,
+@@ -7,6 +7,7 @@
+   pnpm_10,
    fetchPnpmDeps,
    pnpmConfigHook,
++  versionCheckHook,
    nix-update-script,
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "concurrently";
--  version = "8.2.2";
-+  version = "9.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-cli-tools";
-     repo = "concurrently";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VoyVYBOBMguFKnG2VItk1L5BbF72nO7bYJpb7adqICs=";
-+    hash = "sha256-PKbrYgQ6D0vxMSxx+aHBo09NJZh5YYfb9Fx9L5Ue8vM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -26,26 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
-       pname
-       version
-       src
--      patches
-       ;
--    pnpm = pnpm_8;
--    fetcherVersion = 1;
--    hash = "sha256-F1teWIABkK0mqZcK3RdGNKmexI/C59QWSrrD1jYbHt0=";
-+    pnpm = pnpm_10;
-+    fetcherVersion = 3;
-+    hash = "sha256-UVsmOneTICl3Ybmv7ebebkXmr1qwNh17dPhL0qlPgyg=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      name = "use-pnpm-8.patch";
--      url = "https://github.com/open-cli-tools/concurrently/commit/0b67a1a5a335396340f4347886fb9d0968a57555.patch";
--      hash = "sha256-mxid2Yl9S6+mpN7OLUCrJ1vS0bQ/UwNiGJ0DL6Zn//Q=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     makeWrapper
-     nodejs
-     pnpmConfigHook
--    pnpm_8
-+    pnpm_10
-   ];
- 
-   buildPhase = ''
-@@ -64,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper "${lib.getExe nodejs}" "$out/bin/concurrently" \
-       --add-flags "$out/lib/concurrently/dist/bin/concurrently.js"
-     ln -s "$out/bin/concurrently" "$out/bin/con"
-+    cp package.json "$out/lib/concurrently/"
- 
+@@ -59,6 +60,12 @@ stdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
