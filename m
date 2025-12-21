@@ -1,148 +1,41 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/keyd: cleanup/refactor, remove unused environment variable
+Subject: [PATCH 1/1] edl: 3.52.1-unstable-2025-09-10 -> 3.52.1-unstable-2025-12-17
 Date: Sun, 21 Dec 2025 03:15:40 +0000
-Message-ID: <472863.patch.b5d762ee2190@nixpkgs.nixlore.dev>
-In-Reply-To: <472863@nixpkgs.nixlore.dev>
-References: <472863@nixpkgs.nixlore.dev>
+Message-ID: <472864.patch.24758f9f348e@nixpkgs.nixlore.dev>
+In-Reply-To: <472864@nixpkgs.nixlore.dev>
+References: <472864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472863/commits/b5d762ee2190c46e4f5a8cb1570850a62def661b
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472864/commits/24758f9f348e9bced8fd521c311008c4c43e9107
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/keyd.nix | 102 +++++++++++------------
- 1 file changed, 47 insertions(+), 55 deletions(-)
+ pkgs/by-name/ed/edl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
-index 0dce1404306d..462e753f1063 100644
---- a/nixos/modules/services/hardware/keyd.nix
-+++ b/nixos/modules/services/hardware/keyd.nix
-@@ -7,60 +7,58 @@
- let
-   cfg = config.services.keyd;
+diff --git a/pkgs/by-name/ed/edl/package.nix b/pkgs/by-name/ed/edl/package.nix
+index 125d72eed9d2..0f3dbe007739 100644
+--- a/pkgs/by-name/ed/edl/package.nix
++++ b/pkgs/by-name/ed/edl/package.nix
+@@ -8,15 +8,15 @@
  
--  keyboardOptions =
--    { ... }:
--    {
--      options = {
--        ids = lib.mkOption {
--          type = lib.types.listOf lib.types.str;
--          default = [ "*" ];
--          example = [
--            "*"
--            "-0123:0456"
--          ];
--          description = ''
--            Device identifiers, as shown by {manpage}`keyd(1)`.
--          '';
--        };
-+  keyboardOptions = _: {
-+    options = {
-+      ids = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = [ "*" ];
-+        example = [
-+          "*"
-+          "-0123:0456"
-+        ];
-+        description = ''
-+          Device identifiers, as shown by {manpage}`keyd(1)`.
-+        '';
-+      };
+ python3Packages.buildPythonPackage {
+   pname = "edl";
+-  version = "3.52.1-unstable-2025-09-10";
++  version = "3.52.1-unstable-2025-12-17";
+   format = "setuptools";
  
--        settings = lib.mkOption {
--          type = (pkgs.formats.ini { }).type;
--          default = { };
--          example = {
--            main = {
--              capslock = "overload(control, esc)";
--              rightalt = "layer(rightalt)";
--            };
-+      settings = lib.mkOption {
-+        inherit (pkgs.formats.ini { }) type;
-+        default = { };
-+        example = {
-+          main = {
-+            capslock = "overload(control, esc)";
-+            rightalt = "layer(rightalt)";
-+          };
+   src = fetchFromGitHub {
+     owner = "bkerler";
+     repo = "edl";
+-    rev = "334028cd887a2960867750c403dbcad9cbe8c46b";
++    rev = "dffc6833ad51fb7e561c7c2bd26057edd18d9f7a";
+     fetchSubmodules = true;
+-    hash = "sha256-OYrncVbCJkeONeztfj7cB3QW1Q0tlF1b/LeuMqKiblk=";
++    hash = "sha256-wdcA+pw7kUA7kSWIv6Wi+vmFFWGuC5LLds1oeEeGpOE=";
+   };
  
--            rightalt = {
--              j = "down";
--              k = "up";
--              h = "left";
--              l = "right";
--            };
-+          rightalt = {
-+            j = "down";
-+            k = "up";
-+            h = "left";
-+            l = "right";
-           };
--          description = ''
--            Configuration, except `ids` section, that is written to {file}`/etc/keyd/<keyboard>.conf`.
--            Appropriate names can be used to write non-alpha keys, for example "equal" instead of "=" sign (see <https://github.com/NixOS/nixpkgs/issues/236622>).
--            See <https://github.com/rvaiya/keyd> how to configure.
--          '';
-         };
-+        description = ''
-+          Configuration, except `ids` section, that is written to {file}`/etc/keyd/<keyboard>.conf`.
-+          Appropriate names can be used to write non-alpha keys, for example "equal" instead of "=" sign (see <https://github.com/NixOS/nixpkgs/issues/236622>).
-+          See <https://github.com/rvaiya/keyd> how to configure.
-+        '';
-+      };
- 
--        extraConfig = lib.mkOption {
--          type = lib.types.lines;
--          default = "";
--          example = ''
--            [control+shift]
--            h = left
--          '';
--          description = ''
--            Extra configuration that is appended to the end of the file.
--            **Do not** write `ids` section here, use a separate option for it.
--            You can use this option to define compound layers that must always be defined after the layer they are comprised.
--          '';
--        };
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-+        default = "";
-+        example = ''
-+          [control+shift]
-+          h = left
-+        '';
-+        description = ''
-+          Extra configuration that is appended to the end of the file.
-+          **Do not** write `ids` section here, use a separate option for it.
-+          You can use this option to define compound layers that must always be defined after the layer they are comprised.
-+        '';
-       };
-     };
-+  };
- in
- {
-   imports = [
-@@ -128,17 +126,11 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       restartTriggers = lib.mapAttrsToList (
--        name: options: config.environment.etc."keyd/${name}.conf".source
-+        name: _options: config.environment.etc."keyd/${name}.conf".source
-       ) cfg.keyboards;
- 
--      # this is configurable in 2.4.2, later versions seem to remove this option.
--      # post-2.4.2 may need to set makeFlags in the derivation:
--      #
--      #     makeFlags = [ "SOCKET_PATH/run/keyd/keyd.socket" ];
--      environment.KEYD_SOCKET = "/run/keyd/keyd.sock";
--
-       serviceConfig = {
--        ExecStart = "${pkgs.keyd}/bin/keyd";
-+        ExecStart = lib.getExe pkgs.keyd;
-         Restart = "always";
- 
-         # TODO investigate why it doesn't work propeprly with DynamicUser
+   propagatedBuildInputs = with python3Packages; [
