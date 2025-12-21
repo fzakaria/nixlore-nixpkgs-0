@@ -1,386 +1,82 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [TEST] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3 + fetchurl: builder.sh: handle urls as a Bash array
-Date: Sun, 21 Dec 2025 16:29:13 +0000
-Message-ID: <472992.c3679073653@nixpkgs.nixlore.dev>
-In-Reply-To: <472992@nixpkgs.nixlore.dev>
-References: <472992@nixpkgs.nixlore.dev>
+Subject: Build failure: lato
+Date: Sun, 21 Dec 2025 16:30:34 +0000
+Message-ID: <473007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992#issuecomment-3679073653
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473007
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 472992`
-Commit: [`b60eaee19348eb4d3de034959659d24dead29c79`](https://github.com/NixOS/nixpkgs/commit/b60eaee19348eb4d3de034959659d24dead29c79) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b60eaee19348eb4d3de034959659d24dead29c79..pull/472992/head))
-Merge: [`7a3f62a07fa4e00e88ed48d94632bddcece7dbdc`](https://github.com/NixOS/nixpkgs/commit/7a3f62a07fa4e00e88ed48d94632bddcece7dbdc)
+### Steps to reproduce
 
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/20412378236
+build the src attribute with no cache
 
----
-### `x86_64-linux`
+### Can Hydra reproduce this build failure?
 
-  :x: 2 packages failed to build:
+No, Hydra cannot reproduce this build failure.
 
-- jetbrains.idea-oss
-- jetbrains.pycharm-oss
+### Link to Hydra build job
 
-  :white_check_mark: 81 packages built:
+_No response_
 
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- tests.fetchDebianPatch.libPackage
-- tests.fetchDebianPatch.simple
-- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
-- tests.fetchFromBitbucket.withEncodedWhitespace
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromBitbucket.withoutWhitespace
-- tests.fetchFromGitHub.dumb-http-signed-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.simple
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchNextcloudApp.simple-sha256
-- tests.fetchNextcloudApp.simple-sha512
-- tests.fetchPypiLegacy.fetchSimple
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchpatch.decode
-- tests.fetchpatch.fileWithApostrophe
-- tests.fetchpatch.fileWithSpace
-- tests.fetchpatch.full
-- tests.fetchpatch.hunks
-- tests.fetchpatch.relative
-- tests.fetchpatch.simple
-- tests.fetchpatch2.decode
-- tests.fetchpatch2.fileWithApostrophe
-- tests.fetchpatch2.fileWithSpace
-- tests.fetchpatch2.full
-- tests.fetchpatch2.hunks
-- tests.fetchpatch2.relative
-- tests.fetchpatch2.simple
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.showURLs-urls-mirrors
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
-- tests.fetchzip.hiddenDir
-- tests.fetchzip.postFetch
-- tests.fetchzip.simple
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
-- tests.testers.runCommand.dns-resolution
+### Relevant log output
 
----
-### `aarch64-linux`
+```console
+nix-build --expr 'with import /home/jrestivo/dev/nixpkgs2 {config.allowUnfree = true;}; lato.src' --substituters ""
+this derivation will be built:
+  /nix/store/3g0m69b7j1211vp1vrsj56wk1g5q7wj6-source.drv
+building '/nix/store/3g0m69b7j1211vp1vrsj56wk1g5q7wj6-source.drv'...
+structuredAttrs is enabled
 
-  :x: 2 packages failed to build:
+trying https://www.latofonts.com/download/Lato2OFL.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries
+```
 
-- jetbrains.idea-oss
-- jetbrains.pycharm-oss
+### Additional context
 
-  :white_check_mark: 81 packages built:
+The download link is a 404. I can download, but. can't seem to get a new download link: https://www.latofonts.com/download/
 
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- tests.fetchDebianPatch.libPackage
-- tests.fetchDebianPatch.simple
-- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
-- tests.fetchFromBitbucket.withEncodedWhitespace
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromBitbucket.withoutWhitespace
-- tests.fetchFromGitHub.dumb-http-signed-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.simple
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchNextcloudApp.simple-sha256
-- tests.fetchNextcloudApp.simple-sha512
-- tests.fetchPypiLegacy.fetchSimple
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchpatch.decode
-- tests.fetchpatch.fileWithApostrophe
-- tests.fetchpatch.fileWithSpace
-- tests.fetchpatch.full
-- tests.fetchpatch.hunks
-- tests.fetchpatch.relative
-- tests.fetchpatch.simple
-- tests.fetchpatch2.decode
-- tests.fetchpatch2.fileWithApostrophe
-- tests.fetchpatch2.fileWithSpace
-- tests.fetchpatch2.full
-- tests.fetchpatch2.hunks
-- tests.fetchpatch2.relative
-- tests.fetchpatch2.simple
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.showURLs-urls-mirrors
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
-- tests.fetchzip.hiddenDir
-- tests.fetchzip.postFetch
-- tests.fetchzip.simple
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
-- tests.testers.runCommand.dns-resolution
+Partially addresses #471645 
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+### System metadata
 
-  :white_check_mark: 69 packages built:
+N/A
 
-- tests.fetchDebianPatch.libPackage
-- tests.fetchDebianPatch.simple
-- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
-- tests.fetchFromBitbucket.withEncodedWhitespace
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromBitbucket.withoutWhitespace
-- tests.fetchFromGitHub.dumb-http-signed-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.simple
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchNextcloudApp.simple-sha256
-- tests.fetchNextcloudApp.simple-sha512
-- tests.fetchPypiLegacy.fetchSimple
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchpatch.decode
-- tests.fetchpatch.fileWithApostrophe
-- tests.fetchpatch.fileWithSpace
-- tests.fetchpatch.full
-- tests.fetchpatch.hunks
-- tests.fetchpatch.relative
-- tests.fetchpatch.simple
-- tests.fetchpatch2.decode
-- tests.fetchpatch2.fileWithApostrophe
-- tests.fetchpatch2.fileWithSpace
-- tests.fetchpatch2.full
-- tests.fetchpatch2.hunks
-- tests.fetchpatch2.relative
-- tests.fetchpatch2.simple
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.showURLs-urls-mirrors
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
-- tests.fetchzip.hiddenDir
-- tests.fetchzip.postFetch
-- tests.fetchzip.simple
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
-- tests.testers.runCommand.dns-resolution
-- tests.testers.runCommand.nonDefault-hash
+### Notify maintainers
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- tests.testers.runCommand.bork
-
-  :white_check_mark: 68 packages built:
-
-- tests.fetchDebianPatch.libPackage
-- tests.fetchDebianPatch.simple
-- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
-- tests.fetchFromBitbucket.withEncodedWhitespace
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromBitbucket.withoutWhitespace
-- tests.fetchFromGitHub.dumb-http-signed-tag
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.simple
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchNextcloudApp.simple-sha256
-- tests.fetchNextcloudApp.simple-sha512
-- tests.fetchPypiLegacy.fetchSimple
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchpatch.decode
-- tests.fetchpatch.fileWithApostrophe
-- tests.fetchpatch.fileWithSpace
-- tests.fetchpatch.full
-- tests.fetchpatch.hunks
-- tests.fetchpatch.relative
-- tests.fetchpatch.simple
-- tests.fetchpatch2.decode
-- tests.fetchpatch2.fileWithApostrophe
-- tests.fetchpatch2.fileWithSpace
-- tests.fetchpatch2.full
-- tests.fetchpatch2.hunks
-- tests.fetchpatch2.relative
-- tests.fetchpatch2.simple
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.showURLs-urls-mirrors
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
-- tests.fetchzip.hiddenDir
-- tests.fetchzip.postFetch
-- tests.fetchzip.simple
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.dns-resolution
-- tests.testers.runCommand.nonDefault-hash
+@chris-martin 
 
 ---
 
-Error logs: `aarch64-darwin`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-tests.testers.runCommand.bork
-<pre>                    exc.stdout, exc.stderr = process.communicate()
-                else:
-                    # POSIX _communicate already populated the output so
-                    # far into the TimeoutExpired exception.
-                    process.wait()
-                raise
-            except:  # Including KeyboardInterrupt, communicate handled that.
-                process.kill()
-                # We don&#x27;t call process.wait() as .__exit__ does that for us.
-                raise
-            retcode = process.poll()
-            if check and retcode:
-&gt;               raise CalledProcessError(retcode, process.args,
-                                         output=stdout, stderr=stderr)
-E               subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/bin/python3.13&#x27;, &#x27;-m&#x27;, &#x27;bork&#x27;, &#x27;download&#x27;, &#x27;gh:duckinator/emanate&#x27;, &#x27;v7.0.0&#x27;]&#x27; returned non-zero exit status 1.
 
-/nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/lib/python3.13/subprocess.py:577: CalledProcessError
-=========================== short test summary info ============================
-FAILED bork/tests/test_cmd_download.py::test_download - subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/xcjk9ill54kjk8mzgq6yyd...
-================== 1 failed, 3 passed, 5 deselected in 18.43s ==================</pre>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473007
