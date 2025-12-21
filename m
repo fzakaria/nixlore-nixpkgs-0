@@ -1,53 +1,49 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.temporalio:_1.20.0_=E2=86=92_1.21.1?=
-Date: Sun, 21 Dec 2025 17:20:40 +0000
-Message-ID: <473024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.temporalio:_1.20.0_=E2=86=92_1.21.1?=
+Date: Sun, 21 Dec 2025 17:20:41 +0000
+Message-ID: <473024.patch.473e291a1b34@nixpkgs.nixlore.dev>
+In-Reply-To: <473024@nixpkgs.nixlore.dev>
+References: <473024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473024/commits/473e291a1b34c97aad9abf787ad095ca6c320294
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/temporalio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473024
-base-commit: b56bc021c4dbb0acb548ed487cafddd346787afc
+diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
+index a951ca8144d9..ef363dd64248 100644
+--- a/pkgs/development/python-modules/temporalio/default.nix
++++ b/pkgs/development/python-modules/temporalio/default.nix
+@@ -27,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "temporalio";
+-  version = "1.20.0";
++  version = "1.21.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     repo = "sdk-python";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-JScwBcVkl5kAxO4zKmt1ab6b1KlhGmPSjr7O0PRu0p8=";
++    hash = "sha256-eOhaT5phQdHpaZB+TefJObAWgrO3vLgFkjH0XZW4rWU=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+       src
+       cargoRoot
+       ;
+-    hash = "sha256-vhoXn4Aur4/VSwM2qVxOiWEI5/zAmep9ViQMGLln9PU=";
++    hash = "sha256-d/mrBcItzKCQx27HyZ2q4f9r/XI0oXc+M7Hwfm98csc=";
+   };
+ 
+   cargoRoot = "temporalio/bridge";
