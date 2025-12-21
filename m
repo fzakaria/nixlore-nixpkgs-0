@@ -1,15 +1,72 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.gitlab.runner: add gitlab runner tests & docs (without IFD)
-Date: Sun, 21 Dec 2025 09:10:08 +0000
-Message-ID: <472761.c3678619941@nixpkgs.nixlore.dev>
-In-Reply-To: <472761@nixpkgs.nixlore.dev>
-References: <472761@nixpkgs.nixlore.dev>
+Subject: lmstudio: no icon
+Date: Sun, 21 Dec 2025 09:12:33 +0000
+Message-ID: <472916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472761#issuecomment-3678619941
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472916
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.gitlab.runner nixosTests.gitlab.gitlab
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Describe the bug
+
+no icon on nixos unstable
+
+### Steps to reproduce
+
+1. install the package
+1. see the entry on kde plasma application launcher
+1. no icon
+
+### Expected behaviour
+
+blue purple icon
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+TODO - writing on darwin
+
+### Notify maintainers
+
+lmstudio @crertel
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/472916
