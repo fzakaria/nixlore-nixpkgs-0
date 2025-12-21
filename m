@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 12.5.1 -> 12.5.4
-Date: Sun, 21 Dec 2025 13:23:16 +0000
-Message-ID: <470620.merged.1766323396@nixpkgs.nixlore.dev>
-In-Reply-To: <470620@nixpkgs.nixlore.dev>
-References: <470620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
+Date: Sun, 21 Dec 2025 14:30:08 +0000
+Message-ID: <470774.c3678842712@nixpkgs.nixlore.dev>
+In-Reply-To: <470774@nixpkgs.nixlore.dev>
+References: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470620
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3678842712
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25aaa9a637b787f64f2e1d6fba0b42b8965a1d51.
+I added fallback URLs that don't use the cache redirector service, hopefully it works now?
