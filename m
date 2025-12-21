@@ -1,17 +1,17 @@
-From: "Kaukov" <Kaukov@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.2.1 -> 1.3.0
-Date: Sun, 21 Dec 2025 19:41:15 +0000
-Message-ID: <472659.rc2638058553@nixpkgs.nixlore.dev>
-In-Reply-To: <472659.rc2638036015@nixpkgs.nixlore.dev>
-References: <472659@nixpkgs.nixlore.dev> <472659.rc2638036015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] television: install generated completion instead
+Date: Sun, 21 Dec 2025 19:46:37 +0000
+Message-ID: <472586.r3601937567@nixpkgs.nixlore.dev>
+In-Reply-To: <472586@nixpkgs.nixlore.dev>
+References: <472586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472659#discussion_r2638058553
-X-GitHub-Login: Kaukov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472586#pullrequestreview-3601937567
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+Approved.
 
-That's fine by me. it's non-blocking and not even an issue.
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
