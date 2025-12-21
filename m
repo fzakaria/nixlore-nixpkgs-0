@@ -1,41 +1,15 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker_29: 29.1.2 -> 29.1.3
-Date: Sun, 21 Dec 2025 15:04:25 +0000
-Message-ID: <472973.patch.6f517ecf428c@nixpkgs.nixlore.dev>
-In-Reply-To: <472973@nixpkgs.nixlore.dev>
-References: <472973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qui: 1.10.0 -> 1.11.0
+Date: Sun, 21 Dec 2025 15:05:10 +0000
+Message-ID: <472970.merged.1766329510@nixpkgs.nixlore.dev>
+In-Reply-To: <472970@nixpkgs.nixlore.dev>
+References: <472970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472973/commits/6f517ecf428c979ce8f654ee48fc111ded5d901f
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472970
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.docker.com/engine/release-notes/29/
----
- pkgs/applications/virtualization/docker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index c676e421804c..571b3116d8c0 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -431,14 +431,14 @@ in
- 
-   docker_29 =
-     let
--      version = "29.1.2";
-+      version = "29.1.3";
-     in
-     callPackage dockerGen {
-       inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-dmoCHxXOYalJCaqq32MdsAEJ+xq0aH/8fOpJHVnBxxU=";
-+      cliHash = "sha256-8VpFDYn9mRFv7BnHek2+HvIu6jNPYNC1asozJvRX/A4=";
-       mobyRev = "docker-v${version}";
--      mobyHash = "sha256-SRMaPAdg2nlWuKKQILZEGHZO6TGLh2Ci1UIWqcyo6IM=";
-+      mobyHash = "sha256-yB6FF4tzi6R+wH6U0JS8PMZGVRl1gWCY2Cjb/JR+62w=";
-       runcRev = "v1.3.4";
-       runcHash = "sha256-1IfY08sBoDpbLrwz1AKBRSTuCZyOgQzYPHTDUI6fOZ8=";
-       containerdRev = "v2.2.0";
+Merged into release-25.11 as 13403604de0e7e5918f1b72cb9f5e3920ba033a9.
