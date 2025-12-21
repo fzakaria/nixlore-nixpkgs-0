@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice-cn: unable to login
-Date: Sun, 21 Dec 2025 12:40:00 +0000
-Message-ID: <472915.c3678761592@nixpkgs.nixlore.dev>
-In-Reply-To: <472915@nixpkgs.nixlore.dev>
-References: <472915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.4.9 -> 6.4.14
+Date: Sun, 21 Dec 2025 12:40:13 +0000
+Message-ID: <472868.merged.1766320813@nixpkgs.nixlore.dev>
+In-Reply-To: <472868@nixpkgs.nixlore.dev>
+References: <472868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472915#issuecomment-3678761592
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ninlives @Th0rgal @wineee @pokon548 @chillcicada
+Merged into master as a5323cd179b0a2b9908073242d64b5f45561403c.
