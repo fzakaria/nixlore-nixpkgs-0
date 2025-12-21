@@ -1,46 +1,62 @@
-From: "Pedro Alves" <pta2002@pta2002.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: Enable `ARM64_PMEM`
-Date: Sun, 21 Dec 2025 17:58:18 +0000
-Message-ID: <473038.patch.f93b74e538d3@nixpkgs.nixlore.dev>
-In-Reply-To: <473038@nixpkgs.nixlore.dev>
-References: <473038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocmPackages.meta.release-packagePlatforms: regenerate
+Date: Sun, 21 Dec 2025 18:01:30 +0000
+Message-ID: <473039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038/commits/f93b74e538d3855fdf38f30d58ec6280f448e00e
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473039
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feature, while not enabled by default by the Linux defconfig, is
-required for usage of mainline kernels in the NVidia Jetson boards.
+Like with 684545ccdafdcd88c11e3f7c3d0d1b5379f31688 or 0728c6f711049766270faadfb483f1e5ee42f055, the intention is to provide cached / binary packages via Hydra for packages depending on rocm.
 
-It appears to have no adverse effects, since its availability is
-detected at runtime, so it's fine to have enabled on all aarch64
-platforms.
+## Things done
 
-Other distros have this enabled by default as well:
-- Debian: https://salsa.debian.org/kernel-team/linux/-/blob/debian/latest/debian/config/arm64/config#L36
-- Ubuntu: https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble/tree/debian.master/config/annotations#n1657
-- Fedora: https://src.fedoraproject.org/rpms/kernel/blob/rawhide/f/kernel-aarch64-fedora.config#_497
+I regenerated the file using:
+```sh
+cd pkgs/development/rocm-modules/6
+# Warning, this can bring a 32GiB RAM system to its limits:
+./release-attrPaths-gen.sh
+```
 
-This is also, from what I can tell, the only blocker to being able to
-use NixOS on an NVidia Jetson, since they support UEFI just fine, and
-the out-of-tree modules can easily be packaged in nixos-hardware.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index c4f1181c64cd..77e1511fac6b 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1351,6 +1351,8 @@ let
-         X86_PLATFORM_DRIVERS_DELL = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "5.12" yes);
-         X86_PLATFORM_DRIVERS_HP = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "6.1" yes);
- 
-+        ARM64_PMEM = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
-+
-         LIRC = yes;
- 
-         SCHED_CORE = whenAtLeast "5.14" yes;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473039
+base-commit: 01036d14a36a22f8305d6215b8a35db6513915be
