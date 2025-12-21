@@ -1,82 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: lato
-Date: Sun, 21 Dec 2025 16:30:34 +0000
-Message-ID: <473007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] [TEST] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3 + fetchurl: builder.sh: handle urls as a Bash array
+Date: Sun, 21 Dec 2025 16:30:35 +0000
+Message-ID: <472992.closed.1766334635@nixpkgs.nixlore.dev>
+In-Reply-To: <472992@nixpkgs.nixlore.dev>
+References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473007
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (25.11)
-
-### Steps to reproduce
-
-build the src attribute with no cache
-
-### Can Hydra reproduce this build failure?
-
-No, Hydra cannot reproduce this build failure.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-nix-build --expr 'with import /home/jrestivo/dev/nixpkgs2 {config.allowUnfree = true;}; lato.src' --substituters ""
-this derivation will be built:
-  /nix/store/3g0m69b7j1211vp1vrsj56wk1g5q7wj6-source.drv
-building '/nix/store/3g0m69b7j1211vp1vrsj56wk1g5q7wj6-source.drv'...
-structuredAttrs is enabled
-
-trying https://www.latofonts.com/download/Lato2OFL.zip
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
-Warning: Problem (retrying all errors). Will retry in 1 second. 3 retries left.
-  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-Warning: Problem (retrying all errors). Will retry in 2 seconds. 2 retries
-```
-
-### Additional context
-
-The download link is a 404. I can download, but. can't seem to get a new download link: https://www.latofonts.com/download/
-
-Partially addresses #471645 
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@chris-martin 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/473007
+Closed without merging.
