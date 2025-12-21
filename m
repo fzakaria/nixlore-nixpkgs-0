@@ -1,281 +1,55 @@
-From: "Anderson Torres" <anderson.torres.8519@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: Add update-from-overlay.py
-Date: Sun, 21 Dec 2025 20:52:28 +0000
-Message-ID: <473079.patch.a96110f1998e@nixpkgs.nixlore.dev>
-In-Reply-To: <473079@nixpkgs.nixlore.dev>
-References: <473079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limesuite: include upstream patch for gcc 15
+Date: Sun, 21 Dec 2025 20:53:31 +0000
+Message-ID: <473080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079/commits/a96110f1998eb6631bae26051aedb0757a42c592
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473080
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a new script written in Python 3 that fetches, checks and commits the
-elisp package sets from nix-community/emacs-overlay.
----
- .../elisp-packages/update-from-overlay.py     | 254 ++++++++++++++++++
- 1 file changed, 254 insertions(+)
- create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+LimeSuite currently fails to build under GCC 15, due to C23 incompatibilities. Upstream has already merged a patch to fix this, but it has not yet made it to a release, so we include it here.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
-new file mode 100755
-index 000000000000..cf8a9a47bf1e
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
-@@ -0,0 +1,254 @@
-+#!/usr/bin/env nix-shell
-+#! nix-shell -i python3 -p nix git
-+
-+import argparse
-+import contextlib
-+import dataclasses
-+import datetime
-+import logging
-+import os
-+import pathlib
-+import shutil
-+import subprocess
-+import sys
-+import urllib.request
-+
-+@dataclasses.dataclass
-+class EmacsOverlay:
-+    git_url : str = f'https://github.com/nix-community/emacs-overlay'
-+    raw_url : str = f'https://raw.githubusercontent.com/nix-community/emacs-overlay'
-+    # The field declaration here is a hack around the error:
-+    # ValueError: mutable default <class 'dict'> for field elisp_packages_set is not allowed: use default_factory
-+    # See more at https://peps.python.org/pep-0557/#mutable-default-values
-+    elisp_packages_set : dict[str, dict] = dataclasses.field(default_factory = lambda: {
-+        'elpa': {
-+            'location': 'repos/elpa',
-+            'basename': 'elpa-generated.nix',
-+            'nix_attrs': ['elpaPackages']
-+        },
-+        'elpa-devel': {
-+            'location': 'repos/elpa',
-+            'basename': 'elpa-devel-generated.nix',
-+            'nix_attrs': ['elpaDevelPackages']
-+        },
-+        'melpa': {
-+            'location': 'repos/melpa',
-+            'basename': 'recipes-archive-melpa.json',
-+            'nix_attrs': ['melpaPackages',
-+                          'melpaStablePackages']
-+        },
-+        'nongnu': {
-+            'location': 'repos/nongnu',
-+            'basename': 'nongnu-generated.nix',
-+            'nix_attrs': ['nongnuPackages']
-+        },
-+        'nongnu-devel': {
-+            'location': 'repos/nongnu',
-+            'basename': 'nongnu-devel-generated.nix',
-+            'nix_attrs': ['nongnuDevelPackages']
-+        },
-+    })
-+
-+    def master_sha (self) -> str:
-+        '''Return the SHA of current master tip.'''
-+        cmdline = ['git', 'ls-remote', '--branches', self.git_url, 'refs/heads/master']
-+        result = subprocess.run(cmdline, capture_output = True, text = True)
-+        return result.stdout.split()[0]
-+
-+@dataclasses.dataclass
-+class HereDirectory:
-+    path : pathlib.Path = pathlib.Path('.').resolve()
-+
-+    def git_root(self) -> pathlib.Path:
-+        '''Returns the root directory of Git repository.'''
-+        cmdline = ['git', 'rev-parse', '--show-toplevel']
-+        result = subprocess.run(cmdline, capture_output = True, text = True)
-+
-+        return pathlib.Path(result.stdout.rstrip()).resolve()
-+
-+def main (emacs_overlay : EmacsOverlay,
-+          here_directory : HereDirectory,
-+          argument_parser : argparse.ArgumentParser) -> None:
-+    '''The entry point.'''
-+
-+    args = argument_parser.parse_args()
-+
-+    if args.commit == None:
-+        sha = emacs_overlay.master_sha()
-+    else:
-+        sha = args.commit
-+
-+    match args.loglevel.lower():
-+        case 'debug':
-+            loglevel = logging.DEBUG
-+        case 'info':
-+            loglevel = logging.INFO
-+        case _:
-+            loglevel = logging.INFO
-+
-+    logger = get_logger(loglevel = loglevel)
-+
-+    datestring = datetime.datetime.today().strftime('%Y-%m-%d')
-+
-+    # The loops are decoupled because each phase interferes with the next ones;
-+    # e.g. it is pretty possible that an Elisp package updated in fetch_fileset
-+    # breaks the check because of another Elisp package.
-+    for name in emacs_overlay.elisp_packages_set:
-+        fetch_fileset(name, sha,
-+                      emacs_overlay = emacs_overlay,
-+                      here_directory = here_directory,
-+                      logger = logger)
-+
-+    for name in emacs_overlay.elisp_packages_set:
-+        check_fileset(name,
-+                      emacs_overlay = emacs_overlay,
-+                      here_directory = here_directory,
-+                      logger = logger)
-+
-+    for name in emacs_overlay.elisp_packages_set:
-+        commit_fileset(name, sha, datestring = datestring,
-+                       emacs_overlay = emacs_overlay,
-+                       here_directory = here_directory,
-+                       logger = logger)
-+
-+def get_argument_parser() -> argparse.ArgumentParser:
-+    '''Return a getopt-style parser for command-line arguments.'''
-+    parser = argparse.ArgumentParser(
-+        description = 'Fetch and commit Elisp package sets from nix-community/emacs-overlay',
-+    )
-+    parser.add_argument(
-+        '--commit',
-+        help = 'Commit to be fetched, in SHA format. If not specified, retrieve the master tip.',
-+        default = None
-+    )
-+    parser.add_argument(
-+        '--loglevel',
-+        help = 'Level of noisiness of logging messages. Values currently supported: INFO (default), DEBUG.',
-+        default = 'InFo'
-+    )
-+
-+    return parser
-+
-+def get_logger (loglevel: int) -> logging.Logger:
-+    '''Return a basic logging facility to emit messages over console (stdout).'''
-+    logger = logging.getLogger('update-from-overlay')
-+    # Set the lowest level here, so that it does not clobber the one provided by
-+    # the function argument
-+    logger.setLevel(logging.DEBUG)
-+
-+    console_formatter = logging.Formatter(fmt='%(asctime)s - %(levelname)s - %(funcName)s - %(message)s',
-+                                          datefmt='[%Y-%m-%d %H:%M:%S]')
-+
-+    console_handler = logging.StreamHandler(stream = sys.stdout)
-+    console_handler.setLevel(loglevel)
-+    console_handler.setFormatter(console_formatter)
-+
-+    logger.addHandler(console_handler)
-+
-+    return logger
-+
-+def fetch_fileset (name: str, sha: str,
-+                   emacs_overlay : EmacsOverlay,
-+                   here_directory : HereDirectory,
-+                   logger : logging.Logger) -> None:
-+    '''Fetch a fileset from emacs overlay.
-+
-+    Arguments:
-+    name -- The name of fileset.
-+    sha -- The commit SHA of emacs-overlay from which the files are retrieved.
-+    '''
-+    logger.debug('BEGIN')
-+
-+    location = emacs_overlay.elisp_packages_set[name]['location']
-+    basename = emacs_overlay.elisp_packages_set[name]['basename']
-+    url = f'{emacs_overlay.raw_url}/{sha}/{location}/{basename}'
-+
-+    destination = pathlib.Path(here_directory.path, basename).resolve()
-+
-+    logger.debug(f'Getting {url}')
-+
-+    with urllib.request.urlopen (url) as input_stream, open(destination, 'wb') as output_file:
-+        logger.info(f'Installing {destination}')
-+        shutil.copyfileobj(input_stream, output_file)
-+
-+    logger.debug('END')
-+
-+def check_fileset (name: str,
-+                   emacs_overlay : EmacsOverlay,
-+                   here_directory : HereDirectory,
-+                   logger : logging.Logger) -> None:
-+    '''Smoke-test the fileset.
-+
-+    Arguments:
-+    name -- The name of fileset.
-+    '''
-+    logger.debug('BEGIN')
-+
-+    for nix_attr in emacs_overlay.elisp_packages_set[name]['nix_attrs']:
-+
-+        cmdline = ['nix-instantiate', '--show-trace', here_directory.git_root(),
-+                   '-A', f'emacsPackages.{nix_attr}']
-+        environment = os.environ
-+        environment['NIXPKGS_ALLOW_BROKEN'] = '1'
-+
-+        logger.info(f'Testing {nix_attr}')
-+        # TODO: capture the output (to put it in the logfile).
-+        result = subprocess.run(cmdline, capture_output = True, text = True)
-+        logger.debug(f'''
-+Shell Command: {result.args}
-+Output:
-+{result.stdout}''')
-+
-+    logger.debug('END')
-+
-+def commit_fileset (name: str, sha: str, datestring : str | None,
-+                   emacs_overlay : EmacsOverlay,
-+                   here_directory : HereDirectory,
-+                   logger : logging.Logger) -> None:
-+    '''Commit the fileset.
-+
-+    Arguments:
-+    name -- The name of fileset.
-+    sha -- The commit SHA of emacs-overlay from which the files are retrieved.
-+    datestring -- The date to be written on commit message. If None, use the current time.
-+    '''
-+    logger.debug('BEGIN')
-+
-+    nix_attrs = emacs_overlay.elisp_packages_set[name]['nix_attrs']
-+    basename = emacs_overlay.elisp_packages_set[name]['basename']
-+
-+    if datestring == None:
-+        datestring = datetime.datetime.today().strftime('%Y-%m-%d')
-+        logger.debug(f'Date string not provided, using {datestring}')
-+    else:
-+        logger.debug(f'Date string was provided: {datestring}')
-+
-+    cmdline_verify = ['git', 'diff', '--exit-code', '--quiet', '--', basename]
-+    result_verify = subprocess.run(cmdline_verify)
-+
-+    if result_verify.returncode != 0:
-+        attrs = ', '.join(nix_attrs)
-+        commit_message = f'''{attrs}: Updated at {datestring} (from emacs-overlay)
-+
-+emacs-overlay commit: {sha}
-+'''
-+        cmdline_commit = ['git', 'commit', '--message', commit_message, '--', basename]
-+        result_commit = subprocess.run(cmdline_commit, capture_output = True, text = True)
-+        logger.info(f'File {basename} committed')
-+        logger.debug(f'''
-+Shell Command: {result_commit.args}
-+Output:
-+{result_commit.stdout}''')
-+    else:
-+        logger.info(f'File {basename} not modified, skipping')
-+
-+    logger.debug('END')
-+
-+if __name__ == '__main__':
-+    emacs_overlay = EmacsOverlay()
-+    here_directory = HereDirectory()
-+    argument_parser = get_argument_parser()
-+    with contextlib.chdir(here_directory.path):
-+        main(emacs_overlay = emacs_overlay,
-+             here_directory = here_directory,
-+             argument_parser = argument_parser)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473080
+base-commit: e37ab33005ef05b54e580925e724b56a6d3be6e1
