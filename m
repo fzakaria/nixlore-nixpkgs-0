@@ -1,57 +1,40 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyrseas: fix rev
-Date: Sun, 21 Dec 2025 21:38:04 +0000
-Message-ID: <473088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyrseas: fix tag
+Date: Sun, 21 Dec 2025 21:38:05 +0000
+Message-ID: <473088.patch.17969d249cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <473088@nixpkgs.nixlore.dev>
+References: <473088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473088/commits/17969d249cf00be37b95291a651b6aac0f31d799
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Switch over to tags. The rev was a 404 -- needed a prepended "v"
-
-Partially addresses #471645
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/py/pyrseas/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473088
-base-commit: fe5f549f8f58f19dc335e914768516aeffc83baa
+diff --git a/pkgs/by-name/py/pyrseas/package.nix b/pkgs/by-name/py/pyrseas/package.nix
+index cffc9a7e7c87..85363170de15 100644
+--- a/pkgs/by-name/py/pyrseas/package.nix
++++ b/pkgs/by-name/py/pyrseas/package.nix
+@@ -13,7 +13,7 @@ let
+     src = fetchFromGitHub {
+       owner = "perseas";
+       repo = "pgdbconn";
+-      rev = "v${version}";
++      tag = "v${version}";
+       sha256 = "09r4idk5kmqi3yig7ip61r6js8blnmac5n4q32cdcbp1rcwzdn6z";
+     };
+ 
+@@ -36,7 +36,7 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "perseas";
+     repo = "Pyrseas";
+-    rev = version;
++    tag = "v${version}";
+     sha256 = "sha256-+MxnxvbLMxK1Ak+qKpKe3GHbzzC+XHO0eR7rl4ON9H4=";
+   };
+ 
