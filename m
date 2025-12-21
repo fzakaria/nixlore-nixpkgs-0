@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
-Date: Sat, 13 Dec 2025 16:28:28 +0000
-Message-ID: <426985.merged.1765643308@nixpkgs.nixlore.dev>
-In-Reply-To: <426985@nixpkgs.nixlore.dev>
-References: <426985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cup-docker,cup-docker-noserver: hardcode pname, migrate .override to by-name
+Date: Sun, 21 Dec 2025 00:42:31 +0000
+Message-ID: <426967.c3678259903@nixpkgs.nixlore.dev>
+In-Reply-To: <426967@nixpkgs.nixlore.dev>
+References: <426967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426967#issuecomment-3678259903
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13c93713237d90bfbd30fe8fb14c60042fac67c9.
+I wonder why i was never pinged by the bot
