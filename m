@@ -1,27 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifm: 2015-11-08 -> 5.5
-Date: Sun, 21 Dec 2025 14:47:56 +0000
-Message-ID: <472869.rc2637870584@nixpkgs.nixlore.dev>
-In-Reply-To: <472869.rc2637868786@nixpkgs.nixlore.dev>
-References: <472869@nixpkgs.nixlore.dev> <472869.rc2637868786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtdialog: fix 404 src
+Date: Sun, 21 Dec 2025 14:47:59 +0000
+Message-ID: <472883.merged.1766328479@nixpkgs.nixlore.dev>
+In-Reply-To: <472883@nixpkgs.nixlore.dev>
+References: <472883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472869#discussion_r2637870584
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472883
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/if/ifm/package.nix b/pkgs/by-name/if/ifm/package.nix
-> @@ -1,29 +1,33 @@
-> [...]
-> -  src = fetchzip {
-> -    url = "https://bitbucket.org/zondo/ifm/get/dca0774e4d3a.zip";
-> -    sha256 = "14af21qjd5jvsscm6vxpsdrnipdr33g6niagzmykrhyfhwcbjahi";
-> +  src = fetchFromSourcehut {
-> +    owner = "~zondo";
-> +    repo = "ifm";
-> +    tag = finalAttrs.version;
-> +    sha256 = "sha256-RA0F8hccVJTq/F4l27CwhxynTqVuLJaYBiUfd/UfvPc=";
-
-oops! that's a mistake
+Merged into master as 0089ec3a8111fdcd8898a32e5e0b1bf192009d68.
