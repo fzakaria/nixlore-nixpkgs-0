@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor:init at 0.1.56
-Date: Sun, 21 Dec 2025 00:14:48 +0000
-Message-ID: <472278.rc2637449990@nixpkgs.nixlore.dev>
-In-Reply-To: <472278.rc2636944799@nixpkgs.nixlore.dev>
-References: <472278@nixpkgs.nixlore.dev> <472278.rc2636944799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create bore nixos module
+Date: Sun, 21 Dec 2025 00:15:32 +0000
+Message-ID: <472353.rc2637450213@nixpkgs.nixlore.dev>
+In-Reply-To: <472353.r3601373867@nixpkgs.nixlore.dev>
+References: <472353@nixpkgs.nixlore.dev> <472353.r3601373867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472278#discussion_r2637449990
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472353#discussion_r2637450213
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/nixos/modules/services/networking/bore/server/default.nix b/nixos/modules/services/networking/bore/server/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +    # rusty_v8 expects the file with a URL-encoded name and still compressed
-> +    cp ${rusty_v8_archive} $HOME/.cargo/.rusty_v8/https___github_com_denoland_rusty_v8_releases_download_v142_2_0_librusty_v8_release_x86_64_unknown_linux_gnu_a_gz
-> +  '';
+> +            "nss-lookup.target"
+> +          ];
 > +
-> +  # Install example plugins
-> +  postInstall = ''
-> +    mkdir -p $out/share/fresh-editor/plugins/examples
-> +    if [ -d plugins/examples ]; then
+> +          wantedBy = [ "multi-user.target" ];
+> +
+> +          environment = {
+> +            BORE_MIN_PORT = builtins.toString value.min-port;
+> +            BORE_MAX_PORT = builtins.toString value.max-port;
 
-You missed my question. I wanted to ask when the directory exists and when it doesn't?
+No need for `builtins` when using `toString`. See https://github.com/NixOS/nixpkgs/pull/447404
