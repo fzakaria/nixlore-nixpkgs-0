@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-12-13 -> 0-unstable-2025-12-19
-Date: Sun, 21 Dec 2025 12:21:42 +0000
-Message-ID: <472860.c3678748279@nixpkgs.nixlore.dev>
-In-Reply-To: <472860@nixpkgs.nixlore.dev>
-References: <472860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] home-assistant: 2025.12.3 -> 2025.12.4
+Date: Sun, 21 Dec 2025 12:24:12 +0000
+Message-ID: <472664.merged.1766319852@nixpkgs.nixlore.dev>
+In-Reply-To: <472664@nixpkgs.nixlore.dev>
+References: <472664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472860#issuecomment-3678748279
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472664
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 304b8c36229d85178693a9463d75f7898f825b61.
