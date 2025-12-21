@@ -1,27 +1,32 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.0.74 -> 2.0.75
-Date: Sun, 21 Dec 2025 18:38:01 +0000
-Message-ID: <473049.c3679279821@nixpkgs.nixlore.dev>
-In-Reply-To: <473049@nixpkgs.nixlore.dev>
-References: <473049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanri: 0.8.1 -> 0.8.2
+Date: Sun, 21 Dec 2025 18:39:14 +0000
+Message-ID: <472922.c3679280746@nixpkgs.nixlore.dev>
+In-Reply-To: <472922@nixpkgs.nixlore.dev>
+References: <472922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473049#issuecomment-3679279821
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472922#issuecomment-3679280746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: phanirithvij is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 473049`
-Commit: `2759189fcfe5c67d2f23131200d997ca7a806849`
+> [!TIP]
+> Maintainers eligible to merge are:
+> - miampf
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+:x: Pull Request could not be merged (#305350)
