@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.switchbot-api: 2.8.0 -> 2.9.0
-Date: Sun, 21 Dec 2025 09:50:25 +0000
-Message-ID: <472925.patch.653d20e72dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.switchbot-api: remove disabled
+Date: Sun, 21 Dec 2025 09:50:26 +0000
+Message-ID: <472925.patch.c9ecd6bcf8a8@nixpkgs.nixlore.dev>
 In-Reply-To: <472925@nixpkgs.nixlore.dev>
 References: <472925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472925/commits/653d20e72dcaf7699f2180020b31432fe62c80d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472925/commits/c9ecd6bcf8a8699861ba46b8f6c14fcd70f70bf2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/switchbot-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/switchbot-api/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/switchbot-api/default.nix b/pkgs/development/python-modules/switchbot-api/default.nix
-index ec5742d9e370..dc1594338e5e 100644
+index dc1594338e5e..c2dd154753a5 100644
 --- a/pkgs/development/python-modules/switchbot-api/default.nix
 +++ b/pkgs/development/python-modules/switchbot-api/default.nix
-@@ -9,7 +9,7 @@
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   poetry-core,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "switchbot-api";
--  version = "2.8.0";
-+  version = "2.9.0";
+@@ -12,8 +11,6 @@ buildPythonPackage rec {
+   version = "2.9.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.10";
+-
+   src = fetchFromGitHub {
      owner = "SeraphicCorp";
      repo = "py-switchbot-api";
-     tag = "v${version}";
--    hash = "sha256-xalIVkmzflUVkw/DFOLas6T/jUXSs3gZhEa3IJWtEaw=";
-+    hash = "sha256-G5cUpX89KC6C4295wbvyeYWvUob4LdHiJjcN0UbVJnY=";
-   };
- 
-   build-system = [ poetry-core ];
