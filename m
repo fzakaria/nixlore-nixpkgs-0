@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-small: 9.0.5 -> 9.0.6
-Date: Sun, 21 Dec 2025 19:37:55 +0000
-Message-ID: <473055.merged.1766345875@nixpkgs.nixlore.dev>
-In-Reply-To: <473055@nixpkgs.nixlore.dev>
-References: <473055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.2.1 -> 1.3.0
+Date: Sun, 21 Dec 2025 19:39:39 +0000
+Message-ID: <472659.rc2638057697@nixpkgs.nixlore.dev>
+In-Reply-To: <472659.rc2638036015@nixpkgs.nixlore.dev>
+References: <472659@nixpkgs.nixlore.dev> <472659.rc2638036015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473055
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472659#discussion_r2638057697
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4420c74f96435aed92863b1d3ab693f6eaf51844.
+> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+
+I am unavailable until the new year, I'm happy for @witchof0x20 or a committer to make the change but I cannot do so (and I would rather this didn't block merge)
