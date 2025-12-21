@@ -1,80 +1,79 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dart: fix cross compilation
-Date: Sun, 21 Dec 2025 03:07:15 +0000
-Message-ID: <472861.patch.d18f3de1186e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildDartApplication: remove unused callPackage args
+Date: Sun, 21 Dec 2025 03:07:16 +0000
+Message-ID: <472861.patch.3f99b6c184ed@nixpkgs.nixlore.dev>
 In-Reply-To: <472861@nixpkgs.nixlore.dev>
 References: <472861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472861/commits/d18f3de1186ecb2c77dd03052b335fe2f306b168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472861/commits/3f99b6c184edd4340e30b629a040f9be6b1dc3a1
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes:
-- `nix-build -A pkgsCross.aarch64-multiplatform.buildPackages.dart`,
-  as well as its tests:
-  - `pkgsCross.aarch64-multiplatform.buildPackages.dart.tests.testCompile`
-  - `pkgsCross.aarch64-multiplatform.buildPackages.dart.tests.testCreate`
+this fixes cross compilation for at least a few dart applications:
+- `nix-build -A pkgsCross.aarch64-multiplatform.domine`
+- `nix-build -A pkgsCross.aarch64-multiplatform.unused`
 
-`bintools` is special, and `pkgs/top-level/all-packages.nix` includes
-this note above the `bintools-unwrapped` definition:
-
-> Note when > cross compiling these are used not for this stage but
-> the *next* stage. That is why we choose using this stage's target
-> platform / next stage's host platform.
-
-i.e. the bintools for "this stage" is actually `buildPackages.bintools`.
-that's what splicing would give if the dart derivation accessed bintools
-via `nativeBuildInputs = [ bintools ]`.
-
-further evidence for this change is that this existing code is querying
-an attribute of the `targetPlatform` based on a property of the `hostPlatform`:
-```
-lib.optionalString (stdenv.hostPlatform.isLinux) ''
-   find $out/bin -executable -type f -exec patchelf --set-interpreter ${bintools.dynamicLinker} {} \;
-''
-```
-
-`bintools.dynamicLinker` is defined in
-pkgs/build-support/bintools-wrapper/default.nix:
-```
-dynamicLinker =
-  if sharedLibraryLoader == null then
-    ""
-  else if targetPlatform.libc == "musl" then
-    "${sharedLibraryLoader}/lib/ld-musl-*"
-  else if targetPlatform.libc == "uclibc" then
-...
-```
-
-we're patching binaries just built for the hostPlatform, so
-we can shift the `dynamicLinker` to also be for the hostPlatform
-by referencing `buildPackages.bintools.dynamicLinker`.
+in particular, `dartHooks.override { inherit dart; }` causes
+splicing issues (it resolves to a version meant to be used in
+`buildInputs`, not `nativeBuildInputs`). but the `dart` argument
+turned out to be unused anyways, so just remove it (the hooks pick
+up `dart` via the environment -- not via callPackage / substitution).
 ---
- pkgs/development/compilers/dart/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/dart/build-dart-application/default.nix    | 4 ++--
+ pkgs/build-support/dart/build-dart-application/generators.nix | 4 ----
+ .../dart/build-dart-application/hooks/default.nix             | 1 -
+ 3 files changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
-index 5f711e071486..fef867a7b046 100644
---- a/pkgs/development/compilers/dart/default.nix
-+++ b/pkgs/development/compilers/dart/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   unzip,
--  bintools,
-+  buildPackages,
-   versionCheckHook,
-   runCommand,
-   cctools,
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -R . $out
-   ''
-   + lib.optionalString (stdenv.hostPlatform.isLinux) ''
--    find $out/bin -executable -type f -exec patchelf --set-interpreter ${bintools.dynamicLinker} {} \;
-+    find $out/bin -executable -type f -exec patchelf --set-interpreter ${buildPackages.bintools.dynamicLinker} {} \;
-   ''
-   + ''
-     runHook postInstall
+diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+index aa847b0efdf9..6a0ab1f4be9e 100644
+--- a/pkgs/build-support/dart/build-dart-application/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/default.nix
+@@ -70,7 +70,7 @@
+ }@args:
+ 
+ let
+-  generators = callPackage ./generators.nix { inherit dart; } { buildDrvArgs = args; };
++  generators = callPackage ./generators.nix { } { buildDrvArgs = args; };
+ 
+   pubspecLockFile = builtins.toJSON pubspecLock;
+   pubspecLockData = pub2nix.readPubspecLock {
+@@ -121,7 +121,7 @@ let
+     extraSetupCommands = extraPackageConfigSetup;
+   };
+ 
+-  inherit (dartHooks.override { inherit dart; })
++  inherit (dartHooks)
+     dartConfigHook
+     dartBuildHook
+     dartInstallHook
+diff --git a/pkgs/build-support/dart/build-dart-application/generators.nix b/pkgs/build-support/dart/build-dart-application/generators.nix
+index 409de4cb5d4f..bbdd131d9c49 100644
+--- a/pkgs/build-support/dart/build-dart-application/generators.nix
++++ b/pkgs/build-support/dart/build-dart-application/generators.nix
+@@ -1,11 +1,7 @@
+ {
+-  lib,
+   stdenvNoCC,
+-  dart,
+-  dartHooks,
+   jq,
+   yq,
+-  cacert,
+ }:
+ 
+ {
+diff --git a/pkgs/build-support/dart/build-dart-application/hooks/default.nix b/pkgs/build-support/dart/build-dart-application/hooks/default.nix
+index a22db27f4d97..c0bd5ced07d9 100644
+--- a/pkgs/build-support/dart/build-dart-application/hooks/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/hooks/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   makeSetupHook,
+-  dart,
+   yq,
+   jq,
+   python3,
