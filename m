@@ -1,17 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coq-tools: remove siraben from maintainers
-Date: Sun, 21 Dec 2025 16:32:05 +0000
-Message-ID: <472988.rc2637944714@nixpkgs.nixlore.dev>
-In-Reply-To: <472988@nixpkgs.nixlore.dev>
-References: <472988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] web-archives: 0.5.0 -> 0.5.1
+Date: Sun, 21 Dec 2025 16:32:09 +0000
+Message-ID: <473006.c3679075521@nixpkgs.nixlore.dev>
+In-Reply-To: <473006@nixpkgs.nixlore.dev>
+References: <473006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472988#discussion_r2637944714
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473006#issuecomment-3679075521
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+## `nixpkgs-review` result
 
-Please add `pkgs/top-level/python-aliases.nix`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473006`
+Commit: `86bcec6c084fd351f763e403d8db429739c07c74`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- web-archives
