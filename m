@@ -1,31 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.parquet: fix hash
-Date: Sun, 21 Dec 2025 23:17:56 +0000
-Message-ID: <473112.patch.bcae4aab3a39@nixpkgs.nixlore.dev>
-In-Reply-To: <473112@nixpkgs.nixlore.dev>
-References: <473112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drupal: 11.2.7 -> 11.2.8
+Date: Sun, 21 Dec 2025 23:18:40 +0000
+Message-ID: <473113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473112/commits/bcae4aab3a39327f85f5d6420496babadb363382
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473113
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastparquet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a security update for Drupal from 11.2.7 to 11.2.8.
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index e4478f4d3134..45932a9181b2 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = "fastparquet";
-     tag = version;
--    hash = "sha256-saTKmS0lhPvsxwNxTYwHtR7d85esPUyxzXYheVbaZsI=";
-+    hash = "sha256-cebu3E2sbVWRUYbSeuslCZhaF+zWV7E56iSwB7Ms3ts=";
-   };
- 
-   build-system = [
+Changelog: https://www.drupal.org/project/drupal/releases/11.2.8
+
+The unstable branch of nixpkgs is currently on the 11.3.x series, which is the latest release, but it seems like a good idea to make sure NixOS stable users have access to a working and secure version Drupal right out of the box while on nixpkgs 25.11.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473113
+base-commit: b3aad468604d3e488d627c0b43984eb60e75e782
