@@ -1,27 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] subconverter: init at 0.9.0-unstable-2025-11-08
-Date: Sun, 21 Dec 2025 05:12:34 +0000
-Message-ID: <472539.rc2637555177@nixpkgs.nixlore.dev>
-In-Reply-To: <472539.rc2637529189@nixpkgs.nixlore.dev>
-References: <472539@nixpkgs.nixlore.dev> <472539.rc2637529189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python315: 3.15.0a2 -> 3.15.0a3
+Date: Sun, 21 Dec 2025 05:16:20 +0000
+Message-ID: <472108.merged.1766294180@nixpkgs.nixlore.dev>
+In-Reply-To: <472108@nixpkgs.nixlore.dev>
+References: <472108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472539#discussion_r2637555177
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472108
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcron/package.nix b/pkgs/by-name/li/libcron/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "1.3.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PerMalmberg";
-> +    repo = "libcron";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-j3wHdOx25RgAarXe598rJhg7aHSrk71F8u6hYazXHYo=";
-> +    fetchSubmodules = true;
-
-Now `libcron` has been patched to use system libraries. Thanks for review!
+Merged into release-25.11 as 9e39199ad7cae0ffd8b4b964e72a4adf5952db04.
