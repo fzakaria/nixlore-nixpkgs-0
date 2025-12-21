@@ -1,57 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jasi" <jawsi@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xmlstarlet: adopt package, simplify derivation
-Date: Sun, 21 Dec 2025 02:50:58 +0000
-Message-ID: <472859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xmlstarlet: add normalcea to maintainers
+Date: Sun, 21 Dec 2025 02:50:59 +0000
+Message-ID: <472859.patch.8e3f2b88f1a2@nixpkgs.nixlore.dev>
+In-Reply-To: <472859@nixpkgs.nixlore.dev>
+References: <472859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472859/commits/8e3f2b88f1a2909fa2336bbc99c0538456909858
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplifies the xmlstarlet derivation to be less susceptible to breakage by removing the unneeded libxml 2.12 patch and vendoring the libxml 2.14 patch within the builder using `sed`  to insert the macro definition into the affected file.
-
-The meta.mainProgram has also been changed to "xml" to match upstream documentation which never invokes it as xmlstarlet (https://xmlstar.sourceforge.net/doc/UG/xmlstarlet-ug.html) but the xmlstarlet compatibility is kept because many examples and snippets use that as the binary name.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xm/xmlstarlet/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472859
-base-commit: 4930931c997bcfea0429e76e315abf12819c5738
+diff --git a/pkgs/by-name/xm/xmlstarlet/package.nix b/pkgs/by-name/xm/xmlstarlet/package.nix
+index 4616e388c280..98c36df6b5f3 100644
+--- a/pkgs/by-name/xm/xmlstarlet/package.nix
++++ b/pkgs/by-name/xm/xmlstarlet/package.nix
+@@ -57,5 +57,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.mit;
+     mainProgram = "xmlstarlet";
+     platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ normalcea ];
+   };
+ }
