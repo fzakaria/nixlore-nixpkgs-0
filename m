@@ -1,19 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Wed, 17 Dec 2025 17:45:49 +0000
-Message-ID: <452275.c3666477296@nixpkgs.nixlore.dev>
-In-Reply-To: <452275@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvrs: init at 0.1.9
+Date: Sun, 21 Dec 2025 14:37:26 +0000
+Message-ID: <452082.rc2637864895@nixpkgs.nixlore.dev>
+In-Reply-To: <452082.patch.9352b6337501@nixpkgs.nixlore.dev>
+References: <452082@nixpkgs.nixlore.dev> <452082.patch.9352b6337501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3666477296
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452082#discussion_r2637864895
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not taking the tree-sitter-grammars package set and overriding it with the versions specified upstream because many grammars were missing
+> diff --git a/nixos/modules/programs/nvrs.nix b/nixos/modules/programs/nvrs.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    environment.etc = {
 
-I believe it makes more sense to have all grammars available at top level and then have editors override them. 
-It's more elegant IMO for vscode/neovim to override a generic top level grammar than having to override one from the helix.tree-sitter-grammars. 
-If we are missing grammars at the top-level, I would rather add them there than add them just to helix.
+Is this correct? Above, it says configuration is written to `$XDG_CONFIG_HOME/nvrs/config.toml`, not `/etc/nvrs/nvrs.toml`. And I see no mention of reading configuration from `/etc` in https://nvrs.adamperkowski.dev/configuration.html...
