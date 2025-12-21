@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "baongoc124" <baongoc124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.9.95 -> 0.9.96
-Date: Sun, 21 Dec 2025 09:34:54 +0000
-Message-ID: <472300.c3678637323@nixpkgs.nixlore.dev>
-In-Reply-To: <472300@nixpkgs.nixlore.dev>
-References: <472300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maccy: 2.5.1 -> 2.6.1
+Date: Sun, 21 Dec 2025 09:36:20 +0000
+Message-ID: <472266.c3678638243@nixpkgs.nixlore.dev>
+In-Reply-To: <472266@nixpkgs.nixlore.dev>
+References: <472266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472300#issuecomment-3678637323
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472266#issuecomment-3678638243
+X-GitHub-Login: baongoc124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #472920
+LGTM. Built locally fine.
+@shunueda Thank you for the PR.
