@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-mcp-server: 0.20.2 -> 0.25.0
-Date: Sun, 21 Dec 2025 07:21:09 +0000
-Message-ID: <464094.merged.1766301669@nixpkgs.nixlore.dev>
-In-Reply-To: <464094@nixpkgs.nixlore.dev>
-References: <464094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] victoriametrics: relax go version requirement
+Date: Sun, 21 Dec 2025 09:51:49 +0000
+Message-ID: <464374.c3678648204@nixpkgs.nixlore.dev>
+In-Reply-To: <464374@nixpkgs.nixlore.dev>
+References: <464374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464094
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464374#issuecomment-3678648204
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 122602a51eb8de37bfd41a084b0806029303e621.
+Cherry-picked https://github.com/NixOS/nixpkgs/pull/471129 on top
