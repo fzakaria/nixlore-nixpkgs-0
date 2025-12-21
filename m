@@ -1,32 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanri: 0.8.1 -> 0.8.2
-Date: Sun, 21 Dec 2025 18:39:14 +0000
-Message-ID: <472922.c3679280746@nixpkgs.nixlore.dev>
-In-Reply-To: <472922@nixpkgs.nixlore.dev>
-References: <472922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.76.0 -> 0.77.0
+Date: Sun, 21 Dec 2025 18:39:27 +0000
+Message-ID: <473020.c3679280851@nixpkgs.nixlore.dev>
+In-Reply-To: <473020@nixpkgs.nixlore.dev>
+References: <473020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472922#issuecomment-3679280746
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473020#issuecomment-3679280851
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: phanirithvij is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - miampf
+Command: `nixpkgs-review pr 473020`
+Commit: `75e780cc07d60352ac4999f11ead351795706f53`
 
-:x: Pull Request could not be merged (#305350)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codex
