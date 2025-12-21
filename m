@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prow: 0-unstable-2025-11-25 -> 0-unstable-2025-12-18
-Date: Sun, 21 Dec 2025 06:14:38 +0000
-Message-ID: <468542.merged.1766297678@nixpkgs.nixlore.dev>
-In-Reply-To: <468542@nixpkgs.nixlore.dev>
-References: <468542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacsPackages.manualPackages: update on 2025-12-06
+Date: Sun, 21 Dec 2025 17:01:51 +0000
+Message-ID: <468382.c3679097421@nixpkgs.nixlore.dev>
+In-Reply-To: <468382@nixpkgs.nixlore.dev>
+References: <468382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468542
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382#issuecomment-3679097421
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 132269c45865b590178321d96d8873a3d52ae549.
+@acid-bong Have you tested packages without a maintainer or whose maintainers have not responded yet?  If not, I would suggest dropping updates of those packages.  See my previous comment https://github.com/NixOS/nixpkgs/pull/468382#issuecomment-3620588236
