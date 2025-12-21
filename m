@@ -1,62 +1,27 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] jetbrains: source builds: fixed & hardened maven deps update script
-Date: Sun, 21 Dec 2025 16:04:05 +0000
-Message-ID: <472992.patch.adb0484f5a33@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3
+Date: Sun, 21 Dec 2025 16:04:06 +0000
+Message-ID: <472992.patch.c3aa3d92ab87@nixpkgs.nixlore.dev>
 In-Reply-To: <472992@nixpkgs.nixlore.dev>
 References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/adb0484f5a33d286deb629791541047aba155214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/c3aa3d92ab87754d733141b3520d582c88f2c5f5
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/jetbrains/source/build_maven.py   | 24 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ .../source/idea_maven_artefacts.json          | 5568 ++++++++++-------
+ .../source/pycharm_maven_artefacts.json       | 5568 ++++++++++-------
+ .../editors/jetbrains/source/sources.json     |   36 +-
+ 3 files changed, 6308 insertions(+), 4864 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/source/build_maven.py b/pkgs/applications/editors/jetbrains/source/build_maven.py
-index 189ec3f49c4b..d549072cf489 100755
---- a/pkgs/applications/editors/jetbrains/source/build_maven.py
-+++ b/pkgs/applications/editors/jetbrains/source/build_maven.py
-@@ -1,6 +1,7 @@
- #!/usr/bin/env nix-shell
- #! nix-shell -i python3 -p python3 python3.pkgs.xmltodict
- import os
-+import urllib
- from argparse import ArgumentParser
- from xmltodict import parse
- from json import dump
-@@ -22,11 +23,28 @@ def ensure_is_list(x):
-     return x
- 
- def add_entries(sources, targets, hashes):
--    for num, artefact in enumerate(sources):
-+    for artefact in sources:
-+        target = None
-+        base_jar_name = os.path.basename(urllib.parse.urlparse(artefact["@url"]).path)
-+        for candidate in targets:
-+            if candidate["@url"].endswith(base_jar_name + "!/"):
-+                target = candidate
-+                break
-+        if target is None:
-+            raise ValueError(f"Did not find target for source {artefact}")
-+
-+        url = artefact["@url"].removeprefix("file://$MAVEN_REPOSITORY$/")
-+        if url == artefact["@url"]:
-+            raise ValueError(f"Unexpected artefact URL {url}")
-+
-+        path = target["@url"].removeprefix("jar://$MAVEN_REPOSITORY$/").removesuffix("!/")
-+        if path == target["@url"]:
-+            raise ValueError(f"Unexpected target path {path}")
-+
-         hashes.append({
--            "url": artefact["@url"][26:],
-+            "url": url,
-             "hash": artefact["sha256sum"],
--            "path": targets[num]["@url"][25:-2]
-+            "path": path
-         })
- 
- 
+[nixlore: this patch is 942487 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json b/pkgs/applications/editors/jetbrains/source/idea_maven_artefacts.json
+diff --git a/pkgs/applications/editors/jetbrains/source/pycharm_maven_artefacts.json b/pkgs/applications/editors/jetbrains/source/pycharm_maven_artefacts.json
+diff --git a/pkgs/applications/editors/jetbrains/source/sources.json b/pkgs/applications/editors/jetbrains/source/sources.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c3aa3d92ab87754d733141b3520d582c88f2c5f5.patch
