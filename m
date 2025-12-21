@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable ARM64_PMEM
-Date: Sun, 21 Dec 2025 18:15:03 +0000
-Message-ID: <473038.reopened.1766340903@nixpkgs.nixlore.dev>
-In-Reply-To: <473038@nixpkgs.nixlore.dev>
-References: <473038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/labeler: auto-tag backports for labeler
+Date: Sun, 21 Dec 2025 18:15:47 +0000
+Message-ID: <472781.merged.1766340947@nixpkgs.nixlore.dev>
+In-Reply-To: <472781@nixpkgs.nixlore.dev>
+References: <472781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473038
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472781
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as eac9df23c4c4cbd44cbdef40eb005f7223cd0dd9.
