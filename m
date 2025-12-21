@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.10.0 -> 1.11.0
-Date: Sun, 21 Dec 2025 12:15:27 +0000
-Message-ID: <472943.c3678744062@nixpkgs.nixlore.dev>
-In-Reply-To: <472943@nixpkgs.nixlore.dev>
-References: <472943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qui: init service
+Date: Sun, 21 Dec 2025 12:16:21 +0000
+Message-ID: <472934.rc2637784544@nixpkgs.nixlore.dev>
+In-Reply-To: <472934.patch.f0f48f018dc4@nixpkgs.nixlore.dev>
+References: <472934@nixpkgs.nixlore.dev> <472934.patch.f0f48f018dc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472943#issuecomment-3678744062
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#discussion_r2637784544
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pta2002 wants to merge this PR.
+> diff --git a/nixos/modules/services/torrent/qui.nix b/nixos/modules/services/torrent/qui.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +        "network-online.target"
+> +      ];
+> +      wants = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        DynamicUser = true;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: pta2002 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pta2002 is a maintainer of all touched packages.
+This looks mostly fine to me but I think it might interfere with QUI's ability to use external tools? I'd rather add an option for that. I'll check qui's docs and I'll give a proposal in a bit...
 
-:x: Pull Request could not be merged (#305350)
+I say this because I've had this annoyance with Flood web UI where the NixOS module doesn't allow mediainfo to work by default. Would be nice if this works from the start here.
