@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-autoname-workspaces: 1.1.16 -> 1.2.0
-Date: Sun, 21 Dec 2025 14:51:36 +0000
-Message-ID: <472802.merged.1766328696@nixpkgs.nixlore.dev>
-In-Reply-To: <472802@nixpkgs.nixlore.dev>
-References: <472802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] qui: 1.10.0 -> 1.11.0
+Date: Sun, 21 Dec 2025 14:51:45 +0000
+Message-ID: <472970.r3601744185@nixpkgs.nixlore.dev>
+In-Reply-To: <472970@nixpkgs.nixlore.dev>
+References: <472970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472802
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472970#pullrequestreview-3601744185
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9966b6d8b66fc44dc3fc929138fd860b2cb0fb.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: pta2002 <pta2002@users.noreply.github.com>
