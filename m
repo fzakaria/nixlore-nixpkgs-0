@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] pizauth: fix updateScript; 1.0.8 -> 1.0.9
-Date: Sun, 21 Dec 2025 16:03:34 +0000
-Message-ID: <472991.c3678979547@nixpkgs.nixlore.dev>
-In-Reply-To: <472991@nixpkgs.nixlore.dev>
-References: <472991@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] [TEST] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3 + fetchurl: builder.sh: handle urls as a Bash array
+Date: Sun, 21 Dec 2025 16:04:00 +0000
+Message-ID: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472991#issuecomment-3678979547
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This combines #471851 and #470774 for the sole reason to test if the combination of these PRs builds with `nixpkgs-review-gha`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/472992
+base-commit: 9a8e50c28688d7db6763d8c485c5055b6f82e56e
