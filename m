@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cma: 4.4.0 -> 4.4.1 ; python312Packages.pymoo: disable test that fails on Darwin due to numeric precision differences (python 3.12 only)
-Date: Sun, 21 Dec 2025 14:14:23 +0000
-Message-ID: <471495.r3601725211@nixpkgs.nixlore.dev>
-In-Reply-To: <471495@nixpkgs.nixlore.dev>
-References: <471495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nezha: correct format of metadata; migrate to finalAttrs; refactor
+Date: Sun, 21 Dec 2025 16:12:04 +0000
+Message-ID: <471400.merged.1766333524@nixpkgs.nixlore.dev>
+In-Reply-To: <471400@nixpkgs.nixlore.dev>
+References: <471400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471495#pullrequestreview-3601725211
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471400
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 7a6a45daf59473c5a9efed364f418045d5cac184.
