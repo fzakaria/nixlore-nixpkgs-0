@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surfer: 0.4.0 -> 0.5.0
-Date: Sun, 21 Dec 2025 14:24:56 +0000
-Message-ID: <472968.patch.5748f0bed706@nixpkgs.nixlore.dev>
-In-Reply-To: <472968@nixpkgs.nixlore.dev>
-References: <472968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nvchecker: 2.19 -> 2.20
+Date: Sun, 21 Dec 2025 14:26:08 +0000
+Message-ID: <472951.merged.1766327168@nixpkgs.nixlore.dev>
+In-Reply-To: <472951@nixpkgs.nixlore.dev>
+References: <472951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472968/commits/5748f0bed706173f46f534af96f52e89f64e807c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472951
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/surfer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
-index dc598907aa79..feb160382471 100644
---- a/pkgs/by-name/su/surfer/package.nix
-+++ b/pkgs/by-name/su/surfer/package.nix
-@@ -17,13 +17,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "surfer";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitLab {
-     owner = "surfer-project";
-     repo = "surfer";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rNJIe6FlAQI2B3lsRYHKMIGgJ1Q5EFX7kWgml+sXxtc=";
-+    hash = "sha256-2ikeG4K1CpyHgAZZfPzEFRXRoEh2PnOIf+8OREO6xug=";
-     fetchSubmodules = true;
-   };
- 
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libXi
-   ];
- 
--  cargoHash = "sha256-Q4SyuBNR7FnBe3h1rUo48Sxk2COdQbECiXXrGpwXhPk=";
-+  cargoHash = "sha256-E+9u7t6bLzORL2HiG4iT5pT4nGftyOgO2/eXHuQK4pQ=";
- 
-   # Avoid the network attempt from skia. See: https://github.com/cargo2nix/cargo2nix/issues/318
-   doCheck = false;
+Merged into master as be307c0d45fd67d90597f33d810949c452327322.
