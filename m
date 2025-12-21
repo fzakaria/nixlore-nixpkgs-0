@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeekstd: 0.4.2 -> 0.4.3
-Date: Sun, 21 Dec 2025 20:18:52 +0000
-Message-ID: <472814.merged.1766348332@nixpkgs.nixlore.dev>
-In-Reply-To: <472814@nixpkgs.nixlore.dev>
-References: <472814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.geojson: jailbreak
+Date: Sun, 21 Dec 2025 20:19:06 +0000
+Message-ID: <472728.r3601964843@nixpkgs.nixlore.dev>
+In-Reply-To: <472728@nixpkgs.nixlore.dev>
+References: <472728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472814
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472728#pullrequestreview-3601964843
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c0628cbaaae75dd2a2b47982a32ffdeeb06a10.
+You can put them as separate commits in the same PR. Make sure to follow the contribution guidelines on the commit messages, though - see the PR title that I adjusted. It should always be `<attrpath>: <change>`.
