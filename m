@@ -1,20 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: fix build with gpgme 2
-Date: Sun, 21 Dec 2025 11:02:48 +0000
-Message-ID: <472779.c3678692100@nixpkgs.nixlore.dev>
-In-Reply-To: <472779@nixpkgs.nixlore.dev>
-References: <472779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-photos-library-api: 1.0.0 -> 1.0.1
+Date: Sun, 21 Dec 2025 11:06:18 +0000
+Message-ID: <472865.merged.1766315178@nixpkgs.nixlore.dev>
+In-Reply-To: <472865@nixpkgs.nixlore.dev>
+References: <472865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472779#issuecomment-3678692100
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472865
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: output '/nix/store/3l6xch9qfmav1s5ax1gpmx48nrl7bb0v-libreoffice-25.2.6.2' is not allowed to refer to the following paths:
-         /nix/store/095kn0l897n4j38qcwb3ily78ybbq9wp-gpgme-2.0.1-dev
-         /nix/store/j359ndglk11v5j47ra66lc1vxlk2dbjw-glib-2.86.3-dev
-         /nix/store/srnvjrr38j7xmpcmjpndd6mw31lsfjrl-zlib-1.3.1-dev
-```
+Merged into master as d51c56d6db4fa8cb519204df2f0d64859624c13b.
