@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.25.3 -> 7.25.4
-Date: Sun, 21 Dec 2025 01:20:58 +0000
-Message-ID: <472853.patch.c2ca3244b1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <472853@nixpkgs.nixlore.dev>
-References: <472853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 2.39.0 -> 2.40.0
+Date: Sun, 21 Dec 2025 01:28:49 +0000
+Message-ID: <472848.merged.1766280529@nixpkgs.nixlore.dev>
+In-Reply-To: <472848@nixpkgs.nixlore.dev>
+References: <472848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472853/commits/c2ca3244b1fe74aa86934694200620ad76670627
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472848
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/advanced-camera-card/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-index b0c2a23751b6..e4b56561ebbb 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/advanced-camera-card/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "advanced-camera-card";
--  version = "7.25.3";
-+  version = "7.25.4";
- 
-   src = fetchzip {
-     url = "https://github.com/dermotduffy/advanced-camera-card/releases/download/v${version}/advanced-camera-card.zip";
--    hash = "sha256-uJsqnJAAQNqVryAJ495c6Cvv+1tHLwZyWSzRcf5pfns=";
-+    hash = "sha256-IpuZfHUrIxyDTcQcKv6+xApiXO3eNgwgJ5rZvpCMs3s=";
-   };
- 
-   # TODO: build from source once yarn berry support lands in nixpkgs
+Merged into master as e4e07f83de65ea49fbb7064d08904e8fa6f93c24.
