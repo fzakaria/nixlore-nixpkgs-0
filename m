@@ -1,59 +1,53 @@
-From: "skissue" <skissue@users.noreply.github.com>
+From: "Ad" <me@skissue.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polkit: 126 -> 127
-Date: Sun, 21 Dec 2025 19:37:57 +0000
-Message-ID: <473068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polkit: 126 -> 127
+Date: Sun, 21 Dec 2025 19:37:58 +0000
+Message-ID: <473068.patch.920ca4c52a78@nixpkgs.nixlore.dev>
+In-Reply-To: <473068@nixpkgs.nixlore.dev>
+References: <473068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068/commits/920ca4c52a787247f4d52d5a1b4a591357588ca9
 X-GitHub-Login: skissue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: #472582
-
-https://github.com/polkit-org/polkit/blob/main/NEWS.md#polkit-127
-
-Still fairly new to nixpkgs, so let me know if I'm doing anything incorrectly! Not sure what the best way to test this is, still working on rebuilding my system with this change (compilation is brutal).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/po/polkit/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473068
-base-commit: d52d16c1d5fb254d76257dfb98b187d3730de5c7
+diff --git a/pkgs/by-name/po/polkit/package.nix b/pkgs/by-name/po/polkit/package.nix
+index f804931304d8..31231f32d736 100644
+--- a/pkgs/by-name/po/polkit/package.nix
++++ b/pkgs/by-name/po/polkit/package.nix
+@@ -42,7 +42,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "polkit";
+-  version = "126";
++  version = "127";
+ 
+   outputs = [
+     "bin"
+@@ -55,19 +55,13 @@ stdenv.mkDerivation rec {
+     owner = "polkit-org";
+     repo = "polkit";
+     rev = version;
+-    hash = "sha256-ZSqgW//q5DFIsmY17U93mJcK/CHSCHphKTHsTxp40q8=";
++    hash = "sha256-YTugETy0rqu/bv53jV1UeGqSK79bRXR52EJNcTblvzo=";
+   };
+ 
+   patches = [
+     # Allow changing base for paths in pkg-config file as before.
+     # https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/100
+     ./0001-build-Use-datarootdir-in-Meson-generated-pkg-config-.patch
+-
+-    (fetchpatch {
+-      name = "elogind.patch";
+-      url = "https://github.com/polkit-org/polkit/commit/55ee1b70456eca8281dda9612c485c619122f202.patch";
+-      hash = "sha256-XOsDyYFBDWxs0PGAgqm3OSUycKR8fYa2ySZqBl8EX7E=";
+-    })
+   ];
+ 
+   depsBuildBuild = [
