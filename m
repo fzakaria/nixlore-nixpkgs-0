@@ -1,66 +1,51 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] fetchurl: provide fetchurl.resolveUrl
-Date: Sun, 21 Dec 2025 16:04:09 +0000
-Message-ID: <472992.patch.ca050c53b201@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] fetchurl: add doc-comment for fetchurl.resolveUrl
+Date: Sun, 21 Dec 2025 16:04:10 +0000
+Message-ID: <472992.patch.1e5ca4eadb86@nixpkgs.nixlore.dev>
 In-Reply-To: <472992@nixpkgs.nixlore.dev>
 References: <472992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/ca050c53b2016a41d2a3107799615020b2094f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472992/commits/1e5ca4eadb86cc483ad239163354ee3723e24818
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 26 +++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 3e16efd619a2..95fac7219d52 100644
+index 95fac7219d52..ddd307563367 100644
 --- a/pkgs/build-support/fetchurl/default.nix
 +++ b/pkgs/build-support/fetchurl/default.nix
-@@ -35,6 +35,18 @@ let
+@@ -35,6 +35,28 @@ let
    # "gnu", etc.).
    sites = builtins.attrNames mirrors;
  
-+  resolveUrl =
-+    url:
-+    let
-+      mirrorSplit = lib.match "mirror://([[:alpha:]]+)/(.+)" url;
-+      mirrorName = lib.head mirrorSplit;
-+      mirrorList = mirrors."${mirrorName}" or (throw "unknown mirror:// site ${mirrorName}");
-+    in
-+    if mirrorSplit == null || mirrorName == null then
-+      [ url ]
-+    else
-+      map (mirror: mirror + lib.elemAt mirrorSplit 1) mirrorList;
++  /**
++    Resolve a URL against the available mirrors.
 +
-   impureEnvVars =
-     lib.fetchers.proxyImpureEnvVars
-     ++ [
-@@ -223,16 +235,7 @@ lib.extendMkDerivation {
-       finalHashHasColon = lib.hasInfix ":" finalAttrs.hash;
-       finalHashColonMatch = lib.match "([^:]+)[:](.*)" finalAttrs.hash;
- 
--      resolvedUrl =
--        let
--          mirrorSplit = lib.match "mirror://([[:alpha:]]+)/(.+)" url;
--          mirrorName = lib.head mirrorSplit;
--          mirrorList = mirrors."${mirrorName}" or (throw "unknown mirror:// site ${mirrorName}");
--        in
--        if mirrorSplit == null || mirrorName == null then
--          url
--        else
--          "${lib.head mirrorList}${lib.elemAt mirrorSplit 1}";
-+      resolvedUrl = lib.head (resolveUrl url);
-     in
- 
-     derivationArgs
-@@ -339,3 +342,6 @@ lib.extendMkDerivation {
-   # No ellipsis
-   inheritFunctionArgs = false;
- }
-+// {
-+  inherit resolveUrl;
-+}
++    If the input is a `"mirror://"` URL, it is normalized.
++    Otherwise, the URL is returned unmodified in a singleton list.
++
++    Mirror URLs should be formatted as:
++    ```
++    mirror://{mirror_name}/{path}
++    ```
++
++    The specified `mirror_name` must correspond to an entry in `pkgs/build-support/fetchurl/mirrors.nix`, otherwise an error is thrown.
++
++    # Inputs
++
++    `url` (String)
++    : A (possibly `"mirror://"`) URL to resolve.
++
++    # Output
++
++    A list of resolved URLs.
++  */
+   resolveUrl =
+     url:
+     let
