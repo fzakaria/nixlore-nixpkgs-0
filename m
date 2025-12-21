@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunar-client: 3.5.13 -> 3.5.15
-Date: Sun, 21 Dec 2025 09:47:55 +0000
-Message-ID: <472924.patch.5026c6b8d172@nixpkgs.nixlore.dev>
-In-Reply-To: <472924@nixpkgs.nixlore.dev>
-References: <472924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pizauth: fix updateScript; 1.0.8 -> 1.0.9
+Date: Sun, 21 Dec 2025 09:50:02 +0000
+Message-ID: <472919.c3678647119@nixpkgs.nixlore.dev>
+In-Reply-To: <472919@nixpkgs.nixlore.dev>
+References: <472919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472924/commits/5026c6b8d172b785bc24da90597f4b3f06bb6a40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472919#issuecomment-3678647119
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index 302ed505d19c..ce64197dd9b4 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "lunarclient";
--  version = "3.5.13";
-+  version = "3.5.15";
- 
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}-ow.AppImage";
--    hash = "sha512-MvR5gnJxCUuYstgpGoux2oA3evN9bqXmnEjPBSvBSGzMiZmz0Iox5cfBeaHf+GlwL+9rFs2bhKaeJSinI2FQaw==";
-+    hash = "sha512-ALMU80lGg1kwQAETpMtuUoW/nT0I05wRhe3+FafP2rVud+OoqnVt2W8PFPhZ66wSdmS1Zs9AWvr2mQG/3aoMfg==";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472919`
+Commit: [`502efa950e8168de421d86878e46a39af6435fe6`](https://github.com/NixOS/nixpkgs/commit/502efa950e8168de421d86878e46a39af6435fe6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/502efa950e8168de421d86878e46a39af6435fe6..pull/472919/head))
+Merge: [`e1a3bb18659d7c66c2295915f75968e5cd4e8065`](https://github.com/NixOS/nixpkgs/commit/e1a3bb18659d7c66c2295915f75968e5cd4e8065)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20407892617
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pizauth
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pizauth
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pizauth
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pizauth
