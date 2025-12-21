@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.plasma-vault: refresh patch
-Date: Sun, 21 Dec 2025 21:52:19 +0000
-Message-ID: <471291.c3679589217@nixpkgs.nixlore.dev>
-In-Reply-To: <471291@nixpkgs.nixlore.dev>
-References: <471291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cma: 4.4.0 -> 4.4.1 ; python312Packages.pymoo: disable test that fails on Darwin due to numeric precision differences (python 3.12 only)
+Date: Sun, 21 Dec 2025 22:04:47 +0000
+Message-ID: <471495.r3602024908@nixpkgs.nixlore.dev>
+In-Reply-To: <471495@nixpkgs.nixlore.dev>
+References: <471495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471291#issuecomment-3679589217
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471495#pullrequestreview-3602024908
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473092
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
