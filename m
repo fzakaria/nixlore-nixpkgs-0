@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] photoprism: fix LoadCredential syntax
-Date: Sun, 21 Dec 2025 21:50:53 +0000
-Message-ID: <473091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photoprism: fix LoadCredential syntax
+Date: Sun, 21 Dec 2025 21:50:54 +0000
+Message-ID: <473091.patch.7ab2d9de49e9@nixpkgs.nixlore.dev>
+In-Reply-To: <473091@nixpkgs.nixlore.dev>
+References: <473091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473091/commits/7ab2d9de49e9fd0b86489e8c1cd7542f85d4bf69
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473036.
+LoadCredential separates the name and path with `:` not `=`. Previously
+starting the service with a configured password file would emit a
+systemd warning that the credential is being ignored
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 03eacf6c968c82ce3c540240acf4959cb6fb0a25)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473091
-base-commit: b595be3cdb2883b3ca7523947bd865cda9056455
+ nixos/modules/services/web-apps/photoprism.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
+index f4b91288b1d2..b0688904536e 100644
+--- a/nixos/modules/services/web-apps/photoprism.nix
++++ b/nixos/modules/services/web-apps/photoprism.nix
+@@ -123,10 +123,10 @@ in
+         ];
+ 
+         LoadCredential = [
+-          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE=${cfg.passwordFile}")
++          (lib.optionalString (cfg.passwordFile != null) "PHOTOPRISM_ADMIN_PASSWORD_FILE:${cfg.passwordFile}")
+           (lib.optionalString (
+             cfg.databasePasswordFile != null
+-          ) "PHOTOPRISM_DATABASE_PASSWORD=${cfg.databasePasswordFile}")
++          ) "PHOTOPRISM_DATABASE_PASSWORD:${cfg.databasePasswordFile}")
+         ];
+ 
+         LockPersonality = true;
