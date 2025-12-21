@@ -1,136 +1,59 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "skissue" <skissue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaghettikart: 0.9.9.1-unstable-2025-11-14 -> 0.9.9.1-unstable-2025-12-23
-Date: Sun, 21 Dec 2025 19:37:42 +0000
-Message-ID: <473067.patch.ddb30a67818f@nixpkgs.nixlore.dev>
-In-Reply-To: <473067@nixpkgs.nixlore.dev>
-References: <473067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] polkit: 126 -> 127
+Date: Sun, 21 Dec 2025 19:37:57 +0000
+Message-ID: <473068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473067/commits/ddb30a67818fd2aeeb9c58cee23e83e2195d7be3
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068
+X-GitHub-Login: skissue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spaghettikart/package.nix  | 26 +++++++++++++++++++---
- pkgs/by-name/sp/spaghettikart/semver.patch | 13 +++++++++++
- 2 files changed, 36 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/sp/spaghettikart/semver.patch
+Fixes: #472582
 
-diff --git a/pkgs/by-name/sp/spaghettikart/package.nix b/pkgs/by-name/sp/spaghettikart/package.nix
-index 28d6e21d114f..d1a61649a1a5 100644
---- a/pkgs/by-name/sp/spaghettikart/package.nix
-+++ b/pkgs/by-name/sp/spaghettikart/package.nix
-@@ -25,6 +25,7 @@
-   SDL2_net,
-   spdlog,
-   tinyxml-2,
-+  tomlplusplus,
-   zenity,
-   sdl_gamecontrollerdb,
-   spaghettikart,
-@@ -68,6 +69,12 @@ let
-     hash = "sha256-jRPwO1Vub0cH12YMlME6kd8zGzKmcfIrIJZYpQJeOks=";
-   };
- 
-+  semver = fetchurl {
-+    name = "semver.hpp";
-+    url = "https://raw.githubusercontent.com/Neargye/semver/refs/tags/v1.0.0-rc/include/semver.hpp";
-+    hash = "sha256-rywMUxJNx/UsWKcgXkWK0++6wvYc5Vrd+cj5QzigQYI=";
-+  };
-+
-   stb_impl = writeTextFile {
-     name = "stb_impl.c";
-     text = ''
-@@ -117,13 +124,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spaghettikart";
--  version = "0.9.9.1-unstable-2025-11-14";
-+  version = "0.9.9.1-unstable-2025-12-23";
- 
-   src = fetchFromGitHub {
-     owner = "HarbourMasters";
-     repo = "SpaghettiKart";
--    rev = "fffd3f7fe92c6eb45b68c0ca522066bf9c54abb2";
--    hash = "sha256-cYFNkVPthqTGT3YiK2MxepAzfVpV8/o2xnZ/zrmmZog=";
-+    rev = "b0582b5c32914a815fe6a2ffc41f3eb9c24a3a2b";
-+    hash = "sha256-TTsW49jo8yNxuL5GFStiQRWOBw/X8Pt2hMKmDZPpEVI=";
-     fetchSubmodules = true;
-     deepClone = true;
-     postFetch = ''
-@@ -160,6 +167,9 @@ stdenv.mkDerivation (finalAttrs: {
-       };
-       tinyxml2_src = srcOnly tinyxml-2;
-     })
-+
-+    # Can't fetch in the sandbox
-+    ./semver.patch
-   ];
- 
-   # Recent builds enabled LTO which won't build with nix
-@@ -185,6 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SDL2_net
-     spdlog
-     tinyxml-2
-+    tomlplusplus
-     zenity
-   ];
- 
-@@ -197,6 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_STORMLIB" "${stormlib'}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_THREADPOOL" "${thread_pool}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_TINYXML2" "${tinyxml-2}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_TOMLPLUSPLUS" "${tomlplusplus.src}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_YAML-CPP" "${yaml-patched}")
-   ];
- 
-@@ -211,6 +223,12 @@ stdenv.mkDerivation (finalAttrs: {
-     cp ${stb_impl} ./stb/${stb_impl.name}
-     substituteInPlace libultraship/cmake/dependencies/common.cmake \
-       --replace-fail "\''${STB_DIR}" "$(readlink -f ./stb)"
-+
-+    mkdir semver
-+    cp ${semver} ./semver/semver.hpp
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "\''${SEMVER_DIR}" "$(readlink -f ./semver)"
-+
-   '';
- 
-   postPatch = ''
-@@ -232,6 +250,7 @@ stdenv.mkDerivation (finalAttrs: {
-     installBin Spaghettify
-     mkdir -p $out/share/spaghettikart
-     cp -r ../yamls $out/share/spaghettikart/
-+    cp -r ../meta $out/share/spaghettikart/
-     install -Dm644 -t $out/share/spaghettikart {spaghetti.o2r,config.yml,gamecontrollerdb.txt}
-     install -Dm644 ../icon.png $out/share/pixmaps/spaghettikart.png
-     install -Dm644 -t $out/share/licenses/spaghettikart/libgfxd ${libgfxd}/LICENSE
-@@ -249,6 +268,7 @@ stdenv.mkDerivation (finalAttrs: {
-       --run "ln -sf $out/share/spaghettikart/spaghetti.o2r ~/.local/share/spaghettikart/spaghetti.o2r" \
-       --run "ln -sf $out/share/spaghettikart/config.yml ~/.local/share/spaghettikart/config.yml" \
-       --run "ln -sfT $out/share/spaghettikart/yamls ~/.local/share/spaghettikart/yamls" \
-+      --run "ln -sfT $out/share/spaghettikart/meta ~/.local/share/spaghettikart/meta" \
-       --run "ln -sf $out/share/spaghettikart/gamecontrollerdb.txt ~/.local/share/spaghettikart/gamecontrollerdb.txt" \
-       --run 'cd ~/.local/share/spaghettikart'
-   '';
-diff --git a/pkgs/by-name/sp/spaghettikart/semver.patch b/pkgs/by-name/sp/spaghettikart/semver.patch
-new file mode 100644
-index 000000000000..8237b5ab9a31
---- /dev/null
-+++ b/pkgs/by-name/sp/spaghettikart/semver.patch
-@@ -0,0 +1,13 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index c4870b59b..c62c89559 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -353,8 +353,6 @@ file(DOWNLOAD "https://raw.githubusercontent.com/DLTcollab/sse2neon/refs/heads/m
-+ include_directories(${SSE2NEON_DIR})
-+ 
-+ #================== SEMVER ===================
-+-set(SEMVER_DIR ${CMAKE_BINARY_DIR}/_deps/semver)
-+-file(DOWNLOAD "https://raw.githubusercontent.com/Neargye/semver/refs/tags/v1.0.0-rc/include/semver.hpp" "${SEMVER_DIR}/semver.hpp")
-+ 
-+ include_directories(${SEMVER_DIR})
-+ 
+https://github.com/polkit-org/polkit/blob/main/NEWS.md#polkit-127
+
+Still fairly new to nixpkgs, so let me know if I'm doing anything incorrectly! Not sure what the best way to test this is, still working on rebuilding my system with this change (compilation is brutal).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473068
+base-commit: d52d16c1d5fb254d76257dfb98b187d3730de5c7
