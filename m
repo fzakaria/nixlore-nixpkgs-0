@@ -1,57 +1,74 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shades-of-gray-theme: drop
-Date: Sun, 21 Dec 2025 00:37:01 +0000
-Message-ID: <472842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shades-of-gray-theme: drop
+Date: Sun, 21 Dec 2025 00:37:02 +0000
+Message-ID: <472842.patch.5e7cd9e4b8c0@nixpkgs.nixlore.dev>
+In-Reply-To: <472842@nixpkgs.nixlore.dev>
+References: <472842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472842/commits/5e7cd9e4b8c0d5bd3d747b6067d7234f56a2bdbc
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Source is a 404. Don't see a maintained fork.
-
-Partially addresses #471645
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../sh/shades-of-gray-theme/package.nix       | 36 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/by-name/sh/shades-of-gray-theme/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/472842
-base-commit: aa48368a1019f596fdeb0fd4c76eb8bf21d753d1
+diff --git a/pkgs/by-name/sh/shades-of-gray-theme/package.nix b/pkgs/by-name/sh/shades-of-gray-theme/package.nix
+deleted file mode 100644
+index 58bad3698352..000000000000
+--- a/pkgs/by-name/sh/shades-of-gray-theme/package.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  gtk_engines,
+-  gtk-engine-murrine,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "shades-of-gray-theme";
+-  version = "1.3.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "WernerFP";
+-    repo = "shades-of-gray-theme";
+-    rev = version;
+-    sha256 = "13ydym0i3032g5dyrnl5wxpvxv57b43q7iaq5achpmaixgn58gs8";
+-  };
+-
+-  buildInputs = [ gtk_engines ];
+-
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-
+-  installPhase = ''
+-    mkdir -p $out/share/themes
+-    cp -a Shades-of-gray* $out/share/themes/
+-  '';
+-
+-  meta = {
+-    description = "Flat dark GTK theme with ergonomic contrasts";
+-    homepage = "https://github.com/WernerFP/Shades-of-gray-theme";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.romildo ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6a29a1e02b88..78cd4ca6914e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1452,6 +1452,7 @@ mapAliases {
+   session-desktop-appimage = throw "'session-desktop-appimage' has been renamed to/replaced by 'session-desktop'"; # Converted to throw 2025-10-27
+   sexp = throw "'sexp' has been renamed to/replaced by 'sexpp'"; # Converted to throw 2025-10-27
+   shadered = throw "shadered has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
++  shades-of-gray-theme = throw "'shades-of-gray-theme' has been removed because upstream is a 404"; # Added 2025-12-20
+   shared_desktop_ontologies = throw "'shared_desktop_ontologies' has been removed as it had been abandoned upstream"; # Added 2025-11-09
+   shipyard = throw "'shipyard' has been renamed to/replaced by 'jumppad'"; # Converted to throw 2025-10-27
+   siduck76-st = throw "'siduck76-st' has been renamed to/replaced by 'st-snazzy'"; # Converted to throw 2025-10-27
