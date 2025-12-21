@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python312Packages.mypy-boto3-connect: 1.42.10 -> 1.42.14
-Date: Sun, 21 Dec 2025 20:54:27 +0000
-Message-ID: <473081.patch.2bb5afb0be01@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python312Packages.mypy-boto3-ecr: 1.42.3 -> 1.42.13
+Date: Sun, 21 Dec 2025 20:54:28 +0000
+Message-ID: <473081.patch.5023ce33231e@nixpkgs.nixlore.dev>
 In-Reply-To: <473081@nixpkgs.nixlore.dev>
 References: <473081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473081/commits/2bb5afb0be01233b43f9888589ff99a0a22a1be9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473081/commits/5023ce33231e188523efb2dd74dd399d2c1baa9a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index f557db90f658..d5ae830b8f3c 100644
+index d5ae830b8f3c..8bf11d46eb85 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -338,8 +338,8 @@ in
-       "sha256-imDBFBMNm8LdlHf9m21aS39DGfF0dbpd7DsZ8fMzIyM=";
+@@ -454,8 +454,8 @@ in
+       "sha256-qe5aitxIPiQA2Et/+MtGVsnmWvk45Rg04/U/kR+tmK0=";
  
-   mypy-boto3-connect =
--    buildMypyBoto3Package "connect" "1.42.10"
--      "sha256-Ub7PZwdvQmJJDZA7iPY0MTIF582EWj1yPB2SqyxhyC8=";
-+    buildMypyBoto3Package "connect" "1.42.14"
-+      "sha256-IG24SYEczO1XbjusR1zgHLGtMF3k43OXEsZKh7aShrI=";
+   mypy-boto3-ecr =
+-    buildMypyBoto3Package "ecr" "1.42.3"
+-      "sha256-UDKJPQ3VDNpmpIgNGr8vBt7uPGYT7HIVWhSYsw5r1A4=";
++    buildMypyBoto3Package "ecr" "1.42.13"
++      "sha256-xVHgtAQXAv3T1RnBAk47FmH138wvagdvSxUgwUO0s/A=";
  
-   mypy-boto3-connect-contact-lens =
-     buildMypyBoto3Package "connect-contact-lens" "1.42.3"
+   mypy-boto3-ecr-public =
+     buildMypyBoto3Package "ecr-public" "1.42.3"
