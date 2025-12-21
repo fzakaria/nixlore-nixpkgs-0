@@ -1,27 +1,27 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdrdao: 1.2.5 -> 1.2.6
-Date: Sun, 21 Dec 2025 16:08:48 +0000
-Message-ID: <472764.rc2637931268@nixpkgs.nixlore.dev>
-In-Reply-To: <472764.rc2637901735@nixpkgs.nixlore.dev>
-References: <472764@nixpkgs.nixlore.dev> <472764.rc2637901735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torrserver: init at 141
+Date: Sun, 21 Dec 2025 16:09:16 +0000
+Message-ID: <472989.c3679019811@nixpkgs.nixlore.dev>
+In-Reply-To: <472989@nixpkgs.nixlore.dev>
+References: <472989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472764#discussion_r2637931268
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472989#issuecomment-3679019811
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdrdao/package.nix b/pkgs/by-name/cd/cdrdao/package.nix
-> @@ -12,11 +13,13 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/cdrdao/cdrdao-${finalAttrs.version}.tar.bz2";
-> -    hash = "sha256-0ZtnyFPF26JAavqrbNeI53817r5jTKxGeVKEd8e+AbY=";
-> +  src = fetchFromGitHub {
-> +    owner = "cdrdao";
-> +    repo = "cdrdao";
-> +    rev = "rel_1_2_6";
+## `nixpkgs-review` result
 
-TIL, cool!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472989`
+Commit: `90877d9dfa80fd8fcd4696f71b99292cf6e06dc5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- torrserver
