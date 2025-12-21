@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diesel-cli: 2.3.4 -> 2.3.6
-Date: Sun, 21 Dec 2025 04:38:52 +0000
-Message-ID: <472881.patch.3176c61b04f3@nixpkgs.nixlore.dev>
-In-Reply-To: <472881@nixpkgs.nixlore.dev>
-References: <472881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vship: init at 4.0.2
+Date: Sun, 21 Dec 2025 04:38:57 +0000
+Message-ID: <472730.rc2637540440@nixpkgs.nixlore.dev>
+In-Reply-To: <472730.patch.b4f1ca41c4d7@nixpkgs.nixlore.dev>
+References: <472730@nixpkgs.nixlore.dev> <472730.patch.b4f1ca41c4d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472881/commits/3176c61b04f382fc8c76764e6f6474d81fe5fe06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472730#discussion_r2637540440
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/video/ffvship/ffvship.nix b/pkgs/tools/video/ffvship/ffvship.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +
+> +  buildFlags = "buildFFVSHIP";
+> +
+> +  meta = {
+> +    description = "CLI for Vship";
+> +    homepage = "https://github.com/Line-fr/Vship";
+> +    license = lib.licenses.mit;
 
-diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index 4b3b93417e24..c2a8ea156e3c 100644
---- a/pkgs/by-name/di/diesel-cli/package.nix
-+++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "diesel-cli";
--  version = "2.3.4";
-+  version = "2.3.6";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-92mXE+FHggig2TrY+Mf31MEtfxP3vf2J/mUZmW/bkCI=";
-+    hash = "sha256-CNcZd/wIUg4fKnCeT0O7k6Svldg+1RY0xGmp+Y+UFA8=";
-   };
- 
--  cargoHash = "sha256-/5Bxn0gZfHCz5GVupmkmN1QKkef4q266e+FUbIN1x9E=";
-+  cargoHash = "sha256-Yrf9vAVMLoWJpnKaM87gvQUPX2nw3USnU9/l1kYJpaY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+```suggestion
+    changelog = "https://github.com/Line-fr/Vship/releases/tag/v${version}"
+    license = lib.licenses.mit;
+```
