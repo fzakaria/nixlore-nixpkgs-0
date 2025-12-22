@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] hyperfine: Add `versionCheckHook`
-Date: Mon, 22 Dec 2025 02:57:01 +0000
-Message-ID: <473148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyperfine: Add `versionCheckHook`
+Date: Mon, 22 Dec 2025 02:57:02 +0000
+Message-ID: <473148.patch.d881b856d7d0@nixpkgs.nixlore.dev>
+In-Reply-To: <473148@nixpkgs.nixlore.dev>
+References: <473148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473148/commits/d881b856d7d023ec5fab8d698db57f8e23fdc441
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472766.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0950da84848f8a6d0092af66d505c968212cd330)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473148
-base-commit: 0eca44655a068801be6c0caa5375ff45e5c7208b
+ pkgs/by-name/hy/hyperfine/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/hy/hyperfine/package.nix b/pkgs/by-name/hy/hyperfine/package.nix
+index 3d7ce25bd9e3..74753af67c2e 100644
+--- a/pkgs/by-name/hy/hyperfine/package.nix
++++ b/pkgs/by-name/hy/hyperfine/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   installShellFiles,
+   nix-update-script,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -31,6 +32,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
+   meta = {
+     description = "Command-line benchmarking tool";
+     homepage = "https://github.com/sharkdp/hyperfine";
