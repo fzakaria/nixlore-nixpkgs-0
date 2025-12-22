@@ -1,53 +1,133 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] google-chrome: 143.0.7499.109 -> 143.0.7499.146
-Date: Mon, 22 Dec 2025 03:01:49 +0000
-Message-ID: <473151.patch.ca2e46fcb965@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] build(deps): bump cachix/install-nix-action from 31.8.4 to 31.9.0
+Date: Mon, 22 Dec 2025 03:01:50 +0000
+Message-ID: <473151.patch.e2019daa89b3@nixpkgs.nixlore.dev>
 In-Reply-To: <473151@nixpkgs.nixlore.dev>
 References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/ca2e46fcb965554e8f36ba3b49ed77b32ac5a853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/e2019daa89b34025761d05eb7c4b70018426c8f8
 X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://chromereleases.googleblog.com/2025/12/stable-channel-update-for-desktop_16.html
-(cherry picked from commit 60ff3e311ab8758c350b0bbf5c3ebb6d3363956b)
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bumps [cachix/install-nix-action](https://github.com/cachix/install-nix-action) from 31.8.4 to 31.9.0.
+- [Release notes](https://github.com/cachix/install-nix-action/releases)
+- [Changelog](https://github.com/cachix/install-nix-action/blob/master/RELEASE.md)
+- [Commits](https://github.com/cachix/install-nix-action/compare/0b0e072294b088b73964f1d72dfdac0951439dbd...4e002c8ec80594ecd40e759629461e26c8abed15)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 6be30a70cd97..5a11e0c291c7 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -170,11 +170,11 @@ let
+---
+updated-dependencies:
+- dependency-name: cachix/install-nix-action
+  dependency-version: 31.9.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit be73f4821230d7ceb4910666329c62ca972efc7d)
+---
+ .github/workflows/build.yml | 2 +-
+ .github/workflows/check.yml | 2 +-
+ .github/workflows/eval.yml  | 8 ++++----
+ .github/workflows/lint.yml  | 6 +++---
+ 4 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 1d1db79e5894..5720aff8e36c 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -62,7 +62,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
  
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "143.0.7499.109";
-+    version = "143.0.7499.146";
+-      - uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++      - uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+         with:
+           # Sandbox is disabled on MacOS by default.
+           extra_nix_config: sandbox = true
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 59b801f0c0d1..b9f2246e768a 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -85,7 +85,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
  
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-36YeOTThfFzMQs+wxxFLwwUmp0uPBb0+b8TD7LG1e+0=";
-+      hash = "sha256-GhEPDoloqlnEYZ/laVaQdNolxnW9DBVx2Ete9Mj0GDQ=";
-     };
+-      - uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++      - uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
  
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -272,11 +272,11 @@ let
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         continue-on-error: true
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index aaf26eae3014..28b5e8c99f61 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -54,7 +54,7 @@ jobs:
+             ci/pinned.json
  
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "143.0.7499.110";
-+    version = "143.0.7499.147";
+       - name: Install Nix
+-        uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++        uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
  
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/p5xbkc3osahdfsgniofymq5nqq_143.0.7499.110/GoogleChrome-143.0.7499.110.dmg";
--      hash = "sha256-Ed0THsSrWWK0x/h+yhzQdU8PBrZkM/tLiqDEnWAtCMw=";
-+      url = "http://dl.google.com/release2/chrome/ad7e74qqebdgksg3f2kar635d3fq_143.0.7499.147/GoogleChrome-143.0.7499.147.dmg";
-+      hash = "sha256-/gwm6RxHsqd6cMiGI8P2ZhqKx+/LTcpXAs4dfNZnBn8=";
-     };
+       - name: Load supported versions
+         id: versions
+@@ -100,7 +100,7 @@ jobs:
+           target-as-trusted-at: ${{ inputs.targetSha }}
  
-     dontPatch = true;
+       - name: Install Nix
+-        uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++        uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         continue-on-error: true
+@@ -189,7 +189,7 @@ jobs:
+           merge-multiple: true
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++        uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+ 
+       - name: Combine all output paths and eval stats
+         run: |
+@@ -352,7 +352,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+       - name: Install Nix
+-        uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++        uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+ 
+       - name: Run misc eval tasks in parallel
+         run: |
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 95ad536571a8..4c18d3f7d1b6 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -35,7 +35,7 @@ jobs:
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++      - uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+ 
+       # TODO: Figure out how to best enable caching for the treefmt job. Cachix won't work well,
+       # because the cache would be invalidated on every commit - treefmt checks every file.
+@@ -70,7 +70,7 @@ jobs:
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+-      - uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++      - uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         continue-on-error: true
+@@ -100,7 +100,7 @@ jobs:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+ 
+-      - uses: cachix/install-nix-action@0b0e072294b088b73964f1d72dfdac0951439dbd # v31
++      - uses: cachix/install-nix-action@4e002c8ec80594ecd40e759629461e26c8abed15 # v31
+ 
+       - uses: cachix/cachix-action@0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad # v16
+         continue-on-error: true
