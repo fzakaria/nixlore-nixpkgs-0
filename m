@@ -1,25 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "TheNeikos" <TheNeikos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aalib: fix build with structuredAttrs
-Date: Mon, 22 Dec 2025 09:57:06 +0000
-Message-ID: <470423.rc2639321112@nixpkgs.nixlore.dev>
-In-Reply-To: <470423.patch.fe9c75c96ac6@nixpkgs.nixlore.dev>
-References: <470423@nixpkgs.nixlore.dev> <470423.patch.fe9c75c96ac6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bikeshed: 7.0.0 -> 7.0.5
+Date: Mon, 22 Dec 2025 10:08:35 +0000
+Message-ID: <470404.c3681356311@nixpkgs.nixlore.dev>
+In-Reply-To: <470404@nixpkgs.nixlore.dev>
+References: <470404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470423#discussion_r2639321112
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470404#issuecomment-3681356311
+X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aa/aalib/package.nix b/pkgs/by-name/aa/aalib/package.nix
-> @@ -48,15 +47,20 @@ stdenv.mkDerivation rec {
->    ];
->  
->    env = lib.optionalAttrs stdenv.cc.isGNU {
-> -    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-> +    NIX_CFLAGS_COMPILE = toString [
-> +      "-Wno-error=implicit-function-declaration"
-> +      "-Wno-error=return-mismatch"
+For what its worth, we could patch out the checking here: 
 
-Why is this needed? Did something break in the build? Seems unrelated to structuredAttrs on first glance.
+https://github.com/speced/bikeshed/blob/cf49c871cf52a1ef0437cd54b4387ed902e90fd1/bikeshed/__init__.py#L50
+
+What do you think @matthiasbeyer ? They haven't answered yet, and I don't feel like bothering them either just to support nix, since the 'fix' is fairly simple.
