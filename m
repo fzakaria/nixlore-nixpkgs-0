@@ -1,80 +1,24 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pantheon.elementary-screenshot: Do not use portals
+Subject: [PATCH 0/1] [Backport release-25.11] fcp: fix build
 Date: Mon, 22 Dec 2025 03:01:15 +0000
-Message-ID: <473151.patch.459f8731a161@nixpkgs.nixlore.dev>
-In-Reply-To: <473151@nixpkgs.nixlore.dev>
-References: <473151@nixpkgs.nixlore.dev>
+Message-ID: <473152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/459f8731a161c3e056fd53c8f909bc34cd8be6e9
-X-GitHub-Login: jakubrpawlowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We disabled x-d-p-pantheon due to elementary/portals issue 157,
-so hold back this since later versions enforce using portals.
+Bot-based backport to `release-25.11`, triggered by a label in #472407.
 
-(cherry picked from commit 4cdf8a951592893d58bb42c974b2c706ab23b762)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../apps/elementary-screenshot/default.nix    | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-index 141c494ef0d5..b16759e0de6e 100644
---- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
-@@ -6,24 +6,27 @@
-   ninja,
-   pkg-config,
-   vala,
--  wrapGAppsHook4,
-+  wrapGAppsHook3,
-   gdk-pixbuf,
-   glib,
--  granite7,
--  gtk4,
--  libportal,
-+  granite,
-+  gtk3,
-+  libhandy,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-screenshot";
--  version = "8.0.3";
-+  # nixpkgs-update: no auto update
-+  # We disabled x-d-p-pantheon due to https://github.com/elementary/portals/issues/157
-+  # so hold back this before the issue is fixed since later versions enforce using portals.
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "screenshot";
-     rev = version;
--    hash = "sha256-nEJCyQs77zcUb9mc2dUBbZP3zWdPFHTOORROe3u6sSA=";
-+    hash = "sha256-z7FP+OZYF/9YLXYCQF/ElihKjKHVfeHc38RHdPb2aIE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -31,15 +34,15 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     vala
--    wrapGAppsHook4
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
-     gdk-pixbuf
-     glib
--    granite7
--    gtk4
--    libportal
-+    granite
-+    gtk3
-+    libhandy
-   ];
- 
-   passthru = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/473152
+base-commit: 0eca44655a068801be6c0caa5375ff45e5c7208b
