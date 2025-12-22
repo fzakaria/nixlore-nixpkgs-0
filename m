@@ -1,17 +1,25 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.apcu: 5.1.27 -> 5.1.28
-Date: Mon, 22 Dec 2025 07:55:18 +0000
-Message-ID: <470514.r3603019215@nixpkgs.nixlore.dev>
-In-Reply-To: <470514@nixpkgs.nixlore.dev>
-References: <470514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aalib: fix build with structuredAttrs
+Date: Mon, 22 Dec 2025 09:57:06 +0000
+Message-ID: <470423.rc2639321112@nixpkgs.nixlore.dev>
+In-Reply-To: <470423.patch.fe9c75c96ac6@nixpkgs.nixlore.dev>
+References: <470423@nixpkgs.nixlore.dev> <470423.patch.fe9c75c96ac6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470514#pullrequestreview-3603019215
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470423#discussion_r2639321112
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/aa/aalib/package.nix b/pkgs/by-name/aa/aalib/package.nix
+> @@ -48,15 +47,20 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    env = lib.optionalAttrs stdenv.cc.isGNU {
+> -    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+> +    NIX_CFLAGS_COMPILE = toString [
+> +      "-Wno-error=implicit-function-declaration"
+> +      "-Wno-error=return-mismatch"
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Why is this needed? Did something break in the build? Seems unrelated to structuredAttrs on first glance.
