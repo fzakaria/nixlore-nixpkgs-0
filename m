@@ -1,57 +1,100 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-webui: 0.6.41 -> 0.6.42
-Date: Mon, 22 Dec 2025 04:54:22 +0000
-Message-ID: <473169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.6.41 -> 0.6.42 Diff: https://github.com/open-webui/open-webui/compare/v0.6.41...v0.6.42
+Date: Mon, 22 Dec 2025 04:54:23 +0000
+Message-ID: <473169.patch.1f7e22722dae@nixpkgs.nixlore.dev>
+In-Reply-To: <473169@nixpkgs.nixlore.dev>
+References: <473169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473169/commits/1f7e22722daea117462305d40471d05320e607a9
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.6.41...v0.6.42
-
 Changelog: https://github.com/open-webui/open-webui/blob/v0.6.42/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/open-webui/langchain-v1.patch | 27 -------------------
+ pkgs/by-name/op/open-webui/package.nix        |  9 +++----
+ 2 files changed, 4 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/by-name/op/open-webui/langchain-v1.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473169
-base-commit: 221dfec4cac0d500c8763324ccfa066ce9560a7e
+diff --git a/pkgs/by-name/op/open-webui/langchain-v1.patch b/pkgs/by-name/op/open-webui/langchain-v1.patch
+deleted file mode 100644
+index dcbd7625f2d4..000000000000
+--- a/pkgs/by-name/op/open-webui/langchain-v1.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-diff --git a/backend/open_webui/retrieval/utils.py b/backend/open_webui/retrieval/utils.py
+-index da570330b..6ea16e249 100644
+---- a/backend/open_webui/retrieval/utils.py
+-+++ b/backend/open_webui/retrieval/utils.py
+-@@ -10,7 +10,7 @@ import re
+- 
+- from urllib.parse import quote
+- from huggingface_hub import snapshot_download
+--from langchain.retrievers import ContextualCompressionRetriever, EnsembleRetriever
+-+from langchain_classic.retrievers import ContextualCompressionRetriever, EnsembleRetriever
+- from langchain_community.retrievers import BM25Retriever
+- from langchain_core.documents import Document
+- 
+-diff --git a/backend/open_webui/routers/retrieval.py b/backend/open_webui/routers/retrieval.py
+-index f8147372f..363bb4706 100644
+---- a/backend/open_webui/routers/retrieval.py
+-+++ b/backend/open_webui/routers/retrieval.py
+-@@ -28,8 +28,7 @@ from pydantic import BaseModel
+- import tiktoken
+- 
+- 
+--from langchain.text_splitter import RecursiveCharacterTextSplitter, TokenTextSplitter
+--from langchain_text_splitters import MarkdownHeaderTextSplitter
+-+from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter, TokenTextSplitter
+- from langchain_core.documents import Document
+- 
+- from open_webui.models.files import FileModel, Files
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index c863f751f5ea..43755f228634 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.6.41";
++  version = "0.6.42";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-/RpLiTz8WiI2fTJuLcksbB0pa5HOR13ci4G2LjdZu7Y=";
++    hash = "sha256-nUrGF0IcIsU9JLyuyhzNldx948t7sNWWB6cIlBFxX8c=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -32,7 +32,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-n31+P5QU0XsuyNvipUU2A9f7CE3jKQa8ZAfwFuS3SXg=";
++    npmDepsHash = "sha256-BKQmeMV0NAgWgx9c+wL6GyrJb8agtmInlQidfzlEZZM=";
+ 
+     # See https://github.com/open-webui/open-webui/issues/15880
+     npmFlags = [
+@@ -75,8 +75,6 @@ python3Packages.buildPythonApplication rec {
+ 
+   build-system = with python3Packages; [ hatchling ];
+ 
+-  patches = [ ./langchain-v1.patch ];
+-
+   # Not force-including the frontend build directory as frontend is managed by the `frontend` derivation above.
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+@@ -173,6 +171,7 @@ python3Packages.buildPythonApplication rec {
+       pypdf
+       python-dotenv
+       python-jose
++      python-mimeparse
+       python-multipart
+       python-pptx
+       python-socketio
