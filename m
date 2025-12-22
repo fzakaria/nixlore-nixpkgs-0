@@ -1,62 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix.tests.srcVersion: Tolerate patch versions
-Date: Mon, 22 Dec 2025 10:06:40 +0000
-Message-ID: <473234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix.tests.srcVersion: Tolerate patch versions
+Date: Mon, 22 Dec 2025 10:06:41 +0000
+Message-ID: <473234.patch.d267b1e3b316@nixpkgs.nixlore.dev>
+In-Reply-To: <473234@nixpkgs.nixlore.dev>
+References: <473234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473234/commits/d267b1e3b3167d35fd50ff0979dab4a7639a8dc1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> tests are dumb, and I'm skipping them.
-
-&mdash; @philiptaron [out of context](https://github.com/NixOS/nixpkgs/pull/467009#issuecomment-3667876331)
-
-(I'm sorry, couldn't resist!)
-
-Let's get us back on track a bit.
-I wrote the `srcVersion` test. We can look into the upgrade tests later.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/package-management/nix/tests.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473234
-base-commit: 8039b12fb068221292e458a1cc26ff026d237efc
+diff --git a/pkgs/tools/package-management/nix/tests.nix b/pkgs/tools/package-management/nix/tests.nix
+index 5a7e9c245c86..34c9c7fca22b 100644
+--- a/pkgs/tools/package-management/nix/tests.nix
++++ b/pkgs/tools/package-management/nix/tests.nix
+@@ -36,9 +36,12 @@
+               fi
+             ''
+           else
+-            # exact match
++            # Match base version, ignoring +suffix (which comes from patches)
+             ''
+-              if [ "$version" != "$srcVersion" ]; then
++              stripSuffix() {
++                echo "$1" | sed 's/+.*//'
++              }
++              if [ "$(stripSuffix "$version")" != "$(stripSuffix "$srcVersion")" ]; then
+                 echo "Version mismatch!"
+                 exit 1
+               fi
