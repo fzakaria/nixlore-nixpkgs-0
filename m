@@ -1,47 +1,28 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt/tests: Fix whitespace
-Date: Mon, 22 Dec 2025 20:23:37 +0000
-Message-ID: <473406.patch.d63efa6f5ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <473406@nixpkgs.nixlore.dev>
-References: <473406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ios: 1.0.189 -> 1.0.192
+Date: Mon, 22 Dec 2025 20:26:49 +0000
+Message-ID: <473394.c3684055330@nixpkgs.nixlore.dev>
+In-Reply-To: <473394@nixpkgs.nixlore.dev>
+References: <473394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473406/commits/d63efa6f5ca36159a978d749f2c87ce693787a47
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473394#issuecomment-3684055330
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix whitespace in the following `treefmt.tests`:
-- buildConfigExample
-- buildConfigModules
+@eyJhb wants to merge this PR.
 
-The test failure was introduced in `f80b06e6d872f3b7f24212ef5d1773fc9d478b3e`,
-when the `remarshal` package, that is used for `toml` generation updated
-it's `tomlkit` dependency from `0.13.2 -> 0.13.3` in the following commit: [387].
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eyJhb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eyJhb is a maintainer of all touched packages.
 
-[387]: https://github.com/python-poetry/tomlkit/issues/387
----
- pkgs/by-name/tr/treefmt/tests.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/tr/treefmt/tests.nix b/pkgs/by-name/tr/treefmt/tests.nix
-index fd84f398012b..c13b26b67b0f 100644
---- a/pkgs/by-name/tr/treefmt/tests.nix
-+++ b/pkgs/by-name/tr/treefmt/tests.nix
-@@ -45,6 +45,7 @@ in
-     expected = ''
-       on-unmatched = "info"
-       tree-root-file = ".git/index"
-+
-       [formatter.nixfmt]
-       command = "nixfmt"
-       includes = ["*.nix"]
-@@ -60,6 +61,7 @@ in
-     expected = ''
-       on-unmatched = "info"
-       tree-root-file = "overridden"
-+
-       [formatter.nixfmt]
-       command = "nixfmt"
-       includes = ["*.nix"]
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
