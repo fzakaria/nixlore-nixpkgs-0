@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] postfix-tlspol: 1.8.22 -> 1.8.23
-Date: Mon, 22 Dec 2025 16:27:03 +0000
-Message-ID: <473352.merged.1766420823@nixpkgs.nixlore.dev>
-In-Reply-To: <473352@nixpkgs.nixlore.dev>
-References: <473352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandas-ta: use fetchurl, mark unfree
+Date: Mon, 22 Dec 2025 16:27:10 +0000
+Message-ID: <473333.merged.1766420830@nixpkgs.nixlore.dev>
+In-Reply-To: <473333@nixpkgs.nixlore.dev>
+References: <473333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473352
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 725ceceb184d1346e488549f80809ee24d96dbc6.
+Merged into master as 0509b5b50a1f11db27a477afc07da10692aca323.
