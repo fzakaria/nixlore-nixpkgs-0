@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Henrique Oliveira" <ho.henrique@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rcu: 4.0.30 -> 4.0.31
-Date: Mon, 22 Dec 2025 14:43:43 +0000
-Message-ID: <473307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rcu: 4.0.30 -> 4.0.31
+Date: Mon, 22 Dec 2025 14:43:44 +0000
+Message-ID: <473307.patch.6e6d21799af0@nixpkgs.nixlore.dev>
+In-Reply-To: <473307@nixpkgs.nixlore.dev>
+References: <473307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473307/commits/6e6d21799af06b757474ec5619b0095a35adb9b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473223.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 73c8a23aac915caf155e1be04e3adcdcdb83edef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473307
-base-commit: 5a78c56b88d3683e8e5d6f8f0423d4059c70ba5b
+ pkgs/by-name/rc/rcu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+index 08707fb7ba56..4ec0d3ddc11d 100644
+--- a/pkgs/by-name/rc/rcu/package.nix
++++ b/pkgs/by-name/rc/rcu/package.nix
+@@ -24,7 +24,7 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "rcu";
+-  version = "4.0.30";
++  version = "4.0.31";
+ 
+   format = "other";
+ 
+@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
+     let
+       src-tarball = requireFile {
+         name = "rcu-${version}-source.tar.gz";
+-        hash = "sha256-SJnDTW6oQUd+UjWgJz74Po+ibk3JfotFU7CIt4J/nDA=";
++        hash = "sha256-gOf6CaLqoGqJuTcyARdLnKiovPDFRtsABJgEEF7fx+A=";
+         url = "https://www.davisr.me/projects/rcu/";
+       };
+     in
