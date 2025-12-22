@@ -1,23 +1,51 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/caddy: Add more lockdown options
-Date: Mon, 22 Dec 2025 11:00:21 +0000
-Message-ID: <471670.c3681575901@nixpkgs.nixlore.dev>
-In-Reply-To: <471670@nixpkgs.nixlore.dev>
-References: <471670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gh-nippou: init at 4.2.42
+Date: Mon, 22 Dec 2025 11:29:54 +0000
+Message-ID: <471785.c3681668873@nixpkgs.nixlore.dev>
+In-Reply-To: <471785@nixpkgs.nixlore.dev>
+References: <471785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471670#issuecomment-3681575901
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471785#issuecomment-3681668873
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i removed
+## `nixpkgs-review` result
 
-- `MemoryDenyWriteExecute = true;` (might break compression plugins that rely on cgo e.g. https://github.com/dunglas/caddy-cbrotli)
-- `RestrictNamespaces = true;` (might break caddy tailscale interop)
-- `ProtectSystem = "strict";` (might break caching plugins or plugins that need write access to a directory not specified in read write directory e.g. souin badger: https://github.com/search?q=repo%3Adgraph-io%2Fbadger+DefaultOptions+%2Ftmp%2Fbadger&type=code, certmagic with custom storage location)
+Generated using [`nixpkgs-review-gha`](https://github.com/adamperkowski/nixpkgs-review-gha)
 
-everything seem to work
+Command: `nixpkgs-review pr 471785`
+Commit: [`bd337f2afa2356f8efb06ac0a8b43d9da1fa83e0`](https://github.com/NixOS/nixpkgs/commit/bd337f2afa2356f8efb06ac0a8b43d9da1fa83e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd337f2afa2356f8efb06ac0a8b43d9da1fa83e0..pull/471785/head))
+Merge: [`d07d99bde0f176e79770fb3491c81ddde563f6d9`](https://github.com/NixOS/nixpkgs/commit/d07d99bde0f176e79770fb3491c81ddde563f6d9)
 
-edit: i waited for a bit and they coredumped again...  maybe its smth else
+Logs: https://github.com/adamperkowski/nixpkgs-review-gha/actions/runs/20430435883
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-nippou
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-nippou
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gh-nippou
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gh-nippou
