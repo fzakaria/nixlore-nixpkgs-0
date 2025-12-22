@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prometheus: tests: Improve Selenium clickthrough test
-Date: Mon, 22 Dec 2025 04:25:42 +0000
-Message-ID: <455341.rc2638588743@nixpkgs.nixlore.dev>
-In-Reply-To: <455341.patch.709b724c129b@nixpkgs.nixlore.dev>
-References: <455341@nixpkgs.nixlore.dev> <455341.patch.709b724c129b@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 11:12:33 +0000
+Message-ID: <455341.rc2639528778@nixpkgs.nixlore.dev>
+In-Reply-To: <455341.rc2638588743@nixpkgs.nixlore.dev>
+References: <455341@nixpkgs.nixlore.dev> <455341.rc2638588743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455341#discussion_r2638588743
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455341#discussion_r2639528778
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +                  status_link = driver.find_element(
 
-same here, actually there are a lot of those, are they intentional ?
+I guess at the time - I'd left them as a short description of what was intended to be clicked on.
