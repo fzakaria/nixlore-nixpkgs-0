@@ -1,15 +1,26 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code2prompt: update to 4.2.0
-Date: Mon, 22 Dec 2025 15:03:24 +0000
-Message-ID: <472632.c3682432493@nixpkgs.nixlore.dev>
-In-Reply-To: <472632@nixpkgs.nixlore.dev>
-References: <472632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs/mangowc: 0.10.7 -> 0.10.8
+Date: Mon, 22 Dec 2025 15:54:05 +0000
+Message-ID: <473045.rc2640363376@nixpkgs.nixlore.dev>
+In-Reply-To: <473045.rc2638058105@nixpkgs.nixlore.dev>
+References: <473045@nixpkgs.nixlore.dev> <473045.rc2638058105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472632#issuecomment-3682432493
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473045#discussion_r2640363376
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use `cargoHash`
+> diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
+> @@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      xwayland
+>    ];
+>  
+> +  NIX_CFLAGS_COMPILE = [
+> +    "-USYSCONFDIR"
+> +    "-DSYSCONFDIR=\"${placeholder "out"}/etc\""
+> +  ];
+> +
+
+i meant the PR where you introduce the NixOS module, cuz the change is related to the config file placement in _that_ PR
