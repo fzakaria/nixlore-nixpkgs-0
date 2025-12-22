@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.leather: 0.4.0 -> 0.4.1
-Date: Mon, 22 Dec 2025 10:06:22 +0000
-Message-ID: <473233.patch.2360799a3cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <473233@nixpkgs.nixlore.dev>
-References: <473233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voicevox: switch fetchPnpmDeps v2 to fix hash mismatch on darwin
+Date: Mon, 22 Dec 2025 10:06:25 +0000
+Message-ID: <473123.c3681349008@nixpkgs.nixlore.dev>
+In-Reply-To: <473123@nixpkgs.nixlore.dev>
+References: <473123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473233/commits/2360799a3cd27cef09b9260d79b71c2527cea334
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473123#issuecomment-3681349008
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/leather/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/leather/default.nix b/pkgs/development/python-modules/leather/default.nix
-index c2ea8fe968c5..bec3ea53e10a 100644
---- a/pkgs/development/python-modules/leather/default.nix
-+++ b/pkgs/development/python-modules/leather/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "leather";
--  version = "0.4.0";
-+  version = "0.4.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+WS+wghvMVOmwW5wfyDLcY+BH1evEWB19MD0gFxgi5U=";
-+    hash = "sha256-ZxGcKu6TvoIfB3GTvYU04pbAWzi9F02cWoDEqjHRpNM=";
-   };
- 
-   propagatedBuildInputs = [ six ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473123`
+Commit: `dfd1a00105f40648f46d466fab34106acd818132`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- voicevox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- voicevox
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- voicevox
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- voicevox
