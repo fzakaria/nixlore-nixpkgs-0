@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "BadMomber" <BadMomber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
-Date: Mon, 22 Dec 2025 12:52:29 +0000
-Message-ID: <473282.c3681985592@nixpkgs.nixlore.dev>
-In-Reply-To: <473282@nixpkgs.nixlore.dev>
-References: <473282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
+Date: Mon, 22 Dec 2025 12:53:15 +0000
+Message-ID: <473262.rc2639794261@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.rc2639720072@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.rc2639720072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#issuecomment-3681985592
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2639794261
+X-GitHub-Login: BadMomber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also use the reboot triggers to create `/run/reboot-required` automatically, which is used by several tools to show an indication when the system needs to be rebooted after an update.
+> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      x86_64-linux = fetchurl {
+> +        url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-amd64";
+> +        sha256 = "0rgkv6ccn6g11vk5lms0rrqaw300l4zznwwkinyi32a9gndglfhl";
+> +      };
+> +
+> +      aarch64-linux = fetchurl {
+> +        url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-arm64";
+> +        sha256 = "0bnqq32jyh3zgjrxjhb66vaby4xrsfp7xj3kqbw47ak3rzpwirpw";
+
+done
