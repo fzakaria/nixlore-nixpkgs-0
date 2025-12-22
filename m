@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kzipmix: fix 404 url
-Date: Mon, 22 Dec 2025 10:43:06 +0000
-Message-ID: <473015.merged.1766400186@nixpkgs.nixlore.dev>
-In-Reply-To: <473015@nixpkgs.nixlore.dev>
-References: <473015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter.allGrammars: exclude broken grammars
+Date: Mon, 22 Dec 2025 10:46:04 +0000
+Message-ID: <472705.r3603581561@nixpkgs.nixlore.dev>
+In-Reply-To: <472705@nixpkgs.nixlore.dev>
+References: <472705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473015
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472705#pullrequestreview-3603581561
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 323fd503e8d784e6e4a6fbb8f7c9522d9611dce2.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
