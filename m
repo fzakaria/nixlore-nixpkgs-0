@@ -1,64 +1,17 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandas-ta: use fetchurl, mark unfree
-Date: Mon, 22 Dec 2025 15:37:37 +0000
-Message-ID: <473333.patch.774b106e4ede@nixpkgs.nixlore.dev>
-In-Reply-To: <473333@nixpkgs.nixlore.dev>
-References: <473333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scion: remove activation script
+Date: Mon, 22 Dec 2025 15:37:44 +0000
+Message-ID: <473319.c3682602592@nixpkgs.nixlore.dev>
+In-Reply-To: <473319@nixpkgs.nixlore.dev>
+References: <473319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473333/commits/774b106e4ede7073a96a822f0431760feeb5460e
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473319#issuecomment-3682602592
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pandas-ta/default.nix        | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+You mean that we need to test this with an old version of some package?
 
-diff --git a/pkgs/development/python-modules/pandas-ta/default.nix b/pkgs/development/python-modules/pandas-ta/default.nix
-index 1a047254dc49..654957d1431e 100644
---- a/pkgs/development/python-modules/pandas-ta/default.nix
-+++ b/pkgs/development/python-modules/pandas-ta/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchurl,
-   nix-update-script,
-   numpy,
-   pandas,
-@@ -14,16 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "pandas-ta";
--  version = "0.3.14";
-+  version = "0.3.14b";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchFromGitHub {
--    owner = "twopirllc";
--    repo = "pandas-ta";
--    tag = version;
--    hash = "sha256-1s4/u0oN596VIJD94Tb0am3P+WGosRv9ihD+OIMdIBE=";
-+  src = fetchurl {
-+    url = "https://www.pandas-ta.dev/assets/zip/pandas_ta-${version}.tar.gz";
-+    hash = "sha256-D6Na7IMdKBXqMLhxaIqNIKdrKIp74tJswAw1zYwJqZM=";
-   };
- 
-   postPatch = ''
-@@ -51,9 +49,8 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Technical Analysis Indicators";
--    homepage = "https://github.com/twopirllc/pandas-ta";
--    changelog = "https://github.com/twopirllc/pandas-ta/blob/${version}";
--    license = lib.licenses.mit;
-+    homepage = "https://www.pandas-ta.dev/";
-+    license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [ derdennisop ];
-   };
- }
+I mean, the extra assertions in the VM test ensure that all the nodes have the symlink set up as before, would that not be sufficient reassurance that things will still work as before?
