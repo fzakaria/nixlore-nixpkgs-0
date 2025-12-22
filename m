@@ -1,18 +1,16 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dbt-protos: 1.0.380 -> 1.0.412
-Date: Mon, 22 Dec 2025 22:20:27 +0000
-Message-ID: <449084.c3684385014@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 22:27:12 +0000
+Message-ID: <449084.c3684405014@nixpkgs.nixlore.dev>
 In-Reply-To: <449084@nixpkgs.nixlore.dev>
 References: <449084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449084#issuecomment-3684385014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449084#issuecomment-3684405014
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-GitHub was acting up and didn't let me download the source.
 
 ## `nixpkgs-review` result
 
@@ -24,7 +22,7 @@ Commit: `c77643cac3ca9f5ea94a3a04382ab64c10f6a3a9`
 ---
 ### `x86_64-linux`
 
-  :x: 32 packages failed to build:
+  :white_check_mark: 32 packages built:
 
 - dbt (python313Packages.dbt-core)
 - dbt.dist (python313Packages.dbt-core.dist)
