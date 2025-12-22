@@ -1,15 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mlton related changes
-Date: Mon, 22 Dec 2025 15:35:52 +0000
-Message-ID: <462095.c3682595520@nixpkgs.nixlore.dev>
-In-Reply-To: <462095@nixpkgs.nixlore.dev>
-References: <462095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilv: 0.24.26 -> 0.26.0
+Date: Mon, 22 Dec 2025 21:04:41 +0000
+Message-ID: <462492.c3684154315@nixpkgs.nixlore.dev>
+In-Reply-To: <462492@nixpkgs.nixlore.dev>
+References: <462492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462095#issuecomment-3682595520
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462492#issuecomment-3684154315
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in the meantime https://github.com/NixOS/nixpkgs/pull/471128 was merged a week ago, so I removed the changes duplicated from that PR (`mlton20241230`)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6194
