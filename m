@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] fcp: fix build
-Date: Mon, 22 Dec 2025 03:01:15 +0000
-Message-ID: <473152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_043/100]_[Backport_release-25.11]_pantheon.elementary-sc?= =?utf-8?q?reenshot:_Do_not_use_p=E2=80=A6?=
+Date: Mon, 22 Dec 2025 03:01:16 +0000
+Message-ID: <473151.patch.de1a28e83c4c@nixpkgs.nixlore.dev>
+In-Reply-To: <473151@nixpkgs.nixlore.dev>
+References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473152
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/de1a28e83c4c2e2529f74b727090ad6bcca5be10
+X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472407.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473152
-base-commit: 0eca44655a068801be6c0caa5375ff45e5c7208b
+[nixlore: commit de1a28e83c4c2e2529f74b727090ad6bcca5be10 is a merge and has no patch of its own.]
