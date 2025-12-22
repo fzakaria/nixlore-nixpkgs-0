@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltspice: 26.0.0 -> 26.0.1
-Date: Mon, 22 Dec 2025 15:28:08 +0000
-Message-ID: <473083.r3604520407@nixpkgs.nixlore.dev>
-In-Reply-To: <473083@nixpkgs.nixlore.dev>
-References: <473083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.22.4 -> 0.23.2
+Date: Mon, 22 Dec 2025 15:30:40 +0000
+Message-ID: <473166.r3604532840@nixpkgs.nixlore.dev>
+In-Reply-To: <473166@nixpkgs.nixlore.dev>
+References: <473166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473083#pullrequestreview-3604520407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473166#pullrequestreview-3604532840
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: wlcx <wlcx@users.noreply.github.com>
