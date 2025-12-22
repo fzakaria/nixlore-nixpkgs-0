@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lavalink: 4.1.1 -> 4.1.2
-Date: Mon, 22 Dec 2025 16:38:50 +0000
-Message-ID: <473096.c3682858753@nixpkgs.nixlore.dev>
-In-Reply-To: <473096@nixpkgs.nixlore.dev>
-References: <473096@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: q2pro
+Date: Mon, 22 Dec 2025 16:41:58 +0000
+Message-ID: <473090.c3682869844@nixpkgs.nixlore.dev>
+In-Reply-To: <473090@nixpkgs.nixlore.dev>
+References: <473090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473096#issuecomment-3682858753
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473090#issuecomment-3682869844
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nanoyaki wants to merge this PR.
+I am aware that https://github.com/skullernet/q2pro no longer exists. I was hoping that it would come back, but it's been months, and it hasn't so far. [There's a Reddit thread where people noticed the same thing](https://www.reddit.com/r/quake/comments/1o8cvhd/what_happened_with_the_q2pro_repository/).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nanoyaki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nanoyaki is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I guess, q2pro should be removed now, and maybe replaced with https://github.com/Paril/q2repro
