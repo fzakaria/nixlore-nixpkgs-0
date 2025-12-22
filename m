@@ -1,64 +1,55 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-init: accept "/" as the prefix, to allow re-use outside of the initrd
-Date: Mon, 22 Dec 2025 12:23:21 +0000
-Message-ID: <473273.patch.8924995cb46e@nixpkgs.nixlore.dev>
-In-Reply-To: <473273@nixpkgs.nixlore.dev>
-References: <473273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrizer: Allow multiarch builds to work
+Date: Mon, 22 Dec 2025 12:24:16 +0000
+Message-ID: <473274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273/commits/8924995cb46e4033af31147725ef8820b975e596
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473274
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-init/src/activate.rs | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+This allows for multiple CPU architecture builds of xrizer on the same machine, as the current build does not work easily as an input for a symlinkJoin based build.
 
-diff --git a/pkgs/by-name/ni/nixos-init/src/activate.rs b/pkgs/by-name/ni/nixos-init/src/activate.rs
-index 048b037d9a51..6b5ac049a528 100644
---- a/pkgs/by-name/ni/nixos-init/src/activate.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/activate.rs
-@@ -1,4 +1,7 @@
--use std::{fs, path::Path};
-+use std::{
-+    fs,
-+    path::{Path, PathBuf},
-+};
- 
- use anyhow::{Context, Result};
- 
-@@ -9,7 +12,8 @@ use crate::{config::Config, fs::atomic_symlink};
- /// This runs both during boot and during re-activation initiated by switch-to-configuration.
- pub fn activate(prefix: &str, toplevel: impl AsRef<Path>, config: &Config) -> Result<()> {
-     log::info!("Setting up /run/current-system...");
--    atomic_symlink(&toplevel, format!("{prefix}/run/current-system"))?;
-+    let system_path = PathBuf::from(prefix).join("run/current-system");
-+    atomic_symlink(&toplevel, system_path)?;
- 
-     log::info!("Setting up modprobe...");
-     setup_modprobe(&config.modprobe_binary)?;
-@@ -92,10 +96,9 @@ fn setup_firmware_search_path(firmware: impl AsRef<Path>) -> Result<()> {
- ///
- /// We do this here accidentally. `/usr/bin/env` is currently load-bearing for `NixOS`.
- fn setup_usrbinenv(prefix: &str, env_binary: impl AsRef<Path>) -> Result<()> {
--    const USRBINENV_PATH: &str = "/usr/bin/env";
--
--    fs::create_dir_all(format!("{prefix}/usr/bin")).context("Failed to create /usr/bin")?;
--    atomic_symlink(&env_binary, format!("{prefix}{USRBINENV_PATH}"))
-+    let usrbin_path = PathBuf::from(prefix).join("usr/bin");
-+    fs::create_dir_all(&usrbin_path).context("Failed to create /usr/bin")?;
-+    atomic_symlink(&env_binary, usrbin_path.join("env"))
- }
- 
- /// Setup /bin/sh.
-@@ -103,6 +106,6 @@ fn setup_usrbinenv(prefix: &str, env_binary: impl AsRef<Path>) -> Result<()> {
- /// `/bin/sh` is an essential part of a Linux system as this path is hardcoded in the `system()` call
- /// from libc. See `man systemd(3)`.
- fn setup_binsh(prefix: &str, sh_binary: impl AsRef<Path>) -> Result<()> {
--    const BINSH_PATH: &str = "/bin/sh";
--    atomic_symlink(&sh_binary, format!("{prefix}{BINSH_PATH}"))
-+    let binsh_path = PathBuf::from(prefix).join("bin/sh");
-+    atomic_symlink(&sh_binary, binsh_path)
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473274
+base-commit: a8311f9a5fd9a5118c766e5de85aca8b70ac60b0
