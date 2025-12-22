@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.renault-api: 0.5.1 -> 0.5.2
-Date: Mon, 22 Dec 2025 11:27:47 +0000
-Message-ID: <473237.c3681662664@nixpkgs.nixlore.dev>
-In-Reply-To: <473237@nixpkgs.nixlore.dev>
-References: <473237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.velbus-aio: 2025.11.0 -> 2025.12.0
+Date: Mon, 22 Dec 2025 11:28:54 +0000
+Message-ID: <473240.c3681666084@nixpkgs.nixlore.dev>
+In-Reply-To: <473240@nixpkgs.nixlore.dev>
+References: <473240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473237#issuecomment-3681662664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473240#issuecomment-3681666084
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 473237`
-Commit: `5f98cb18ea436d0be51f590bfbe84db1b141beae`
+Command: `nixpkgs-review pr 473240`
+Commit: `3d196eba34466b60f209887ef158c85b47f89ca2`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.renault
-- python312Packages.renault-api
-- python312Packages.renault-api.dist
-- python313Packages.renault-api
-- python313Packages.renault-api.dist
+- home-assistant-component-tests.velbus
+- python312Packages.velbus-aio
+- python312Packages.velbus-aio.dist
+- python313Packages.velbus-aio
+- python313Packages.velbus-aio.dist
