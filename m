@@ -1,19 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver-bin: 25.3.0 -> 25.3.1
-Date: Mon, 22 Dec 2025 12:25:36 +0000
-Message-ID: <473225.r3603889005@nixpkgs.nixlore.dev>
-In-Reply-To: <473225@nixpkgs.nixlore.dev>
-References: <473225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linphonePackages: revert to cached version
+Date: Mon, 22 Dec 2025 12:31:09 +0000
+Message-ID: <473255.merged.1766406669@nixpkgs.nixlore.dev>
+In-Reply-To: <473255@nixpkgs.nixlore.dev>
+References: <473255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473225#pullrequestreview-3603889005
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473255
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on aarch64-darwin, LGTM
-
-Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
+Merged into release-25.11 as 5a78c56b88d3683e8e5d6f8f0423d4059c70ba5b.
