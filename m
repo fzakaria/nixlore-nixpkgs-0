@@ -1,15 +1,23 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 25.11.2.24-stable -> 25.12.1.649-stable
-Date: Mon, 22 Dec 2025 16:29:26 +0000
-Message-ID: <473099.c3682820183@nixpkgs.nixlore.dev>
-In-Reply-To: <473099@nixpkgs.nixlore.dev>
-References: <473099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 14.2.0 -> 14.3.0
+Date: Mon, 22 Dec 2025 16:35:18 +0000
+Message-ID: <473075.rc2640476934@nixpkgs.nixlore.dev>
+In-Reply-To: <473075.rc2638509519@nixpkgs.nixlore.dev>
+References: <473075@nixpkgs.nixlore.dev> <473075.rc2638509519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473099#issuecomment-3682820183
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473075#discussion_r2640476934
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+> @@ -7,13 +7,13 @@
+>  }:
+>  buildDotnetModule rec {
+>    pname = "technitium-dns-server-library";
+> -  version = "dns-server-v14.2.0";
+> +  version = "dns-server-v14.3.0";
+
+Changed it.
