@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] karere: 1.0.3 -> 1.1.0
-Date: Mon, 22 Dec 2025 14:59:14 +0000
-Message-ID: <473311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karere: 1.0.3 -> 1.1.0
+Date: Mon, 22 Dec 2025 14:59:15 +0000
+Message-ID: <473311.patch.92abea034f1f@nixpkgs.nixlore.dev>
+In-Reply-To: <473311@nixpkgs.nixlore.dev>
+References: <473311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473311/commits/92abea034f1f2e356a33f3021febf1eaf45777aa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473281.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1443d4d594c411aae18963f793354f647a1d709a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473311
-base-commit: 74de1312ebce1f8ce2c0c93a3262414b67e3baa0
+ pkgs/by-name/ka/karere/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ka/karere/package.nix b/pkgs/by-name/ka/karere/package.nix
+index 22d655cdd542..8fbcf36a4e29 100644
+--- a/pkgs/by-name/ka/karere/package.nix
++++ b/pkgs/by-name/ka/karere/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karere";
+-  version = "1.0.3";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tobagin";
+     repo = "karere";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-QpKKUP/Lp0nWI+h67Uc2f+4G3LG593hLB7b7IMinThI=";
++    hash = "sha256-4jV2vE7KtdpA9qjKR4xj/w6g1WZD/l8ezRtuFyzJtZ8=";
+   };
+ 
+   nativeBuildInputs = [
