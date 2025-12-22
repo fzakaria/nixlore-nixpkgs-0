@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.549 -> 1.0.552
-Date: Mon, 22 Dec 2025 13:40:55 +0000
-Message-ID: <472538.r3604114372@nixpkgs.nixlore.dev>
-In-Reply-To: <472538@nixpkgs.nixlore.dev>
-References: <472538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mprocs: 0.7.3 -> 0.8.2
+Date: Mon, 22 Dec 2025 13:41:26 +0000
+Message-ID: <472198.c3682135551@nixpkgs.nixlore.dev>
+In-Reply-To: <472198@nixpkgs.nixlore.dev>
+References: <472198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472538#pullrequestreview-3604114372
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472198#issuecomment-3682135551
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: malob <malob@users.noreply.github.com>
+diff lgtm, please remove me from the maintainers list since I don't use this anymore though. Thank you so much! 💜
