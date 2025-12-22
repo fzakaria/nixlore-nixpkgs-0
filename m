@@ -1,38 +1,17 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] janet: fix cross-compilation
-Date: Mon, 22 Dec 2025 10:15:09 +0000
-Message-ID: <473239.patch.a2d1a198f0ee@nixpkgs.nixlore.dev>
-In-Reply-To: <473239@nixpkgs.nixlore.dev>
-References: <473239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: fix ReadWritePaths for acme-${domain}.service
+Date: Mon, 22 Dec 2025 10:19:08 +0000
+Message-ID: <473073.c3681402016@nixpkgs.nixlore.dev>
+In-Reply-To: <473073@nixpkgs.nixlore.dev>
+References: <473073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473239/commits/a2d1a198f0eedf6490875c0c80873b1b58dbba43
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473073#issuecomment-3681402016
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/janet/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> A test fails, and I don't understand why:
 
-diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-index 56f87e0faef7..e6fe34cfe489 100644
---- a/pkgs/development/interpreters/janet/default.nix
-+++ b/pkgs/development/interpreters/janet/default.nix
-@@ -5,6 +5,7 @@
-   meson,
-   ninja,
-   nix-update-script,
-+  pkgsBuildBuild,
-   runCommand,
- }:
- 
-@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace "'test/suite-ev.janet'," ""
-   '';
- 
-+  depsBuildBuild = [ pkgsBuildBuild.stdenv.cc ];
-   nativeBuildInputs = [
-     meson
-     ninja
+The problem was overlapping paths in ReadWritePaths=. Fixed by filtering out subdirs of existing "/var/lib/acme" entry.
