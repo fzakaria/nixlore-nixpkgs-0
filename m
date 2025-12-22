@@ -1,51 +1,91 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] xfce.*: Move away from mkXfceDerivation (part 3)
-Date: Mon, 22 Dec 2025 15:54:26 +0000
-Message-ID: <473345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] xfce.xfce4-power-manager: Move away from mkXfceDerivation
+Date: Mon, 22 Dec 2025 15:54:27 +0000
+Message-ID: <473345.patch.8f5143140753@nixpkgs.nixlore.dev>
+In-Reply-To: <473345@nixpkgs.nixlore.dev>
+References: <473345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473345/commits/8f5143140753be37e91eb2b90bba669726261244
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reduce the diff when build system change comes (Xfce 4.22). `mkXfceDerivation` is generally pointless with meson.
-
-- https://github.com/NixOS/nixpkgs/pull/472595#issuecomment-3677467001
-- https://github.com/NixOS/nixpkgs/pull/472972
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+To reduce the diff when build system change comes.
+mkXfceDerivation is generally pointless with meson.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473345
-base-commit: d222d01cd2ea050af63ae3ac1e151e9b0f7f6aac
+ .../xfce/core/xfce4-power-manager/default.nix | 37 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+index 3ab492ea7d01..b32bb82307cb 100644
+--- a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+@@ -1,7 +1,12 @@
+ {
++  stdenv,
+   lib,
+-  mkXfceDerivation,
++  fetchFromGitLab,
++  gettext,
++  pkg-config,
+   wayland-scanner,
++  xfce4-dev-tools,
++  wrapGAppsHook3,
+   gtk3,
+   libnotify,
+   libxfce4ui,
+@@ -12,17 +17,27 @@
+   wlr-protocols,
+   xfconf,
+   xfce4-panel,
++  gitUpdater,
+ }:
+ 
+-mkXfceDerivation {
+-  category = "xfce";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xfce4-power-manager";
+   version = "4.20.0";
+ 
+-  sha256 = "sha256-qKUdrr+giLzNemhT3EQsOKTSiIx50NakmK14Ak7ZOCE=";
++  src = fetchFromGitLab {
++    domain = "gitlab.xfce.org";
++    owner = "xfce";
++    repo = "xfce4-power-manager";
++    tag = "xfce4-power-manager-${finalAttrs.version}";
++    hash = "sha256-qKUdrr+giLzNemhT3EQsOKTSiIx50NakmK14Ak7ZOCE=";
++  };
+ 
+   nativeBuildInputs = [
++    gettext
++    pkg-config
+     wayland-scanner
++    xfce4-dev-tools
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -46,8 +61,20 @@ mkXfceDerivation {
+     substituteInPlace src/xfpm-suspend.c --replace-fail "SBINDIR" "\"/run/current-system/sw/bin\""
+   '';
+ 
++  configureFlags = [ "--enable-maintainer-mode" ];
++  enableParallelBuilding = true;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "xfce4-power-manager-";
++    odd-unstable = true;
++  };
++
+   meta = {
+     description = "Power manager for the Xfce Desktop Environment";
++    homepage = "https://gitlab.xfce.org/xfce/xfce4-power-manager";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "xfce4-power-manager";
++    platforms = lib.platforms.linux;
+     teams = [ lib.teams.xfce ];
+   };
+-}
++})
