@@ -1,19 +1,17 @@
-From: "XA21X" <XA21X@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_rebuild-ng:_can=E2=80=99t_rebuild_with_--target-host_on_Mac?= =?utf-8?q?OS?=
-Date: Mon, 22 Dec 2025 10:23:21 +0000
-Message-ID: <439945.c3681419595@nixpkgs.nixlore.dev>
-In-Reply-To: <439945@nixpkgs.nixlore.dev>
-References: <439945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verve: init at 0.3.2
+Date: Mon, 22 Dec 2025 12:36:41 +0000
+Message-ID: <439762.c3681934943@nixpkgs.nixlore.dev>
+In-Reply-To: <439762@nixpkgs.nixlore.dev>
+References: <439762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439945#issuecomment-3681419595
-X-GitHub-Login: XA21X
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439762#issuecomment-3681934943
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using the workaround of running nixos-rebuild with `--fast`, documented at: https://wiki.nixos.org/wiki/Nixos-rebuild
+> I am a bit hesitant to merge this as the upstream project does not seem very lively. The last release is 2 1/2 years old almost.
 
-> **Deploying on a different architecture**
-> 
-> There is currently a regression within nixos-rebuild that causes the local nixos-rebuild to invoke the binaries for the target architecture on the local system. This will naturally fail, throwing an "Exec format error". This can be bypassed by running nixos-rebuild with the --fast flag.
+So probably best to merge this into the nur instead??
