@@ -1,28 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.5.1 -> 3.6.1
-Date: Mon, 22 Dec 2025 07:14:52 +0000
-Message-ID: <473194.c3680798219@nixpkgs.nixlore.dev>
-In-Reply-To: <473194@nixpkgs.nixlore.dev>
-References: <473194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustPhysicalModeling: 2.79.3 -> 2.83.1
+Date: Mon, 22 Dec 2025 07:16:13 +0000
+Message-ID: <473138.c3680802302@nixpkgs.nixlore.dev>
+In-Reply-To: <473138@nixpkgs.nixlore.dev>
+References: <473138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473194#issuecomment-3680798219
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473138#issuecomment-3680802302
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JacoMalan1 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 473138`
+Commit: [`b46e11f8bfc3854abbd6d2d2fbba089972e7f481`](https://github.com/NixOS/nixpkgs/commit/b46e11f8bfc3854abbd6d2d2fbba089972e7f481) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b46e11f8bfc3854abbd6d2d2fbba089972e7f481..pull/473138/head))
+Merge: [`68c1c3a36ae4975ebad6ca1eada5dd46e4144e91`](https://github.com/NixOS/nixpkgs/commit/68c1c3a36ae4975ebad6ca1eada5dd46e4144e91)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20424441009
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- faustPhysicalModeling
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- faustPhysicalModeling
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
