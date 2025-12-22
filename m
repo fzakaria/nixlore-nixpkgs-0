@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.execnb: 0.1.15 -> 0.1.16
-Date: Mon, 22 Dec 2025 17:59:04 +0000
-Message-ID: <473373.patch.9b010f1acd8a@nixpkgs.nixlore.dev>
-In-Reply-To: <473373@nixpkgs.nixlore.dev>
-References: <473373@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_meilisearch_1.30.1_=E2=86=92_1.31.0?=
+Date: Mon, 22 Dec 2025 18:02:42 +0000
+Message-ID: <473374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473373/commits/9b010f1acd8a177ac41041dd0bf92ab337c78c84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473374
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/execnb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-index 7567ac4e402d..a7d918e3ace6 100644
---- a/pkgs/development/python-modules/execnb/default.nix
-+++ b/pkgs/development/python-modules/execnb/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "execnb";
--  version = "0.1.15";
-+  version = "0.1.16";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KQYpCJBKXCjaVuRwWGTdltwlBBNprUqqII50vPXENXE=";
-+    hash = "sha256-ZsnACca6Awv9DA9qce5NhWodjvxDBv6ajBU3DAZFAAw=";
-   };
- 
-   build-system = [ setuptools ];
+- Unstable (26.05)
+
+### Package name
+
+meilisearch
+
+### Upstream version
+
+1.31.0
+
+### Nixpkgs version
+
+1.30.1
+
+### Changelog
+
+https://github.com/meilisearch/meilisearch/releases/tag/v1.31.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@happysalada  @bbenno 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473374
