@@ -1,60 +1,24 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_mago_1.0.0-beta.14_=E2=86=92_1.0.2?=
-Date: Mon, 22 Dec 2025 18:18:45 +0000
-Message-ID: <473377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grammalecte: update src.url
+Date: Mon, 22 Dec 2025 18:19:36 +0000
+Message-ID: <473326.rc2640807445@nixpkgs.nixlore.dev>
+In-Reply-To: <473326@nixpkgs.nixlore.dev>
+References: <473326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473377
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473326#discussion_r2640807445
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -191,6 +191,7 @@ mapAliases {
+>    gplaycli = throw "'gplaycli' has been removed as it was broken and lacked maintenance"; # Added 2025-11-09
+>    gpy = throw "'gpy' has been removed as it is based on 'paramz', which was removed"; # added 2025-11-10
+>    gradient_statsd = throw "'gradient_statsd' has been renamed to/replaced by 'gradient-statsd'"; # Converted to throw 2025-10-29
+> +  grammalecte = throw "'grammalecte' ssl certs expired"; # Added 2025-12-22
 
-- Unstable (26.05)
+What SSL certs are you referring to? https://grammalecte.net works fine.
 
-### Package name
-
-mago
-
-### Upstream version
-
-1.0.2
-
-### Nixpkgs version
-
-1.0.0-beta.14
-
-### Changelog
-
-https://github.com/carthage-software/mago/releases/tag/1.0.2
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@gaelreyrol 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/473377
+That said, the derivation looks pretty ancient and, looking at the past activity of the maintainer, can probably be considered unmaintained.
