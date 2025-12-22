@@ -1,19 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/postgresql: switch to unittest-style assertions
-Date: Mon, 22 Dec 2025 12:26:21 +0000
-Message-ID: <473261.r3603891911@nixpkgs.nixlore.dev>
-In-Reply-To: <473261@nixpkgs.nixlore.dev>
-References: <473261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
+Date: Mon, 22 Dec 2025 12:27:27 +0000
+Message-ID: <473262.rc2639720072@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473261#pullrequestreview-3603891911
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2639720072
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      x86_64-linux = fetchurl {
+> +        url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-amd64";
+> +        sha256 = "0rgkv6ccn6g11vk5lms0rrqaw300l4zznwwkinyi32a9gndglfhl";
+> +      };
+> +
+> +      aarch64-linux = fetchurl {
+> +        url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-arm64";
+> +        sha256 = "0bnqq32jyh3zgjrxjhb66vaby4xrsfp7xj3kqbw47ak3rzpwirpw";
 
-Did not look at details or test; but fully agree with the idea and concept. Feel free to go ahead.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+```suggestion
+        hash = "";
+```
+use a sri hash
