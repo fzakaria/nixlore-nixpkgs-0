@@ -1,32 +1,28 @@
-From: "Haris" <git@haris.paris>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer-list: update email for HarisDotParis
-Date: Mon, 22 Dec 2025 03:32:59 +0000
-Message-ID: <473158.patch.bf0ec7b181dd@nixpkgs.nixlore.dev>
-In-Reply-To: <473158@nixpkgs.nixlore.dev>
-References: <473158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] lx-music-desktop: add desktop item and icons
+Date: Mon, 22 Dec 2025 03:42:36 +0000
+Message-ID: <473149.c3680279099@nixpkgs.nixlore.dev>
+In-Reply-To: <473149@nixpkgs.nixlore.dev>
+References: <473149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473158/commits/bf0ec7b181dd431a818b566ea47e57add8da94ee
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473149#issuecomment-3680279099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- updated email address for HarisDotParis in maintainer list
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@StarryReverie wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 638dbe9bcdcd..29f78fe2219d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10198,7 +10198,7 @@
-   };
-   HarisDotParis = {
-     name = "Haris";
--    email = "nix.dev@haris.paris";
-+    email = "git@haris.paris";
-     matrix = "@haris:haris.paris";
-     github = "HarisDotParis";
-     githubId = 67912527;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: StarryReverie is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: StarryReverie is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
