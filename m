@@ -1,46 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing Documentation: treesitter ecosystem
-Date: Mon, 22 Dec 2025 17:08:54 +0000
-Message-ID: <473368@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: treesitter ecosystem
+Date: Mon, 22 Dec 2025 17:09:24 +0000
+Message-ID: <473368.c3682963966@nixpkgs.nixlore.dev>
+In-Reply-To: <473368@nixpkgs.nixlore.dev>
+References: <473368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473368#issuecomment-3682963966
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the problem
-
-some treesitter doc was added in-tree but not to the nixpkgs doc
-
-### Proposed solution
-
-```markdown
-migrate it to nixpkgs doc
-```
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
-- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/473368
+extracted from https://github.com/NixOS/nixpkgs/issues/343758
