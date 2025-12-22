@@ -1,8 +1,8 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] team/list: add windows github team
-Date: Mon, 22 Dec 2025 19:35:42 +0000
-Message-ID: <473397.closed.1766432142@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 19:36:26 +0000
+Message-ID: <473397.reopened.1766432186@nixpkgs.nixlore.dev>
 In-Reply-To: <473397@nixpkgs.nixlore.dev>
 References: <473397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
