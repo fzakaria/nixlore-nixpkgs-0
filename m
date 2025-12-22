@@ -1,52 +1,42 @@
-From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] maintainers/github-teams.json: Automated sync
-Date: Mon, 22 Dec 2025 03:00:48 +0000
-Message-ID: <473151.patch.809e7756f513@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] victoriametrics: 1.131.0 -> 1.132.0
+Date: Mon, 22 Dec 2025 03:00:49 +0000
+Message-ID: <473151.patch.10117dbfca1d@nixpkgs.nixlore.dev>
 In-Reply-To: <473151@nixpkgs.nixlore.dev>
 References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/809e7756f513ca1b78357783fa9f045cea383e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/10117dbfca1d3e9827f8310990a7cf8bda35e7ac
 X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b76f8b44bced6d4cb1c5c23f0344e084409a6ce7)
----
- maintainers/github-teams.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.132.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.131.0...v1.132.0
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 37f743ca6b67..439a5a495457 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -56,7 +56,7 @@
-   },
-   "beam": {
-     "description": "Maintain BEAM-related packages and modules.",
--    "id": 4502493,
-+    "id": 15530553,
-     "maintainers": {
-       "happysalada": 5317234
-     },
-@@ -141,7 +141,7 @@
-   },
-   "crystal-lang": {
-     "description": "The Crystal Lang eco-system",
--    "id": 3806663,
-+    "id": 15530580,
-     "maintainers": {
-       "peterhoeg": 722550
-     },
-@@ -731,9 +731,9 @@
-     "description": "Maintain Nixpkgs' in-tree Continuous Integration, including GitHub Actions",
-     "id": 13362067,
-     "maintainers": {
--      "philiptaron": 43863,
-       "MattSturgeon": 5046562,
-       "Mic92": 96200,
-+      "philiptaron": 43863,
-       "zowoq": 59103226
-     },
-     "members": {},
+(cherry picked from commit 0f41d16ff219f67321e64d8076807de8639850e5)
+---
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index 6f04dcd8fb41..e99ae3484416 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.131.0";
++  version = "1.132.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pfOspKTDEMIRdsRJQ/IVViNKL/hojceHyAUuOKKHJO8=";
++    hash = "sha256-s/RgWc8mJDsU9BL/HPCIGc/cy0Jsg5jxUPuDUcPLymI=";
+   };
+ 
+   vendorHash = null;
