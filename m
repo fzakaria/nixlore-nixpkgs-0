@@ -1,37 +1,55 @@
-From: "Alistair Grant" <alistairgrant@fastmail.com.au>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glamoroustoolkit: 1.1.47 -> 1.1.55
-Date: Mon, 22 Dec 2025 15:39:35 +0000
-Message-ID: <473335.patch.6b09b85ad156@nixpkgs.nixlore.dev>
-In-Reply-To: <473335@nixpkgs.nixlore.dev>
-References: <473335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pomegranate: correct src.version
+Date: Mon, 22 Dec 2025 15:41:11 +0000
+Message-ID: <473336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473335/commits/6b09b85ad156b291f84339ce152760fce7487687
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473336
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index 11aec019f8e3..573779c1e4bd 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -36,12 +36,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.47";
-+  version = "1.1.55";
- 
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-iMMl99qrcAxSX0ReonSjtY6oDTmDwug8TDXngUTngfQ=";
-+    hash = "sha256-5Jb9lt085njFshtizAAsfl6ZzVHCwUchDd66864HwXw=";
-   };
- 
-   nativeBuildInputs = [
+Partially addresses https://github.com/NixOS/nixpkgs/issues/471115, split out from https://github.com/NixOS/nixpkgs/pull/471180
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473336
+base-commit: 2c219a6355dd060cf7b875b19f8726b43ebbe794
