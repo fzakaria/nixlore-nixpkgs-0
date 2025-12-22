@@ -1,39 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "backtail" <backtail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.rootlyhq_rootly: 5.0.0 -> 5.2.0
-Date: Mon, 22 Dec 2025 10:40:56 +0000
-Message-ID: <473243.patch.d0f9719c7c90@nixpkgs.nixlore.dev>
-In-Reply-To: <473243@nixpkgs.nixlore.dev>
-References: <473243@nixpkgs.nixlore.dev>
+Subject: intel-ocl: fails to build due to src download being unavailable
+Date: Mon, 22 Dec 2025 10:45:27 +0000
+Message-ID: <473244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473243/commits/d0f9719c7c90df12ec247ce13e720dae9649ce5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473244
+X-GitHub-Login: backtail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4acb9164d93b..a03a7d869cc5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1130,13 +1130,13 @@
-     "vendorHash": "sha256-33NOGIvqLpgndG68GxAeoiISjWV7ApR4jmvqyZHjPKo="
-   },
-   "rootlyhq_rootly": {
--    "hash": "sha256-AwVSfHmkrScGq3FaMo3CJeIgVt2R+TGezveGhv5eWmc=",
-+    "hash": "sha256-FfGASW8NlaGHbJXIwrJQ9DokLIDTXrdaojLnfsV0wHw=",
-     "homepage": "https://registry.terraform.io/providers/rootlyhq/rootly",
-     "owner": "rootlyhq",
-     "repo": "terraform-provider-rootly",
--    "rev": "v5.0.0",
-+    "rev": "v5.2.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-IWhhYt1T4J5GNxj1LtbcN09L5hCntQa7swRWnK0Kjng="
-+    "vendorHash": "sha256-H0ohTNvSeFYEhHFIJoY37asNWwe+s2RKsDzYbx1CkJw="
-   },
-   "rundeck_rundeck": {
-     "hash": "sha256-g8unbz8+UGLiAOJju6E2bLkygvZgHkv173PdMDefmrc=",
+- Unstable (26.05)
+
+### Describe the bug
+
+When trying to update my configuration from 25.11 unstable to 25.06 unstable, `intel-ocl` failed to download.
+My suspicion is that the server did not update its certificates.
+
+### Steps to reproduce
+
+I added had the following in my `/etc/nixos/configuration.nix`:
+
+```nix
+ hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-ocl
+    ];
+  };
+```
+
+However, `nix-shell -p intel-ocl` is enough to reproduce.
+
+### Expected behaviour
+
+Pulling and building the package
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```sh
+trying https://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip
+curl: (22) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.0-zen1, NixOS, 26.05 (Yarara), 26.05pre912002.1306659b587d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/v10a06j7f0hkm7k9g780q9dj0i84mvrq-nixos/nixos`
+
+### Notify maintainers
+
+This package does not have any maintainers!
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473244
