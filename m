@@ -1,43 +1,32 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toktop: init at 0.1.4
-Date: Mon, 22 Dec 2025 23:04:30 +0000
-Message-ID: <473438.rc2641479376@nixpkgs.nixlore.dev>
-In-Reply-To: <473438.r3606029337@nixpkgs.nixlore.dev>
-References: <473438@nixpkgs.nixlore.dev> <473438.r3606029337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] step-ca: 0.28.4 -> 0.29.0, nixos/step-ca: Set systemd Type=notify
+Date: Mon, 22 Dec 2025 23:05:18 +0000
+Message-ID: <473365.c3684478074@nixpkgs.nixlore.dev>
+In-Reply-To: <473365@nixpkgs.nixlore.dev>
+References: <473365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473438#discussion_r2641479376
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473365#issuecomment-3684478074
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/toktop/default.nix b/pkgs/by-name/to/toktop/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +pkgs.rustPlatform.buildRustPackage {
-> +  pname = "toktop";
-> +  version = "0.1.4";
-> +  src = pkgs.fetchFromGitHub {
-> +    owner = "htin1";
-> +    hash = "sha256-7XeBDvGZDiw4syOrO13Lg9JfdgAciY0s56RYQC/aX9I=";
-> +    repo = "toktop";
-> +    rev = "acb4ce23ec0ba86bafda049ace6267bfb410e5c1";
+## `nixpkgs-review` result
 
-Lets use the release tag directly
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
-This require setting `finalAttrs`:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-rustPlatform.buildRustPackage (finalAttrs: {
-  src = fetchFromGitHub {
-    owner = "htin1";
-    repo = "toktop";
-    tag = "v${finalAttrs.version}";
-    hash = "...";
-  };
-  # ...
-})
-```
+Command: `nixpkgs-review pr 473365`
+Commit: `bf3abc758f11a5ed1ad6121dc030236034674599`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- step-ca
