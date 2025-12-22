@@ -1,15 +1,23 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "Babbie" <Babbie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantus: init at 0.4.0
-Date: Mon, 22 Dec 2025 11:01:39 +0000
-Message-ID: <472964.c3681579738@nixpkgs.nixlore.dev>
-In-Reply-To: <472964@nixpkgs.nixlore.dev>
-References: <472964@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: unable to specify android sdk 36, always get 36.1
+Date: Mon, 22 Dec 2025 11:07:26 +0000
+Message-ID: <472561.c3681602449@nixpkgs.nixlore.dev>
+In-Reply-To: <472561@nixpkgs.nixlore.dev>
+References: <472561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472964#issuecomment-3681579738
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472561#issuecomment-3681602449
+X-GitHub-Login: Babbie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks that works for me too. I'll try to keep my fork synced better in future.
+The version of Gradle I'm stuck with for my Flutter project complains if I try to use that suggestion:
+
+```
+Unsupported value: android-36.1. Format must be one of:
+- android-31
+- android-31-ext2
+- android-T
+- vendorName:addonName:31
+```
