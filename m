@@ -1,55 +1,81 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packges.pyairports: drop
-Date: Mon, 22 Dec 2025 15:43:35 +0000
-Message-ID: <473338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packges.pyairports: drop
+Date: Mon, 22 Dec 2025 15:43:36 +0000
+Message-ID: <473338.patch.7d6fa4f69edc@nixpkgs.nixlore.dev>
+In-Reply-To: <473338@nixpkgs.nixlore.dev>
+References: <473338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473338/commits/7d6fa4f69edc5303cb7d967074789fe354b9056c
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Partially addresses https://github.com/NixOS/nixpkgs/issues/471115, split out from https://github.com/NixOS/nixpkgs/pull/471180
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/pyairports/default.nix     | 29 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyairports/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473338
-base-commit: 7f08d047278a91c242462bb2f2e3a42711979728
+diff --git a/pkgs/development/python-modules/pyairports/default.nix b/pkgs/development/python-modules/pyairports/default.nix
+deleted file mode 100644
+index d84e10fb1cba..000000000000
+--- a/pkgs/development/python-modules/pyairports/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  setuptools,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pyairports";
+-  version = "2.1.1";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-PWCnJ/zk2oG5xjk+qK4LM9Z7N+zjRN/8hj90njrWK80=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pyairports" ];
+-
+-  meta = {
+-    description = "Package which enables airport lookup by 3-letter IATA code";
+-    homepage = "https://github.com/ozeliger/pyairports";
+-    license = lib.licenses.asl20;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 6b9f2d3d2532..bcfd32673fec 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -321,6 +321,7 @@ mapAliases {
+   py-eth-sig-utils = throw "py-eth-sig-utils has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+   py-scrypt = scrypt; # added 2025-08-07
+   py_stringmatching = throw "'py_stringmatching' has been renamed to/replaced by 'py-stringmatching'"; # Converted to throw 2025-10-29
++  pyairplanes = throw "'pyairplanes' has been removed because its source has been pulled"; # Added 2025-12-15
+   pybind11-protobuf = throw "'pybind11-protobuf' was only used by or-tools, and with some overrides, so vendored in there until it's used in other places."; # Converted to throw 2025-11-06
+   pycategories = throw "'pycategories' has been removed as it was broken and unmaintained"; # added 2025-11-08
+   PyChromecast = throw "'PyChromecast' has been renamed to/replaced by 'pychromecast'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c9649073b073..86ea8b37425a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12879,8 +12879,6 @@ self: super: with self; {
+ 
+   pyairobotrest = callPackage ../development/python-modules/pyairobotrest { };
+ 
+-  pyairports = callPackage ../development/python-modules/pyairports { };
+-
+   pyairtable = callPackage ../development/python-modules/pyairtable { };
+ 
+   pyairvisual = callPackage ../development/python-modules/pyairvisual { };
