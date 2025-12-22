@@ -1,15 +1,15 @@
-From: "brubsby" <brubsby@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pfgw: init at 4.1.5
-Date: Mon, 22 Dec 2025 13:26:49 +0000
-Message-ID: <472590.c3682095469@nixpkgs.nixlore.dev>
-In-Reply-To: <472590@nixpkgs.nixlore.dev>
-References: <472590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.polars: 1.31.0 -> 1.36.1
+Date: Mon, 22 Dec 2025 13:31:39 +0000
+Message-ID: <472819.merged.1766410299@nixpkgs.nixlore.dev>
+In-Reply-To: <472819@nixpkgs.nixlore.dev>
+References: <472819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472590#issuecomment-3682095469
-X-GitHub-Login: brubsby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472819
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed `nix fmt` changes.
+Merged into master as 77bfd99d4f8e597c1ee7388dc259fb5c72bb5c30.
