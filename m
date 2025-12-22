@@ -1,32 +1,43 @@
 From: "Lord-Valen" <lord_valen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] zita-resampler: update homepage
-Date: Mon, 22 Dec 2025 03:00:39 +0000
-Message-ID: <473151.patch.baeb16a09067@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] zita-resampler: use fetchzip
+Date: Mon, 22 Dec 2025 03:00:40 +0000
+Message-ID: <473151.patch.0ed6650f65fd@nixpkgs.nixlore.dev>
 In-Reply-To: <473151@nixpkgs.nixlore.dev>
 References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/baeb16a09067dcd4ce1beb6f6fb7ddefbc202448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/0ed6650f65fdc86d8f949eb375e0c41663d72fa8
 X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8731bd1d365d5e76450de9b911f2c52bc9a8f08a)
+(cherry picked from commit 442a10cf7a09e31926d122d15f2f8855fa089045)
 ---
- pkgs/by-name/zi/zita-resampler/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/zi/zita-resampler/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/zi/zita-resampler/package.nix b/pkgs/by-name/zi/zita-resampler/package.nix
-index 1975fbcbc7fc..8846955ab9fe 100644
+index 8846955ab9fe..52fd8060514d 100644
 --- a/pkgs/by-name/zi/zita-resampler/package.nix
 +++ b/pkgs/by-name/zi/zita-resampler/package.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -1,16 +1,16 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchzip,
+ }:
  
-   meta = {
-     description = "Resample library by Fons Adriaensen";
--    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/index.html";
-+    homepage = "https://kokkinizita.linuxaudio.org/linuxaudio/index.html";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ lib.maintainers.magnetophon ];
-     platforms = lib.platforms.linux;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zita-resampler";
+   version = "1.11.2";
+ 
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/zita-resampler-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qlxU5pYGmvJvPx/tSpYxE8wSN83f1XrlhCq8sazVSSw=";
++    hash = "sha256-0lgpTOxf8y32GgYtcVbLDUDzyKvbsSZx3LKaDcdID6A=";
+   };
+ 
+   makeFlags = [
