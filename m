@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-signal: 0.60.3 -> 0.60.8
-Date: Mon, 22 Dec 2025 11:35:46 +0000
-Message-ID: <472557.merged.1766403346@nixpkgs.nixlore.dev>
-In-Reply-To: <472557@nixpkgs.nixlore.dev>
-References: <472557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.saxpy: passthru.gpuCheck -> passthru.tests.runOnGpu.gpuCheck
+Date: Mon, 22 Dec 2025 11:49:01 +0000
+Message-ID: <472663.r3603752580@nixpkgs.nixlore.dev>
+In-Reply-To: <472663@nixpkgs.nixlore.dev>
+References: <472663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472557
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472663#pullrequestreview-3603752580
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ffc59654f4bbc433cf7202f43360b9d19aed3ea.
+Approved.
+
+Reviewed-by: YorikSar <YorikSar@users.noreply.github.com>
