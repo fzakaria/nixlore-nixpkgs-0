@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-perplexity: 2025.10.0 -> 2025.12.0
-Date: Mon, 22 Dec 2025 23:23:53 +0000
-Message-ID: <473441.patch.f2911fe1a9e4@nixpkgs.nixlore.dev>
-In-Reply-To: <473441@nixpkgs.nixlore.dev>
-References: <473441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] anyk: 3.44.0 -> 3.45.0
+Date: Mon, 22 Dec 2025 23:33:17 +0000
+Message-ID: <473442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473441/commits/f2911fe1a9e4e1e523743f9fab3f232fff3d10a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473442
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-perplexity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #466858.
 
-diff --git a/pkgs/development/python-modules/llm-perplexity/default.nix b/pkgs/development/python-modules/llm-perplexity/default.nix
-index 6e2cb794220b..1fd3067f50b2 100644
---- a/pkgs/development/python-modules/llm-perplexity/default.nix
-+++ b/pkgs/development/python-modules/llm-perplexity/default.nix
-@@ -19,14 +19,14 @@
- }:
- buildPythonPackage rec {
-   pname = "llm-perplexity";
--  version = "2025.10.0";
-+  version = "2025.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hex";
-     repo = "llm-perplexity";
-     tag = version;
--    hash = "sha256-8vgHlua+fPwZf2Accf0/CMFBIFAEZujP4hB3yTbLGG8=";
-+    hash = "sha256-jPSYwhEGph/1C9n/fv1nZurY4Inu/XNHYSE1r86N1Kw=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473442
+base-commit: 8d531ebba10830a05c6298972414dbcd0e1245cb
