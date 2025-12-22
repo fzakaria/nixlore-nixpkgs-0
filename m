@@ -1,28 +1,28 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/40] mate.marco: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:11 +0000
-Message-ID: <473445.patch.267d4a092010@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/40] mate.mate-applets: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:12 +0000
+Message-ID: <473445.patch.b79604e10ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/267d4a0920104bae6f0bcbd4135634539bba3412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/b79604e10ed77cc64172b236bab6a7268b5cd528
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/marco/default.nix | 14 +++++++++-----
+ pkgs/desktops/mate/mate-applets/default.nix | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
-index ae92127de50c..fdfe06118510 100644
---- a/pkgs/desktops/mate/marco/default.nix
-+++ b/pkgs/desktops/mate/marco/default.nix
-@@ -18,15 +18,15 @@
-   mate-desktop,
-   mate-settings-daemon,
+diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
+index b078e5e315a3..e612960e63ed 100644
+--- a/pkgs/desktops/mate/mate-applets/default.nix
++++ b/pkgs/desktops/mate/mate-applets/default.nix
+@@ -22,10 +22,10 @@
+   wirelesstools,
+   hicolor-icon-theme,
    wrapGAppsHook3,
 -  mateUpdateScript,
 +  gitUpdater,
@@ -30,30 +30,33 @@ index ae92127de50c..fdfe06118510 100644
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "marco";
+   pname = "mate-applets";
    version = "1.28.1";
+   outputs = [
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   ];
  
    src = fetchurl {
 -    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/marco-${finalAttrs.version}.tar.xz";
-     sha256 = "JJbl5A7pgM1oSUk6w+D4/Q3si4HGdNqNm6GaV38KwuE=";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-applets-${finalAttrs.version}.tar.xz";
+     sha256 = "pZZxQVJ9xbFy0yKmADwjruwlMWD2ULs2QwoG3a76fi4=";
    };
  
-@@ -61,7 +61,11 @@ stdenv.mkDerivation rec {
+@@ -72,7 +72,11 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
 -  passthru.updateScript = mateUpdateScript { inherit pname; };
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/marco";
++    url = "https://git.mate-desktop.org/mate-applets";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
  
    meta = {
-     description = "MATE default window manager";
-@@ -70,4 +74,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.unix;
+     description = "Applets for use with the MATE panel";
+@@ -85,4 +89,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
      teams = [ lib.teams.mate ];
    };
 -}
