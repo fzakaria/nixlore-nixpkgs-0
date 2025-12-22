@@ -1,21 +1,27 @@
 From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] apache-airflow: 2.10.5 -> 3.1.6
-Date: Mon, 22 Dec 2025 11:46:13 +0000
-Message-ID: <434461.c3681719124@nixpkgs.nixlore.dev>
-In-Reply-To: <434461@nixpkgs.nixlore.dev>
-References: <434461@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 11:48:10 +0000
+Message-ID: <434461.rc2639610555@nixpkgs.nixlore.dev>
+In-Reply-To: <434461.rc2630706273@nixpkgs.nixlore.dev>
+References: <434461@nixpkgs.nixlore.dev> <434461.rc2630706273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461#issuecomment-3681719124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461#discussion_r2639610555
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the reason for creating a separate package instead of updating the existing `apache-airflow` to v3.x?
+> diff --git a/pkgs/by-name/ap/apache-airflow3/package.nix b/pkgs/by-name/ap/apache-airflow3/package.nix
+> @@ -0,0 +1,246 @@
+> [...]
+> +        version = "3.1.45";
+> +        src = fetchFromGitHub {
+> +          owner = "gitpython-developers";
+> +          repo = "GitPython";
+> +          rev = "refs/tags/${version}";
+> +          hash = "sha256-VHnuHliZEc/jiSo/Zi9J/ipAykj7D6NttuzPZiE8svM=";
+> +        };
+> +      });
 
-AF developers support both branches for a while (I googled EOL in Apr 2026), thus why I didn't wipe the 2.x package, I created a PR updating the 2.x as well (it probably needs similar fixes as this one https://github.com/NixOS/nixpkgs/pull/396544).
-
-Thanks for review, though I believe not many people will use AF from nixpkgs since it's available via Docker and uv, lack of people's attention made me think on dropping the PR :smiling_face_with_tear:
-
-Now it fails due to change in pnpm stuff, testing locally now
+These are basically dependencies pins (AF is very strict for some reason), thus relying on master might break in future.
