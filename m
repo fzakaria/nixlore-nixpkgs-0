@@ -1,33 +1,24 @@
-From: "Nico Felbinger" <26925347+felbinger@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] ifstate: fix docs dependencies
+Subject: Re: [PATCH 000/100] love: fix segfault on Darwin by using CMake build
 Date: Mon, 22 Dec 2025 03:00:54 +0000
-Message-ID: <473151.patch.5ddf2c86d237@nixpkgs.nixlore.dev>
+Message-ID: <473151.r3602420869@nixpkgs.nixlore.dev>
 In-Reply-To: <473151@nixpkgs.nixlore.dev>
 References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/5ddf2c86d2376bb6d6116132a7455d4bc0a4aafa
-X-GitHub-Login: jakubrpawlowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151#pullrequestreview-3602420869
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 381ffd4946e61371d5c9e5d970343850ff99edf1)
----
- pkgs/by-name/if/ifstate/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/if/ifstate/package.nix b/pkgs/by-name/if/ifstate/package.nix
-index 467b0485346b..49c858bceb08 100644
---- a/pkgs/by-name/if/ifstate/package.nix
-+++ b/pkgs/by-name/if/ifstate/package.nix
-@@ -33,7 +33,9 @@ let
-       (
-         [
-           mkdocs-material
-+          mike
-           mkdocs-glightbox
-+          mkdocs-macros-plugin
-           mkdocs-minify-plugin
-         ]
-         ++ mkdocs-material.optional-dependencies.imaging
+The PR's base branch is set to `master`, but 2222 commits from the `release-25.11` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-25.11` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-25.11 HEAD)
+  git rebase --onto 213fed0310e326e9994f36769fcb6e619bc8a0cc b3aad468604d3e488d627c0b43984eb60e75e782
+  git push --force-with-lease
+  ```
