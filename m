@@ -1,39 +1,56 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nexusmods-app.updateScript: handle Internet Archive outage for games.json
-Date: Mon, 22 Dec 2025 18:35:57 +0000
-Message-ID: <473384.patch.4b66f9131036@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nexusmods-app.updateScript: validate games.json
+Date: Mon, 22 Dec 2025 18:35:58 +0000
+Message-ID: <473384.patch.70be31d72cce@nixpkgs.nixlore.dev>
 In-Reply-To: <473384@nixpkgs.nixlore.dev>
 References: <473384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473384/commits/4b66f9131036bc4a226a266511581aa17c008f94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473384/commits/70be31d72cce51bd5f65badfc6cdee2d316ea207
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Internet Archive's replay endpoints occasionally return temporary
-error pages (redirects to /sry). Detect this in the update script, to
-avoid pinning an invalid url & hash.
+Ensure the fetched file is valid JSON; it is possible for the Internet
+Archive to return HTML during an outage.
 ---
- pkgs/by-name/ne/nexusmods-app/update-games-json.sh | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../ne/nexusmods-app/update-games-json.sh      | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ne/nexusmods-app/update-games-json.sh b/pkgs/by-name/ne/nexusmods-app/update-games-json.sh
-index 17e15cc452f8..63a385b130ca 100755
+index 63a385b130ca..564cc980953d 100755
 --- a/pkgs/by-name/ne/nexusmods-app/update-games-json.sh
 +++ b/pkgs/by-name/ne/nexusmods-app/update-games-json.sh
-@@ -34,6 +34,13 @@ cd "$dir"/../../../../
- echo "Fetching games.json Internet Archive URL" >&2
- url=$(curl "${curl_args[@]}")
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p bash curl common-updater-scripts
++#! nix-shell -i bash -p bash curl common-updater-scripts jq
  
-+# If the Internet Archive is having issues, they usually redirect to /sry
-+# but return status '200 OK'. Check this to avoid a bad url+hash:
-+if [[ "$url" = https://web.archive.org/sry* ]]; then
-+    echo "Internet Archive temporarily unavailable (redirected to /sry)" >&2
-+    exit 1
-+fi
+ set -eu -o pipefail
+ 
+@@ -61,11 +61,21 @@ if [ "$current_url" = "$url" ]; then
+ fi
+ 
+ echo "Downloading and hashing games.json" >&2
+-hash=$(
++prefetch_json=$(
+   nix --extra-experimental-features nix-command \
+-    hash convert --hash-algo sha256 --to sri \
+-    "$(nix-prefetch-url "$url" --type sha256)"
++    store prefetch-file --json "$url"
+ )
++file=$(jq -r .storePath <<<"$prefetch_json")
++hash=$(jq -r .hash <<<"$prefetch_json")
 +
- # Use raw replay mode to avoid rewritten links in the JSON content
- url=$(
-   sed -E 's|^https://web\.archive\.org/web/([0-9]+)/|https://web.archive.org/web/\1id_/|' \
++# Extra sanity check, validate the JSON:
++if ! jq -e . "$file" >/dev/null; then
++  {
++    echo "Fetched file is not valid JSON (likely Internet Archive replay error):"
++    echo "$file"
++  } >&2
++  exit 1
++fi
+ 
+ # `update-source-version` needs the package version,
+ # even though we're updating the games.json source
