@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zstg" <zstg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_influxdb-cxx:_0.7.4_=E2=86=92_0.8.0?=
-Date: Mon, 22 Dec 2025 06:19:56 +0000
-Message-ID: <472763.c3680638791@nixpkgs.nixlore.dev>
-In-Reply-To: <472763@nixpkgs.nixlore.dev>
-References: <472763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.16.14 -> 0.17.1
+Date: Mon, 22 Dec 2025 06:40:19 +0000
+Message-ID: <472837.r3602851017@nixpkgs.nixlore.dev>
+In-Reply-To: <472837@nixpkgs.nixlore.dev>
+References: <472837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472763#issuecomment-3680638791
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472837#pullrequestreview-3602851017
+X-GitHub-Login: zstg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6192
+Reviewed-by: zstg <zstg@users.noreply.github.com>
