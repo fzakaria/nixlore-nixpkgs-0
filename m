@@ -1,28 +1,28 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/40] mate.caja-extensions: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:04 +0000
-Message-ID: <473445.patch.7bf544381ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/40] mate.caja: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:05 +0000
+Message-ID: <473445.patch.fbb74c6dac07@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/7bf544381ef9dc634d938a6ef2c6adca2fe5452f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/fbb74c6dac07a242d8de84af324c94c8673109a0
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/caja-extensions/default.nix | 14 +++++++++-----
+ pkgs/desktops/mate/caja/default.nix | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
-index 6b7e6c7a072c..1f1b13e5f8d8 100644
---- a/pkgs/desktops/mate/caja-extensions/default.nix
-+++ b/pkgs/desktops/mate/caja-extensions/default.nix
-@@ -12,15 +12,15 @@
-   imagemagick,
-   mate-desktop,
+diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
+index a1f096a6bfd1..463677b7a9ed 100644
+--- a/pkgs/desktops/mate/caja/default.nix
++++ b/pkgs/desktops/mate/caja/default.nix
+@@ -15,10 +15,10 @@
+   hicolor-icon-theme,
+   wayland,
    wrapGAppsHook3,
 -  mateUpdateScript,
 +  gitUpdater,
@@ -30,29 +30,32 @@ index 6b7e6c7a072c..1f1b13e5f8d8 100644
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "caja-extensions";
+   pname = "caja";
    version = "1.28.0";
+   outputs = [
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   ];
  
    src = fetchurl {
 -    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/caja-extensions-${finalAttrs.version}.tar.xz";
-     sha256 = "0phsXgdAg1/icc+9WCPu6vAyka8XYyA/RwCruBCeMXU=";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/caja-${finalAttrs.version}.tar.xz";
+     sha256 = "HjAUzhRVgX7C73TQnv37aDXYo3LtmhbvtZGe97ghlXo=";
    };
  
-@@ -52,7 +52,11 @@ stdenv.mkDerivation rec {
+@@ -62,7 +62,11 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
 -  passthru.updateScript = mateUpdateScript { inherit pname; };
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/caja-extensions";
++    url = "https://git.mate-desktop.org/caja";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
  
    meta = {
-     description = "Set of extensions for Caja file manager";
-@@ -62,4 +66,4 @@ stdenv.mkDerivation rec {
+     description = "File manager for the MATE desktop";
+@@ -74,4 +78,4 @@ stdenv.mkDerivation rec {
      platforms = lib.platforms.unix;
      teams = [ lib.teams.mate ];
    };
