@@ -1,15 +1,15 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "hajoha" <hajoha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sapling: 0.2.20240718-145624+f4e9df48 -> 0.2.20250521-115337+25ed6ac4
-Date: Mon, 22 Dec 2025 02:00:05 +0000
-Message-ID: <459586.c3680001803@nixpkgs.nixlore.dev>
-In-Reply-To: <459586@nixpkgs.nixlore.dev>
-References: <459586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] OpencloudOIDCwebfingerproxy: init at 1.0.0
+Date: Mon, 22 Dec 2025 08:29:52 +0000
+Message-ID: <459819.closed.1766392192@nixpkgs.nixlore.dev>
+In-Reply-To: <459819@nixpkgs.nixlore.dev>
+References: <459819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459586#issuecomment-3680001803
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459819
+X-GitHub-Login: hajoha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice thank you, just tested out, everything seems good 👍
+Closed without merging.
