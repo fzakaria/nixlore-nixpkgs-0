@@ -1,27 +1,29 @@
-From: "Red-M" <Red-M@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrizer: Allow multiarch builds to work
-Date: Mon, 22 Dec 2025 13:42:23 +0000
-Message-ID: <473274.rc2639917961@nixpkgs.nixlore.dev>
-In-Reply-To: <473274.rc2639874552@nixpkgs.nixlore.dev>
-References: <473274@nixpkgs.nixlore.dev> <473274.rc2639874552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
+Date: Mon, 22 Dec 2025 13:44:24 +0000
+Message-ID: <473262.rc2639923529@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473274#discussion_r2639917961
-X-GitHub-Login: Red-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2639923529
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
-> @@ -72,10 +80,6 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
->      license = lib.licenses.gpl3Only;
->      maintainers = with lib.maintainers; [ Scrumplex ];
-> -    platforms = [
-> -      "x86_64-linux"
-> -      "i686-linux"
-> -      "aarch64-linux"
-> -    ];
-> +    platforms = lib.platforms.linux;
+> +        x86_64-linux = fetchurl {
+> +          url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-amd64";
+> +          sha256 = "sha256-FDr6mn1JiRG9jZNz+z+hAAyucM5AV1rmDuEZy5jZ82U=";
+> +        };
+> +
+> +        aarch64-linux = fetchurl {
+> +          url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-arm64";
+> +          sha256 = "sha256-/ObI789jqkP4wnPIfq7TuRO/1DZmQdmzfH9AL8XA2C4=";
 
-ah, I did not know that.
+```suggestion
+          hash = "sha256-/ObI789jqkP4wnPIfq7TuRO/1DZmQdmzfH9AL8XA2C4=";
+```
