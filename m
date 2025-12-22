@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
-Date: Mon, 22 Dec 2025 13:42:17 +0000
-Message-ID: <473262.rc2639917705@nixpkgs.nixlore.dev>
-In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
-References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrizer: Allow multiarch builds to work
+Date: Mon, 22 Dec 2025 13:42:23 +0000
+Message-ID: <473274.rc2639917961@nixpkgs.nixlore.dev>
+In-Reply-To: <473274.rc2639874552@nixpkgs.nixlore.dev>
+References: <473274@nixpkgs.nixlore.dev> <473274.rc2639874552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2639917705
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473274#discussion_r2639917961
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
+> @@ -72,10 +80,6 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +    changelog = "https://docs.eventsourcingdb.io/about-eventsourcingdb/changelog";
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    license = licenses.unfree;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
-> +    maintainers = with maintainers; [ BadMomber ];
+>      license = lib.licenses.gpl3Only;
+>      maintainers = with lib.maintainers; [ Scrumplex ];
+> -    platforms = [
+> -      "x86_64-linux"
+> -      "i686-linux"
+> -      "aarch64-linux"
+> -    ];
+> +    platforms = lib.platforms.linux;
 
-```suggestion
-    maintainers = with maintainers; [ badmomber ];
-```
+ah, I did not know that.
