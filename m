@@ -1,94 +1,64 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] xfce.xfwm4: Move away from mkXfceDerivation
-Date: Mon, 22 Dec 2025 15:54:32 +0000
-Message-ID: <473345.patch.49bb1bafa210@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] xfce.mkXfceDerivation: Deprecate
+Date: Mon, 22 Dec 2025 15:54:33 +0000
+Message-ID: <473345.patch.6c61381f7b82@nixpkgs.nixlore.dev>
 In-Reply-To: <473345@nixpkgs.nixlore.dev>
 References: <473345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473345/commits/49bb1bafa2103f8161add3755e6631ade3a8b137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473345/commits/6c61381f7b825a4b19931ef922c890b71fb81f00
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reduce the diff when build system change comes.
-mkXfceDerivation is generally pointless with meson.
+All Xfce packages are meson-only in 4.22 and there really are no Xfce
+specific bits involved in packaging that worth keeping mkXfceDerivation.
 ---
- pkgs/desktops/xfce/core/xfwm4/default.nix | 41 ++++++++++++++++++-----
- 1 file changed, 33 insertions(+), 8 deletions(-)
+ doc/release-notes/rl-2605.section.md | 5 +++++
+ pkgs/desktops/xfce/default.nix       | 9 +++++++--
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/xfwm4/default.nix b/pkgs/desktops/xfce/core/xfwm4/default.nix
-index 0f16ff15e32b..ed8e2fa7632b 100644
---- a/pkgs/desktops/xfce/core/xfwm4/default.nix
-+++ b/pkgs/desktops/xfce/core/xfwm4/default.nix
-@@ -1,8 +1,12 @@
- {
-+  stdenv,
-   lib,
--  mkXfceDerivation,
--  exo,
-+  fetchFromGitLab,
-+  gettext,
-   librsvg,
-+  pkg-config,
-+  xfce4-dev-tools,
-+  wrapGAppsHook3,
-   dbus-glib,
-   libepoxy,
-   gtk3,
-@@ -13,18 +17,27 @@
-   libwnck,
-   libXpresent,
-   xfconf,
-+  gitUpdater,
- }:
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index 300d50e91013..a9619a1f5bb7 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -9,6 +9,11 @@
  
--mkXfceDerivation {
--  category = "xfce";
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xfwm4";
-   version = "4.20.0";
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
--  sha256 = "sha256-5UZQrAH0oz+G+7cvXCLDJ4GSXNJcyl4Ap9umb7h0f5Q=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.xfce.org";
-+    owner = "xfce";
-+    repo = "xfwm4";
-+    tag = "xfwm4-${finalAttrs.version}";
-+    hash = "sha256-5UZQrAH0oz+G+7cvXCLDJ4GSXNJcyl4Ap9umb7h0f5Q=";
-+  };
- 
-   nativeBuildInputs = [
--    exo
--    librsvg
-+    gettext
-+    librsvg # rsvg-convert
-+    pkg-config
-+    xfce4-dev-tools
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
-@@ -40,8 +53,20 @@ mkXfceDerivation {
-     xfconf
-   ];
- 
-+  configureFlags = [ "--enable-maintainer-mode" ];
-+  enableParallelBuilding = true;
++- `xfce.mkXfceDerivation` has been deprecated, please use `stdenv.mkDerivation`
++  directly. You can migrate by adding `pkg-config`, `xfce4-dev-tools`, and
++  `wrapGAppsHook3` to your `nativeBuildInputs` and `--enable-maintainer-mode`
++  to your `configureFlags`.
 +
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "xfwm4-";
-+    odd-unstable = true;
-+  };
+ - `corepack_latest` has been removed, as Corepack is no longer distributed with Node.js.
+ 
+ - `spoof` has been removed, as there are many issues upstream with it working on modern OS versions, and it appears to be unmaintained.
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index c74183e49995..bceed06aff11 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -19,8 +19,6 @@ makeScopeWithSplicing' {
+ 
+       genericUpdater = pkgs.genericUpdater;
+ 
+-      mkXfceDerivation = callPackage ./mkXfceDerivation.nix { };
+-
+       #### CORE
+ 
+       exo = callPackage ./core/exo { };
+@@ -169,6 +167,13 @@ makeScopeWithSplicing' {
+ 
+       automakeAddFlags = throw "xfce.automakeAddFlags has been removed: this setup-hook is no longer used in Nixpkgs"; # added 2024-03-24
+ 
++      mkXfceDerivation = lib.warnOnInstantiate ''
++        xfce.mkXfceDerivation has been deprecated, please use stdenv.mkDerivation
++        directly. You can migrate by adding `pkg-config`, `xfce4-dev-tools`, and
++        `wrapGAppsHook3` to your nativeBuildInputs and `--enable-maintainer-mode`
++        to your configureFlags.
++      '' (callPackage ./mkXfceDerivation.nix { }); # added 2025-12-22
 +
-   meta = {
-     description = "Window manager for Xfce";
-+    homepage = "https://gitlab.xfce.org/xfce/xfwm4";
-+    mainProgram = "xfwm4";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-     teams = [ lib.teams.xfce ];
-   };
--}
-+})
+       xinitrc = self.xfce4-session.xinitrc; # added 2019-11-04
+ 
+       thunar-bare = self.thunar-unwrapped; # added 2019-11-04
