@@ -1,53 +1,40 @@
-From: "hgl" <hgl@users.noreply.github.com>
+From: "Glen Huang" <me@glenhuang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: not using reuseport for unix domain listens
-Date: Mon, 22 Dec 2025 06:07:44 +0000
-Message-ID: <473182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: not using reuseport for unix domain listens
+Date: Mon, 22 Dec 2025 06:07:45 +0000
+Message-ID: <473182.patch.4f10f5d41314@nixpkgs.nixlore.dev>
+In-Reply-To: <473182@nixpkgs.nixlore.dev>
+References: <473182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473182/commits/4f10f5d413149feef8c17628f9d267709832dd31
 X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/web-servers/nginx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473182
-base-commit: f67ce7b1cd03139308c6ff3ce20bed79b8b1de3c
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e557ee92f7a7..2ee79440d6d6 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -385,7 +385,7 @@ let
+             "
+             listen ${addr}${optionalString (port != null) ":${toString port}"} quic "
+             + optionalString vhost.default "default_server "
+-            + optionalString vhost.reuseport "reuseport "
++            + optionalString (vhost.reuseport && !(lib.hasPrefix "unix:" addr)) "reuseport "
+             + optionalString (extraParameters != [ ]) (
+               concatStringsSep " " (
+                 let
+@@ -411,7 +411,7 @@ let
+           + optionalString (ssl && vhost.http2 && oldHTTP2) "http2 "
+           + optionalString ssl "ssl "
+           + optionalString vhost.default "default_server "
+-          + optionalString vhost.reuseport "reuseport "
++          + optionalString (vhost.reuseport && !(lib.hasPrefix "unix:" addr)) "reuseport "
+           + optionalString proxyProtocol "proxy_protocol "
+           + optionalString (extraParameters != [ ]) (concatStringsSep " " extraParameters)
+           + ";";
