@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: add missing test dependency
-Date: Mon, 22 Dec 2025 02:41:05 +0000
-Message-ID: <473117.merged.1766371265@nixpkgs.nixlore.dev>
-In-Reply-To: <473117@nixpkgs.nixlore.dev>
-References: <473117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] web-archives: 0.5.0 -> 0.5.1
+Date: Mon, 22 Dec 2025 02:44:17 +0000
+Message-ID: <473145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473117
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473145
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c096b5fcc00af8c47fc27df2b7b6d0f3438a543.
+Bot-based backport to `release-25.11`, triggered by a label in #473006.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473145
+base-commit: 6227e800e4c1996862d7c1b65b67149bae56e76f
