@@ -1,17 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: 2.52.1 -> 2.53.0
-Date: Mon, 22 Dec 2025 22:20:04 +0000
-Message-ID: <472932.r3605942703@nixpkgs.nixlore.dev>
-In-Reply-To: <472932@nixpkgs.nixlore.dev>
-References: <472932@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gscan2pdf
+Date: Mon, 22 Dec 2025 22:30:12 +0000
+Message-ID: <472749.c3684413824@nixpkgs.nixlore.dev>
+In-Reply-To: <472749@nixpkgs.nixlore.dev>
+References: <472749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472932#pullrequestreview-3605942703
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472749#issuecomment-3684413824
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Could you try this patch (without overriding imagemagick)?
+https://github.com/NixOS/nixpkgs/pull/472230
