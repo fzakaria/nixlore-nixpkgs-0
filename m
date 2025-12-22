@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: Add patch to remove pip check
-Date: Mon, 22 Dec 2025 14:47:55 +0000
-Message-ID: <473301.c3682383849@nixpkgs.nixlore.dev>
-In-Reply-To: <473301@nixpkgs.nixlore.dev>
-References: <473301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karere: 1.0.3 -> 1.1.0
+Date: Mon, 22 Dec 2025 14:48:36 +0000
+Message-ID: <473281.r3604363933@nixpkgs.nixlore.dev>
+In-Reply-To: <473281@nixpkgs.nixlore.dev>
+References: <473281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473301#issuecomment-3682383849
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473281#pullrequestreview-3604363933
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
