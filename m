@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.2.14 -> 1.2.15
-Date: Mon, 22 Dec 2025 15:47:34 +0000
-Message-ID: <473340.patch.00c7639eaffa@nixpkgs.nixlore.dev>
-In-Reply-To: <473340@nixpkgs.nixlore.dev>
-References: <473340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packges.pyairports: drop
+Date: Mon, 22 Dec 2025 15:48:20 +0000
+Message-ID: <473338.rc2640336888@nixpkgs.nixlore.dev>
+In-Reply-To: <473338.patch.7d6fa4f69edc@nixpkgs.nixlore.dev>
+References: <473338@nixpkgs.nixlore.dev> <473338.patch.7d6fa4f69edc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473340/commits/00c7639eaffa6a4a56e07e470ea1ac700d9a4eab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473338#discussion_r2640336888
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdncheck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -316,13 +315,13 @@ mapAliases {
+> [...]
+> -  publicsuffix = throw "'publicsuffix' is unmaintained since 2019. The API compatible publicsuffix2 should be used instead."; # Added 2025-12-19
+>    push-receiver = throw "push-receiver has been removed since it is unmaintained for 3 years"; # added 2025-05-17
+>    pushbullet = throw "'pushbullet' has been renamed to/replaced by 'pushbullet-py'"; # Converted to throw 2025-10-29
+>    Pweave = throw "'Pweave' has been renamed to/replaced by 'pweave'"; # Converted to throw 2025-10-29
+>    py-eth-sig-utils = throw "py-eth-sig-utils has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+>    py-scrypt = scrypt; # added 2025-08-07
+>    py_stringmatching = throw "'py_stringmatching' has been renamed to/replaced by 'py-stringmatching'"; # Converted to throw 2025-10-29
+> +  pyairplanes = throw "'pyairplanes' has been removed because its source has been pulled"; # converted to throw 2025-12-15
 
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 513d3ece2651..78a466362442 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.2.14";
-+  version = "1.2.15";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-6U0NaNohokLcNcC+WLKHJfQ/duUsIr2iCTpzH0CzHCQ=";
-+    hash = "sha256-o6QPCv8c8ssMyKqcZN3HfbnEGy7Wps104pKL+3d+RNk=";
-   };
- 
--  vendorHash = "sha256-bOYBSbaXRmBn8eHu25xDgkmQoPw6IwbvLyQitOJP4so=";
-+  vendorHash = "sha256-sS91wOiFUH6dh3O6icTRnwHRIq5Q1B+j9j33IUehAc0=";
- 
-   subPackages = [ "cmd/cdncheck/" ];
- 
+```suggestion
+  pyairplanes = throw "'pyairplanes' has been removed because its source has been pulled"; # Added 2025-12-15
+```
