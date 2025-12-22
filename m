@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeglut: 3.6.0 -> 3.8.0
-Date: Mon, 22 Dec 2025 21:04:42 +0000
-Message-ID: <463305.c3684154353@nixpkgs.nixlore.dev>
-In-Reply-To: <463305@nixpkgs.nixlore.dev>
-References: <463305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20250804 -> 20251111
+Date: Mon, 22 Dec 2025 21:04:43 +0000
+Message-ID: <463390.c3684154386@nixpkgs.nixlore.dev>
+In-Reply-To: <463390@nixpkgs.nixlore.dev>
+References: <463390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463305#issuecomment-3684154353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463390#issuecomment-3684154386
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
