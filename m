@@ -1,41 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] pyfa: 2.65.1 -> 2.65.2
-Date: Mon, 22 Dec 2025 03:01:28 +0000
-Message-ID: <473151.patch.6b6b58374d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] build(deps): bump peter-evans/create-pull-request from 7.0.11 to 8.0.0
+Date: Mon, 22 Dec 2025 03:01:29 +0000
+Message-ID: <473151.patch.298852d9e464@nixpkgs.nixlore.dev>
 In-Reply-To: <473151@nixpkgs.nixlore.dev>
 References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/6b6b58374d1d856bead126a14b8eca22a8b91f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/298852d9e4645d1432cde2784f16abc472969923
 X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96e8bf9cbca4ff80e3517dd5b182463f3c80e4b3)
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 7.0.11 to 8.0.0.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/22a9089034f40e5a961c8808d113e2c98fb63676...98357b18bf14b5342f975ff684046ec3b2a07725)
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index e6809aad0511..fd068e38e525 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -11,7 +11,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.65.1";
-+  version = "2.65.2";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -22,7 +22,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-s53EkXPySdijmkb32VZs44Fuy+lckBu9RxMfPVe0mag=";
-+    hash = "sha256-W3HQ6x9WXYXCczVj+3MBhEnkoDgJUJ6oZal1N4iDjdg=";
-   };
+---
+updated-dependencies:
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.0.0
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+(cherry picked from commit ae757e2c8592353693f873c68c1991daf2588a05)
+---
+ .github/workflows/teams.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index b815909c3472..69f03ea1dc03 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -64,7 +64,7 @@ jobs:
+           echo "git-string=$name <$email>" >> "$GITHUB_OUTPUT"
  
-   desktopItems = [
+       - name: Create Pull Request
+-        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
++        uses: peter-evans/create-pull-request@98357b18bf14b5342f975ff684046ec3b2a07725 # v8.0.0
+         with:
+           token: ${{ steps.app-token.outputs.token }}
+           add-paths: maintainers/github-teams.json
