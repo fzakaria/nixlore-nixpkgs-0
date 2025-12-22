@@ -1,19 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: 0.40.0 -> 0.41.0
-Date: Mon, 22 Dec 2025 11:35:03 +0000
-Message-ID: <473235.r3603713616@nixpkgs.nixlore.dev>
-In-Reply-To: <473235@nixpkgs.nixlore.dev>
-References: <473235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linphonePackages: revert to cached version
+Date: Mon, 22 Dec 2025 11:35:42 +0000
+Message-ID: <473255.c3681686154@nixpkgs.nixlore.dev>
+In-Reply-To: <473255@nixpkgs.nixlore.dev>
+References: <473255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473235#pullrequestreview-3603713616
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473255#issuecomment-3681686154
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-You were a bit faster than me. Have a great day!
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+Since the hash "fix" was not backported to 25.11, the diff outlined by the actions bot is expected.
