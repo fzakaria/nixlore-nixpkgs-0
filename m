@@ -1,17 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xournalpp: 1.2.10 -> 1.3.1
-Date: Mon, 22 Dec 2025 13:32:14 +0000
-Message-ID: <470208.r3604092424@nixpkgs.nixlore.dev>
-In-Reply-To: <470208@nixpkgs.nixlore.dev>
-References: <470208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdb: move to by-name, modernize, enable tests
+Date: Mon, 22 Dec 2025 13:34:55 +0000
+Message-ID: <470156.r3604099292@nixpkgs.nixlore.dev>
+In-Reply-To: <470156@nixpkgs.nixlore.dev>
+References: <470156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470208#pullrequestreview-3604092424
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470156#pullrequestreview-3604099292
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+LGTM.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
