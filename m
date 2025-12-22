@@ -1,12 +1,12 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hdf4: 4.3.0 -> 4.4.0
-Date: Mon, 22 Dec 2025 09:25:03 +0000
-Message-ID: <447633.c3681191578@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 09:49:17 +0000
+Message-ID: <447633.c3681282345@nixpkgs.nixlore.dev>
 In-Reply-To: <447633@nixpkgs.nixlore.dev>
 References: <447633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447633#issuecomment-3681191578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447633#issuecomment-3681282345
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,22 +41,21 @@ Commit: `8b41dbacbfdf41224cbc0ca45f6e5a95a2d3458e`
 - spyder
 - spyder.dist
 
-  :x: 11 packages failed to build:
+  :x: 8 packages failed to build:
 
-- ants
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
 - froide
 - froide-govplan
 - froide-govplan.dist
 - froide.dist
-- mrtrix
 - python312Packages.rioxarray
 - python312Packages.rioxarray.dist
 - python313Packages.rioxarray
 - python313Packages.rioxarray.dist
 
-  :white_check_mark: 380 packages built:
+  :white_check_mark: 383 packages built:
 
+- ants
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
 - appcsxcad
 - c3d
 - cloudcompare
@@ -94,6 +93,7 @@ Commit: `8b41dbacbfdf41224cbc0ca45f6e5a95a2d3458e`
 - mapserver
 - merkaartor
 - mirtk
+- mrtrix
 - mysql-workbench
 - octavePackages.dicom
 - octavePackages.mapping
@@ -441,50 +441,6 @@ Commit: `8b41dbacbfdf41224cbc0ca45f6e5a95a2d3458e`
 ---
 
 Error logs: `x86_64-linux`
-
-ants
-<pre>warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-warning: Skipping impure flag -mtune=native because NIX_ENFORCE_NO_NATIVE is set
-In file included from /build/source/Examples/ImageMathHelper3D.cxx:1:
-/build/source/Examples/ImageMath_Templates.hxx: In function &#x27;int ants::ReplicateDisplacement(int, char**) [with unsigned int ImageDimension = 3]&#x27;:
-/build/source/Examples/ImageMath_Templates.hxx:10606:40: warning: &#x27;vec.itk::Vector&lt;float, 4&gt;::itk::FixedArray&lt;float, 4&gt;.itk::FixedArray&lt;float, 4&gt;::m_InternalArray[3]&#x27; may be used uninitialized [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wmaybe-uninitialized-Wmaybe-uninitialized8;;]
-10606 |   typename VectorRImageType::PixelType vec;
-      |                                        ^~~
-g++: fatal error: Terminated signal terminated program cc1plus
-compilation terminated.
-make[2]: *** [Examples/CMakeFiles/antsUtilities.dir/build.make:149: Examples/CMakeFiles/antsUtilities.dir/antsRegistration3DFloat.cxx.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:730: Examples/CMakeFiles/antsUtilities.dir/all] Error 2
-make: *** [Makefile:166: all] Error 2</pre>
-
-apacheHttpdPackages.mod_tile
-<pre>21/25 Test #19: status_and_dirty_webp ............   Passed    2.22 sec
-      Start 20: remove_tile_webp
-22/25 Test #20: remove_tile_webp .................   Passed    0.00 sec
-      Start 23: stop_renderd
-23/25 Test #23: stop_renderd .....................   Passed    0.03 sec
-      Start 24: stop_httpd
-24/25 Test #24: stop_httpd .......................   Passed    0.01 sec
-      Start 25: clear_dirs
-25/25 Test #25: clear_dirs .......................   Passed    0.02 sec
-
-88% tests passed, 3 tests failed out of 25
-
-Total Test time (real) = 231.88 sec
-
-The following tests FAILED:
-	  6 - render_expired (Timeout)
-	  7 - render_list (Timeout)
-	  8 - render_old (Timeout)
-Errors while running CTest
-make: *** [Makefile:91: test] Error 8</pre>
 
 python312Packages.rioxarray
 <pre>  File &quot;/nix/store/qijzbxvzb5k3phka4hipbw66ykp3qspl-python3.12-pluggy-1.6.0/lib/python3.12/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
