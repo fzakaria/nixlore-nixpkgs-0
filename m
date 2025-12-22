@@ -1,40 +1,35 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.datafusion: skip flaky test on darwin
-Date: Mon, 22 Dec 2025 13:52:22 +0000
-Message-ID: <473294.patch.e3b45e68c1ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.lancedb: unskip fixed test
+Date: Mon, 22 Dec 2025 13:52:23 +0000
+Message-ID: <473294.patch.e09cfc86a661@nixpkgs.nixlore.dev>
 In-Reply-To: <473294@nixpkgs.nixlore.dev>
 References: <473294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473294/commits/e3b45e68c1ca8b7f812e05a28a96c7486cb5f1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473294/commits/e09cfc86a661ed21e283ea2ceca48754a1a81f53
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datafusion/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/lancedb/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index 64d95c66e6e6..a9ca4e859d89 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   rustPlatform,
-@@ -73,6 +74,10 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Exception: DataFusion error (requires internet access)
-     "test_register_http_csv"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Flaky: Failed: Query was not interrupted; got error: None
-+    "test_collect_interrupted"
-   ];
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index 695014e408d0..cc87ea7c4a5c 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -105,12 +105,6 @@ buildPythonPackage rec {
  
-   meta = {
+   disabledTestMarks = [ "slow" ];
+ 
+-  disabledTests = [
+-    # polars.exceptions.ComputeError: TypeError: _scan_pyarrow_dataset_impl() got multiple values for argument 'batch_size'
+-    # https://github.com/lancedb/lancedb/issues/1539
+-    "test_polars"
+-  ];
+-
+   disabledTestPaths = [
+     # touch the network
+     "test_namespace_integration.py"
