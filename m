@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Mon, 22 Dec 2025 13:00:07 +0000
-Message-ID: <459254.rc2639810549@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 13:01:50 +0000
+Message-ID: <459254.rc2639814254@nixpkgs.nixlore.dev>
 In-Reply-To: <459254.rc2639596836@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev> <459254.rc2639596836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2639810549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2639814254
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      install
 > +  fi
 
-heck, I don't really remember the reason why it was made I have to check again. brb.
+Actually, that condition can be removed, I don't think it will be ever used. Good catch. Update incoming.
