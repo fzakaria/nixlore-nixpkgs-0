@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-features-manager: fix meta.mainProgram and description
-Date: Mon, 22 Dec 2025 09:24:46 +0000
-Message-ID: <472441.c3681190512@nixpkgs.nixlore.dev>
-In-Reply-To: <472441@nixpkgs.nixlore.dev>
-References: <472441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: prepare Rust packages for structuredAttrs by putting variables in env
+Date: Mon, 22 Dec 2025 09:25:30 +0000
+Message-ID: <472376.r3603309272@nixpkgs.nixlore.dev>
+In-Reply-To: <472376@nixpkgs.nixlore.dev>
+References: <472376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472441#issuecomment-3681190512
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472376#pullrequestreview-3603309272
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473220
+Approved.
+
+Looks good and will help others prepare the same way when copying from one of these.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
