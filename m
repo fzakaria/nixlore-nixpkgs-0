@@ -1,19 +1,28 @@
-From: "TheNeikos" <TheNeikos@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 7.0.0 -> 7.0.5
-Date: Mon, 22 Dec 2025 10:08:35 +0000
-Message-ID: <470404.c3681356311@nixpkgs.nixlore.dev>
-In-Reply-To: <470404@nixpkgs.nixlore.dev>
-References: <470404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/nspawn-container: init a new nspawn-container profile
+Date: Mon, 22 Dec 2025 12:07:46 +0000
+Message-ID: <470248.rc2639668990@nixpkgs.nixlore.dev>
+In-Reply-To: <470248.patch.be846f5e47b5@nixpkgs.nixlore.dev>
+References: <470248@nixpkgs.nixlore.dev> <470248.patch.be846f5e47b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470404#issuecomment-3681356311
-X-GitHub-Login: TheNeikos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470248#discussion_r2639668990
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what its worth, we could patch out the checking here: 
+> diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
+> @@ -0,0 +1,253 @@
+> [...]
+> +      description = ''
+> +        All network interfaces for the VM. Combines
+> +        {option}`virtualisation.vlans` and {option}`virtualisation.interfaces`.
+> +      '';
+> +      default = vlansNumbered // cfg.interfaces;
+> +    };
+> +
+> +    virtualisation.initArgs = lib.mkOption {
 
-https://github.com/speced/bikeshed/blob/cf49c871cf52a1ef0437cd54b4387ed902e90fd1/bikeshed/__init__.py#L50
-
-What do you think @matthiasbeyer ? They haven't answered yet, and I don't feel like bothering them either just to support nix, since the 'fix' is fairly simple.
+Shouldn't we call this something lie `cmdline`?
+AFAIU these are the options you'd also pass to the kernel's cmdline (which also gets interpreted by systemd) and would be in line with that.
