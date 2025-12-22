@@ -1,27 +1,43 @@
-From: "spacedentist" <spacedentist@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noctalia-shell: init at 3.7.5
-Date: Mon, 22 Dec 2025 08:55:48 +0000
-Message-ID: <470084.rc2639130379@nixpkgs.nixlore.dev>
-In-Reply-To: <470084.rc2620603458@nixpkgs.nixlore.dev>
-References: <470084@nixpkgs.nixlore.dev> <470084.rc2620603458@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 09:26:59 +0000
+Message-ID: <470084.rc2639233300@nixpkgs.nixlore.dev>
+In-Reply-To: <470084.patch.91aa5543661e@nixpkgs.nixlore.dev>
+References: <470084@nixpkgs.nixlore.dev> <470084.patch.91aa5543661e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084#discussion_r2639130379
-X-GitHub-Login: spacedentist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084#discussion_r2639233300
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-> @@ -0,0 +1,84 @@
+> @@ -0,0 +1,114 @@
 > [...]
-> +    wl-clipboard
-> +    imagemagick
-> +    wget
-> +    python3
-> +  ]
-> +  ++ lib.optionals (stdenvNoCC.hostPlatform.system == "x86_64-linux") [
-> +    gpu-screen-recorder
-> +  ];
+> +
+> +    cp -R \
+> +      Assets Bin Commons CREDITS.md Helpers Modules Services Shaders Widgets shell.qml \
+> +      $out/share/noctalia-shell
+> +
+> +    rm -R $out/share/noctalia-shell/Assets/Screenshots
+> +    rm -R $out/share/noctalia-shell/Bin/dev
+> +  '';
 
-As suggested, I adopted Waybar's approach to make dependencies optional.
+```suggestion
+  installPhase = ''
+    runHook preInstall
+  
+    mkdir -p $out/share/noctalia-shell $out/bin
+    ln -s ${quickshell}/bin/qs $out/bin/noctalia-shell
+
+    cp -R \
+      Assets Bin Commons CREDITS.md Helpers Modules Services Shaders Widgets shell.qml \
+      $out/share/noctalia-shell
+
+    rm -R $out/share/noctalia-shell/Assets/Screenshots
+    rm -R $out/share/noctalia-shell/Bin/dev
+    
+    runHook postInstall
+  '';
+```
