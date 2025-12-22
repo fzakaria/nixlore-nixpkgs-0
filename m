@@ -1,15 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/temporal: tests: Lower `temporal` command timeout to 1 minute
-Date: Mon, 22 Dec 2025 10:53:07 +0000
-Message-ID: <462916.c3681555388@nixpkgs.nixlore.dev>
-In-Reply-To: <462916@nixpkgs.nixlore.dev>
-References: <462916@nixpkgs.nixlore.dev>
+Subject: Re: Why is promtail under loki package?
+Date: Mon, 22 Dec 2025 11:10:37 +0000
+Message-ID: <462854.c3681611731@nixpkgs.nixlore.dev>
+In-Reply-To: <462854@nixpkgs.nixlore.dev>
+References: <462854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462916#issuecomment-3681555388
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462854#issuecomment-3681611731
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu I know, I left a report of the weirdness in the upstream issue in the linked in the description here.
+This is a Go application, I'd be very surprised if we have this here. Prior art on how simple this is to do: https://github.com/nix-community/authentik-nix/blob/main/components/gopkgs.nix#L71-L74
+
+That being said, promtail is deprecated anyways and will have to be dropped sooner or later, so maybe the correct resolution is to switch to alloy?
