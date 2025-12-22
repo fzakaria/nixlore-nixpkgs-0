@@ -1,58 +1,82 @@
-From: "clotodex" <clotodex@users.noreply.github.com>
+From: "clotodex" <clotodex@online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] earbuds: 0.1.9-unstable-2024-06-28 -> 0.2.0
-Date: Mon, 22 Dec 2025 08:25:31 +0000
-Message-ID: <473215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] earbuds: 0.1.9-unstable-2024-06-28 -> 0.2.0
+Date: Mon, 22 Dec 2025 08:25:32 +0000
+Message-ID: <473215.patch.cdbe4a80d4da@nixpkgs.nixlore.dev>
+In-Reply-To: <473215@nixpkgs.nixlore.dev>
+References: <473215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473215/commits/cdbe4a80d4da3a4278a643d67c49844a9f97ccd1
 X-GitHub-Login: clotodex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/JojiiOfficial/LiveBudsCli/releases/tag/v0.2.0
-Diff (excluding patch): https://github.com/JojiiOfficial/LiveBudsCli/compare/v0.1.9...v0.2.0
-
-## Things done
-
-Removed the patch, since it is no longer needed. Updated version and hashes. Built and used the final binary on my machine.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ea/earbuds/fix-daemon.patch | 26 ------------------------
+ pkgs/by-name/ea/earbuds/package.nix      | 13 ++++--------
+ 2 files changed, 4 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/ea/earbuds/fix-daemon.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473215
-base-commit: 3a8942383cc1235b332c5e38191bd1585cdf0fa6
+diff --git a/pkgs/by-name/ea/earbuds/fix-daemon.patch b/pkgs/by-name/ea/earbuds/fix-daemon.patch
+deleted file mode 100644
+index bb0ba90c4949..000000000000
+--- a/pkgs/by-name/ea/earbuds/fix-daemon.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-From 6f52bee7f71e253b0504164fc268750116945108 Mon Sep 17 00:00:00 2001
+-From: griffi-gh <prasol258@gmail.com>
+-Date: Mon, 4 Nov 2024 00:43:49 +0100
+-Subject: [PATCH] fix daemon autostart
+-
+----
+- src/daemon_utils.rs | 6 +++++-
+- 1 file changed, 5 insertions(+), 1 deletion(-)
+-
+-diff --git a/src/daemon_utils.rs b/src/daemon_utils.rs
+-index cd8f49b..f56e100 100644
+---- a/src/daemon_utils.rs
+-+++ b/src/daemon_utils.rs
+-@@ -13,7 +13,11 @@ use nix::{
+- pub fn start() -> bool {
+-     let curr_exe = env::current_exe().expect("Couldn't get current executable!");
+-     let mut cmd = Command::new("nohup");
+--    let cmd = cmd.arg(curr_exe).arg("-d").arg("--no-fork").arg("-q");
+-+    let cmd = cmd
+-+        .arg(curr_exe)
+-+        .arg("--daemon").arg("true")
+-+        .arg("--no-fork").arg("true")
+-+        .arg("--quiet").arg("true");
+-     cmd.stdout(Stdio::null());
+-     cmd.stderr(Stdio::null());
+-     let status = cmd.spawn();
+diff --git a/pkgs/by-name/ea/earbuds/package.nix b/pkgs/by-name/ea/earbuds/package.nix
+index d1331b2f3142..00f3d24d53ca 100644
+--- a/pkgs/by-name/ea/earbuds/package.nix
++++ b/pkgs/by-name/ea/earbuds/package.nix
+@@ -11,21 +11,16 @@
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "earbuds";
+-  version = "0.1.9-unstable-2024-06-28";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "JojiiOfficial";
+     repo = "LiveBudsCli";
+-    rev = "df46706e44fa9e7de355b11eab4cc850efe968a3";
+-    hash = "sha256-IEor7aZnwCA6Rg2gXIYSQ65hV/jJOKehujOSZnVzVis=";
++    rev = "ba71146858bc9bcf2574d380327a8b3828916b04";
++    hash = "sha256-x0PXOWj77VgJDPY4j+1PRg0M7+vIYSk+6yfj8s0UKx8=";
+   };
+ 
+-  # fix daemon autostart not working
+-  patches = [
+-    ./fix-daemon.patch
+-  ];
+-
+-  cargoHash = "sha256-Y1pMmWxfXGcEFPj05/BpXQvd199O5l6hJmePNxMQc/Y=";
++  cargoHash = "sha256-N0/VtqulNRsuoiKcw1LMWTpYNLfX9IiU+hSDlm3ZP1Y=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
