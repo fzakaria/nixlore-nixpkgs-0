@@ -1,28 +1,31 @@
-From: "arikgrahl" <arikgrahl@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
-Date: Mon, 22 Dec 2025 08:51:34 +0000
-Message-ID: <471386.rc2639117580@nixpkgs.nixlore.dev>
-In-Reply-To: <471386.rc2624108236@nixpkgs.nixlore.dev>
-References: <471386@nixpkgs.nixlore.dev> <471386.rc2624108236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] collabora-online: 24.04.13-2 -> 25.04.8-1
+Date: Mon, 22 Dec 2025 08:53:18 +0000
+Message-ID: <471360.rc2639121714@nixpkgs.nixlore.dev>
+In-Reply-To: <471360.patch.e7bef76bc374@nixpkgs.nixlore.dev>
+References: <471360@nixpkgs.nixlore.dev> <471360.patch.e7bef76bc374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386#discussion_r2639117580
-X-GitHub-Login: arikgrahl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471360#discussion_r2639121714
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkdns/package.nix b/pkgs/by-name/pk/pkdns/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/co/collabora-online/package.nix b/pkgs/by-name/co/collabora-online/package.nix
+> @@ -96,13 +85,14 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-2bLOl4xDSoNwmGzaaGVmjlzifJjftRID5iSof4D/SfU=";
-> +  };
-> +
-> +  cargoHash = "sha256-sbJb+rdrabmbHsv9ijc/APvTtRrZHSrgAlSPzYrgLTc=";
-> +
-> +  doCheck = false;
-> +
+> +    hash = "sha256-bA7oPDF5UUZSj4kG+HKvuzow4GS0oSoyUdPmz7yh2UI=";
+>    };
+>  
+>    npmRoot = "browser";
+>  
+>    passthru = {
+>      libreoffice = libreoffice-collabora; # Used by NixOS module.
+> +    updateScript = "./update.sh";
 
-Thank you for the explanation.
-I have added such a version check.
+```suggestion
+    updateScript = ./update.sh;
+```
+
+Quotes must not be used here as we want to refer to the path.
