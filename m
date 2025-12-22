@@ -1,36 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.lancedb: skip flaky test on darwin
-Date: Mon, 22 Dec 2025 13:52:24 +0000
-Message-ID: <473294.patch.f94abb3afd30@nixpkgs.nixlore.dev>
-In-Reply-To: <473294@nixpkgs.nixlore.dev>
-References: <473294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Mon, 22 Dec 2025 13:53:21 +0000
+Message-ID: <473267.rc2639950877@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2639900130@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2639900130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473294/commits/f94abb3afd3041f959562e56dae986fd8da1f676
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2639950877
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lancedb/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -139,17 +143,53 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  platformPath =
+> +    {
+> +      "i686-linux" = "i686";
+> +      "x86_64-linux" = "x86_64";
+> +      "aarch64-linux" = "aarch64";
+> +    }
+> +    ."${stdenv.hostPlatform.system}";
 
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index cc87ea7c4a5c..b459987f25c1 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -105,6 +105,13 @@ buildPythonPackage rec {
- 
-   disabledTestMarks = [ "slow" ];
- 
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Flaky (even when the sandbox is disabled):
-+    # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
-+    # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
-+    "test_create_index_from_table"
-+  ];
-+
-   disabledTestPaths = [
-     # touch the network
-     "test_namespace_integration.py"
+technically speaking, you could do a string split on `-` and take index 0 BUT that isn't always true for every platform based on that link and https://github.com/NixOS/nixpkgs/pull/473274#discussion_r2639874552
