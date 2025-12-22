@@ -1,15 +1,41 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linphonePackages: revert to cached version
-Date: Mon, 22 Dec 2025 12:31:09 +0000
-Message-ID: <473255.merged.1766406669@nixpkgs.nixlore.dev>
-In-Reply-To: <473255@nixpkgs.nixlore.dev>
-References: <473255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-search: 0.7.4 -> 0.7.5
+Date: Mon, 22 Dec 2025 12:31:54 +0000
+Message-ID: <473221.c3681919611@nixpkgs.nixlore.dev>
+In-Reply-To: <473221@nixpkgs.nixlore.dev>
+References: <473221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473255
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473221#issuecomment-3681919611
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 5a78c56b88d3683e8e5d6f8f0423d4059c70ba5b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473221`
+Commit: `038b5c37cb20a74e143764bca480c77b7d1d3bd1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- s-search
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- s-search
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- s-search
