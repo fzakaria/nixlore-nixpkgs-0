@@ -1,13 +1,13 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 1.1.11 -> 1.1.13
-Date: Mon, 22 Dec 2025 06:51:45 +0000
-Message-ID: <473190.c3680704924@nixpkgs.nixlore.dev>
-In-Reply-To: <473190@nixpkgs.nixlore.dev>
-References: <473190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vicinae: minor fixes
+Date: Mon, 22 Dec 2025 06:54:39 +0000
+Message-ID: <473189.c3680710531@nixpkgs.nixlore.dev>
+In-Reply-To: <473189@nixpkgs.nixlore.dev>
+References: <473189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473190#issuecomment-3680704924
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473189#issuecomment-3680710531
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 473190`
-Commit: `95c404410f42ab88260247e4c77a0459bc01c8eb`
+Command: `nixpkgs-review pr 473189`
+Commit: `656ae068f23a53a00598685af35bca3eae1168a3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- fheroes2
-- nixpkgs-manual
+- vicinae
