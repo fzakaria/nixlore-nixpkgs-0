@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] extra-container: 0.13 -> 0.14
-Date: Mon, 22 Dec 2025 20:07:07 +0000
-Message-ID: <473264.c3683984614@nixpkgs.nixlore.dev>
-In-Reply-To: <473264@nixpkgs.nixlore.dev>
-References: <473264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unzip: fix patches urls
+Date: Mon, 22 Dec 2025 20:07:55 +0000
+Message-ID: <473324.rc2641105884@nixpkgs.nixlore.dev>
+In-Reply-To: <473324.rc2641074088@nixpkgs.nixlore.dev>
+References: <473324@nixpkgs.nixlore.dev> <473324.rc2641074088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473264#issuecomment-3683984614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473324#discussion_r2641105884
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erikarvstedt wants to merge this PR.
+> diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: erikarvstedt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: erikarvstedt is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+I got back a patch file and it built just fine for me.
