@@ -1,124 +1,68 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.graphemeu: init at 0.10.0
-Date: Mon, 22 Dec 2025 21:13:54 +0000
-Message-ID: <473415.patch.785872b38ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.grapheme: remove
+Date: Mon, 22 Dec 2025 21:13:55 +0000
+Message-ID: <473415.patch.dc9694db3e60@nixpkgs.nixlore.dev>
 In-Reply-To: <473415@nixpkgs.nixlore.dev>
 References: <473415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473415/commits/785872b38ebd5b45056d9d9a6995d2c798a84ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473415/commits/dc9694db3e607828dbd0fe8e2d99eef3101e7fba
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/timendum/grapheme
+Replaced by `python3Packages.graphemeu` as grapheme is unmaintained upstream.
 ---
- .../python-modules/alive-progress/default.nix |  4 +-
- .../python-modules/graphemeu/default.nix      | 38 +++++++++++++++++++
- .../python-modules/mastodon-py/default.nix    |  4 +-
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 43 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/python-modules/graphemeu/default.nix
+ .../python-modules/grapheme/default.nix       | 29 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 29 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/grapheme/default.nix
 
-diff --git a/pkgs/development/python-modules/alive-progress/default.nix b/pkgs/development/python-modules/alive-progress/default.nix
-index be8637bdd46d..4455ad39e5f5 100644
---- a/pkgs/development/python-modules/alive-progress/default.nix
-+++ b/pkgs/development/python-modules/alive-progress/default.nix
-@@ -4,7 +4,7 @@
-   buildPythonPackage,
-   click,
-   fetchFromGitHub,
--  grapheme,
-+  graphemeu,
-   pytestCheckHook,
-   python,
-   setuptools,
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     about-time
--    grapheme
-+    graphemeu
-   ];
- 
-   pythonRelaxDeps = [ "about_time" ];
-diff --git a/pkgs/development/python-modules/graphemeu/default.nix b/pkgs/development/python-modules/graphemeu/default.nix
-new file mode 100644
-index 000000000000..060aae37b12e
---- /dev/null
-+++ b/pkgs/development/python-modules/graphemeu/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "graphemeu";
-+  version = "0.10.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "timendum";
-+    repo = "grapheme";
-+    tag = "v${version}";
-+    hash = "sha256-qDspbeOmlfQ4VLPdKEuxNPYilKjwUcAJiEOMfx9fFlI=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "grapheme" ];
-+
-+  meta = {
-+    description = "Python package for grapheme aware string handling";
-+    homepage = "https://github.com/timendum/grapheme";
-+    changelog = "https://github.com/timendum/grapheme/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ anthonyroussel ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/mastodon-py/default.nix b/pkgs/development/python-modules/mastodon-py/default.nix
-index fa7c29b4452c..6444f9e521f3 100644
---- a/pkgs/development/python-modules/mastodon-py/default.nix
-+++ b/pkgs/development/python-modules/mastodon-py/default.nix
-@@ -5,7 +5,7 @@
-   blurhash,
-   cryptography,
-   decorator,
--  grapheme,
-+  graphemeu,
-   http-ece,
-   python-dateutil,
-   python-magic,
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
- 
-   optional-dependencies = {
-     blurhash = [ blurhash ];
--    grapheme = [ grapheme ];
-+    grapheme = [ graphemeu ];
-     webpush = [
-       http-ece
-       cryptography
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad438a98e6fc..0959537c9935 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6550,7 +6550,7 @@ self: super: with self; {
- 
-   graph-tool = callPackage ../development/python-modules/graph-tool { inherit (pkgs) cgal graphviz; };
- 
--  grapheme = callPackage ../development/python-modules/grapheme { };
-+  graphemeu = callPackage ../development/python-modules/graphemeu { };
- 
-   graphene = callPackage ../development/python-modules/graphene { };
- 
+diff --git a/pkgs/development/python-modules/grapheme/default.nix b/pkgs/development/python-modules/grapheme/default.nix
+deleted file mode 100644
+index db031939ce2e..000000000000
+--- a/pkgs/development/python-modules/grapheme/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "grapheme";
+-  version = "0.6.0";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1jiwc3w05c8kh22s3zk7a8km8na3plqc5zimb2qcyxxy3grbkhj4";
+-  };
+-
+-  # Tests are no available on PyPI
+-  # https://github.com/alvinlindstam/grapheme/issues/18
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "grapheme" ];
+-
+-  meta = {
+-    description = "Python package for grapheme aware string handling";
+-    homepage = "https://github.com/alvinlindstam/grapheme";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ creator54 ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ce29d1a49961..75982d6ec036 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -203,6 +203,7 @@ mapAliases {
+   gplaycli = throw "'gplaycli' has been removed as it was broken and lacked maintenance"; # Added 2025-11-09
+   gpy = throw "'gpy' has been removed as it is based on 'paramz', which was removed"; # added 2025-11-10
+   gradient_statsd = throw "'gradient_statsd' has been renamed to/replaced by 'gradient-statsd'"; # Converted to throw 2025-10-29
++  grapheme = throw "'grapheme' has been removed as it is unmaintained upstream. Consider using 'graphemeu' instead."; # Converted to throw 2025-12-22
+   grappelli_safe = throw "'grappelli_safe' has been renamed to/replaced by 'grappelli-safe'"; # Converted to throw 2025-10-29
+   groestlcoin_hash = throw "'groestlcoin_hash' has been renamed to/replaced by 'groestlcoin-hash'"; # Converted to throw 2025-10-29
+   grpc_google_iam_v1 = throw "'grpc_google_iam_v1' has been renamed to/replaced by 'grpc-google-iam-v1'"; # Converted to throw 2025-10-29
