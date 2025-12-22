@@ -1,36 +1,55 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] monadoLibs: init
-Date: Mon, 22 Dec 2025 12:06:47 +0000
-Message-ID: <473267.patch.69deb5f7c131@nixpkgs.nixlore.dev>
-In-Reply-To: <473267@nixpkgs.nixlore.dev>
-References: <473267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termscp: 0.19.0 -> 0.19.1
+Date: Mon, 22 Dec 2025 12:07:11 +0000
+Message-ID: <473268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267/commits/69deb5f7c13198cade4214353175503326b4744a
-X-GitHub-Login: Red-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473268
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be useful to avoid having to create many overrides.
+Release: https://github.com/veeso/termscp/releases/tag/v0.19.1
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/mo/monadoLibs/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
- create mode 100644 pkgs/by-name/mo/monadoLibs/package.nix
 
-diff --git a/pkgs/by-name/mo/monadoLibs/package.nix b/pkgs/by-name/mo/monadoLibs/package.nix
-new file mode 100644
-index 000000000000..a3f21314fa66
---- /dev/null
-+++ b/pkgs/by-name/mo/monadoLibs/package.nix
-@@ -0,0 +1,8 @@
-+{
-+  monado,
-+  ...
-+}@args:
-+monado.override {
-+  clientLibOnly = true;
-+}
-+// removeAttrs args [ "monado" ]
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473268
+base-commit: 0900e9288c666c394341a70e090e1c36ee1dae37
