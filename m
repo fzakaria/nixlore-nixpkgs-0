@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sequoia-chameleon-gnupg`: missing dependencies for `gpg-sq`
-Date: Mon, 22 Dec 2025 19:07:19 +0000
-Message-ID: <473387.c3683743480@nixpkgs.nixlore.dev>
-In-Reply-To: <473387@nixpkgs.nixlore.dev>
-References: <473387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pendulum: fix build for structuredAttrs
+Date: Mon, 22 Dec 2025 19:09:34 +0000
+Message-ID: <473380.merged.1766430574@nixpkgs.nixlore.dev>
+In-Reply-To: <473380@nixpkgs.nixlore.dev>
+References: <473380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473387#issuecomment-3683743480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473380
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/sequoia-pgp-on-home-manager/72938/9
+Merged into master as bd3f0ba1c19a50cf5e87b65caf15131da33f8d2b.
