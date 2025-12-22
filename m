@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
-Date: Mon, 22 Dec 2025 12:45:24 +0000
-Message-ID: <473262.r3603951301@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 12:49:47 +0000
+Message-ID: <473262.c3681977238@nixpkgs.nixlore.dev>
 In-Reply-To: <473262@nixpkgs.nixlore.dev>
 References: <473262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#pullrequestreview-3603951301
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#issuecomment-3681977238
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Rejecting this as I might see this as a potential legal issue with the foundation also I am not sure if they do have a licence that you can specify. CC @emilazy for clarification.
+nixpkgs have a lot of unfree software, only provide nix files, so there shouldn't be any legal issues.
