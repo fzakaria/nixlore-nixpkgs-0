@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.llvm-vs-code-extensions.lldb-dap: 0.2.18 -> 0.4.1
-Date: Mon, 22 Dec 2025 21:59:09 +0000
-Message-ID: <472354.r3605882621@nixpkgs.nixlore.dev>
-In-Reply-To: <472354@nixpkgs.nixlore.dev>
-References: <472354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-nickel: 0.3.0 -> 0.5.0
+Date: Mon, 22 Dec 2025 21:59:54 +0000
+Message-ID: <472074.merged.1766440794@nixpkgs.nixlore.dev>
+In-Reply-To: <472074@nixpkgs.nixlore.dev>
+References: <472074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472354#pullrequestreview-3605882621
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472074
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as aa8ce9abd93ee57f41886d2995dc97e727c08a6f.
