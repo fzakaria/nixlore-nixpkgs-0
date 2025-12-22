@@ -1,86 +1,95 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.fasttransform: init at 0.0.2
-Date: Mon, 22 Dec 2025 08:11:50 +0000
-Message-ID: <473213.patch.b2144b855132@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.fastai: modernize
+Date: Mon, 22 Dec 2025 08:11:51 +0000
+Message-ID: <473213.patch.9b55f932fd39@nixpkgs.nixlore.dev>
 In-Reply-To: <473213@nixpkgs.nixlore.dev>
 References: <473213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473213/commits/b2144b8551328d129cb011403dd99e6b220e23ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473213/commits/9b55f932fd3968fe5d5167eff11017634815a335
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fasttransform/default.nix  | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/fasttransform/default.nix
+ .../python-modules/fastai/default.nix         | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fasttransform/default.nix b/pkgs/development/python-modules/fasttransform/default.nix
-new file mode 100644
-index 000000000000..ff8408f79d5f
---- /dev/null
-+++ b/pkgs/development/python-modules/fasttransform/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  fastcore,
-+  numpy,
+diff --git a/pkgs/development/python-modules/fastai/default.nix b/pkgs/development/python-modules/fastai/default.nix
+index 95098b61e44f..354dcae41036 100644
+--- a/pkgs/development/python-modules/fastai/default.nix
++++ b/pkgs/development/python-modules/fastai/default.nix
+@@ -1,34 +1,44 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  fastprogress,
++  cloudpickle,
+   fastcore,
+   fastdownload,
+-  torchvision,
++  fastprogress,
++  fasttransform,
++  fetchPypi,
+   matplotlib,
++  pandas,
+   pillow,
 +  plum-dispatch,
-+}:
-+
++  requests,
+   scikit-learn,
+   scipy,
++  setuptools,
+   spacy,
+-  pandas,
+-  requests,
++  torchvision,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "fasttransform";
-+  version = "0.0.2";
+   pname = "fastai";
+   version = "2.8.6";
+-  format = "setuptools";
 +  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-eZW96Upogr6qws6lD8eX2kywuBmTXsbG7vaQKLwx9y8=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-+  src = fetchFromGitHub {
-+    owner = "AnswerDotAI";
-+    repo = "fasttransform";
-+    tag = finalAttrs.version;
-+    hash = "sha256-d41645xOXkFv4rjFBfOXepYHGbYiCbHN2O30aePVVxM=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
++  pythonRemoveDeps = [ "pip" ];
 +
 +  dependencies = [
-+    fastcore
-+    numpy
++    cloudpickle
+     fastprogress
+     fastcore
+     fastdownload
++    fasttransform
+     torchvision
+     matplotlib
+     pillow
+@@ -36,6 +46,7 @@ buildPythonPackage rec {
+     scipy
+     spacy
+     pandas
 +    plum-dispatch
-+  ];
-+
-+  pythonImportsCheck = [
-+    "fasttransform"
-+  ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Transform is the main building block of data pipelines in fastai. And elsewhere if you want";
-+    homepage = "https://github.com/AnswerDotAI/fasttransform";
-+    changelog = "https://github.com/AnswerDotAI/fasttransform/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = [ ];
-+  };
+     requests
+   ];
+ 
+@@ -46,8 +57,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/fastai/fastai";
+     description = "Fastai deep learning library";
+     mainProgram = "configure_accelerate";
+-    changelog = "https://github.com/fastai/fastai/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/fastai/fastai/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ rxiao ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b1716e23ccb..38e071a4ebbc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5327,6 +5327,8 @@ self: super: with self; {
- 
-   fasttext-predict = callPackage ../development/python-modules/fasttext-predict { };
- 
-+  fasttransform = callPackage ../development/python-modules/fasttransform { };
-+
-   fastuuid = callPackage ../development/python-modules/fastuuid { };
- 
-   fatrop = toPythonModule (
