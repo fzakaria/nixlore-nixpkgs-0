@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg-semver: 0.40.0 -> 0.41.0
-Date: Mon, 22 Dec 2025 14:56:42 +0000
-Message-ID: <473310.patch.942bd028b024@nixpkgs.nixlore.dev>
-In-Reply-To: <473310@nixpkgs.nixlore.dev>
-References: <473310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rcu: 4.0.30 -> 4.0.31
+Date: Mon, 22 Dec 2025 14:58:12 +0000
+Message-ID: <473307.r3604394510@nixpkgs.nixlore.dev>
+In-Reply-To: <473307@nixpkgs.nixlore.dev>
+References: <473307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473310/commits/942bd028b024c5cc0b69e9cfbf9f9935577c7b88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473307#pullrequestreview-3604394510
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg-semver.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-index 896f293ee830..1f598447f027 100644
---- a/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg-semver";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "theory";
-     repo = "pg-semver";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9f+QuGupjTUK3cQk7DFDrL7MOIwDE9SAUyVZ9RfrdDM=";
-+    hash = "sha256-b/fXPOPjjwSAy4GlyHjZsPVFEvdYYO4qkwFAfrmY+OE=";
-   };
- 
-   passthru.tests = {
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473307`
+Commit: `6e6d21799af06b757474ec5619b0095a35adb9b8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- rcu
+
+---
+
+https://github.com/user-attachments/assets/d6baeb4b-da30-4456-a9de-7d80c621d1f1
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
