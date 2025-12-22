@@ -1,61 +1,76 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blender: 5.0.0 -> 5.0.1
-Date: Mon, 22 Dec 2025 03:43:12 +0000
-Message-ID: <473159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blender: 5.0.0 -> 5.0.1
+Date: Mon, 22 Dec 2025 03:43:13 +0000
+Message-ID: <473159.patch.8d108db955c2@nixpkgs.nixlore.dev>
+In-Reply-To: <473159@nixpkgs.nixlore.dev>
+References: <473159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473159/commits/8d108db955c24525749b7c895da7a31212501ced
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-r-ryantm bot isn't updating the package because [Fix: Incorrect HIP library load path on Linux · afa1313d00 - blender - Blender Projects](https://projects.blender.org/blender/blender/commit/afa1313d00) has been merged upstream, so the bot fails to apply the patch.
-
-Release note: https://developer.blender.org/docs/release_notes/5.0/corrective_releases/#blender-501
-
-Built and tested basic functionality
-
-cc maintainers @amarshall @veprbl 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bl/blender/fix-hip-path.patch | 25 ----------------------
+ pkgs/by-name/bl/blender/package.nix        |  8 ++-----
+ 2 files changed, 2 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/bl/blender/fix-hip-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473159
-base-commit: f4556d52b80b425717d8f1fc275d08952bddcbc9
+diff --git a/pkgs/by-name/bl/blender/fix-hip-path.patch b/pkgs/by-name/bl/blender/fix-hip-path.patch
+deleted file mode 100644
+index 8d28dc3441fa..000000000000
+--- a/pkgs/by-name/bl/blender/fix-hip-path.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-commit 0c7159ed66e28b4da4275cd79e01b2d0669808a3 (HEAD -> fix-hip-path-syntax-error, amarshall/fix-hip-path-syntax-error)
+-Author: Andrew Marshall <andrew@johnandrewmarshall.com>
+-Date:   Thu Nov 20 20:24:20 2025 -0500
+-
+-    Fix: Incorrect HIP load path on Linux
+-    
+-    Missing comma meant the following line was concatenated with this one,
+-    causing the path to be
+-    "/opt/rocm/hip/lib/libamdhip64.so.6libamdhip64.so.7".
+-    
+-    Broken in 14bd7a531feddb81a0e522b7db76288639f1ad05.
+-
+-diff --git a/extern/hipew/src/hipew.c b/extern/hipew/src/hipew.c
+-index 3ce13ef7c32..e72ccde69ef 100644
+---- a/extern/hipew/src/hipew.c
+-+++ b/extern/hipew/src/hipew.c
+-@@ -244,7 +244,7 @@ static int hipewHipInit(void) {
+-   const char* hip_paths[] = { "libamdhip64.so",
+-                             "libamdhip64.so.6",
+-                             "/opt/rocm/lib/libamdhip64.so.6",
+--                            "/opt/rocm/hip/lib/libamdhip64.so.6"
+-+                            "/opt/rocm/hip/lib/libamdhip64.so.6",
+-                             "libamdhip64.so.7",
+-                             "/opt/rocm/lib/libamdhip64.so.7",
+-                             "/opt/rocm/hip/lib/libamdhip64.so.7",
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index f9453a6d40e2..c27f27613067 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -117,18 +117,14 @@ in
+ 
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "blender";
+-  version = "5.0.0";
++  version = "5.0.1";
+ 
+   src = fetchzip {
+     name = "source";
+     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UUHsylDmMWRcr1gGiXuYnno7D6uMjLqTYd9ak4FnZis=";
++    hash = "sha256-fNnQRfGfNc7rbk8npkcYtoAqRjJc6MaV4mqtSJxd0EM=";
+   };
+ 
+-  patches = [
+-    ./fix-hip-path.patch # https://projects.blender.org/blender/blender/pulls/150321
+-  ];
+-
+   postPatch =
+     (lib.optionalString stdenv.hostPlatform.isDarwin ''
+       : > build_files/cmake/platform/platform_apple_xcode.cmake
