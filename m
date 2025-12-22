@@ -1,19 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayback-x11: 0.2 -> 0.3
-Date: Mon, 22 Dec 2025 09:14:48 +0000
-Message-ID: <471848.r3603261601@nixpkgs.nixlore.dev>
-In-Reply-To: <471848@nixpkgs.nixlore.dev>
-References: <471848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.6 -> 3.0.0-beta.7
+Date: Mon, 22 Dec 2025 09:16:47 +0000
+Message-ID: <471634.c3681158831@nixpkgs.nixlore.dev>
+In-Reply-To: <471634@nixpkgs.nixlore.dev>
+References: <471634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471848#pullrequestreview-3603261601
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471634#issuecomment-3681158831
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested on aarch64-linux with i3
-
-Reviewed-by: dramforever <dramforever@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2705
