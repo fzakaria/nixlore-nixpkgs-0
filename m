@@ -1,17 +1,19 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] virtualbox: patch high cpu usage with NAT networking
-Date: Mon, 22 Dec 2025 18:27:37 +0000
-Message-ID: <473146.r3605241585@nixpkgs.nixlore.dev>
-In-Reply-To: <473146@nixpkgs.nixlore.dev>
-References: <473146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix broken-string-escape
+Date: Mon, 22 Dec 2025 18:27:45 +0000
+Message-ID: <473065.r3605241957@nixpkgs.nixlore.dev>
+In-Reply-To: <473065@nixpkgs.nixlore.dev>
+References: <473065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473146#pullrequestreview-3605241585
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473065#pullrequestreview-3605241957
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-In my opinion, this PR should not be merged. Instead, we should wait for an official release from VirtualBox.
+lmath derivation is good 👍
+
+Reviewed-by: langsjo <langsjo@users.noreply.github.com>
