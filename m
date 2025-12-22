@@ -1,61 +1,25 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/sandhole: init module
-Date: Mon, 22 Dec 2025 22:36:31 +0000
-Message-ID: <472775.c3684427314@nixpkgs.nixlore.dev>
-In-Reply-To: <472775@nixpkgs.nixlore.dev>
-References: <472775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwm: drop
+Date: Mon, 22 Dec 2025 22:51:18 +0000
+Message-ID: <473014.r3606013945@nixpkgs.nixlore.dev>
+In-Reply-To: <473014@nixpkgs.nixlore.dev>
+References: <473014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472775#issuecomment-3684427314
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473014#pullrequestreview-3606013945
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+👍 
 
-Command: `nixpkgs-review pr 472775`
-Commit: [`e204c6cfa0f58c673008bf6dea068b3f79e5d0e1`](https://github.com/NixOS/nixpkgs/commit/e204c6cfa0f58c673008bf6dea068b3f79e5d0e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e204c6cfa0f58c673008bf6dea068b3f79e5d0e1..pull/472775/head))
-Merge: [`11354d0c16b5da45b6da53f1fa7e54636e59ccaf`](https://github.com/NixOS/nixpkgs/commit/11354d0c16b5da45b6da53f1fa7e54636e59ccaf)
+I think it is a good idea to remove this package from nixpkgs:
 
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/20444698374
+* Upstream repository has been removed
+* Main development shifted to a new window manager in early 2017 (chunkwm, also unmaintained/removed now)
+* The last release (v4.0.5) dates back to 2017 according to the [bobbyzhu/kwm](https://github.com/bobbyzhu/kwm) repository which is the last known good state before upstream removed it.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- sandhole
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- sandhole
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sandhole
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sandhole
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
