@@ -1,19 +1,17 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lavalink: 4.1.1 -> 4.1.2
-Date: Mon, 22 Dec 2025 16:25:23 +0000
-Message-ID: <473096.r3604749426@nixpkgs.nixlore.dev>
-In-Reply-To: <473096@nixpkgs.nixlore.dev>
-References: <473096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.11.2.24-stable -> 25.12.1.649-stable
+Date: Mon, 22 Dec 2025 16:29:01 +0000
+Message-ID: <473099.r3604760707@nixpkgs.nixlore.dev>
+In-Reply-To: <473099@nixpkgs.nixlore.dev>
+References: <473099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473096#pullrequestreview-3604749426
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473099#pullrequestreview-3604760707
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: nanoyaki <nanoyaki@users.noreply.github.com>
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
