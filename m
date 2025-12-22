@@ -1,15 +1,17 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 0.22.1 -> 0.22.4
-Date: Mon, 22 Dec 2025 21:06:22 +0000
-Message-ID: <471543.c3684160510@nixpkgs.nixlore.dev>
-In-Reply-To: <471543@nixpkgs.nixlore.dev>
-References: <471543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyscraper: 3.17.5 -> 3.18.0
+Date: Mon, 22 Dec 2025 22:20:09 +0000
+Message-ID: <471168.c3684384271@nixpkgs.nixlore.dev>
+In-Reply-To: <471168@nixpkgs.nixlore.dev>
+References: <471168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471543#issuecomment-3684160510
-X-GitHub-Login: waltmck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471168#issuecomment-3684384271
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zerofs 0.22.4 now fails to build with a hash mismatch, presumably because the release tag was moved. If this is upstream's general practice/policy, it might be prudent in the future to pin to a specific rev rather than to a tag that is subject to change.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6195
