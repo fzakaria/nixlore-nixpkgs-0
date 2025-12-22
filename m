@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.6.41 -> 0.6.42
-Date: Mon, 22 Dec 2025 05:42:09 +0000
-Message-ID: <473169.merged.1766382129@nixpkgs.nixlore.dev>
-In-Reply-To: <473169@nixpkgs.nixlore.dev>
-References: <473169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vscode-extensions.nonylene.dark-molokai-theme: 1.0.8 -> 1.0.10
+Date: Mon, 22 Dec 2025 05:43:25 +0000
+Message-ID: <473179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473169
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 475e4d81a87023960cb5306999c0b29662767cc0.
+Bot-based backport to `release-25.11`, triggered by a label in #472832.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473179
+base-commit: 644221fcf7fe563772ba707291839152127599e5
