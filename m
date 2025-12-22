@@ -1,66 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] python313Packages.pysigma-backend-elasticsearch: 1.1.6 -> 2.0.0
-Date: Mon, 22 Dec 2025 19:31:23 +0000
-Message-ID: <473396.patch.d6243c0b9e13@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] python313Packages.pysigma-backend-opensearch: 1.0.4 -> 2.0.0
+Date: Mon, 22 Dec 2025 19:31:24 +0000
+Message-ID: <473396.patch.801840deed09@nixpkgs.nixlore.dev>
 In-Reply-To: <473396@nixpkgs.nixlore.dev>
 References: <473396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473396/commits/d6243c0b9e1368c0639d7cba45184f7d36336a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473396/commits/801840deed090b745dc040823ab616977beaf706
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SigmaHQ/pySigma-backend-elasticsearch/releases/tag/v2.0.0
+Changelog: https://github.com/SigmaHQ/pySigma-backend-opensearch/releases/tag/v2.0.0
 ---
- .../pysigma-backend-elasticsearch/default.nix    | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../pysigma-backend-opensearch/default.nix    | 21 +++++--------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-index 84b3bd04a9fb..e3035c067b84 100644
---- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-@@ -7,18 +7,19 @@
-   pytest-cov-stub,
-   pytestCheckHook,
-   requests,
-+  writableTmpDirAsHomeHook,
+diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+index 8c3d14bfb3ed..c84fd76e9847 100644
+--- a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+@@ -5,21 +5,18 @@
+   poetry-core,
+   pysigma,
+   pysigma-backend-elasticsearch,
+-  pytest-cov-stub,
+-  pytestCheckHook,
+-  requests,
  }:
  
  buildPythonPackage rec {
-   pname = "pysigma-backend-elasticsearch";
--  version = "1.1.6";
+   pname = "pysigma-backend-opensearch";
+-  version = "1.0.4";
 +  version = "2.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "SigmaHQ";
-     repo = "pySigma-backend-elasticsearch";
+     repo = "pySigma-backend-opensearch";
      tag = "v${version}";
--    hash = "sha256-v+OTMcSvFXfjm4R3wCgLRCG0yKNqvY1mgRcmq2Jws0s=";
-+    hash = "sha256-2gWYGu+Xr4R7QKEBiL5rXd/2HNinazyrF1OKzte0B3g=";
+-    hash = "sha256-VKDyXTvh0T/MKqsZo9lAlHyfhtiXzP5P+d0DSiLqS1o=";
++    hash = "sha256-N1Gs/L2kCcKkhHYXCyfmentvl1RORUrWIEyxTEsvNKg=";
    };
  
-   build-system = [ poetry-core ];
-@@ -29,16 +30,13 @@ buildPythonPackage rec {
-     pytest-cov-stub
-     pytestCheckHook
-     requests
-+    writableTmpDirAsHomeHook
+   pythonRelaxDeps = [ "pysigma" ];
+@@ -31,18 +28,10 @@ buildPythonPackage rec {
+     pysigma-backend-elasticsearch
    ];
  
--  pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
+-  nativeCheckInputs = [
+-    pytest-cov-stub
+-    pytestCheckHook
+-    requests
+-  ];
+-
+-  pythonImportsCheck = [ "sigma.backends.opensearch" ];
 +  # Starting with 2.0.0 all tests require network access
 +  doCheck = false;
  
 -  disabledTests = [
 -    # Tests requires network access
 -    "test_connect_lucene"
--    # AssertionError
--    "correlation_rule_stats"
 -  ];
-+  #pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
++  #pythonImportsCheck = [ "sigma.backends.opensearch" ];
  
    meta = {
-     description = "Library to support Elasticsearch for pySigma";
+     description = "Library to support OpenSearch for pySigma";
