@@ -1,43 +1,61 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/40] mate.atril: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:02 +0000
-Message-ID: <473445.patch.cb7469eacb72@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/40] mate.caja-dropbox: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:03 +0000
+Message-ID: <473445.patch.ea465d88762f@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/cb7469eacb72d2385138afa6825f6e7f7dde0d16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/ea465d88762ffa490ea44bb1ca49a2f6ca1d5488
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/atril/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/mate/caja-dropbox/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
-index cd14d171eb7b..408eafaa96e1 100644
---- a/pkgs/desktops/mate/atril/default.nix
-+++ b/pkgs/desktops/mate/atril/default.nix
-@@ -31,14 +31,14 @@
-   gitUpdater,
+diff --git a/pkgs/desktops/mate/caja-dropbox/default.nix b/pkgs/desktops/mate/caja-dropbox/default.nix
+index ea974ff28437..e6e999fad8ff 100644
+--- a/pkgs/desktops/mate/caja-dropbox/default.nix
++++ b/pkgs/desktops/mate/caja-dropbox/default.nix
+@@ -10,18 +10,18 @@
+   gtk3,
+   python3,
+   dropbox,
+-  mateUpdateScript,
++  gitUpdater,
  }:
  
+ let
+   dropboxd = "${dropbox}/bin/dropbox";
+ in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "atril";
-   version = "1.28.2";
+   pname = "caja-dropbox";
+   version = "1.28.0";
  
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-     repo = "atril";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-NnWD3Gcxn8ZZKdHzg6iclLiSwj3sBvF+BwpNtcU+dSY=";
+   src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/caja-dropbox-${finalAttrs.version}.tar.xz";
+     sha256 = "t0w4qZQlS9PPfLxxK8LsdRagypQqpleFJs29aqYgGWM=";
    };
-@@ -96,4 +96,4 @@ stdenv.mkDerivation rec {
+ 
+@@ -57,7 +57,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  passthru.updateScript = mateUpdateScript { inherit pname; };
++  passthru.updateScript = gitUpdater {
++    url = "https://git.mate-desktop.org/caja-dropbox";
++    odd-unstable = true;
++    rev-prefix = "v";
++  };
+ 
+   meta = {
+     description = "Dropbox extension for Caja file manager";
+@@ -69,4 +73,4 @@ stdenv.mkDerivation rec {
      platforms = lib.platforms.unix;
      teams = [ lib.teams.mate ];
    };
