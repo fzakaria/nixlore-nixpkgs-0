@@ -1,59 +1,59 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/40] mate.mate-sensors-applet: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:29 +0000
-Message-ID: <473445.patch.8b7b623e10c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/40] mate.mate-session-manager: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:30 +0000
+Message-ID: <473445.patch.529f9b7ede70@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/8b7b623e10c2d65dff4d7342055ee3b59a8730c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/529f9b7ede706740214291cb0f58853106d6484f
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-sensors-applet/default.nix | 14 +++++++++-----
+ .../desktops/mate/mate-session-manager/default.nix | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-sensors-applet/default.nix b/pkgs/desktops/mate/mate-sensors-applet/default.nix
-index e78e3accbad0..536b3c3251fa 100644
---- a/pkgs/desktops/mate/mate-sensors-applet/default.nix
-+++ b/pkgs/desktops/mate/mate-sensors-applet/default.nix
-@@ -14,15 +14,15 @@
-   lm_sensors,
-   mate-panel,
-   hicolor-icon-theme,
+diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
+index 841f87bf2e9c..cba2e8c7d722 100644
+--- a/pkgs/desktops/mate/mate-session-manager/default.nix
++++ b/pkgs/desktops/mate/mate-session-manager/default.nix
+@@ -18,15 +18,15 @@
+   mate-screensaver,
+   wrapGAppsHook3,
+   fetchpatch,
 -  mateUpdateScript,
 +  gitUpdater,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-sensors-applet";
+   pname = "mate-session-manager";
    version = "1.28.0";
  
    src = fetchurl {
 -    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-sensors-applet-${finalAttrs.version}.tar.xz";
-     sha256 = "1GU2ZoKvj+uGGCg8l4notw22/RfKj6lQrG9xAQIxWoE=";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-session-manager-${finalAttrs.version}.tar.xz";
+     sha256 = "0yzkWVuh2mUpB3cgPyvIK9lzshSjoECAoe9caJkKLXs=";
    };
  
-@@ -56,7 +56,11 @@ stdenv.mkDerivation rec {
+@@ -69,7 +69,11 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+   passthru.providedSessions = [ "mate" ];
  
 -  passthru.updateScript = mateUpdateScript { inherit pname; };
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-sensors-applet";
++    url = "https://git.mate-desktop.org/mate-session-manager";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
  
    meta = {
-     homepage = "https://github.com/mate-desktop/mate-sensors-applet";
-@@ -65,4 +69,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux;
+     description = "MATE Desktop session manager";
+@@ -81,4 +85,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
      teams = [ lib.teams.mate ];
    };
 -}
