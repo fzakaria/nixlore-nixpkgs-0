@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] airgorah: fix typo `dessktopItems`
-Date: Mon, 22 Dec 2025 22:43:09 +0000
-Message-ID: <473432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] airgorah: fix typo `dessktopItems`
+Date: Mon, 22 Dec 2025 22:43:10 +0000
+Message-ID: <473432.patch.255d9f645ad1@nixpkgs.nixlore.dev>
+In-Reply-To: <473432@nixpkgs.nixlore.dev>
+References: <473432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473432/commits/255d9f645ad1f4fd7f41af1899b2aa4aee1937eb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #472167.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d1ed945f9de2eb5d6e1f24cf927aea1eec3a6902)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473432
-base-commit: 7b1c8a36e48efd62dcba17667ab01c05872af5c4
+ pkgs/by-name/ai/airgorah/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ai/airgorah/package.nix b/pkgs/by-name/ai/airgorah/package.nix
+index bbab7c978ff3..f9ff9b6966cc 100644
+--- a/pkgs/by-name/ai/airgorah/package.nix
++++ b/pkgs/by-name/ai/airgorah/package.nix
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
+     install -Dm644 icons/app_icon.png $out/share/icons/hicolor/1024x1024/apps/airgorah.png
+   '';
+ 
+-  dessktopItems = [
++  desktopItems = [
+     (makeDesktopItem {
+       name = "airgorah";
+       comment = "A WiFi auditing software that can perform deauth attacks and passwords cracking";
