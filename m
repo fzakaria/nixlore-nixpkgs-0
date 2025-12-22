@@ -1,55 +1,40 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyls-flake8: correct typo in src.version
-Date: Mon, 22 Dec 2025 15:56:22 +0000
-Message-ID: <473347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyls-flake8: correct typo in src.version
+Date: Mon, 22 Dec 2025 15:56:23 +0000
+Message-ID: <473347.patch.5ef24232b583@nixpkgs.nixlore.dev>
+In-Reply-To: <473347@nixpkgs.nixlore.dev>
+References: <473347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473347/commits/5ef24232b5837cb07a91df4492fb72044c7d475d
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Partially addresses https://github.com/NixOS/nixpkgs/issues/471115, split out from https://github.com/NixOS/nixpkgs/pull/471180
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pyls-flake8/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473347
-base-commit: 7f08d047278a91c242462bb2f2e3a42711979728
+diff --git a/pkgs/development/python-modules/pyls-flake8/default.nix b/pkgs/development/python-modules/pyls-flake8/default.nix
+index 02a8af9b187c..166d1513fa50 100644
+--- a/pkgs/development/python-modules/pyls-flake8/default.nix
++++ b/pkgs/development/python-modules/pyls-flake8/default.nix
+@@ -7,7 +7,7 @@
+   pythonOlder,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "pyls-flake8";
+   version = "0.4.0";
+   format = "setuptools";
+@@ -16,7 +16,7 @@ buildPythonPackage {
+   src = fetchFromGitHub {
+     owner = "emanspeaks";
+     repo = "pyls-flake8";
+-    rev = "v{version}";
++    rev = "v${version}";
+     sha256 = "14wkmwh8mqr826vdzxhvhdwrnx2akzmnbv3ar391qs4imwqfjx3l";
+   };
+ 
