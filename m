@@ -1,54 +1,43 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] flow-control: use new zig setup-hook
-Date: Mon, 22 Dec 2025 21:10:43 +0000
-Message-ID: <473413.patch.9e62b36a6673@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] roc: disable zig hook
+Date: Mon, 22 Dec 2025 21:10:44 +0000
+Message-ID: <473413.patch.483a241a7c33@nixpkgs.nixlore.dev>
 In-Reply-To: <473413@nixpkgs.nixlore.dev>
 References: <473413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473413/commits/9e62b36a66732880d10dbd055587976287c109af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473413/commits/483a241a7c3319148ff16cdc0a98eae581c616a8
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flow-control/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/ro/roc/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flow-control/package.nix b/pkgs/by-name/fl/flow-control/package.nix
-index 838dd3d62847..159ad3f3a4ca 100644
---- a/pkgs/by-name/fl/flow-control/package.nix
-+++ b/pkgs/by-name/fl/flow-control/package.nix
-@@ -6,11 +6,6 @@
-   callPackage,
- }:
+diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+index 0081612abc77..687a63744e9c 100755
+--- a/pkgs/by-name/ro/roc/package.nix
++++ b/pkgs/by-name/ro/roc/package.nix
+@@ -31,6 +31,10 @@ rustPlatform.buildRustPackage {
+     hash = "sha256-pPnOM4hpbAkGCV47aw5eHbpOujjFtJa3v/3/D8gybO8=";
+   };
  
--let
--  zig_hook = zig_0_15.hook.overrideAttrs {
--    zig_default_flags = "-Dcpu=baseline -Doptimize=ReleaseSafe --color off";
--  };
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flow-control";
-   version = "0.6.0";
-@@ -29,12 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
-     } $ZIG_GLOBAL_CACHE_DIR/p
-   '';
- 
--  nativeBuildInputs = [
--    zig_hook
--  ];
-+  nativeBuildInputs = [ zig_0_15 ];
- 
-   passthru.updateScript = ./update.sh;
- 
-+  dontSetZigDefaultFlags = true;
-+  zigBuildFlags = [
-+    "-Dcpu=baseline"
-+    "-Doptimize=ReleaseSafe"
-+  ];
++  dontUseZigBuild = true;
++  dontUseZigCheck = true;
++  dontUseZigInstall = true;
 +
-   env.VERSION = finalAttrs.version;
+   nativeBuildInputs = [
+     cmake
+     zig_0_13
+@@ -53,9 +57,6 @@ rustPlatform.buildRustPackage {
  
-   meta = {
+   cargoHash = "sha256-wJViSHcezoIchWe4Py9j+9U+YJUA5ja/x94UipuWO2g=";
+ 
+-  # prevents zig AccessDenied error github.com/ziglang/zig/issues/6810
+-  XDG_CACHE_HOME = "xdg_cache";
+-
+   preBuild =
+     let
+       llvmVersion = builtins.splitVersion llvmPackages.release_version;
