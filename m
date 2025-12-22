@@ -1,20 +1,22 @@
-From: "ethernet8023" <ethernet8023@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: add missing nvrtc runtime dependency
-Date: Mon, 22 Dec 2025 18:20:05 +0000
-Message-ID: <471394.c3683367541@nixpkgs.nixlore.dev>
-In-Reply-To: <471394@nixpkgs.nixlore.dev>
-References: <471394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: warn when command exits but stdout stays open
+Date: Mon, 22 Dec 2025 19:18:30 +0000
+Message-ID: <471141.c3683799985@nixpkgs.nixlore.dev>
+In-Reply-To: <471141@nixpkgs.nixlore.dev>
+References: <471141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471394#issuecomment-3683367541
-X-GitHub-Login: ethernet8023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471141#issuecomment-3683799985
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge 
-> Cool... could you gist the fixed version's LD_DEBUG=libs log too?
+> there's a direct contradiction
 
-https://gist.github.com/arilotter/7e7574a8af8da4d6b76bf293239ef83f
+True, but that's not apparent from, for instance, just the name of the method. `succeed` is a deceptive name for the *two* things it does. Arguably that should be fixed too, and that could be another angle to solve the issue.
+Takes more time and relearning though.
 
-yep!
+> AF_VSOCK
+
+Definitely good, but less portable, so I don't know if we'll end up replacing it entirely, but the serial backdoor can be brought back if needed for non-NixOS, which is not really a thing yet anyway.
