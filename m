@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuios: 0.4.3 -> 0.4.4
-Date: Mon, 22 Dec 2025 09:17:23 +0000
-Message-ID: <473132.c3681160762@nixpkgs.nixlore.dev>
-In-Reply-To: <473132@nixpkgs.nixlore.dev>
-References: <473132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love: fix segfault on Darwin by using CMake build
+Date: Mon, 22 Dec 2025 09:20:18 +0000
+Message-ID: <473153.c3681170380@nixpkgs.nixlore.dev>
+In-Reply-To: <473153@nixpkgs.nixlore.dev>
+References: <473153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473132#issuecomment-3681160762
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473153#issuecomment-3681170380
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kpbaks wants to merge this PR.
+I think adding `cmake` automatically switches `configurePhase` to that (but also with pre/post hooks, which is good to keep)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kpbaks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kpbaks is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Also, are there any reasons to think that switching to CMake on all platforms would be a bad idea?
