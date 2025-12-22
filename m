@@ -1,19 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bilibili-api-python: 17.4.0 -> 17.4.1
-Date: Mon, 22 Dec 2025 19:45:28 +0000
-Message-ID: <473254.r3605497348@nixpkgs.nixlore.dev>
-In-Reply-To: <473254@nixpkgs.nixlore.dev>
-References: <473254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love: fix segfault on Darwin by using CMake build
+Date: Mon, 22 Dec 2025 19:46:43 +0000
+Message-ID: <473153.c3683922124@nixpkgs.nixlore.dev>
+In-Reply-To: <473153@nixpkgs.nixlore.dev>
+References: <473153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473254#pullrequestreview-3605497348
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473153#issuecomment-3683922124
+X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Done! Updated to use CMake on all platforms for uniformity. 
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Changes:
+- Removed autotools (autoconf, automake) entirely
+- CMake now used on both Linux and Darwin
+- LuaJIT still used on Linux (lua5_1 on Darwin) as before
+- Simplified code with less platform-specific logic
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+The fix still addresses the Darwin segfault issue while improving uniformity across platforms.
