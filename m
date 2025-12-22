@@ -1,55 +1,39 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpsoffice-cn: fix network error
-Date: Mon, 22 Dec 2025 02:02:26 +0000
-Message-ID: <473137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpsoffice-cn: fix network error
+Date: Mon, 22 Dec 2025 02:02:27 +0000
+Message-ID: <473137.patch.1f610bfc87d6@nixpkgs.nixlore.dev>
+In-Reply-To: <473137@nixpkgs.nixlore.dev>
+References: <473137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473137/commits/1f610bfc87d6417e183a21883af6520b03c5e76f
 X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using external nss in some systems can cause network issues, so wpsoffice-cn no longer depends on external nss. close #471899
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wp/wpsoffice-cn/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473137
-base-commit: f0a7b3fee74ca49dbd3159ed0280f36db884bcbe
+diff --git a/pkgs/by-name/wp/wpsoffice-cn/package.nix b/pkgs/by-name/wp/wpsoffice-cn/package.nix
+index 0ac059754cbb..e2e05298aaa6 100644
+--- a/pkgs/by-name/wp/wpsoffice-cn/package.nix
++++ b/pkgs/by-name/wp/wpsoffice-cn/package.nix
+@@ -138,7 +138,6 @@ else
+       libjpeg
+       libtool
+       libxkbcommon
+-      nss
+       nspr
+       udev
+       gtk3
+@@ -170,7 +169,7 @@ else
+       rm -rf usr/share/{fonts,locale}
+       rm -f usr/bin/misc
+       rm -rf opt/kingsoft/wps-office/{desktops,INSTALL}
+-      rm -f opt/kingsoft/wps-office/office6/lib{peony-wpsprint-menu-plugin,bz2,jpeg,stdc++,gcc_s,odbc*,nss*,dbus-1}.so*
++      rm -f opt/kingsoft/wps-office/office6/lib{peony-wpsprint-menu-plugin,bz2,jpeg,stdc++,gcc_s,odbc*,dbus-1}.so*
+     '';
+ 
+     installPhase = ''
