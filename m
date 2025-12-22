@@ -1,15 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.polars: 1.31.0 -> 1.36.1
-Date: Mon, 22 Dec 2025 13:31:39 +0000
-Message-ID: <472819.merged.1766410299@nixpkgs.nixlore.dev>
-In-Reply-To: <472819@nixpkgs.nixlore.dev>
-References: <472819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/sandhole: init module
+Date: Mon, 22 Dec 2025 13:35:28 +0000
+Message-ID: <472775.c3682119363@nixpkgs.nixlore.dev>
+In-Reply-To: <472775@nixpkgs.nixlore.dev>
+References: <472775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472819
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472775#issuecomment-3682119363
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77bfd99d4f8e597c1ee7388dc259fb5c72bb5c30.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 472775`
+Commit: [`1e507c671b19b6e3a328b6b06563b45f3f604c42`](https://github.com/NixOS/nixpkgs/commit/1e507c671b19b6e3a328b6b06563b45f3f604c42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e507c671b19b6e3a328b6b06563b45f3f604c42..pull/472775/head))
+Merge: [`7085d09840914131156bf877d81fce4d4e47665a`](https://github.com/NixOS/nixpkgs/commit/7085d09840914131156bf877d81fce4d4e47665a)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/20432935790
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- sandhole
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- sandhole
