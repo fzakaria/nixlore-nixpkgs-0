@@ -1,44 +1,35 @@
-From: "Johannes Arnold" <jarnold@b1-systems.de>
+From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamripper: add patch to ignore HTTP chunking
-Date: Mon, 22 Dec 2025 14:08:35 +0000
-Message-ID: <473296.patch.0bc28771d583@nixpkgs.nixlore.dev>
-In-Reply-To: <473296@nixpkgs.nixlore.dev>
-References: <473296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnucobol: add meta.mainProgram
+Date: Mon, 22 Dec 2025 14:11:58 +0000
+Message-ID: <473297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473296/commits/0bc28771d583183026c6906b797b73d7e0e5f562
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473297
+X-GitHub-Login: mrdavidlaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/streamripper/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Summary
 
-diff --git a/pkgs/by-name/st/streamripper/package.nix b/pkgs/by-name/st/streamripper/package.nix
-index 92ae81268f2f..69241c08bfe0 100644
---- a/pkgs/by-name/st/streamripper/package.nix
-+++ b/pkgs/by-name/st/streamripper/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   fetchDebianPatch,
-   glib,
-   pkg-config,
-@@ -34,6 +35,13 @@ stdenv.mkDerivation rec {
-       patch = "873964-http";
-       hash = "sha256-D6koUCbnJHtRuq2zZy9VrxymuGXN1COacbQhphgB8qo=";
-     })
-+    # fix SR_ERROR_INVALID_METADATA caused by HTTP chunking
-+    # (https://sourceforge.net/p/streamripper/bugs/193/#6a82)
-+    (fetchpatch {
-+      name = "streamripper-http-1.0.patch";
-+      url = "https://sourceforge.net/p/streamripper/bugs/_discuss/thread/df13e77a/6a82/attachment/streamripper-http-1.0.patch";
-+      hash = "sha256-EhkxAqMcRJ4IJ6BLrpSQu6FomfEbxvgAu12vaDdNqEU=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ pkg-config ];
+  - Add `meta.mainProgram = "cobc"` to the gnucobol package
+
+  The COBOL compiler `cobc` is the primary executable provided by gnucobol,
+  making it the appropriate value for `mainProgram` per nixpkgs guidelines.
+
+  ## Checklist
+
+  - [x] Tested using sandboxing (nix-instantiate evaluates successfully)
+  - Built on platform:
+       - [x] aarch64-darwin
+  - [x] Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
+    ```
+    --------- Report for 'aarch64-darwin' ---------
+    4 packages built:
+    gnucobol gnucobol.bin gnucobol.dev gnucobol.lib
+    ```
+  - [x] Tested execution of all binary files (N/A - meta-only change)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473297
+base-commit: 7038114bb336cce45301ab6b3c7ec0f65058522e
