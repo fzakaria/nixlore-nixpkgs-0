@@ -1,17 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jarl: 0.2.1 -> 0.3.0
-Date: Mon, 22 Dec 2025 13:17:41 +0000
-Message-ID: <472472.r3604047808@nixpkgs.nixlore.dev>
-In-Reply-To: <472472@nixpkgs.nixlore.dev>
-References: <472472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] zfs_2_4: init at 2.4.0
+Date: Mon, 22 Dec 2025 13:21:36 +0000
+Message-ID: <472150.c3682079571@nixpkgs.nixlore.dev>
+In-Reply-To: <472150@nixpkgs.nixlore.dev>
+References: <472150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472472#pullrequestreview-3604047808
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472150#issuecomment-3682079571
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
+And do you install the zfs user space tools yourself in another part of your config?
