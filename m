@@ -1,23 +1,39 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc9141: init at 9.14.1
-Date: Mon, 22 Dec 2025 08:03:56 +0000
-Message-ID: <463978.c3680935124@nixpkgs.nixlore.dev>
-In-Reply-To: <463978@nixpkgs.nixlore.dev>
-References: <463978@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_dockerTools:_preserve_xattrs_from_buildImage_ro?= =?utf-8?q?ot-layer_and_layeredIm=E2=80=A6?=
+Date: Mon, 22 Dec 2025 09:54:16 +0000
+Message-ID: <463986.c3681302551@nixpkgs.nixlore.dev>
+In-Reply-To: <463986@nixpkgs.nixlore.dev>
+References: <463986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463978#issuecomment-3680935124
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463986#issuecomment-3681302551
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more build results, when bootstrapped with GHC 9.10 as in this PR:
-- :heavy_check_mark: x86_64-linux
-- :heavy_check_mark: aarch64-linux
-- :heavy_check_mark: aarch64-linux (musl)
-- :heavy_check_mark: x86_64-linux (static)
-- :heavy_check_mark: aarch64-linux -> x86_64-linux (cross)
-- :x: ghcjs (already on master)
-- :x: darwin (as mentioned above)
-- :x: i686-linux (some `terminate called after throwing an instance of 'std::bad_alloc'` and `'ld.gold' failed in phase 'Merge objects'. (Exit code: 134)`
+This should be an explicit opt-in, because xattrs may not be supported in all build directories, leading to a serious build impurity when the image build script has optional xattrs support.
+
+Scenario to illustrate:
+1. image is built on host whose build dir has xattrs disabled
+2. xattrs operation in build fails but build recovers from that
+3. image without xattrs is written to substituter and/or deployed
+4. you find out that it's broken and you're haunted by broken images that can inhabit the same store paths / realisations as the correct images
+
+Mitigation: always fail the build if xattrs is required.
+
+This moves the problem to: are xattrs required for a particular build?
+Unfortunately, we can't just assume.
+We'll have to add a parameter for this.
+- When true, check that the build directory supports xattrs and fail if not supported
+- When false, disable the inclusion of xattrs
+
+As for a default value, we have a trade-off:
+- No default; force everyone to make a decision. Too obnoxious.
+- Enable xattrs by default: many systems do not support xattrs, and many images do not need it. This is only slightly better than the _no default_ scenario.
+- Disable xattrs by default: some users may be surprised that xattrs are not included in the image.
+
+Conclusion:
+Make xattrs inclusion opt-in and test the build dir for xattrs support, so that a "graceful degradation" doesn't become a build impurity.
+
+I'm sorry to burden you with this, but it is worth the trouble because this will save a bunch of headaches down the line.
