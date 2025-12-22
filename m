@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 4.0.0 to 4.0.1
-Date: Mon, 22 Dec 2025 14:39:37 +0000
-Message-ID: <473248.c3682355943@nixpkgs.nixlore.dev>
-In-Reply-To: <473248@nixpkgs.nixlore.dev>
-References: <473248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcu: 4.0.30 -> 4.0.31
+Date: Mon, 22 Dec 2025 14:43:08 +0000
+Message-ID: <473223.merged.1766414588@nixpkgs.nixlore.dev>
+In-Reply-To: <473223@nixpkgs.nixlore.dev>
+References: <473223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473248#issuecomment-3682355943
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473223
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473305
+Merged into master as d76e0b7ae9d398bbcc7f3b940a1a2dceaf8e825e.
