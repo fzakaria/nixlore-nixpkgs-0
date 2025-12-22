@@ -1,21 +1,27 @@
-From: "skissue" <skissue@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkit: 126 -> 127
-Date: Mon, 22 Dec 2025 20:32:28 +0000
-Message-ID: <473068.c3684069490@nixpkgs.nixlore.dev>
-In-Reply-To: <473068@nixpkgs.nixlore.dev>
-References: <473068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmsman: 4.0.2 -> 4.0.3
+Date: Mon, 22 Dec 2025 20:41:20 +0000
+Message-ID: <473168.c3684094291@nixpkgs.nixlore.dev>
+In-Reply-To: <473168@nixpkgs.nixlore.dev>
+References: <473168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068#issuecomment-3684069490
-X-GitHub-Login: skissue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473168#issuecomment-3684094291
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One way to test it without rebuilding everything would be setting `security.polkit.package` NixOS option to an overridden package while keeping rest of the system on the old version.
-> 
-> Looking at the [upstream diff](https://github.com/polkit-org/polkit/compare/126...127), at minimum, we can probably remove `polkit-agent-helper-1` from `nixos/modules/security/polkit.nix`.
+## `nixpkgs-review` result
 
-Thanks for the tip! I'm currently running my system with `security.polkit.package` set to `polkit` from this PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I trialed removing the SUID wrapper, but it broke `pkexec`. Looking at the upstream changelog, it says that "**socket-activated polkit-agent-helper** can now run without SETUID (Luca Boccassi)" (emphasis mine). Not sure how to set that up, but I will try looking into that later today.
+Command: `nixpkgs-review pr 473168`
+Commit: `e4f5c9eb8293ef0839526eb63ab3781160badbca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- helmsman
