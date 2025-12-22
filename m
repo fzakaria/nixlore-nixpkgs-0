@@ -1,68 +1,24 @@
-From: =?utf-8?q?Marcel_M=C3=BCller?= <neikos@neikos.email>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bikeshed: Add patch to remove pip check
-Date: Mon, 22 Dec 2025 14:35:46 +0000
-Message-ID: <473301.patch.355c9177be6b@nixpkgs.nixlore.dev>
-In-Reply-To: <473301@nixpkgs.nixlore.dev>
-References: <473301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nexusmods-app: fetch `games.json` from the Internet Archive
+Date: Mon, 22 Dec 2025 14:38:31 +0000
+Message-ID: <473302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473301/commits/355c9177be6b8887f4ebbaf08a1b911095817463
-X-GitHub-Login: TheNeikos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473302
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcel Müller <neikos@neikos.email>
----
- pkgs/by-name/bi/bikeshed/package.nix          |  2 ++
- .../bi/bikeshed/remove-install-check.patch    | 28 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/bi/bikeshed/remove-install-check.patch
+Bot-based backport to `release-25.11`, triggered by a label in #473097.
 
-diff --git a/pkgs/by-name/bi/bikeshed/package.nix b/pkgs/by-name/bi/bikeshed/package.nix
-index f7f48af594ea..c534ee66e7ae 100644
---- a/pkgs/by-name/bi/bikeshed/package.nix
-+++ b/pkgs/by-name/bi/bikeshed/package.nix
-@@ -14,6 +14,8 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-QcypdeFIzEt2cx8PWWWhnMMhnc2oEWZUOm8kge4KJQY=";
-   };
- 
-+  patches = [ ./remove-install-check.patch ];
-+
-   build-system = [ python3Packages.setuptools ];
- 
-   pythonRelaxDeps = true;
-diff --git a/pkgs/by-name/bi/bikeshed/remove-install-check.patch b/pkgs/by-name/bi/bikeshed/remove-install-check.patch
-new file mode 100644
-index 000000000000..3b787b7069d1
---- /dev/null
-+++ b/pkgs/by-name/bi/bikeshed/remove-install-check.patch
-@@ -0,0 +1,28 @@
-+diff --git i/bikeshed/__init__.py w/bikeshed/__init__.py
-+index 4450f6c..a697657 100644
-+--- i/bikeshed/__init__.py
-++++ w/bikeshed/__init__.py
-+@@ -32,23 +32,6 @@ def verify_python_version() -> None:
-+ 
-+ verify_python_version()
-+ 
-+-
-+-def verify_requirements() -> None:
-+-    try:
-+-        subprocess.check_output([sys.executable, "-m", "pip", "check", "bikeshed"])  # noqa: S603
-+-    except subprocess.CalledProcessError as e:
-+-        print("ERROR: Broken or incomplete manual installation.")
-+-        print(str(e.output, encoding="utf-8"))
-+-        requirements_file_path = os.path.join(
-+-            os.path.dirname(os.path.dirname(os.path.realpath(__file__))),
-+-            "requirements.txt",
-+-        )
-+-        print(f'Run "pip3 install -r {requirements_file_path}" to complete installation')
-+-        print("Meanwhile, attempting to run Bikeshed anyway...")
-+-
-+-
-+-verify_requirements()
-+-
-+ from . import (
-+     config,
-+     update,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473302
+base-commit: 5a78c56b88d3683e8e5d6f8f0423d4059c70ba5b
