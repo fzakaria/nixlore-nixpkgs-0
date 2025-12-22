@@ -1,41 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slurm: add extraFlags option to slurmctld service
-Date: Mon, 22 Dec 2025 09:12:03 +0000
-Message-ID: <471996.rc2639182664@nixpkgs.nixlore.dev>
-In-Reply-To: <471996.patch.b740fb3106c5@nixpkgs.nixlore.dev>
-References: <471996@nixpkgs.nixlore.dev> <471996.patch.b740fb3106c5@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: override.config.php still garbage collected
+Date: Mon, 22 Dec 2025 11:25:19 +0000
+Message-ID: <471903.c3681655634@nixpkgs.nixlore.dev>
+In-Reply-To: <471903@nixpkgs.nixlore.dev>
+References: <471903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471996#discussion_r2639182664
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471903#issuecomment-3681655634
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -429,7 +452,16 @@ in
-> [...]
-> +              isLong = optionName: builtins.stringLength optionName > 1;
-> +              flagFormat = optionName: {
-> +                option = if isLong optionName then "--${optionName}" else "-${optionName}";
-> +                sep = " ";
-> +                explicitBool = false;
-> +              };
-> +            in
-> +            "${wrappedSlurm}/bin/slurmctld ${lib.cli.toCommandLineShell flagFormat cfg.server.flags}";
+> Setup Nextcloud, wait some days, observe the config file be GC'ed.
 
-Have you tested if slurm accepts options with arguments?
+As discussed before, this is not a way to reproduce this.
 
-I built a simplified example:
+Bottom-line, share your full config, please.
 
-```
-nix-repl> flagFormat = o: { option = "--${o}"; sep = " "; explicitBool = false; }
+> I wonder if we could change systemd-tmpfiles to write the content of the config instead of symlinking to a file in the store.
 
-nix-repl> lib.cli.toCommandLineShell flagFormat { a = "1"; b = "2"; c = "true"; }
-"'--a 1' '--b 2' '--c true'"
-
-nix-repl> lib.cli.toCommandLineShell flagFormat { L = "var/log/file with space.log"; }
-"'--L var/log/file with space.log'"
-```
-
-Noting that every pair of option is enclosed with single quotes. I'm not very sure why `lib.cli.toCommandLineShell` is designed like this.
+Honestly, my biggest regret about Nextcloud is that I didn't reject the patch to use a different data-dir. This has caused so much avoidable support effort over the years. Should've told everyone to bind-mount their stuff into `/var/lib/nextcloud` (that's what I do for instance).
