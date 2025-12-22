@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: rename from ruby_3_5, update to 4.0.0-preview3
-Date: Mon, 22 Dec 2025 22:36:17 +0000
-Message-ID: <471354.c3684426946@nixpkgs.nixlore.dev>
-In-Reply-To: <471354@nixpkgs.nixlore.dev>
-References: <471354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-7_0: modernize, 7.0.26 -> 7.0.28
+Date: Mon, 22 Dec 2025 23:28:51 +0000
+Message-ID: <471239.c3684539892@nixpkgs.nixlore.dev>
+In-Reply-To: <471239@nixpkgs.nixlore.dev>
+References: <471239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471354#issuecomment-3684426946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471239#issuecomment-3684539892
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473430
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471239 --package mongodb-7_0 --additional-package nixosTests.mongodb`
+Commit: `da9d56b6abf186309fa2644ec17f0e10820e9288`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mongodb
+
+  :white_check_mark: 1 package built:
+
+- mongodb-7_0
