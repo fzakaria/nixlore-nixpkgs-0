@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.exdown: set src.extension to zip, update src.hash
-Date: Mon, 22 Dec 2025 20:09:52 +0000
-Message-ID: <473323.merged.1766434192@nixpkgs.nixlore.dev>
-In-Reply-To: <473323@nixpkgs.nixlore.dev>
-References: <473323@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mongodb
+Date: Mon, 22 Dec 2025 20:11:43 +0000
+Message-ID: <473392.c3684002724@nixpkgs.nixlore.dev>
+In-Reply-To: <473392@nixpkgs.nixlore.dev>
+References: <473392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473323
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473392#issuecomment-3684002724
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f98612214b7aeccc74bd7d4d0af1c129a89458.
+Even if mongodb doesnt build, mongodb-ce does, and its the one i was supposed to install after all, was my mistake trying to build the first one.
