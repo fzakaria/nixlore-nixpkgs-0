@@ -1,49 +1,40 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] servo: 0.0.2 -> 0.0.3
-Date: Mon, 22 Dec 2025 03:01:19 +0000
-Message-ID: <473151.patch.6c1706789026@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] pywal16: 3.8.12 -> 3.8.13
+Date: Mon, 22 Dec 2025 03:01:20 +0000
+Message-ID: <473151.patch.408835cf6384@nixpkgs.nixlore.dev>
 In-Reply-To: <473151@nixpkgs.nixlore.dev>
 References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/6c17067890260f93a88c248f54c7f12e7cdf245e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/408835cf638404ce385f18d4d396d429673cf7e0
 X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/servo/servo/releases/tag/v0.0.3
-(cherry picked from commit 70db0450eb4af2cc70ba0d579d5c323f5119d951)
+(cherry picked from commit 797ee406490344e46baf5e995fbc3c90c9d02b24)
 ---
- pkgs/by-name/se/servo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/py/pywal16/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 6f0119bd67e5..fd6b64e8ea70 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -65,13 +65,13 @@ in
+diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
+index 69eae9a177d2..dd1012e9f8eb 100644
+--- a/pkgs/by-name/py/pywal16/package.nix
++++ b/pkgs/by-name/py/pywal16/package.nix
+@@ -9,14 +9,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "servo";
--  version = "0.0.2";
-+  version = "0.0.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "pywal16";
+-  version = "3.8.12";
++  version = "3.8.13";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "servo";
-     repo = "servo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mhZaAyLznchFUd9f2HqD7th3RDO2inH6U3L5PcZLPFA=";
-+    hash = "sha256-XMDt3q3LgKtGCgwuf/+0ZF2EfkUENM+mp4icZAyqGiw=";
-     # Breaks reproducibility depending on whether the picked commit
-     # has other ref-names or not, which may change over time, i.e. with
-     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
-@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
+     owner = "eylles";
+     repo = "pywal16";
+     tag = version;
+-    hash = "sha256-5m7VXpiKkdGCKv+UzBZ91sVRbpveRr7YlPPXwrIP3bM=";
++    hash = "sha256-BKLvEmasMTcuH5olgZHzFN3DZT4lXD1FNBU8l8QGQAM=";
    };
  
--  cargoHash = "sha256-jrspfHjJgNAzuCtFqOE7dwgMN02NwVkCOisYAOE8CrU=";
-+  cargoHash = "sha256-FR9/5aZ7e2ekYYCFQMr55JXuJScqjDKb4o+w6nNr4yo=";
- 
-   # set `HOME` to a temp dir for write access
-   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+   build-system = [ python3.pkgs.setuptools ];
