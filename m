@@ -1,29 +1,28 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Imapsync: 2.290 -> 2.314
-Date: Mon, 22 Dec 2025 06:22:36 +0000
-Message-ID: <471264.rc2638807773@nixpkgs.nixlore.dev>
-In-Reply-To: <471264.patch.017b7574fcc0@nixpkgs.nixlore.dev>
-References: <471264@nixpkgs.nixlore.dev> <471264.patch.017b7574fcc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkdns: init at 0.7.1
+Date: Mon, 22 Dec 2025 08:51:34 +0000
+Message-ID: <471386.rc2639117580@nixpkgs.nixlore.dev>
+In-Reply-To: <471386.rc2624108236@nixpkgs.nixlore.dev>
+References: <471386@nixpkgs.nixlore.dev> <471386.rc2624108236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471264#discussion_r2638807773
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471386#discussion_r2639117580
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imapsync/package.nix b/pkgs/by-name/im/imapsync/package.nix
-> @@ -9,11 +9,11 @@
+> diff --git a/pkgs/by-name/pk/pkdns/package.nix b/pkgs/by-name/pk/pkdns/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
->    pname = "imapsync";
-> -  version = "2.290";
-> +  version = "2.314";
->  
->    src = fetchurl {
-> -    url = "https://imapsync.lamiral.info/dist/old_releases/${finalAttrs.version}/imapsync-${finalAttrs.version}.tgz";
-> -    hash = "sha256-uFhTxnaUDP793isfpF/7T8d4AnXDL4uN6zU8igY+EFE=";
-> +    url = "https://imapsync.lamiral.info/dist2/imapsync-${finalAttrs.version}.tgz";
+> +    rev = "v${version}";
+> +    hash = "sha256-2bLOl4xDSoNwmGzaaGVmjlzifJjftRID5iSof4D/SfU=";
+> +  };
+> +
+> +  cargoHash = "sha256-sbJb+rdrabmbHsv9ijc/APvTtRrZHSrgAlSPzYrgLTc=";
+> +
+> +  doCheck = false;
+> +
 
-```suggestion
-    url = "https://imapsync.lamiral.info/dist/old_releases/imapsync-${finalAttrs.version}.tgz";
-```
+Thank you for the explanation.
+I have added such a version check.
