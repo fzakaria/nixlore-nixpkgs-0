@@ -1,25 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bottles: missing icon in desktop environment
-Date: Mon, 22 Dec 2025 22:39:21 +0000
-Message-ID: <473275.c3684432998@nixpkgs.nixlore.dev>
-In-Reply-To: <473275@nixpkgs.nixlore.dev>
-References: <473275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] airgorah: fix typo `dessktopItems`
+Date: Mon, 22 Dec 2025 22:43:09 +0000
+Message-ID: <473432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473275#issuecomment-3684432998
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473432
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I cannot repro (tested with `fuzzel` and on COSMIC), the `svg` is properly displayed.
+Bot-based backport to `release-25.05`, triggered by a label in #472167.
 
-Thanks for checking.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-> The file structure seem good too.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-The desktop file seemed fine to me, but I wasn't sure about the icon location in the nix store path: `result/share/icons/hicolor/scalable/apps/com.usebottles.bottles.svg`. But if it works for you, then what can I check next?
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-> Are you using a custom icon theme?
-
-No.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473432
+base-commit: 7b1c8a36e48efd62dcba17667ab01c05872af5c4
