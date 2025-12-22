@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.5.1 -> 3.6.1
-Date: Mon, 22 Dec 2025 07:19:58 +0000
-Message-ID: <473194.merged.1766387998@nixpkgs.nixlore.dev>
-In-Reply-To: <473194@nixpkgs.nixlore.dev>
-References: <473194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.6.42 -> 0.6.43
+Date: Mon, 22 Dec 2025 07:21:05 +0000
+Message-ID: <473183.c3680815751@nixpkgs.nixlore.dev>
+In-Reply-To: <473183@nixpkgs.nixlore.dev>
+References: <473183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473183#issuecomment-3680815751
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 449da5d1892a69e1e4a519fc3d8b4fc9ef7e1a19.
+This project is madness... I basically stopped maintaining it for that !
+
+I mean, I like when a project is active, but the way Open-Webui handle versioning is ... cruel.
