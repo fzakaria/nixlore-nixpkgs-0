@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] extra-container: 0.13 -> 0.14
-Date: Mon, 22 Dec 2025 20:13:19 +0000
-Message-ID: <473264.merged.1766434399@nixpkgs.nixlore.dev>
-In-Reply-To: <473264@nixpkgs.nixlore.dev>
-References: <473264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylion: update src to use github
+Date: Mon, 22 Dec 2025 20:14:40 +0000
+Message-ID: <473346.merged.1766434480@nixpkgs.nixlore.dev>
+In-Reply-To: <473346@nixpkgs.nixlore.dev>
+References: <473346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473264
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 518a605f40870e866c725766848d2a1f7eca8373.
+Merged into master as a835ddd44918eb89fc1ac9b0be0ee68801189ac5.
