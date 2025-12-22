@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] zed: fix build
-Date: Mon, 22 Dec 2025 09:36:27 +0000
-Message-ID: <473222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed: fix build
+Date: Mon, 22 Dec 2025 09:36:28 +0000
+Message-ID: <473222.patch.79258bb69763@nixpkgs.nixlore.dev>
+In-Reply-To: <473222@nixpkgs.nixlore.dev>
+References: <473222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473222/commits/79258bb6976350a9638e539ea961b9b01b95861f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471629.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b8e18ecf355cbb445f8dbe2bb52974a2ce6fbcfd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473222
-base-commit: 55e873562ff697bce13633c03395ecd050e98d82
+ pkgs/by-name/ze/zed/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ze/zed/package.nix b/pkgs/by-name/ze/zed/package.nix
+index fc0e86e9647c..aafc8552a318 100644
+--- a/pkgs/by-name/ze/zed/package.nix
++++ b/pkgs/by-name/ze/zed/package.nix
+@@ -12,7 +12,7 @@ buildGoModule rec {
+ 
+   src = fetchFromGitHub {
+     owner = "brimdata";
+-    repo = "zed";
++    repo = "zed-archive";
+     rev = "v${version}";
+     sha256 = "sha256-NCoeTeOkxkCsj/nRBhMJeEshFuwozOXNJvgp8vyCQDk=";
+   };
