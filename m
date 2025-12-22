@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanri: 0.8.1 -> 0.8.2
-Date: Mon, 22 Dec 2025 00:01:09 +0000
-Message-ID: <472922.merged.1766361669@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 00:01:43 +0000
+Message-ID: <472922.c3679752467@nixpkgs.nixlore.dev>
 In-Reply-To: <472922@nixpkgs.nixlore.dev>
 References: <472922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472922
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472922#issuecomment-3679752467
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 736a7f381c7b1cc8f72205b635f36d3dfbb83fd4.
+Successfully created backport PR for `release-25.11`:
+- #473126
