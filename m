@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.temporalio:_1.20.0_=E2=86=92_1.?= =?utf-8?q?21.1?=
-Date: Mon, 22 Dec 2025 09:31:17 +0000
-Message-ID: <473024.merged.1766395877@nixpkgs.nixlore.dev>
-In-Reply-To: <473024@nixpkgs.nixlore.dev>
-References: <473024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 4.6.4 -> 4.6.5
+Date: Mon, 22 Dec 2025 09:32:10 +0000
+Message-ID: <472937.merged.1766395930@nixpkgs.nixlore.dev>
+In-Reply-To: <472937@nixpkgs.nixlore.dev>
+References: <472937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473024
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472937
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 997cba7c735bbc53cbc2127941c4161a52585a80.
+Merged into master as b565fcca325ebb5c8634a7d2bddf6604c3d47bda.
