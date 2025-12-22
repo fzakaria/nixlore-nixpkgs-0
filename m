@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] victoriametrics: relax go version requirement
-Date: Sun, 21 Dec 2025 10:30:37 +0000
-Message-ID: <464374.merged.1766313037@nixpkgs.nixlore.dev>
-In-Reply-To: <464374@nixpkgs.nixlore.dev>
-References: <464374@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gnome: Gnome 49 App Rendering Issues
+Date: Mon, 22 Dec 2025 14:13:38 +0000
+Message-ID: <464152.c3682244358@nixpkgs.nixlore.dev>
+In-Reply-To: <464152@nixpkgs.nixlore.dev>
+References: <464152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464374
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/464152#issuecomment-3682244358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as cebe91c362d8eb99a88287d42cc3b415ebd3d44e.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/graphics-glitches-in-gnome-apps/73442/5
