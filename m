@@ -1,31 +1,37 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polar-bookshelf1: move to live src on sourceforge
-Date: Mon, 22 Dec 2025 15:56:24 +0000
-Message-ID: <473054.rc2640372411@nixpkgs.nixlore.dev>
-In-Reply-To: <473054.patch.b3bd72bfeaec@nixpkgs.nixlore.dev>
-References: <473054@nixpkgs.nixlore.dev> <473054.patch.b3bd72bfeaec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantus: init at 0.4.0
+Date: Mon, 22 Dec 2025 16:03:02 +0000
+Message-ID: <472964.c3682712659@nixpkgs.nixlore.dev>
+In-Reply-To: <472964@nixpkgs.nixlore.dev>
+References: <472964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473054#discussion_r2640372411
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472964#issuecomment-3682712659
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polar-bookshelf1/package.nix b/pkgs/by-name/po/polar-bookshelf1/package.nix
-> @@ -42,11 +42,11 @@
-> [...]
->    pname = "polar-bookshelf1";
-> -  version = "1.100.14";
-> +  version = "1.100.13";
->  
->    src = fetchurl {
-> -    url = "https://github.com/burtonator/polar-bookshelf/releases/download/v${version}/polar-bookshelf-${version}-amd64.deb";
-> -    hash = "sha256-5xa+Nwu0p1x5DLn1GNI0HDt7GtBGoFQ/9qGTeq9uBgU=";
-> +    url = "https://sourceforge.net/projects/polar-bookshelf.mirror/files/v${version}/polar-bookshelf-${version}-amd64.deb";
+## `nixpkgs-review` result
 
-```suggestion
-    url = "mirror://sourceforge/polar-bookshelf/v${version}/polar-bookshelf-${version}-amd64.deb";
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I wonder if you can use something like this directly
+Command: `nixpkgs-review pr 472964`
+Commit: [`b6526f866d68621e389d6235a3a42ad046ba73f9`](https://github.com/NixOS/nixpkgs/commit/b6526f866d68621e389d6235a3a42ad046ba73f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6526f866d68621e389d6235a3a42ad046ba73f9..pull/472964/head))
+Merge: [`d293c87f3a9ca3e8e86b3c825464f50a460a90bf`](https://github.com/NixOS/nixpkgs/commit/d293c87f3a9ca3e8e86b3c825464f50a460a90bf)
+
+Logs: https://github.com/acid-bong/nixpkgs-review-gha/actions/runs/20436912655
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantus
