@@ -1,34 +1,60 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pendulum: fix build for structuredAttrs
-Date: Mon, 22 Dec 2025 18:26:44 +0000
-Message-ID: <473380.patch.2d32ac66c14b@nixpkgs.nixlore.dev>
-In-Reply-To: <473380@nixpkgs.nixlore.dev>
-References: <473380@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_headscale_0.27.1_=E2=86=92_v0.28.0-beta.1?=
+Date: Mon, 22 Dec 2025 18:26:49 +0000
+Message-ID: <473381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473380/commits/2d32ac66c14b89e9d1d22b7b629be72c37bda1cf
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473381
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accidentally nested list breaks the propagatedBuildInputs
----
- pkgs/development/python-modules/pendulum/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pendulum/default.nix b/pkgs/development/python-modules/pendulum/default.nix
-index 272d800e46d1..b2839e36177e 100644
---- a/pkgs/development/python-modules/pendulum/default.nix
-+++ b/pkgs/development/python-modules/pendulum/default.nix
-@@ -56,7 +56,9 @@ buildPythonPackage rec {
-     python-dateutil
-     tzdata
-   ]
--  ++ lib.optional (!isPyPy) [ time-machine ]
-+  ++ lib.optionals (!isPyPy) [
-+    time-machine
-+  ]
-   ++ lib.optionals (pythonOlder "3.9") [
-     importlib-resources
-   ];
+- Unstable (26.05)
+
+### Package name
+
+headscale
+
+### Upstream version
+
+0.28.0-beta.1
+
+### Nixpkgs version
+
+0.27.1
+
+### Changelog
+
+https://github.com/juanfont/headscale/releases/tag/v0.28.0-beta.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@kradalby @Misterio77
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473381
