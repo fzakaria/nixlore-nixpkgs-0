@@ -1,47 +1,43 @@
-From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] love: fix segfault on Darwin by using CMake build
-Date: Mon, 22 Dec 2025 03:00:33 +0000
-Message-ID: <473151@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] lockbook-desktop: 25.12.1 -> 25.12.15
+Date: Mon, 22 Dec 2025 03:00:34 +0000
+Message-ID: <473151.patch.ce52a8a1044d@nixpkgs.nixlore.dev>
+In-Reply-To: <473151@nixpkgs.nixlore.dev>
+References: <473151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473151/commits/ce52a8a1044dc9857fc6994c23f9d6f8e9aa1fca
 X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Fixes segmentation fault in LÖVE (Lua game engine) on Darwin platforms by switching from autotools to CMake build system.
-
-## Problem
-
-The current autotools build doesn't compile `src/common/macosx.mm` (macOS-specific module), leading to stubbed macOS functions that cause segmentation faults on Darwin.
-
-## Solution
-
-This PR switches to CMake for Darwin builds, which properly compiles the macOS module:
-
-- Add `cmake` to `nativeBuildInputs` on Darwin
-- Use CMake `configurePhase` instead of autotools on Darwin  
-- Add custom `installPhase` (CMake doesn't define install target for LÖVE)
-- Fix rpath to point to `libliblove.dylib`
-
-## Impact
-
-This enables LÖVE to work properly on aarch64-darwin (Apple Silicon) and should also work on x86_64-darwin.
-
-## Testing
-
-- **Platform**: M1 Max / macOS 15.7.3
-- **Test**: `nix develop` then `love .` with a test LÖVE project
-- **Before**: Segmentation fault: 11
-- **After**: Application runs successfully
-
-## Backporting
-
-This fix should be backported to release-25.11 once merged to master.
-
+(cherry picked from commit 2d526c547265b36425127f17d809577301480a8c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473151
-base-commit: f4e9a2b96de2042d88846a038f3326b47c125fbb
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 243ed812466f..c8bd8167ecbc 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "lockbook-desktop";
+-  version = "25.12.1";
++  version = "25.12.15";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = version;
+-    hash = "sha256-Of3RjpBYzIW0ZUWJQxwVB+/NfCJUttEU28UvE5AA8OI=";
++    hash = "sha256-bpT8xJST/VJvXIqrukv3OM3xD2zvX5ZqzmLG1BKzXyU=";
+   };
+ 
+-  cargoHash = "sha256-uruy8BCPAu3kK2DrxX9BsnDHC2igabBdLGfwVLlhNIs=";
++  cargoHash = "sha256-tcaLIE4Sn1+C9KIqm3f4ycf/FZtO8QQxCg5mof+TH0I=";
+ 
+   nativeBuildInputs = [
+     pkg-config
