@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] onnxruntime: add support for openvino execution provider
-Date: Mon, 22 Dec 2025 15:45:17 +0000
-Message-ID: <457745.c3682628832@nixpkgs.nixlore.dev>
-In-Reply-To: <457745@nixpkgs.nixlore.dev>
-References: <457745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] btdu: 0.6.0 -> 0.7.2
+Date: Mon, 22 Dec 2025 17:21:22 +0000
+Message-ID: <457875.c3683008066@nixpkgs.nixlore.dev>
+In-Reply-To: <457875@nixpkgs.nixlore.dev>
+References: <457875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457745#issuecomment-3682628832
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457875#issuecomment-3683008066
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fyi: you'll want to use `--autosquash` to squash the fixup commit when you rebase. Last commit also needs to follow commit guidelines.
+@AtilaSaraiva Kind ping
