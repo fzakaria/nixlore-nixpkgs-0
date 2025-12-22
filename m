@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.velbus-aio: 2025.11.0 -> 2025.12.0
-Date: Mon, 22 Dec 2025 11:28:54 +0000
-Message-ID: <473240.c3681666084@nixpkgs.nixlore.dev>
-In-Reply-To: <473240@nixpkgs.nixlore.dev>
-References: <473240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.40.0 -> 0.41.0
+Date: Mon, 22 Dec 2025 11:30:57 +0000
+Message-ID: <473235.c3681671528@nixpkgs.nixlore.dev>
+In-Reply-To: <473235@nixpkgs.nixlore.dev>
+References: <473235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473240#issuecomment-3681666084
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473235#issuecomment-3681671528
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473240`
-Commit: `3d196eba34466b60f209887ef158c85b47f89ca2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.velbus
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
+Resolves #473211
