@@ -1,37 +1,57 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nb-cli: 1.5.0 -> 1.6.0
-Date: Mon, 22 Dec 2025 15:16:02 +0000
-Message-ID: <473312.c3682502137@nixpkgs.nixlore.dev>
-In-Reply-To: <473312@nixpkgs.nixlore.dev>
-References: <473312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/linux: make it explicit that we do not accept new kernel flavors
+Date: Mon, 22 Dec 2025 15:17:19 +0000
+Message-ID: <473318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473312#issuecomment-3682502137
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473318
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close due to
-```
-nb-cli-1.6.0-test-version> building '/nix/store/8by6hg0bd8sgp8936xjl75pc0fq8a7ik-nb-cli-1.6.0-test-version.drv'
-nb-cli-1.6.0-test-version> nb --version returned a non-zero exit code.
-nb-cli-1.6.0-test-version> Traceback (most recent call last):
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/bin/.nb-wrapped", line 6, in <module>
-nb-cli-1.6.0-test-version>     from nb_cli.__main__ import main
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/lib/python3.13/site-packages/nb_cli/__init__.py", line 15, in <module>
-nb-cli-1.6.0-test-version>     from .cli import run_sync
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/lib/python3.13/site-packages/nb_cli/cli/__init__.py", line 8, in <module>
-nb-cli-1.6.0-test-version>     from nb_cli.handlers import draw_logo
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/lib/python3.13/site-packages/nb_cli/handlers/__init__.py", line 18, in <module>
-nb-cli-1.6.0-test-version>     from .meta import draw_logo as draw_logo
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/lib/python3.13/site-packages/nb_cli/handlers/meta.py", line 12, in <module>
-nb-cli-1.6.0-test-version>     from nb_cli.config import (
-nb-cli-1.6.0-test-version>     ...<4 lines>...
-nb-cli-1.6.0-test-version>     )
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/lib/python3.13/site-packages/nb_cli/config/__init__.py", line 11, in <module>
-nb-cli-1.6.0-test-version>     from .parser import ConfigManager as ConfigManager
-nb-cli-1.6.0-test-version>   File "{{storeDir}}/lib/python3.13/site-packages/nb_cli/config/parser.py", line 15, in <module>
-nb-cli-1.6.0-test-version>     from packaging.requirements import Requirement
-nb-cli-1.6.0-test-version> ModuleNotFoundError: No module named 'packaging'
-```
+So far, this rule was only a comment in the `linux-kernels.nix`[1], better make it explicit in our manual.
+
+[1] https://github.com/NixOS/nixpkgs/blob/f74c64bacf35f0be2c781de68afc2c84a8c54ea1/pkgs/top-level/linux-kernels.nix#L91
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473318
+base-commit: 52a3852da4f73978b3ab18bb1fa4e0f365537e98
