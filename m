@@ -1,32 +1,21 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airgorah: fix typo `dessktopItems`
-Date: Mon, 22 Dec 2025 22:43:25 +0000
-Message-ID: <473433.patch.fd9a636fff6d@nixpkgs.nixlore.dev>
-In-Reply-To: <473433@nixpkgs.nixlore.dev>
-References: <473433@nixpkgs.nixlore.dev>
+Subject: Re: bottles: missing icon in desktop environment
+Date: Mon, 22 Dec 2025 22:43:30 +0000
+Message-ID: <473275.c3684440858@nixpkgs.nixlore.dev>
+In-Reply-To: <473275@nixpkgs.nixlore.dev>
+References: <473275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473433/commits/fd9a636fff6de9f1f335d050be6ed60744a56208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473275#issuecomment-3684440858
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1ed945f9de2eb5d6e1f24cf927aea1eec3a6902)
----
- pkgs/by-name/ai/airgorah/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > The file structure seem good too.
+> 
+> The desktop file seemed fine to me, but I wasn't sure about the icon location in the nix store path: `result/share/icons/hicolor/scalable/apps/com.usebottles.bottles.svg`. But if it works for you, then what can I check next?
 
-diff --git a/pkgs/by-name/ai/airgorah/package.nix b/pkgs/by-name/ai/airgorah/package.nix
-index bd9710c940b5..82b9c16d7646 100644
---- a/pkgs/by-name/ai/airgorah/package.nix
-+++ b/pkgs/by-name/ai/airgorah/package.nix
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
-     install -Dm644 icons/app_icon.png $out/share/icons/hicolor/1024x1024/apps/airgorah.png
-   '';
- 
--  dessktopItems = [
-+  desktopItems = [
-     (makeDesktopItem {
-       name = "airgorah";
-       comment = "A WiFi auditing software that can perform deauth attacks and passwords cracking";
+I took a random package with an SVG icon and it uses the same relative path: `result/share/icons/hicolor/scalable/apps/qgit.svg`. That app/icon works for me in GNOME launcher.
+
+So weird that bottles icon doesn't work for me...
