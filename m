@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pueblo: 0.0.12 -> 0.0.13
-Date: Mon, 22 Dec 2025 09:36:34 +0000
-Message-ID: <472129.merged.1766396194@nixpkgs.nixlore.dev>
-In-Reply-To: <472129@nixpkgs.nixlore.dev>
-References: <472129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 0.22.4 -> 0.22.6
+Date: Mon, 22 Dec 2025 09:50:02 +0000
+Message-ID: <472121.merged.1766397002@nixpkgs.nixlore.dev>
+In-Reply-To: <472121@nixpkgs.nixlore.dev>
+References: <472121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472129
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472121
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e874b29c43d5bc5b36f58eea4a813b8f276d5662.
+Merged into master as 52cd1feb965915e2675a2f41aa911c2522a9ec70.
