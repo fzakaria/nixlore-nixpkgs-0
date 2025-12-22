@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpst: fix build with gcc15
-Date: Mon, 22 Dec 2025 07:42:51 +0000
-Message-ID: <473204.reopened.1766389371@nixpkgs.nixlore.dev>
-In-Reply-To: <473204@nixpkgs.nixlore.dev>
-References: <473204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.2.7 -> 11.2.8
+Date: Mon, 22 Dec 2025 07:50:39 +0000
+Message-ID: <473115.r3603008099@nixpkgs.nixlore.dev>
+In-Reply-To: <473115@nixpkgs.nixlore.dev>
+References: <473115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473204
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473115#pullrequestreview-3603008099
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
