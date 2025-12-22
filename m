@@ -1,60 +1,39 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] mate.pluma: prep for top-level
+Subject: [PATCH 1/1] python3Packages.google-cloud-error-reporting: 1.13.0 -> 1.14.0
 Date: Mon, 22 Dec 2025 23:51:40 +0000
-Message-ID: <473445.patch.31f1f24708a1@nixpkgs.nixlore.dev>
-In-Reply-To: <473445@nixpkgs.nixlore.dev>
-References: <473445@nixpkgs.nixlore.dev>
+Message-ID: <473446.patch.16af70392fc4@nixpkgs.nixlore.dev>
+In-Reply-To: <473446@nixpkgs.nixlore.dev>
+References: <473446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/31f1f24708a1820e82e9c5283e7cc134871c2b2e
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473446/commits/16af70392fc46ca12b449c97e405ad96e11750c5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/pluma/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/google-cloud-error-reporting/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/pluma/default.nix b/pkgs/desktops/mate/pluma/default.nix
-index 4b937a001e17..336a284d1072 100644
---- a/pkgs/desktops/mate/pluma/default.nix
-+++ b/pkgs/desktops/mate/pluma/default.nix
-@@ -15,15 +15,15 @@
-   libpeas,
-   mate-desktop,
-   wrapGAppsHook3,
--  mateUpdateScript,
-+  gitUpdater,
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
+index 93f9fa41ca60..c6c544980b30 100644
+--- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
++++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
+@@ -21,14 +21,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pluma";
-   version = "1.28.0";
+ buildPythonPackage rec {
+   pname = "google-cloud-error-reporting";
+-  version = "1.13.0";
++  version = "1.14.0";
+   pyproject = true;
  
-   src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/pluma-${finalAttrs.version}.tar.xz";
-     sha256 = "qorflYk0UJOlDjCyft5KeKJCHRcnwn9GX8h8Q1llodQ=";
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-error-reporting";
+     tag = "v${version}";
+-    hash = "sha256-THTzoiwF34/detu3HkpcSufb5MwbUeB0giS3i4BB2C0=";
++    hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
    };
  
-@@ -66,7 +66,11 @@ stdenv.mkDerivation rec {
-     patchPythonScript $out/lib/pluma/plugins/snippets/Snippet.py
-   '';
- 
--  passthru.updateScript = mateUpdateScript { inherit pname; };
-+  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/pluma";
-+    odd-unstable = true;
-+    rev-prefix = "v";
-+  };
- 
-   meta = {
-     description = "Powerful text editor for the MATE desktop";
-@@ -80,4 +84,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.unix;
-     teams = [ lib.teams.mate ];
-   };
--}
-+})
+   build-system = [ setuptools ];
