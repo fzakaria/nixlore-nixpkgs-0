@@ -1,55 +1,31 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/postgres: fix markup in docs
-Date: Mon, 22 Dec 2025 23:10:38 +0000
-Message-ID: <473440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postgres: fix markup in docs
+Date: Mon, 22 Dec 2025 23:10:39 +0000
+Message-ID: <473440.patch.f4d0f170b43d@nixpkgs.nixlore.dev>
+In-Reply-To: <473440@nixpkgs.nixlore.dev>
+References: <473440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473440/commits/f4d0f170b43deafad68940d855e14822ae487f06
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://nixos.org/manual/nixos/stable/#module-services-postgres-upgrading for the rendered current version
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/databases/postgresql.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473440
-base-commit: 5fab2742c98dcb8c961e966a6f2ab42ca129ae33
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index 7e114b0a6ce9..7ff4df971915 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -173,7 +173,7 @@ These instructions are also applicable to other versions.
+ 
+ Major PostgreSQL upgrades require a downtime and a few imperative steps to be called. This is the case because
+ each major version has some internal changes in the databases' state. Because of that,
+-NixOS places the state into {file}`/var/lib/postgresql/&lt;version&gt;` where each `version`
++NixOS places the state into {file}`/var/lib/postgresql/<version>` where each `version`
+ can be obtained like this:
+ ```
+ $ nix-instantiate --eval -A postgresql_15.psqlSchema
