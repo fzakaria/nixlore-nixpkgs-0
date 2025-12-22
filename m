@@ -1,24 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: enable on aarch64-linux
-Date: Mon, 22 Dec 2025 07:12:09 +0000
-Message-ID: <473201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] simplex-chat-desktop: enable on aarch64-linux
+Date: Mon, 22 Dec 2025 07:12:10 +0000
+Message-ID: <473201.patch.9b8150eb372f@nixpkgs.nixlore.dev>
+In-Reply-To: <473201@nixpkgs.nixlore.dev>
+References: <473201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473201/commits/9b8150eb372f93ffca651ea50847718e2fdffbda
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472745.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9faec742ad519b25f9e96ebfeaf84052761419e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473201
-base-commit: 053f5dc43bd45ca72b2775cbfcbfa9ad3853519b
+ .../si/simplex-chat-desktop/package.nix       | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+index 4a1369008a21..4d52355cd667 100644
+--- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
++++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+@@ -3,17 +3,29 @@
+   appimageTools,
+   fetchurl,
+   gitUpdater,
++  stdenv,
+ }:
+ 
+ let
+   pname = "simplex-chat-desktop";
+   version = "6.4.8";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+-    hash = "sha256-2XyA4UZ9EMzFnFNFFek1ka2MURBFFKyMolGMYZPD5Zw=";
++  sources = {
++    "aarch64-linux" = fetchurl {
++      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-aarch64.AppImage";
++      hash = "sha256-CvHwYKbieRYbBKUCoKAa11rTy5Opdfb7FKS4poantKs=";
++    };
++    "x86_64-linux" = fetchurl {
++      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
++      hash = "sha256-2XyA4UZ9EMzFnFNFFek1ka2MURBFFKyMolGMYZPD5Zw=";
++    };
+   };
+ 
++  inherit (stdenv.hostPlatform) system;
++  throwSystem = throw "simplex-chat-desktop: Unsupported system: ${system}";
++
++  src = sources.${system} or throwSystem;
++
+   appimageContents = appimageTools.extract {
+     inherit pname version src;
+   };
+@@ -46,6 +58,9 @@ appimageTools.wrapType2 {
+     changelog = "https://github.com/simplex-chat/simplex-chat/releases/tag/v${version}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ terryg ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
+   };
+ }
