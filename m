@@ -1,27 +1,16 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polar-bookshelf1: move to live src on sourceforge
-Date: Mon, 22 Dec 2025 19:11:59 +0000
-Message-ID: <473054.rc2640961898@nixpkgs.nixlore.dev>
-In-Reply-To: <473054.rc2640372411@nixpkgs.nixlore.dev>
-References: <473054@nixpkgs.nixlore.dev> <473054.rc2640372411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polar-bookshelf: move to live src on sourceforge
+Date: Mon, 22 Dec 2025 19:16:43 +0000
+Message-ID: <473053.c3683792401@nixpkgs.nixlore.dev>
+In-Reply-To: <473053@nixpkgs.nixlore.dev>
+References: <473053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473054#discussion_r2640961898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473053#issuecomment-3683792401
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polar-bookshelf1/package.nix b/pkgs/by-name/po/polar-bookshelf1/package.nix
-> @@ -42,11 +42,11 @@
-> [...]
->    pname = "polar-bookshelf1";
-> -  version = "1.100.14";
-> +  version = "1.100.13";
->  
->    src = fetchurl {
-> -    url = "https://github.com/burtonator/polar-bookshelf/releases/download/v${version}/polar-bookshelf-${version}-amd64.deb";
-> -    hash = "sha256-5xa+Nwu0p1x5DLn1GNI0HDt7GtBGoFQ/9qGTeq9uBgU=";
-> +    url = "https://sourceforge.net/projects/polar-bookshelf.mirror/files/v${version}/polar-bookshelf-${version}-amd64.deb";
 
-changed to use mirror -- pruned both the package and its src attribute then rebuilt. It should build
+Commenting to confirm that I have locally built both the src and package locally
