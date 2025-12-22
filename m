@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpst: fix build with gcc15
-Date: Mon, 22 Dec 2025 07:42:48 +0000
-Message-ID: <473204.closed.1766389368@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 07:42:51 +0000
+Message-ID: <473204.reopened.1766389371@nixpkgs.nixlore.dev>
 In-Reply-To: <473204@nixpkgs.nixlore.dev>
 References: <473204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
