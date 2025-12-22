@@ -1,13 +1,13 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] apache-airflow: 2.10.5 -> 3.1.6
-Date: Mon, 22 Dec 2025 11:48:10 +0000
-Message-ID: <434461.rc2639610555@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 11:52:31 +0000
+Message-ID: <434461.rc2639620561@nixpkgs.nixlore.dev>
 In-Reply-To: <434461.rc2630706273@nixpkgs.nixlore.dev>
 References: <434461@nixpkgs.nixlore.dev> <434461.rc2630706273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461#discussion_r2639610555
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434461#discussion_r2639620561
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        };
 > +      });
 
-These are basically dependencies pins (AF is very strict for some reason), thus relying on master might break in future.
+I see. I don't think that's an argument for pinning these versions ahead of time, though - it's not how Nixpkgs generally operates. We should only add overrides if they are actually needed.
