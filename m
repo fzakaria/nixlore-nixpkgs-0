@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: add missing optional dependency
-Date: Mon, 22 Dec 2025 16:54:11 +0000
-Message-ID: <471410.c3682911802@nixpkgs.nixlore.dev>
-In-Reply-To: <471410@nixpkgs.nixlore.dev>
-References: <471410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x265: fix build with structuredAttrs, clean up
+Date: Mon, 22 Dec 2025 17:25:00 +0000
+Message-ID: <471512.rc2640625237@nixpkgs.nixlore.dev>
+In-Reply-To: <471512.rc2639252837@nixpkgs.nixlore.dev>
+References: <471512@nixpkgs.nixlore.dev> <471512.rc2639252837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471410#issuecomment-3682911802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471512#discussion_r2640625237
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thanegill wants to merge this PR.
+> diff --git a/pkgs/by-name/x2/x265/package.nix b/pkgs/by-name/x2/x265/package.nix
+> @@ -128,46 +126,49 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (lib.cmakeBool "CROSS_COMPILE_ARM64" stdenv.hostPlatform.isAarch64)
+>    ];
+>  
+>    preConfigure =
+>      lib.optionalString multibitdepthSupport ''
+> -      cmake -B build-10bits $cmakeFlags "''${cmakeFlagsArray[@]}" $cmakeStaticLibFlags
+> -      cmake -B build-12bits $cmakeFlags "''${cmakeFlagsArray[@]}" $cmakeStaticLibFlags -DMAIN12=ON
+> +      cmake -B build-10bits "''${cmakeFlags[@]}" "''${cmakeFlagsArray[@]}" "''${cmakeStaticLibFlags[@]}"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: thanegill is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thanegill is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+With `__structuredAttrs = false` (implict), `$cmakeFlags` will just be a (space separated) string, but with `__structuredAttrs = true` it is an array. If we don't make this change, we only get the first element of that array. And if we don't put quotes around it elements of the array might be split on their internal spaces. Conversely, the change is backwards compatible since `${cmakeFlags[@]}` is just the same as `${cmakeFlags}` if it is a string.
