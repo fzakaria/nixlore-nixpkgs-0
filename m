@@ -1,60 +1,93 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_meilisearch_1.30.1_=E2=86=92_1.31.0?=
-Date: Mon, 22 Dec 2025 18:02:42 +0000
-Message-ID: <473374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.16.4 -> 1.16.5
+Date: Mon, 22 Dec 2025 18:06:10 +0000
+Message-ID: <473370.c3683255015@nixpkgs.nixlore.dev>
+In-Reply-To: <473370@nixpkgs.nixlore.dev>
+References: <473370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473374
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473370#issuecomment-3683255015
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 473370`
+Commit: [`d9d665cbd886ed8502d7608ac103291ccee00386`](https://github.com/NixOS/nixpkgs/commit/d9d665cbd886ed8502d7608ac103291ccee00386) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9d665cbd886ed8502d7608ac103291ccee00386..pull/473370/head))
+Merge: [`0af9bbecb7f42ef9cb8c7a37d631ee126ec784c4`](https://github.com/NixOS/nixpkgs/commit/0af9bbecb7f42ef9cb8c7a37d631ee126ec784c4)
 
-meilisearch
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20439508985
 
-### Upstream version
+Download packages from cache:
 
-1.31.0
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-473370-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/j0m904dbiqb4xrfcqdp37zxpswv8iggf-cargo-binstall-1.16.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-473370-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/vz0yjrr9djbqbhc7dq3vll0a7gi1dqry-cargo-binstall-1.16.5
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-473370-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/9bfp8x8lwg2k6l4isyak9knx0q51yzrk-cargo-binstall-1.16.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-473370-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/n78m1aa8n4q1ld85wn7q1yv9xqxqn73c-cargo-binstall-1.16.5
+```
+---
+### `x86_64-linux`
 
-### Nixpkgs version
+  :white_check_mark: 1 package built:
 
-1.30.1
-
-### Changelog
-
-https://github.com/meilisearch/meilisearch/releases/tag/v1.31.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@happysalada  @bbenno 
+- cargo-binstall
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- cargo-binstall
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/473374
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cargo-binstall
