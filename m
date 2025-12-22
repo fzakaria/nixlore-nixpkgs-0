@@ -1,56 +1,31 @@
-From: "concatime" <concatime@users.noreply.github.com>
+From: "Issam E. Maghni" <issam.e.maghni@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdb: rename host to target
-Date: Mon, 22 Dec 2025 15:30:01 +0000
-Message-ID: <473325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdb: fix mainProgram when cross-compiling
+Date: Mon, 22 Dec 2025 15:30:02 +0000
+Message-ID: <473325.patch.0b28ac5755bb@nixpkgs.nixlore.dev>
+In-Reply-To: <473325@nixpkgs.nixlore.dev>
+References: <473325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473325/commits/0b28ac5755bb9235da74dba7bba9e728d6083a8f
 X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-compiled GDB with `hostCpuOnly` set to true can debug the target architecture, not the host architecture. For example, on my machine, `pkgsCross.arm-embedded.buildPackages.gdbHostCpuOnly` is compiled with `--host=x86_64-unknown-linux-gnu --target=arm-none-eabi`, and is meant to debug ARM, even if its name would make you think it's for x86-64.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-  - [x] Most probably.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gd/gdb/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473325
-base-commit: 4d02982533025b1b278b3a0dff180ec9b64968fa
+diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
+index f0fc625aff49..331de2cd6431 100644
+--- a/pkgs/by-name/gd/gdb/package.nix
++++ b/pkgs/by-name/gd/gdb/package.nix
+@@ -212,7 +212,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "GNU Project debugger";
+-    mainProgram = "gdb";
++    mainProgram = targetPrefix + "gdb";
+     longDescription = ''
+       GDB, the GNU Project debugger, allows you to see what is going
+       on `inside' another program while it executes -- or what another
