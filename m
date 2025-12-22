@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] virtualbox: patch high cpu usage with NAT networking
-Date: Mon, 22 Dec 2025 02:47:56 +0000
-Message-ID: <473146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: patch high cpu usage with NAT networking
+Date: Mon, 22 Dec 2025 02:47:57 +0000
+Message-ID: <473146.patch.7a8966101b19@nixpkgs.nixlore.dev>
+In-Reply-To: <473146@nixpkgs.nixlore.dev>
+References: <473146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473146/commits/7a8966101b199692221458b20fbdc761ff585fad
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472783.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/VirtualBox/virtualbox/issues/356
+(cherry picked from commit 17f18f4fd578c68c2feff493c873b853acaed639)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473146
-base-commit: 6227e800e4c1996862d7c1b65b67149bae56e76f
+ pkgs/applications/virtualization/virtualbox/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 3694ae88d1e5..68e87ce9b798 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -231,6 +231,14 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://salsa.debian.org/pkg-virtualbox-team/virtualbox/-/raw/8028d88e6876ca5977de13c58b54e243229efe98/debian/patches/16-no-update.patch";
+         hash = "sha256-AGtFsRjwd8Yw296eqX3NC2TUptAhpFTRaOMutiheQ6Y=";
+       })
++      # NAT network shouldn't fully saturate one CPU
++      # https://github.com/VirtualBox/virtualbox/issues/356
++      (fetchpatch {
++        name = "vbox-nat-cpu.patch";
++        url = "https://github.com/VirtualBox/virtualbox/commit/efa378dadd192af8fbce331e9ec66fb36d65ad3d.diff";
++        hash = "sha256-7u3kSszv77leZdMs911TzAchU5mBqmNpgvuZDQaY9To=";
++        hunks = [ "2-" ];
++      })
+     ]
+     ++ [ ./extra_symbols.patch ]
+     # When hardening is enabled, we cannot use wrapQtApp to ensure that VirtualBoxVM sees
