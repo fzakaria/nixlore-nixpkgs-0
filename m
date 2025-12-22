@@ -1,22 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coq-tools: remove siraben from maintainers
-Date: Mon, 22 Dec 2025 02:16:41 +0000
-Message-ID: <472988.rc2638403331@nixpkgs.nixlore.dev>
-In-Reply-To: <472988@nixpkgs.nixlore.dev>
-References: <472988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: add support for auto-login
+Date: Mon, 22 Dec 2025 02:16:58 +0000
+Message-ID: <473013.r3602338670@nixpkgs.nixlore.dev>
+In-Reply-To: <473013@nixpkgs.nixlore.dev>
+References: <473013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472988#discussion_r2638403331
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473013#pullrequestreview-3602338670
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -102,6 +102,7 @@ mapAliases {
->    CommonMark = throw "'CommonMark' has been renamed to/replaced by 'commonmark'"; # Converted to throw 2025-10-29
->    ConfigArgParse = throw "'ConfigArgParse' has been renamed to/replaced by 'configargparse'"; # Converted to throw 2025-10-29
->    configshell = throw "'configshell' has been renamed to/replaced by 'configshell-fb'"; # Converted to throw 2025-10-29
-> +  coq-tools = throw "coq-tools has been removed"; # added 2025-12-21
+Approved.
 
-Also reason
+Diff LGTM.
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
