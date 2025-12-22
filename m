@@ -1,32 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mas: add unsupported system throw
-Date: Mon, 22 Dec 2025 14:50:29 +0000
-Message-ID: <473308.patch.33059472aeb2@nixpkgs.nixlore.dev>
-In-Reply-To: <473308@nixpkgs.nixlore.dev>
-References: <473308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] python3Packages.werkzeug: 3.1.3 -> 3.1.4
+Date: Mon, 22 Dec 2025 14:51:31 +0000
+Message-ID: <473309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473308/commits/33059472aeb23cfede5b792a8c2f649929dc8aed
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473309
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mas/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #472581.
 
-diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-index f6d23f94f493..618c20bedaaf 100644
---- a/pkgs/by-name/ma/mas/package.nix
-+++ b/pkgs/by-name/ma/mas/package.nix
-@@ -26,7 +26,8 @@ stdenvNoCC.mkDerivation rec {
-             hash = "sha256-8zaZOPOCyLHOFmHhviJXIy5SB5trqQM/MFHhB9ygilQ=";
-           };
-         }
--        .${stdenvNoCC.hostPlatform.system};
-+        .${stdenvNoCC.hostPlatform.system}
-+          or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-     in
-     fetchurl {
-       url = "https://github.com/mas-cli/mas/releases/download/v${version}/mas-${version}-${sources.arch}.pkg";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473309
+base-commit: 7f0e8edef5187e211cb4eda0b9e6fa5e8a062d95
