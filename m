@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.405.0 -> 1.406.0
-Date: Mon, 22 Dec 2025 09:39:09 +0000
-Message-ID: <473176.c3681245107@nixpkgs.nixlore.dev>
-In-Reply-To: <473176@nixpkgs.nixlore.dev>
-References: <473176@nixpkgs.nixlore.dev>
+Subject: lib.cli.toCommandLine - handle format with space separator
+Date: Mon, 22 Dec 2025 09:40:07 +0000
+Message-ID: <473224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473176#issuecomment-3681245107
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473224
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+Found in https://github.com/NixOS/nixpkgs/pull/471996, `lib.cli.toCommandLine` treats format with space separator as one argv, but most programs should treat it as two:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages.
+```
+nix-repl> flagFormat = o: { option = "--${o}"; sep = " "; explicitBool = false; }
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+nix-repl> lib.cli.toCommandLine flagFormat { a = "1"; }
+[ "--a 1" ]
+```
+
+I guess most programs should accept `[ "--a" "1" ]` rather than `[ "--a 1" ]`.
+
+CC @Gabriella439 @Profpatsch @lukaswrz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473224
