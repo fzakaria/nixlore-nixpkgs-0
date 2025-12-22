@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-leptos: 0.3.1 -> 0.3.2
-Date: Mon, 22 Dec 2025 06:50:35 +0000
-Message-ID: <473192.patch.1ccc2facd61a@nixpkgs.nixlore.dev>
-In-Reply-To: <473192@nixpkgs.nixlore.dev>
-References: <473192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 1.1.11 -> 1.1.13
+Date: Mon, 22 Dec 2025 06:51:45 +0000
+Message-ID: <473190.c3680704924@nixpkgs.nixlore.dev>
+In-Reply-To: <473190@nixpkgs.nixlore.dev>
+References: <473190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473192/commits/1ccc2facd61a812cc77044380a64dc21e4a02fe3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473190#issuecomment-3680704924
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-leptos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-leptos/package.nix b/pkgs/by-name/ca/cargo-leptos/package.nix
-index fc39e5873694..04d00cb690ae 100644
---- a/pkgs/by-name/ca/cargo-leptos/package.nix
-+++ b/pkgs/by-name/ca/cargo-leptos/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-leptos";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "leptos-rs";
-     repo = "cargo-leptos";
-     rev = "v${version}";
--    hash = "sha256-vQZpw0hnBQRXmt4KsThcVwLtRwSpbjaGfojCIgfOn7E=";
-+    hash = "sha256-aH7b9Dbz4vbh9X4RuhFdmu2U1sgGgbLUZxmwhVxW248=";
-   };
- 
--  cargoHash = "sha256-WlzkTZHWDkE2rhH+fi8+aa/mkjBEVwQK8cTxd2JUuZ8=";
-+  cargoHash = "sha256-P+mavyLehmujVKBRLmK80T/o7Lu8rl8E0LzV23c6fJA=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473190`
+Commit: `95c404410f42ab88260247e4c77a0459bc01c8eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fheroes2
+- nixpkgs-manual
