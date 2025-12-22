@@ -1,28 +1,28 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/40] mate.mate-netbook: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:23 +0000
-Message-ID: <473445.patch.f3788140aa09@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/40] mate.mate-notification-daemon: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:24 +0000
+Message-ID: <473445.patch.b7021ec05a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/f3788140aa0943b919e5f601ea47b96bfb516d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/b7021ec05a9e98361ce1f1cd0ce748cf96efe07c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-netbook/default.nix | 14 +++++++++-----
+ .../mate/mate-notification-daemon/default.nix      | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-netbook/default.nix b/pkgs/desktops/mate/mate-netbook/default.nix
-index 7a3ae7a232f5..61e8b2a2b9a5 100644
---- a/pkgs/desktops/mate/mate-netbook/default.nix
-+++ b/pkgs/desktops/mate/mate-netbook/default.nix
-@@ -10,10 +10,10 @@
-   libXtst,
-   mate,
+diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
+index 90a7da31b9dc..e2fa4aef56d0 100644
+--- a/pkgs/desktops/mate/mate-notification-daemon/default.nix
++++ b/pkgs/desktops/mate/mate-notification-daemon/default.nix
+@@ -17,10 +17,10 @@
+   mate-desktop,
+   mate-panel,
    wrapGAppsHook3,
 -  mateUpdateScript,
 +  gitUpdater,
@@ -30,32 +30,32 @@ index 7a3ae7a232f5..61e8b2a2b9a5 100644
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-netbook";
-   version = "1.26.0";
+   pname = "mate-notification-daemon";
+   version = "1.28.5";
    outputs = [
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-netbook-${finalAttrs.version}.tar.xz";
-     sha256 = "12gdy69nfysl8vmd8lv8b0lknkaagplrrz88nh6n0rmjkxnipgz3";
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "mate-desktop";
+     repo = "mate-notification-daemon";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-6N6lD63JL9xAtALn9URjYiCEhMZBC9TfIsrdalyY3YY=";
    };
  
-@@ -42,7 +42,11 @@ stdenv.mkDerivation rec {
+@@ -61,7 +61,11 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
 -  passthru.updateScript = mateUpdateScript { inherit pname; };
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-netbook";
++    url = "https://git.mate-desktop.org/mate-notification-daemon";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
  
    meta = {
-     description = "MATE utilities for netbooks";
-@@ -62,4 +66,4 @@ stdenv.mkDerivation rec {
+     description = "Notification daemon for MATE Desktop";
+@@ -74,4 +78,4 @@ stdenv.mkDerivation rec {
      platforms = lib.platforms.unix;
      teams = [ lib.teams.mate ];
    };
