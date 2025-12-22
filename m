@@ -1,16 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.18.1 -> 6.18.2
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_zen: 6.18.1 -> 6.18.2
 Date: Mon, 22 Dec 2025 20:49:52 +0000
-Message-ID: <473389.c3684111764@nixpkgs.nixlore.dev>
-In-Reply-To: <473389@nixpkgs.nixlore.dev>
-References: <473389@nixpkgs.nixlore.dev>
+Message-ID: <473409.patch.9cac5568b860@nixpkgs.nixlore.dev>
+In-Reply-To: <473409@nixpkgs.nixlore.dev>
+References: <473409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473389#issuecomment-3684111764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473409/commits/9cac5568b860649d131e5e9547cef9e59e34f69c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #473409
+(cherry picked from commit 984fd7e251c5d9045ce756de20d601b7480fafbb)
+---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index abf486c1d899..81bd5ec9bb0c 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -16,9 +16,9 @@ let
+   variants = {
+     # ./update-zen.py zen
+     zen = {
+-      version = "6.18.1"; # zen
+-      suffix = "zen1"; # zen
+-      sha256 = "1y3xp1zf6d1vxqb6crnpp1wn6j4xfcpjd11k05h85ggsq3ry10z5"; # zen
++      version = "6.18.2"; # zen
++      suffix = "zen2"; # zen
++      sha256 = "1jagav0yp2s09461wrn7vjmhvb92qnhlqdhx6pdza21zbzbscpvj"; # zen
+       isLqx = false;
+     };
+     # ./update-zen.py lqx
