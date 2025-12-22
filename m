@@ -1,17 +1,36 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sharutils: fix build for gcc 15
-Date: Mon, 22 Dec 2025 12:56:45 +0000
-Message-ID: <473185.r3603992430@nixpkgs.nixlore.dev>
-In-Reply-To: <473185@nixpkgs.nixlore.dev>
-References: <473185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512211 -> 0.1.202512221
+Date: Mon, 22 Dec 2025 12:57:03 +0000
+Message-ID: <473232.c3681999222@nixpkgs.nixlore.dev>
+In-Reply-To: <473232@nixpkgs.nixlore.dev>
+References: <473232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473185#pullrequestreview-3603992430
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473232#issuecomment-3681999222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473232`
+Commit: `31392fee10a7e33754fc1767196b668abc3cc90c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
