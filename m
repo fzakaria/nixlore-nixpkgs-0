@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rcu: 4.0.30 -> 4.0.31
-Date: Mon, 22 Dec 2025 15:03:29 +0000
-Message-ID: <473307.merged.1766415809@nixpkgs.nixlore.dev>
-In-Reply-To: <473307@nixpkgs.nixlore.dev>
-References: <473307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.{synchronizer,smtml},owi: update
+Date: Mon, 22 Dec 2025 15:03:42 +0000
+Message-ID: <473303.r3604414765@nixpkgs.nixlore.dev>
+In-Reply-To: <473303@nixpkgs.nixlore.dev>
+References: <473303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473307
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473303#pullrequestreview-3604414765
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 7f5345af8c7b540f13b99adb849281ef4513564a.
+Approved.
+
+Diff lgtm if it builds
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
