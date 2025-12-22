@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.exdown: set src.extension to zip, update src.hash
-Date: Mon, 22 Dec 2025 20:04:25 +0000
-Message-ID: <473323.r3605564110@nixpkgs.nixlore.dev>
-In-Reply-To: <473323@nixpkgs.nixlore.dev>
-References: <473323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] easyeffects: 8.0.6 -> 8.0.8
+Date: Mon, 22 Dec 2025 20:06:08 +0000
+Message-ID: <473404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473323#pullrequestreview-3605564110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473404
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #470642.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473404
+base-commit: c9ff873285ac42349df458662f19f1293b2cfc24
