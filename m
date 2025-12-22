@@ -1,40 +1,24 @@
-From: "Boldi Koller" <boldi.koller@wtss.eu>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbvisualizer: 25.1.5 -> 25.2.6
-Date: Mon, 22 Dec 2025 13:58:23 +0000
-Message-ID: <473295.patch.9dc775818009@nixpkgs.nixlore.dev>
-In-Reply-To: <473295@nixpkgs.nixlore.dev>
-References: <473295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrizer: Allow multiarch builds to work
+Date: Mon, 22 Dec 2025 14:01:53 +0000
+Message-ID: <473274.rc2639976615@nixpkgs.nixlore.dev>
+In-Reply-To: <473274.rc2639876338@nixpkgs.nixlore.dev>
+References: <473274@nixpkgs.nixlore.dev> <473274.rc2639876338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473295/commits/9dc775818009db7a3749735c84b10778596204ae
-X-GitHub-Login: boldikoller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473274#discussion_r2639976615
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbvisualizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
+> @@ -54,7 +54,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    postInstall = ''
+>      mkdir -p $out/lib/xrizer/$platformPath
+> -    ln -s "$out/lib/libxrizer.so" "$out/lib/xrizer/$platformPath/vrclient.so"
+> +    mv "$out/lib/libxrizer.so" "$out/lib/libxrizer_$platformLibName.so"
+> +    ln -s "$out/lib/libxrizer_$platformLibName.so" "$out/lib/xrizer/$platformPath/vrclient.so"
 
-diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
-index b39849ebe237..ffcfa1424829 100644
---- a/pkgs/by-name/db/dbvisualizer/package.nix
-+++ b/pkgs/by-name/db/dbvisualizer/package.nix
-@@ -13,7 +13,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  version = "25.1.5";
-+  version = "25.2.6";
- 
-   src =
-     let
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "https://www.dbvis.com/product_download/dbvis-${finalAttrs.version}/media/dbvis_linux_${underscoreVersion}.tar.gz";
--      hash = "sha256-PLYolzwQa9xj6z+r/8jS9tbiR8zVTQKOhtJJBN8dNhI=";
-+      hash = "sha256-yiL0FFkSntwLy/oOkiDQKTvTOUrtbv/9kV+1nLZtMB0=";
-     };
- 
-   strictDeps = true;
+I wasn't sure if removing the file from `$out/lib/libxrizer.so` was a good idea or not, as another project might want to link to it, so I'm fine with that.
