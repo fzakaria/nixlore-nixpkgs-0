@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-termfilechooser: 1.2.1 -> 1.3.0
-Date: Mon, 22 Dec 2025 03:42:34 +0000
-Message-ID: <472484.c3680279018@nixpkgs.nixlore.dev>
-In-Reply-To: <472484@nixpkgs.nixlore.dev>
-References: <472484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 0.9.16 -> 0.9.17
+Date: Mon, 22 Dec 2025 03:42:35 +0000
+Message-ID: <472303.c3680279057@nixpkgs.nixlore.dev>
+In-Reply-To: <472303@nixpkgs.nixlore.dev>
+References: <472303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472484#issuecomment-3680279018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472303#issuecomment-3680279057
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
