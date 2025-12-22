@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Mon, 22 Dec 2025 11:53:43 +0000
-Message-ID: <459254.rc2639622868@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 12:04:12 +0000
+Message-ID: <459254.rc2639659299@nixpkgs.nixlore.dev>
 In-Reply-To: <459254.rc2639596836@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev> <459254.rc2639596836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2639622868
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2639659299
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      install
 > +  fi
 
-This part of the code is executed only when the file `composer.lock` exists. I did this in case the `composerVendor` attribute is provided, without `composer.lock` file. Do you think we should change that? What alternative do you propose?
+> I did this in case the composerVendor attribute is provided, without composer.lock file. Do you think we should change that?
+
+Can you remind me in what cases we run into this, please?
