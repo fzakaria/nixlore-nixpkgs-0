@@ -1,89 +1,55 @@
-From: "Valyn Tyler" <git@valyntyler.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yaziFlavors.gruvbox-dark: init
-Date: Mon, 22 Dec 2025 16:44:15 +0000
-Message-ID: <473362.patch.a0877fad588b@nixpkgs.nixlore.dev>
-In-Reply-To: <473362@nixpkgs.nixlore.dev>
-References: <473362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] crabfit-api: regenerate lockfile, mark vulnerable
+Date: Mon, 22 Dec 2025 16:44:21 +0000
+Message-ID: <473363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473362/commits/a0877fad588bd06fa91cd54447b6e98dd58b2f58
-X-GitHub-Login: valyntyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473363
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fedi Jamoussi <Fedi.Jamoussi@protonmail.ch>
----
- pkgs/by-name/ya/yazi/flavors/default.nix      | 13 +++++++++
- .../ya/yazi/flavors/gruvbox-dark/default.nix  | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/flavors/default.nix
- create mode 100644 pkgs/by-name/ya/yazi/flavors/gruvbox-dark/default.nix
+The lockfile regeneration doesn't fix many vulnerabilities (hence the drop on master), but it helps with some. The remaining vulnerabilities are still unacceptable to be present in a web application we package, I think.
 
-diff --git a/pkgs/by-name/ya/yazi/flavors/default.nix b/pkgs/by-name/ya/yazi/flavors/default.nix
-new file mode 100644
-index 000000000000..6b781c3f6f74
---- /dev/null
-+++ b/pkgs/by-name/ya/yazi/flavors/default.nix
-@@ -0,0 +1,13 @@
-+{
-+  lib,
-+  callPackage,
-+}:
-+let
-+  root = ./.;
-+  call = name: callPackage (root + "/${name}") { };
-+in
-+lib.pipe root [
-+  builtins.readDir
-+  (lib.filterAttrs (_: type: type == "directory"))
-+  (builtins.mapAttrs (name: _: call name))
-+]
-diff --git a/pkgs/by-name/ya/yazi/flavors/gruvbox-dark/default.nix b/pkgs/by-name/ya/yazi/flavors/gruvbox-dark/default.nix
-new file mode 100644
-index 000000000000..86a67255ce8a
---- /dev/null
-+++ b/pkgs/by-name/ya/yazi/flavors/gruvbox-dark/default.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+}:
-+stdenv.mkDerivation {
-+  pname = "gruvbox-dark";
-+  version = "0-unstable-2026-05-13";
-+  src = fetchFromGitHub {
-+    owner = "bennyyip";
-+    repo = "gruvbox-dark.yazi";
-+    rev = "619fdc5844db0c04f6115a62cf218e707de2821e";
-+    hash = "sha256-Y/i+eS04T2+Sg/Z7/CGbuQHo5jxewXIgORTQm25uQb4=";
-+  };
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D $src/* -t $out
-+
-+    runHook postInstall
-+  '';
-+  meta = {
-+    description = "Gruvbox Dark Flavor for Yazi";
-+    homepage = "https://github.com/bennyyip/gruvbox-dark.yazi";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [valyntyler];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ce0720b47d2..4cf745d7ac6a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14131,6 +14131,8 @@ with pkgs;
- 
-   yaziPlugins = recurseIntoAttrs (callPackage ../by-name/ya/yazi/plugins { });
- 
-+  yaziFlavors = recurseIntoAttrs (callPackage ../by-name/ya/yazi/flavors { });
-+
-   dillo = callPackage ../by-name/di/dillo/package.nix {
-     fltk = fltk13;
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473363
+base-commit: 725ceceb184d1346e488549f80809ee24d96dbc6
