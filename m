@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tk-safe: 25.10.2 -> 25.12.0
-Date: Mon, 22 Dec 2025 13:21:51 +0000
-Message-ID: <473289.patch.a1f3cf0cbce6@nixpkgs.nixlore.dev>
-In-Reply-To: <473289@nixpkgs.nixlore.dev>
-References: <473289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrizer: Allow multiarch builds to work
+Date: Mon, 22 Dec 2025 13:24:05 +0000
+Message-ID: <473274.rc2639874552@nixpkgs.nixlore.dev>
+In-Reply-To: <473274.patch.261e6a65d9b1@nixpkgs.nixlore.dev>
+References: <473274@nixpkgs.nixlore.dev> <473274.patch.261e6a65d9b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473289/commits/a1f3cf0cbce699aa3c9a80dbe64ba468d0c49e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473274#discussion_r2639874552
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tk/tk-safe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
+> @@ -72,10 +80,6 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      license = lib.licenses.gpl3Only;
+>      maintainers = with lib.maintainers; [ Scrumplex ];
+> -    platforms = [
+> -      "x86_64-linux"
+> -      "i686-linux"
+> -      "aarch64-linux"
+> -    ];
+> +    platforms = lib.platforms.linux;
 
-diff --git a/pkgs/by-name/tk/tk-safe/package.nix b/pkgs/by-name/tk/tk-safe/package.nix
-index 9877861b2cd0..93d56e00d86a 100644
---- a/pkgs/by-name/tk/tk-safe/package.nix
-+++ b/pkgs/by-name/tk/tk-safe/package.nix
-@@ -21,12 +21,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tk-safe";
--  version = "25.10.2";
--  revision = "23";
-+  version = "25.12.0";
-+  revision = "24";
- 
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/rLNeIGEaag0TKFQLO0TxF3ARXg3rcTNx_${revision}.snap";
--    hash = "sha512-Al2SOS2X7FO7uuqB1iyZapYP+AJHVqRnPxzupt5N0TwfSCP+N3FgiKN32tzsROoff8hkmQt5En3hFCCh3/UePA==";
-+    hash = "sha512-cAe982qjRgu3GJ1ttY+84ghAzorB1BREcEM+wY6pTW2kJvu5Czu881dPDUXpdSMil99lrtgZ7Mx3bPycDPXmMg==";
-   };
- 
-   desktopItems = [
+`lib.platform.linux` evaluates to: 
+```
+[
+  "aarch64-linux"
+  "armv5tel-linux"
+  "armv6l-linux"
+  "armv7a-linux"
+  "armv7l-linux"
+  "i686-linux"
+  "loongarch64-linux"
+  "m68k-linux"
+  "microblaze-linux"
+  "microblazeel-linux"
+  "mips-linux"
+  "mips64-linux"
+  "mips64el-linux"
+  "mipsel-linux"
+  "powerpc-linux"
+  "powerpc64-linux"
+  "powerpc64le-linux"
+  "riscv32-linux"
+  "riscv64-linux"
+  "s390-linux"
+  "s390x-linux"
+  "x86_64-linux"
+]
+```
+
+We definitely don't support all of these.
