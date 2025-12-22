@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Mon, 22 Dec 2025 12:04:12 +0000
-Message-ID: <459254.rc2639659299@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 13:00:07 +0000
+Message-ID: <459254.rc2639810549@nixpkgs.nixlore.dev>
 In-Reply-To: <459254.rc2639596836@nixpkgs.nixlore.dev>
 References: <459254@nixpkgs.nixlore.dev> <459254.rc2639596836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2639659299
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#discussion_r2639810549
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      install
 > +  fi
 
-> I did this in case the composerVendor attribute is provided, without composer.lock file. Do you think we should change that?
-
-Can you remind me in what cases we run into this, please?
+heck, I don't really remember the reason why it was made I have to check again. brb.
