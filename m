@@ -1,19 +1,30 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Mon, 22 Dec 2025 21:38:29 +0000
-Message-ID: <470774.c3684269843@nixpkgs.nixlore.dev>
-In-Reply-To: <470774@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quickemu: 4.9.7 -> 4.9.7-unstable-2025-12-10
+Date: Mon, 22 Dec 2025 21:58:43 +0000
+Message-ID: <470750.c3684311645@nixpkgs.nixlore.dev>
+In-Reply-To: <470750@nixpkgs.nixlore.dev>
+References: <470750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3684269843
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470750#issuecomment-3684311645
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is working locally
+I replicated your patch with:
 
-Could this be caused by you having an in-store copy of the derivation, while GHA is having to fetch it from upstream?
+```nix
+pkgs.quickemu.overrideAttrs {
+  version = "4.9.7-unstable-2025-12-10";
+  src = fetchFromGitHub {
+    owner = "quickemu-project";
+    repo = "quickemu";
+    rev = "402ce974515b3c409c8648a1ac5ec6b48ee6c835";
+    hash = "sha256-3NEupBOOeZLgd6lYmiLGN1ngDRH98g7JgALac3mXMKk=";
+  };
+  patches= [];
+}
+```
 
-If you can get the `.drv` path or an attr that constructs the actual FOD that's giving you issues, you can use `nix-build --check` to rebuild it and compare the result against what you already have in-store.
+I can confirm this works! Thanks!
