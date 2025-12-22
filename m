@@ -1,82 +1,43 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lx-music-desktop: add desktop item and icons
-Date: Mon, 22 Dec 2025 02:57:27 +0000
-Message-ID: <473149.patch.14d8d4519e68@nixpkgs.nixlore.dev>
-In-Reply-To: <473149@nixpkgs.nixlore.dev>
-References: <473149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] love: fix segfault on Darwin by using CMake build
+Date: Mon, 22 Dec 2025 02:58:19 +0000
+Message-ID: <473150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473149/commits/14d8d4519e68d9a3a2eb7e78f48a0d2376650676
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473150
+X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fe6705cbce4a2c107fdb13d7defd33016fa8934f)
----
- pkgs/by-name/lx/lx-music-desktop/package.nix | 30 ++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+## Description
 
-diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
-index 6dfb17d1c8e2..cf45e52ae796 100644
---- a/pkgs/by-name/lx/lx-music-desktop/package.nix
-+++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
-@@ -6,7 +6,9 @@
-   fetchFromGitHub,
-   replaceVars,
- 
-+  copyDesktopItems,
-   makeWrapper,
-+  makeDesktopItem,
- 
-   electron_37,
-   commandLineArgs ? "",
-@@ -26,6 +28,28 @@ buildNpmPackage rec {
-     hash = "sha256-g4QVpymzoRKIq70aRLXGFmUmIpSiXIZThrp8fumBKTQ=";
-   };
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      categories = [
-+        "Utility"
-+        "AudioVideo"
-+        "Audio"
-+        "Player"
-+        "Music"
-+      ];
-+      desktopName = "LX Music Desktop";
-+      exec = "lx-music-desktop";
-+      genericName = "Music Player";
-+      icon = "lx-music-desktop";
-+      mimeTypes = [ "x-scheme-handler/lxmusic" ];
-+      name = "lx-music-desktop";
-+      startupNotify = false;
-+      startupWMClass = "lx-music-desktop";
-+      terminal = false;
-+      type = "Application";
-+    })
-+  ];
-+
-   patches = [
-     # set electron version and dist dir
-     # disable before-pack: it would copy prebuilt libraries
-@@ -36,6 +60,7 @@ buildNpmPackage rec {
- 
-   nativeBuildInputs = [
-     makeWrapper
-+    copyDesktopItems
-   ];
- 
-   npmDepsHash = "sha256-t6I8ch36Yh6N+qZy4/yr/gSyJ3qdyMWss5LbsagEFMQ=";
-@@ -75,6 +100,11 @@ buildNpmPackage rec {
-     cp -r build/*-unpacked/{locales,resources{,.pak}} "$out/opt/lx-music-desktop"
-     rm "$out/opt/lx-music-desktop/resources/app-update.yml"
- 
-+    for size in 16 32 48 64 128 256 512; do
-+      install -D -m 444 resources/icons/"$size"x"$size".png \
-+        $out/share/icons/hicolor/"$size"x"$size"/apps/lx-music-desktop.png
-+    done
-+
-     runHook postInstall
-   '';
- 
+Fixes segmentation fault in LÖVE (Lua game engine) on Darwin platforms by switching from autotools to CMake build system.
+
+## Problem
+
+The current autotools build doesn't compile `src/common/macosx.mm` (macOS-specific module), leading to stubbed macOS functions that cause segmentation faults on Darwin.
+
+## Solution
+
+This PR switches to CMake for Darwin builds, which properly compiles the macOS module:
+
+- Add `cmake` to `nativeBuildInputs` on Darwin
+- Use CMake `configurePhase` instead of autotools on Darwin  
+- Add custom `installPhase` (CMake doesn't define install target for LÖVE)
+- Fix rpath to point to `libliblove.dylib`
+
+## Impact
+
+This enables LÖVE to work properly on aarch64-darwin (Apple Silicon) and should also work on x86_64-darwin.
+
+## Testing
+
+- **Platform**: M1 Max / macOS 15.7.3
+- **Test**: `nix develop` then `love .` with a test LÖVE project
+- **Before**: Segmentation fault: 11
+- **After**: Application runs successfully
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473150
+base-commit: 0eca44655a068801be6c0caa5375ff45e5c7208b
