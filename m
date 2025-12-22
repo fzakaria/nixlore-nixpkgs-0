@@ -1,24 +1,25 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copilot-cli: Incorrect installation
-Date: Mon, 22 Dec 2025 03:20:04 +0000
-Message-ID: <471997.c3680223508@nixpkgs.nixlore.dev>
-In-Reply-To: <471997@nixpkgs.nixlore.dev>
-References: <471997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/slurm: add extraFlags option to slurmctld service
+Date: Mon, 22 Dec 2025 03:20:16 +0000
+Message-ID: <471996.rc2638512913@nixpkgs.nixlore.dev>
+In-Reply-To: <471996.rc2637933072@nixpkgs.nixlore.dev>
+References: <471996@nixpkgs.nixlore.dev> <471996.rc2637933072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471997#issuecomment-3680223508
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471996#discussion_r2638512913
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for checking, [@jiegec](https://github.com/jiegec)!
-> 
-> The problem seems to be that the nixpkgs build just runs `buildGoModule`, which does not trigger the `package-custom-resources` make target from https://github.com/aws/copilot-cli/blob/mainline/Makefile.
-> 
-> The Homebrew formula has probably been fixed in the meantime and just runs `make`, which includes that target.
-> 
-> I see two possible solutions:
-> 
->     * add `make package-custom-resources` to the build
-I prefer this one.
+> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+> @@ -83,6 +83,25 @@ in
+>              slurm to work properly (see `services.munge.password`).
+>            '';
+>          };
+> +
+> +        flag = lib.mkOption {
+
+> Using `flags` or `extraFlags` would be better
+
+Done.
