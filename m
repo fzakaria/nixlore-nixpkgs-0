@@ -1,53 +1,56 @@
-From: "hgl" <hgl@users.noreply.github.com>
+From: "Glen Huang" <me@glenhuang.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] datamodel-code-generator: 0.35.0 -> 0.52.1
-Date: Mon, 22 Dec 2025 06:01:51 +0000
-Message-ID: <473181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datamodel-code-generator: 0.35.0 -> 0.52.1
+Date: Mon, 22 Dec 2025 06:01:52 +0000
+Message-ID: <473181.patch.73d8f4939fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <473181@nixpkgs.nixlore.dev>
+References: <473181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473181/commits/73d8f4939fe43b99d1e7f9383a76a2950b7979c1
 X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../datamodel-code-generator/default.nix               | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473181
-base-commit: c4c4c0fc51bf3b24b97e32f3def5a8dbf7cb4c5e
+diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+index 7fed821d24f6..4696da6e0105 100644
+--- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
++++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+@@ -23,18 +23,21 @@
+   pytestCheckHook,
+   pyyaml,
+   toml,
++  time-machine,
++  inline-snapshot,
++  watchfiles,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "datamodel-code-generator";
+-  version = "0.35.0";
++  version = "0.52.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "koxudaxi";
+     repo = "datamodel-code-generator";
+     tag = version;
+-    hash = "sha256-whhyTkX3R76idVNmY/6O9aVDU7DSvDtLq7JK0NJXn0U=";
++    hash = "sha256-zkHqzAaEZdXt8EZVeS8lCkojaWa9EnzVXn+sxmvEv0U=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -75,6 +78,9 @@ buildPythonPackage rec {
+     pytest-benchmark
+     pytest-mock
+     pytestCheckHook
++    time-machine
++    inline-snapshot
++    watchfiles
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
+ 
