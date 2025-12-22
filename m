@@ -1,17 +1,17 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "miampf" <miampf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-12-14_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 22 Dec 2025 08:55:05 +0000
-Message-ID: <473161.r3603184847@nixpkgs.nixlore.dev>
-In-Reply-To: <473161@nixpkgs.nixlore.dev>
-References: <473161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanri: 0.8.1 -> 0.8.2
+Date: Mon, 22 Dec 2025 08:55:47 +0000
+Message-ID: <473126.r3603188073@nixpkgs.nixlore.dev>
+In-Reply-To: <473126@nixpkgs.nixlore.dev>
+References: <473126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473161#pullrequestreview-3603184847
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473126#pullrequestreview-3603188073
+X-GitHub-Login: miampf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
+Reviewed-by: miampf <miampf@users.noreply.github.com>
