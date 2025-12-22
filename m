@@ -1,77 +1,61 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "okt" <okt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.ray: fix the eval
-Date: Mon, 22 Dec 2025 22:29:16 +0000
-Message-ID: <473427.patch.a26a9727af4d@nixpkgs.nixlore.dev>
-In-Reply-To: <473427@nixpkgs.nixlore.dev>
-References: <473427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/btrfs: use blake2b instead of blake2b_generic for kernel 6.19+
+Date: Mon, 22 Dec 2025 22:30:23 +0000
+Message-ID: <473428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473427/commits/a26a9727af4d728db25f2bf5df1d3631ad7ad6f8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473428
+X-GitHub-Login: okt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails in an obscure way
-by trying to evaluate set as a string:
+Upstream renamed the blake2b module in https://github.com/torvalds/linux/commit/fa3ca9bfe3f001ed306cb3ce9761dacffbe143f8
 
-    $ nix build -f. python314Packages.ray.src
-    error:
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at pkgs/development/python-modules/ray/default.nix:116:5:
-          115|     in
-          116|     fetchPypi {
-             |     ^
-          117|       inherit pname version format;
+Quoting from upstream:
 
-       … while evaluating a branch condition
-         at lib/customisation.nix:199:7:
-          198|       in
-          199|       if isAttrs result then
-             |       ^
-          200|         result
+> Replace blake2b_generic.c with a new file blake2b.c which implements the
+> BLAKE2b crypto_shash algorithms on top of the BLAKE2b library API.
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+This fixes building the system when using `linuxPackages_testing` (6.19+) with BTRFS:
 
-       error: cannot coerce a set to a string: { }
+```
+modprobe: FATAL: Module blake2b_generic not found in directory /nix/store/.../lib/modules/6.19.0-rc1
+```
 
-After the change the failure is reported via catchable `throw`:
+Unlike the sha256 → sha256_generic change (#434430), the module names are truly different between kernel versions (`blake2b_generic.ko` vs `blake2b.ko`), so this uses version detection to select the correct module name.
 
-    $ nix build -f. python314Packages.ray.src
-    error:
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at pkgs/development/python-modules/ray/default.nix:116:5:
-          115|     in
-          116|     fetchPypi {
-             |     ^
-          117|       inherit pname version format;
+## Things done
 
-       … while evaluating a branch condition
-         at lib/customisation.nix:199:7:
-          198|       in
-          199|       if isAttrs result then
-             |       ^
-          200|         result
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]: `systemd-initrd-btrfs-raid`, `swap-file-btrfs`, `bees`
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-       error: No hash specified for 'x86_64-linux.cp314'
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/ray/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
-index 5a3c141bf44e..3041b01a1141 100644
---- a/pkgs/development/python-modules/ray/default.nix
-+++ b/pkgs/development/python-modules/ray/default.nix
-@@ -119,7 +119,9 @@ buildPythonPackage rec {
-       python = pyShortVersion;
-       abi = pyShortVersion;
-       platform = platforms.${stdenv.hostPlatform.system} or { };
--      sha256 = hashes.${stdenv.hostPlatform.system}.${pyShortVersion} or { };
-+      sha256 =
-+        hashes.${stdenv.hostPlatform.system}.${pyShortVersion}
-+          or (throw "No hash specified for '${stdenv.hostPlatform.system}.${pyShortVersion}'");
-     };
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+GitHub: https://github.com/NixOS/nixpkgs/pull/473428
+base-commit: a49ad52b82aebd28addfa9fcd7822b795358f9ff
