@@ -1,47 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "gliocyte" <gliocyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/sandhole: init module
-Date: Mon, 22 Dec 2025 13:35:28 +0000
-Message-ID: <472775.c3682119363@nixpkgs.nixlore.dev>
-In-Reply-To: <472775@nixpkgs.nixlore.dev>
-References: <472775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: switch broken unmaintained razor grammar to newer version
+Date: Mon, 22 Dec 2025 13:36:13 +0000
+Message-ID: <472724.r3604102554@nixpkgs.nixlore.dev>
+In-Reply-To: <472724@nixpkgs.nixlore.dev>
+References: <472724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472775#issuecomment-3682119363
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472724#pullrequestreview-3604102554
+X-GitHub-Login: gliocyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 472775`
-Commit: [`1e507c671b19b6e3a328b6b06563b45f3f604c42`](https://github.com/NixOS/nixpkgs/commit/1e507c671b19b6e3a328b6b06563b45f3f604c42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e507c671b19b6e3a328b6b06563b45f3f604c42..pull/472775/head))
-Merge: [`7085d09840914131156bf877d81fce4d4e47665a`](https://github.com/NixOS/nixpkgs/commit/7085d09840914131156bf877d81fce4d4e47665a)
-
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/20432935790
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- sandhole
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- sandhole
+Reviewed-by: gliocyte <gliocyte@users.noreply.github.com>
