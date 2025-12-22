@@ -1,19 +1,46 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: bump dotnet version to 10
-Date: Mon, 22 Dec 2025 08:32:08 +0000
-Message-ID: <473119.r3603118668@nixpkgs.nixlore.dev>
-In-Reply-To: <473119@nixpkgs.nixlore.dev>
-References: <473119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkcal: 0.7.29 -> 0.7.30
+Date: Mon, 22 Dec 2025 08:36:58 +0000
+Message-ID: <473095.r3603132164@nixpkgs.nixlore.dev>
+In-Reply-To: <473095@nixpkgs.nixlore.dev>
+References: <473095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473119#pullrequestreview-3603118668
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473095#pullrequestreview-3603132164
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks for the contribution! I've tested Rider with this change and it works well.
+## `nixpkgs-review` result
 
-Please rename the commit (and the PR title) to something like `jetbrains: bump dotnet version to 10` to match [our commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473095`
+Commit: `f68e97c738a4e835720ad7a0b9cdd830156f481a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- lomiri.lomiri
+- lomiri.lomiri-calendar-app
+- lomiri.lomiri-indicator-datetime
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- mkcal
+- mkcal.dev
+- mkcal.doc
+- nixpkgs-manual
+- qtorganizer-mkcal
+
+---
+
+`.passthru.tests` of rebuilt packages pass, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
