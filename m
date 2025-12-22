@@ -1,180 +1,86 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnumake: fix build with musl
-Date: Mon, 22 Dec 2025 20:03:27 +0000
-Message-ID: <473403.patch.cc060436285d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bootstrap-files: improve docs for infra team members for uploading tarballs
+Date: Mon, 22 Dec 2025 20:03:28 +0000
+Message-ID: <473403.patch.dcee31cff11e@nixpkgs.nixlore.dev>
 In-Reply-To: <473403@nixpkgs.nixlore.dev>
 References: <473403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403/commits/cc060436285ded4b51b99f653ef1769c58021f10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403/commits/dcee31cff11e0558548bc5b04a984c03589694a8
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch for getopt.{c,h} was sent to the mailing list in March and did not
-get any replies:
-https://lists.gnu.org/archive/html/bug-make/2025-03/msg00032.html
-
-I added the second patch fixing the same issue in lib/fnmatch.c.
 ---
- .../patches/0001-No-impure-bin-sh.patch       |  2 +-
- .../patches/0002-Remove-impure-dirs.patch     |  6 +--
- ...ch-for-a-C-compiler-and-set-MAKE_CXX.patch |  6 +--
- ...004-Fix-signatures-for-getenv-getopt.patch | 50 +++++++++++++++++++
- ...005-Fix-signatures-for-getenv-getopt.patch | 34 +++++++++++++
- 5 files changed, 91 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/tools/build-managers/gnumake/patches/0004-Fix-signatures-for-getenv-getopt.patch
- create mode 100644 pkgs/development/tools/build-managers/gnumake/patches/0005-Fix-signatures-for-getenv-getopt.patch
+ maintainers/scripts/bootstrap-files/README.md | 47 ++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/gnumake/patches/0001-No-impure-bin-sh.patch b/pkgs/development/tools/build-managers/gnumake/patches/0001-No-impure-bin-sh.patch
-index b553b31d997d..cd30fd38be02 100644
---- a/pkgs/development/tools/build-managers/gnumake/patches/0001-No-impure-bin-sh.patch
-+++ b/pkgs/development/tools/build-managers/gnumake/patches/0001-No-impure-bin-sh.patch
-@@ -1,7 +1,7 @@
- From 532276a537fbfc08c946c9f808f1b0bb54e16523 Mon Sep 17 00:00:00 2001
- From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
- Date: Sat, 24 Apr 2021 10:11:40 +0200
--Subject: [PATCH 1/3] No impure bin sh
-+Subject: [PATCH 1/5] No impure bin sh
+diff --git a/maintainers/scripts/bootstrap-files/README.md b/maintainers/scripts/bootstrap-files/README.md
+index 9abc4402a414..a353be6e3f60 100644
+--- a/maintainers/scripts/bootstrap-files/README.md
++++ b/maintainers/scripts/bootstrap-files/README.md
+@@ -11,10 +11,53 @@ These are called "bootstrap files".
  
- default_shell is used to populuate default shell used to execute jobs.
- Unless SHELL is set to a different value this would be /bin/sh.
-diff --git a/pkgs/development/tools/build-managers/gnumake/patches/0002-Remove-impure-dirs.patch b/pkgs/development/tools/build-managers/gnumake/patches/0002-Remove-impure-dirs.patch
-index 8ba6b743176f..49f6e3543e7a 100644
---- a/pkgs/development/tools/build-managers/gnumake/patches/0002-Remove-impure-dirs.patch
-+++ b/pkgs/development/tools/build-managers/gnumake/patches/0002-Remove-impure-dirs.patch
-@@ -1,7 +1,7 @@
--From 2db52008be2e2d504889f4f19318c2ba5a2a4797 Mon Sep 17 00:00:00 2001
-+From 99dcf18f8c66c25e17e0b84c005b03000312eb8f Mon Sep 17 00:00:00 2001
- From: =?UTF-8?q?J=C3=B6rg=20Thalheim?= <joerg@thalheim.io>
- Date: Sat, 24 Apr 2021 10:20:16 +0200
--Subject: [PATCH 2/3] Remove impure dirs
-+Subject: [PATCH 2/5] Remove impure dirs
+ Bootstrap files should always be fetched from hydra and uploaded to `tarballs.nixos.org` to guarantee that all the binaries were built from the code committed into `nixpkgs` repository.
  
- Purity: don't look for library dependencies (of the form `-lfoo') in
- /lib and /usr/lib. It's a stupid feature anyway. Likewise, when
-@@ -40,5 +40,5 @@ index fe67ab28..1b76560c 100644
-  #if defined(WINDOWS32) && !defined(LIBDIR)
-  /*
- -- 
--2.44.1
-+2.51.2
+-The uploads to `tarballs.nixos.org` are done by `@lovesegfault` today.
++The uploads to `tarballs.nixos.org` are done by `@NixOS/infra` team members who have S3 write access.
  
-diff --git a/pkgs/development/tools/build-managers/gnumake/patches/0003-Do-not-search-for-a-C-compiler-and-set-MAKE_CXX.patch b/pkgs/development/tools/build-managers/gnumake/patches/0003-Do-not-search-for-a-C-compiler-and-set-MAKE_CXX.patch
-index cb0ce4defb45..a48b6192d2b1 100644
---- a/pkgs/development/tools/build-managers/gnumake/patches/0003-Do-not-search-for-a-C-compiler-and-set-MAKE_CXX.patch
-+++ b/pkgs/development/tools/build-managers/gnumake/patches/0003-Do-not-search-for-a-C-compiler-and-set-MAKE_CXX.patch
-@@ -1,7 +1,7 @@
--From 3317b3a78666e6073c63f62a322176e3dc680461 Mon Sep 17 00:00:00 2001
-+From e63470a43889be3f61c71ca31e57b4e3c3da5961 Mon Sep 17 00:00:00 2001
- From: Ivan Trubach <mr.trubach@icloud.com>
- Date: Sat, 17 Aug 2024 22:35:03 +0300
--Subject: [PATCH 3/3] Do not search for a C++ compiler and set MAKE_CXX
-+Subject: [PATCH 3/5] Do not search for a C++ compiler and set MAKE_CXX
- MIME-Version: 1.0
- Content-Type: text/plain; charset=UTF-8
- Content-Transfer-Encoding: 8bit
-@@ -79,5 +79,5 @@ index e396269b..78ba402f 100644
-      /* This expands to $(CO) $(COFLAGS) $< $@ if $@ does not exist,
-         and to the empty string if $@ does exist.  */
- -- 
--2.44.1
-+2.51.2
+ This document describes the procedure of updating bootstrap files in `nixpkgs`.
  
-diff --git a/pkgs/development/tools/build-managers/gnumake/patches/0004-Fix-signatures-for-getenv-getopt.patch b/pkgs/development/tools/build-managers/gnumake/patches/0004-Fix-signatures-for-getenv-getopt.patch
-new file mode 100644
-index 000000000000..f37b7a49e341
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/gnumake/patches/0004-Fix-signatures-for-getenv-getopt.patch
-@@ -0,0 +1,50 @@
-+From 776f707b5bb67d4c0c15f981b5a1b6d7f3a9cebc Mon Sep 17 00:00:00 2001
-+From: Khem Raj <raj.khem@gmail.com>
-+Date: Sat, 22 Mar 2025 14:24:57 -0700
-+Subject: [PATCH 4/5] Fix signatures for getenv/getopt
++## How to upload bootstrap files (for infra team)
 +
-+GCC-15 complains about missing parameters, this gets found
-+out when using non-glibc ( e.g. musl ) C library
++When a PR updates bootstrap files, the commit message contains the upload commands.
++Infra team members with S3 access can upload as follows:
 +
-+Fixes
-+lib/fnmatch.c:124:14: error: conflicting types for 'getenv'; have 'char *(void)'
-+|   124 | extern char *getenv ();
-+|       |              ^~~~~~
++1. Clone or navigate to the [nixos-infra](https://github.com/NixOS/nixos-infra) repository and enter the `terraform` directory:
 +
-+src/getopt.c: Define parameters of getenv() and getopt().
-+src/getopt.h: Ditto.
-+---
-+Link: https://lists.gnu.org/archive/html/bug-make/2025-03/msg00032.html
-+ src/getopt.c | 2 +-
-+ src/getopt.h | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
++   ```
++   $ cd nixos-infra/terraform
++   ```
 +
-+diff --git a/src/getopt.c b/src/getopt.c
-+index 7a792de8..76251ccb 100644
-+--- a/src/getopt.c
-++++ b/src/getopt.c
-+@@ -202,7 +202,7 @@ static char *posixly_correct;
-+    whose names are inconsistent.  */
-+ 
-+ #ifndef getenv
-+-extern char *getenv ();
-++extern char *getenv (const char *);
-+ #endif
-+ 
-+ static char *
-+diff --git a/src/getopt.h b/src/getopt.h
-+index df18ceeb..d8bb2263 100644
-+--- a/src/getopt.h
-++++ b/src/getopt.h
-+@@ -102,7 +102,7 @@ struct option
-+    errors, only prototype getopt for the GNU C library.  */
-+ extern int getopt (int argc, char *const *argv, const char *shortopts);
-+ #else /* not __GNU_LIBRARY__ */
-+-extern int getopt ();
-++extern int getopt (int,  char * const*, const char *);
-+ #endif /* __GNU_LIBRARY__ */
-+ extern int getopt_long (int argc, char *const *argv, const char *shortopts,
-+ 		        const struct option *longopts, int *longind);
-+-- 
-+2.51.2
++2. Authenticate with AWS SSO:
 +
-diff --git a/pkgs/development/tools/build-managers/gnumake/patches/0005-Fix-signatures-for-getenv-getopt.patch b/pkgs/development/tools/build-managers/gnumake/patches/0005-Fix-signatures-for-getenv-getopt.patch
-new file mode 100644
-index 000000000000..c594ba27c2a9
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/gnumake/patches/0005-Fix-signatures-for-getenv-getopt.patch
-@@ -0,0 +1,34 @@
-+From a4169ae60a7cb2c2bc788daa2c91441cc807acbc Mon Sep 17 00:00:00 2001
-+From: Yureka <yuka@yuka.dev>
-+Date: Mon, 22 Dec 2025 20:53:31 +0100
-+Subject: [PATCH 5/5] Fix signatures for getenv/getopt
++   ```
++   $ aws sso login
++   ```
 +
-+As the previous commit, this fixes GCC-15 complaining about mismatching
-+definitions with non-glibc (musl) C library.
++3. Realize the build output locally (fetch from hydra cache):
 +
-+Fixes
-+lib/fnmatch.c:124:14: error: conflicting types for 'getenv'; have 'char *(void)'
-+|   124 | extern char *getenv ();
-+|       |              ^~~~~~
++   ```
++   $ nix-store --realize /nix/store/<hash>-stdenv-bootstrap-tools
++   ```
 +
-+lib/fnmatch.c: Define parameters of getenv()
-+---
-+ lib/fnmatch.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
++4. Upload to S3 with public-read ACL:
 +
-+diff --git a/lib/fnmatch.c b/lib/fnmatch.c
-+index 01da376b..cb1c856b 100644
-+--- a/lib/fnmatch.c
-++++ b/lib/fnmatch.c
-+@@ -121,7 +121,7 @@ USA.  */
-+    whose names are inconsistent.  */
-+ 
-+ # if !defined _LIBC && !defined getenv
-+-extern char *getenv ();
-++extern char *getenv (const char *);
-+ # endif
-+ 
-+ # ifndef errno
-+-- 
-+2.51.2
++   ```
++   $ aws s3 cp --recursive --acl public-read \
++       /nix/store/<hash>-stdenv-bootstrap-tools/on-server/ \
++       s3://nixpkgs-tarballs/stdenv/<target>/<nixpkgs-revision>/
++   ```
 +
++5. Verify the upload by downloading and checking hashes:
++
++   ```
++   $ aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/<target>/<nixpkgs-revision>/ ./
++   $ sha256sum bootstrap-tools.tar.xz busybox
++   $ sha256sum /nix/store/<hash>-stdenv-bootstrap-tools/on-server/*
++   ```
++
++   Compare these hashes with those shown in the PR's commit message.
++
++The exact paths and hashes are provided in each bootstrap update commit message generated by `refresh-tarballs.bash`.
++
+ ## How to request the bootstrap seed update
+ 
+ To get the tarballs updated let's use an example `i686-unknown-linux-gnu` target:
+@@ -34,7 +77,7 @@ To get the tarballs updated let's use an example `i686-unknown-linux-gnu` target
+    To validate cross-targets `binfmt` `NixOS` helper can be useful.
+    For `riscv64-unknown-linux-gnu` the `/etc/nixos/configuration.nix` entry would be `boot.binfmt.emulatedSystems = [ "riscv64-linux" ]`.
+ 
+-3. Propose the commit as a PR to update bootstrap tarballs, tag people who can help you test the updated architecture and once reviewed tag `@lovesegfault` to upload the tarballs.
++3. Propose the commit as a PR to update bootstrap tarballs, tag people who can help you test the updated architecture and once reviewed tag `@NixOS/infra-build` to upload the tarballs.
+ 
+ ## How to add bootstrap files for a new target
+ 
