@@ -1,53 +1,66 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.call-stack: fix tests with GHC>=9.10
-Date: Mon, 22 Dec 2025 21:10:57 +0000
-Message-ID: <473414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.call-stack: fix tests with GHC>=9.10
+Date: Mon, 22 Dec 2025 21:10:58 +0000
+Message-ID: <473414.patch.ba976c728dd0@nixpkgs.nixlore.dev>
+In-Reply-To: <473414@nixpkgs.nixlore.dev>
+References: <473414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473414/commits/ba976c728dd0422abc98f0b9b81f613d7dab17a1
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++++
+ .../haskell-modules/configuration-ghc-9.10.x.nix       |  1 -
+ .../haskell-modules/configuration-ghc-9.12.x.nix       |  2 --
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473414
-base-commit: ac0deff59b1c7e9dedaa91d9d4179ae32554a39a
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2cd32ca78e9b..d3725c918f05 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -648,6 +648,16 @@ with haskellLib;
+   # https://github.com/awakesecurity/nix-deploy/issues/35
+   nix-deploy = doJailbreak super.nix-deploy;
+ 
++  call-stack = appendPatches [
++    # Fixes test suites with GHC >= 9.10
++    (pkgs.fetchpatch {
++      name = "call-stack-tests-normalize-pkg-name.patch";
++      url = "https://github.com/sol/call-stack/commit/cbbee23ce309d18201951e16a8b6d30b57e2bdf9.patch";
++      sha256 = "sha256-xkdjf8zXW+UMxot2Z8WYYmvAJsT+VGKXWGt19mZZwCg=";
++      includes = [ "test/Data/CallStackSpec.hs" ];
++    })
++  ] super.call-stack;
++
+   # Too strict upper bound on algebraic-graphs
+   # https://github.com/awakesecurity/nix-graph/issues/5
+   nix-graph = doJailbreak super.nix-graph;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+index ca028a636478..66942b6809d4 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+@@ -88,7 +88,6 @@ in
+   #
+   # Test suite issues
+   #
+-  call-stack = dontCheck super.call-stack; # https://github.com/sol/call-stack/issues/19
+   monad-dijkstra = dontCheck super.monad-dijkstra; # needs hlint 3.10
+ 
+   # Workaround https://github.com/haskell/haskell-language-server/issues/4674
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+index 9b6a04bd8b82..51f9eb8df649 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+@@ -106,8 +106,6 @@ with haskellLib;
+   # Test suite issues
+   #
+ 
+-  call-stack = dontCheck super.call-stack; # https://github.com/sol/call-stack/issues/19
+-
+   relude = dontCheck super.relude;
+ 
+   # https://gitlab.haskell.org/ghc/ghc/-/issues/25930
