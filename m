@@ -1,27 +1,15 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "LowYieldFire" <LowYieldFire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyk: 3.44.0 -> 3.45.0
-Date: Sun, 21 Dec 2025 21:51:23 +0000
-Message-ID: <466858.rc2638136458@nixpkgs.nixlore.dev>
-In-Reply-To: <466858.rc2633388247@nixpkgs.nixlore.dev>
-References: <466858@nixpkgs.nixlore.dev> <466858.rc2633388247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unison-ucm: add automatic update script for r-ryantm
+Date: Mon, 22 Dec 2025 08:48:41 +0000
+Message-ID: <466566.c3681067158@nixpkgs.nixlore.dev>
+In-Reply-To: <466566@nixpkgs.nixlore.dev>
+References: <466566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466858#discussion_r2638136458
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466566#issuecomment-3681067158
+X-GitHub-Login: LowYieldFire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anyk/package.nix b/pkgs/by-name/an/anyk/package.nix
-> @@ -26,39 +25,33 @@ let
-> [...]
-> -    '')
-> -  ];
-> +  # Binary patch ÁNYK so it works with the JARs we fetch above (removing .internal. from some package names).
-> +  anykSoapPatch = runCommandLocal "anyk-patch" { } ''
-> +    mkdir $out
-> +    cd $out
-> +    ${unzip}/bin/unzip ${src}/application/abevjava.jar \
-> +      hu/piller/enykp/niszws/ClientStubBuilder.class
-
-@SuperSandro2000 ok!
+@Aleksanaa, @pyrox0, and @Sigmanificient, you have merged Unison PRs before, is there something i still need to do to get this merged?
