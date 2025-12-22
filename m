@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtdialog: 1.4 -> 1.6
-Date: Mon, 22 Dec 2025 09:27:16 +0000
-Message-ID: <473069.merged.1766395636@nixpkgs.nixlore.dev>
-In-Reply-To: <473069@nixpkgs.nixlore.dev>
-References: <473069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lavalink: 4.1.1 -> 4.1.2
+Date: Mon, 22 Dec 2025 09:27:20 +0000
+Message-ID: <473096.c3681199845@nixpkgs.nixlore.dev>
+In-Reply-To: <473096@nixpkgs.nixlore.dev>
+References: <473096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473069
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473096#issuecomment-3681199845
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77061f61d6e9500fa49226a8e7ea88aab8ad0c4a.
+@NixOS/nixpkgs-merge-bot merge
