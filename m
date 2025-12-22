@@ -1,24 +1,22 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paratype fonts
-Date: Mon, 22 Dec 2025 01:55:50 +0000
-Message-ID: <473042.c3679980982@nixpkgs.nixlore.dev>
-In-Reply-To: <473042@nixpkgs.nixlore.dev>
-References: <473042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coq-tools: remove siraben from maintainers
+Date: Mon, 22 Dec 2025 02:16:41 +0000
+Message-ID: <472988.rc2638403331@nixpkgs.nixlore.dev>
+In-Reply-To: <472988@nixpkgs.nixlore.dev>
+References: <472988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473042#issuecomment-3679980982
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472988#discussion_r2638403331
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, now that we have `rootDir`, we could do something like
-```nix
-  src = fetchFromGitHub {
-    owner = "google";
-    repo = "fonts";
-    rev = "0bd2d5599819aa0774f5ca64c8ac3f54ae3fd54f";
-    hash = "sha256-44G9Pdi4GxeC9hzvCKuE7AmHyjVrjzalr3XZOgl3l6o=";
-    rootDir = "ofl/ptsans";
-  };
-```
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -102,6 +102,7 @@ mapAliases {
+>    CommonMark = throw "'CommonMark' has been renamed to/replaced by 'commonmark'"; # Converted to throw 2025-10-29
+>    ConfigArgParse = throw "'ConfigArgParse' has been renamed to/replaced by 'configargparse'"; # Converted to throw 2025-10-29
+>    configshell = throw "'configshell' has been renamed to/replaced by 'configshell-fb'"; # Converted to throw 2025-10-29
+> +  coq-tools = throw "coq-tools has been removed"; # added 2025-12-21
+
+Also reason
