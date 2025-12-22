@@ -1,15 +1,48 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.conda: 25.7.0 -> 25.11.1
-Date: Mon, 22 Dec 2025 22:41:25 +0000
-Message-ID: <448006.merged.1766443285@nixpkgs.nixlore.dev>
-In-Reply-To: <448006@nixpkgs.nixlore.dev>
-References: <448006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.37.1 -> 1.37.2
+Date: Mon, 22 Dec 2025 23:48:02 +0000
+Message-ID: <447871.c3684565174@nixpkgs.nixlore.dev>
+In-Reply-To: <447871@nixpkgs.nixlore.dev>
+References: <447871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448006
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447871#issuecomment-3684565174
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e42bc04494e913abe5eb4058009b184270e4d7e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 447871`
+Commit: `b5f9a46958a5c03a7528183707c06d3f99900c3f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stripe-cli
