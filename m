@@ -1,15 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadlock-mod-manager: 0.11.1 -> 0.13.0
-Date: Mon, 22 Dec 2025 21:25:36 +0000
-Message-ID: <472899.merged.1766438736@nixpkgs.nixlore.dev>
-In-Reply-To: <472899@nixpkgs.nixlore.dev>
-References: <472899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 5.1.2 -> 5.2.2
+Date: Mon, 22 Dec 2025 21:26:23 +0000
+Message-ID: <472958.r3605805136@nixpkgs.nixlore.dev>
+In-Reply-To: <472958@nixpkgs.nixlore.dev>
+References: <472958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472899
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472958#pullrequestreview-3605805136
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f79952abfb98bbcb7cc39d23fa66ea1f259dac9a.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472958`
+Commit: `6be7749eb09653c8bade53787da4177b4e44ed1a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wootility
+
+Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
