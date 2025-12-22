@@ -1,24 +1,96 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] easyeffects: 8.0.6 -> 8.0.8
-Date: Mon, 22 Dec 2025 20:06:08 +0000
-Message-ID: <473404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyeffects: 8.0.6 -> 8.0.8
+Date: Mon, 22 Dec 2025 20:06:09 +0000
+Message-ID: <473404.patch.7265ec291f24@nixpkgs.nixlore.dev>
+In-Reply-To: <473404@nixpkgs.nixlore.dev>
+References: <473404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473404/commits/7265ec291f24333fb992669c586a60964dc40df5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470642.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6b0fa5397c7a04a4e65c742b11901b28a6f130d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473404
-base-commit: c9ff873285ac42349df458662f19f1293b2cfc24
+ pkgs/by-name/ea/easyeffects/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ea/easyeffects/package.nix b/pkgs/by-name/ea/easyeffects/package.nix
+index ebd59cc7ca31..e0962dbb811d 100644
+--- a/pkgs/by-name/ea/easyeffects/package.nix
++++ b/pkgs/by-name/ea/easyeffects/package.nix
+@@ -14,8 +14,7 @@
+   ladspaH,
+   libbs2b,
+   libebur128,
+-  libportal-qt6,
+-  libsamplerate,
++  libmysofa,
+   libsigcxx30,
+   libsndfile,
+   lilv,
+@@ -43,11 +42,9 @@ let
+   inherit (qt6)
+     qtbase
+     qtgraphs
+-    qtwebengine
+     wrapQtAppsHook
+     ;
+   inherit (kdePackages)
+-    appstream-qt
+     breeze
+     breeze-icons
+     extra-cmake-modules
+@@ -62,13 +59,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "easyeffects";
+-  version = "8.0.6";
++  version = "8.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "wwmm";
+     repo = "easyeffects";
+     tag = "v${version}";
+-    hash = "sha256-5UPwCdpFU1SiD9nlQd99lAK7QdC9jcizj5X3BhBYJ4U=";
++    hash = "sha256-Pw9rMYHrRBSttdtElWDH1YOF0tNWgb2zBzJBI9jJe4Q=";
+   };
+ 
+   patches = [ ./qmlmodule-fix.patch ];
+@@ -86,7 +83,6 @@ stdenv.mkDerivation rec {
+   dontWrapGApps = true;
+ 
+   buildInputs = [
+-    appstream-qt
+     breeze
+     breeze-icons
+     deepfilternet
+@@ -103,8 +99,7 @@ stdenv.mkDerivation rec {
+     qqc2-desktop-style
+     libbs2b
+     libebur128
+-    libportal-qt6
+-    libsamplerate
++    libmysofa
+     libsigcxx30
+     libsndfile
+     lilv
+@@ -113,7 +108,6 @@ stdenv.mkDerivation rec {
+     pipewire
+     qtbase
+     qtgraphs
+-    qtwebengine
+     rnnoise
+     rubberband
+     soundtouch
+@@ -154,7 +148,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Audio effects for PipeWire applications";
+     homepage = "https://github.com/wwmm/easyeffects";
+-    changelog = "https://github.com/wwmm/easyeffects/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/wwmm/easyeffects/blob/v${version}/src/contents/docs/community/CHANGELOG.md";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       getchoo
