@@ -1,15 +1,29 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: unable to specify android sdk 36, always get 36.1
-Date: Mon, 22 Dec 2025 19:47:53 +0000
-Message-ID: <472561.c3683926897@nixpkgs.nixlore.dev>
-In-Reply-To: <472561@nixpkgs.nixlore.dev>
-References: <472561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: fix build on Darwin
+Date: Mon, 22 Dec 2025 20:03:56 +0000
+Message-ID: <472722.rc2641094389@nixpkgs.nixlore.dev>
+In-Reply-To: <472722.rc2638024509@nixpkgs.nixlore.dev>
+References: <472722@nixpkgs.nixlore.dev> <472722.rc2638024509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472561#issuecomment-3683926897
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472722#discussion_r2641094389
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch. Got it, I'll see if I can build in an escape hatch. Sorry for the pain.
+> diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+> @@ -197,7 +198,10 @@ stdenv.mkDerivation rec {
+>  
+>    nativeInstallCheckInputs = [
+>      versionCheckHook
+> +    writableTmpDirAsHomeHook
+>    ];
+> +  versionCheckKeepEnvironment = [ "HOME" ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/darktable-cli";
+
+I have no idea why that happens... we're running `darktable --verison` as a test? 
+
+I've inquired with the devs to see if there is anything in darktable that'd trigger this.
+
+For me, checking `darktable-cli` feels wrong.
