@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] nexusmods-app: fetch `games.json` from the Internet Archive
-Date: Mon, 22 Dec 2025 14:38:31 +0000
-Message-ID: <473302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nexusmods-app.updateScript: check if package was updated
+Date: Mon, 22 Dec 2025 14:38:32 +0000
+Message-ID: <473302.patch.2ffe44cf72a1@nixpkgs.nixlore.dev>
+In-Reply-To: <473302@nixpkgs.nixlore.dev>
+References: <473302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473302/commits/2ffe44cf72a12d72778bb5e1c03ca443587550b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473097.
+Before updating `games.json` and the game hashes DB, check if the main
+package version was actually changed.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6feb386f201bf5a093c24a2d1bc8ac8cefbee8cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473302
-base-commit: 5a78c56b88d3683e8e5d6f8f0423d4059c70ba5b
+ pkgs/by-name/ne/nexusmods-app/update.sh | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nexusmods-app/update.sh b/pkgs/by-name/ne/nexusmods-app/update.sh
+index 8f9e74304345..6606411cf739 100755
+--- a/pkgs/by-name/ne/nexusmods-app/update.sh
++++ b/pkgs/by-name/ne/nexusmods-app/update.sh
+@@ -10,15 +10,28 @@ self=$(realpath "$0")
+ dir=$(dirname "$self")
+ cd "$dir"/../../../../
+ 
+-# Update vendored files
+-"$dir"/vendored/update.sh
+-
+-# Update game_hashes_db
+-UPDATE_NIX_ATTR_PATH="$UPDATE_NIX_ATTR_PATH.gameHashes" \
+-  "$dir"/game-hashes/update.sh
++current_version=$(
++  nix-instantiate --eval --raw \
++    --attr "$UPDATE_NIX_ATTR_PATH.version"
++)
+ 
+ url=$(
+   nix-instantiate --eval --raw \
+     --attr "$UPDATE_NIX_ATTR_PATH.meta.homepage"
+ )
++
+ nix-update --url "$url"
++
++new_version=$(
++  nix-instantiate --eval --raw \
++    --attr "$UPDATE_NIX_ATTR_PATH.version"
++)
++
++if [ "$current_version" != "$new_version" ]; then
++  # Update vendored files
++  "$dir"/vendored/update.sh
++
++  # Update game_hashes_db
++  UPDATE_NIX_ATTR_PATH="$UPDATE_NIX_ATTR_PATH.gameHashes" \
++    "$dir"/game-hashes/update.sh
++fi
