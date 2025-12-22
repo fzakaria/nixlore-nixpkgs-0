@@ -1,61 +1,44 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/40] mate.mate-notification-daemon: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:24 +0000
-Message-ID: <473445.patch.b7021ec05a9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/40] mate.mate-panel: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:25 +0000
+Message-ID: <473445.patch.1ecd3f872b88@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/b7021ec05a9e98361ce1f1cd0ce748cf96efe07c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/1ecd3f872b887e7121a0c28d5b00218c46299d60
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mate/mate-notification-daemon/default.nix      | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/desktops/mate/mate-panel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-index 90a7da31b9dc..e2fa4aef56d0 100644
---- a/pkgs/desktops/mate/mate-notification-daemon/default.nix
-+++ b/pkgs/desktops/mate/mate-notification-daemon/default.nix
-@@ -17,10 +17,10 @@
-   mate-desktop,
-   mate-panel,
-   wrapGAppsHook3,
--  mateUpdateScript,
-+  gitUpdater,
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 4ecf4510330b..b7254ad1181b 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -29,7 +29,7 @@
+   gitUpdater,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-notification-daemon";
-   version = "1.28.5";
+   pname = "mate-panel";
+   version = "1.28.7";
    outputs = [
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "mate-desktop";
-     repo = "mate-notification-daemon";
+     repo = "mate-panel";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-6N6lD63JL9xAtALn9URjYiCEhMZBC9TfIsrdalyY3YY=";
+     fetchSubmodules = true;
+     hash = "sha256-8GS6JY5kS2YKscItAo8dzudgkZeG51JsSBUj0EfLiZQ=";
    };
- 
-@@ -61,7 +61,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  passthru.updateScript = mateUpdateScript { inherit pname; };
-+  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-notification-daemon";
-+    odd-unstable = true;
-+    rev-prefix = "v";
-+  };
- 
-   meta = {
-     description = "Notification daemon for MATE Desktop";
-@@ -74,4 +78,4 @@ stdenv.mkDerivation rec {
+@@ -114,4 +114,4 @@ stdenv.mkDerivation rec {
      platforms = lib.platforms.unix;
      teams = [ lib.teams.mate ];
    };
