@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] step-ca: 0.28.4 -> 0.29.0, nixos/step-ca: Set systemd Type=notify
-Date: Mon, 22 Dec 2025 16:52:36 +0000
-Message-ID: <473365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] step-ca: 0.28.4 -> 0.29.0
+Date: Mon, 22 Dec 2025 16:52:37 +0000
+Message-ID: <473365.patch.b1da5915b6e3@nixpkgs.nixlore.dev>
+In-Reply-To: <473365@nixpkgs.nixlore.dev>
+References: <473365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473365/commits/b1da5915b6e3ade45f351b0224ecdfb12cb08d24
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467597.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7569f2b4d99b66d2c176dc89d02a70ffb80883cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473365
-base-commit: 6774976e811165c6d2f7d9460e9627261b9c5d9b
+ pkgs/by-name/st/step-ca/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/st/step-ca/package.nix b/pkgs/by-name/st/step-ca/package.nix
+index 7407358db680..28ce11bce858 100644
+--- a/pkgs/by-name/st/step-ca/package.nix
++++ b/pkgs/by-name/st/step-ca/package.nix
+@@ -13,7 +13,7 @@
+ 
+ buildGoModule rec {
+   pname = "step-ca";
+-  version = "0.28.4";
++  version = "0.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "smallstep";
+@@ -24,20 +24,10 @@ buildGoModule rec {
+     # Use forceFetchGit to fetch the source as git repo, as fetchGit isn't effected,
+     # see https://github.com/NixOS/nixpkgs/issues/84312#issuecomment-2475948960.
+     forceFetchGit = true;
+-    hash = "sha256-ZIpsSNdQVkelo5b3H03N8qToHU7z+lalAE7Ur6m2YwY=";
++    hash = "sha256-TFpgVE394r6FkRWovlmDd3v/tGic2CekmO1Hp7S6KCE=";
+   };
+ 
+-  patches = [
+-    # fix broken test TestHandler_RevokeCert
+-    # https://github.com/smallstep/certificates/pull/2370
+-    # TODO: remove at next release
+-    (fetchpatch2 {
+-      url = "https://github.com/smallstep/certificates/commit/b7e59c97f3b8a95a24153aeb85959118953f2bb4.patch?full_index=1";
+-      hash = "sha256-GKGKUj4hpS4jo6sMvUhnD3BeE+f5vnxY5tK0a2pwpNM=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-gGPrrl5J8UrjUpof2DaSs1fAQsMSsyAMlC67h5V75+k=";
++  vendorHash = "sha256-9PlJaB3BCwoE+uFo5jUggANSH7ZWnintZYBgFL21LZ4=";
+ 
+   ldflags = [
+     "-w"
