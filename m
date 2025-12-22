@@ -1,32 +1,34 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nexusmods-app: handle Internet Archive outages and Brotli for `games.json`
-Date: Mon, 22 Dec 2025 18:43:39 +0000
-Message-ID: <473384.c3683567548@nixpkgs.nixlore.dev>
-In-Reply-To: <473384@nixpkgs.nixlore.dev>
-References: <473384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] crabfit-api: regenerate lockfile, mark vulnerable
+Date: Mon, 22 Dec 2025 18:43:52 +0000
+Message-ID: <473363.c3683569284@nixpkgs.nixlore.dev>
+In-Reply-To: <473363@nixpkgs.nixlore.dev>
+References: <473363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473384#issuecomment-3683567548
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473363#issuecomment-3683569284
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 473384 -a nexusmods-app -a nexusmods-app.tests`
-Commit: [`58ad051c34df34775a6bab5cacc3a54f04a5523b`](https://github.com/NixOS/nixpkgs/commit/58ad051c34df34775a6bab5cacc3a54f04a5523b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58ad051c34df34775a6bab5cacc3a54f04a5523b..pull/473384/head))
-Merge: [`4324153c4dd38fb8e64b40e4242a8daf0b7b9ea5`](https://github.com/NixOS/nixpkgs/commit/4324153c4dd38fb8e64b40e4242a8daf0b7b9ea5)
-
-Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/20440870147
-
+Command: `nixpkgs-review pr 473363 --extra-nixpkgs-config '{ permittedInsecurePackages = [ "crabfit-api-0-unstable-2023-08-02" ]; }'`
+Commit: `ac9695810f2f4bb402f3d7dc7dc5087c3bc915f8`
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- crabfit-api
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- crabfit-api
