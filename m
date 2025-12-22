@@ -1,17 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] treewide: fix typos in python3Packages srcs that prevent build from being found
-Date: Mon, 22 Dec 2025 15:54:17 +0000
-Message-ID: <471180.rc2640364012@nixpkgs.nixlore.dev>
-In-Reply-To: <471180.rc2623190510@nixpkgs.nixlore.dev>
-References: <471180@nixpkgs.nixlore.dev> <471180.rc2623190510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: add missing optional dependency
+Date: Mon, 22 Dec 2025 16:49:51 +0000
+Message-ID: <471410.r3604834784@nixpkgs.nixlore.dev>
+In-Reply-To: <471410@nixpkgs.nixlore.dev>
+References: <471410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180#discussion_r2640364012
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471410#pullrequestreview-3604834784
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycrc/default.nix b/pkgs/development/python-modules/pycrc/default.nix
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/473342
+Reviewed-by: thanegill <thanegill@users.noreply.github.com>
