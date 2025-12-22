@@ -1,35 +1,32 @@
-From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
+From: "David Laing" <david@davidlaing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucobol: add meta.mainProgram
-Date: Mon, 22 Dec 2025 14:11:58 +0000
-Message-ID: <473297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucobol: add meta.mainProgram
+Date: Mon, 22 Dec 2025 14:11:59 +0000
+Message-ID: <473297.patch.76de405b8201@nixpkgs.nixlore.dev>
+In-Reply-To: <473297@nixpkgs.nixlore.dev>
+References: <473297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473297/commits/76de405b8201c9f51bdae149a51677caac14bb51
 X-GitHub-Login: mrdavidlaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-  - Add `meta.mainProgram = "cobc"` to the gnucobol package
-
-  The COBOL compiler `cobc` is the primary executable provided by gnucobol,
-  making it the appropriate value for `mainProgram` per nixpkgs guidelines.
-
-  ## Checklist
-
-  - [x] Tested using sandboxing (nix-instantiate evaluates successfully)
-  - Built on platform:
-       - [x] aarch64-darwin
-  - [x] Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
-    ```
-    --------- Report for 'aarch64-darwin' ---------
-    4 packages built:
-    gnucobol gnucobol.bin gnucobol.dev gnucobol.lib
-    ```
-  - [x] Tested execution of all binary files (N/A - meta-only change)
-
+Set mainProgram to "cobc" (the COBOL compiler) to comply with nixpkgs
+meta attribute guidelines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473297
-base-commit: 7038114bb336cce45301ab6b3c7ec0f65058522e
+ pkgs/by-name/gn/gnucobol/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
+index 4a8f7bcd7983..76231551ccc7 100644
+--- a/pkgs/by-name/gn/gnucobol/package.nix
++++ b/pkgs/by-name/gn/gnucobol/package.nix
+@@ -143,6 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
+       gpl3Only
+       lgpl3Only
+     ];
++    mainProgram = "cobc";
+     maintainers = with lib.maintainers; [
+       lovesegfault
+       techknowlogick
