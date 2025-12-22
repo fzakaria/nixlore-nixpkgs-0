@@ -1,15 +1,28 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scion: remove activation script
-Date: Mon, 22 Dec 2025 15:26:06 +0000
-Message-ID: <473319.c3682555770@nixpkgs.nixlore.dev>
-In-Reply-To: <473319@nixpkgs.nixlore.dev>
-References: <473319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] karere: 1.0.3 -> 1.1.0
+Date: Mon, 22 Dec 2025 15:27:00 +0000
+Message-ID: <473311.c3682559093@nixpkgs.nixlore.dev>
+In-Reply-To: <473311@nixpkgs.nixlore.dev>
+References: <473311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473319#issuecomment-3682555770
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473311#issuecomment-3682559093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By integration tests, you mean the VM tests that I added the extra checks to? Or are their other tests still that I didn't find?
+@MarcelCoding wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: MarcelCoding is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MarcelCoding is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
