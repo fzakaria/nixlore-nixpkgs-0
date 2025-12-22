@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-unwrapped: 145.0 -> 146.0.1
-Date: Mon, 22 Dec 2025 10:35:48 +0000
-Message-ID: <472700.merged.1766399748@nixpkgs.nixlore.dev>
-In-Reply-To: <472700@nixpkgs.nixlore.dev>
-References: <472700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-sdl2: fix 404ing src.url
+Date: Mon, 22 Dec 2025 10:40:07 +0000
+Message-ID: <473018.merged.1766400007@nixpkgs.nixlore.dev>
+In-Reply-To: <473018@nixpkgs.nixlore.dev>
+References: <473018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472700
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473018
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as a6c3a6141ec1b367c58ead3f7f846c772a25f4e5.
+Merged into master as 849bef3b05287ac5fed2cf03b78efeb8aff782a0.
