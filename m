@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] libopenmpt: 0.8.3 -> 0.8.4
-Date: Mon, 22 Dec 2025 06:55:26 +0000
-Message-ID: <473193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libopenmpt: 0.8.3 -> 0.8.4
+Date: Mon, 22 Dec 2025 06:55:27 +0000
+Message-ID: <473193.patch.01e9ec9df0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <473193@nixpkgs.nixlore.dev>
+References: <473193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473193/commits/01e9ec9df0bb0d29a8f7918b981e60561b382055
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #472519.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9c57c24adef0bc733b363b11280f5a411124ab27)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473193
-base-commit: 0d1aac655197217da24ad3ed3363e6e71ef3f8af
+ pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
+index 23a5ea99f42e..59c06637b483 100644
+--- a/pkgs/by-name/li/libopenmpt/package.nix
++++ b/pkgs/by-name/li/libopenmpt/package.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libopenmpt";
+-  version = "0.8.3";
++  version = "0.8.4";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    hash = "sha256-JdSGpNqXKIGSdO0JWf15ocY1iVRxDVTBQEfGRXyMqKw=";
++    hash = "sha256-Yn+b8RqsrmFaHyyYLH6IyyHxGy1vAmeUb3yCxerklDs=";
+   };
+ 
+   enableParallelBuilding = true;
