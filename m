@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.2.7 -> 11.2.8
-Date: Mon, 22 Dec 2025 13:19:17 +0000
-Message-ID: <473115.r3604055363@nixpkgs.nixlore.dev>
-In-Reply-To: <473115@nixpkgs.nixlore.dev>
-References: <473115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voicevox: switch fetchPnpmDeps v2 to fix hash mismatch on darwin
+Date: Mon, 22 Dec 2025 13:25:30 +0000
+Message-ID: <473123.merged.1766409930@nixpkgs.nixlore.dev>
+In-Reply-To: <473123@nixpkgs.nixlore.dev>
+References: <473123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473115#pullrequestreview-3604055363
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 872033855dbd9b21046f2dc2b75dd8f7daaa77e5.
