@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qcad: 3.32.3.4 -> 3.32.5.0
-Date: Tue, 09 Dec 2025 05:57:28 +0000
-Message-ID: <452523.c3630475281@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 11:32:39 +0000
+Message-ID: <452523.c3681676206@nixpkgs.nixlore.dev>
 In-Reply-To: <452523@nixpkgs.nixlore.dev>
 References: <452523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452523#issuecomment-3630475281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452523#issuecomment-3681676206
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for qcad is: https://qcad.org
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/qcad/qcad/compare/v3.32.3.4...v3.32.4.4)
+- [Compare changes on GitHub](https://github.com/qcad/qcad/compare/v3.32.3.4...v3.32.5.0)
 
 ###### Impact
 
@@ -33,8 +33,7 @@ meta.homepage for qcad is: https://qcad.org
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.32.4.4 with grep in /nix/store/67sdz30wqwlnkk2ig4sqwf2nji43wq0w-qcad-3.32.4.4
-- found 3.32.4.4 in filename of file in /nix/store/67sdz30wqwlnkk2ig4sqwf2nji43wq0w-qcad-3.32.4.4
+- found 3.32.5.0 in filename of file in /nix/store/hxcndh0l9a3hqs666ybsw3glv53wg5lz-qcad-3.32.5.0
 
 ---
 
@@ -53,7 +52,7 @@ qcad
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/67sdz30wqwlnkk2ig4sqwf2nji43wq0w-qcad-3.32.4.4 \
+nix-store -r /nix/store/hxcndh0l9a3hqs666ybsw3glv53wg5lz-qcad-3.32.5.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A qcad https://github.com/r-ryantm/nixpkgs/archive/490025c9613a29c5e398ba28e0118fa7d77a8eeb.tar.gz
+nix-build -A qcad https://github.com/r-ryantm/nixpkgs/archive/f02bf0a527d84434fa412b1c901b8b8a7ba98839.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/490025c9613a29c5e398ba28e0118fa7d77a8eeb#qcad
+nix build github:r-ryantm/nixpkgs/f02bf0a527d84434fa412b1c901b8b8a7ba98839#qcad
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/67sdz30wqwlnkk2ig4sqwf2nji43wq0w-qcad-3.32.4.4
-ls -la /nix/store/67sdz30wqwlnkk2ig4sqwf2nji43wq0w-qcad-3.32.4.4/bin
+ls -la /nix/store/hxcndh0l9a3hqs666ybsw3glv53wg5lz-qcad-3.32.5.0
+ls -la /nix/store/hxcndh0l9a3hqs666ybsw3glv53wg5lz-qcad-3.32.5.0/bin
 ```
 ---
 
@@ -92,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `490025c9613a29c5e398ba28e0118fa7d77a8eeb`
+Commit: `f02bf0a527d84434fa412b1c901b8b8a7ba98839`
 
 ---
 ### `x86_64-linux`
