@@ -1,19 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maccy: 2.5.1 -> 2.6.1
-Date: Mon, 22 Dec 2025 22:04:18 +0000
-Message-ID: <472266.r3605896519@nixpkgs.nixlore.dev>
-In-Reply-To: <472266@nixpkgs.nixlore.dev>
-References: <472266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndjbdns: drop
+Date: Mon, 22 Dec 2025 22:10:30 +0000
+Message-ID: <472215.c3684346496@nixpkgs.nixlore.dev>
+In-Reply-To: <472215@nixpkgs.nixlore.dev>
+References: <472215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472266#pullrequestreview-3605896519
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472215#issuecomment-3684346496
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think it is good idea to remove this package from nixpkgs for the following reasons:
 
-Approved automatically following the successful run of `nixpkgs-review`.
+* The upstream repository has disappeared
+* The project has been unmaintained since 2014
+* Many distributions stopped shipping `ndjbdns` a long time ago
+* No nixpkgs maintainer for this package since 2022 (commit 246a4998764cb0f50d7918431658bea9ed36c67f)
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+References from other distributions:
+
+* Fedora package status: https://src.fedoraproject.org/rpms/ndjbdns
+* Repology overview: https://repology.org/project/ndjbdns/versions
+
+Given the lack of maintenance, upstream removed, and security concerns, I think removing this package from nixpkgs seems reasonable.
