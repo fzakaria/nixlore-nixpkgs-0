@@ -1,30 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
-Date: Mon, 22 Dec 2025 12:27:27 +0000
-Message-ID: <473262.rc2639720072@nixpkgs.nixlore.dev>
-In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
-References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Mon, 22 Dec 2025 12:28:37 +0000
+Message-ID: <473267.c3681899262@nixpkgs.nixlore.dev>
+In-Reply-To: <473267@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2639720072
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#issuecomment-3681899262
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +      x86_64-linux = fetchurl {
-> +        url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-amd64";
-> +        sha256 = "0rgkv6ccn6g11vk5lms0rrqaw300l4zznwwkinyi32a9gndglfhl";
-> +      };
-> +
-> +      aarch64-linux = fetchurl {
-> +        url = "https://eventsourcingdb.s3.fr-par.scw.cloud/eventsourcingdb-linux-arm64";
-> +        sha256 = "0bnqq32jyh3zgjrxjhb66vaby4xrsfp7xj3kqbw47ak3rzpwirpw";
-
-```suggestion
-        hash = "";
-```
-use a sri hash
+I'm not 100% sure of the name for the `active_runtime.json` file for `aarch64-linux`, if someone would clarify that I'm happy to change it.
