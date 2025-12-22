@@ -1,58 +1,58 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/40] mate.mate-themes: prep for top-level
-Date: Mon, 22 Dec 2025 23:51:34 +0000
-Message-ID: <473445.patch.fb30efc46d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/40] mate.mate-user-guide: prep for top-level
+Date: Mon, 22 Dec 2025 23:51:35 +0000
+Message-ID: <473445.patch.69bd3b3f3fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <473445@nixpkgs.nixlore.dev>
 References: <473445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/fb30efc46d34c9498f7ead584c1daf63a7d5b881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445/commits/69bd3b3f3fe7c069ea723316fea35c72545fc0bf
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-themes/default.nix | 14 +++++++++-----
+ pkgs/desktops/mate/mate-user-guide/default.nix | 14 +++++++++-----
  1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
-index dc97762db452..f5b5faa2010a 100644
---- a/pkgs/desktops/mate/mate-themes/default.nix
-+++ b/pkgs/desktops/mate/mate-themes/default.nix
-@@ -11,15 +11,15 @@
-   gtk-engine-murrine,
-   gdk-pixbuf,
-   librsvg,
+diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
+index 669f10705e66..35d3b97283d0 100644
+--- a/pkgs/desktops/mate/mate-user-guide/default.nix
++++ b/pkgs/desktops/mate/mate-user-guide/default.nix
+@@ -6,15 +6,15 @@
+   itstool,
+   libxml2,
+   yelp,
 -  mateUpdateScript,
 +  gitUpdater,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-themes";
-   version = "3.22.26";
+   pname = "mate-user-guide";
+   version = "1.28.0";
  
    src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/themes/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    url = "https://pub.mate-desktop.org/releases/themes/${lib.versions.majorMinor finalAttrs.version}/mate-themes-${finalAttrs.version}.tar.xz";
-     sha256 = "Ik6J02TrO3Pxz3VtBUlKmEIak8v1Q0miyF/GB+t1Xtc=";
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-guide-${finalAttrs.version}.tar.xz";
+     sha256 = "U+8IFPUGVEYU7WGre+UiHMjTqfFPfvlpjJD+fkYBS54=";
    };
  
-@@ -49,7 +49,11 @@ stdenv.mkDerivation rec {
+@@ -35,7 +35,11 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
 -  passthru.updateScript = mateUpdateScript { inherit pname; };
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-themes";
++    url = "https://git.mate-desktop.org/mate-user-guide";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
  
    meta = {
-     description = "Set of themes from MATE";
-@@ -62,4 +66,4 @@ stdenv.mkDerivation rec {
+     description = "MATE User Guide";
+@@ -47,4 +51,4 @@ stdenv.mkDerivation rec {
      platforms = lib.platforms.unix;
      teams = [ lib.teams.mate ];
    };
