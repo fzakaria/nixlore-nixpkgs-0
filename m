@@ -1,17 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 7.0.0 -> 7.0.5
-Date: Sun, 21 Dec 2025 17:05:17 +0000
-Message-ID: <470404.c3679100939@nixpkgs.nixlore.dev>
-In-Reply-To: <470404@nixpkgs.nixlore.dev>
-References: <470404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 352 -> 353.1
+Date: Mon, 22 Dec 2025 03:14:58 +0000
+Message-ID: <470507.c3680203131@nixpkgs.nixlore.dev>
+In-Reply-To: <470507@nixpkgs.nixlore.dev>
+References: <470507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470404#issuecomment-3679100939
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470507#issuecomment-3680203131
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it is absolute shit that we have to work around software trying to call out to pip for updating itself.
+## `nixpkgs-review` result
 
-Upstream issue here: https://github.com/speced/bikeshed/issues/3173
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470507 --package cockpit.passthru.tests.cockpit --package cockpit`
+Commit: `bba16ab2e278a178e6d17ea8eebc0bdd0583d227`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cockpit
+- cockpit.passthru.tests.cockpit
