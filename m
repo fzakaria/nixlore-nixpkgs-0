@@ -1,44 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] python313Packages.pysigma-pipeline-windows: modernize
-Date: Mon, 22 Dec 2025 19:31:17 +0000
-Message-ID: <473396.patch.90ace887425a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] python313Packages.pysigma-backend-sqlite: update license entry
+Date: Mon, 22 Dec 2025 19:31:18 +0000
+Message-ID: <473396.patch.44fc00c3402b@nixpkgs.nixlore.dev>
 In-Reply-To: <473396@nixpkgs.nixlore.dev>
 References: <473396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473396/commits/90ace887425a92fe3e302d4e8b686d2e8d320436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473396/commits/44fc00c3402b4a2de4669d1bb3046dcc9414197c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-pipeline-windows/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/pysigma-backend-sqlite/default.nix           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-index f41fe5419e79..b1c6b0991f64 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-@@ -19,9 +19,9 @@ buildPythonPackage rec {
-     hash = "sha256-2S4vWneBNKq/FwhDs4Iref9hvEbcqvG/MOSTMYd7crU=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ pysigma ];
-+  dependencies = [ pysigma ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     description = "Library to support Windows service pipeline for pySigma";
-     homepage = "https://github.com/SigmaHQ/pySigma-pipeline-windows";
-     changelog = "https://github.com/SigmaHQ/pySigma-pipeline-windows/releases/tag/${src.tag}";
--    license = licenses.lgpl21Only;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [ fab ];
+diff --git a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
+index 64e2b7673388..5b07672b606d 100644
+--- a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     description = "Library to support sqlite for pySigma";
+     homepage = "https://github.com/SigmaHQ/pySigma-backend-sqlite";
+     changelog = "https://github.com/SigmaHQ/pySigma-backend-sqlite/releases/tag/v${version}";
+-    license = with lib.licenses; [ lgpl3Only ];
++    license = lib.licenses.lgpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
    };
  }
