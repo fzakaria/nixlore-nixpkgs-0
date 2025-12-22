@@ -1,64 +1,65 @@
 From: "redianthus" <l@ndrs.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.synchronizer: 0.1 -> 0.2
-Date: Mon, 22 Dec 2025 14:39:11 +0000
-Message-ID: <473303.patch.dcbe21065834@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ocamlPackages.smtml: 0.15.0 -> 0.17.0
+Date: Mon, 22 Dec 2025 14:39:12 +0000
+Message-ID: <473303.patch.c949ccb8be6c@nixpkgs.nixlore.dev>
 In-Reply-To: <473303@nixpkgs.nixlore.dev>
 References: <473303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473303/commits/dcbe21065834f77c94a60002eb4bb201ba2d94fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473303/commits/c949ccb8be6cee6af176a75fffac42655c7c75f4
 X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/synchronizer/default.nix      | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/smtml/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/synchronizer/default.nix b/pkgs/development/ocaml-modules/synchronizer/default.nix
-index 8d827b2c0bd9..f61c99238f43 100644
---- a/pkgs/development/ocaml-modules/synchronizer/default.nix
-+++ b/pkgs/development/ocaml-modules/synchronizer/default.nix
-@@ -3,30 +3,35 @@
-   fetchFromGitHub,
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
+index e3d891720ca0..0d5753568d74 100644
+--- a/pkgs/development/ocaml-modules/smtml/default.nix
++++ b/pkgs/development/ocaml-modules/smtml/default.nix
+@@ -16,7 +16,6 @@
+   mtime,
+   # fix eval on legacy ocaml versions
+   ocaml_intrinsics ? null,
+-  patricia-tree,
    prelude,
-+  alcotest,
- }:
+   scfg,
+   yojson,
+@@ -28,13 +27,13 @@
  
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "synchronizer";
--  version = "0.1";
-+  version = "0.2";
- 
-   minimalOCamlVersion = "5.1";
+ buildDunePackage (finalAttrs: {
+   pname = "smtml";
+-  version = "0.15.0";
++  version = "0.17.0";
  
    src = fetchFromGitHub {
-     owner = "OCamlPro";
-     repo = "synchronizer";
--    tag = version;
--    hash = "sha256-VlKqORXTXafT88GXHIYkz+A1VkEL3jP9SMqDdMyEdrw=";
-+    tag = "${finalAttrs.version}";
-+    hash = "sha256-0XtPHpDlyH1h8W2ZlRvJbZjCN9WP5mzk2N01WFd8eLQ=";
+     owner = "formalsec";
+     repo = "smtml";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z3DDdzU39tg2F3+pAFPILiKY3pQxOpehdoxwckyhZBI=";
++    hash = "sha256-IFjaZcwBiM/xA39W+FuJ87OSEvAhvhEsZ1cF2KrxrhY=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
+@@ -52,7 +51,6 @@ buildDunePackage (finalAttrs: {
+     menhirLib
+     mtime
+     ocaml_intrinsics
+-    patricia-tree
      prelude
-   ];
- 
-+  checkInputs = [
-+    alcotest
-+  ];
-+
-   meta = {
-     homepage = "https://github.com/OCamlPro/synchronizer";
-     description = "Synchronizer to make datastructures thread-safe";
--    changelog = "https://raw.githubusercontent.com/OCamlPro/synchronizer/${src.rev}/CHANGES.md";
-+    changelog = "https://raw.githubusercontent.com/OCamlPro/synchronizer/${finalAttrs.src.rev}/CHANGES.md";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ redianthus ];
+     scfg
+     yojson
+@@ -82,6 +80,9 @@ buildDunePackage (finalAttrs: {
+     downloadPage = "https://github.com/formalsec/smtml";
+     changelog = "https://github.com/formalsec/smtml/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.ethancedwards8 ];
++    maintainers = with lib.maintainers; [
++      ethancedwards8
++      redianthus
++    ];
    };
--}
-+})
+ })
