@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantus: init at 0.4.0
-Date: Tue, 23 Dec 2025 10:13:51 +0000
-Message-ID: <472964.merged.1766484831@nixpkgs.nixlore.dev>
-In-Reply-To: <472964@nixpkgs.nixlore.dev>
-References: <472964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] nixos/tests/{k3s,rke2}: merge & cleanup
+Date: Tue, 23 Dec 2025 11:00:48 +0000
+Message-ID: <473019.merged.1766487648@nixpkgs.nixlore.dev>
+In-Reply-To: <473019@nixpkgs.nixlore.dev>
+References: <473019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472964
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473019
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d5014d76ebe5379423eef2e58b1dc7c4ab1075e.
+Merged into release-25.11 as edbefb8cf34fcba1ee4bdecb646e7e6162815ed2.
