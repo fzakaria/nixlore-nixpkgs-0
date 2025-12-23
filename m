@@ -1,60 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.129.4 -> 1.130.0
-Date: Tue, 23 Dec 2025 01:55:52 +0000
-Message-ID: <472191.c3684765612@nixpkgs.nixlore.dev>
-In-Reply-To: <472191@nixpkgs.nixlore.dev>
-References: <472191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create bore nixos module
+Date: Tue, 23 Dec 2025 02:01:13 +0000
+Message-ID: <472353.c3684773595@nixpkgs.nixlore.dev>
+In-Reply-To: <472353@nixpkgs.nixlore.dev>
+References: <472353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472191#issuecomment-3684765612
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472353#issuecomment-3684773595
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> And if I need to make any further changes after the fact (say another reviewer wants me to change the tests), should I just rebase those commits back into the `nixos/tests` commit? Or should I wait until all reviewers are done before doing the reset + recommit strategy?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This comes down to your personal workflow, but most reviewers will expect to see the commits rebased/amended when you make the change.
 
-Command: `nixpkgs-review pr 472191`
-Commit: `0ca38b5eca40d7eb7b5051f3b95923eeb671c485`
+Personally, I like to use `--fixup` commits combined with `--autosquash` interactive rebases. If you're careful that your fixup commit only contains changes relevant to the commit it's fixing up, then that can be a simple workflow.
 
----
-### `x86_64-linux`
+Such fixup commits can either be pushed up to the PR; they demonstrate you _plan_ to squash the change if it is accepted. Or you can do the rebase/squash before pushing; this leaves the PR in a "merge-ready" state, which is usually best.
 
-  :white_check_mark: 4 packages built:
+Another alternative approach is to use `break` and `edit` in an interactive rebase and go through and edit the changes in the actual commit; usually this means stopping the rebase at a commit and using `git commit --amend` to make changes, then using `git rebase --continue` when done.
 
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
+Then there are tools like `lazygit` that offer an alternative workflow for doing similar things.
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
+(I'll minimise these comments as off-topic later, so the thread isn't too noisy)
