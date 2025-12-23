@@ -1,31 +1,39 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchurl: builder.sh: use --fail-with-body to avoid misleading error messages
-Date: Tue, 23 Dec 2025 15:53:47 +0000
-Message-ID: <473608.patch.e0a20877da34@nixpkgs.nixlore.dev>
-In-Reply-To: <473608@nixpkgs.nixlore.dev>
-References: <473608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] srt-xtransmit: init at 0.2.0
+Date: Tue, 23 Dec 2025 15:53:57 +0000
+Message-ID: <473609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473608/commits/e0a20877da3440b27171e317dcd1cbde690dd46a
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473609
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchurl/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description
 
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index 228fcd2ed185..70cf1e87d1c4 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -62,7 +62,7 @@ tryDownload() {
-     # if we get error code 18, resume partial download
-     while [ $curlexit -eq 18 ]; do
-        # keep this inside an if statement, since on failure it doesn't abort the script
--       if "${curl[@]}" -C - --fail "$url" --output "$target"; then
-+       if "${curl[@]}" -C - --fail-with-body "$url" --output "$target"; then
-           success=1
-           break
-        else
+Add [srt-xtransmit](https://github.com/maxsharabayko/srt-xtransmit), a performance/traffic generator tool for [SRT (Secure Reliable Transport)](https://github.com/Haivision/srt).
+
+Also adds myself as a maintainer and picks up maintenance of `iperf2`.
+
+### Commits:
+1. `maintainers: add randomizedcoder` - Add myself to maintainer list
+2. `srt-xtransmit: init at 0.2.0` - New package
+3. `iperf2: add maintainer` - Pick up maintenance of existing package
+
+## Things done
+
+- [x] Built on x86_64-linux
+- [ ] Built on aarch64-linux
+- [ ] Built on x86_64-darwin
+- [ ] Built on aarch64-darwin
+- [x] Tested `srt-xtransmit --help` works
+
+## Links
+
+- **srt-xtransmit homepage:** https://github.com/maxsharabayko/srt-xtransmit
+- **srt-xtransmit license:** MPL-2.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473609
+base-commit: d0eea37ff602cc56e929e809aeaa34e0e5e6eb91
