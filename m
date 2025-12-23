@@ -1,148 +1,141 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.generators.toINI: allow duplicate sections
-Date: Tue, 23 Dec 2025 21:54:06 +0000
-Message-ID: <473681.patch.61d639c104a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] formats.ini: allow duplicate sections
+Date: Tue, 23 Dec 2025 21:54:07 +0000
+Message-ID: <473681.patch.55c8105dc219@nixpkgs.nixlore.dev>
 In-Reply-To: <473681@nixpkgs.nixlore.dev>
 References: <473681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473681/commits/61d639c104a8cd68188326bc9b95d188e5dbca85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473681/commits/55c8105dc2191425dc39c07159409fb1eef17227
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With these changes we can generate an INI string with sections that have
-duplicate names by putting the attributes for a section in a list:
-```
-lib.generators.toINI { listsAsDuplicateSections = true; } {
-  foo = [
-    { bar = "baz"; }
-    { bar = "qux"; }
-  ];
-}
-
-> [foo]
-> bar=baz
-> [foo]
-> bar=qux
-```
-
-This is quite useful for Weston, which requires every launcher to be in
-their own section in the `weston.ini` file:
-https://man.archlinux.org/man/weston.ini.5.html#LAUNCHER_SECTION
+See commit 61d639c104a8 for more details.
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
- lib/generators.nix | 30 +++++++++++++++++++++++++-----
- lib/tests/misc.nix | 21 +++++++++++++++++++++
- 2 files changed, 46 insertions(+), 5 deletions(-)
+ pkgs/pkgs-lib/formats.nix       | 25 +++++++++++++++++++----
+ pkgs/pkgs-lib/tests/formats.nix | 35 +++++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+), 4 deletions(-)
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index 764175d626d2..81d46bb6da6f 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -216,6 +216,9 @@ rec {
-     : listsAsDuplicateKeys (optional, default: `false`)
-       : allow lists as values for duplicate keys
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 14ca988e9c49..e05fc0f606ef 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -266,12 +266,21 @@ optionalAttrs allowAliases aliases
+             }
+           else
+             singleIniAtom;
+-        iniSection =
++        singleIniSection =
+           atom:
+           attrsOf atom
+           // {
+             description = "section of an INI file (attrs of " + atom.description + ")";
+           };
++        iniSection =
++          { atom, listsAsDuplicateSections }:
++          if listsAsDuplicateSections then
++            either (singleIniSection atom) (listOf (singleIniSection atom))
++            // {
++              description = (singleIniSection atom).description + " or a list of them for duplicate sections";
++            }
++          else
++            singleIniSection atom;
  
-+    : listsAsDuplicateSections (optional, default: `false`)
-+      : allow lists as values for duplicate sections
-+
-     # Examples
-     :::{.example}
-     ## `lib.generators.toINI` usage example
-@@ -246,6 +249,7 @@ rec {
-       mkSectionName ? (name: escape [ "[" "]" ] name),
-       mkKeyValue ? mkKeyValueDefault { } "=",
-       listsAsDuplicateKeys ? false,
-+      listsAsDuplicateSections ? false,
-     }:
-     attrsOfAttrs:
-     let
-@@ -255,10 +259,15 @@ rec {
-         concatStringsSep sep (mapAttrsToList mapFn attrs);
-       mkSection =
-         sectName: sectValues:
--        ''
--          [${mkSectionName sectName}]
--        ''
--        + toKeyValue { inherit mkKeyValue listsAsDuplicateKeys; } sectValues;
-+        concatStringsSep "" (
-+          map (
-+            attrList:
-+            ''
-+              [${mkSectionName sectName}]
-+            ''
-+            + toKeyValue { inherit mkKeyValue listsAsDuplicateKeys; } attrList
-+          ) (if listsAsDuplicateSections && isList sectValues then sectValues else [ sectValues ])
-+        );
-     in
-     # map input to ini sections
-     mapAttrsToStringsSep "\n" mkSection attrsOfAttrs;
-@@ -281,6 +290,9 @@ rec {
-     : listsAsDuplicateKeys (optional, default: `false`)
-       : allow lists as values for duplicate keys
+         maybeToList =
+           listToValue:
+@@ -285,6 +294,8 @@ optionalAttrs allowAliases aliases
+           {
+             # Represents lists as duplicate keys
+             listsAsDuplicateKeys ? false,
++            # Represents lists as duplicate sections
++            listsAsDuplicateSections ? false,
+             # Alternative to listsAsDuplicateKeys, converts list to non-list
+             # listToValue :: [IniAtom] -> IniAtom
+             listToValue ? null,
+@@ -303,7 +314,9 @@ optionalAttrs allowAliases aliases
+           in
+           {
  
-+    : listsAsDuplicateSections (optional, default: `false`)
-+      : allow lists as values for duplicate sections
-+
-     2\. Structured function argument
+-            type = attrsOf (iniSection atom);
++            type = attrsOf (iniSection {
++              inherit atom listsAsDuplicateSections;
++            });
+             lib.types.atom = atom;
  
-     : globalSection (required)
-@@ -329,6 +341,7 @@ rec {
-       mkSectionName ? (name: escape [ "[" "]" ] name),
-       mkKeyValue ? mkKeyValueDefault { } "=",
-       listsAsDuplicateKeys ? false,
-+      listsAsDuplicateSections ? false,
-     }:
-     {
-       globalSection,
-@@ -340,7 +353,14 @@ rec {
-       else
-         (toKeyValue { inherit mkKeyValue listsAsDuplicateKeys; } globalSection) + "\n"
-     )
--    + (toINI { inherit mkSectionName mkKeyValue listsAsDuplicateKeys; } sections);
-+    + (toINI {
-+      inherit
-+        mkSectionName
-+        mkKeyValue
-+        listsAsDuplicateKeys
-+        listsAsDuplicateSections
-+        ;
-+    } sections);
- 
-   /**
-     Generate a git-config file from an attrset.
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 1d4f33125ff3..5706f59fe1da 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -2577,6 +2577,27 @@ runTests {
+             generate =
+@@ -324,6 +337,8 @@ optionalAttrs allowAliases aliases
+           {
+             # Represents lists as duplicate keys
+             listsAsDuplicateKeys ? false,
++            # Represents lists as duplicate sections
++            listsAsDuplicateSections ? false,
+             # Alternative to listsAsDuplicateKeys, converts list to non-list
+             # listToValue :: [IniAtom] -> IniAtom
+             listToValue ? null,
+@@ -344,12 +359,14 @@ optionalAttrs allowAliases aliases
+             type = submodule {
+               options = {
+                 sections = mkOption rec {
+-                  type = attrsOf (iniSection atom);
++                  type = attrsOf (iniSection {
++                    inherit atom listsAsDuplicateSections;
++                  });
+                   default = { };
+                   description = type.description;
+                 };
+                 globalSection = mkOption rec {
+-                  type = iniSection atom;
++                  type = singleIniSection atom;
+                   default = { };
+                   description = "global " + type.description;
+                 };
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index ccbda6b7086e..e1887e843a58 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -282,6 +282,41 @@ runBuildTests {
      '';
    };
  
-+  testToINIDuplicateSections = {
-+    expr = generators.toINI { listsAsDuplicateSections = true; } {
++  iniDuplicateSectionsWithoutList = shouldFail {
++    format = formats.ini { };
++    input = {
 +      foo = [
 +        { bar = "baz"; }
-+        { bar = "qux"; }
++        { qux = "quux"; }
 +      ];
-+      quux = {
-+        corge = true;
++      corge = {
++        grault = "garply";
++      };
++    };
++  };
++
++  iniDuplicateSections = shouldPass {
++    format = formats.ini { listsAsDuplicateSections = true; };
++    input = {
++      foo = [
++        { bar = "baz"; }
++        { qux = "quux"; }
++      ];
++      corge = {
++        grault = "garply";
 +      };
 +    };
 +    expected = ''
++      [corge]
++      grault=garply
++
 +      [foo]
 +      bar=baz
 +      [foo]
-+      bar=qux
-+
-+      [quux]
-+      corge=true
++      qux=quux
 +    '';
 +  };
 +
-   testToINIDefaultEscapes = {
-     expr = generators.toINI { } {
-       "no [ and ] allowed unescaped" = {
+   iniListToValue = shouldPass {
+     format = formats.ini {
+       listToValue = lib.concatMapStringsSep ", " (lib.generators.mkValueStringDefault { });
