@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: use blake2b instead of blake2b_generic for kernel 6.19+
-Date: Tue, 23 Dec 2025 19:12:16 +0000
-Message-ID: <473428.c3687679887@nixpkgs.nixlore.dev>
-In-Reply-To: <473428@nixpkgs.nixlore.dev>
-References: <473428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.345 -> 1.4.357
+Date: Tue, 23 Dec 2025 19:15:48 +0000
+Message-ID: <473530.c3687690125@nixpkgs.nixlore.dev>
+In-Reply-To: <473530@nixpkgs.nixlore.dev>
+References: <473530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473428#issuecomment-3687679887
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473530#issuecomment-3687690125
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473647
+@NixOS/nixpkgs-merge-bot merge
