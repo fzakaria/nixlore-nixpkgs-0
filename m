@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "themg95" <themg95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: 4.58.2 -> 4.58.3
-Date: Tue, 23 Dec 2025 20:10:21 +0000
-Message-ID: <473270.r3609216058@nixpkgs.nixlore.dev>
-In-Reply-To: <473270@nixpkgs.nixlore.dev>
-References: <473270@nixpkgs.nixlore.dev>
+Subject: Re: nixfmt-tree: fails to format outside of the nix store
+Date: Tue, 23 Dec 2025 20:11:27 +0000
+Message-ID: <473366.c3687855648@nixpkgs.nixlore.dev>
+In-Reply-To: <473366@nixpkgs.nixlore.dev>
+References: <473366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473270#pullrequestreview-3609216058
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473366#issuecomment-3687855648
+X-GitHub-Login: themg95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Ah, yeah I've not tried it in a git repo. That seems like a major limitation though, I think it should be mentioned. Anyway, thank you for your help
