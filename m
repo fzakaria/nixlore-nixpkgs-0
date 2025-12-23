@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclint: 0.6.2 -> 0.7.0
-Date: Tue, 23 Dec 2025 10:04:22 +0000
-Message-ID: <473531.c3686026582@nixpkgs.nixlore.dev>
-In-Reply-To: <473531@nixpkgs.nixlore.dev>
-References: <473531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pip: 25.0.1 -> 25.3
+Date: Tue, 23 Dec 2025 10:05:04 +0000
+Message-ID: <473520.c3686029550@nixpkgs.nixlore.dev>
+In-Reply-To: <473520@nixpkgs.nixlore.dev>
+References: <473520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473531#issuecomment-3686026582
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473520#issuecomment-3686029550
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,37 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 473531`
-Commit: `cfb1d7f2e928282f4e2d7f97b8bda1c225a066a3`
+Command: `nixpkgs-review pr 473520 --package python3Packages.pip`
+Commit: `d6e9c52d96536727cc40fd2bdfce3f6b44fa5233`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- tclint
-- tclint.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tclint
-- tclint.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- tclint
-- tclint.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- tclint
-- tclint.dist
+- python3Packages.pip
+- python3Packages.pip.dist (python3Packages.pip.dist.dist, python3Packages.pip.dist.man)
+- python3Packages.pip.man (python3Packages.pip.man.dist, python3Packages.pip.man.man)
