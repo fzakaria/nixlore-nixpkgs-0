@@ -1,55 +1,367 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "Gus" <58223632+thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pear-desktop: rename from youtube-music, migrate to by-name
-Date: Tue, 23 Dec 2025 22:35:24 +0000
-Message-ID: <473695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pear-desktop: rename from youtube-music
+Date: Tue, 23 Dec 2025 22:35:25 +0000
+Message-ID: <473695.patch.43f85d980866@nixpkgs.nixlore.dev>
+In-Reply-To: <473695@nixpkgs.nixlore.dev>
+References: <473695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473695/commits/43f85d9808664446df7f6a1af85e852a985ad977
 X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #473593
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../audio/pear-desktop/default.nix            | 128 ++++++++++++++++++
+ .../fix-mpris-desktop-entry.patch             |  13 ++
+ .../audio/youtube-music/default.nix           | 128 ------------------
+ .../fix-mpris-desktop-entry.patch             |  13 --
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 6 files changed, 144 insertions(+), 143 deletions(-)
+ create mode 100644 pkgs/applications/audio/pear-desktop/default.nix
+ create mode 100644 pkgs/applications/audio/pear-desktop/fix-mpris-desktop-entry.patch
+ delete mode 100644 pkgs/applications/audio/youtube-music/default.nix
+ delete mode 100644 pkgs/applications/audio/youtube-music/fix-mpris-desktop-entry.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473695
-base-commit: 14c43c4eb6b6ea52e46061e5c3e294e7f373f2e6
+diff --git a/pkgs/applications/audio/pear-desktop/default.nix b/pkgs/applications/audio/pear-desktop/default.nix
+new file mode 100644
+index 000000000000..347ac7a1b02d
+--- /dev/null
++++ b/pkgs/applications/audio/pear-desktop/default.nix
+@@ -0,0 +1,128 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  electron,
++  python3,
++  copyDesktopItems,
++  nodejs,
++  pnpm_10,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  makeDesktopItem,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pear-desktop";
++  version = "3.11.0";
++
++  src = fetchFromGitHub {
++    owner = "pear-devs";
++    repo = "pear-desktop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-M8YFpeauM55fpNyHSGQm8iZieV0oWqOieVThhglKKPE=";
++  };
++
++  patches = [
++    # MPRIS's DesktopEntry property needs to match the desktop entry basename
++    ./fix-mpris-desktop-entry.patch
++  ];
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_10;
++    fetcherVersion = 2;
++    hash = "sha256-xZQ8rnLGD0ZxxUUPLHmNJ6mA+lnUHCTBvtJTiIPxaZU=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    python3
++    nodejs
++    pnpmConfigHook
++    pnpm_10
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++
++  postBuild =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      cp -R ${electron.dist}/Electron.app Electron.app
++      chmod -R u+w Electron.app
++    ''
++    + ''
++      pnpm build
++      ./node_modules/.bin/electron-builder \
++        --dir \
++        -c.electronDist=${if stdenv.hostPlatform.isDarwin then "." else electron.dist} \
++        -c.electronVersion=${electron.version}
++    '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "com.github.th_ch.youtube_music";
++      exec = "pear-desktop %u";
++      icon = "pear-desktop";
++      desktopName = "Pear Desktop";
++      startupWMClass = "com.github.th_ch.youtube_music";
++      categories = [ "AudioVideo" ];
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/{Applications,bin}
++    mv pack/mac*/YouTube\ Music.app $out/Applications
++    ln -s "$out/Applications/YouTube Music.app/Contents/MacOS/YouTube Music" $out/bin/pear-desktop
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    mkdir -p "$out/share/pear-desktop"
++    cp -r pack/*-unpacked/{locales,resources{,.pak}} "$out/share/pear-desktop"
++
++    pushd assets/generated/icons/png
++    for file in *.png; do
++      install -Dm0644 $file $out/share/icons/hicolor/''${file//.png}/apps/pear-desktop.png
++    done
++    popd
++  ''
++  + ''
++
++    runHook postInstall
++  '';
++
++  postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    makeWrapper ${electron}/bin/electron $out/bin/pear-desktop \
++      --add-flags $out/share/pear-desktop/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
++      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
++      --set-default ELECTRON_IS_DEV 0 \
++      --inherit-argv0
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Electron wrapper around YouTube Music";
++    homepage = "https://github.com/pear-devs/pear-desktop";
++    changelog = "https://github.com/pear-devs/pear-desktop/blob/master/changelog.md#${
++      lib.replaceStrings [ "." ] [ "" ] finalAttrs.src.tag
++    }";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      aacebedo
++      SuperSandro2000
++    ];
++    mainProgram = "pear-desktop";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
++  };
++})
+diff --git a/pkgs/applications/audio/pear-desktop/fix-mpris-desktop-entry.patch b/pkgs/applications/audio/pear-desktop/fix-mpris-desktop-entry.patch
+new file mode 100644
+index 000000000000..acbd952069eb
+--- /dev/null
++++ b/pkgs/applications/audio/pear-desktop/fix-mpris-desktop-entry.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/plugins/shortcuts/mpris.ts b/src/plugins/shortcuts/mpris.ts
++index 93cb40f9..ad0bede3 100644
++--- a/src/plugins/shortcuts/mpris.ts
+++++ b/src/plugins/shortcuts/mpris.ts
++@@ -79,7 +79,7 @@ function setupMPRIS() {
++   instance.canQuit = false;
++   instance.canUsePlayerControls = true;
++   instance.supportedUriSchemes = ['http', 'https'];
++-  instance.desktopEntry = 'youtube-music';
+++  instance.desktopEntry = 'com.github.th_ch.youtube_music';
++   return instance;
++ }
++ 
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+deleted file mode 100644
+index a50a0b6c665b..000000000000
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ /dev/null
+@@ -1,128 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  makeWrapper,
+-  electron,
+-  python3,
+-  copyDesktopItems,
+-  nodejs,
+-  pnpm_10,
+-  fetchPnpmDeps,
+-  pnpmConfigHook,
+-  makeDesktopItem,
+-  nix-update-script,
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "youtube-music";
+-  version = "3.11.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "th-ch";
+-    repo = "youtube-music";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-M8YFpeauM55fpNyHSGQm8iZieV0oWqOieVThhglKKPE=";
+-  };
+-
+-  patches = [
+-    # MPRIS's DesktopEntry property needs to match the desktop entry basename
+-    ./fix-mpris-desktop-entry.patch
+-  ];
+-
+-  pnpmDeps = fetchPnpmDeps {
+-    inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_10;
+-    fetcherVersion = 2;
+-    hash = "sha256-xZQ8rnLGD0ZxxUUPLHmNJ6mA+lnUHCTBvtJTiIPxaZU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    python3
+-    nodejs
+-    pnpmConfigHook
+-    pnpm_10
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
+-
+-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+-
+-  postBuild =
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      cp -R ${electron.dist}/Electron.app Electron.app
+-      chmod -R u+w Electron.app
+-    ''
+-    + ''
+-      pnpm build
+-      ./node_modules/.bin/electron-builder \
+-        --dir \
+-        -c.electronDist=${if stdenv.hostPlatform.isDarwin then "." else electron.dist} \
+-        -c.electronVersion=${electron.version}
+-    '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "com.github.th_ch.youtube_music";
+-      exec = "youtube-music %u";
+-      icon = "youtube-music";
+-      desktopName = "YouTube Music";
+-      startupWMClass = "com.github.th_ch.youtube_music";
+-      categories = [ "AudioVideo" ];
+-    })
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/{Applications,bin}
+-    mv pack/mac*/YouTube\ Music.app $out/Applications
+-    ln -s "$out/Applications/YouTube Music.app/Contents/MacOS/YouTube Music" $out/bin/youtube-music
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    mkdir -p "$out/share/youtube-music"
+-    cp -r pack/*-unpacked/{locales,resources{,.pak}} "$out/share/youtube-music"
+-
+-    pushd assets/generated/icons/png
+-    for file in *.png; do
+-      install -Dm0644 $file $out/share/icons/hicolor/''${file//.png}/apps/youtube-music.png
+-    done
+-    popd
+-  ''
+-  + ''
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    makeWrapper ${electron}/bin/electron $out/bin/youtube-music \
+-      --add-flags $out/share/youtube-music/resources/app.asar \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
+-      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
+-      --set-default ELECTRON_IS_DEV 0 \
+-      --inherit-argv0
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Electron wrapper around YouTube Music";
+-    homepage = "https://th-ch.github.io/youtube-music/";
+-    changelog = "https://github.com/th-ch/youtube-music/blob/master/changelog.md#${
+-      lib.replaceStrings [ "." ] [ "" ] finalAttrs.src.tag
+-    }";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      aacebedo
+-      SuperSandro2000
+-    ];
+-    mainProgram = "youtube-music";
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "x86_64-darwin"
+-      "aarch64-darwin"
+-    ];
+-  };
+-})
+diff --git a/pkgs/applications/audio/youtube-music/fix-mpris-desktop-entry.patch b/pkgs/applications/audio/youtube-music/fix-mpris-desktop-entry.patch
+deleted file mode 100644
+index acbd952069eb..000000000000
+--- a/pkgs/applications/audio/youtube-music/fix-mpris-desktop-entry.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/plugins/shortcuts/mpris.ts b/src/plugins/shortcuts/mpris.ts
+-index 93cb40f9..ad0bede3 100644
+---- a/src/plugins/shortcuts/mpris.ts
+-+++ b/src/plugins/shortcuts/mpris.ts
+-@@ -79,7 +79,7 @@ function setupMPRIS() {
+-   instance.canQuit = false;
+-   instance.canUsePlayerControls = true;
+-   instance.supportedUriSchemes = ['http', 'https'];
+--  instance.desktopEntry = 'youtube-music';
+-+  instance.desktopEntry = 'com.github.th_ch.youtube_music';
+-   return instance;
+- }
+- 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 94cb2ff099e1..dc11bf77f3c8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1751,6 +1751,7 @@ mapAliases {
+   yaml-cpp_0_3 = throw "yaml-cpp_0_3 has been removed, as it was unused"; # Added 2025-09-16
+   yamlpath = throw "'yamlpath' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
+   yeahwm = throw "'yeahwm' has been removed, as it was broken and unmaintained upstream."; # Added 2025-06-12
++  youtube-music = lib.warnOnInstantiate "'youtube-music' has been renamed to 'pear-desktop'" pear-desktop; # Added 2025-12-23
+   yubikey-manager-qt = throw "'yubikey-manager-qt' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
+   yubikey-personalization-gui = throw "'yubikey-personalization-gui' has been removed due to being archived upstream. Consider using 'yubioath-flutter' instead."; # Added 2025-06-07
+   zandronum-alpha = throw "'zandronum-alpha' has been removed as it was broken and the stable version has caught up"; # Added 2025-10-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9481ebb87b5a..d77cab5ddf91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11651,6 +11651,8 @@ with pkgs;
+     stdenv = gccStdenv;
+   };
+ 
++  pear-desktop = callPackage ../applications/audio/pear-desktop { };
++
+   pianoteq = callPackage ../applications/audio/pianoteq { };
+ 
+   pidginPackages = recurseIntoAttrs (
+@@ -12486,8 +12488,6 @@ with pkgs;
+ 
+   youtube-dl-light = with python3Packages; toPythonApplication youtube-dl-light;
+ 
+-  youtube-music = callPackage ../applications/audio/youtube-music { };
+-
+   yt-dlp-light = yt-dlp.override {
+     atomicparsleySupport = false;
+     ffmpegSupport = false;
