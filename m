@@ -1,15 +1,15 @@
-From: "anntnzrb" <anntnzrb@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.43.1 -> 1.44.1
-Date: Tue, 23 Dec 2025 16:40:16 +0000
-Message-ID: <469392.closed.1766508016@nixpkgs.nixlore.dev>
-In-Reply-To: <469392@nixpkgs.nixlore.dev>
-References: <469392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghidra: 11.4.2 -> 12.0 (+ ghidra-firmware-utils, wasm)
+Date: Tue, 23 Dec 2025 19:59:22 +0000
+Message-ID: <469200.c3687829796@nixpkgs.nixlore.dev>
+In-Reply-To: <469200@nixpkgs.nixlore.dev>
+References: <469200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469392
-X-GitHub-Login: anntnzrb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469200#issuecomment-3687829796
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased onto said PR, now `ghidraninja-ghidra-scripts` can be test-built as well.
