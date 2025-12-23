@@ -1,15 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] treewide: fix typos in python3Packages srcs that prevent build from being found
-Date: Tue, 23 Dec 2025 03:52:58 +0000
-Message-ID: <471180.closed.1766461978@nixpkgs.nixlore.dev>
-In-Reply-To: <471180@nixpkgs.nixlore.dev>
-References: <471180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 0.22.1 -> 0.22.4
+Date: Tue, 23 Dec 2025 06:45:23 +0000
+Message-ID: <471543.c3685406593@nixpkgs.nixlore.dev>
+In-Reply-To: <471543@nixpkgs.nixlore.dev>
+References: <471543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471180
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471543#issuecomment-3685406593
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've noticed this as well, but only with 0.22.4. It may have been one-off occurrence, but I'll keep an eye on it going forward.
+
+https://github.com/NixOS/nixpkgs/pull/472121 resolves the issue.
