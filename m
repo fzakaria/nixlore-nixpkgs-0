@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 1.6.0 -> 1.7.0
-Date: Tue, 23 Dec 2025 03:27:22 +0000
-Message-ID: <473462.c3684945952@nixpkgs.nixlore.dev>
-In-Reply-To: <473462@nixpkgs.nixlore.dev>
-References: <473462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.104.2 -> 0.104.3
+Date: Tue, 23 Dec 2025 03:27:23 +0000
+Message-ID: <473467.c3684945974@nixpkgs.nixlore.dev>
+In-Reply-To: <473467@nixpkgs.nixlore.dev>
+References: <473467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473462#issuecomment-3684945952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473467#issuecomment-3684945974
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
 - :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
