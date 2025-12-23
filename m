@@ -1,15 +1,24 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] anytype: 0.50.5 -> 0.52.4
-Date: Tue, 23 Dec 2025 12:52:43 +0000
-Message-ID: <471674.closed.1766494363@nixpkgs.nixlore.dev>
-In-Reply-To: <471674@nixpkgs.nixlore.dev>
-References: <471674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setserial: add meta.mainProgram
+Date: Tue, 23 Dec 2025 13:44:12 +0000
+Message-ID: <471622.c3686682593@nixpkgs.nixlore.dev>
+In-Reply-To: <471622@nixpkgs.nixlore.dev>
+References: <471622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471674
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471622#issuecomment-3686682593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-471622-to-release-25.11 origin/release-25.11
+cd .worktree/backport-471622-to-release-25.11
+git switch --create backport-471622-to-release-25.11
+git cherry-pick -x 755c449eae831cf7075fa21ccfa5d39c3b8f919e
+```
