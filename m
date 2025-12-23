@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint: 0.24.1 -> 0.28.1
-Date: Tue, 23 Dec 2025 20:34:18 +0000
-Message-ID: <468470.merged.1766522058@nixpkgs.nixlore.dev>
-In-Reply-To: <468470@nixpkgs.nixlore.dev>
-References: <468470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nebula: test IPv6 connectivity
+Date: Tue, 23 Dec 2025 22:15:26 +0000
+Message-ID: <468305.r3609469945@nixpkgs.nixlore.dev>
+In-Reply-To: <468305@nixpkgs.nixlore.dev>
+References: <468305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468470
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468305#pullrequestreview-3609469945
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c29c57725298921e3e065cec920a49b4c4012d56.
+Approved.
+
+Awesome, thanks a ton! Tests look good for me.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
