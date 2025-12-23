@@ -1,23 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inform7: update to live src
-Date: Tue, 23 Dec 2025 06:51:38 +0000
-Message-ID: <473010.rc2642178025@nixpkgs.nixlore.dev>
-In-Reply-To: <473010.patch.0a33f838c3b2@nixpkgs.nixlore.dev>
-References: <473010@nixpkgs.nixlore.dev> <473010.patch.0a33f838c3b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-chat-exporter: 0.12.0 -> 0.12.1
+Date: Tue, 23 Dec 2025 06:53:08 +0000
+Message-ID: <472625.c3685422185@nixpkgs.nixlore.dev>
+In-Reply-To: <472625@nixpkgs.nixlore.dev>
+References: <472625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473010#discussion_r2642178025
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472625#issuecomment-3685422185
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inform7/package.nix b/pkgs/by-name/in/inform7/package.nix
-> @@ -38,7 +35,7 @@ stdenv.mkDerivation {
->    meta = {
->      description = "Design system for interactive fiction";
->      mainProgram = "i7";
-> -    homepage = "http://inform7.com/";
-> +    homepage = "http://emshort.com/inform-app-archive";
+@bbenno wants to merge this PR.
 
-This is not a homepage, https://ganelson.github.io/inform-website is
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: bbenno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bbenno is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
