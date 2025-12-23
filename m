@@ -1,38 +1,45 @@
-From: "widlarizer" <widlarizer@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.steam: xpadneo needs SDL_JOYSTICK_HIDAPI=0
-Date: Tue, 23 Dec 2025 16:12:55 +0000
-Message-ID: <473420.c3687184983@nixpkgs.nixlore.dev>
-In-Reply-To: <473420@nixpkgs.nixlore.dev>
-References: <473420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: use setupHook attribute on zig derivation
+Date: Tue, 23 Dec 2025 16:20:46 +0000
+Message-ID: <473413.rc2643697797@nixpkgs.nixlore.dev>
+In-Reply-To: <473413.patch.1dfa28594068@nixpkgs.nixlore.dev>
+References: <473413@nixpkgs.nixlore.dev> <473413.patch.1dfa28594068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473420#issuecomment-3687184983
-X-GitHub-Login: widlarizer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473413#discussion_r2643697797
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm reporting to xpadneo. Their bug report form suggested I try [gamepad-tool](https://generalarcade.com/gamepadtool/) which also has problems. The output there is:
-```
-SDL2 Gamepad Tool v1.2 by General Arcade (compiled with SDL version 2.0.7, DLL version 2.32.58)
-Website: http://generealarcade.com/gamepadtool/
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -2710,17 +2710,17 @@
+> [...]
+> -    "index.html#zig-hook-variables-controlling"
+> +  "zig-variables-controlling": [
+> +    "index.html#zig-variables-controlling"
+>    ],
+> -  "zig-hook-exclusive-variables": [
+> -    "index.html#zig-hook-exclusive-variables"
+> +  "zig-exclusive-variables": [
+> +    "index.html#zig-exclusive-variables"
 
-Searching gamepads...
-Found 1 gamepad(s):
-"Xbox 360 Controller", 050018dc5e0400008e02000000006800 (mapping available)
-Environment variable "SDL_GAMECONTROLLERCONFIG" is not defined
-Checking if new mappings available from github: https://github.com/gabomdq/SDL_GameControllerDB
+You should retain the redirects from the old anchors to the new ones. I've typed out what this file should look like for you:
+```json
+  "zig": [
+    "index.html#zig",
+    "index.html#zig-hook"
+  ],
+  "zig-example-code-snippet": [
+    "index.html#zig-example-code-snippet",
+    "index.html#zig-hook-example-code-snippet"
+  ],
+  "zig-variables-controlling": [
+    "index.html#zig-variables-controlling",
+    "index.html#zig-hook-variables-controlling"
+  ],
+  "zig-exclusive-variables": [
+    "index.html#zig-exclusive-variables",
+    "index.html#zig-hook-exclusive-variables"
+  ],
 ```
-When I `export SDL_JOYSTICK_HIDAPI=0` it starts working, and the output changes slightly:
-```
-SDL2 Gamepad Tool v1.2 by General Arcade (compiled with SDL version 2.0.7, DLL version 2.32.58)
-Website: http://generealarcade.com/gamepadtool/
-
-Searching gamepads...
-Found 1 gamepad(s):
-"Xbox 360 Controller", 050018dc5e0400008e02000030110000 (mapping available)
-Environment variable "SDL_GAMECONTROLLERCONFIG" is not defined
-Checking if new mappings available from github: https://github.com/gabomdq/SDL_GameControllerDB
-```
-
-This suggests it's between xpadneo and SDL2.
