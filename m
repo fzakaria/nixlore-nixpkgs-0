@@ -1,15 +1,44 @@
-From: "concatime" <concatime@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/13]_home-assistant-custom-lovelace-modules.advanced-c?= =?utf-8?q?amera-card:_build_fr=E2=80=A6?=
-Date: Tue, 23 Dec 2025 23:22:17 +0000
-Message-ID: <473705.patch.0a9ac3072f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.pysnooper: disable failing test on x86_64-darwin
+Date: Tue, 23 Dec 2025 23:22:18 +0000
+Message-ID: <473705.patch.c3b4d95540fd@nixpkgs.nixlore.dev>
 In-Reply-To: <473705@nixpkgs.nixlore.dev>
 References: <473705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473705/commits/0a9ac3072f6cc66d046e7cff165e4980ca5c56be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473705/commits/c3b4d95540fd438a6c258abe3364bdf2b348b7a8
 X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0a9ac3072f6cc66d046e7cff165e4980ca5c56be is a merge and has no patch of its own.]
+This one is timing sensitive and has been failing a lot of on hydra.
+
+https://hydra.nixos.org/job/nixpkgs/unstable/python314Packages.pysnooper.x86_64-darwin
+---
+ pkgs/development/python-modules/pysnooper/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
+index 03f5ed36644e..7b2c7282b033 100644
+--- a/pkgs/development/python-modules/pysnooper/default.nix
++++ b/pkgs/development/python-modules/pysnooper/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+@@ -22,6 +23,11 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
++    # timing-sensitive and often breaks on x86_64-darwin
++    "test_relative_time"
++  ];
++
+   pythonImportsCheck = [ "pysnooper" ];
+ 
+   meta = {
