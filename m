@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.torchao, python3Packages.torchtune: disable tests that fail on darwin, adopt
-Date: Tue, 23 Dec 2025 09:29:58 +0000
-Message-ID: <471546.c3685919489@nixpkgs.nixlore.dev>
-In-Reply-To: <471546@nixpkgs.nixlore.dev>
-References: <471546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: make it easier to override builtin plugins
+Date: Tue, 23 Dec 2025 09:45:48 +0000
+Message-ID: <471166.c3685962875@nixpkgs.nixlore.dev>
+In-Reply-To: <471166@nixpkgs.nixlore.dev>
+References: <471166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471546#issuecomment-3685919489
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471166#issuecomment-3685962875
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec maybe we should just disable `executorch` on darwin in the meantime.
+Oh and I almost forgot: The commit fixing `beetcamp` should be a separate commit too.
