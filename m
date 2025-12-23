@@ -1,27 +1,19 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chartdb: init at 1.19.0
-Date: Tue, 23 Dec 2025 01:47:43 +0000
-Message-ID: <473469.rc2641689891@nixpkgs.nixlore.dev>
-In-Reply-To: <473469.rc2641682769@nixpkgs.nixlore.dev>
-References: <473469@nixpkgs.nixlore.dev> <473469.rc2641682769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-auth: 4.4.12 -> 4.4.15
+Date: Tue, 23 Dec 2025 01:48:39 +0000
+Message-ID: <473470.c3684755470@nixpkgs.nixlore.dev>
+In-Reply-To: <473470@nixpkgs.nixlore.dev>
+References: <473470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473469#discussion_r2641689891
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473470#issuecomment-3684755470
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chartdb/package.nix b/pkgs/by-name/ch/chartdb/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +in
-> +buildNpmPackage {
-> +  pname = name;
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = name;
-> +    repo = name;
 
-ofc
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/20448869275)
