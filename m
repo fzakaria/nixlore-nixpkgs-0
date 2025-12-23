@@ -1,38 +1,18 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blockbench: 5.0.4 -> 5.0.6
-Date: Tue, 23 Dec 2025 10:30:21 +0000
-Message-ID: <473542.patch.8cfe61aeee6e@nixpkgs.nixlore.dev>
-In-Reply-To: <473542@nixpkgs.nixlore.dev>
-References: <473542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: put all services into a slice
+Date: Tue, 23 Dec 2025 10:32:56 +0000
+Message-ID: <473257.r3607503149@nixpkgs.nixlore.dev>
+In-Reply-To: <473257@nixpkgs.nixlore.dev>
+References: <473257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473542/commits/8cfe61aeee6e1e6ac6453ec57d3e58f8c6aa4646
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473257#pullrequestreview-3607503149
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blockbench/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/bl/blockbench/package.nix b/pkgs/by-name/bl/blockbench/package.nix
-index cdbfd7a99efd..e47e9bcdd314 100644
---- a/pkgs/by-name/bl/blockbench/package.nix
-+++ b/pkgs/by-name/bl/blockbench/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage rec {
-   pname = "blockbench";
--  version = "5.0.4";
-+  version = "5.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "JannisX11";
-     repo = "blockbench";
-     tag = "v${version}";
--    hash = "sha256-f7+/OXdQEyN9XSkVRDRVUUdNGGEgyu3e/Y2oS7De96Y=";
-+    hash = "sha256-AQAyxNVt8PCDCU/jViYY3IlPdNiesgx5kT9W7yrNJ4I=";
-   };
- 
-   nativeBuildInputs = [
+given that slice names form a dash-separated hierarchy and that system services by default are placed in `system.slice`, this should probably be named `system-matrix_synapse.slice` or something to fit into that hierarchy.
+have been using `system-matrix.slice` in my personal infra for a long time, so can confirm that this change is generally very useful for configuring resource limits, especially with many workers.
