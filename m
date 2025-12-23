@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpspeeder: fix crash
-Date: Tue, 23 Dec 2025 16:05:20 +0000
-Message-ID: <470619.rc2643658866@nixpkgs.nixlore.dev>
-In-Reply-To: <470619.rc2643264167@nixpkgs.nixlore.dev>
-References: <470619@nixpkgs.nixlore.dev> <470619.rc2643264167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
+Date: Tue, 23 Dec 2025 16:46:11 +0000
+Message-ID: <470774.c3687295198@nixpkgs.nixlore.dev>
+In-Reply-To: <470774@nixpkgs.nixlore.dev>
+References: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470619#discussion_r2643658866
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3687295198
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/udpspeeder/package.nix b/pkgs/by-name/ud/udpspeeder/package.nix
-> @@ -18,15 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    echo "const char *gitversion = \"${finalAttrs.version}\";" > git_version.h # From Makefile
-> -    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$PWD"
-> -  '';
-> -
-> -  nativeBuildInputs = [
-> -    cmake
-> +  buildInputs = [
-> +    glibc.static
+thank you all for iterating on this PR. I've tried the idea-oss and it worked well on my side. 
 
-What if you just substitute that `-static` parameter as well? We have our own way to handle static libraries
+shall we drop jetbrains.jdk-17 after this PR since *-oss does not depend on it anymore?
