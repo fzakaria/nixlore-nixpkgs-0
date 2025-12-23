@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_headscale_0.27.1_=E2=86=92_v0.28.0-beta.1?=
-Date: Tue, 23 Dec 2025 12:15:38 +0000
-Message-ID: <473381.c3686437593@nixpkgs.nixlore.dev>
-In-Reply-To: <473381@nixpkgs.nixlore.dev>
-References: <473381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mactop: 0.2.3 -> 2.0.5, migrate to metaspartan/mactop
+Date: Tue, 23 Dec 2025 12:22:33 +0000
+Message-ID: <473488.c3686461696@nixpkgs.nixlore.dev>
+In-Reply-To: <473488@nixpkgs.nixlore.dev>
+References: <473488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473381#issuecomment-3686437593
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473488#issuecomment-3686461696
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't make a lot of sense to update to a version that hasn't been fully released yet.
+This seems fine to me, but I'll leave it to the package maintainer, who seems to be active, to decide
