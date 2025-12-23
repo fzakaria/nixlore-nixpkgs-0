@@ -1,55 +1,50 @@
 From: "Atlas Yu" <pseudoc@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] intel-npu-driver: update to 1.26.0
-Date: Tue, 23 Dec 2025 05:55:02 +0000
-Message-ID: <473501.patch.3b953572fa2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/nixos-generate-config: fix intel-npu imports
+Date: Tue, 23 Dec 2025 05:55:03 +0000
+Message-ID: <473501.patch.d3401cd0b4f6@nixpkgs.nixlore.dev>
 In-Reply-To: <473501@nixpkgs.nixlore.dev>
 References: <473501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473501/commits/3b953572fa2c54163b62d5e0d22691c0752a7a80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473501/commits/d3401cd0b4f680b7cdfaab85c1396612f66447a6
 X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix building the third party library yaml-cpp:
-- Compatibility with CMake < 3.5 has been removed from CMake.
+The generated configuration during the installation will failed to
+evaluate "error: The option `hardware.cpu.intel.npu' does not exist."
+on Intel CPUs have NPU support.
 
-(cherry picked from commit 27a07b0ca9c40f5f6a4326aafc842f5b700c3cca)
+- Fix this by adding the missing imports when PCI ID matches.
+- Also update the PCI ID list (linux v6.18).
+
+(cherry picked from commit f2f3ce2af81912b28e6f99c3f092300cf5b2c860)
 ---
- pkgs/by-name/in/intel-npu-driver/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../installer/tools/nixos-generate-config.pl        | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-index 8428bd01bef2..9f5680d1bb40 100644
---- a/pkgs/by-name/in/intel-npu-driver/package.nix
-+++ b/pkgs/by-name/in/intel-npu-driver/package.nix
-@@ -12,14 +12,14 @@
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index 77139976e7ad..bbd0a093b998 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -205,10 +205,15 @@ sub pciCheck {
+         ($device eq "0x4229" || $device eq "0x4230" ||
+          $device eq "0x4222" || $device eq "0x4227");
  
- stdenv.mkDerivation rec {
-   pname = "intel-npu-driver";
--  version = "1.24.0";
-+  version = "1.26.0";
+-    push @attrs, "hardware.cpu.intel.npu.enable = true;" if
+-        $vendor eq "0x8086" &&
+-        ($device eq "0x7d1d" || $device eq "0xad1d" ||
+-         $device eq "0x643e" || $device eq "0xb03e");
++    # Intel NPU driver
++    # list taken from linux(v6.18): drivers/accel/ivpu/ivpu_drv.h
++    if ($vendor eq "0x8086" &&
++        ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
++         $device eq "0x643e" || $device eq "0xb03e"))
++    {
++        push @imports, "(modulesPath + \"/hardware/cpu/intel-npu.nix\")";
++        push @attrs, "hardware.cpu.intel.npu.enable = true;";
++    }
  
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "linux-npu-driver";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-pnQ4OV+7bKivhS5lVmdz5Zb9kqaSJK0eK0lK+68wzYU=";
-+    hash = "sha256-f3GxvYBfCCK6EGASuHrevFEVcBAyKyWXaIvSNcNcSZQ=";
-   };
- 
-   buildInputs = [
-@@ -43,6 +43,11 @@ stdenv.mkDerivation rec {
-     rm -rf third_party/level-zero
-     rm third_party/cmake/level-zero.cmake
-     rm third_party/cmake/FindLevelZero.cmake
-+
-+    substituteInPlace third_party/yaml-cpp/CMakeLists.txt --replace-fail \
-+      "cmake_minimum_required" \
-+      "# cmake_minimum_required"
-+
-     substituteInPlace third_party/CMakeLists.txt --replace-fail \
-       "include(cmake/level-zero.cmake)" \
-       ""
+     # Assume that all NVIDIA cards are supported by the NVIDIA driver.
+     # There may be exceptions (e.g. old cards).
