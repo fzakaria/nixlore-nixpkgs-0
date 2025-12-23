@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] sharedown: 5.3.6 -> 5.3.6-unstable-2025-10-29
-Date: Tue, 23 Dec 2025 22:26:34 +0000
-Message-ID: <473686.merged.1766528794@nixpkgs.nixlore.dev>
-In-Reply-To: <473686@nixpkgs.nixlore.dev>
-References: <473686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 27.0.2.0 -> 27.0.4.0
+Date: Tue, 23 Dec 2025 22:27:02 +0000
+Message-ID: <473563.merged.1766528822@nixpkgs.nixlore.dev>
+In-Reply-To: <473563@nixpkgs.nixlore.dev>
+References: <473563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473686
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473563
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c09d1ca3358cc1aa5032f7d087629709f1c8ea5a.
+Merged into master as 48d3fceab74a7e5103d7b87d89395d6ea0e16d43.
