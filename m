@@ -1,15 +1,15 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] homebank: 5.9.5 -> 5.9.6
-Date: Tue, 23 Dec 2025 06:59:29 +0000
-Message-ID: <473208.c3685434814@nixpkgs.nixlore.dev>
-In-Reply-To: <473208@nixpkgs.nixlore.dev>
-References: <473208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: Add automatic update script for r-ryantm
+Date: Tue, 23 Dec 2025 07:03:36 +0000
+Message-ID: <473250.merged.1766473416@nixpkgs.nixlore.dev>
+In-Reply-To: <473250@nixpkgs.nixlore.dev>
+References: <473250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473208#issuecomment-3685434814
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473250
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b9707b957cae44d70bc03c4c913dd5b69463d478.
