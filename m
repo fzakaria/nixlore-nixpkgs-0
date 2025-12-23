@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 315.251204.0 -> 317.251217.0
-Date: Tue, 23 Dec 2025 16:22:32 +0000
-Message-ID: <473616.patch.fc835d293a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <473616@nixpkgs.nixlore.dev>
-References: <473616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengamepadui: 0.42.1 -> 0.42.2
+Date: Tue, 23 Dec 2025 16:27:14 +0000
+Message-ID: <473612.c3687234251@nixpkgs.nixlore.dev>
+In-Reply-To: <473612@nixpkgs.nixlore.dev>
+References: <473612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473616/commits/fc835d293a5ab75ec36199f2da5de5f120a5dc22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473612#issuecomment-3687234251
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 07547a27c877..a0b7883b676b 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "315.251204.0";
-+  version = "317.251217.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-abXveYT07uLrM5jJb9gd/u+CzhFnFQj2Zcg+AMp+UC4=";
-+    hash = "sha256-XvMeH3WPTO1W7B0QhnJjbXz7k9ViJqOHBHxvopuDjSc=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+@NixOS/nixpkgs-merge-bot merge
