@@ -1,60 +1,106 @@
 From: "novenary" <novenary@kwak.zip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vintagestory: use finalAttrs instead of rec
-Date: Tue, 23 Dec 2025 11:12:46 +0000
-Message-ID: <473548.patch.6726897b9ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vintagestory: make runtimeLibs more override-friendly
+Date: Tue, 23 Dec 2025 11:12:47 +0000
+Message-ID: <473548.patch.0841b49cf12e@nixpkgs.nixlore.dev>
 In-Reply-To: <473548@nixpkgs.nixlore.dev>
 References: <473548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473548/commits/6726897b9ed4a48e0a085e44061e7d067ea369a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473548/commits/0841b49cf12e5a006c9a303d3163da8467eaa644
 X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that whatever overrideAttrs changes is properly fed back
-into the package definition.
 ---
- pkgs/by-name/vi/vintagestory/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/vi/vintagestory/package.nix | 68 ++++++++++++------------
+ 1 file changed, 35 insertions(+), 33 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index d9c3654d7058..63aa284b48f7 100644
+index 63aa284b48f7..5ab1b9ce9ebe 100644
 --- a/pkgs/by-name/vi/vintagestory/package.nix
 +++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -19,12 +19,12 @@
-   dotnet-runtime_8,
- }:
+@@ -33,25 +33,23 @@ stdenv.mkDerivation (finalAttrs: {
+     copyDesktopItems
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "vintagestory";
-   version = "1.21.6";
+-  runtimeLibs = lib.makeLibraryPath (
+-    [
+-      gtk2
+-      sqlite
+-      openal
+-      cairo
+-      libGLU
+-      SDL2
+-      freealut
+-      libglvnd
+-      pipewire
+-      libpulseaudio
+-    ]
+-    ++ (with xorg; [
+-      libX11
+-      libXi
+-      libXcursor
+-    ])
+-  );
++  runtimeLibs = [
++    gtk2
++    sqlite
++    openal
++    cairo
++    libGLU
++    SDL2
++    freealut
++    libglvnd
++    pipewire
++    libpulseaudio
++  ]
++  ++ (with xorg; [
++    libX11
++    libXi
++    libXcursor
++  ]);
  
-   src = fetchurl {
--    url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
-+    url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
-     hash = "sha256-LkiL/8W9MKpmJxtK+s5JvqhOza0BLap1SsaDvbLYR0c=";
-   };
+   desktopItems = [
+     (makeDesktopItem {
+@@ -85,22 +83,26 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-@@ -87,12 +87,12 @@ stdenv.mkDerivation rec {
+-  preFixup = ''
+-    makeWrapper ${dotnet-runtime_8}/bin/dotnet $out/bin/vintagestory \
+-      --prefix LD_LIBRARY_PATH : "${finalAttrs.runtimeLibs}" \
+-      --set-default mesa_glthread true \
+-      --add-flags $out/share/vintagestory/Vintagestory.dll
++  preFixup =
++    let
++      runtimeLibs' = lib.strings.makeLibraryPath finalAttrs.runtimeLibs;
++    in
++    ''
++      makeWrapper ${dotnet-runtime_8}/bin/dotnet $out/bin/vintagestory \
++        --prefix LD_LIBRARY_PATH : "${runtimeLibs'}" \
++        --set-default mesa_glthread true \
++        --add-flags $out/share/vintagestory/Vintagestory.dll
  
-   preFixup = ''
-     makeWrapper ${dotnet-runtime_8}/bin/dotnet $out/bin/vintagestory \
--      --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
-+      --prefix LD_LIBRARY_PATH : "${finalAttrs.runtimeLibs}" \
-       --set-default mesa_glthread true \
-       --add-flags $out/share/vintagestory/Vintagestory.dll
+-    makeWrapper ${dotnet-runtime_8}/bin/dotnet $out/bin/vintagestory-server \
+-      --prefix LD_LIBRARY_PATH : "${finalAttrs.runtimeLibs}" \
+-      --set-default mesa_glthread true \
+-      --add-flags $out/share/vintagestory/VintagestoryServer.dll
++      makeWrapper ${dotnet-runtime_8}/bin/dotnet $out/bin/vintagestory-server \
++        --prefix LD_LIBRARY_PATH : "${runtimeLibs'}" \
++        --set-default mesa_glthread true \
++        --add-flags $out/share/vintagestory/VintagestoryServer.dll
  
-     makeWrapper ${dotnet-runtime_8}/bin/dotnet $out/bin/vintagestory-server \
--      --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
-+      --prefix LD_LIBRARY_PATH : "${finalAttrs.runtimeLibs}" \
-       --set-default mesa_glthread true \
-       --add-flags $out/share/vintagestory/VintagestoryServer.dll
+-    find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
+-      local filename="$(basename -- "$file")"
+-      ln -sf "$filename" "''${file%/*}"/"''${filename,,}"
+-    done
+-  '';
++      find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
++        local filename="$(basename -- "$file")"
++        ln -sf "$filename" "''${file%/*}"/"''${filename,,}"
++      done
++    '';
  
-@@ -116,4 +116,4 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "vintagestory";
-   };
--}
-+})
+   meta = {
+     description = "In-development indie sandbox game about innovation and exploration";
