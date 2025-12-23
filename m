@@ -1,53 +1,83 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lasuite-docs{,-frontend,-collaboration-server}: 4.1.0 -> 4.2.0
-Date: Tue, 23 Dec 2025 19:18:34 +0000
-Message-ID: <473649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lasuite-docs: 4.1.0 -> 4.2.0
+Date: Tue, 23 Dec 2025 19:18:35 +0000
+Message-ID: <473649.patch.61eb86f91033@nixpkgs.nixlore.dev>
+In-Reply-To: <473649@nixpkgs.nixlore.dev>
+References: <473649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473649/commits/61eb86f9103307e847a0d5127c999b6deac710c2
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/suitenumerique/docs/releases/tag/v4.2.0
+https://github.com/suitenumerique/docs/compare/v4.1.0...v4.2.0
 ---
+ pkgs/by-name/la/lasuite-docs/package.nix      |  6 +++--
+ .../la/lasuite-docs/postgresql_fix.patch      | 27 +++++++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/la/lasuite-docs/postgresql_fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473649
-base-commit: eb2f008ec9716f3bcd51032fac9b56c06bb78bbe
+diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
+index d78fd1a44b7d..adb7060169d8 100644
+--- a/pkgs/by-name/la/lasuite-docs/package.nix
++++ b/pkgs/by-name/la/lasuite-docs/package.nix
+@@ -17,12 +17,12 @@ let
+     };
+   };
+ 
+-  version = "4.1.0";
++  version = "4.2.0";
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "docs";
+     tag = "v${version}";
+-    hash = "sha256-vZkqHlZ1aDOXcrdyV8BXmI95AmMalXOuVLS9XWB/YxU=";
++    hash = "sha256-BQ2vJIEXS51dBkqdmKUuLB6hM8QRJW0zVDayYt8Pe+w=";
+   };
+ 
+   mail-templates = stdenv.mkDerivation {
+@@ -58,6 +58,8 @@ python.pkgs.buildPythonApplication rec {
+   patches = [
+     # Support configuration throught environment variables for SECURE_*
+     ./secure_settings.patch
++    # Fix creation of unsafe C function in postgresql migrations
++    ./postgresql_fix.patch
+   ];
+ 
+   build-system = with python.pkgs; [ setuptools ];
+diff --git a/pkgs/by-name/la/lasuite-docs/postgresql_fix.patch b/pkgs/by-name/la/lasuite-docs/postgresql_fix.patch
+new file mode 100644
+index 000000000000..562251015410
+--- /dev/null
++++ b/pkgs/by-name/la/lasuite-docs/postgresql_fix.patch
+@@ -0,0 +1,27 @@
++From 49c6138eab0a37d062c5e7d936535d1832b3e031 Mon Sep 17 00:00:00 2001
++From: soyouzpanda <soyouzpanda@soyouzpanda.fr>
++Date: Tue, 23 Dec 2025 19:43:50 +0100
++Subject: [PATCH] fix: disable postgresql C function creation
++
++---
++ core/migrations/0027_auto_20251120_0956.py | 5 -----
++ 1 file changed, 5 deletions(-)
++
++diff --git a/core/migrations/0027_auto_20251120_0956.py b/core/migrations/0027_auto_20251120_0956.py
++index fe795ff5..0db2090c 100644
++--- a/core/migrations/0027_auto_20251120_0956.py
+++++ b/core/migrations/0027_auto_20251120_0956.py
++@@ -11,11 +11,6 @@ class Migration(migrations.Migration):
++     operations = [
++         migrations.RunSQL(
++             sql="""
++-                CREATE OR REPLACE FUNCTION public.immutable_unaccent(regdictionary, text)
++-                RETURNS text
++-                LANGUAGE c IMMUTABLE PARALLEL SAFE STRICT AS
++-                '$libdir/unaccent', 'unaccent_dict';
++-
++                 CREATE OR REPLACE FUNCTION public.f_unaccent(text)
++                 RETURNS text
++                 LANGUAGE sql IMMUTABLE PARALLEL SAFE STRICT
++--
++2.50.1
