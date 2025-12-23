@@ -1,15 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: use blake2b instead of blake2b_generic for kernel 6.19+
-Date: Tue, 23 Dec 2025 17:24:49 +0000
-Message-ID: <473428.c3687418250@nixpkgs.nixlore.dev>
-In-Reply-To: <473428@nixpkgs.nixlore.dev>
-References: <473428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 5.2.1 -> 5.4.0
+Date: Tue, 23 Dec 2025 17:26:42 +0000
+Message-ID: <473493.r3608807891@nixpkgs.nixlore.dev>
+In-Reply-To: <473493@nixpkgs.nixlore.dev>
+References: <473493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473428#issuecomment-3687418250
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473493#pullrequestreview-3608807891
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash into one commit. Should be good otherwise.
+Approved.
+
+Reviewed-by: paperdigits <paperdigits@users.noreply.github.com>
