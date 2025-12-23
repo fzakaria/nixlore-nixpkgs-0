@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knowsmore: 0.1.49 -> 0.1.50
-Date: Tue, 23 Dec 2025 20:38:04 +0000
-Message-ID: <473266.merged.1766522284@nixpkgs.nixlore.dev>
-In-Reply-To: <473266@nixpkgs.nixlore.dev>
-References: <473266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moosefs: 4.58.2 -> 4.58.3
+Date: Tue, 23 Dec 2025 20:39:04 +0000
+Message-ID: <473270.merged.1766522344@nixpkgs.nixlore.dev>
+In-Reply-To: <473270@nixpkgs.nixlore.dev>
+References: <473270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473266
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473270
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 284e7c221876be9eb4495e9c2f260cfbc1c2b427.
+Merged into master as 43cfd96dd93d4760719c521a4f973cc262c5340d.
