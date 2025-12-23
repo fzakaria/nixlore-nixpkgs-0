@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 4.56.0 -> 4.57.0
-Date: Tue, 23 Dec 2025 22:38:43 +0000
-Message-ID: <473558.merged.1766529523@nixpkgs.nixlore.dev>
-In-Reply-To: <473558@nixpkgs.nixlore.dev>
-References: <473558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aviatrixsystems_aviatrix: 8.1.10 -> 8.2.0
+Date: Tue, 23 Dec 2025 22:38:44 +0000
+Message-ID: <473561.merged.1766529524@nixpkgs.nixlore.dev>
+In-Reply-To: <473561@nixpkgs.nixlore.dev>
+References: <473561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473561
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfbbf1de114b757b7b15cf1ef947e9aa2e76c0c6.
+Merged into master as 52825cc7832f9f8f749e68ef885405ae1143fb83.
