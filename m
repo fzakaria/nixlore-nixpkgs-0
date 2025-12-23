@@ -1,25 +1,24 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] pkgs/desktops/mate: prep for dissolving mate scope
-Date: Tue, 23 Dec 2025 00:04:30 +0000
-Message-ID: <473445.c3684590894@nixpkgs.nixlore.dev>
-In-Reply-To: <473445@nixpkgs.nixlore.dev>
-References: <473445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] reaper: 7.54 -> 7.55
+Date: Tue, 23 Dec 2025 00:07:52 +0000
+Message-ID: <473448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473445#issuecomment-3684590894
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473448
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No changes detected here either, :crossed_fingers: we should be set, in theory
+Bot-based backport to `release-25.11`, triggered by a label in #467114.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review`
-Commit: `55f2ee81cad088133dcad629729871f93324db7f`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
+GitHub: https://github.com/NixOS/nixpkgs/pull/473448
+base-commit: d6e874050b56902862222b5b65b87d5081f8bc7a
