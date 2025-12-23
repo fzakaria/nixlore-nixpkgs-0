@@ -1,21 +1,28 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gscan2pdf
-Date: Tue, 23 Dec 2025 06:00:32 +0000
-Message-ID: <472749.c3685237063@nixpkgs.nixlore.dev>
-In-Reply-To: <472749@nixpkgs.nixlore.dev>
-References: <472749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-chat-exporter: 0.12.0 -> 0.12.1
+Date: Tue, 23 Dec 2025 06:39:07 +0000
+Message-ID: <472625.c3685392307@nixpkgs.nixlore.dev>
+In-Reply-To: <472625@nixpkgs.nixlore.dev>
+References: <472625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472749#issuecomment-3685237063
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472625#issuecomment-3685392307
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've posted a review in https://github.com/NixOS/nixpkgs/pull/472230.
+## `nixpkgs-review` result
 
-@zax71 You can build the PR with:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-nix-shell -p nixpkgs-review --run "nixpkgs-review pr 472230"
-```
+Command: `nixpkgs-review pr 472625`
+Commit: `50d79122a0e66b86939f6122cc99d0c210bab422`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- whatsapp-chat-exporter
+- whatsapp-chat-exporter.dist
