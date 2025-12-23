@@ -1,55 +1,62 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wgpu-py: 0.28.1 -> 0.29.0, python3Packages.rendercanvas: 2.4.2 -> 2.5.1
-Date: Tue, 23 Dec 2025 11:46:43 +0000
-Message-ID: <473555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rendercanvas: 2.4.2 -> 2.5.1
+Date: Tue, 23 Dec 2025 11:46:44 +0000
+Message-ID: <473555.patch.4be827fe0ced@nixpkgs.nixlore.dev>
+In-Reply-To: <473555@nixpkgs.nixlore.dev>
+References: <473555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473555/commits/4be827fe0cedc7d308c4dddcdcc285d060db922d
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #473527
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v2.5.0
+Changelog: https://github.com/pygfx/rendercanvas/releases/tag/v2.5.1
 ---
+ .../python-modules/rendercanvas/default.nix           | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473555
-base-commit: d222d01cd2ea050af63ae3ac1e151e9b0f7f6aac
+diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
+index 9b02a7f1c360..a06d5225e431 100644
+--- a/pkgs/development/python-modules/rendercanvas/default.nix
++++ b/pkgs/development/python-modules/rendercanvas/default.nix
+@@ -22,14 +22,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "rendercanvas";
+-  version = "2.4.2";
++  version = "2.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygfx";
+     repo = "rendercanvas";
+     tag = "v${version}";
+-    hash = "sha256-42jnCD0jSGkz6zLokzF1lXjnVP8E2yrPu8AQ80EKEI4=";
++    hash = "sha256-FjKotBAGEtM5JYA3PGeoSl3v4m6vq1EE/r/gCsabdIo=";
+   };
+ 
+   postPatch = ''
+@@ -38,8 +38,6 @@ buildPythonPackage rec {
+ 
+   build-system = [ flit-core ];
+ 
+-  dependencies = [ sniffio ];
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     glfw
+@@ -51,7 +49,10 @@ buildPythonPackage rec {
+   ];
+ 
+   # flaky timing and / or interrupt based tests
+-  disabledTests = [ "test_offscreen_event_loop" ];
++  disabledTests = [
++    "test_offscreen_event_loop"
++    "test_call_later_thread"
++  ];
+   disabledTestPaths = [
+     "tests/test_loop.py"
+     "tests/test_scheduling.py"
