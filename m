@@ -1,17 +1,15 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timekpr: 0.5.10 -> 0.5.11
-Date: Tue, 23 Dec 2025 22:35:41 +0000
-Message-ID: <473694.r3609493416@nixpkgs.nixlore.dev>
-In-Reply-To: <473694@nixpkgs.nixlore.dev>
-References: <473694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 4.56.0 -> 4.57.0
+Date: Tue, 23 Dec 2025 22:38:43 +0000
+Message-ID: <473558.merged.1766529523@nixpkgs.nixlore.dev>
+In-Reply-To: <473558@nixpkgs.nixlore.dev>
+References: <473558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473694#pullrequestreview-3609493416
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473558
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Atry <Atry@users.noreply.github.com>
+Merged into master as bfbbf1de114b757b7b15cf1ef947e9aa2e76c0c6.
