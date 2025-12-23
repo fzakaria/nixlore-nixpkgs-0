@@ -1,15 +1,15 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slurm: add rest options
-Date: Tue, 23 Dec 2025 17:01:23 +0000
-Message-ID: <473479.c3687342808@nixpkgs.nixlore.dev>
-In-Reply-To: <473479@nixpkgs.nixlore.dev>
-References: <473479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: use blake2b instead of blake2b_generic for kernel 6.19+
+Date: Tue, 23 Dec 2025 17:24:49 +0000
+Message-ID: <473428.c3687418250@nixpkgs.nixlore.dev>
+In-Reply-To: <473428@nixpkgs.nixlore.dev>
+References: <473428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473479#issuecomment-3687342808
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473428#issuecomment-3687418250
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test slurm
+Please squash into one commit. Should be good otherwise.
