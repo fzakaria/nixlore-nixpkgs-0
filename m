@@ -1,42 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogup: 0.28.1 -> 0.28.2
+Subject: kdePackages.okular: extremely pixelated custom stamps
 Date: Tue, 23 Dec 2025 14:05:41 +0000
-Message-ID: <473585.patch.87a4c9da2cd3@nixpkgs.nixlore.dev>
-In-Reply-To: <473585@nixpkgs.nixlore.dev>
-References: <473585@nixpkgs.nixlore.dev>
+Message-ID: <473586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473585/commits/87a4c9da2cd3b483abfe5f12c16e58843388f27d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473586
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index aaf667871d58..d85cc4a9a471 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "gogup";
--  version = "0.28.1";
-+  version = "0.28.2";
- 
-   src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${version}";
--    hash = "sha256-n8bYmQcVtiuc55a+/LfS44PbVHCUZ7WUAWOmcodcy9Y=";
-+    hash = "sha256-ETUCMDF0dU2p/nKC07T2rVtDvKRSatqijRu4PanbxXc=";
-   };
- 
--  vendorHash = "sha256-ldsGHIKiuVP48taK4kMqtF/xELl+JqAJUCGFKYZdJGU=";
-+  vendorHash = "sha256-Dm9g2SA5qYYcmnQ1xApVVvWG7+CaQs5blv7qJOANL8Q=";
-   doCheck = false;
- 
-   ldflags = [
+- Stable (25.11)
+
+### Describe the bug
+
+When you insert a custom stamp in a PDF document, the image is extremely downsampled.
+
+### Steps to reproduce
+
+1. Define a custom annotation of type "stamp" pointing to a "decent" resolution PNG image (e.g., 300 DPI).
+2. Insert your custom annotation image in a PDF document.
+
+### Expected behaviour
+
+The image is inserted at the native size, or at "reasonable" resolution.
+
+### Screenshots
+
+Original image at 300 DPI
+Upper text is part of the original PDF.
+
+https://github.com/user-attachments/assets/54a331f8-1eff-480d-b959-529e00af25e6
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+I've found an upstream bug report that may be relevant https://bugs.kde.org/show_bug.cgi?id=370382
+
+Note however that, while this issue was opened in 2016. Up to nixos-25.05 the inserted image was good enough for me. But now it's just unusable.
+
+ChatGPT believes that inserting the image at a higher zoom level should help. This is not the case today.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.62, NixOS, 25.11 (Xantusia), 25.11.1734.c8cfcd6ccd42`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(beffa): `""`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/cyhkpcc06gv501j5780x3spgwk5d8blw-nixos-25.11/nixos`
+
+### Notify maintainers
+
+@NixOS/qt-kde
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473586
