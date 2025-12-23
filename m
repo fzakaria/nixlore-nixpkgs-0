@@ -1,40 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: skip flaky test
-Date: Tue, 23 Dec 2025 21:39:32 +0000
-Message-ID: <473667.c3688034652@nixpkgs.nixlore.dev>
-In-Reply-To: <473667@nixpkgs.nixlore.dev>
-References: <473667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] beetcamp: move beets dependency to `nativeBuildInputs`
+Date: Tue, 23 Dec 2025 21:43:30 +0000
+Message-ID: <473678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473667#issuecomment-3688034652
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473678
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This will make it possible to use `beetcamp` without setting `dontUsePythonCatchConflicts = true` in an override.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This adds a disabled-by-default `beetcamp` plugin for a nicer UX.
 
-Command: `nixpkgs-review pr 473667`
-Commit: `8938089444eddcafe455dbbb5c51ec76c4900589`
+See: https://github.com/NixOS/nixpkgs/pull/471166#discussion_r2642534939
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/473678
+base-commit: 060df22a14fcd79647a3ad6d56fbdddbd408fc14
