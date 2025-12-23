@@ -1,15 +1,24 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: crowdsec: crowdsec-update-hub can't restart crowdsec
-Date: Tue, 23 Dec 2025 23:47:37 +0000
-Message-ID: <473707.c3688223911@nixpkgs.nixlore.dev>
-In-Reply-To: <473707@nixpkgs.nixlore.dev>
-References: <473707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] androidenv: support nonstandard SDK versions
+Date: Tue, 23 Dec 2025 23:48:02 +0000
+Message-ID: <473709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473707#issuecomment-3688223911
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since you are rewriting the module, maybe interesting for you @TornaxO7?
+Bot-based backport to `release-25.11`, triggered by a label in #473517.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473709
+base-commit: 5a7b7901b11740cb087fd0d7c221034b780491cc
