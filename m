@@ -1,68 +1,60 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "istudyatuni" <istudyatuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3.pkgs.qtile: put wayland-scanner in nativeBuildInputs
-Date: Tue, 23 Dec 2025 13:09:15 +0000
-Message-ID: <473576.patch.993e8f1b5261@nixpkgs.nixlore.dev>
-In-Reply-To: <473576@nixpkgs.nixlore.dev>
-References: <473576@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sublime-merge_2112_=E2=86=92_2121?=
+Date: Tue, 23 Dec 2025 13:16:47 +0000
+Message-ID: <473577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473576/commits/993e8f1b52613ffead331d4b234acb427600a20b
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473577
+X-GitHub-Login: istudyatuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qtile/default.nix          | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index e303bd4e0514..9862cf8a4145 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   cairocffi,
-   dbus-fast,
-   aiohttp,
-@@ -47,12 +48,29 @@ buildPythonPackage rec {
-     hash = "sha256-PPyI+IGvHBQusVmU3D26VjYjLaa9+94KUqNwbQSzeaI=";
-   };
- 
-+  patches = [
-+    # The patch below makes upstream's build script search for wayland-scanner
-+    # simply in $PATH, and not via `pkg-config`. This allows us to put
-+    # wayland-scanner in nativeBuildInputs and keep using `strictDeps`. See:
-+    #
-+    # https://github.com/qtile/qtile/pull/5726
-+    #
-+    # Upstream has merged the PR directly - without creating a merge commit, so
-+    # using a range is required.
-+    (fetchpatch {
-+      name = "qtile-PR5726-wayland-scanner-pkg-config.patch";
-+      url = "https://github.com/qtile/qtile/compare/f0243abee5e6b94ef92b24e99d09037a4f40272b..553845bd17f38a6d1dee763a23c1b015df894794.patch";
-+      hash = "sha256-hRArLC4nQMAbT//QhQeAUL1o7OCV0zvrlJztDavI0K0=";
-+    })
-+  ];
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-   ];
-   nativeBuildInputs = [
-     pkg-config
-+    wayland-scanner
-   ];
- 
-   env = {
-@@ -95,7 +113,6 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    wayland-scanner
-     wayland-protocols
-     cffi
-     xcffib
+- Unstable (26.05)
+
+### Package name
+
+sublime-merge
+
+### Upstream version
+
+2121
+
+### Nixpkgs version
+
+2112
+
+### Changelog
+
+https://www.sublimemerge.com/download
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@zookatron
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473577
