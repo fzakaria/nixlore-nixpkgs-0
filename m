@@ -1,28 +1,17 @@
-From: "StrangeGirlMurph" <StrangeGirlMurph@users.noreply.github.com>
+From: "redbeardymcgee" <redbeardymcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/sunshine: bugs and settings limitations
-Date: Mon, 22 Dec 2025 17:51:40 +0000
-Message-ID: <433058.c3683165565@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 17:37:59 +0000
+Message-ID: <433058.c3687448522@nixpkgs.nixlore.dev>
 In-Reply-To: <433058@nixpkgs.nixlore.dev>
 References: <433058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433058#issuecomment-3683165565
-X-GitHub-Login: StrangeGirlMurph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433058#issuecomment-3687448522
+X-GitHub-Login: redbeardymcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for the help @redbeardymcgee and sorry for the late reply.
+I don't know if there's a better way to resolve the apps.json thing than just using `applications.apps` in my config directly. I do not actually want a writable apps.json file at all. Probably you could use a `mkForce` to override the default setting, which may work.
 
-Yes `builtins.toJSON` fixed the error I got for the global_prep_command.
-
-Sadly steam doesn't launch for me as well. Tried a bunch of [stuff](https://github.com/NixOS/nixpkgs/issues/217119#issuecomment-2686575930) but nothing worked... Something about `bwrap: Unexpected capabilities but not setuid, old file caps config?`. Idk 
-
-With `settings.file_apps` I just get a conflicting definitions error
-```
-error: The option `services.sunshine.settings.file_apps' has conflicting definition values:
-       - In `/nix/store/cd6v80pj9h7r2prxx9a71y92zq88p1xx-source/nixos/modules/services/networking/sunshine.nix': "/nix/store/b7hymlzhykw4by8awcgl0ywk7myzriz7-apps.json"
-       - In `/nix/store/r5rk7j1afdx1ppvkmwlsd97lhf7i9da2-source/hosts/TARS/configuration.nix': "appss.json"
-```
-
-So any changes from the WebUI still don't come through.
+Remove the `capSysAdmin` attr as well. I can't find any value demonstrated by enabling it, and it just breaks launching steam. It works fine for me now, but only if steam is not already running. If it is running, big picture won't launch, but if it's not running then it can easily be launched with `-gamepadui` or `-bigpicture`.
