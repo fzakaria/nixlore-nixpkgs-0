@@ -1,12 +1,12 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyls-flake8: correct typo in src.version
-Date: Tue, 23 Dec 2025 02:42:57 +0000
-Message-ID: <473347.c3684846313@nixpkgs.nixlore.dev>
-In-Reply-To: <473347@nixpkgs.nixlore.dev>
-References: <473347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pushbullet-py: correct src.pname
+Date: Tue, 23 Dec 2025 02:43:14 +0000
+Message-ID: <473337.c3684846799@nixpkgs.nixlore.dev>
+In-Reply-To: <473337@nixpkgs.nixlore.dev>
+References: <473337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473347#issuecomment-3684846313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473337#issuecomment-3684846799
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,136 +14,135 @@ Content-Transfer-Encoding: 8bit
 
 ## srcbot: Source verification passed
 
-- PR: #473347
-- Attribute: `python3Packages.pyls-flake8`
+- PR: #473337
+- Attribute: `python3Packages.pushbullet-py`
 - System: `x86_64-linux`
 
 ### Step 1: Build Source (`.src`)
 
-- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pyls-flake8.src'`
+- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pushbullet-py.src'`
 - **Status**: Exit Code: 0
 
 Source Build Logs
 ```
 this derivation will be built:
-  /nix/store/2fx2wn5zd55nn746bz71h608fp8q5pj8-source.drv
-building '/nix/store/2fx2wn5zd55nn746bz71h608fp8q5pj8-source.drv'...
-source> structuredAttrs is enabled
-source> 
-source> trying https://github.com/emanspeaks/pyls-flake8/archive/v0.4.0.tar.gz
-source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-source>                                  Dload  Upload   Total   Spent    Left  Speed
-source>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-source> 100  3795   0  3795   0     0  8029     0  --:--:-- --:--:-- --:--:--  8029
-source> unpacking source archive /build/download.tar.gz
+  /nix/store/rac1szad69xxdi2fk4jvnmbdrhycwylz-pushbullet.py-0.12.0.tar.gz.drv
+building '/nix/store/rac1szad69xxdi2fk4jvnmbdrhycwylz-pushbullet.py-0.12.0.tar.gz.drv'...
+pushbullet.py> structuredAttrs is enabled
+pushbullet.py> 
+pushbullet.py> trying https://files.pythonhosted.org/packages/source/p/pushbullet.py/pushbullet.py-0.12.0.tar.gz
+pushbullet.py>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+pushbullet.py>                                  Dload  Upload   Total   Spent    Left  Speed
+pushbullet.py>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+pushbullet.py> 100 23769 100 23769   0     0 53638     0  --:--:-- --:--:-- --:--:-- 53638
 
 ```
 ### Step 2: Build Package
 
-- **Command**: `nix build --print-build-logs --no-link --rebuild --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pyls-flake8'`
+- **Command**: `nix build --print-build-logs --no-link --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pushbullet-py'`
 - **Status**: Exit Code: 0
 
 Package Build Logs (Last 100 lines)
 ```
 ...
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8>         See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
-python3.13-pyls-flake8>         ********************************************************************************
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8> !!
-python3.13-pyls-flake8>   self._finalize_license_expression()
-python3.13-pyls-flake8> running bdist_wheel
-python3.13-pyls-flake8> /nix/store/jjqasz9apcfs8x1jm71dv81ayaqvfrln-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:135: SetuptoolsDeprecationWarning: bdist_wheel.universal is deprecated
-python3.13-pyls-flake8> !!
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8>         ********************************************************************************
-python3.13-pyls-flake8>         With Python 2.7 end-of-life, support for building universal wheels
-python3.13-pyls-flake8>         (i.e., wheels that support both Python 2 and Python 3)
-python3.13-pyls-flake8>         is being obviated.
-python3.13-pyls-flake8>         Please discontinue using this option, or if you still need it,
-python3.13-pyls-flake8>         file an issue with pypa/setuptools describing your use case.
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8>         This deprecation is overdue, please update your project and remove deprecated
-python3.13-pyls-flake8>         calls to avoid build errors in the future.
-python3.13-pyls-flake8>         ********************************************************************************
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8> !!
-python3.13-pyls-flake8>   self.finalize_options()
-python3.13-pyls-flake8> running build
-python3.13-pyls-flake8> running build_py
-python3.13-pyls-flake8> creating build/lib/pyls_flake8
-python3.13-pyls-flake8> copying pyls_flake8/__init__.py -> build/lib/pyls_flake8
-python3.13-pyls-flake8> copying pyls_flake8/plugin.py -> build/lib/pyls_flake8
-python3.13-pyls-flake8> /nix/store/jjqasz9apcfs8x1jm71dv81ayaqvfrln-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
-python3.13-pyls-flake8> !!
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8>         ********************************************************************************
-python3.13-pyls-flake8>         Please avoid running ``setup.py`` directly.
-python3.13-pyls-flake8>         Instead, use pypa/build, pypa/installer or other
-python3.13-pyls-flake8>         standards-based tools.
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8>         This deprecation is overdue, please update your project and remove deprecated
-python3.13-pyls-flake8>         calls to avoid build errors in the future.
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8>         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
-python3.13-pyls-flake8>         ********************************************************************************
-python3.13-pyls-flake8> 
-python3.13-pyls-flake8> !!
-python3.13-pyls-flake8>   self.initialize_options()
-python3.13-pyls-flake8> installing to build/bdist.linux-x86_64/wheel
-python3.13-pyls-flake8> running install
-python3.13-pyls-flake8> running install_lib
-python3.13-pyls-flake8> creating build/bdist.linux-x86_64/wheel
-python3.13-pyls-flake8> creating build/bdist.linux-x86_64/wheel/pyls_flake8
-python3.13-pyls-flake8> copying build/lib/pyls_flake8/__init__.py -> build/bdist.linux-x86_64/wheel/./pyls_flake8
-python3.13-pyls-flake8> copying build/lib/pyls_flake8/plugin.py -> build/bdist.linux-x86_64/wheel/./pyls_flake8
-python3.13-pyls-flake8> running install_egg_info
-python3.13-pyls-flake8> running egg_info
-python3.13-pyls-flake8> creating pyls_flake8.egg-info
-python3.13-pyls-flake8> writing pyls_flake8.egg-info/PKG-INFO
-python3.13-pyls-flake8> writing dependency_links to pyls_flake8.egg-info/dependency_links.txt
-python3.13-pyls-flake8> writing entry points to pyls_flake8.egg-info/entry_points.txt
-python3.13-pyls-flake8> writing requirements to pyls_flake8.egg-info/requires.txt
-python3.13-pyls-flake8> writing top-level names to pyls_flake8.egg-info/top_level.txt
-python3.13-pyls-flake8> writing manifest file 'pyls_flake8.egg-info/SOURCES.txt'
-python3.13-pyls-flake8> reading manifest file 'pyls_flake8.egg-info/SOURCES.txt'
-python3.13-pyls-flake8> adding license file 'LICENSE'
-python3.13-pyls-flake8> writing manifest file 'pyls_flake8.egg-info/SOURCES.txt'
-python3.13-pyls-flake8> Copying pyls_flake8.egg-info to build/bdist.linux-x86_64/wheel/./pyls_flake8-0.4.0-py3.13.egg-info
-python3.13-pyls-flake8> running install_scripts
-python3.13-pyls-flake8> creating build/bdist.linux-x86_64/wheel/pyls_flake8-0.4.0.dist-info/WHEEL
-python3.13-pyls-flake8> creating 'dist/pyls_flake8-0.4.0-py2.py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-python3.13-pyls-flake8> adding 'pyls_flake8/__init__.py'
-python3.13-pyls-flake8> adding 'pyls_flake8/plugin.py'
-python3.13-pyls-flake8> adding 'pyls_flake8-0.4.0.dist-info/licenses/LICENSE'
-python3.13-pyls-flake8> adding 'pyls_flake8-0.4.0.dist-info/METADATA'
-python3.13-pyls-flake8> adding 'pyls_flake8-0.4.0.dist-info/WHEEL'
-python3.13-pyls-flake8> adding 'pyls_flake8-0.4.0.dist-info/entry_points.txt'
-python3.13-pyls-flake8> adding 'pyls_flake8-0.4.0.dist-info/top_level.txt'
-python3.13-pyls-flake8> adding 'pyls_flake8-0.4.0.dist-info/RECORD'
-python3.13-pyls-flake8> removing build/bdist.linux-x86_64/wheel
-python3.13-pyls-flake8> Finished executing setuptoolsBuildPhase
-python3.13-pyls-flake8> Running phase: installPhase
-python3.13-pyls-flake8> Executing pypaInstallPhase
-python3.13-pyls-flake8> Successfully installed pyls_flake8-0.4.0-py2.py3-none-any.whl
-python3.13-pyls-flake8> Finished executing pypaInstallPhase
-python3.13-pyls-flake8> Running phase: pythonOutputDistPhase
-python3.13-pyls-flake8> Executing pythonOutputDistPhase
-python3.13-pyls-flake8> Finished executing pythonOutputDistPhase
-python3.13-pyls-flake8> Running phase: fixupPhase
-python3.13-pyls-flake8> shrinking RPATHs of ELF executables and libraries in /nix/store/5anwzspryh27d6qkacqc2hi84ny473kz-python3.13-pyls-flake8-0.4.0
-python3.13-pyls-flake8> checking for references to /build/ in /nix/store/5anwzspryh27d6qkacqc2hi84ny473kz-python3.13-pyls-flake8-0.4.0...
-python3.13-pyls-flake8> patching script interpreter paths in /nix/store/5anwzspryh27d6qkacqc2hi84ny473kz-python3.13-pyls-flake8-0.4.0
-python3.13-pyls-flake8> stripping (with command strip and flags -S -p) in  /nix/store/5anwzspryh27d6qkacqc2hi84ny473kz-python3.13-pyls-flake8-0.4.0/lib
-python3.13-pyls-flake8> shrinking RPATHs of ELF executables and libraries in /nix/store/v00scy3m1mqfbpdlsgg8njas0kmsa57y-python3.13-pyls-flake8-0.4.0-dist
-python3.13-pyls-flake8> checking for references to /build/ in /nix/store/v00scy3m1mqfbpdlsgg8njas0kmsa57y-python3.13-pyls-flake8-0.4.0-dist...
-python3.13-pyls-flake8> patching script interpreter paths in /nix/store/v00scy3m1mqfbpdlsgg8njas0kmsa57y-python3.13-pyls-flake8-0.4.0-dist
-python3.13-pyls-flake8> Executing pythonRemoveTestsDir
-python3.13-pyls-flake8> Finished executing pythonRemoveTestsDir
-python3.13-pyls-flake8> Running phase: installCheckPhase
-python3.13-pyls-flake8> no Makefile or custom installCheckPhase, doing nothing
-python3.13-pyls-flake8> Running phase: pythonCatchConflictsPhase
-python3.13-pyls-flake8> Running phase: pythonRemoveBinBytecodePhase
-python3.13-pyls-flake8> Running phase: pythonImportsCheckPhase
-python3.13-pyls-flake8> Executing pythonImportsCheckPhase
+python3.13-pushbullet-py> creating build/bdist.linux-x86_64/wheel/pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/__init__.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/__version__.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/_compat.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/channel.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/chat.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/device.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/errors.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/filetype.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/helpers.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/listener.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> copying build/lib/pushbullet/pushbullet.py -> build/bdist.linux-x86_64/wheel/./pushbullet
+python3.13-pushbullet-py> running install_egg_info
+python3.13-pushbullet-py> running egg_info
+python3.13-pushbullet-py> writing pushbullet.py.egg-info/PKG-INFO
+python3.13-pushbullet-py> writing dependency_links to pushbullet.py.egg-info/dependency_links.txt
+python3.13-pushbullet-py> writing requirements to pushbullet.py.egg-info/requires.txt
+python3.13-pushbullet-py> writing top-level names to pushbullet.py.egg-info/top_level.txt
+python3.13-pushbullet-py> reading manifest file 'pushbullet.py.egg-info/SOURCES.txt'
+python3.13-pushbullet-py> reading manifest template 'MANIFEST.in'
+python3.13-pushbullet-py> warning: no files found matching 'readme.rst'
+python3.13-pushbullet-py> warning: no previously-included files matching '__pycache__' found anywhere in distribution
+python3.13-pushbullet-py> warning: no previously-included files matching '*.py[co]' found anywhere in distribution
+python3.13-pushbullet-py> adding license file 'LICENSE'
+python3.13-pushbullet-py> writing manifest file 'pushbullet.py.egg-info/SOURCES.txt'
+python3.13-pushbullet-py> Copying pushbullet.py.egg-info to build/bdist.linux-x86_64/wheel/./pushbullet.py-0.12.0-py3.13.egg-info
+python3.13-pushbullet-py> running install_scripts
+python3.13-pushbullet-py> creating build/bdist.linux-x86_64/wheel/pushbullet_py-0.12.0.dist-info/WHEEL
+python3.13-pushbullet-py> creating '/build/pushbullet.py-0.12.0/dist/.tmp-j9lgiwfc/pushbullet_py-0.12.0-py2.py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+python3.13-pushbullet-py> adding 'pushbullet/__init__.py'
+python3.13-pushbullet-py> adding 'pushbullet/__version__.py'
+python3.13-pushbullet-py> adding 'pushbullet/_compat.py'
+python3.13-pushbullet-py> adding 'pushbullet/channel.py'
+python3.13-pushbullet-py> adding 'pushbullet/chat.py'
+python3.13-pushbullet-py> adding 'pushbullet/device.py'
+python3.13-pushbullet-py> adding 'pushbullet/errors.py'
+python3.13-pushbullet-py> adding 'pushbullet/filetype.py'
+python3.13-pushbullet-py> adding 'pushbullet/helpers.py'
+python3.13-pushbullet-py> adding 'pushbullet/listener.py'
+python3.13-pushbullet-py> adding 'pushbullet/pushbullet.py'
+python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/licenses/LICENSE'
+python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/METADATA'
+python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/WHEEL'
+python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/top_level.txt'
+python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/RECORD'
+python3.13-pushbullet-py> removing build/bdist.linux-x86_64/wheel
+python3.13-pushbullet-py> Successfully built pushbullet_py-0.12.0-py2.py3-none-any.whl
+python3.13-pushbullet-py> Finished creating a wheel...
+python3.13-pushbullet-py> Finished executing pypaBuildPhase
+python3.13-pushbullet-py> Running phase: pythonRuntimeDepsCheckHook
+python3.13-pushbullet-py> Executing pythonRuntimeDepsCheck
+python3.13-pushbullet-py> Checking runtime dependencies for pushbullet_py-0.12.0-py2.py3-none-any.whl
+python3.13-pushbullet-py> Finished executing pythonRuntimeDepsCheck
+python3.13-pushbullet-py> Running phase: installPhase
+python3.13-pushbullet-py> Executing pypaInstallPhase
+python3.13-pushbullet-py> Successfully installed pushbullet_py-0.12.0-py2.py3-none-any.whl
+python3.13-pushbullet-py> Finished executing pypaInstallPhase
+python3.13-pushbullet-py> Running phase: pythonOutputDistPhase
+python3.13-pushbullet-py> Executing pythonOutputDistPhase
+python3.13-pushbullet-py> Finished executing pythonOutputDistPhase
+python3.13-pushbullet-py> Running phase: fixupPhase
+python3.13-pushbullet-py> shrinking RPATHs of ELF executables and libraries in /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0
+python3.13-pushbullet-py> checking for references to /build/ in /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0...
+python3.13-pushbullet-py> patching script interpreter paths in /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0
+python3.13-pushbullet-py> stripping (with command strip and flags -S -p) in  /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0/lib
+python3.13-pushbullet-py> shrinking RPATHs of ELF executables and libraries in /nix/store/5fch3gdmby493611pr1ppdis61fv6c6y-python3.13-pushbullet-py-0.12.0-dist
+python3.13-pushbullet-py> checking for references to /build/ in /nix/store/5fch3gdmby493611pr1ppdis61fv6c6y-python3.13-pushbullet-py-0.12.0-dist...
+python3.13-pushbullet-py> patching script interpreter paths in /nix/store/5fch3gdmby493611pr1ppdis61fv6c6y-python3.13-pushbullet-py-0.12.0-dist
+python3.13-pushbullet-py> Executing pythonRemoveTestsDir
+python3.13-pushbullet-py> Finished executing pythonRemoveTestsDir
+python3.13-pushbullet-py> Running phase: installCheckPhase
+python3.13-pushbullet-py> no Makefile or custom installCheckPhase, doing nothing
+python3.13-pushbullet-py> Running phase: pythonCatchConflictsPhase
+python3.13-pushbullet-py> Running phase: pythonRemoveBinBytecodePhase
+python3.13-pushbullet-py> Running phase: pythonImportsCheckPhase
+python3.13-pushbullet-py> Executing pythonImportsCheckPhase
+python3.13-pushbullet-py> Running phase: pytestCheckPhase
+python3.13-pushbullet-py> Executing pytestCheckPhase
+python3.13-pushbullet-py> pytest flags: -m pytest -k not\ \(test_auth_fail\)\ and\ not\ \(test_auth_success\)\ and\ not\ \(test_decryption\)\ and\ not\ \(test_new_device_ok\)\ and\ not\ \(test_new_chat_ok\)
+python3.13-pushbullet-py> ============================= test session starts ==============================
+python3.13-pushbullet-py> platform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0
+python3.13-pushbullet-py> rootdir: /build/pushbullet.py-0.12.0
+python3.13-pushbullet-py> configfile: pyproject.toml
+python3.13-pushbullet-py> collected 69 items / 5 deselected / 64 selected                                
+python3.13-pushbullet-py> 
+python3.13-pushbullet-py> tests/test_channels.py ......                                            [  9%]
+python3.13-pushbullet-py> tests/test_chats.py ..                                                   [ 12%]
+python3.13-pushbullet-py> tests/test_client.py ....                                                [ 18%]
+python3.13-pushbullet-py> tests/test_client_init.py .......                                        [ 29%]
+python3.13-pushbullet-py> tests/test_client_operations.py ....................                     [ 60%]
+python3.13-pushbullet-py> tests/test_client_push.py .............                                  [ 81%]
+python3.13-pushbullet-py> tests/test_devices.py .......                                            [ 92%]
+python3.13-pushbullet-py> tests/test_e2e.py ..                                                     [ 95%]
+python3.13-pushbullet-py> tests/test_filetypes.py ..                                               [ 98%]
+python3.13-pushbullet-py> tests/test_listener.py .                                                 [100%]
+python3.13-pushbullet-py> 
+python3.13-pushbullet-py> ======================= 64 passed, 5 deselected in 0.25s =======================
+python3.13-pushbullet-py> Finished executing pytestCheckPhase
+python3.13-pushbullet-py> Running phase: pytestcachePhase
+python3.13-pushbullet-py> Running phase: pytestRemoveBytecodePhase
 ```
