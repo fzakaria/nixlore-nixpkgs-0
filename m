@@ -1,17 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zensical: init at 0.0.15
-Date: Tue, 23 Dec 2025 14:39:54 +0000
-Message-ID: <460052.c3686878285@nixpkgs.nixlore.dev>
-In-Reply-To: <460052@nixpkgs.nixlore.dev>
-References: <460052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: add option to disable STEP compression.
+Date: Tue, 23 Dec 2025 20:16:06 +0000
+Message-ID: <460055.r3609228508@nixpkgs.nixlore.dev>
+In-Reply-To: <460055@nixpkgs.nixlore.dev>
+References: <460055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460052#issuecomment-3686878285
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460055#pullrequestreview-3609228508
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Zensical 0.0.14 has been published since I've updated this PR.
+Approved.
 
-bump the version and hashes, amend the update to the init commit and update version in the titles.
+Thanks!
+
+Diff looks good, I built this with and without step compression.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
