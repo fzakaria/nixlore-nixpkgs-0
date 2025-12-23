@@ -1,17 +1,22 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 0.22.1 -> 0.22.4
-Date: Tue, 23 Dec 2025 06:45:23 +0000
-Message-ID: <471543.c3685406593@nixpkgs.nixlore.dev>
-In-Reply-To: <471543@nixpkgs.nixlore.dev>
-References: <471543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: make it easier to override builtin plugins
+Date: Tue, 23 Dec 2025 09:12:01 +0000
+Message-ID: <471166.rc2642493212@nixpkgs.nixlore.dev>
+In-Reply-To: <471166.patch.fb900e526ede@nixpkgs.nixlore.dev>
+References: <471166@nixpkgs.nixlore.dev> <471166.patch.fb900e526ede@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471543#issuecomment-3685406593
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471166#discussion_r2642493212
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed this as well, but only with 0.22.4. It may have been one-off occurrence, but I'll keep an eye on it going forward.
+> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+> @@ -104,6 +104,7 @@
+>  
+>    # passthru.tests
+>    runCommand,
+> +  beetcamp ? null,
 
-https://github.com/NixOS/nixpkgs/pull/472121 resolves the issue.
+Left over from testing this change?
