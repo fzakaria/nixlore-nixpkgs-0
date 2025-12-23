@@ -1,44 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "concatime" <concatime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.pysnooper: disable failing test on x86_64-darwin
-Date: Tue, 23 Dec 2025 23:22:18 +0000
-Message-ID: <473705.patch.c3b4d95540fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] icu78: 78.1 -> 78.2 (#484882)
+Date: Tue, 23 Dec 2025 23:22:19 +0000
+Message-ID: <473705.patch.bc2cb33209a7@nixpkgs.nixlore.dev>
 In-Reply-To: <473705@nixpkgs.nixlore.dev>
 References: <473705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473705/commits/c3b4d95540fd438a6c258abe3364bdf2b348b7a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473705/commits/bc2cb33209a73c3c8efb57da93ff7809bae47025
 X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one is timing sensitive and has been failing a lot of on hydra.
-
-https://hydra.nixos.org/job/nixpkgs/unstable/python314Packages.pysnooper.x86_64-darwin
----
- pkgs/development/python-modules/pysnooper/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
-index 03f5ed36644e..7b2c7282b033 100644
---- a/pkgs/development/python-modules/pysnooper/default.nix
-+++ b/pkgs/development/python-modules/pysnooper/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-@@ -22,6 +23,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+    # timing-sensitive and often breaks on x86_64-darwin
-+    "test_relative_time"
-+  ];
-+
-   pythonImportsCheck = [ "pysnooper" ];
- 
-   meta = {
+[nixlore: commit bc2cb33209a73c3c8efb57da93ff7809bae47025 is a merge and has no patch of its own.]
