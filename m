@@ -1,12 +1,12 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rank-bm25: fix src.repo, replace src.rev with src.tag
-Date: Tue, 23 Dec 2025 03:14:53 +0000
-Message-ID: <470475.c3684918506@nixpkgs.nixlore.dev>
-In-Reply-To: <470475@nixpkgs.nixlore.dev>
-References: <470475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypng: update src.hash
+Date: Tue, 23 Dec 2025 03:15:06 +0000
+Message-ID: <470438.c3684918929@nixpkgs.nixlore.dev>
+In-Reply-To: <470438@nixpkgs.nixlore.dev>
+References: <470438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470475#issuecomment-3684918506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470438#issuecomment-3684918929
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,133 +14,135 @@ Content-Transfer-Encoding: 8bit
 
 ## srcbot: Source verification passed
 
-- PR: #470475
-- Attribute: `python3Packages.rank-bm25`
+- PR: #470438
+- Attribute: `python3Packages.pypng`
 - System: `x86_64-linux`
 
 ### Step 1: Build Source (`.src`)
 
-- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.rank-bm25.src'`
+- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pypng.src'`
 - **Status**: Exit Code: 0
 
 Source Build Logs
 ```
 this derivation will be built:
-  /nix/store/smsvn6idkf8pkscmzk7a41mmcn0x7kpk-source.drv
-building '/nix/store/smsvn6idkf8pkscmzk7a41mmcn0x7kpk-source.drv'...
+  /nix/store/qnvinpfljm8a2ph60nj4m0iyr6d99z5n-source.drv
+building '/nix/store/qnvinpfljm8a2ph60nj4m0iyr6d99z5n-source.drv'...
 source> structuredAttrs is enabled
 source> 
-source> trying https://github.com/dorianbrown/rank_bm25/archive/refs/tags/0.2.2.tar.gz
+source> trying https://gitlab.com/api/v4/projects/drj11%2Fpypng/repository/archive.tar.gz?sha=refs%2Ftags%2Fpypng-0.20231004.0
 source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
 source>                                  Dload  Upload   Total   Spent    Left  Speed
-source>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-source> 100 10159   0 10159   0     0 24325     0  --:--:-- --:--:-- --:--:--  9104k
-source> unpacking source archive /build/download.tar.gz
+source> 100 122906   0 122906   0     0 264158     0  --:--:-- --:--:-- --:--:-- 264313
+source> unpacking source archive /build/archive.tar.gz?sha=refs%2Ftags%2Fpypng-0.20231004.0
 
 ```
 ### Step 2: Build Package
 
-- **Command**: `nix build --print-build-logs --no-link --rebuild --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.rank-bm25'`
+- **Command**: `nix build --print-build-logs --no-link --rebuild --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pypng'`
 - **Status**: Exit Code: 0
 
-Package Build Logs
+Package Build Logs (Last 100 lines)
 ```
-checking outputs of '/nix/store/8ci9wp9s16if78klm4zack88072g7anz-python3.13-rank-bm25-0.2.2.drv'...
-python3.13-rank-bm25> Sourcing python-remove-tests-dir-hook
-python3.13-rank-bm25> Sourcing python-catch-conflicts-hook.sh
-python3.13-rank-bm25> Sourcing python-remove-bin-bytecode-hook.sh
-python3.13-rank-bm25> Sourcing setuptools-build-hook
-python3.13-rank-bm25> Using setuptoolsBuildPhase
-python3.13-rank-bm25> Sourcing pypa-install-hook
-python3.13-rank-bm25> Using pypaInstallPhase
-python3.13-rank-bm25> Sourcing python-imports-check-hook.sh
-python3.13-rank-bm25> Using pythonImportsCheckPhase
-python3.13-rank-bm25> Sourcing python-namespaces-hook
-python3.13-rank-bm25> Sourcing python-catch-conflicts-hook.sh
-python3.13-rank-bm25> Running phase: unpackPhase
-python3.13-rank-bm25> unpacking source archive /nix/store/lalgqzx5c21qg3dli3c2qwzmp7k5xjdn-source
-python3.13-rank-bm25> source root is source
-python3.13-rank-bm25> setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/version.py"
-python3.13-rank-bm25> Running phase: patchPhase
-python3.13-rank-bm25> substituteStream() in derivation python3.13-rank-bm25-0.2.2: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'setup.py')
-python3.13-rank-bm25> Running phase: updateAutotoolsGnuConfigScriptsPhase
-python3.13-rank-bm25> Running phase: configurePhase
-python3.13-rank-bm25> no configure script, doing nothing
-python3.13-rank-bm25> Running phase: buildPhase
-python3.13-rank-bm25> Executing setuptoolsBuildPhase
-python3.13-rank-bm25> setup.py build flags: ''
-python3.13-rank-bm25> running bdist_wheel
-python3.13-rank-bm25> running build
-python3.13-rank-bm25> running build_py
-python3.13-rank-bm25> creating build/lib
-python3.13-rank-bm25> copying rank_bm25.py -> build/lib
-python3.13-rank-bm25> /nix/store/jjqasz9apcfs8x1jm71dv81ayaqvfrln-python3.13-setuptools-80.9.0/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
-python3.13-rank-bm25> !!
-python3.13-rank-bm25> 
-python3.13-rank-bm25>         ********************************************************************************
-python3.13-rank-bm25>         Please avoid running ``setup.py`` directly.
-python3.13-rank-bm25>         Instead, use pypa/build, pypa/installer or other
-python3.13-rank-bm25>         standards-based tools.
-python3.13-rank-bm25> 
-python3.13-rank-bm25>         This deprecation is overdue, please update your project and remove deprecated
-python3.13-rank-bm25>         calls to avoid build errors in the future.
-python3.13-rank-bm25> 
-python3.13-rank-bm25>         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
-python3.13-rank-bm25>         ********************************************************************************
-python3.13-rank-bm25> 
-python3.13-rank-bm25> !!
-python3.13-rank-bm25>   self.initialize_options()
-python3.13-rank-bm25> installing to build/bdist.linux-x86_64/wheel
-python3.13-rank-bm25> running install
-python3.13-rank-bm25> running install_lib
-python3.13-rank-bm25> creating build/bdist.linux-x86_64/wheel
-python3.13-rank-bm25> copying build/lib/rank_bm25.py -> build/bdist.linux-x86_64/wheel/.
-python3.13-rank-bm25> running install_egg_info
-python3.13-rank-bm25> running egg_info
-python3.13-rank-bm25> creating rank_bm25.egg-info
-python3.13-rank-bm25> writing rank_bm25.egg-info/PKG-INFO
-python3.13-rank-bm25> writing dependency_links to rank_bm25.egg-info/dependency_links.txt
-python3.13-rank-bm25> writing requirements to rank_bm25.egg-info/requires.txt
-python3.13-rank-bm25> writing top-level names to rank_bm25.egg-info/top_level.txt
-python3.13-rank-bm25> writing manifest file 'rank_bm25.egg-info/SOURCES.txt'
-python3.13-rank-bm25> reading manifest file 'rank_bm25.egg-info/SOURCES.txt'
-python3.13-rank-bm25> adding license file 'LICENSE'
-python3.13-rank-bm25> writing manifest file 'rank_bm25.egg-info/SOURCES.txt'
-python3.13-rank-bm25> Copying rank_bm25.egg-info to build/bdist.linux-x86_64/wheel/./rank_bm25-0.2.2-py3.13.egg-info
-python3.13-rank-bm25> running install_scripts
-python3.13-rank-bm25> creating build/bdist.linux-x86_64/wheel/rank_bm25-0.2.2.dist-info/WHEEL
-python3.13-rank-bm25> creating 'dist/rank_bm25-0.2.2-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-python3.13-rank-bm25> adding 'rank_bm25.py'
-python3.13-rank-bm25> adding 'rank_bm25-0.2.2.dist-info/licenses/LICENSE'
-python3.13-rank-bm25> adding 'rank_bm25-0.2.2.dist-info/METADATA'
-python3.13-rank-bm25> adding 'rank_bm25-0.2.2.dist-info/WHEEL'
-python3.13-rank-bm25> adding 'rank_bm25-0.2.2.dist-info/top_level.txt'
-python3.13-rank-bm25> adding 'rank_bm25-0.2.2.dist-info/RECORD'
-python3.13-rank-bm25> removing build/bdist.linux-x86_64/wheel
-python3.13-rank-bm25> Finished executing setuptoolsBuildPhase
-python3.13-rank-bm25> Running phase: installPhase
-python3.13-rank-bm25> Executing pypaInstallPhase
-python3.13-rank-bm25> Successfully installed rank_bm25-0.2.2-py3-none-any.whl
-python3.13-rank-bm25> Finished executing pypaInstallPhase
-python3.13-rank-bm25> Running phase: pythonOutputDistPhase
-python3.13-rank-bm25> Executing pythonOutputDistPhase
-python3.13-rank-bm25> Finished executing pythonOutputDistPhase
-python3.13-rank-bm25> Running phase: fixupPhase
-python3.13-rank-bm25> shrinking RPATHs of ELF executables and libraries in /nix/store/32hjjajs5k2rn6w0npx2cfcmnqr3aawr-python3.13-rank-bm25-0.2.2
-python3.13-rank-bm25> checking for references to /build/ in /nix/store/32hjjajs5k2rn6w0npx2cfcmnqr3aawr-python3.13-rank-bm25-0.2.2...
-python3.13-rank-bm25> patching script interpreter paths in /nix/store/32hjjajs5k2rn6w0npx2cfcmnqr3aawr-python3.13-rank-bm25-0.2.2
-python3.13-rank-bm25> stripping (with command strip and flags -S -p) in  /nix/store/32hjjajs5k2rn6w0npx2cfcmnqr3aawr-python3.13-rank-bm25-0.2.2/lib
-python3.13-rank-bm25> shrinking RPATHs of ELF executables and libraries in /nix/store/rqva687yr3rh83xw388ph089766gn3lh-python3.13-rank-bm25-0.2.2-dist
-python3.13-rank-bm25> checking for references to /build/ in /nix/store/rqva687yr3rh83xw388ph089766gn3lh-python3.13-rank-bm25-0.2.2-dist...
-python3.13-rank-bm25> patching script interpreter paths in /nix/store/rqva687yr3rh83xw388ph089766gn3lh-python3.13-rank-bm25-0.2.2-dist
-python3.13-rank-bm25> Executing pythonRemoveTestsDir
-python3.13-rank-bm25> Finished executing pythonRemoveTestsDir
-python3.13-rank-bm25> Running phase: installCheckPhase
-python3.13-rank-bm25> no Makefile or custom installCheckPhase, doing nothing
-python3.13-rank-bm25> Running phase: pythonCatchConflictsPhase
-python3.13-rank-bm25> Running phase: pythonRemoveBinBytecodePhase
-python3.13-rank-bm25> Running phase: pythonImportsCheckPhase
-python3.13-rank-bm25> Executing pythonImportsCheckPhase
-python3.13-rank-bm25> Check whether the following modules can be imported: rank_bm25
-
+...
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/pripalpng to 755
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/pripamtopng to 755
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/priplan9topng to 755
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/pripnglsch to 755
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/pripngtopam to 755
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/prirowpng to 755
+python3.13-pypng> changing mode of build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.data/scripts/priweavepng to 755
+python3.13-pypng> creating build/bdist.linux-x86_64/wheel/pypng-0.20231004.0.dist-info/WHEEL
+python3.13-pypng> creating '/build/source/dist/.tmp-v55ik_ml/pypng-0.20231004.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+python3.13-pypng> adding 'png.py'
+python3.13-pypng> adding 'pngsuite.py'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/prichunkpng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/pricolpng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/priditherpng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/priforgepng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/prigreypng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/pripalpng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/pripamtopng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/priplan9topng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/pripnglsch'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/pripngtopam'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/prirowpng'
+python3.13-pypng> adding 'pypng-0.20231004.0.data/scripts/priweavepng'
+python3.13-pypng> adding 'pypng-0.20231004.0.dist-info/licenses/LICENCE'
+python3.13-pypng> adding 'pypng-0.20231004.0.dist-info/METADATA'
+python3.13-pypng> adding 'pypng-0.20231004.0.dist-info/WHEEL'
+python3.13-pypng> adding 'pypng-0.20231004.0.dist-info/top_level.txt'
+python3.13-pypng> adding 'pypng-0.20231004.0.dist-info/RECORD'
+python3.13-pypng> removing build/bdist.linux-x86_64/wheel
+python3.13-pypng> Successfully built pypng-0.20231004.0-py3-none-any.whl
+python3.13-pypng> Finished creating a wheel...
+python3.13-pypng> Finished executing pypaBuildPhase
+python3.13-pypng> Running phase: pythonRuntimeDepsCheckHook
+python3.13-pypng> Executing pythonRuntimeDepsCheck
+python3.13-pypng> Checking runtime dependencies for pypng-0.20231004.0-py3-none-any.whl
+python3.13-pypng> Finished executing pythonRuntimeDepsCheck
+python3.13-pypng> Running phase: installPhase
+python3.13-pypng> Executing pypaInstallPhase
+python3.13-pypng> Successfully installed pypng-0.20231004.0-py3-none-any.whl
+python3.13-pypng> Finished executing pypaInstallPhase
+python3.13-pypng> Running phase: pythonOutputDistPhase
+python3.13-pypng> Executing pythonOutputDistPhase
+python3.13-pypng> Finished executing pythonOutputDistPhase
+python3.13-pypng> Running phase: fixupPhase
+python3.13-pypng> shrinking RPATHs of ELF executables and libraries in /nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0
+python3.13-pypng> checking for references to /build/ in /nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0...
+python3.13-pypng> patching script interpreter paths in /nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0
+python3.13-pypng> stripping (with command strip and flags -S -p) in  /nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/lib /nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin
+python3.13-pypng> shrinking RPATHs of ELF executables and libraries in /nix/store/hagz6hkjjn2yc9rp1qbn0h180xl6d049-python3.13-pypng-0.20231004.0-dist
+python3.13-pypng> checking for references to /build/ in /nix/store/hagz6hkjjn2yc9rp1qbn0h180xl6d049-python3.13-pypng-0.20231004.0-dist...
+python3.13-pypng> patching script interpreter paths in /nix/store/hagz6hkjjn2yc9rp1qbn0h180xl6d049-python3.13-pypng-0.20231004.0-dist
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/prichunkpng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/pricolpng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/priditherpng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/priforgepng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/prigreypng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/pripalpng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/pripamtopng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/priplan9topng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/pripnglsch'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/pripngtopam'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/prirowpng'...
+python3.13-pypng> Rewriting #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9/bin/python3.13 to #!/nix/store/3lll9y925zz9393sa59h653xik66srjb-python3-3.13.9
+python3.13-pypng> wrapping `/nix/store/h5xd4nqgw130h9idscl4rissd3fwma79-python3.13-pypng-0.20231004.0/bin/priweavepng'...
+python3.13-pypng> Executing pythonRemoveTestsDir
+python3.13-pypng> Finished executing pythonRemoveTestsDir
+python3.13-pypng> Running phase: installCheckPhase
+python3.13-pypng> no Makefile or custom installCheckPhase, doing nothing
+python3.13-pypng> Running phase: pythonCatchConflictsPhase
+python3.13-pypng> Running phase: pythonRemoveBinBytecodePhase
+python3.13-pypng> Running phase: pythonImportsCheckPhase
+python3.13-pypng> Executing pythonImportsCheckPhase
+python3.13-pypng> Check whether the following modules can be imported: png pngsuite
+python3.13-pypng> Running phase: pytestCheckPhase
+python3.13-pypng> Executing pytestCheckPhase
+python3.13-pypng> pytest flags: -m pytest
+python3.13-pypng> ============================= test session starts ==============================
+python3.13-pypng> platform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0
+python3.13-pypng> rootdir: /build/source
+python3.13-pypng> configfile: pyproject.toml
+python3.13-pypng> collected 104 items                                                            
+python3.13-pypng> 
+python3.13-pypng> code/test_png.py ....................................................... [ 52%]
+python3.13-pypng> ...ssssss.................s......................                        [100%]
+python3.13-pypng> 
+python3.13-pypng> ======================== 97 passed, 7 skipped in 0.14s =========================
+python3.13-pypng> Finished executing pytestCheckPhase
+python3.13-pypng> Running phase: pytestcachePhase
+python3.13-pypng> Running phase: pytestRemoveBytecodePhase
 ```
