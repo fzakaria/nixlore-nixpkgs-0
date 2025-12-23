@@ -1,42 +1,27 @@
-From: "Kevin Edry" <kedry@whitepages.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beads: 0.27.2 -> 0.35.0
-Date: Tue, 23 Dec 2025 21:32:15 +0000
-Message-ID: <473677.patch.25ad89d933ac@nixpkgs.nixlore.dev>
-In-Reply-To: <473677@nixpkgs.nixlore.dev>
-References: <473677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyppeteer-ng: 2.0.0rc10 -> 2.0.0rc11
+Date: Tue, 23 Dec 2025 21:32:47 +0000
+Message-ID: <473675.c3688021598@nixpkgs.nixlore.dev>
+In-Reply-To: <473675@nixpkgs.nixlore.dev>
+References: <473675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473677/commits/25ad89d933acac3566c8f64d64284fa2bcf4fe66
-X-GitHub-Login: KevinEdry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473675#issuecomment-3688021598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beads/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thanegill wants to merge this PR.
 
-diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
-index d84dd6ca0e85..186e0a2289b8 100644
---- a/pkgs/by-name/be/beads/package.nix
-+++ b/pkgs/by-name/be/beads/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "beads";
--  version = "0.27.2";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "steveyegge";
-     repo = "beads";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PpuyQCQocmOqt4EYDsjx1nh0dRxt2e7Vu1/KQ74B88Q=";
-+    hash = "sha256-qsT6MYquDXB+nZSlHwgZ3KiFN5NYp4F7hwk0aHda6CM=";
-   };
- 
--  vendorHash = "sha256-5p4bHTBB6X30FosIn6rkMDJoap8tOvB7bLmVKsy09D8=";
-+  vendorHash = "sha256-Brzb6HZHYtF8LTkP3uQ21GG72c5ekzSkQ2EdrqkdeO0=";
- 
-   subPackages = [ "cmd/bd" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thanegill is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
