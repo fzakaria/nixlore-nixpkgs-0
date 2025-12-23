@@ -1,15 +1,29 @@
-From: "cloudlena" <cloudlena@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: copilot-cli: Incorrect installation
-Date: Tue, 23 Dec 2025 10:47:24 +0000
-Message-ID: <471997.c3686152736@nixpkgs.nixlore.dev>
-In-Reply-To: <471997@nixpkgs.nixlore.dev>
-References: <471997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/slurm: add extraFlags option to slurmctld service
+Date: Tue, 23 Dec 2025 13:32:53 +0000
+Message-ID: <471996.rc2643202225@nixpkgs.nixlore.dev>
+In-Reply-To: <471996.patch.b740fb3106c5@nixpkgs.nixlore.dev>
+References: <471996@nixpkgs.nixlore.dev> <471996.patch.b740fb3106c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471997#issuecomment-3686152736
-X-GitHub-Login: cloudlena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471996#discussion_r2643202225
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, exactly. I didn't manage to fix that problem though... Neither of the "things to try" worked for me 😅 I also tried a bunch of other things, however, I'm not very experienced in writing Nix derivations.
+> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+> @@ -429,7 +452,16 @@ in
+> [...]
+>            Type = "forking";
+> -          ExecStart = "${wrappedSlurm}/bin/slurmctld";
+> +          ExecStart =
+> +            let
+> +              isLong = optionName: builtins.stringLength optionName > 1;
+> +              flagFormat = optionName: {
+> +                option = if isLong optionName then "--${optionName}" else "-${optionName}";
+> +                sep = " ";
+
+```suggestion
+                sep = null;
+```
