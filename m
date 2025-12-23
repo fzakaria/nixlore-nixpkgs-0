@@ -1,64 +1,24 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signls: init at 0.7.1
-Date: Tue, 23 Dec 2025 20:37:01 +0000
-Message-ID: <473665.patch.064cac389574@nixpkgs.nixlore.dev>
-In-Reply-To: <473665@nixpkgs.nixlore.dev>
-References: <473665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] moosefs: 4.58.2 -> 4.58.3
+Date: Tue, 23 Dec 2025 20:39:39 +0000
+Message-ID: <473666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473665/commits/064cac389574b873e238233204b1bab98c641016
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- pkgs/by-name/si/signls/package.nix | 38 ++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/si/signls/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #473270.
 
-diff --git a/pkgs/by-name/si/signls/package.nix b/pkgs/by-name/si/signls/package.nix
-new file mode 100644
-index 000000000000..043d6aca1cbc
---- /dev/null
-+++ b/pkgs/by-name/si/signls/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  alsa-lib,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "signls";
-+  version = "0.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "emprcl";
-+    repo = "signls";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fITsfMgMdv6zW4KEmteCYQdm2NfI2RLbrW44KOwtLOg=";
-+  };
-+
-+  buildInputs = [
-+    alsa-lib
-+  ];
-+
-+  vendorHash = "sha256-reNMOb8QRJ+nMa7S2aM/f8wur0yeMDks2b6Skh6uTQQ=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.AppVersion=v${finalAttrs.version}"
-+  ];
-+
-+  meta = {
-+    description = "Non-linear, generative midi sequencer in the terminal";
-+    homepage = "https://github.com/emprcl/signls";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ matthewcroughan ];
-+    mainProgram = "signls";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473666
+base-commit: 29e6af4d060f2ea00b84f8568a8230f2441a71b0
