@@ -1,45 +1,19 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libexsid: fix build with gcc 15
-Date: Tue, 23 Dec 2025 08:26:28 +0000
-Message-ID: <473521.patch.9eb30e77b018@nixpkgs.nixlore.dev>
-In-Reply-To: <473521@nixpkgs.nixlore.dev>
-References: <473521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: 2025.11.0 -> 2025.12.0
+Date: Tue, 23 Dec 2025 08:28:58 +0000
+Message-ID: <473424.r3607083978@nixpkgs.nixlore.dev>
+In-Reply-To: <473424@nixpkgs.nixlore.dev>
+References: <473424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473521/commits/9eb30e77b018ce263a39c681c0939c5fb8c49e3a
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473424#pullrequestreview-3607083978
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libexsid/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/li/libexsid/package.nix b/pkgs/by-name/li/libexsid/package.nix
-index d4ce696e2858..c9c59508ca0b 100644
---- a/pkgs/by-name/li/libexsid/package.nix
-+++ b/pkgs/by-name/li/libexsid/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   autoreconfHook,
-   pkg-config,
-   docSupport ? true,
-@@ -20,6 +21,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1qbiri549fma8c72nmj3cpz3sn1vc256kfafnygkmkzg7wdmgi7r";
-   };
- 
-+  patches = [
-+    # fix build with GCC 15 by removing unneeded argument
-+    (fetchpatch {
-+      url = "https://github.com/libsidplayfp/exsid-driver/commit/99bfaf25f73f96d588a38a4309fa5f18c364f4d4.patch";
-+      hash = "sha256-wg/oJieejyXiP5Ff9FRfACNELUt5021kXS1/zT7dMgA=";
-+    })
-+  ];
-+
-   outputs = [ "out" ] ++ lib.optional docSupport "doc";
- 
-   nativeBuildInputs = [
+Builds find for me, also runs as expected in our prod
+
+Reviewed-by: Silver-Golden <Silver-Golden@users.noreply.github.com>
