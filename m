@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: make it easier to override builtin plugins
-Date: Tue, 23 Dec 2025 21:35:44 +0000
-Message-ID: <471166.c3688027211@nixpkgs.nixlore.dev>
-In-Reply-To: <471166@nixpkgs.nixlore.dev>
-References: <471166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4cxx: 1.5.0 -> 1.6.0
+Date: Tue, 23 Dec 2025 21:40:13 +0000
+Message-ID: <471368.merged.1766526013@nixpkgs.nixlore.dev>
+In-Reply-To: <471368@nixpkgs.nixlore.dev>
+References: <471368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471166#issuecomment-3688027211
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471368
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I'm going to split the `beetcamp` stuff into a separate PR (https://github.com/NixOS/nixpkgs/pull/473678). This should be easier to approve now. PTAL, thanks!
+Merged into master as 7aa8349d8c84cc300f57dc2946052970b2d819dc.
