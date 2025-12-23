@@ -1,39 +1,74 @@
-From: "Malix | Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add malix
-Date: Tue, 23 Dec 2025 01:39:19 +0000
-Message-ID: <473469.patch.1d70846e2edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] chartdb: init at 1.19.0
+Date: Tue, 23 Dec 2025 01:39:20 +0000
+Message-ID: <473469.patch.a7146ac67053@nixpkgs.nixlore.dev>
 In-Reply-To: <473469@nixpkgs.nixlore.dev>
 References: <473469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473469/commits/1d70846e2edbd61d96e83fcdac5a7610793b979b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473469/commits/a7146ac670534434b392fb02878d02c23a66ec3f
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ch/chartdb/package.nix | 49 +++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chartdb/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f549bc555e41..d34c39a50b9e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15946,6 +15946,16 @@
-     githubId = 117918464;
-     keys = [ { fingerprint = "B5ED 595C 8C7E 133C 6B68  63C8 CFEF 1E35 0351 F72D"; } ];
-   };
-+  malix = {
-+    name = "Malix - Alix Brunet";
-+    github = "Malix-Labs";
-+    githubId = 76160668;
-+    email = "alixbrunetcontact+nixpkgs@gmail.com";
-+    keys = [
-+      { fingerprint = "cgtiI0dV+OGTuIFFuuCPWZPgF5OaiSkmZzobIdoWQO0"; } # SSH
-+      { fingerprint = "369E2AB995539B6F30AAC24C600394C79ED874E5"; } # OpenPGP
-+    ];
+diff --git a/pkgs/by-name/ch/chartdb/package.nix b/pkgs/by-name/ch/chartdb/package.nix
+new file mode 100644
+index 000000000000..da6ad2ad4f1d
+--- /dev/null
++++ b/pkgs/by-name/ch/chartdb/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs_24,
++}:
++let
++  name = "chartdb";
++  version = "1.19.0"; # https://github.com/chartdb/chartdb/releases
++in
++buildNpmPackage {
++  pname = name;
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = name;
++    repo = name;
++    rev = "v${version}";
++    hash = "sha256-vRnxvX86K0Nm+h/jWN1YRJXknYsq3nBhpxRA12m9kfU=";
 +  };
-   malo = {
-     email = "mbourgon@gmail.com";
-     github = "malob";
++
++  nodejs = nodejs_24; # https://github.com/chartdb/chartdb/blob/fb19a7ac2f8e5270c1c1dfdc0e32e5004327bc68/package.json#L88
++
++  npmDepsHash = "sha256-7W8s+8wkw4ULmrs3dO7+HZcrQh9szU5TeMPbJGHq3Lo=";
++
++  NODE_OPTIONS = "--max-old-space-size=4096"; # Increase heap size to prevent OOM during the Vite build/minification phase
++
++  VITE_HIDE_CHARTDB_CLOUD = "true"; # See https://github.com/search?type=code&q=repo:chartdb/chartdb+HIDE_CHARTDB_CLOUD
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/${name}
++    cp -r dist/* $out/share/${name}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Open-source database diagrams editor";
++    longDescription = "Database diagrams editor that allows you to visualize and design your DB with a single query";
++    homepage = "https://${name}.io/";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      malix
++    ];
++    platforms = lib.platforms.all;
++  };
++}
