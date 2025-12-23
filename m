@@ -1,43 +1,27 @@
-From: "Manuel Hutter" <manuel@hutter.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnissa-horizon-client: 2506 -> 2512
-Date: Tue, 23 Dec 2025 07:22:19 +0000
-Message-ID: <473511.patch.cf0e04eeb66c@nixpkgs.nixlore.dev>
-In-Reply-To: <473511@nixpkgs.nixlore.dev>
-References: <473511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
+Date: Tue, 23 Dec 2025 07:26:38 +0000
+Message-ID: <473403.c3685502135@nixpkgs.nixlore.dev>
+In-Reply-To: <473403@nixpkgs.nixlore.dev>
+References: <473403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473511/commits/cf0e04eeb66c652c053542437bb085d778bad49a
-X-GitHub-Login: mhutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#issuecomment-3685502135
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Manuel Hutter <manuel@hutter.io>
----
- pkgs/by-name/om/omnissa-horizon-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Uploaded.
 
-diff --git a/pkgs/by-name/om/omnissa-horizon-client/package.nix b/pkgs/by-name/om/omnissa-horizon-client/package.nix
-index 819508a31806..2ed97fb3eba2 100644
---- a/pkgs/by-name/om/omnissa-horizon-client/package.nix
-+++ b/pkgs/by-name/om/omnissa-horizon-client/package.nix
-@@ -12,7 +12,7 @@
-   configText ? "",
- }:
- let
--  version = "2506";
-+  version = "2512";
- 
-   sysArch =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-@@ -39,8 +39,8 @@ let
-     pname = "omnissa-horizon-files";
-     inherit version;
-     src = fetchurl {
--      url = "https://download3.omnissa.com/software/CART26FQ2_LIN_2506_TARBALL/Omnissa-Horizon-Client-Linux-2506-8.16.0-16536624989.tar.gz";
--      sha256 = "5515e79188e2605ced5a95c3a3829865b567be5d7a8de00a57455f7b5b2ae392";
-+      url = "https://download3.omnissa.com/software/CART26FQ4_LIN_2512_TARBALL/Omnissa-Horizon-Client-Linux-2512-8.17.0-20187591429.tar.gz";
-+      hash = "sha256-dYvP3W/tciqwazuVu4ib9gB98JUJykczd7sPCUih/Ew=";
-     };
-     nativeBuildInputs = [ makeWrapper ];
-     installPhase = ''
+```
+~/git/nixos-infra/terraform main
+nix-shell-env %  aws s3 cp --recursive s3://nixpkgs-tarballs/stdenv/x86_64-unknown-linux-musl/8c29968b3a942f2903f90797f9623737c215737c ./
+download: s3://nixpkgs-tarballs/stdenv/x86_64-unknown-linux-musl/8c29968b3a942f2903f90797f9623737c215737c/busybox to ./busybox
+download: s3://nixpkgs-tarballs/stdenv/x86_64-unknown-linux-musl/8c29968b3a942f2903f90797f9623737c215737c/bootstrap-tools.tar.xz to ./bootstrap-tools.tar.xz
+
+~/git/nixos-infra/terraform main
+nix-shell-env % sha256sum bootstrap-tools.tar.xz busybox
+5b0038ab424d11d9d20214f070f188af0b8e85adf74f46911bbb51fd8800ecbe  bootstrap-tools.tar.xz
+ec6a468f2f6716b851612ed36e6db877cbef4c555321344ff229f4cca68483b4  busybox
+```
