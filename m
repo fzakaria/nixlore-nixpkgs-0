@@ -1,16 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.54 -> 7.55
-Date: Tue, 23 Dec 2025 00:07:53 +0000
-Message-ID: <467114.c3684598060@nixpkgs.nixlore.dev>
-In-Reply-To: <467114@nixpkgs.nixlore.dev>
-References: <467114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{pyppeteer-ng,price-parser,panzi-json-logic}: modernize
+Date: Tue, 23 Dec 2025 00:33:58 +0000
+Message-ID: <467249.c3684643375@nixpkgs.nixlore.dev>
+In-Reply-To: <467249@nixpkgs.nixlore.dev>
+References: <467249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467114#issuecomment-3684598060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467249#issuecomment-3684643375
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473448
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 467249`
+Commit: `00a86f54e687e0d041999d35e9942f4fb8902bbc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- python312Packages.price-parser
+- python312Packages.price-parser.dist
+- python312Packages.pyppeteer-ng
+- python312Packages.pyppeteer-ng.dist
+- python313Packages.price-parser
+- python313Packages.price-parser.dist
+- python313Packages.pyppeteer-ng
+- python313Packages.pyppeteer-ng.dist
