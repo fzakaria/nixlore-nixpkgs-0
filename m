@@ -1,21 +1,29 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Mon, 22 Dec 2025 23:56:20 +0000
-Message-ID: <470774.c3684577568@nixpkgs.nixlore.dev>
-In-Reply-To: <470774@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 00:52:11 +0000
+Message-ID: <470774.rc2641620066@nixpkgs.nixlore.dev>
+In-Reply-To: <470774.patch.cea11ca72938@nixpkgs.nixlore.dev>
+References: <470774@nixpkgs.nixlore.dev> <470774.patch.cea11ca72938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3684577568
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#discussion_r2641620066
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good! Turns one of the URLs was just wrong and there wasn't a problem with `fetchurl`. I just had it cached locally (and didn't use --check correctly). Everything is building now. The `nixpkgs-review-gha` build I triggered is still running, but already in the middle of the actual IDE builds. Fingers crossed that it finishes...
+> diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+> @@ -169,16 +152,17 @@ let
+>      buildPhase = ''
+>        runHook preBuild
+>  
+> -      ant -Duser.home=${jpsRepo} -Dbuild.dir=/build/out -f jps-bootstrap-classpath.xml
+> +      BUILD_HOME=$(mktemp -d)
 
-**I replaced brokenPlugins.json with an empty JSON array.**
+This is fine, but feels like a bit of a workaround.
 
-I don't think that file is really all that important, and it's 2.8MB in size and can not be reliably fetched via archive.org anymore (see also https://github.com/NixOS/nixpkgs/pull/473384#issuecomment-3684416707 and related comments + my comments above)
+If you wanted to keep the old behaviour of writing files in the actual build-dir, you can use (e.g.) `pwd`, `$PWD`, `realpath .`, etc to get the _actual_ path to the build dir (usually `/build`).
 
-As far as I can tell this can be reviewed again.
+If the issue was that the build dir is not writable, then a) that's odd and b) a temp dir should solve it.
+
+If we only saw this issue on limited systems, it's possible it was a genuine out-of-diskspace error. If so, the issue is with the system not this derivation.
