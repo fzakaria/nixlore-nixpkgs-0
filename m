@@ -1,55 +1,57 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/facter: enable grub uefi support based on facter report
-Date: Tue, 23 Dec 2025 10:20:20 +0000
-Message-ID: <473539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/facter: enable grub uefi support based on facter report
+Date: Tue, 23 Dec 2025 10:20:21 +0000
+Message-ID: <473539.patch.3d836c9d726d@nixpkgs.nixlore.dev>
+In-Reply-To: <473539@nixpkgs.nixlore.dev>
+References: <473539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473539/commits/3d836c9d726d6cf6f813b10662583efad98895dc
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 See https://github.com/nix-community/nixos-facter-modules/commit/fb9eea6bb0ac1ce07bcf7498fcff6e5f653b6091
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Christian Friedow <christian@friedow.com>
 ---
+ nixos/modules/hardware/facter/boot.nix    | 16 ++++++++++++++++
+ nixos/modules/hardware/facter/default.nix |  1 +
+ 2 files changed, 17 insertions(+)
+ create mode 100644 nixos/modules/hardware/facter/boot.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473539
-base-commit: b3aa15d3deb466cf8fc14f3fa9b6d64831909510
+diff --git a/nixos/modules/hardware/facter/boot.nix b/nixos/modules/hardware/facter/boot.nix
+new file mode 100644
+index 000000000000..2fa3c3573c82
+--- /dev/null
++++ b/nixos/modules/hardware/facter/boot.nix
+@@ -0,0 +1,16 @@
++{
++  config,
++  lib,
++  ...
++}:
++
++{
++  options.hardware.facter.detected.uefi.supported = lib.mkEnableOption "the facter uefi module" // {
++    default = config.hardware.facter.report.uefi.supported or false;
++    defaultText = "hardware dependent";
++  };
++
++  config.boot.loader.grub.efiSupport = lib.mkIf config.hardware.facter.detected.uefi.supported (
++    lib.mkDefault true
++  );
++}
+diff --git a/nixos/modules/hardware/facter/default.nix b/nixos/modules/hardware/facter/default.nix
+index e1376769a333..71720a0e0647 100644
+--- a/nixos/modules/hardware/facter/default.nix
++++ b/nixos/modules/hardware/facter/default.nix
+@@ -5,6 +5,7 @@
+ }:
+ {
+   imports = [
++    ./boot.nix
+     ./bluetooth.nix
+     ./camera
+     ./debug.nix
