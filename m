@@ -1,29 +1,19 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "skissue" <skissue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-26 -> GE-Proton10-27
-Date: Tue, 23 Dec 2025 21:05:12 +0000
-Message-ID: <473252.rc2644259862@nixpkgs.nixlore.dev>
-In-Reply-To: <473252.patch.81e2896fa9f2@nixpkgs.nixlore.dev>
-References: <473252@nixpkgs.nixlore.dev> <473252.patch.81e2896fa9f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkit: 126 -> 127
+Date: Tue, 23 Dec 2025 21:07:34 +0000
+Message-ID: <473068.c3687967484@nixpkgs.nixlore.dev>
+In-Reply-To: <473068@nixpkgs.nixlore.dev>
+References: <473068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473252#discussion_r2644259862
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068#issuecomment-3687967484
+X-GitHub-Login: skissue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-> @@ -9,11 +9,11 @@
-> [...]
->    pname = "proton-ge-bin";
-> -  version = "GE-Proton10-26";
-> +  version = "GE-Proton10-27";
->  
->    src = fetchzip {
->      url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
-> -    hash = "sha256-Q5bKTDn3sTgp4mbsevOdN3kcdRsyKylghXqM2I2cYq8=";
-> +    hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
+Update: I was able to compile `hyprpolkitagent` with an overridden `polkit` input. With it running instead of `polkit-kde-authentication-agent-1`, `pkexec` works :tada:.
 
-Tested from my own build and forgot to check the diff...
-
-The hash is wrong, it should be `sha256-yBPjPb2LzxdgEobuoeSfs3UZ1XUxZF6vIMYF+fAnLA0=`.
+Remaining issues:
+1. How to handle packages that directly reference the old SUID wrapper?
+2. `polkit-agent-helper.socket` is not autostarting (at least on my system). Not sure if this is an issue with not rebuilding everything, or a problem with the unit files.
