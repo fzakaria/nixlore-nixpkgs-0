@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: set ffmpeg to version 7
+Subject: [PATCH 0/1] [Backport release-25.11] mullvad-browser: set ffmpeg to version 7
 Date: Tue, 23 Dec 2025 01:55:17 +0000
-Message-ID: <473466.c3684764534@nixpkgs.nixlore.dev>
-In-Reply-To: <473466@nixpkgs.nixlore.dev>
-References: <473466@nixpkgs.nixlore.dev>
+Message-ID: <473471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473466#issuecomment-3684764534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473471
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473471
+Bot-based backport to `release-25.11`, triggered by a label in #473466.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473471
+base-commit: 57ee8ba577010a98077d4b2d4429a354bf84d6ae
