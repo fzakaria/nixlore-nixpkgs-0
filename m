@@ -1,27 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flightgear: 2024.1.1 -> 2024.1.3 ; simgear: 2024.1.1 -> 2024.1.3
-Date: Tue, 23 Dec 2025 22:54:23 +0000
-Message-ID: <473497.c3688162638@nixpkgs.nixlore.dev>
-In-Reply-To: <473497@nixpkgs.nixlore.dev>
-References: <473497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermostLatest: 11.2.0 -> 11.2.1
+Date: Tue, 23 Dec 2025 22:54:37 +0000
+Message-ID: <473508.r3609513978@nixpkgs.nixlore.dev>
+In-Reply-To: <473508@nixpkgs.nixlore.dev>
+References: <473508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473497#issuecomment-3688162638
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473508#pullrequestreview-3609513978
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a pop-up saying
+Approved.
 
-```
-Missing shared models
+## `nixpkgs-review` result
 
-The shared scenery models are not installed correctly. This
-will cause missing elements in all scenery. Enable
-automatic scenery downloading, or download the shared
-models from https://www.flightgear.org/scenery/shared-models
-and add them to your scenery list.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-when running `fgfs`. I'm not sure if the problem is new, or only the pop-up? (The pop-up doesn't show on nixpkgs master branch.)
+Command: `nixpkgs-review pr 473508`
+Commit: `971961700b761ce7d47ce2c7454a20256266ff1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mattermostLatest
+- nixpkgs-manual
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
