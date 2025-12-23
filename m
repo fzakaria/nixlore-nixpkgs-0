@@ -1,15 +1,15 @@
-From: "coglinks" <coglinks@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/steam: Steam fails to launch
-Date: Sat, 20 Dec 2025 19:59:08 +0000
-Message-ID: <428938.c3678072580@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 02:37:15 +0000
+Message-ID: <428938.c3684837070@nixpkgs.nixlore.dev>
 In-Reply-To: <428938@nixpkgs.nixlore.dev>
 References: <428938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428938#issuecomment-3678072580
-X-GitHub-Login: coglinks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/428938#issuecomment-3684837070
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same error with `libc.so.6` missing. I'm on NixOS 25.11
+Please open a new issue.
