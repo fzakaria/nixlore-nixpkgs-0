@@ -1,39 +1,55 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pg_background: init at 1.5
-Date: Tue, 23 Dec 2025 19:25:35 +0000
-Message-ID: <473630.rc2644086710@nixpkgs.nixlore.dev>
-In-Reply-To: <473630.patch.fc99816dc69a@nixpkgs.nixlore.dev>
-References: <473630@nixpkgs.nixlore.dev> <473630.patch.fc99816dc69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-cdk-cli: init at 2.1100.1
+Date: Tue, 23 Dec 2025 19:27:22 +0000
+Message-ID: <473650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473630#discussion_r2644086710
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473650
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_background.nix b/pkgs/servers/sql/postgresql/ext/pg_background.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "vibhorkum";
-> +    repo = "pg_background";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-9fW5wHdo9r5fLwU8zN2EEVSWxa+7q2qMjPpMo6iCavg=";
-> +  };
-> +
+Initial code taken from https://gist.github.com/tomodachi94/e438b23c232e53fb684d8177ca6f7412 which is why I added the co-authored-by trailer.
 
-Currently the build is failing with `fatal error: 'openssl/ssl.h' file not found`. I assume you'll need to add `openssl` as `buildInputs`.
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-```suggestion
-  };
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  buildInputs = [
-    openssl
-  ];
-  
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-You can test the build locally with `nix-build -A postgresqlPackages.pg_background`.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473650
+base-commit: 8142186f001295e5a3239f485c8a49bf2de2695a
