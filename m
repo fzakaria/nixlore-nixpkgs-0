@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mprocs: 0.7.3 -> 0.8.2
-Date: Tue, 23 Dec 2025 02:55:52 +0000
-Message-ID: <472198.r3606354645@nixpkgs.nixlore.dev>
-In-Reply-To: <472198@nixpkgs.nixlore.dev>
-References: <472198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saxon: update dead src.url
+Date: Tue, 23 Dec 2025 02:56:02 +0000
+Message-ID: <472199.merged.1766458562@nixpkgs.nixlore.dev>
+In-Reply-To: <472199@nixpkgs.nixlore.dev>
+References: <472199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472198#pullrequestreview-3606354645
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472199
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 1e2ea32eacb284bd40d9f5d6f706402f3b50d395.
