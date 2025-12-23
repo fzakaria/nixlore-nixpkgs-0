@@ -1,34 +1,15 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flightgear: remove redundant appdir directory
-Date: Tue, 23 Dec 2025 05:30:36 +0000
-Message-ID: <473497.patch.81cbc50edb11@nixpkgs.nixlore.dev>
-In-Reply-To: <473497@nixpkgs.nixlore.dev>
-References: <473497@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_imapsync_2.290_=E2=86=92_2.314?=
+Date: Tue, 23 Dec 2025 05:34:02 +0000
+Message-ID: <473490.c3685175684@nixpkgs.nixlore.dev>
+In-Reply-To: <473490@nixpkgs.nixlore.dev>
+References: <473490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473497/commits/81cbc50edb11df8885a01325284222a41d0a9f17
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473490#issuecomment-3685175684
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flightgear/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/fl/flightgear/package.nix b/pkgs/by-name/fl/flightgear/package.nix
-index dccb5368339a..d2d05b651f0d 100644
---- a/pkgs/by-name/fl/flightgear/package.nix
-+++ b/pkgs/by-name/fl/flightgear/package.nix
-@@ -104,6 +104,11 @@ stdenv.mkDerivation rec {
- 
-   qtWrapperArgs = [ "--set FG_ROOT ${data}/share/FlightGear" ];
- 
-+  postInstall = ''
-+    # Remove redundant AppImage artifacts
-+    rm -rf "$out/appdir"
-+  '';
-+
-   meta = {
-     description = "Flight simulator";
-     maintainers = with lib.maintainers; [ raskin ];
+In progress in https://github.com/NixOS/nixpkgs/pull/471264
