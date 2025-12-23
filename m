@@ -1,27 +1,15 @@
 From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stevia: init at 0.51.0
-Date: Tue, 23 Dec 2025 22:06:08 +0000
-Message-ID: <467590.rc2644349671@nixpkgs.nixlore.dev>
-In-Reply-To: <467590.rc2616885600@nixpkgs.nixlore.dev>
-References: <467590@nixpkgs.nixlore.dev> <467590.rc2616885600@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 22:08:01 +0000
+Message-ID: <467590.c3688091495@nixpkgs.nixlore.dev>
+In-Reply-To: <467590@nixpkgs.nixlore.dev>
+References: <467590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467590#discussion_r2644349671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467590#issuecomment-3688091495
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stevia/package.nix b/pkgs/by-name/st/stevia/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    wrapGAppsHook3
-> +  ];
-> +
-> +  buildInputs = [
-> +    appstream
-> +    cmake
-> +    feedbackd
-> +    fzf
-
-@ungeskriptet what would you do here?
+I've just tested this on a OnePlus 6 running NixOS again from this commit as a flake input, works fine.
