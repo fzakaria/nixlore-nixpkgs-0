@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.9 -> 1.2.10
-Date: Tue, 23 Dec 2025 09:32:04 +0000
-Message-ID: <473505.r3607332288@nixpkgs.nixlore.dev>
-In-Reply-To: <473505@nixpkgs.nixlore.dev>
-References: <473505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ed-odyssey-materials-helper: 3.1.9 -> 3.1.10
+Date: Tue, 23 Dec 2025 09:33:11 +0000
+Message-ID: <473477.merged.1766482391@nixpkgs.nixlore.dev>
+In-Reply-To: <473477@nixpkgs.nixlore.dev>
+References: <473477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473505#pullrequestreview-3607332288
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473477
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-25.11 as 1273c2f27c64d80a187cc9a5b896e8cd0eab5a27.
