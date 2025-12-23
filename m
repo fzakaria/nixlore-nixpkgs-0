@@ -1,24 +1,35 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] kustomize-sops: fix typo in symlink path
-Date: Tue, 23 Dec 2025 13:46:44 +0000
-Message-ID: <473581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kustomize-sops: fix typo in symlink path
+Date: Tue, 23 Dec 2025 13:46:45 +0000
+Message-ID: <473581.patch.8b06389a4647@nixpkgs.nixlore.dev>
+In-Reply-To: <473581@nixpkgs.nixlore.dev>
+References: <473581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473581/commits/8b06389a4647b871c6c9bea2523a497004c3bd0a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472324.
+Fixed incorrect variable name $ous -> $out in installPhase
+that prevented proper symlink creation.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7403bb9423adab060f170585b7ad8e60efb3a09d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473581
-base-commit: edbefb8cf34fcba1ee4bdecb646e7e6162815ed2
+ pkgs/development/tools/kustomize/kustomize-sops.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/kustomize/kustomize-sops.nix b/pkgs/development/tools/kustomize/kustomize-sops.nix
+index 3bee0bbecb2a..c5da968ac230 100644
+--- a/pkgs/development/tools/kustomize/kustomize-sops.nix
++++ b/pkgs/development/tools/kustomize/kustomize-sops.nix
+@@ -23,7 +23,7 @@ buildGoModule rec {
+     mkdir -p $out/lib/viaduct.ai/v1/ksops-exec/
+     mv $GOPATH/bin/kustomize-sops $out/bin/ksops
+     ln -s $out/bin/ksops $out/lib/viaduct.ai/v1/ksops-exec/ksops-exec
+-    ln -s $ous/bin/ksops $out/lib/viaduct.ai/v1/ksops/ksops
++    ln -s $out/bin/ksops $out/lib/viaduct.ai/v1/ksops/ksops
+   '';
+ 
+   # Tests are broken in a nix environment
