@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litmusctl: 1.20.0 -> 1.21.0
-Date: Tue, 23 Dec 2025 11:21:41 +0000
-Message-ID: <473207.merged.1766488901@nixpkgs.nixlore.dev>
-In-Reply-To: <473207@nixpkgs.nixlore.dev>
-References: <473207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
+Date: Tue, 23 Dec 2025 14:09:36 +0000
+Message-ID: <473079.rc2643328187@nixpkgs.nixlore.dev>
+In-Reply-To: <473079.rc2642157317@nixpkgs.nixlore.dev>
+References: <473079@nixpkgs.nixlore.dev> <473079.rc2642157317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473207
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2643328187
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1329c5271e0606536ef0c7b73b32417756a4ae07.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+> @@ -0,0 +1,102 @@
+> [...]
+> +import os
+> +import shutil
+> +import subprocess
+> +import sys
+> +import urllib
+> +
+> +# External Dependencies:
+> +import github
+
+I am using https://github.com/PyGithub/PyGithub.
