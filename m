@@ -1,43 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitra: 4.14.0 -> 4.15.0
-Date: Tue, 23 Dec 2025 12:41:25 +0000
-Message-ID: <473569.patch.1a95292d8c8b@nixpkgs.nixlore.dev>
-In-Reply-To: <473569@nixpkgs.nixlore.dev>
-References: <473569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 27.0.2.0 -> 27.0.4.0
+Date: Tue, 23 Dec 2025 12:43:54 +0000
+Message-ID: <473563.c3686517312@nixpkgs.nixlore.dev>
+In-Reply-To: <473563@nixpkgs.nixlore.dev>
+References: <473563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473569/commits/1a95292d8c8b443c496e9cfae6a4a48d10f7bb06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473563#issuecomment-3686517312
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mitra/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/mitra/package.nix b/pkgs/by-name/mi/mitra/package.nix
-index c24f381eacd2..52c86feb8c44 100644
---- a/pkgs/by-name/mi/mitra/package.nix
-+++ b/pkgs/by-name/mi/mitra/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mitra";
--  version = "4.14.0";
-+  version = "4.15.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "silverpill";
-     repo = "mitra";
-     rev = "v${version}";
--    hash = "sha256-LYtiavRgWEH9wFLfnS4xPuZmwSBatPbzDEc3qn2rrBM=";
-+    hash = "sha256-zEJ+fGOY69F/gF7ZFyWigAxTXP6sZMvFo7sgy36wVFk=";
-   };
- 
--  cargoHash = "sha256-NXPhc1c8JYjAPcQfVobOQten1czD77KLpBqwyEC3AuQ=";
-+  cargoHash = "sha256-DQAqvh17AWQt3gSRzQlP5ZL3L1Euqsl+bXoiJBGkdqo=";
- 
-   # require running database
-   doCheck = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473563`
+Commit: `9f3584cf2c317049fe2ca0af5c31564c651cf9e6`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- wgpu-native
+- wgpu-native.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.rendercanvas
+- python312Packages.rendercanvas.dist
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- wgpu-native
+- wgpu-native.dev
