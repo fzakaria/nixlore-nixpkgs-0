@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finamp: 0.9.20-beta -> 0.9.21-beta
-Date: Tue, 23 Dec 2025 20:47:37 +0000
-Message-ID: <471346.c3687925705@nixpkgs.nixlore.dev>
-In-Reply-To: <471346@nixpkgs.nixlore.dev>
-References: <471346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] log4cxx: 1.5.0 -> 1.6.0
+Date: Tue, 23 Dec 2025 21:32:54 +0000
+Message-ID: <471368.c3688021964@nixpkgs.nixlore.dev>
+In-Reply-To: <471368@nixpkgs.nixlore.dev>
+References: <471368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471346#issuecomment-3687925705
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471368#issuecomment-3688021964
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473668
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471368`
+Commit: `7e9d258320da8d523124cfc6708fad74b125e734`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- log4cxx
+- miktex
+- zkfuse
