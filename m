@@ -1,34 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] icu78: 78.1 -> 78.2
-Date: Tue, 23 Dec 2025 23:22:12 +0000
-Message-ID: <473705.patch.82a3b269d66f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] flyctl: 0.4.27 -> 0.4.29
+Date: Tue, 23 Dec 2025 23:22:13 +0000
+Message-ID: <473705.patch.cb8abb6728e1@nixpkgs.nixlore.dev>
 In-Reply-To: <473705@nixpkgs.nixlore.dev>
 References: <473705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473705/commits/82a3b269d66f192bfcf2b9b50ba0615d07dc3cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473705/commits/cb8abb6728e1052403c724ca115e3d217fab2e43
 X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/unicode-org/icu/releases/tag/release-78.2
 ---
- pkgs/development/libraries/icu/default.nix | 4 ++--
+ pkgs/by-name/fl/flyctl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/icu/default.nix b/pkgs/development/libraries/icu/default.nix
-index ec5447a751b4..a330d11e7855 100644
---- a/pkgs/development/libraries/icu/default.nix
-+++ b/pkgs/development/libraries/icu/default.nix
-@@ -24,8 +24,8 @@ let
- in
- {
-   icu78 = make-icu {
--    version = "78.1";
--    hash = "sha256-Yhf1jKObIxJ2Bc/Gx+DTR1/ksNYxVwETg9cWy0FheIY=";
-+    version = "78.2";
-+    hash = "sha256-Pploe1xDXUsgljDi0uu3mQbJhGheeGNQeLZy4DyJ3zU=";
+diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
+index 1735bd3751d4..325ada0394b8 100644
+--- a/pkgs/by-name/fl/flyctl/package.nix
++++ b/pkgs/by-name/fl/flyctl/package.nix
+@@ -12,7 +12,7 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.4.27";
++  version = "0.4.29";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+@@ -22,7 +22,7 @@ buildGoModule rec {
+       cd "$out"
+       git rev-parse HEAD > COMMIT
+     '';
+-    hash = "sha256-C0MlKxkd3fftaBoVsmpnBP+tLw1dTCckKS0BrZGt8/c=";
++    hash = "sha256-mpyxl8Bjk6d0nCmnl+yzp0GtKiugjLykCFlfnf53+K4=";
    };
-   icu77 = make-icu {
-     version = "77.1";
+ 
+   proxyVendor = true;
