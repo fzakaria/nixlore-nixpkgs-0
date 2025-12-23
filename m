@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{pyppeteer-ng,price-parser,panzi-json-logic}: modernize
-Date: Tue, 23 Dec 2025 01:04:02 +0000
-Message-ID: <467249.merged.1766451842@nixpkgs.nixlore.dev>
-In-Reply-To: <467249@nixpkgs.nixlore.dev>
-References: <467249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-prost-crate: 0.4.1 -> 0.5.0
+Date: Tue, 23 Dec 2025 03:52:52 +0000
+Message-ID: <467056.r3606439403@nixpkgs.nixlore.dev>
+In-Reply-To: <467056@nixpkgs.nixlore.dev>
+References: <467056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467249
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467056#pullrequestreview-3606439403
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b228ef67290e6ed58007232317ff106153294d56.
+Approved.
+
+Reviewed-by: felschr <felschr@users.noreply.github.com>
