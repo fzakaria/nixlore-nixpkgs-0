@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2506 -> 2512
-Date: Tue, 23 Dec 2025 11:51:19 +0000
-Message-ID: <473511.c3686371093@nixpkgs.nixlore.dev>
-In-Reply-To: <473511@nixpkgs.nixlore.dev>
-References: <473511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vintagestory: overridability, cleanups, Wayland support
+Date: Tue, 23 Dec 2025 12:05:49 +0000
+Message-ID: <473548.r3607789355@nixpkgs.nixlore.dev>
+In-Reply-To: <473548@nixpkgs.nixlore.dev>
+References: <473548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473511#issuecomment-3686371093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473548#pullrequestreview-3607789355
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mhutter wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: mhutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mhutter is a maintainer of all touched packages.
+nits discussed out-of-band have been adressed.
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: bb010g <bb010g@users.noreply.github.com>
