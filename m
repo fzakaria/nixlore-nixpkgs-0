@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avalanche-cli: 1.9.5 -> 1.9.6
+Subject: [PATCH 1/1] tana: 1.0.51 -> 1.498.21
 Date: Tue, 23 Dec 2025 20:55:45 +0000
-Message-ID: <473671.patch.b6e9e39cd5b1@nixpkgs.nixlore.dev>
-In-Reply-To: <473671@nixpkgs.nixlore.dev>
-References: <473671@nixpkgs.nixlore.dev>
+Message-ID: <473672.patch.5bd4d79918a4@nixpkgs.nixlore.dev>
+In-Reply-To: <473672@nixpkgs.nixlore.dev>
+References: <473672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473671/commits/b6e9e39cd5b1a546113ba21648b59ef772c39560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473672/commits/5bd4d79918a4bb2945810b7577b5fb0e36595621
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/av/avalanche-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tana/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/av/avalanche-cli/package.nix b/pkgs/by-name/av/avalanche-cli/package.nix
-index 887c4da17f16..956bf545bd4c 100644
---- a/pkgs/by-name/av/avalanche-cli/package.nix
-+++ b/pkgs/by-name/av/avalanche-cli/package.nix
-@@ -14,17 +14,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "avalanche-cli";
--  version = "1.9.5";
-+  version = "1.9.6";
+diff --git a/pkgs/by-name/ta/tana/package.nix b/pkgs/by-name/ta/tana/package.nix
+index e83ec371dd6f..71a6a3651898 100644
+--- a/pkgs/by-name/ta/tana/package.nix
++++ b/pkgs/by-name/ta/tana/package.nix
+@@ -62,7 +62,7 @@ let
+     stdenv.cc.cc
+     stdenv.cc.libc
+   ];
+-  version = "1.0.51";
++  version = "1.498.21";
+ in
+ stdenv.mkDerivation {
+   pname = "tana";
+@@ -70,7 +70,7 @@ stdenv.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = "avalanche-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jNDzN2kWjnY9yQaGjhIEvpoc+k1Q1tnDQkQtZvxBTSw=";
-+    hash = "sha256-bAZJRFlry7vYTTf95kTOJwcjYelN40n264oeykx7nxc=";
+   src = fetchurl {
+     url = "https://github.com/tanainc/tana-desktop-releases/releases/download/v${version}/tana_${version}_amd64.deb";
+-    hash = "sha256-ApRfy+aD4lp53HtShDTQGKuAsQnKdwFMDd19Np9/b9g=";
++    hash = "sha256-6rX6UxOdSk29SYLwyVX6zkLuIxeKVfQfap1Q2zGpN7g=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-reL1ZJc/Wuh0LH+S+ZV4eVgVP5gvv3tFqLWNNTL5CDI=";
-+  vendorHash = "sha256-0+YwlCHjiU46y333RSuaha4pLKFTYlj+M9+TFAALamY=";
- 
-   # Fix error: 'Caught SIGILL in blst_cgo_init'
-   # https://github.com/bnb-chain/bsc/issues/1521
+   nativeBuildInputs = [
