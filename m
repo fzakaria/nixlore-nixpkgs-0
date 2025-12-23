@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oterm: 0.14.6 -> 0.14.7
-Date: Tue, 23 Dec 2025 07:43:24 +0000
-Message-ID: <473513.patch.33bf05fc4f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <473513@nixpkgs.nixlore.dev>
-References: <473513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slobdict: init at 1.0.0
+Date: Tue, 23 Dec 2025 07:46:39 +0000
+Message-ID: <473271.rc2642284529@nixpkgs.nixlore.dev>
+In-Reply-To: <473271.patch.68f6f4675efd@nixpkgs.nixlore.dev>
+References: <473271@nixpkgs.nixlore.dev> <473271.patch.68f6f4675efd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473513/commits/33bf05fc4f3b957d4ef887d995381995d8cd1972
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473271#discussion_r2642284529
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sl/slobdict/package.nix b/pkgs/by-name/sl/slobdict/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  strictDeps = true;
+> +
+> +  meta = {
+> +    description = "Modern, lightweight GTK 4 dictionary app";
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 395807daf684..fae2f54fe6c2 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "oterm";
--  version = "0.14.6";
-+  version = "0.14.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggozad";
-     repo = "oterm";
-     tag = version;
--    hash = "sha256-Awixn456RGMNfyhPN1rEzyptzUW6AEkxBKgIk5c8kIc=";
-+    hash = "sha256-f8UUWQtn+lG0mzO7i6LWDoNwGBLFbIbGdqAptNgoek4=";
-   };
- 
-   pythonRelaxDeps = [
+Missing `homepage` and `maintainers`
