@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencascade-occt: move 404-ing src to github
-Date: Tue, 23 Dec 2025 10:20:22 +0000
-Message-ID: <472228.c3686076300@nixpkgs.nixlore.dev>
-In-Reply-To: <472228@nixpkgs.nixlore.dev>
-References: <472228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-12-08 -> 0-unstable-2025-12-15
+Date: Tue, 23 Dec 2025 10:23:01 +0000
+Message-ID: <472127.merged.1766485381@nixpkgs.nixlore.dev>
+In-Reply-To: <472127@nixpkgs.nixlore.dev>
+References: <472127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472228#issuecomment-3686076300
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472127
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opencascade-occt_7_6
+Merged into master as b3aa15d3deb466cf8fc14f3fa9b6d64831909510.
