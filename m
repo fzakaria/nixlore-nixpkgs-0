@@ -1,74 +1,53 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snitch: init at 0.1.9
-Date: Tue, 23 Dec 2025 14:48:35 +0000
-Message-ID: <473592.patch.02be8e4bd6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <473592@nixpkgs.nixlore.dev>
-References: <473592@nixpkgs.nixlore.dev>
+Subject: youtube-music: upstream renamed to pear-desktop
+Date: Tue, 23 Dec 2025 14:48:42 +0000
+Message-ID: <473593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473592/commits/02be8e4bd6d659b4f6da48f3fd9809d82ac7ccae
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473593
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snitch/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/sn/snitch/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sn/snitch/package.nix b/pkgs/by-name/sn/snitch/package.nix
-new file mode 100644
-index 000000000000..c8d44fbe9044
---- /dev/null
-+++ b/pkgs/by-name/sn/snitch/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  apple-sdk_15,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "snitch";
-+  version = "0.1.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "karol-broda";
-+    repo = "snitch";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-/0MYXKBat+OumuXnS8XSiMslNHUopVDFO4RdYGECfI8=";
-+  };
-+
-+  vendorHash = "sha256-fX3wOqeOgjH7AuWGxPQxJ+wbhp240CW8tiF4rVUUDzk=";
-+
-+  # these below settings (env, buildInputs, ldflags) copied from
-+  # https://github.com/karol-broda/snitch/blob/master/flake.nix
-+
-+  env = {
-+    # darwin requires cgo for libproc, linux uses pure go with /proc
-+    CGO_ENABLED = if stdenv.hostPlatform.isDarwin then 1 else 0;
-+  };
-+
-+  # darwin: use macOS 15 SDK for SecTrustCopyCertificateChain (Go 1.25 crypto/x509)
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X snitch/cmd.Version=${finalAttrs.version}"
-+    "-X snitch/cmd.Commit=v${finalAttrs.version}"
-+    "-X snitch/cmd.Date=1970-01-01"
-+  ];
-+
-+  meta = {
-+    description = "friendlier ss / netstat for humans";
-+    homepage = "https://github.com/karol-broda/snitch";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.DieracDelta ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "snitch";
-+  };
-+})
+- Unstable (26.05)
+
+### Describe the bug
+
+Upstream has renamed the project from youtube-music to pear-desktop.
+
+got a bit confused while looking at it, the package should be renamed/moved as well
+
+### Steps to reproduce
+
+homepage url https://th-ch.github.io/youtube-music/ is 404
+
+and https://github.com/th-ch/youtube-music redirects to https://github.com/pear-devs/pear-desktop
+
+### Notify maintainers
+
+@aacebedo
+@SuperSandro2000
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473593
