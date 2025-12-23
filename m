@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_29: 29.1.2 -> 29.1.3
-Date: Tue, 23 Dec 2025 19:07:48 +0000
-Message-ID: <472973.c3687668395@nixpkgs.nixlore.dev>
-In-Reply-To: <472973@nixpkgs.nixlore.dev>
-References: <472973@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gscan2pdf
+Date: Tue, 23 Dec 2025 20:28:53 +0000
+Message-ID: <472749.c3687890991@nixpkgs.nixlore.dev>
+In-Reply-To: <472749@nixpkgs.nixlore.dev>
+References: <472749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472973#issuecomment-3687668395
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472749#issuecomment-3687890991
+X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #473646
+Running that works fine, but I'm unsure as to how I'd test this with my full system config - I really can't tell if it fixes the issue without doing that.
