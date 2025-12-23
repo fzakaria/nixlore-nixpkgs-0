@@ -1,15 +1,15 @@
-From: "robotfishe" <robotfishe@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpi-imager: error: builder for '/nix/store/...-rpi-imager-1.9.4.drv' failed with exit code 1
-Date: Tue, 23 Dec 2025 11:35:41 +0000
-Message-ID: <461249.c3686331403@nixpkgs.nixlore.dev>
-In-Reply-To: <461249@nixpkgs.nixlore.dev>
-References: <461249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lima: 1.2.2 -> 2.0.3
+Date: Tue, 23 Dec 2025 16:23:44 +0000
+Message-ID: <461178.c3687221862@nixpkgs.nixlore.dev>
+In-Reply-To: <461178@nixpkgs.nixlore.dev>
+References: <461178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461249#issuecomment-3686331403
-X-GitHub-Login: robotfishe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461178#issuecomment-3687221862
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing the same on 25.05 stable. @CaffeinatedOpe 's fix worked for me.
+But this PR is still active for merging to `master` and for 26.05, right?
