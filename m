@@ -1,12 +1,12 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pushbullet-py: correct src.pname
-Date: Tue, 23 Dec 2025 02:43:14 +0000
-Message-ID: <473337.c3684846799@nixpkgs.nixlore.dev>
-In-Reply-To: <473337@nixpkgs.nixlore.dev>
-References: <473337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pomegranate: correct src.version
+Date: Tue, 23 Dec 2025 02:43:54 +0000
+Message-ID: <473336.c3684847905@nixpkgs.nixlore.dev>
+In-Reply-To: <473336@nixpkgs.nixlore.dev>
+References: <473336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473337#issuecomment-3684846799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473336#issuecomment-3684847905
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,135 +14,136 @@ Content-Transfer-Encoding: 8bit
 
 ## srcbot: Source verification passed
 
-- PR: #473337
-- Attribute: `python3Packages.pushbullet-py`
+- PR: #473336
+- Attribute: `python3Packages.pomegranate`
 - System: `x86_64-linux`
 
 ### Step 1: Build Source (`.src`)
 
-- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pushbullet-py.src'`
+- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pomegranate.src'`
 - **Status**: Exit Code: 0
 
 Source Build Logs
 ```
 this derivation will be built:
-  /nix/store/rac1szad69xxdi2fk4jvnmbdrhycwylz-pushbullet.py-0.12.0.tar.gz.drv
-building '/nix/store/rac1szad69xxdi2fk4jvnmbdrhycwylz-pushbullet.py-0.12.0.tar.gz.drv'...
-pushbullet.py> structuredAttrs is enabled
-pushbullet.py> 
-pushbullet.py> trying https://files.pythonhosted.org/packages/source/p/pushbullet.py/pushbullet.py-0.12.0.tar.gz
-pushbullet.py>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-pushbullet.py>                                  Dload  Upload   Total   Spent    Left  Speed
-pushbullet.py>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-pushbullet.py> 100 23769 100 23769   0     0 53638     0  --:--:-- --:--:-- --:--:-- 53638
+  /nix/store/ipmjdrlq9hd20363rbjrwalr7s5i2zpj-source.drv
+building '/nix/store/ipmjdrlq9hd20363rbjrwalr7s5i2zpj-source.drv'...
+source> structuredAttrs is enabled
+source> 
+source> trying https://github.com/jmschrei/pomegranate/archive/refs/tags/v1.1.0.tar.gz
+source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+source>                                  Dload  Upload   Total   Spent    Left  Speed
+source>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
+source> 100 21867k   0 21867k   0     0 13961k     0  --:--:--  0:00:01 --:--:-- 20318k
+source> unpacking source archive /build/download.tar.gz
 
 ```
 ### Step 2: Build Package
 
-- **Command**: `nix build --print-build-logs --no-link --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pushbullet-py'`
+- **Command**: `nix build --print-build-logs --no-link --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.pomegranate'`
 - **Status**: Exit Code: 0
 
 Package Build Logs (Last 100 lines)
 ```
 ...
-python3.13-pushbullet-py> creating build/bdist.linux-x86_64/wheel/pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/__init__.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/__version__.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/_compat.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/channel.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/chat.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/device.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/errors.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/filetype.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/helpers.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/listener.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> copying build/lib/pushbullet/pushbullet.py -> build/bdist.linux-x86_64/wheel/./pushbullet
-python3.13-pushbullet-py> running install_egg_info
-python3.13-pushbullet-py> running egg_info
-python3.13-pushbullet-py> writing pushbullet.py.egg-info/PKG-INFO
-python3.13-pushbullet-py> writing dependency_links to pushbullet.py.egg-info/dependency_links.txt
-python3.13-pushbullet-py> writing requirements to pushbullet.py.egg-info/requires.txt
-python3.13-pushbullet-py> writing top-level names to pushbullet.py.egg-info/top_level.txt
-python3.13-pushbullet-py> reading manifest file 'pushbullet.py.egg-info/SOURCES.txt'
-python3.13-pushbullet-py> reading manifest template 'MANIFEST.in'
-python3.13-pushbullet-py> warning: no files found matching 'readme.rst'
-python3.13-pushbullet-py> warning: no previously-included files matching '__pycache__' found anywhere in distribution
-python3.13-pushbullet-py> warning: no previously-included files matching '*.py[co]' found anywhere in distribution
-python3.13-pushbullet-py> adding license file 'LICENSE'
-python3.13-pushbullet-py> writing manifest file 'pushbullet.py.egg-info/SOURCES.txt'
-python3.13-pushbullet-py> Copying pushbullet.py.egg-info to build/bdist.linux-x86_64/wheel/./pushbullet.py-0.12.0-py3.13.egg-info
-python3.13-pushbullet-py> running install_scripts
-python3.13-pushbullet-py> creating build/bdist.linux-x86_64/wheel/pushbullet_py-0.12.0.dist-info/WHEEL
-python3.13-pushbullet-py> creating '/build/pushbullet.py-0.12.0/dist/.tmp-j9lgiwfc/pushbullet_py-0.12.0-py2.py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-python3.13-pushbullet-py> adding 'pushbullet/__init__.py'
-python3.13-pushbullet-py> adding 'pushbullet/__version__.py'
-python3.13-pushbullet-py> adding 'pushbullet/_compat.py'
-python3.13-pushbullet-py> adding 'pushbullet/channel.py'
-python3.13-pushbullet-py> adding 'pushbullet/chat.py'
-python3.13-pushbullet-py> adding 'pushbullet/device.py'
-python3.13-pushbullet-py> adding 'pushbullet/errors.py'
-python3.13-pushbullet-py> adding 'pushbullet/filetype.py'
-python3.13-pushbullet-py> adding 'pushbullet/helpers.py'
-python3.13-pushbullet-py> adding 'pushbullet/listener.py'
-python3.13-pushbullet-py> adding 'pushbullet/pushbullet.py'
-python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/licenses/LICENSE'
-python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/METADATA'
-python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/WHEEL'
-python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/top_level.txt'
-python3.13-pushbullet-py> adding 'pushbullet_py-0.12.0.dist-info/RECORD'
-python3.13-pushbullet-py> removing build/bdist.linux-x86_64/wheel
-python3.13-pushbullet-py> Successfully built pushbullet_py-0.12.0-py2.py3-none-any.whl
-python3.13-pushbullet-py> Finished creating a wheel...
-python3.13-pushbullet-py> Finished executing pypaBuildPhase
-python3.13-pushbullet-py> Running phase: pythonRuntimeDepsCheckHook
-python3.13-pushbullet-py> Executing pythonRuntimeDepsCheck
-python3.13-pushbullet-py> Checking runtime dependencies for pushbullet_py-0.12.0-py2.py3-none-any.whl
-python3.13-pushbullet-py> Finished executing pythonRuntimeDepsCheck
-python3.13-pushbullet-py> Running phase: installPhase
-python3.13-pushbullet-py> Executing pypaInstallPhase
-python3.13-pushbullet-py> Successfully installed pushbullet_py-0.12.0-py2.py3-none-any.whl
-python3.13-pushbullet-py> Finished executing pypaInstallPhase
-python3.13-pushbullet-py> Running phase: pythonOutputDistPhase
-python3.13-pushbullet-py> Executing pythonOutputDistPhase
-python3.13-pushbullet-py> Finished executing pythonOutputDistPhase
-python3.13-pushbullet-py> Running phase: fixupPhase
-python3.13-pushbullet-py> shrinking RPATHs of ELF executables and libraries in /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0
-python3.13-pushbullet-py> checking for references to /build/ in /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0...
-python3.13-pushbullet-py> patching script interpreter paths in /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0
-python3.13-pushbullet-py> stripping (with command strip and flags -S -p) in  /nix/store/9ma2ngzfpp732n2pnm9xk1gxjw6v5q5c-python3.13-pushbullet-py-0.12.0/lib
-python3.13-pushbullet-py> shrinking RPATHs of ELF executables and libraries in /nix/store/5fch3gdmby493611pr1ppdis61fv6c6y-python3.13-pushbullet-py-0.12.0-dist
-python3.13-pushbullet-py> checking for references to /build/ in /nix/store/5fch3gdmby493611pr1ppdis61fv6c6y-python3.13-pushbullet-py-0.12.0-dist...
-python3.13-pushbullet-py> patching script interpreter paths in /nix/store/5fch3gdmby493611pr1ppdis61fv6c6y-python3.13-pushbullet-py-0.12.0-dist
-python3.13-pushbullet-py> Executing pythonRemoveTestsDir
-python3.13-pushbullet-py> Finished executing pythonRemoveTestsDir
-python3.13-pushbullet-py> Running phase: installCheckPhase
-python3.13-pushbullet-py> no Makefile or custom installCheckPhase, doing nothing
-python3.13-pushbullet-py> Running phase: pythonCatchConflictsPhase
-python3.13-pushbullet-py> Running phase: pythonRemoveBinBytecodePhase
-python3.13-pushbullet-py> Running phase: pythonImportsCheckPhase
-python3.13-pushbullet-py> Executing pythonImportsCheckPhase
-python3.13-pushbullet-py> Running phase: pytestCheckPhase
-python3.13-pushbullet-py> Executing pytestCheckPhase
-python3.13-pushbullet-py> pytest flags: -m pytest -k not\ \(test_auth_fail\)\ and\ not\ \(test_auth_success\)\ and\ not\ \(test_decryption\)\ and\ not\ \(test_new_device_ok\)\ and\ not\ \(test_new_chat_ok\)
-python3.13-pushbullet-py> ============================= test session starts ==============================
-python3.13-pushbullet-py> platform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0
-python3.13-pushbullet-py> rootdir: /build/pushbullet.py-0.12.0
-python3.13-pushbullet-py> configfile: pyproject.toml
-python3.13-pushbullet-py> collected 69 items / 5 deselected / 64 selected                                
-python3.13-pushbullet-py> 
-python3.13-pushbullet-py> tests/test_channels.py ......                                            [  9%]
-python3.13-pushbullet-py> tests/test_chats.py ..                                                   [ 12%]
-python3.13-pushbullet-py> tests/test_client.py ....                                                [ 18%]
-python3.13-pushbullet-py> tests/test_client_init.py .......                                        [ 29%]
-python3.13-pushbullet-py> tests/test_client_operations.py ....................                     [ 60%]
-python3.13-pushbullet-py> tests/test_client_push.py .............                                  [ 81%]
-python3.13-pushbullet-py> tests/test_devices.py .......                                            [ 92%]
-python3.13-pushbullet-py> tests/test_e2e.py ..                                                     [ 95%]
-python3.13-pushbullet-py> tests/test_filetypes.py ..                                               [ 98%]
-python3.13-pushbullet-py> tests/test_listener.py .                                                 [100%]
-python3.13-pushbullet-py> 
-python3.13-pushbullet-py> ======================= 64 passed, 5 deselected in 0.25s =======================
-python3.13-pushbullet-py> Finished executing pytestCheckPhase
-python3.13-pushbullet-py> Running phase: pytestcachePhase
-python3.13-pushbullet-py> Running phase: pytestRemoveBytecodePhase
+python3.13-pomegranate>   /build/source/tests/test_gmm.py:596: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_gmm.py::test_masked_summarize
+python3.13-pomegranate>   /build/source/tests/test_gmm.py:634: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_gmm.py::test_masked_from_summaries
+python3.13-pomegranate>   /build/source/tests/test_gmm.py:650: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_gmm.py::test_masked_fit
+python3.13-pomegranate>   /build/source/tests/test_gmm.py:673: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_gmm.py::test_masked_fit
+python3.13-pomegranate>   /build/source/tests/test_gmm.py:710: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_masked = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_distances
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_summarize
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_from_summaries
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_fit
+python3.13-pomegranate>   /build/source/tests/test_kmeans.py:58: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     return torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_distances
+python3.13-pomegranate>   /build/source/tests/test_kmeans.py:381: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_summarize
+python3.13-pomegranate>   /build/source/tests/test_kmeans.py:415: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_summarize
+python3.13-pomegranate>   /nix/store/hgzy0a150mr4f3m3vbsb6wmnc7rwby7n-python3.13-torch-2.9.1/lib/python3.13/site-packages/torch/masked/maskedtensor/_ops_refs.py:350: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     return MaskedTensor(func(_get_data(args[0])), _maybe_get_mask(args[0]))
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_from_summaries
+python3.13-pomegranate>   /build/source/tests/test_kmeans.py:430: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_kmeans.py::test_masked_fit
+python3.13-pomegranate>   /build/source/tests/test_kmeans.py:455: UserWarning: The PyTorch API of MaskedTensors is in prototype stage and will change in the near future. Please open a Github issue for features requests and see our documentation on the torch.masked module for further information about the project.
+python3.13-pomegranate>     X_ = torch.masked.MaskedTensor(X, mask=mask)
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_emission_matrix_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_probability_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_log_probability_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_predict_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_predict_proba_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_predict_log_proba_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:71: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_summarize_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:244: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_gmm_fit_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:281: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_emission_matrix_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:345: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_forward_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_backward_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_forward_backward_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_summarize_raises
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_fit_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:299: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_probability_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:494: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_log_probability_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:519: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_predict_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:544: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_predict_proba_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:591: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> tests/test_semisupervised.py::test_hmm_predict_log_proba_raises
+python3.13-pomegranate>   /build/source/tests/test_semisupervised.py:638: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+python3.13-pomegranate>     priors = numpy.array(priors, dtype='float32')[None, :, :]
+python3.13-pomegranate> 
+python3.13-pomegranate> -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+python3.13-pomegranate> ============== 828 passed, 21 deselected, 523 warnings in 18.51s ===============
+python3.13-pomegranate> Finished executing pytestCheckPhase
+python3.13-pomegranate> Running phase: pytestcachePhase
+python3.13-pomegranate> Running phase: pytestRemoveBytecodePhase
 ```
