@@ -1,19 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
-Date: Tue, 23 Dec 2025 08:39:11 +0000
-Message-ID: <473491.c3685739560@nixpkgs.nixlore.dev>
-In-Reply-To: <473491@nixpkgs.nixlore.dev>
-References: <473491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muvm: Add socat to PATH for pulseaudio forwarding
+Date: Tue, 23 Dec 2025 08:42:31 +0000
+Message-ID: <473523.r3607124024@nixpkgs.nixlore.dev>
+In-Reply-To: <473523@nixpkgs.nixlore.dev>
+References: <473523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491#issuecomment-3685739560
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473523#pullrequestreview-3607124024
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in staging: #468507
+Approved.
 
-Backport PRs: #468820 (25.11), #468819 (25.05)
-
-I'm also experiencing this issue and agree that this is super unfortunate.
+Reviewed-by: nrabulinski <nrabulinski@users.noreply.github.com>
