@@ -1,55 +1,31 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytm: update src.owner
-Date: Tue, 23 Dec 2025 03:40:08 +0000
-Message-ID: <473483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytm: update src.owner
+Date: Tue, 23 Dec 2025 03:40:09 +0000
+Message-ID: <473483.patch.e6122b6fa5c2@nixpkgs.nixlore.dev>
+In-Reply-To: <473483@nixpkgs.nixlore.dev>
+References: <473483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473483/commits/e6122b6fa5c23eeae1768f9b801c6c5738674574
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Partially addresses https://github.com/NixOS/nixpkgs/issues/471115, split out from https://github.com/NixOS/nixpkgs/pull/471180
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pytm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473483
-base-commit: e266927e1d69010b87493886711fe0936fbad213
+diff --git a/pkgs/development/python-modules/pytm/default.nix b/pkgs/development/python-modules/pytm/default.nix
+index 99924823ff95..1d8ac5b71cf1 100644
+--- a/pkgs/development/python-modules/pytm/default.nix
++++ b/pkgs/development/python-modules/pytm/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+-    owner = "izar";
++    owner = "OWASP";
+     repo = "pytm";
+     tag = "v${version}";
+     sha256 = "sha256-MseV1ucDCzSM36zx04g9v5euDX0t74KqUSB4+brHzt8=";
