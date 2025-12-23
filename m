@@ -1,15 +1,28 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yggdrasil-jumper: 0.4.1 -> 0.4.2
-Date: Tue, 23 Dec 2025 17:54:45 +0000
-Message-ID: <473098.c3687486685@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 18:00:03 +0000
+Message-ID: <473098.c3687497693@nixpkgs.nixlore.dev>
 In-Reply-To: <473098@nixpkgs.nixlore.dev>
 References: <473098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473098#issuecomment-3687486685
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473098#issuecomment-3687497693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@one-d-wide wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: one-d-wide is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: one-d-wide is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
