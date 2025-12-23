@@ -1,12 +1,12 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsvm: 3.33 -> 333
-Date: Tue, 23 Dec 2025 02:18:45 +0000
-Message-ID: <473004.c3684804014@nixpkgs.nixlore.dev>
-In-Reply-To: <473004@nixpkgs.nixlore.dev>
-References: <473004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusbsio: 2.1.11 -> 2.2.0
+Date: Tue, 23 Dec 2025 02:19:40 +0000
+Message-ID: <472993.c3684806425@nixpkgs.nixlore.dev>
+In-Reply-To: <472993@nixpkgs.nixlore.dev>
+References: <472993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473004#issuecomment-3684804014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472993#issuecomment-3684806425
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,72 +14,135 @@ Content-Transfer-Encoding: 8bit
 
 ## srcbot: Source verification passed
 
-- PR: #473004
-- Attribute: `libsvm`
+- PR: #472993
+- Attribute: `libusbsio`
 - System: `x86_64-linux`
 
 ### Step 1: Build Source (`.src`)
 
-- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).libsvm.src'`
+- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).libusbsio.src'`
 - **Status**: Exit Code: 0
 
 Source Build Logs
 ```
 this derivation will be built:
-  /nix/store/1aiwz8n21778hyqhcc7946m6g9iac49w-source.drv
-building '/nix/store/1aiwz8n21778hyqhcc7946m6g9iac49w-source.drv'...
+  /nix/store/y4vsvj708xyqwmchhzfhical4b1l35f2-source.drv
+building '/nix/store/y4vsvj708xyqwmchhzfhical4b1l35f2-source.drv'...
 source> structuredAttrs is enabled
 source> 
-source> trying https://github.com/cjlin1/libsvm/archive/refs/tags/v333.tar.gz
+source> trying https://www.nxp.com/downloads/en/libraries/libusbsio-Host-library.zip
 source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
 source>                                  Dload  Upload   Total   Spent    Left  Speed
-source>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-source> 100 942549   0 942549   0     0  1426k     0  --:--:-- --:--:-- --:--:--  1426k
-source> unpacking source archive /build/download.tar.gz
+source> 100  2322k 100  2322k   0     0  3101k     0  --:--:-- --:--:-- --:--:--  3100k
+source> unpacking source archive /build/libusbsio-Host-library.zip
 
 ```
 ### Step 2: Build Package
 
-- **Command**: `nix build --print-build-logs --no-link --rebuild --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).libsvm'`
+- **Command**: `nix build --print-build-logs --no-link --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).libusbsio'`
 - **Status**: Exit Code: 0
 
-Package Build Logs
+Package Build Logs (Last 100 lines)
 ```
-checking outputs of '/nix/store/3q78804bx9f7sysb11lz0d34lln06vpy-libsvm-333.drv'...
-libsvm> Running phase: unpackPhase
-libsvm> unpacking source archive /nix/store/n4kk2fdbnwfaibh0l8jnn2bxb6wgnfzg-source
-libsvm> source root is source
-libsvm> Running phase: patchPhase
-libsvm> applying patch /nix/store/5g5yqq4bh6ync9zv1635v7hdaz5vg7jw-openmp.patch
-libsvm> patching file Makefile
-libsvm> Running phase: updateAutotoolsGnuConfigScriptsPhase
-libsvm> Running phase: configurePhase
-libsvm> no configure script, doing nothing
-libsvm> Running phase: buildPhase
-libsvm> build flags: SHELL=/nix/store/rlq03x4cwf8zn73hxaxnx0zn5q9kifls-bash-5.3p3/bin/bash lib all
-libsvm> g++ -Wall -Wconversion -O3 -fPIC -fopenmp -c svm.cpp
-libsvm> g++ -shared -Wl,-soname,libsvm.so.3 -fopenmp svm.o -o libsvm.so.3
-libsvm> g++ -Wall -Wconversion -O3 -fPIC -fopenmp svm-train.c svm.o -o svm-train -lm
-libsvm> g++ -Wall -Wconversion -O3 -fPIC -fopenmp svm-predict.c svm.o -o svm-predict -lm
-libsvm> g++ -Wall -Wconversion -O3 -fPIC -fopenmp svm-scale.c -o svm-scale
-libsvm> Running phase: installPhase
-libsvm> Running phase: fixupPhase
-libsvm> shrinking RPATHs of ELF executables and libraries in /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333
-libsvm> shrinking /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333/lib/libsvm.so.3
-libsvm> checking for references to /build/ in /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333...
-libsvm> patching script interpreter paths in /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333
-libsvm> stripping (with command strip and flags -S -p) in  /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333/lib
-libsvm> shrinking RPATHs of ELF executables and libraries in /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin
-libsvm> shrinking /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin/bin/svm-scale
-libsvm> shrinking /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin/bin/svm-train
-libsvm> shrinking /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin/bin/svm-predict
-libsvm> checking for references to /build/ in /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin...
-libsvm> patching script interpreter paths in /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin
-libsvm> stripping (with command strip and flags -S -p) in  /nix/store/d4rq68n2ln2d301njbws11k0xj62wadd-libsvm-333-bin/bin
-libsvm> shrinking RPATHs of ELF executables and libraries in /nix/store/wxnmfpgqqncq6bv69flxw96h26ngzzd1-libsvm-333-dev
-libsvm> checking for references to /build/ in /nix/store/wxnmfpgqqncq6bv69flxw96h26ngzzd1-libsvm-333-dev...
-libsvm> patching script interpreter paths in /nix/store/wxnmfpgqqncq6bv69flxw96h26ngzzd1-libsvm-333-dev
-libsvm> rewriting symlink /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333/lib/libsvm.so to be relative to /nix/store/h0p6bs5dw31s4xq473j16n0a0m870qax-libsvm-333
-libsvm> rewriting symlink /nix/store/wxnmfpgqqncq6bv69flxw96h26ngzzd1-libsvm-333-dev/include/libsvm/svm.h to be relative to /nix/store/wxnmfpgqqncq6bv69flxw96h26ngzzd1-libsvm-333-dev
-
+...
+libusbsio>    creating: libusbsio-2.2.0-src/bin/x64/
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/libusbsio.dll
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/libusbsio.dll.lib
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/libusbsio.lib
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/testApp.exe
+libusbsio>    creating: libusbsio-2.2.0-src/bin/x64/v11/
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v11/libusbsio.dll.lib
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v11/libusbsio.lib
+libusbsio>    creating: libusbsio-2.2.0-src/bin/x64/v12/
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v12/libusbsio.dll.lib
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v12/libusbsio.lib
+libusbsio>    creating: libusbsio-2.2.0-src/bin/x64/v14/
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v14/libusbsio.dll.lib
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v14/libusbsio.lib
+libusbsio>    creating: libusbsio-2.2.0-src/bin/x64/v14x/
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v14x/libusbsio.dll.lib
+libusbsio>   inflating: libusbsio-2.2.0-src/bin/x64/v14x/libusbsio.lib
+libusbsio>    creating: libusbsio-2.2.0-src/docs/
+libusbsio>   inflating: libusbsio-2.2.0-src/docs/LIBUSBSIOUG.pdf
+libusbsio>    creating: libusbsio-2.2.0-src/include/
+libusbsio>   inflating: libusbsio-2.2.0-src/include/lpcusbsio.h
+libusbsio>   inflating: libusbsio-2.2.0-src/include/lpcusbsio_protocol.h
+libusbsio>   inflating: libusbsio-2.2.0-src/INFO.md
+libusbsio>    creating: libusbsio-2.2.0-src/license/
+libusbsio>   inflating: libusbsio-2.2.0-src/license/BSD-3-clause.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/license/LICENSE-hidapi-bsd.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/license/SBOM-libusbsio-2.2.0.spdx.json
+libusbsio>   inflating: libusbsio-2.2.0-src/LICENSE.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/makefile
+libusbsio>    creating: libusbsio-2.2.0-src/python/
+libusbsio>    creating: libusbsio-2.2.0-src/python/dist/
+libusbsio>   inflating: libusbsio-2.2.0-src/python/dist/libusbsio-2.2.0-py3-none-any.whl
+libusbsio>    creating: libusbsio-2.2.0-src/python/examples/
+libusbsio>   inflating: libusbsio-2.2.0-src/python/examples/hid.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/examples/i2c.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/examples/ports.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/examples/spi.py
+libusbsio>    creating: libusbsio-2.2.0-src/python/libusbsio/
+libusbsio>   inflating: libusbsio-2.2.0-src/python/libusbsio/libusbsio.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/libusbsio/__init__.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/libusbsio/__main__.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/README.md
+libusbsio>    creating: libusbsio-2.2.0-src/python/test/
+libusbsio>   inflating: libusbsio-2.2.0-src/python/test/test_00_lib.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/test/test_10_spi.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/test/test_20_i2c.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/test/test_30_gpio.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/test/test_base.py
+libusbsio>   inflating: libusbsio-2.2.0-src/python/test/__init__.py
+libusbsio>    creating: libusbsio-2.2.0-src/src/
+libusbsio>    creating: libusbsio-2.2.0-src/src/hid_api/
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/AUTHORS.txt
+libusbsio>    creating: libusbsio-2.2.0-src/src/hid_api/hidapi/
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/hidapi/hidapi.h
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/LICENSE-bsd.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/LICENSE-gpl3.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/LICENSE-orig.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/LICENSE.txt
+libusbsio>    creating: libusbsio-2.2.0-src/src/hid_api/linux/
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/linux/hid.c
+libusbsio>    creating: libusbsio-2.2.0-src/src/hid_api/mac/
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/mac/hid.c
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/ORIGIN.url
+libusbsio>    creating: libusbsio-2.2.0-src/src/hid_api/windows/
+libusbsio>   inflating: libusbsio-2.2.0-src/src/hid_api/windows/hid.c
+libusbsio>   inflating: libusbsio-2.2.0-src/src/libusbsio.rc
+libusbsio>   inflating: libusbsio-2.2.0-src/src/lpcusbsio.c
+libusbsio>   inflating: libusbsio-2.2.0-src/src/resource.h
+libusbsio>    creating: libusbsio-2.2.0-src/test/
+libusbsio>    creating: libusbsio-2.2.0-src/test/testapp/
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/makefile
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/readme.txt
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/testapp.c
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/test_gpio.c
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/test_i2c.c
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/test_spi.c
+libusbsio>    creating: libusbsio-2.2.0-src/test/testapp/vsproj/
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/vsproj/testApp.vcxproj
+libusbsio>   inflating: libusbsio-2.2.0-src/test/testapp/vsproj/testApp.vcxproj.filters
+libusbsio>    creating: libusbsio-2.2.0-src/vsproj/
+libusbsio>   inflating: libusbsio-2.2.0-src/vsproj/libusbsio.sln
+libusbsio>   inflating: libusbsio-2.2.0-src/vsproj/libusbsio.vcxproj
+libusbsio> setting SOURCE_DATE_EPOCH to timestamp 1762422566 of file "libusbsio-2.2.0-src/vsproj/libusbsio.vcxproj"
+libusbsio> Running phase: patchPhase
+libusbsio> Running phase: updateAutotoolsGnuConfigScriptsPhase
+libusbsio> Running phase: configurePhase
+libusbsio> no configure script, doing nothing
+libusbsio> Running phase: buildPhase
+libusbsio> build flags: SHELL=/nix/store/rlq03x4cwf8zn73hxaxnx0zn5q9kifls-bash-5.3p3/bin/bash CC=cc BINDIR=
+libusbsio> cc -o obj/release/lpcusbsio.o -Iinclude -Isrc/hid_api/hidapi -fPIC -Wall -c -O3 -DNDEBUG src/lpcusbsio.c
+libusbsio> cc -o obj/release/hid.o -Iinclude -Isrc/hid_api/hidapi -fPIC -Wall -c -O3 -DNDEBUG src/hid_api/linux/hid.c
+libusbsio> ar -rcs bin//libusbsio.a obj/release/lpcusbsio.o obj/release/hid.o
+libusbsio> cc -o bin//libusbsio.so -shared obj/release/lpcusbsio.o obj/release/hid.o `pkg-config libusb-1.0 libudev --libs`
+libusbsio> Running phase: installPhase
+libusbsio> Running phase: fixupPhase
+libusbsio> shrinking RPATHs of ELF executables and libraries in /nix/store/2hsvc472ah80w5br0zc4cjingnr0f085-libusbsio-2.2.0
+libusbsio> shrinking /nix/store/2hsvc472ah80w5br0zc4cjingnr0f085-libusbsio-2.2.0/lib/libusbsio.so
+libusbsio> checking for references to /build/ in /nix/store/2hsvc472ah80w5br0zc4cjingnr0f085-libusbsio-2.2.0...
+libusbsio> patching script interpreter paths in /nix/store/2hsvc472ah80w5br0zc4cjingnr0f085-libusbsio-2.2.0
+libusbsio> stripping (with command strip and flags -S -p) in  /nix/store/2hsvc472ah80w5br0zc4cjingnr0f085-libusbsio-2.2.0/lib
 ```
