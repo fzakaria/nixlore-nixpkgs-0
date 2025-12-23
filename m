@@ -1,55 +1,45 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Librist-org" <Librist-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_imapsync_2.290_=E2=86=92_2.314?=
-Date: Tue, 23 Dec 2025 04:13:29 +0000
-Message-ID: <473490@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
+Date: Tue, 23 Dec 2025 04:24:29 +0000
+Message-ID: <473491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473490
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491
+X-GitHub-Login: Librist-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (26.05)
+- Stable (25.11)
 
 ### Package name
 
-imapsync
+cups
 
 ### Upstream version
 
-2.314
+2.4.16
 
 ### Nixpkgs version
 
-2.290
+2.4.15
 
 ### Changelog
 
-https://imapsync.lamiral.info/S/news.shtml
+https://github.com/OpenPrinting/cups/releases/tag/v2.4.16
 
 ### Additional context
 
-> 2.314 (2025/09/23)
-Docker context: Logging is on by default.
-Enhancement: Added a Debian package for easy Debian installations.
-Enhancement: Added many options to --extra, the ones allowed in CGI context.
-Enhancement: Added inline help when the sync needs --delete2 again
-Enhancement: Added a printing in firstline_or_string() saying if the output is the string itself or the first line of the file. Valuable in Docker context where --oauthaccesstoken 1or2 value being a file containing a string or directly the string is not obvious.
-Enhancement: --sufolder2 FOO --delete2folders adds --delete2foldersonly m{FOO}. It facilitates syncing strictly to subfolders.
-Enhancement: Added --testslive2 which is the reverse of --testslive. Useful to back and forth tests.
-Enhancement: In --extra can be passed --delete2folders --delete1emptyfolders --delete2duplicates --delete2 --delete1 --expunge1 --expunge2 --syncduplicates --skipcrossduplicates --debugcrossduplicates --useheader --errorsmax --folder --oauthaccesstoken1 --oautha ccesstoken2 --ssl1 --ssl2 --tls1 --tls2 --compress1 --compress2 --debugimap --debugflags. I am not sure of this goodness...
-Usability: Added --idatefromheader for --gmail2 and --gmail1 --gmail2, unless --noidatefromheader
-Bug fix: Added STARTTLS detection in sub connect_imap(), like in sub login_imap()
-Bug fix: All Gmail labels prints are now done with --debuglabels only.
-Bug fix: Rewrote entirely sub make_valid_directory(); now it adds a chmod 755 if needed. Useful for LOG_imapsync/ sometimes.
-Refactoring: Deglobalized @folderrec, now $mysync->{ folderrec }
+CUPS 2.4.15 freezes apps requesting the GTK print dialog : https://github.com/OpenPrinting/cups/issues/1429
+I am experiencing this issue with NixOS 25.11 and Gnome.
+Seems to be fixed in version 2.4.16.
+I was unable to install version 2.4.16 with an overlay, as it causes the entire system to be recompiled.
 
 ### Notify maintainers
 
-@pSub @motiejus
+@matthewbauer 
 
 ---
 
@@ -70,4 +60,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/473490
+GitHub: https://github.com/NixOS/nixpkgs/issues/473491
