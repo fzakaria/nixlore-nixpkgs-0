@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-tui: 1.9.0 -> 1.10.0
-Date: Tue, 23 Dec 2025 16:54:55 +0000
-Message-ID: <473618.patch.19906f1449d2@nixpkgs.nixlore.dev>
-In-Reply-To: <473618@nixpkgs.nixlore.dev>
-References: <473618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "fetchgit: take `postCheckout` to allow gathering revision and commit metadata without leaving `.git`"
+Date: Tue, 23 Dec 2025 17:04:31 +0000
+Message-ID: <473619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473618/commits/19906f1449d23efb6dbc8bc59234bc6ffda0fc00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473619
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman-tui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#465497 due to incomplete backward compatibility for tag fetching which seemed intended.
 
-diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
-index 42b5c2cb6d13..cea5a5f98f37 100644
---- a/pkgs/by-name/po/podman-tui/package.nix
-+++ b/pkgs/by-name/po/podman-tui/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "podman-tui";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vE2GG7lDGORTuziNSoKJWNKGhskcGuEh6U2KHrGu0JQ=";
-+    hash = "sha256-Nm0vf+/DfFMFRYrxI48EoIeQZz19LUSJC9260+Vtynk=";
-   };
- 
-   vendorHash = null;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473619
+base-commit: 0430acab84a83184c8685b7d715910489c8f9557
