@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aalib: fix build with structuredAttrs
-Date: Tue, 23 Dec 2025 08:26:46 +0000
-Message-ID: <470423.merged.1766478406@nixpkgs.nixlore.dev>
-In-Reply-To: <470423@nixpkgs.nixlore.dev>
-References: <470423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
+Date: Tue, 23 Dec 2025 09:11:23 +0000
+Message-ID: <470517.c3685841770@nixpkgs.nixlore.dev>
+In-Reply-To: <470517@nixpkgs.nixlore.dev>
+References: <470517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470423
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#issuecomment-3685841770
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4e2c1608b252c757c28777faab82c76d7b51913b.
+cc @K900 @philiptaron @SuperSandro2000 @balsoft who do node stuff more regulary.
