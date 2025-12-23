@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngtcp2-gnutls: 1.18.0 -> 1.19.0
-Date: Tue, 23 Dec 2025 13:51:09 +0000
-Message-ID: <473583.patch.204be31cc221@nixpkgs.nixlore.dev>
-In-Reply-To: <473583@nixpkgs.nixlore.dev>
-References: <473583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mariokart64recomp: 0.9.1-unstable-2025-10-02 -> 0.9.1-unstable-2025-10-15, fix fetching src
+Date: Tue, 23 Dec 2025 13:52:16 +0000
+Message-ID: <473584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473583/commits/204be31cc22104303f78b9a74715999d91224b1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470879.
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index 371f14cbcafd..669203acb2be 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     rev = "v${version}";
--    hash = "sha256-sywzNSyr237U1codaEHtHvz7nqYDiJwjVpr4hpLHE60=";
-+    hash = "sha256-u+dgcC/MWzRCIeynvZimR8EB/GX7Z33T8BFZ1O++YLk=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473584
+base-commit: 471aaa75b77a81aa1470b48eb627d47252cca6b8
