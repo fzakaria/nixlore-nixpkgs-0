@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] love: fix segfault on Darwin by using CMake build
-Date: Tue, 23 Dec 2025 21:25:19 +0000
-Message-ID: <473153.c3688007020@nixpkgs.nixlore.dev>
-In-Reply-To: <473153@nixpkgs.nixlore.dev>
-References: <473153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `update-from-overlay.py`: A cleaner bulk-update script
+Date: Tue, 23 Dec 2025 21:32:12 +0000
+Message-ID: <473079.rc2644300340@nixpkgs.nixlore.dev>
+In-Reply-To: <473079.rc2643458529@nixpkgs.nixlore.dev>
+References: <473079@nixpkgs.nixlore.dev> <473079.rc2643458529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473153#issuecomment-3688007020
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473079#discussion_r2644300340
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, thanks. Could you squash though, please, to avoid fixup commits in the merged history?
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py
+> @@ -0,0 +1,102 @@
+> [...]
+> +'''
+> +    tree = r.index.write_tree()
+> +    parents = [r.head.target]
+> +    r.create_commit(ref, author, committer, message, tree, parents)
+> +
+> +if __name__ == '__main__':
+> +    with contextlib.chdir(heredir):
+> +        sha = emacsOverlayRepo.get_branch(default_branch).commit.sha
+
+Nice idea! Done.
