@@ -1,17 +1,28 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Tue, 23 Dec 2025 16:46:11 +0000
-Message-ID: <470774.c3687295198@nixpkgs.nixlore.dev>
-In-Reply-To: <470774@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-cmdrun,mealie: use nodejs, not nodePackages.nodejs
+Date: Tue, 23 Dec 2025 17:18:39 +0000
+Message-ID: <470862.c3687400348@nixpkgs.nixlore.dev>
+In-Reply-To: <470862@nixpkgs.nixlore.dev>
+References: <470862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3687295198
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470862#issuecomment-3687400348
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you all for iterating on this PR. I've tried the idea-oss and it worked well on my side. 
+## `nixpkgs-review` result
 
-shall we drop jetbrains.jdk-17 after this PR since *-oss does not depend on it anymore?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470862`
+Commit: `94c6a8236ca536d236b1947f0e187acf56330439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mealie
+- mealie.dist
