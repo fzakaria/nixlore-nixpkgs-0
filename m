@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tclint: 0.6.2 -> 0.7.0
-Date: Tue, 23 Dec 2025 09:27:07 +0000
-Message-ID: <473531.patch.cfb1d7f2e928@nixpkgs.nixlore.dev>
-In-Reply-To: <473531@nixpkgs.nixlore.dev>
-References: <473531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ed-odyssey-materials-helper: 3.1.9 -> 3.1.10
+Date: Tue, 23 Dec 2025 09:27:46 +0000
+Message-ID: <473477.c3685911714@nixpkgs.nixlore.dev>
+In-Reply-To: <473477@nixpkgs.nixlore.dev>
+References: <473477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473531/commits/cfb1d7f2e928282f4e2d7f97b8bda1c225a066a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473477#issuecomment-3685911714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tc/tclint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ToasterUwU wants to merge this PR.
 
-diff --git a/pkgs/by-name/tc/tclint/package.nix b/pkgs/by-name/tc/tclint/package.nix
-index abd467be283d..7e1735efcb6b 100644
---- a/pkgs/by-name/tc/tclint/package.nix
-+++ b/pkgs/by-name/tc/tclint/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tclint";
--  version = "0.6.2";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nmoroze";
-     repo = "tclint";
-     tag = "v${version}";
--    hash = "sha256-z0ytMK3xxqXZJTMuY2wiBFo8LXAUZZBb13kr/kXtyjI=";
-+    hash = "sha256-GkWQlOmPh/IpkdcNKkaHJoVDD2r5wCSFeMZA96dxiXM=";
-   };
- 
-   build-system = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
