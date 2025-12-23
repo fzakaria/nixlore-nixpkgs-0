@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mbaeten" <mbaeten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter338: 3.38.4 -> 3.38.5
-Date: Tue, 23 Dec 2025 18:06:52 +0000
-Message-ID: <473556.r3608893157@nixpkgs.nixlore.dev>
-In-Reply-To: <473556@nixpkgs.nixlore.dev>
-References: <473556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: drop mbaeten
+Date: Tue, 23 Dec 2025 18:07:02 +0000
+Message-ID: <473635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473556#pullrequestreview-3608893157
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473635
+X-GitHub-Login: mbaeten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473635
+base-commit: 4b75554d03bf8eb5e67b0dd9dbe7be737e3e5be8
