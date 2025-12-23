@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.122.0 -> 0.124.1
-Date: Tue, 23 Dec 2025 08:38:39 +0000
-Message-ID: <473464.merged.1766479119@nixpkgs.nixlore.dev>
-In-Reply-To: <473464@nixpkgs.nixlore.dev>
-References: <473464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cups_2.4.15_=E2=86=92_2.4.16?=
+Date: Tue, 23 Dec 2025 08:39:11 +0000
+Message-ID: <473491.c3685739560@nixpkgs.nixlore.dev>
+In-Reply-To: <473491@nixpkgs.nixlore.dev>
+References: <473491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473464
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473491#issuecomment-3685739560
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be0e4e82b89c163cc11bba597709dfbc4ad4ca01.
+Already in staging: #468507
+
+Backport PRs: #468820 (25.11), #468819 (25.05)
+
+I'm also experiencing this issue and agree that this is super unfortunate.
