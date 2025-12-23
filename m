@@ -1,19 +1,27 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.beets: allow to override passthru
-Date: Tue, 23 Dec 2025 19:36:43 +0000
-Message-ID: <467091.r3609129473@nixpkgs.nixlore.dev>
-In-Reply-To: <467091@nixpkgs.nixlore.dev>
-References: <467091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2025.11 -> 2025.12
+Date: Tue, 23 Dec 2025 23:29:35 +0000
+Message-ID: <467318.c3688205594@nixpkgs.nixlore.dev>
+In-Reply-To: <467318@nixpkgs.nixlore.dev>
+References: <467318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091#pullrequestreview-3609129473
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467318#issuecomment-3688205594
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Kind of rough usage here; probably worth a comment or a `passthru.tests` attribute. Still nice to be able to do this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+Command: `nixpkgs-review pr 467318`
+Commit: `431cedd67e1d8f7f99ea786e493d082f1d21693f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- halloy
