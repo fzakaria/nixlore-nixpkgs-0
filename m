@@ -1,19 +1,23 @@
-From: "skissue" <skissue@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkit: 126 -> 127
-Date: Tue, 23 Dec 2025 21:07:34 +0000
-Message-ID: <473068.c3687967484@nixpkgs.nixlore.dev>
-In-Reply-To: <473068@nixpkgs.nixlore.dev>
-References: <473068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix broken-string-escape
+Date: Tue, 23 Dec 2025 21:10:38 +0000
+Message-ID: <473065.rc2644267953@nixpkgs.nixlore.dev>
+In-Reply-To: <473065.rc2639115622@nixpkgs.nixlore.dev>
+References: <473065@nixpkgs.nixlore.dev> <473065.rc2639115622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068#issuecomment-3687967484
-X-GitHub-Login: skissue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473065#discussion_r2644267953
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: I was able to compile `hyprpolkitagent` with an overridden `polkit` input. With it running instead of `polkit-kde-authentication-agent-1`, `pkexec` works :tada:.
+> diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
+> @@ -48,7 +48,7 @@ in
+>            healthCheckTimeout = 60;
+>            models = {
+>              "some-model" = {
+> -              cmd = "$\{llama-server\} --port ''\${PORT} -m /var/lib/llama-cpp/models/some-model.gguf -ngl 0 --no-webui";
+> +              cmd = "''\${llama-server} --port ''\${PORT} -m /var/lib/llama-cpp/models/some-model.gguf -ngl 0 --no-webui";
 
-Remaining issues:
-1. How to handle packages that directly reference the old SUID wrapper?
-2. `polkit-agent-helper.socket` is not autostarting (at least on my system). Not sure if this is an issue with not rebuilding everything, or a problem with the unit files.
+Oh fuck me. This is not Nix code, this is Nix code within a string within Nix code. I hadn't seen that because GitHub doesn't show enough context to see the start of the string. So you're right, this is an indented string and my comment is void
