@@ -1,21 +1,23 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sshd: add enableRecommendedAlgorithms option
-Date: Tue, 23 Dec 2025 22:42:58 +0000
-Message-ID: <471330.c3688148273@nixpkgs.nixlore.dev>
-In-Reply-To: <471330@nixpkgs.nixlore.dev>
-References: <471330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.torchao, python3Packages.torchtune: disable tests that fail on darwin, adopt
+Date: Tue, 23 Dec 2025 23:53:06 +0000
+Message-ID: <471546.rc2644464924@nixpkgs.nixlore.dev>
+In-Reply-To: <471546.patch.5f095d936ef8@nixpkgs.nixlore.dev>
+References: <471546@nixpkgs.nixlore.dev> <471546.patch.5f095d936ef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471330#issuecomment-3688148273
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471546#discussion_r2644464924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `# The final segment in this IP is allocated according to the alphabetical order of machines in this test.`
-> 
-> Oh 😅 - that seems important.
+> diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
+> @@ -176,8 +176,7 @@ buildPythonPackage rec {
+>      "test_precompute_bitnet_scale"
+>      "test_qlora_fsdp2"
+>      "test_uneven_shard"
+> -  ]
+> -  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
 
-Ha, good spot. ... did this ever pass? Why did I think otherwise?
-
-Perhaps we can make the order-dependent test begin with "00-" or some such, to make its position predictable. I won't have time to do this for a week or so, but would be happy to see/review a change.
+Your commit message suggests that this should be `stdenv.hostPlatform.isDarwin`. Are those tests also failing on linux?
