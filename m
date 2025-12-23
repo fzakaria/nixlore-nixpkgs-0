@@ -1,40 +1,28 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wgpu-py: 0.28.1 -> 0.29.0
-Date: Tue, 23 Dec 2025 11:46:45 +0000
-Message-ID: <473555.patch.32829904ecce@nixpkgs.nixlore.dev>
-In-Reply-To: <473555@nixpkgs.nixlore.dev>
-References: <473555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2506 -> 2512
+Date: Tue, 23 Dec 2025 11:51:19 +0000
+Message-ID: <473511.c3686371093@nixpkgs.nixlore.dev>
+In-Reply-To: <473511@nixpkgs.nixlore.dev>
+References: <473511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473555/commits/32829904eccef8b4051eae6c9ee797a0a1272037
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473511#issuecomment-3686371093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pygfx/wgpu-py/blob/v0.29.0/CHANGELOG.md
----
- pkgs/development/python-modules/wgpu-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@mhutter wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-index 008b493a220c..4a20862682ac 100644
---- a/pkgs/development/python-modules/wgpu-py/default.nix
-+++ b/pkgs/development/python-modules/wgpu-py/default.nix
-@@ -39,14 +39,14 @@
- }:
- buildPythonPackage rec {
-   pname = "wgpu-py";
--  version = "0.28.1";
-+  version = "0.29.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${version}";
--    hash = "sha256-91L0rXaMYtDztk9aJQhWDWa8sG+MHQ4sPyidzZmK+ZI=";
-+    hash = "sha256-drXO3NHIuK34tbOZjxOCz1lnlcrfx6mADZ2WlEc9vDU=";
-   };
- 
-   postPatch =
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: mhutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mhutter is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
