@@ -1,17 +1,52 @@
-From: "mhutter" <mhutter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2506 -> 2512
-Date: Tue, 23 Dec 2025 10:03:55 +0000
-Message-ID: <473511.c3686025136@nixpkgs.nixlore.dev>
-In-Reply-To: <473511@nixpkgs.nixlore.dev>
-References: <473511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclint: 0.6.2 -> 0.7.0
+Date: Tue, 23 Dec 2025 10:04:22 +0000
+Message-ID: <473531.c3686026582@nixpkgs.nixlore.dev>
+In-Reply-To: <473531@nixpkgs.nixlore.dev>
+References: <473531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473511#issuecomment-3686025136
-X-GitHub-Login: mhutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473531#issuecomment-3686026582
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just remembered that there was an xml issue in the previous PR, creating the need to use `libxml2_13`. Maybe with this update it's possible to use `libxml2` again? Also fine to try this in another PR, if it works.
+## `nixpkgs-review` result
 
-Good point, I quickly tried just replacing `libxml2` but the application won't start. I'll merge this PR as-is and check libxml later (upstream probably still depends on 2.13)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473531`
+Commit: `cfb1d7f2e928282f4e2d7f97b8bda1c225a066a3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tclint
+- tclint.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tclint
+- tclint.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tclint
+- tclint.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tclint
+- tclint.dist
