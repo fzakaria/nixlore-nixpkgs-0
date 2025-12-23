@@ -1,17 +1,25 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Tue, 23 Dec 2025 12:35:33 +0000
-Message-ID: <452275.r3607778969@nixpkgs.nixlore.dev>
-In-Reply-To: <452275@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 13:09:27 +0000
+Message-ID: <452275.rc2643143807@nixpkgs.nixlore.dev>
+In-Reply-To: <452275.rc2642968285@nixpkgs.nixlore.dev>
+References: <452275@nixpkgs.nixlore.dev> <452275.rc2642968285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#pullrequestreview-3607778969
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2643143807
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the tree-sitter side, there is a _heap_ of new grammars being added here. That is a good thing but is also fairly opaque / occluded by the intent of this PR.
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+> @@ -242,24 +764,96 @@
+>      hash = "sha256-C3pPBgm68mmaPmstyIpIvvDHsx29yZ0ZX/QoUqwjb+0=";
+>    };
+>  
+> +  gotmpl = {
+> +    version = "0-unstable-2022-07-19";
+> +    url = "github:dannylongeuay/tree-sitter-go-template/395a33e08e69f4155156f0b90138a6c86764c979";
 
-Overall structure of the additions look fine. From a very surface level check though there's potentially a bit of duplication. At a minimum I'd recommend a deeper review of these ahead of merge (I've not done that). IMO as each of these do add a standalone package it would be ideal to split into a set of `init` commits for each but appreciate there's a bit of overhead to that if attempted manually. Likely a task that could be 'vibe' tooled safely though if comfortable.
+Good catch, in the current helix's `langauges.toml` from `master` it's using the new forko `ngalaiko/tree-sitter-go-template` but in the latest released version they are using the old one `dannylongeuay/tree-sitter-go-template`. Considering that I'm overriding `url` for each grammar I may keep only the current one since the `url` will be overridden anyway.
+But I'm not sure how to manage cases like this where also the names are different, from helix's perspective the grammar is called `gotmpl` while it's `go-template` in nixpkgs. I may use the overlay for adding an alias, will try.
