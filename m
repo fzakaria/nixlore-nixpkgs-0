@@ -1,17 +1,17 @@
-From: "mattdale77" <mattdale77@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cups: unable to print after upgrade to 25.11, "A TLS fatal alert has been received"
-Date: Tue, 23 Dec 2025 15:15:23 +0000
-Message-ID: <467175.c3686990572@nixpkgs.nixlore.dev>
-In-Reply-To: <467175@nixpkgs.nixlore.dev>
-References: <467175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add freeformType to ensureClauses option
+Date: Tue, 23 Dec 2025 15:50:56 +0000
+Message-ID: <467286.c3687106741@nixpkgs.nixlore.dev>
+In-Reply-To: <467286@nixpkgs.nixlore.dev>
+References: <467286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467175#issuecomment-3686990572
-X-GitHub-Login: mattdale77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467286#issuecomment-3687106741
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing similar. Anything using the system print dialog just hangs and most printing actions result in the same. I was able to print using OnlyOffice but only to a local printer. An IPP one did not work.
+Also edited the Wiki https://wiki.nixos.org/w/index.php?title=PostgreSQL&oldid=prev&diff=29170
 
-I suspect my fault might be different as i can run the ipptool command. But after this trying lp results in "lp: Error - The printer or class does not exist."
+This is my first edit of the Wiki, so I am not familiar with the process.
