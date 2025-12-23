@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2025-12-15 -> 2025-12-22
-Date: Tue, 23 Dec 2025 16:48:02 +0000
-Message-ID: <473617.patch.a53bf79009ff@nixpkgs.nixlore.dev>
-In-Reply-To: <473617@nixpkgs.nixlore.dev>
-References: <473617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snitch: init at 0.1.9
+Date: Tue, 23 Dec 2025 16:49:19 +0000
+Message-ID: <473592.c3687305404@nixpkgs.nixlore.dev>
+In-Reply-To: <473592@nixpkgs.nixlore.dev>
+References: <473592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473617/commits/a53bf79009ff07d20a219f86429410edd5a5c02a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473592#issuecomment-3687305404
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index 1672bc7c9f1e..036b5dd0215f 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -13,15 +13,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2025-12-15";
-+  version = "2025-12-22";
- 
--  cargoHash = "sha256-ChsaWQ4gfBuucdab1uRw7tCZJcqDn9drwyAqQ6b4Dac=";
-+  cargoHash = "sha256-nCBk88TUeIC6kG3xp3B6bbLOtHkQtOS90GspKWeY09s=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = version;
--    hash = "sha256-OepmesaROt1QloBXDm+goBqjrbrJ+rtOBIF3m7+A5eA=";
-+    hash = "sha256-8DHvVHKPZ4GLf4xjCEZMaJjyv81hA+YHzztczFizLo0=";
-   };
- 
-   cargoBuildFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473592`
+Commit: `8446daa43ab73544eb6bddc634b6abcf71b87c35`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snitch
