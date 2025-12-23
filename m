@@ -1,57 +1,97 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_hunspell.th=5FTH:_experimental-2024-04-15_=E2=86=92?= =?utf-8?q?_0-unstable-2025-12-23?=
+Subject: [staging-next] Eval failure: pretix
 Date: Tue, 23 Dec 2025 15:37:20 +0000
-Message-ID: <473605@nixpkgs.nixlore.dev>
+Message-ID: <473606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473605
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473606
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+### Nixpkgs version
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Unstable (26.05)
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+### Steps to reproduce
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+nix build nixpkgs/staging-next#pretix
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+$ nix build nixpkgs/staging-next#pretix     error:
+       … while evaluating the attribute 'drvPath'
+         at /nix/store/8z6d3mcqh31dzjmay08khy7ahccrh1r8-source/lib/customisation.nix:446:7:
+          445|     // {
+          446|       drvPath =
+             |       ^
+          447|         assert condition;
+
+       … while evaluating an expression to select 'drvPath' on it
+         at «internal»:1:552:
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: django-4.2.27 not supported for interpreter python3.13
+
+       note: trace involved the following derivations:
+       derivation 'pretix-2025.10.1'
+       derivation 'python3.13-pytest-django-4.11.1'
+       derivation 'python3.13-django-configurations-2.5.1'
+```
+
+### Additional context
+
+https://github.com/pretix/pretix/issues/5425
+
+### System metadata
+
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.17.12, NixOS, 26.05 (Yarara), 26.05.20251222.bc37e2b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.0-pre20251217-dev_32d7c02
+System type: aarch64-linux
+Additional system types: 
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/yuka/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/yuka/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/yuka/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/yuka/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/j3fiv25jhkvjxlllfj0z6ss79zv55ngc-lix-2.95.0-pre20251217-dev_32d7c02/share`
+ - nixpkgs: `/nix/store/06r1pjygdm05qx4yc0959zb9wvny1x2g-source`
+
+### Notify maintainers
+
+@mweinelt 
 
 ---
 
-Add a :+1: [reaction] to [pull requests you find important].
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-[^1]
 
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473605
-base-commit: 0744ef1b047f07d31d9962d757ffe38ec14a4d41
+GitHub: https://github.com/NixOS/nixpkgs/issues/473606
