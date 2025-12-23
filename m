@@ -1,91 +1,59 @@
-From: "nuko2MB" <nuko2MB@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/dms-greeter: autologin does not work
-Date: Tue, 23 Dec 2025 22:12:22 +0000
-Message-ID: <473688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] sharedown: 5.3.6 -> 5.3.6-unstable-2025-10-29
+Date: Tue, 23 Dec 2025 22:14:23 +0000
+Message-ID: <473686.c3688100701@nixpkgs.nixlore.dev>
+In-Reply-To: <473686@nixpkgs.nixlore.dev>
+References: <473686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473688
-X-GitHub-Login: nuko2MB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473686#issuecomment-3688100701
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 473686`
+Commit: [`e80b83014e66e6eaf14b7cc7672862bfca7a54be`](https://github.com/NixOS/nixpkgs/commit/e80b83014e66e6eaf14b7cc7672862bfca7a54be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e80b83014e66e6eaf14b7cc7672862bfca7a54be..pull/473686/head))
+Merge: [`034549fa45a01b61a5480afb5d2b62d37d706fc2`](https://github.com/NixOS/nixpkgs/commit/034549fa45a01b61a5480afb5d2b62d37d706fc2)
 
-The autoLogin support of the module is broken. It tries to use the value of a non existent option `services.displayManager.autoLogin.command` [here](https://github.com/NixOS/nixpkgs/blob/49cb6101a8c2d9beba45d2ce3ada0af1adbfce7b/nixos/modules/services/display-managers/dms-greeter.nix#L203).
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20472685868
 
-### Steps to reproduce
+Download packages from cache:
 
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-473686-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/08g8r2wkiylw8bgl21qaq8k9jx36mxka-Sharedown-5.3.6-unstable-2025-12-06
 ```
- services.displayManager.autoLogin = {
-    enable = true;
-    user = "alice";
-  };
-
- services.displayManager.dms-greeter = {
-    enable = true;
-    compositor.name = "niri";
- };
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-473686-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/sh95pmp28j3fxaf9abmfskpknz578638-Sharedown-5.3.6-unstable-2025-12-06
 ```
+---
+### `x86_64-linux`
 
+  :white_check_mark: 1 package built:
 
-### Expected behaviour
-
-The configuration should build, and the system should boot with autoLogin enabled.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-error: attribute 'command' missing
-       at /nix/store/1ny7brxnqbx6xilj7mjdlinzpb5a1s3i-source/nixos/modules/services/display-managers/dms-greeter.nix:203:39:
-          202|         initial_session = mkIf (cfgAutoLogin.enable && (cfgAutoLogin.user != null)) {
-          203|           inherit (cfgAutoLogin) user command;
-             |                                       ^
-          204|         };
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20251221.a653104`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2+1`
- - nixpkgs: `/nix/store/1ny7brxnqbx6xilj7mjdlinzpb5a1s3i-source`
-
-### Notify maintainers
-
-@LuckShiba 
+- sharedown
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/473688
+- sharedown
