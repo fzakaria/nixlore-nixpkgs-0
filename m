@@ -1,57 +1,45 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: 3.0.23 -> 3.0.23-2
-Date: Tue, 23 Dec 2025 19:35:19 +0000
-Message-ID: <473652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: 3.0.23 -> 3.0.23-2
+Date: Tue, 23 Dec 2025 19:35:20 +0000
+Message-ID: <473652.patch.767ae315abb1@nixpkgs.nixlore.dev>
+In-Reply-To: <473652@nixpkgs.nixlore.dev>
+References: <473652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473652/commits/767ae315abb1ab4a7dfb5da94b7b26722d3bec55
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only non-CI fix is a minor one [1]. Since they seem to know better than to retag now, let's try with the tag as rev again.
+The only non-CI fix is a minor one [1]. Since they seem to know better than to
+retag now, let's try with the tag as rev again.
 
 [1] https://code.videolan.org/videolan/vlc/-/commit/b7c75b0c9925847518913a946bc25516e9885ab4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/vl/vlc/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473652
-base-commit: 91f18a82271dc6dfada699281392ad54ac9378aa
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index e3758a2e3f0e..3880b90314b7 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -103,15 +103,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "${optionalString onlyLibVLC "lib"}vlc";
+-  version = "3.0.23";
++  version = "3.0.23-2";
+ 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+     repo = "vlc";
+-    # 3.0.23 was retagged (3697ebcb2716cb4f9c7824b11ce33afefb0212ab -> 578d28f6c9f2379164516e689418f92ac74a3445)
+-    rev = "578d28f6c9f2379164516e689418f92ac74a3445";
+-    hash = "sha256-/gopvzgtvbaIHq7VG8/edAelhSApQT7GxD5mN9nvfOw=";
++    rev = finalAttrs.version;
++    hash = "sha256-vg/kKNrIpGF7Olz8EiA1ZsW5SB4iHlvFbREDp4JokB0=";
+   };
+ 
+   depsBuildBuild = optionals waylandSupport [ pkg-config ];
