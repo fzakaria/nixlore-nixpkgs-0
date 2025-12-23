@@ -1,12 +1,12 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pyasn: correct datasrc hash
-Date: Tue, 23 Dec 2025 00:09:49 +0000
-Message-ID: <470174.c3684604181@nixpkgs.nixlore.dev>
+Date: Tue, 23 Dec 2025 00:16:47 +0000
+Message-ID: <470174.c3684616960@nixpkgs.nixlore.dev>
 In-Reply-To: <470174@nixpkgs.nixlore.dev>
 References: <470174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470174#issuecomment-3684604181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470174#issuecomment-3684616960
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -34,7 +34,7 @@ pyasn> trying https://files.pythonhosted.org/packages/source/p/pyasn/pyasn-1.6.2
 pyasn>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
 pyasn>                                  Dload  Upload   Total   Spent    Left  Speed
 pyasn>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-pyasn> 100 49132 100 49132   0     0 360197     0  --:--:-- --:--:-- --:--:-- 360197
+pyasn> 100 49132 100 49132   0     0 330274     0  --:--:-- --:--:-- --:--:-- 330274
 
 ```
 ### Step 2: Build Package
