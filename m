@@ -1,27 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Tue, 23 Dec 2025 17:19:08 +0000
-Message-ID: <470774.rc2643833772@nixpkgs.nixlore.dev>
-In-Reply-To: <470774.rc2641638106@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev> <470774.rc2641638106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-cmdrun,mealie: use nodejs, not nodePackages.nodejs
+Date: Tue, 23 Dec 2025 17:59:07 +0000
+Message-ID: <470862.c3687495783@nixpkgs.nixlore.dev>
+In-Reply-To: <470862@nixpkgs.nixlore.dev>
+References: <470862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#discussion_r2643833772
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470862#issuecomment-3687495783
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/source/update.py b/pkgs/applications/editors/jetbrains/source/update.py
-> @@ -1,12 +1,20 @@
-> [...]
->  from sys import stdout
-> +from packaging import version
-> +
-> +UPDATES_URL = "https://www.jetbrains.com/updates/updates.xml"
-> +IDES_FILE_PATH = pathlib.Path(__file__).parent.joinpath("..").joinpath("ides.json").resolve()
-> +
->  
->  def convert_hash_to_sri(base32: str) -> str:
+## `nixpkgs-review` result
 
-Update scripts that use experimental features typically use the `--extra-experimental-features` CLI option.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470862`
+Commit: `94c6a8236ca536d236b1947f0e187acf56330439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mealie
+- mealie.dist
