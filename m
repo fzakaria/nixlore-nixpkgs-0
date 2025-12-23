@@ -1,149 +1,546 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nad-reciever: replace src.rev with src.tag
-Date: Tue, 23 Dec 2025 03:20:06 +0000
-Message-ID: <473328.c3684931657@nixpkgs.nixlore.dev>
-In-Reply-To: <473328@nixpkgs.nixlore.dev>
-References: <473328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-git: fix tag fetching and restore .git hash compatibility for `postCheckout` PR
+Date: Tue, 23 Dec 2025 03:25:45 +0000
+Message-ID: <473411.c3684942116@nixpkgs.nixlore.dev>
+In-Reply-To: <473411@nixpkgs.nixlore.dev>
+References: <473411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473328#issuecomment-3684931657
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473411#issuecomment-3684942116
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## srcbot: Source verification passed
+## `nixpkgs-review` result
 
-- PR: #473328
-- Attribute: `python3Packages.nad-receiver`
-- System: `x86_64-linux`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Step 1: Build Source (`.src`)
+Command: `nixpkgs-review pr 473411`
+Commit: [`62b2dbef6884a88ed3e53ef827f2996c55410479`](https://github.com/NixOS/nixpkgs/commit/62b2dbef6884a88ed3e53ef827f2996c55410479) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62b2dbef6884a88ed3e53ef827f2996c55410479..pull/473411/head))
+Merge: [`36c4e935a7d713d3d6c1a689757c0e024cad5cc7`](https://github.com/NixOS/nixpkgs/commit/36c4e935a7d713d3d6c1a689757c0e024cad5cc7)
 
-- **Command**: `nix build --print-build-logs --no-link --substituters '' --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.nad-receiver.src'`
-- **Status**: Exit Code: 0
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/20448327378
 
-Source Build Logs
-```
-this derivation will be built:
-  /nix/store/78vn1ahqxcvmwf5a0l359r1nakl2azyw-source.drv
-building '/nix/store/78vn1ahqxcvmwf5a0l359r1nakl2azyw-source.drv'...
-source> structuredAttrs is enabled
-source> 
-source> trying https://github.com/joopert/nad_receiver/archive/refs/tags/0.3.0.tar.gz
-source>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-source>                                  Dload  Upload   Total   Spent    Left  Speed
-source>   0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0
-source> 100  9223   0  9223   0     0 21302     0  --:--:-- --:--:-- --:--:-- 21302
-source> unpacking source archive /build/download.tar.gz
+---
+### `x86_64-linux`
 
-```
-### Step 2: Build Package
+  :white_check_mark: 92 packages built:
 
-- **Command**: `nix build --print-build-logs --no-link --rebuild --impure --expr '(import /home/jrestivo/dev/nixpkgs { system = "x86_64-linux"; config = { allowUnfree = true; }; }).python3Packages.nad-receiver'`
-- **Status**: Exit Code: 0
+- bundix
+- cabal2nix
+- chirpstack-concentratord
+- corto
+- crate2nix
+- crush
+- crystal2nix
+- dub-to-nix
+- gcalcli
+- gcalcli.dist
+- git-unroll
+- haskellPackages.cli-nix
+- haskellPackages.cli-nix.doc
+- haskellPackages.nix-thunk
+- haskellPackages.nix-thunk.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- lon
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- mdwatch
+- meshlab
+- mlv-app
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- outline
+- prefetch-yarn-deps
+- prowlarr
+- python312Packages.pymeshlab
+- python313Packages.nixpkgs-updaters-library
+- python313Packages.nixpkgs-updaters-library.dist
+- python313Packages.pymeshlab
+- radarr
+- sonarr
+- sus-compiler
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchgit.cached-prefetch-avoids-fetch
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchurl.header
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vclab-nexus
+- vclab-nexus.bin
+- vimPluginsUpdater
+- xosd-xft
+- yarn2nix
 
-Package Build Logs (Last 100 lines)
-```
-...
-python3.13-nad-receiver>         By 2026-Mar-03, you need to update your project and remove deprecated calls
-python3.13-nad-receiver>         or your builds will no longer be supported.
-python3.13-nad-receiver> 
-python3.13-nad-receiver>         See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
-python3.13-nad-receiver>         ********************************************************************************
-python3.13-nad-receiver> 
-python3.13-nad-receiver> !!
-python3.13-nad-receiver>   opt = self._enforce_underscore(opt, section)
-python3.13-nad-receiver> running bdist_wheel
-python3.13-nad-receiver> running build
-python3.13-nad-receiver> running build_py
-python3.13-nad-receiver> creating build/lib/nad_receiver
-python3.13-nad-receiver> copying nad_receiver/__init__.py -> build/lib/nad_receiver
-python3.13-nad-receiver> copying nad_receiver/nad_commands.py -> build/lib/nad_receiver
-python3.13-nad-receiver> copying nad_receiver/nad_fake_transport.py -> build/lib/nad_receiver
-python3.13-nad-receiver> copying nad_receiver/nad_transport.py -> build/lib/nad_receiver
-python3.13-nad-receiver> installing to build/bdist.linux-x86_64/wheel
-python3.13-nad-receiver> running install
-python3.13-nad-receiver> running install_lib
-python3.13-nad-receiver> creating build/bdist.linux-x86_64/wheel
-python3.13-nad-receiver> creating build/bdist.linux-x86_64/wheel/nad_receiver
-python3.13-nad-receiver> copying build/lib/nad_receiver/__init__.py -> build/bdist.linux-x86_64/wheel/./nad_receiver
-python3.13-nad-receiver> copying build/lib/nad_receiver/nad_commands.py -> build/bdist.linux-x86_64/wheel/./nad_receiver
-python3.13-nad-receiver> copying build/lib/nad_receiver/nad_fake_transport.py -> build/bdist.linux-x86_64/wheel/./nad_receiver
-python3.13-nad-receiver> copying build/lib/nad_receiver/nad_transport.py -> build/bdist.linux-x86_64/wheel/./nad_receiver
-python3.13-nad-receiver> running install_egg_info
-python3.13-nad-receiver> running egg_info
-python3.13-nad-receiver> writing nad_receiver.egg-info/PKG-INFO
-python3.13-nad-receiver> writing dependency_links to nad_receiver.egg-info/dependency_links.txt
-python3.13-nad-receiver> writing requirements to nad_receiver.egg-info/requires.txt
-python3.13-nad-receiver> writing top-level names to nad_receiver.egg-info/top_level.txt
-python3.13-nad-receiver> reading manifest file 'nad_receiver.egg-info/SOURCES.txt'
-python3.13-nad-receiver> adding license file 'LICENSE'
-python3.13-nad-receiver> writing manifest file 'nad_receiver.egg-info/SOURCES.txt'
-python3.13-nad-receiver> Copying nad_receiver.egg-info to build/bdist.linux-x86_64/wheel/./nad_receiver-0.3.0-py3.13.egg-info
-python3.13-nad-receiver> running install_scripts
-python3.13-nad-receiver> creating build/bdist.linux-x86_64/wheel/nad_receiver-0.3.0.dist-info/WHEEL
-python3.13-nad-receiver> creating '/build/source/dist/.tmp-o3py8d9u/nad_receiver-0.3.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-python3.13-nad-receiver> adding 'nad_receiver/__init__.py'
-python3.13-nad-receiver> adding 'nad_receiver/nad_commands.py'
-python3.13-nad-receiver> adding 'nad_receiver/nad_fake_transport.py'
-python3.13-nad-receiver> adding 'nad_receiver/nad_transport.py'
-python3.13-nad-receiver> adding 'nad_receiver-0.3.0.dist-info/licenses/LICENSE'
-python3.13-nad-receiver> adding 'nad_receiver-0.3.0.dist-info/METADATA'
-python3.13-nad-receiver> adding 'nad_receiver-0.3.0.dist-info/WHEEL'
-python3.13-nad-receiver> adding 'nad_receiver-0.3.0.dist-info/top_level.txt'
-python3.13-nad-receiver> adding 'nad_receiver-0.3.0.dist-info/zip-safe'
-python3.13-nad-receiver> adding 'nad_receiver-0.3.0.dist-info/RECORD'
-python3.13-nad-receiver> removing build/bdist.linux-x86_64/wheel
-python3.13-nad-receiver> Successfully built nad_receiver-0.3.0-py3-none-any.whl
-python3.13-nad-receiver> Finished creating a wheel...
-python3.13-nad-receiver> Finished executing pypaBuildPhase
-python3.13-nad-receiver> Running phase: pythonRuntimeDepsCheckHook
-python3.13-nad-receiver> Executing pythonRuntimeDepsCheck
-python3.13-nad-receiver> Checking runtime dependencies for nad_receiver-0.3.0-py3-none-any.whl
-python3.13-nad-receiver> Finished executing pythonRuntimeDepsCheck
-python3.13-nad-receiver> Running phase: installPhase
-python3.13-nad-receiver> Executing pypaInstallPhase
-python3.13-nad-receiver> Successfully installed nad_receiver-0.3.0-py3-none-any.whl
-python3.13-nad-receiver> Finished executing pypaInstallPhase
-python3.13-nad-receiver> Running phase: pythonOutputDistPhase
-python3.13-nad-receiver> Executing pythonOutputDistPhase
-python3.13-nad-receiver> Finished executing pythonOutputDistPhase
-python3.13-nad-receiver> Running phase: fixupPhase
-python3.13-nad-receiver> shrinking RPATHs of ELF executables and libraries in /nix/store/49lil7y09jx8h06mv4z6a1pb39biy1mq-python3.13-nad-receiver-0.3.0
-python3.13-nad-receiver> checking for references to /build/ in /nix/store/49lil7y09jx8h06mv4z6a1pb39biy1mq-python3.13-nad-receiver-0.3.0...
-python3.13-nad-receiver> patching script interpreter paths in /nix/store/49lil7y09jx8h06mv4z6a1pb39biy1mq-python3.13-nad-receiver-0.3.0
-python3.13-nad-receiver> stripping (with command strip and flags -S -p) in  /nix/store/49lil7y09jx8h06mv4z6a1pb39biy1mq-python3.13-nad-receiver-0.3.0/lib
-python3.13-nad-receiver> shrinking RPATHs of ELF executables and libraries in /nix/store/xqh30x8wsi42rx1dm6hrc828n44mjiz8-python3.13-nad-receiver-0.3.0-dist
-python3.13-nad-receiver> checking for references to /build/ in /nix/store/xqh30x8wsi42rx1dm6hrc828n44mjiz8-python3.13-nad-receiver-0.3.0-dist...
-python3.13-nad-receiver> patching script interpreter paths in /nix/store/xqh30x8wsi42rx1dm6hrc828n44mjiz8-python3.13-nad-receiver-0.3.0-dist
-python3.13-nad-receiver> Executing pythonRemoveTestsDir
-python3.13-nad-receiver> Finished executing pythonRemoveTestsDir
-python3.13-nad-receiver> Running phase: installCheckPhase
-python3.13-nad-receiver> no Makefile or custom installCheckPhase, doing nothing
-python3.13-nad-receiver> Running phase: pythonCatchConflictsPhase
-python3.13-nad-receiver> Running phase: pythonRemoveBinBytecodePhase
-python3.13-nad-receiver> Running phase: pythonImportsCheckPhase
-python3.13-nad-receiver> Executing pythonImportsCheckPhase
-python3.13-nad-receiver> Check whether the following modules can be imported: nad_receiver
-python3.13-nad-receiver> Running phase: pytestCheckPhase
-python3.13-nad-receiver> Executing pytestCheckPhase
-python3.13-nad-receiver> pytest flags: -m pytest
-python3.13-nad-receiver> ============================= test session starts ==============================
-python3.13-nad-receiver> platform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0
-python3.13-nad-receiver> rootdir: /build/source
-python3.13-nad-receiver> collected 1 item                                                               
-python3.13-nad-receiver> 
-python3.13-nad-receiver> tests/test_nad_protocol.py .                                             [100%]
-python3.13-nad-receiver> 
-python3.13-nad-receiver> =============================== warnings summary ===============================
-python3.13-nad-receiver> nad_receiver/nad_transport.py:3
-python3.13-nad-receiver>   /build/source/nad_receiver/nad_transport.py:3: DeprecationWarning: telnetlib was removed in Python 3.13. Please be aware that you are currently NOT using standard 'telnetlib', but instead a separately installed 'standard-telnetlib'.
-python3.13-nad-receiver>     import telnetlib
-python3.13-nad-receiver> 
-python3.13-nad-receiver> -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-python3.13-nad-receiver> ========================= 1 passed, 1 warning in 0.04s =========================
-python3.13-nad-receiver> Finished executing pytestCheckPhase
-python3.13-nad-receiver> Running phase: pytestcachePhase
-python3.13-nad-receiver> Running phase: pytestRemoveBytecodePhase
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 89 packages built:
+
+- bundix
+- cabal2nix
+- chirpstack-concentratord
+- corto
+- crate2nix
+- crush
+- crystal2nix
+- dub-to-nix
+- gcalcli
+- gcalcli.dist
+- git-unroll
+- haskellPackages.cli-nix
+- haskellPackages.cli-nix.doc
+- haskellPackages.nix-thunk
+- haskellPackages.nix-thunk.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- lon
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- mdwatch
+- meshlab
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- outline
+- prefetch-yarn-deps
+- prowlarr
+- python312Packages.pymeshlab
+- python313Packages.nixpkgs-updaters-library
+- python313Packages.nixpkgs-updaters-library.dist
+- python313Packages.pymeshlab
+- radarr
+- sonarr
+- sus-compiler
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchgit.cached-prefetch-avoids-fetch
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchurl.header
+- tests.testers.runCommand.bork
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vclab-nexus
+- vclab-nexus.bin
+- vimPluginsUpdater
+- xosd-xft
+- yarn2nix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- radarr
+- sonarr
+- tests.testers.runCommand.bork
+
+  :white_check_mark: 83 packages built:
+
+- bundix
+- cabal2nix
+- corto
+- crate2nix
+- crush
+- crystal2nix
+- dub-to-nix
+- gcalcli
+- gcalcli.dist
+- git-unroll
+- haskellPackages.cli-nix
+- haskellPackages.cli-nix.doc
+- haskellPackages.nix-thunk
+- haskellPackages.nix-thunk.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- lon
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- mdwatch
+- meshlab
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- prefetch-yarn-deps
+- prowlarr
+- python312Packages.pymeshlab
+- python313Packages.nixpkgs-updaters-library
+- python313Packages.nixpkgs-updaters-library.dist
+- python313Packages.pymeshlab
+- sus-compiler
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchgit.cached-prefetch-avoids-fetch
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchurl.header
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vclab-nexus
+- vclab-nexus.bin
+- vimPluginsUpdater
+- yarn2nix
+
+---
+
+Error logs: `x86_64-darwin`
+
+radarr
+<pre>        modules by path ./frontend/src/Styles/Variables/*.js 1.52 KiB 2 modules
+      + 5 modules
+    + 7 modules
+  css modules 230 KiB 420 modules
+webpack 5.95.0 compiled successfully in 176631 ms
+✨  Done in 187.34s.
+Finished dotnetBuildHook
+buildPhase completed in 8 minutes 40 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+Executing dotnetCheckHook
+==Test run for /nix/build/nix-19185-598443314/source-patched/_tests/net8.0/osx-x64/Radarr.Api.Test.dll (.NETCoreApp,Version=v8.0)
+=VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+vstest.console process failed to connect to testhost process after 90 seconds. This may occur due to machine slowness, please set environment variable VSTEST_CONNECTION_TIMEOUT to increase timeout.
+=
+Test Run Aborted.
+=</pre>
+
+sonarr
+<pre>    util (ignored) 15 bytes [built] [code generated]
+    util (ignored) 15 bytes [optional] [built] [code generated]
+    ./util.inspect (ignored) 15 bytes [built] [code generated]
+  css modules 212 KiB 400 modules
+webpack 5.95.0 compiled successfully in 629396 ms
+✨  Done in 654.41s.
+Finished dotnetBuildHook
+buildPhase completed in 20 minutes 56 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+Executing dotnetCheckHook
+==Test run for /nix/build/nix-19185-598443319/source-patched/_tests/net8.0/osx-x64/Sonarr.Api.Test.dll (.NETCoreApp,Version=v8.0)
+=VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+vstest.console process failed to connect to testhost process after 90 seconds. This may occur due to machine slowness, please set environment variable VSTEST_CONNECTION_TIMEOUT to increase timeout.
+=
+Test Run Aborted.
+=</pre>
+
+tests.testers.runCommand.bork
+<pre>                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don&#x27;t call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/84s01mzl74vh69aphpl3rf07pp49pkz0-python3-3.13.9/bin/python3.13&#x27;, &#x27;-m&#x27;, &#x27;bork&#x27;, &#x27;download&#x27;, &#x27;gh:duckinator/emanate&#x27;, &#x27;v7.0.0&#x27;]&#x27; returned non-zero exit status 1.
+
+/nix/store/84s01mzl74vh69aphpl3rf07pp49pkz0-python3-3.13.9/lib/python3.13/subprocess.py:577: CalledProcessError
+=========================== short test summary info ============================
+FAILED bork/tests/test_cmd_download.py::test_download - subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/84s01mzl74vh69aphpl3rf...
+============ 1 failed, 3 passed, 5 deselected in 170.91s (0:02:50) =============</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- radarr
+- sonarr
+- tests.testers.runCommand.bork
+
+  :white_check_mark: 83 packages built:
+
+- bundix
+- cabal2nix
+- corto
+- crate2nix
+- crush
+- crystal2nix
+- dub-to-nix
+- gcalcli
+- gcalcli.dist
+- git-unroll
+- haskellPackages.cli-nix
+- haskellPackages.cli-nix.doc
+- haskellPackages.nix-thunk
+- haskellPackages.nix-thunk.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- haskellPackages.update-nix-fetchgit
+- haskellPackages.update-nix-fetchgit.doc
+- kcl
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nix-update.dist
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
+- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
+- localtunnel
+- lon
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- mdwatch
+- meshlab
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- prefetch-yarn-deps
+- prowlarr
+- python312Packages.pymeshlab
+- python313Packages.nixpkgs-updaters-library
+- python313Packages.nixpkgs-updaters-library.dist
+- python313Packages.pymeshlab
+- sus-compiler
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchgit.cached-prefetch-avoids-fetch
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchurl.header
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vclab-nexus
+- vclab-nexus.bin
+- vimPluginsUpdater
+- yarn2nix
+
+---
+
+Error logs: `aarch64-darwin`
+
+radarr
+<pre>        modules by path ./frontend/src/Styles/Variables/*.js 1.52 KiB 2 modules
+      + 5 modules
+    + 7 modules
+  css modules 230 KiB 420 modules
+webpack 5.95.0 compiled successfully in 162242 ms
+✨  Done in 169.85s.
+Finished dotnetBuildHook
+buildPhase completed in 6 minutes 24 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+Executing dotnetCheckHook
+==Test run for /nix/build/nix-11754-2609593854/source-patched/_tests/net8.0/osx-arm64/Radarr.Api.Test.dll (.NETCoreApp,Version=v8.0)
+=VSTest version 17.11.1 (arm64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+vstest.console process failed to connect to testhost process after 90 seconds. This may occur due to machine slowness, please set environment variable VSTEST_CONNECTION_TIMEOUT to increase timeout.
+=
+Test Run Aborted.
+=</pre>
+
+sonarr
+<pre>    util (ignored) 15 bytes [built] [code generated]
+    util (ignored) 15 bytes [optional] [built] [code generated]
+    ./util.inspect (ignored) 15 bytes [built] [code generated]
+  css modules 212 KiB 400 modules
+webpack 5.95.0 compiled successfully in 162758 ms
+✨  Done in 171.12s.
+Finished dotnetBuildHook
+buildPhase completed in 5 minutes 33 seconds
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+Executing dotnetCheckHook
+==Test run for /nix/build/nix-11754-2609593855/source-patched/_tests/net8.0/osx-arm64/Sonarr.Api.Test.dll (.NETCoreApp,Version=v8.0)
+=VSTest version 17.11.1 (arm64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+vstest.console process failed to connect to testhost process after 90 seconds. This may occur due to machine slowness, please set environment variable VSTEST_CONNECTION_TIMEOUT to increase timeout.
+=
+Test Run Aborted.
+=</pre>
+
+tests.testers.runCommand.bork
+<pre>                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don&#x27;t call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/bin/python3.13&#x27;, &#x27;-m&#x27;, &#x27;bork&#x27;, &#x27;download&#x27;, &#x27;gh:duckinator/emanate&#x27;, &#x27;v7.0.0&#x27;]&#x27; returned non-zero exit status 1.
+
+/nix/store/xcjk9ill54kjk8mzgq6yydnx9015lidg-python3-3.13.9/lib/python3.13/subprocess.py:577: CalledProcessError
+=========================== short test summary info ============================
+FAILED bork/tests/test_cmd_download.py::test_download - subprocess.CalledProcessError: Command &#x27;[&#x27;/nix/store/xcjk9ill54kjk8mzgq6yyd...
+============= 1 failed, 3 passed, 5 deselected in 66.93s (0:01:06) =============</pre>
