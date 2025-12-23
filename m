@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novelwriter: 2.7.5 -> 2.8
-Date: Tue, 23 Dec 2025 18:19:41 +0000
-Message-ID: <472866.c3687545068@nixpkgs.nixlore.dev>
-In-Reply-To: <472866@nixpkgs.nixlore.dev>
-References: <472866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] freeradius: 3.2.7 -> 3.2.8
+Date: Tue, 23 Dec 2025 18:27:40 +0000
+Message-ID: <472733.merged.1766514460@nixpkgs.nixlore.dev>
+In-Reply-To: <472733@nixpkgs.nixlore.dev>
+References: <472733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472866#issuecomment-3687545068
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 335495bfff13a00c5e3e6abd340eb8f2438b85ad.
