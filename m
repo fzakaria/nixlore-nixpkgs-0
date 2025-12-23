@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] janet: fix cross-compilation
-Date: Tue, 23 Dec 2025 03:12:38 +0000
-Message-ID: <473239.merged.1766459558@nixpkgs.nixlore.dev>
-In-Reply-To: <473239@nixpkgs.nixlore.dev>
-References: <473239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-search: 0.7.4 -> 0.7.5
+Date: Tue, 23 Dec 2025 03:47:04 +0000
+Message-ID: <473221.merged.1766461624@nixpkgs.nixlore.dev>
+In-Reply-To: <473221@nixpkgs.nixlore.dev>
+References: <473221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473239
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f06635680105fee88e14d69cdaad8cbbd5f6f2.
+Merged into master as 70c4a95c563ed3f245e81e06132ed29359389522.
