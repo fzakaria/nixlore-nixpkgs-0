@@ -1,43 +1,24 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs.beetcamp: move beets dependency to `nativeBuildInputs`
-Date: Tue, 23 Dec 2025 21:43:32 +0000
-Message-ID: <473678.patch.a50d2a7f7cca@nixpkgs.nixlore.dev>
-In-Reply-To: <473678@nixpkgs.nixlore.dev>
-References: <473678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qdl: 2.2 -> 2.4
+Date: Tue, 23 Dec 2025 21:52:30 +0000
+Message-ID: <473679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473678/commits/a50d2a7f7ccaa932926dfe28c0f5fdb121ac7c94
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make it possible to use `beetcamp` without setting
-`dontUsePythonCatchConflicts = true` in an override.
+Bot-based backport to `release-25.11`, triggered by a label in #473130.
 
-See: https://github.com/NixOS/nixpkgs/pull/471166#discussion_r2642534939
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/beetcamp/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/beetcamp/default.nix b/pkgs/development/python-modules/beetcamp/default.nix
-index 1f6361274df6..5122d9932d0d 100644
---- a/pkgs/development/python-modules/beetcamp/default.nix
-+++ b/pkgs/development/python-modules/beetcamp/default.nix
-@@ -40,12 +40,15 @@ buildPythonPackage {
-   ];
- 
-   dependencies = [
--    beets
-     httpx
-     packaging
-     pycountry
-   ];
- 
-+  nativeBuildInputs = [
-+    beets
-+  ];
-+
-   nativeCheckInputs = [
-     writableTmpDirAsHomeHook
-     pytestCheckHook
+GitHub: https://github.com/NixOS/nixpkgs/pull/473679
+base-commit: 8ac21db9f3438dd19716d65fb070e03cf74083b8
