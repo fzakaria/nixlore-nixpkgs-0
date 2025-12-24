@@ -1,39 +1,24 @@
-From: "aleksana" <me@aleksana.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.python3-application: fix build by adding setuptools
-Date: Wed, 24 Dec 2025 09:41:38 +0000
-Message-ID: <473815.patch.4424b24396cc@nixpkgs.nixlore.dev>
-In-Reply-To: <473815@nixpkgs.nixlore.dev>
-References: <473815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] anubis: 1.23.1 -> 1.24.0
+Date: Wed, 24 Dec 2025 09:44:28 +0000
+Message-ID: <473816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473815/commits/4424b24396ccf2934a013d71212ec93d795bda34
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python3-application/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.05`, triggered by a label in #473775.
 
-diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
-index 3101e29049d1..212a90f2bede 100644
---- a/pkgs/development/python-modules/python3-application/default.nix
-+++ b/pkgs/development/python-modules/python3-application/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   gitUpdater,
-+  setuptools,
-   zope-interface,
-   twisted,
- }:
-@@ -22,6 +23,8 @@ buildPythonPackage rec {
-     hash = "sha256-79Uu9zaBIuuc+1O5Y7Vp4Qg2/aOrwvmdi5G/4AvL+T4=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   dependencies = [
-     zope-interface
-     twisted
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473816
+base-commit: b9bd6c9143c7e5fb01b5ccef7b66152398e1e777
