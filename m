@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "EmperorParzival" <EmperorParzival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.langgraph-sdk: 0.2.15 -> 0.3.0; python3Packages.langgraph: 1.0.4 -> 1.0.5; python3Packages.langgraph-cli: 0.4.9 -> 0.4.11
-Date: Wed, 24 Dec 2025 21:38:26 +0000
-Message-ID: <472132.merged.1766612306@nixpkgs.nixlore.dev>
-In-Reply-To: <472132@nixpkgs.nixlore.dev>
-References: <472132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] keycloak: add plugin, updates, and support for Unix socket auth
+Date: Wed, 24 Dec 2025 22:11:17 +0000
+Message-ID: <472219.r3611630794@nixpkgs.nixlore.dev>
+In-Reply-To: <472219@nixpkgs.nixlore.dev>
+References: <472219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472132
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219#pullrequestreview-3611630794
+X-GitHub-Login: EmperorParzival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33ccc2e6f32cab144f61e0a3abdcd3c3120dee8c.
+Approved.
+
+Reviewed-by: EmperorParzival <EmperorParzival@users.noreply.github.com>
