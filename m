@@ -1,31 +1,46 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] super-productivity: add tebriel as maintainer
-Date: Wed, 24 Dec 2025 02:03:20 +0000
-Message-ID: <473739.patch.87e0d7f4b4f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] lego: 4.27.0 -> 4.29.0
+Date: Wed, 24 Dec 2025 02:03:21 +0000
+Message-ID: <473739.patch.1e8b8977cced@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/87e0d7f4b4f6f456b96b8c179ab3bc4b8d04e0cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/1e8b8977cceda13e5087990a8b992dee2333ed72
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ced6284b97530cd17542a47eb961e641117100a5)
+changelog: https://github.com/go-acme/lego/releases/tag/v4.28.0
+changelog: https://github.com/go-acme/lego/releases/tag/v4.28.1
+changelog: https://github.com/go-acme/lego/releases/tag/v4.29.0
+(cherry picked from commit 4d1288cba132b9f60f2b3fe67e55a1a9160205f5)
 ---
- pkgs/by-name/su/super-productivity/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/le/lego/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 777ee6009118..b4d163e4626f 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -170,6 +170,7 @@ buildNpmPackage rec {
-     maintainers = with lib.maintainers; [
-       offline
-       pineapplehunter
-+      tebriel
-     ];
-     mainProgram = "super-productivity";
+diff --git a/pkgs/by-name/le/lego/package.nix b/pkgs/by-name/le/lego/package.nix
+index 3be9fa4af401..7e821735c306 100644
+--- a/pkgs/by-name/le/lego/package.nix
++++ b/pkgs/by-name/le/lego/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "lego";
+-  version = "4.27.0";
++  version = "4.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "go-acme";
+     repo = "lego";
+     tag = "v${version}";
+-    hash = "sha256-mc/aWjYvgF5PSl6Ng9oLNWAlGDjnhzEouo9LXh/PFsE=";
++    hash = "sha256-czCOrgC3Xy42KigAe+tsPRdWqxgdHFl0KN3Ei2zeyy8=";
    };
+ 
+-  vendorHash = "sha256-648FrZqSatEYONzj03x8z8pV0WIvfYnIOcxERxYxSPw=";
++  vendorHash = "sha256-OnCtobizqDrqZTQenRPBTlUHvNx/xX34PYw8K4rgxSk=";
+ 
+   doCheck = false;
+ 
