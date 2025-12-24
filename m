@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lance-namespace-urllib3-client: 0.3.2 -> 0.4.0
-Date: Wed, 24 Dec 2025 16:03:41 +0000
-Message-ID: <473674.c3690162586@nixpkgs.nixlore.dev>
-In-Reply-To: <473674@nixpkgs.nixlore.dev>
-References: <473674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snitch: 0.1.9 -> 0.2.0
+Date: Wed, 24 Dec 2025 16:04:04 +0000
+Message-ID: <473851.c3690163090@nixpkgs.nixlore.dev>
+In-Reply-To: <473851@nixpkgs.nixlore.dev>
+References: <473851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473674#issuecomment-3690162586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473851#issuecomment-3690163090
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,99 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 473674`
-Commit: `6e9ecb7c3d247cb3189a89af0e3e0fbdf6bdff88`
+Command: `nixpkgs-review pr 473851`
+Commit: `c3de9fd9293df90a2dbe06440057a89e8586893d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lance-namespace
-- python312Packages.lance-namespace-urllib3-client
-- python312Packages.lance-namespace-urllib3-client.dist
-- python312Packages.lance-namespace.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+- snitch
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.lance-namespace
-- python312Packages.lance-namespace-urllib3-client
-- python312Packages.lance-namespace-urllib3-client.dist
-- python312Packages.lance-namespace.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+- snitch
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lance-namespace
-- python312Packages.lance-namespace-urllib3-client
-- python312Packages.lance-namespace-urllib3-client.dist
-- python312Packages.lance-namespace.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+- snitch
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.graphrag
-- python312Packages.graphrag.dist
-- python312Packages.lance-namespace
-- python312Packages.lance-namespace-urllib3-client
-- python312Packages.lance-namespace-urllib3-client.dist
-- python312Packages.lance-namespace.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python313Packages.lance-namespace
-- python313Packages.lance-namespace-urllib3-client
-- python313Packages.lance-namespace-urllib3-client.dist
-- python313Packages.lance-namespace.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
+- snitch
