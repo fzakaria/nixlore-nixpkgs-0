@@ -1,66 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glitchtip: 5.1.1 -> 5.2.1
-Date: Wed, 24 Dec 2025 03:25:17 +0000
-Message-ID: <473754.patch.343b224a6f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <473754@nixpkgs.nixlore.dev>
-References: <473754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages.compiler-rt: fix nolibc build
+Date: Wed, 24 Dec 2025 03:30:11 +0000
+Message-ID: <473755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473754/commits/343b224a6f6b4e14e3ae2f744cdb9c00f3d4c9ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473755
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glitchtip/frontend.nix | 6 +++---
- pkgs/by-name/gl/glitchtip/package.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+This PR fixes compiler-rt with stdenvNoLibc when using it with pkgsCross. Previously it would error because it was pulling libllvm in and libllvm has a .cmake file that expects shared libraries to be present:
 
-diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
-index c9f0cf3eeeea..07f14a72c636 100644
---- a/pkgs/by-name/gl/glitchtip/frontend.nix
-+++ b/pkgs/by-name/gl/glitchtip/frontend.nix
-@@ -9,18 +9,18 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "glitchtip-frontend";
--  version = "5.1.1";
-+  version = "5.2.1";
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-frontend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WKh5w6AVyKhkGvGsy2Wv4Z01UaKTctDSfEhOek2Y84w=";
-+    hash = "sha256-aqGgaVjJogG3mDooQVpR59SR0HDuMPfKuB1i0Z/AMs8=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-G2DZhHfTWi0qCAMs+IP7T2XEecBwTX12Dk3O0pD8ZJw=";
-+    hash = "sha256-urho5XwUJL7m8/xxv9EvH0MxQIW5TG7nOBSIa77RhJc=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
-index 89aecb2f3bb8..8c994708755e 100644
---- a/pkgs/by-name/gl/glitchtip/package.nix
-+++ b/pkgs/by-name/gl/glitchtip/package.nix
-@@ -84,14 +84,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glitchtip";
--  version = "5.1.1";
-+  version = "5.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-backend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P5J4nFXQHt+vP2W1bzdw4V9Pq+YnYsjgJPnU89RYofI=";
-+    hash = "sha256-FxkIbSrIyvLnD9n/Cb2udOhsnoC/bwGAfCRB1L/fhwo=";
-   };
- 
-   propagatedBuildInputs = pythonPackages;
+https://github.com/user-attachments/assets/8abcd3da-4714-48e5-b118-b1f97bf19927
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473755
+base-commit: f5a2f6a5c801148737151fdbea17fb2dd4c04afa
