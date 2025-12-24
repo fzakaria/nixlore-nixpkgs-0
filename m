@@ -1,15 +1,39 @@
-From: "ngaro" <ngaro@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] [Backport release-25.11] rumdl: 0.0.194 -> 0.0.195 (#472370)
-Date: Wed, 24 Dec 2025 02:04:03 +0000
-Message-ID: <473739.patch.dccd940f8eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] prl-tools: 26.1.2-57293 -> 26.2.0-57363
+Date: Wed, 24 Dec 2025 02:04:04 +0000
+Message-ID: <473739.patch.80f5cfbf544d@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/dccd940f8eba5d6880dc639c377485f3d8139920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/80f5cfbf544da8aa9021fc845985729f7714ae6e
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dccd940f8eba5d6880dc639c377485f3d8139920 is a merge and has no patch of its own.]
+(cherry picked from commit 76cb449b3c26ce6624e1d8284909c7ba70bcd19e)
+---
+ pkgs/by-name/pr/prl-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prl-tools/package.nix b/pkgs/by-name/pr/prl-tools/package.nix
+index eae7737c5ebb..a587c5413b93 100644
+--- a/pkgs/by-name/pr/prl-tools/package.nix
++++ b/pkgs/by-name/pr/prl-tools/package.nix
+@@ -40,13 +40,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prl-tools";
+-  version = "26.1.2-57293";
++  version = "26.2.0-57363";
+ 
+   # We download the full distribution to extract prl-tools-lin.iso from
+   # => ${dmg}/Parallels\ Desktop.app/Contents/Resources/Tools/prl-tools-lin.iso
+   src = fetchurl {
+     url = "https://download.parallels.com/desktop/v${lib.versions.major finalAttrs.version}/${finalAttrs.version}/ParallelsDesktop-${finalAttrs.version}.dmg";
+-    hash = "sha256-0sL6uKYw/D7gYYZyAWkxcP/KbJ1rBnlXIKYDu6MlTLQ=";
++    hash = "sha256-vxSLyqpKaf8azw0RvKMBHNa2x50HM6wwt+iH9rMyZQE=";
+   };
+ 
+   hardeningDisable = [
