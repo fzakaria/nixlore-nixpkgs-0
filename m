@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolibarr: 22.0.3 -> 22.0.4
-Date: Wed, 24 Dec 2025 15:26:24 +0000
-Message-ID: <473873.c3690097182@nixpkgs.nixlore.dev>
-In-Reply-To: <473873@nixpkgs.nixlore.dev>
-References: <473873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bugfix for issue #131353 : Terminal immediately closed when automatic launch for byobu was enabled
+Date: Wed, 24 Dec 2025 15:27:03 +0000
+Message-ID: <473739.closed.1766590023@nixpkgs.nixlore.dev>
+In-Reply-To: <473739@nixpkgs.nixlore.dev>
+References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473873#issuecomment-3690097182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739
+X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473873`
-Commit: `784ee28c6349097f49ebf3e973913e798ebde284`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolibarr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolibarr
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dolibarr
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dolibarr
+Closed without merging.
