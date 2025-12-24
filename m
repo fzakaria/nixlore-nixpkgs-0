@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.10.1 -> 2.10.2
-Date: Wed, 24 Dec 2025 03:23:13 +0000
-Message-ID: <471584.merged.1766546593@nixpkgs.nixlore.dev>
-In-Reply-To: <471584@nixpkgs.nixlore.dev>
-References: <471584@nixpkgs.nixlore.dev>
+Subject: Re: flameshot: No GSettings schemas are installed on the system
+Date: Wed, 24 Dec 2025 05:50:57 +0000
+Message-ID: <471817.c3688760815@nixpkgs.nixlore.dev>
+In-Reply-To: <471817@nixpkgs.nixlore.dev>
+References: <471817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471584
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471817#issuecomment-3688760815
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58fb1bcb518fecf64f5c621743180563b30cf03.
+> Well I updated, which seemingly fixed FreeCAD...
+
+I take it back, this did not help. It seems that FreeCAD opens, but attempting to import something into a project fails as reported. I wonder if that also needs a GApps wrapper. Is this related to #467263?
