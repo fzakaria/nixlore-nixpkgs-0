@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-passbolt-cli: 0.3.2 -> 0.4.0
-Date: Wed, 24 Dec 2025 12:37:32 +0000
-Message-ID: <473845.patch.35d011d4b2e9@nixpkgs.nixlore.dev>
-In-Reply-To: <473845@nixpkgs.nixlore.dev>
-References: <473845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: use tags instead of rev, remove unnecessary string interpolation
+Date: Wed, 24 Dec 2025 12:37:38 +0000
+Message-ID: <473846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473845/commits/35d011d4b2e94a552f92ecf9fd32d1eba2f4a1e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-passbolt-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/go/go-passbolt-cli/package.nix b/pkgs/by-name/go/go-passbolt-cli/package.nix
-index 6ec961336a9b..758107f8e537 100644
---- a/pkgs/by-name/go/go-passbolt-cli/package.nix
-+++ b/pkgs/by-name/go/go-passbolt-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "go-passbolt-cli";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "passbolt";
-     repo = "go-passbolt-cli";
-     rev = "v${version}";
--    hash = "sha256-BtMPOmp9dbi/HoNigEeGWIYXRh1/gorV8ycrtWw9I8s=";
-+    hash = "sha256-DTgvhmNzfr7ZXjVn+znXqFL+0bHBeGofFE521H7RUI4=";
-   };
- 
--  vendorHash = "sha256-wGSrhW7OsSjHlSKLkOf2AYIxU1m2lM1WGUsy16qxBwA=";
-+  vendorHash = "sha256-QLTKCb3hl/0JFO2XKfLiOtnwfR/v+WqUx4vuaO/MoXo=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+- Replaced `rev = "refs/tags/` with `tag = "` and removed string interpolations on tags where unnecessary.
+- Updated `maintainers/scripts/update-octave-packages` accordingly.
+
+I just left `postgre-sql` untouched because there is a comment stating that the use of git revs is on purpose.
+
+I didn't try to build all affected packages, but I did build 1 package for each 'type' of git provider.
+
+Changes were split into individual commits for ease of review. Let me know if they should be squashed or on the contrary, split into multiple PRs.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473846
+base-commit: 8ed887b91f9c6588625634cb431313f7b5dd0f01
