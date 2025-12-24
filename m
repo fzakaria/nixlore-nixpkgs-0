@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.yamlfix: 1.19.0 -> 1.19.1
-Date: Wed, 24 Dec 2025 20:09:44 +0000
-Message-ID: <473865.closed.1766606984@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 20:09:48 +0000
+Message-ID: <473865.reopened.1766606988@nixpkgs.nixlore.dev>
 In-Reply-To: <473865@nixpkgs.nixlore.dev>
 References: <473865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
