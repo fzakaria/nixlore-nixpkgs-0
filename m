@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdf2djvu
-Date: Wed, 24 Dec 2025 00:07:28 +0000
-Message-ID: <473713.c3688248286@nixpkgs.nixlore.dev>
-In-Reply-To: <473713@nixpkgs.nixlore.dev>
-References: <473713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xrizer: Allow multiarch builds to work
+Date: Wed, 24 Dec 2025 00:11:22 +0000
+Message-ID: <473714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473713#issuecomment-3688248286
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- pdf2djvu was removing in https://github.com/NixOS/nixpkgs/pull/468475
+Bot-based backport to `release-25.11`, triggered by a label in #473274.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473714
+base-commit: 177ae3cc6cd45c43ab1d4d08546085575e5f4830
