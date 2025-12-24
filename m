@@ -1,31 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] lcms2: move LDFLAGS into env for structuredAttrs
-Date: Wed, 24 Dec 2025 20:05:33 +0000
-Message-ID: <473918.patch.28d8286a15e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] libax25: move LDFLAGS into env for structuredAttrs
+Date: Wed, 24 Dec 2025 20:05:34 +0000
+Message-ID: <473918.patch.1557a916a646@nixpkgs.nixlore.dev>
 In-Reply-To: <473918@nixpkgs.nixlore.dev>
 References: <473918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473918/commits/28d8286a15e87fbddcd3750d038707ce4545070f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473918/commits/1557a916a6464b90d52b0fd8a2d2a3d6f15ddd18
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lc/lcms2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libax25/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/lc/lcms2/package.nix b/pkgs/by-name/lc/lcms2/package.nix
-index 89b0d2434e4c..bdb1ba358a73 100644
---- a/pkgs/by-name/lc/lcms2/package.nix
-+++ b/pkgs/by-name/lc/lcms2/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/by-name/li/libax25/package.nix b/pkgs/by-name/li/libax25/package.nix
+index 0248e8f70d79..c15baf540496 100644
+--- a/pkgs/by-name/li/libax25/package.nix
++++ b/pkgs/by-name/li/libax25/package.nix
+@@ -29,10 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # See https://trac.macports.org/ticket/60656
--  LDFLAGS = if stdenv.hostPlatform.isDarwin then "-Wl,-w" else null;
-+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { LDFLAGS = "-Wl,-w"; };
+   configureFlags = [ "--sysconfdir=/etc" ];
+ 
+-  LDFLAGS = lib.optionals stdenv.hostPlatform.isStatic [
+-    "-static-libgcc"
+-    "-static"
+-  ];
++  env = lib.optionalAttrs stdenv.hostPlatform.isStatic {
++    LDFLAGS = toString [
++      "-static-libgcc"
++      "-static"
++    ];
++  };
  
    meta = {
-     description = "Color management engine";
+     description = "AX.25 library for hamradio applications";
