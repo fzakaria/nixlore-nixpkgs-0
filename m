@@ -1,15 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 53.06 -> 53.08
-Date: Wed, 24 Dec 2025 05:08:54 +0000
-Message-ID: <472694.closed.1766552934@nixpkgs.nixlore.dev>
-In-Reply-To: <472694@nixpkgs.nixlore.dev>
-References: <472694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frugal: drop
+Date: Wed, 24 Dec 2025 07:32:00 +0000
+Message-ID: <472786.rc2645018155@nixpkgs.nixlore.dev>
+In-Reply-To: <472786.patch.4aa3a92433a4@nixpkgs.nixlore.dev>
+References: <472786@nixpkgs.nixlore.dev> <472786.patch.4aa3a92433a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472694
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472786#discussion_r2645018155
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -617,6 +614,7 @@ mapAliases {
+>    freeimage = throw "freeimage was removed due to numerous vulnerabilities"; # Added 2025-10-23
+>    freerdp3 = throw "'freerdp3' has been renamed to/replaced by 'freerdp'"; # Converted to throw 2025-10-27
+>    freerdpUnstable = throw "'freerdpUnstable' has been renamed to/replaced by 'freerdp'"; # Converted to throw 2025-10-27
+> +  frugal = throw "'frugal' was removed because upstream has been pulled"; # Added 2025-12-20
+
+https://github.com/cloudwego/frugal
+
+This exists and has received much attention
