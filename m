@@ -1,15 +1,15 @@
 From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_[Backport_release-25.11]_google-chrome:_143.0.7?= =?utf-8?q?499.146_->_143.0.7499.=E2=80=A6?=
-Date: Wed, 24 Dec 2025 02:03:36 +0000
-Message-ID: <473739.patch.e489d2cb8b99@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] [Backport release-25.11] notesnook: 3.2.4 -> 3.3.5 (#471509)
+Date: Wed, 24 Dec 2025 02:03:37 +0000
+Message-ID: <473739.patch.85e06b44fe1a@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/e489d2cb8b99005380125d44017d6acd24df514b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/85e06b44fe1a610c8c73ffdc2f101211ae7abc23
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e489d2cb8b99005380125d44017d6acd24df514b is a merge and has no patch of its own.]
+[nixlore: commit 85e06b44fe1a610c8c73ffdc2f101211ae7abc23 is a merge and has no patch of its own.]
