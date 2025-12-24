@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.7.4 -> 1.7.6
-Date: Wed, 24 Dec 2025 12:42:26 +0000
-Message-ID: <473811.c3689702318@nixpkgs.nixlore.dev>
-In-Reply-To: <473811@nixpkgs.nixlore.dev>
-References: <473811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-screenshot: remove
+Date: Wed, 24 Dec 2025 12:43:58 +0000
+Message-ID: <473840.c3689705600@nixpkgs.nixlore.dev>
+In-Reply-To: <473840@nixpkgs.nixlore.dev>
+References: <473840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473811#issuecomment-3689702318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473840#issuecomment-3689705600
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xiaoxiangmoe wants to merge this PR.
+[Yes.](https://github.com/linuxmint/mint-dev-tools/blob/1c1b86de477c9caeac397ab5f5940bd58a90cc32/usr/share/mint-dev-tools/manifests/mint-22.2-cinnamon/filesystem.manifest#L324)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/user-attachments/assets/dbe0952d-d253-493a-ab44-93a18bcb300a
