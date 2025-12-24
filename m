@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome: enable ibus to fix keyboard handling
-Date: Wed, 24 Dec 2025 22:33:39 +0000
-Message-ID: <473607.c3690571455@nixpkgs.nixlore.dev>
-In-Reply-To: <473607@nixpkgs.nixlore.dev>
-References: <473607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vigra: 1.12.2 -> 1.12.3
+Date: Wed, 24 Dec 2025 22:35:05 +0000
+Message-ID: <473927.c3690572548@nixpkgs.nixlore.dev>
+In-Reply-To: <473927@nixpkgs.nixlore.dev>
+References: <473927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473607#issuecomment-3690571455
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473927#issuecomment-3690572548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->We might want to add release notes.
+@ShamrockLee wants to merge this PR.
 
-Isn't this just a low-level implementation detail (that I wish I didn't have to know about)?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ShamrockLee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
