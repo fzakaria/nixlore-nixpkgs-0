@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaze: 6.2.0 -> 7.0.0
-Date: Wed, 24 Dec 2025 19:49:13 +0000
-Message-ID: <473914.patch.f9d311b5073d@nixpkgs.nixlore.dev>
-In-Reply-To: <473914@nixpkgs.nixlore.dev>
-References: <473914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock-minimal: 0-unstable-2025-09-09 -> 0-unstable-2025-12-21
+Date: Wed, 24 Dec 2025 19:52:13 +0000
+Message-ID: <473903.c3690433821@nixpkgs.nixlore.dev>
+In-Reply-To: <473903@nixpkgs.nixlore.dev>
+References: <473903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473914/commits/f9d311b5073dd5df654325dd5a5125580a3b781b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473903#issuecomment-3690433821
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index 4dfd94c39534..f2e519bf5364 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (final: {
-   pname = "glaze";
--  version = "6.2.0";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${final.version}";
--    hash = "sha256-gxSmCKzehnDfoexEm1V2cs91qDUzRJrtFjCsM1NHI9Y=";
-+    hash = "sha256-bYXXQmrVnrBTW/r+fgRBPYfKGPtHvEDw0Sk6BYTMm/4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2709
