@@ -1,19 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchFromGitHub: converge arguments that determines `useFetchGit`
-Date: Wed, 24 Dec 2025 23:23:00 +0000
-Message-ID: <456226.r3611668777@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 23:38:57 +0000
+Message-ID: <456226.c3690614363@nixpkgs.nixlore.dev>
 In-Reply-To: <456226@nixpkgs.nixlore.dev>
 References: <456226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#pullrequestreview-3611668777
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456226#issuecomment-3690614363
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you!
 
-I did a little testing; I think this holds together. @ShamrockLee I'm looking for you to self-merge when you think it's ready. I don't have a harness that's good enough at detecting FOD breaks to merge it myself. Bu you do have the ✅ from me.
+> I don't have a harness that's good enough at detecting FOD breaks to merge it myself.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Regrettably, I currently rely on post-merging complaints to detect out-of-test-coverage behavioral changes. The good news is that this PR causes zero rebuilds, which is a lot safer to merge.
