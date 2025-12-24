@@ -1,58 +1,28 @@
-From: "pinage404" <pinage404@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-gamble: use finalAttrs
-Date: Wed, 24 Dec 2025 21:14:47 +0000
-Message-ID: <473933.patch.c15650c3e17f@nixpkgs.nixlore.dev>
-In-Reply-To: <473933@nixpkgs.nixlore.dev>
-References: <473933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.22.2 -> 0.22.3
+Date: Wed, 24 Dec 2025 21:16:43 +0000
+Message-ID: <473923.c3690505856@nixpkgs.nixlore.dev>
+In-Reply-To: <473923@nixpkgs.nixlore.dev>
+References: <473923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473933/commits/c15650c3e17f2c42ba6fc517a89c0fa4b07f7b70
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473923#issuecomment-3690505856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-gamble/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+@mrcjkb wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/git-gamble/package.nix b/pkgs/by-name/gi/git-gamble/package.nix
-index 436cd353f2bf..12254ca22105 100644
---- a/pkgs/by-name/gi/git-gamble/package.nix
-+++ b/pkgs/by-name/gi/git-gamble/package.nix
-@@ -8,19 +8,16 @@
-   nix-update-script,
- }:
- 
--let
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "git-gamble";
-   version = "2.11.0";
- 
-   src = fetchFromGitLab {
-     owner = "pinage404";
-     repo = "git-gamble";
--    rev = "version/${version}";
-+    rev = "version/${finalAttrs.version}";
-     hash = "sha256-b7jGrt8uJ9arH4EEsOOPCIcQmhwrrJb8uXcSsZPFrNQ=";
-   };
--in
--rustPlatform.buildRustPackage {
--  pname = "git-gamble";
--  inherit version src;
- 
-   cargoHash = "sha256-lf66me4ot5lvrz2JTj8MreaHyVwOcFSVfPGX9lBTKug=";
- 
-@@ -63,10 +60,10 @@ rustPlatform.buildRustPackage {
-   meta = {
-     description = "Tool that blends TDD (Test Driven Development) + TCR (`test && commit || revert`)";
-     homepage = "https://git-gamble.is-cool.dev";
--    changelog = "https://gitlab.com/pinage404/git-gamble/-/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://gitlab.com/pinage404/git-gamble/-/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.isc;
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
-     maintainers = [ lib.maintainers.pinage404 ];
-     mainProgram = "git-gamble";
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrcjkb is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
