@@ -1,27 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] figtree: init at 2.0.3
-Date: Wed, 24 Dec 2025 19:14:58 +0000
-Message-ID: <473902.c3690399043@nixpkgs.nixlore.dev>
-In-Reply-To: <473902@nixpkgs.nixlore.dev>
-References: <473902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] cryptsetup: 2.8.1 -> 2.8.2
+Date: Wed, 24 Dec 2025 19:21:59 +0000
+Message-ID: <473690.r3611488144@nixpkgs.nixlore.dev>
+In-Reply-To: <473690@nixpkgs.nixlore.dev>
+References: <473690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473902#issuecomment-3690399043
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473690#pullrequestreview-3611488144
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473902`
-Commit: `39952779f15c4ded920d30b24337216d9b8cff65`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- figtree
+Reviewed-by: numinit <numinit@users.noreply.github.com>
