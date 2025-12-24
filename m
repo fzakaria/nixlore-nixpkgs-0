@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: 3.27 -> 3.27.2
-Date: Wed, 24 Dec 2025 09:21:01 +0000
-Message-ID: <473780.merged.1766568061@nixpkgs.nixlore.dev>
-In-Reply-To: <473780@nixpkgs.nixlore.dev>
-References: <473780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] signal-desktop-bin: 7.80.0 -> 7.83.0
+Date: Wed, 24 Dec 2025 09:24:08 +0000
+Message-ID: <473803.merged.1766568248@nixpkgs.nixlore.dev>
+In-Reply-To: <473803@nixpkgs.nixlore.dev>
+References: <473803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473803
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bbe3123a472506f9a92a61cea2465d2c7646af3.
+Merged into release-25.11 as 654abd6c3b33fc7600c52d37554e42b37ac3b12a.
