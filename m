@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 7445 -> 7527
-Date: Wed, 24 Dec 2025 12:12:41 +0000
-Message-ID: <473838.patch.627cec58a8ef@nixpkgs.nixlore.dev>
-In-Reply-To: <473838@nixpkgs.nixlore.dev>
-References: <473838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: init at 0.2.0
+Date: Wed, 24 Dec 2025 12:12:49 +0000
+Message-ID: <473806.c3689630912@nixpkgs.nixlore.dev>
+In-Reply-To: <473806@nixpkgs.nixlore.dev>
+References: <473806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473838/commits/627cec58a8ef30738338643ccd8a75507eb3adc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473806#issuecomment-3689630912
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 5047b1a9aa63..7b9178f65744 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -74,13 +74,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "7445";
-+  version = "7527";
- 
-   src = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-oHQtfGu1altWwHUl4z2ApLVp8ISfd+l9t+k5NqtbWgA=";
-+    hash = "sha256-Nl4l812wZvqZs1Y7HOAf2g9zXLY4EwvfxX+So0tdT0U=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473806`
+Commit: [`a772721da00be196b2213a6abcccf6c99db74b39`](https://github.com/NixOS/nixpkgs/commit/a772721da00be196b2213a6abcccf6c99db74b39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a772721da00be196b2213a6abcccf6c99db74b39..pull/473806/head))
+Merge: [`e2de5846214a6dfded44c3c5d930cc0bd0c3d124`](https://github.com/NixOS/nixpkgs/commit/e2de5846214a6dfded44c3c5d930cc0bd0c3d124)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20485714369
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pangolin-cli
