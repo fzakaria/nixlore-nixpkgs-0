@@ -1,17 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "bemeritus" <bemeritus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfuse3: 3.4.0 -> 3.4.1
-Date: Wed, 24 Dec 2025 14:11:26 +0000
-Message-ID: <473701.r3611059765@nixpkgs.nixlore.dev>
-In-Reply-To: <473701@nixpkgs.nixlore.dev>
-References: <473701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e-imzo-manager: 1.0.2 -> 1.1.0
+Date: Wed, 24 Dec 2025 14:14:26 +0000
+Message-ID: <473786.r3611064635@nixpkgs.nixlore.dev>
+In-Reply-To: <473786@nixpkgs.nixlore.dev>
+References: <473786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473701#pullrequestreview-3611059765
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473786#pullrequestreview-3611064635
+X-GitHub-Login: bemeritus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+Reviewed-by: bemeritus <bemeritus@users.noreply.github.com>
