@@ -1,36 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigpemu: 1.19 -> 1.21
-Date: Wed, 24 Dec 2025 02:21:01 +0000
-Message-ID: <473730.r3609752814@nixpkgs.nixlore.dev>
-In-Reply-To: <473730@nixpkgs.nixlore.dev>
-References: <473730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sdrplay: fix missing udev rules (#472729)
+Date: Wed, 24 Dec 2025 02:28:32 +0000
+Message-ID: <473743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473730#pullrequestreview-3609752814
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #472818.
 
-Updated and playing as expected!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result for [#473730](https://github.com/NixOS/nixpkgs/pull/473730)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 473730`
-Commit: [`84a84491a3b11e7ed48d11a4eff12273395c3fb7`](https://github.com/NixOS/nixpkgs/commit/84a84491a3b11e7ed48d11a4eff12273395c3fb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84a84491a3b11e7ed48d11a4eff12273395c3fb7..pull/473730/head))
-Merge: [`da0e45fa682b39101b87231ef9143e9d149193fb`](https://github.com/NixOS/nixpkgs/commit/da0e45fa682b39101b87231ef9143e9d149193fb)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/20476359674
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bigpemu
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/473743
+base-commit: a9a04b751042d2d1edcb7ae12cac84bcc9947ef5
