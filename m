@@ -1,17 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] v4l related changes
-Date: Tue, 23 Dec 2025 15:30:54 +0000
-Message-ID: <452012.c3687049556@nixpkgs.nixlore.dev>
-In-Reply-To: <452012@nixpkgs.nixlore.dev>
-References: <452012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unearth: 0.17.5 -> 0.18.0
+Date: Wed, 24 Dec 2025 07:27:37 +0000
+Message-ID: <451731.c3688933487@nixpkgs.nixlore.dev>
+In-Reply-To: <451731@nixpkgs.nixlore.dev>
+References: <451731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452012#issuecomment-3687049556
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451731#issuecomment-3688933487
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not just use separate outputs?
-
-what do you mean?
+https://github.com/frostming/unearth/releases/tag/0.18.2 released
