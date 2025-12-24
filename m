@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_cvc5:_1.3.1_=E2=86=92_1.3.?= =?utf-8?q?2?=
-Date: Wed, 24 Dec 2025 10:52:53 +0000
-Message-ID: <473829@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_cvc5:_1.3.1_=E2=86=92_1.3.2?=
+Date: Wed, 24 Dec 2025 10:52:54 +0000
+Message-ID: <473829.patch.3503fa7627e7@nixpkgs.nixlore.dev>
+In-Reply-To: <473829@nixpkgs.nixlore.dev>
+References: <473829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473829/commits/3503fa7627e7747c2be929534c63b5991e069ac4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471803.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dcaea930a09bcc42cebd501b0451c74c1c1ffa99)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473829
-base-commit: f50859c3abbaaee254106843688e48430529872e
+ pkgs/by-name/cv/cvc5/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cv/cvc5/package.nix b/pkgs/by-name/cv/cvc5/package.nix
+index 52983f935a73..b9156237f890 100644
+--- a/pkgs/by-name/cv/cvc5/package.nix
++++ b/pkgs/by-name/cv/cvc5/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cvc5";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cvc5";
+     repo = "cvc5";
+     tag = "cvc5-${version}";
+-    hash = "sha256-nxJjrpWZfYPuuKN4CWxOHEuou4r+MdK0AjdEPZHZbHI=";
++    hash = "sha256-Um1x+XgQ5yWSoqtx1ZWbVAnNET2C4GVasIbn0eNfico=";
+   };
+ 
+   nativeBuildInputs = [
