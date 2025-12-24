@@ -1,27 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openrgb: bump mbedtls, build with Qt 6
-Date: Wed, 24 Dec 2025 04:12:21 +0000
-Message-ID: <450962.rc2644746266@nixpkgs.nixlore.dev>
-In-Reply-To: <450962.patch.82c85ef8536e@nixpkgs.nixlore.dev>
-References: <450962@nixpkgs.nixlore.dev> <450962.patch.82c85ef8536e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev24 -> 1.8.dev25
+Date: Wed, 24 Dec 2025 23:49:24 +0000
+Message-ID: <451052.c3690620778@nixpkgs.nixlore.dev>
+In-Reply-To: <451052@nixpkgs.nixlore.dev>
+References: <451052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450962#discussion_r2644746266
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451052#issuecomment-3690620778
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrgb-plugin-effects/package.nix b/pkgs/by-name/op/openrgb-plugin-effects/package.nix
-> @@ -2,11 +2,12 @@
-> [...]
->    stdenv,
->    fetchFromGitLab,
-> -  libsForQt5,
->    openrgb,
->    glib,
->    openal,
->    pkg-config,
-> +  kdePackages,
+As mentioned above, `portmod` was failing before.
 
-kdePackages is not meant to be used as a proxy for qt6Packages, search.nixos.org just does not display such aliases properly.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 451052`
+Commit: `cf8f79b9e84ed328d33e2ea71a9e8b4aa1661be6`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- portmod
+- portmod.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.python-sat
+- python312Packages.python-sat.dist
+- python313Packages.python-sat
+- python313Packages.python-sat.dist
