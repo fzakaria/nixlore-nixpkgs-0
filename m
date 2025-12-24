@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 315.251204.0 -> 317.251217.0
-Date: Wed, 24 Dec 2025 02:51:28 +0000
-Message-ID: <473748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tutanota-desktop: 315.251204.0 -> 317.251217.0
+Date: Wed, 24 Dec 2025 02:51:29 +0000
+Message-ID: <473748.patch.796764bdd18a@nixpkgs.nixlore.dev>
+In-Reply-To: <473748@nixpkgs.nixlore.dev>
+References: <473748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473748/commits/796764bdd18ab083a5d8fea6095d948d24948d11
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473616.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fc835d293a5ab75ec36199f2da5de5f120a5dc22)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473748
-base-commit: a9a04b751042d2d1edcb7ae12cac84bcc9947ef5
+ pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
+index 07547a27c877..a0b7883b676b 100644
+--- a/pkgs/by-name/tu/tutanota-desktop/package.nix
++++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
+@@ -8,11 +8,11 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "tutanota-desktop";
+-  version = "315.251204.0";
++  version = "317.251217.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
+-    hash = "sha256-abXveYT07uLrM5jJb9gd/u+CzhFnFQj2Zcg+AMp+UC4=";
++    hash = "sha256-XvMeH3WPTO1W7B0QhnJjbXz7k9ViJqOHBHxvopuDjSc=";
+   };
+ 
+   extraPkgs = pkgs: [ pkgs.libsecret ];
