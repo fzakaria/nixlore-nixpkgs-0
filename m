@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rospkg: 1.6.0 -> 1.6.1
-Date: Wed, 24 Dec 2025 16:26:05 +0000
-Message-ID: <473883.patch.dc90274e2c28@nixpkgs.nixlore.dev>
-In-Reply-To: <473883@nixpkgs.nixlore.dev>
-References: <473883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc{914,HEAD}: fix Cabal Paths_ patch for darwin
+Date: Wed, 24 Dec 2025 16:28:07 +0000
+Message-ID: <473876.r3611326388@nixpkgs.nixlore.dev>
+In-Reply-To: <473876@nixpkgs.nixlore.dev>
+References: <473876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473883/commits/dc90274e2c28c6d791b3895eaa4f0111aa43b6a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473876#pullrequestreview-3611326388
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rospkg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/rospkg/default.nix b/pkgs/development/python-modules/rospkg/default.nix
-index 06c95ad2f8a8..00b89b41f05f 100644
---- a/pkgs/development/python-modules/rospkg/default.nix
-+++ b/pkgs/development/python-modules/rospkg/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "rospkg";
--  version = "1.6.0";
-+  version = "1.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ros-infrastructure";
-     repo = "rospkg";
-     tag = version;
--    hash = "sha256-6nfdY+p3P3iGuj+7Lo7ybsZ+1x104m7WzGgxr8dDDuw=";
-+    hash = "sha256-YRBmL+aXQ/0rxivERja9ng+GqL8NQGmNYhKjMY7+6nc=";
-   };
- 
-   build-system = [ setuptools ];
+I haven't read all of the patch in detail but this looks very sensible to me.
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
