@@ -1,29 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3.pkgs.beets: allow to override passthru
-Date: Wed, 24 Dec 2025 07:22:41 +0000
-Message-ID: <467091.rc2645002019@nixpkgs.nixlore.dev>
-In-Reply-To: <467091.rc2644109125@nixpkgs.nixlore.dev>
-References: <467091@nixpkgs.nixlore.dev> <467091.rc2644109125@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 07:23:23 +0000
+Message-ID: <467091.c3688924517@nixpkgs.nixlore.dev>
+In-Reply-To: <467091@nixpkgs.nixlore.dev>
+References: <467091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091#discussion_r2645002019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091#issuecomment-3688924517
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
-> @@ -106,7 +106,14 @@
-> [...]
->  }:
->  
-> -buildPythonPackage rec {
-> +let
-> +  # Avoid using `rec`, so that using e.g `passthru` or any other attributes
-> +  # defined inside, will have to be done via the beets argument, which can be
-> +  # overriden. Until `finalAttrs` support reaches `buildPythonPackage`, there
-> +  # is no way to avoid this.
+> Kind of rough usage here; probably worth a comment or a `passthru.tests` attribute. Still nice to be able to do this.
 
-> Nice to have a link to the relevant issue here.
-
-I agree!
+I agree, your PR will make this UX better :).
