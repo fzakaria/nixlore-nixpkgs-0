@@ -1,33 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.beta: 2025.2.2.6 -> 2025.2.3.6
-Date: Wed, 24 Dec 2025 23:33:35 +0000
-Message-ID: <473956.patch.bf51962089f1@nixpkgs.nixlore.dev>
-In-Reply-To: <473956@nixpkgs.nixlore.dev>
-References: <473956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.27.1 -> 1.28.0
+Date: Wed, 24 Dec 2025 23:33:56 +0000
+Message-ID: <473921.c3690611511@nixpkgs.nixlore.dev>
+In-Reply-To: <473921@nixpkgs.nixlore.dev>
+References: <473921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473956/commits/bf51962089f10fa483e368d3c52624948ccff254
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473921#issuecomment-3690611511
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index f7ac5d8cf7be..6a33ad3b6626 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -20,8 +20,8 @@ let
-     sha256Hash = "sha256-pvnUDYeFbxOnw2dP9BeKFushnTHmpDrBwmnNWDx8pbQ=";
-   };
-   betaVersion = {
--    version = "2025.2.2.6"; # "Android Studio Otter 2 Feature Drop | 2025.2.2 RC 2"
--    sha256Hash = "sha256-ciu+To5Kcus8FPDz1D43AD+qOqfPHaW4JsEBr9fx2PE=";
-+    version = "2025.2.3.6"; # "Android Studio Otter 3 Feature Drop | 2025.2.3 RC 1"
-+    sha256Hash = "sha256-UysTlKH2h+8FElFgYYTiP4LCPYCssMRSrSA4lwsk6ek=";
-   };
-   latestVersion = {
-     version = "2025.2.3.5"; # "Android Studio Otter 3 Feature Drop | 2025.2.3 Canary 5"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473921 --additional-package nixosTests.freshrss`
+Commit: `0ffe605ebe646845218b10a2f76fd43eb8a7c1a9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 tests built:
+
+- nixosTests.freshrss.caddy-sqlite
+- nixosTests.freshrss.extensions
+- nixosTests.freshrss.http-auth
+- nixosTests.freshrss.nginx-sqlite
+- nixosTests.freshrss.none-auth
+- nixosTests.freshrss.pgsql
+
+  :white_check_mark: 1 package built:
+
+- freshrss
