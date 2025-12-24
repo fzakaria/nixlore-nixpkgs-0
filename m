@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.iamdata: 0.1.202512231 -> 0.1.202512241
-Date: Wed, 24 Dec 2025 19:45:32 +0000
-Message-ID: <473913.patch.eecae9bb58d0@nixpkgs.nixlore.dev>
-In-Reply-To: <473913@nixpkgs.nixlore.dev>
-References: <473913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.garth: 0.5.19 -> 0.5.20
+Date: Wed, 24 Dec 2025 19:47:21 +0000
+Message-ID: <473783.r3611507827@nixpkgs.nixlore.dev>
+In-Reply-To: <473783@nixpkgs.nixlore.dev>
+References: <473783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473913/commits/eecae9bb58d0eed7dc36f3761960a80dc21c3c14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473783#pullrequestreview-3611507827
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512231...v0.1.202512241
+Approved.
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512241
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change looks good to me.
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 76ae1451092f..e70b6af4c618 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512231";
-+  version = "0.1.202512241";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-TR36VDYNLyPIEcE1cJp8n2lHOG0LOBd/VyuWuOaNKD4=";
-+    hash = "sha256-q6spPE5sIQP2c/u4gbGIe4MOwM8dfQqg1cvAur1iD/k=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
