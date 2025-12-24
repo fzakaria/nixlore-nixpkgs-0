@@ -1,55 +1,41 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] workflows/lint: fully skip the `commits` job in Merge Queues
-Date: Wed, 24 Dec 2025 02:03:30 +0000
-Message-ID: <473739.patch.1cb7760d4715@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] deploy-rs: 0-unstable-2024-06-05 -> 0-unstable-2025-12-18
+Date: Wed, 24 Dec 2025 02:03:31 +0000
+Message-ID: <473739.patch.a8efe46a5cdc@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/1cb7760d47155c24ee2ce10395cb8a9a6555a54f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/a8efe46a5cdc1e425e5b81fe3392f4811673c89a
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to 7cf59724104ef43e73e96176acbb8a5be79b1921
-
-While the JS script already returned early, we can save a few resources
-by skipping the job entirely when there's no `pull_request` context.
-
-(cherry picked from commit 7cfe9b8c8531a6b6d97fbaaed20779d594ab1e76)
+https://github.com/serokell/deploy-rs/compare/6bc76b872374845ba9d645a2f012b764fecd765f...d5eff7f948535b9c723d60cd8239f8f11ddc90fa
+(cherry picked from commit 8f66e799dc53b63b6ef5a6a5d6372bab79d17b70)
 ---
- .github/workflows/lint.yml       | 5 +++++
- ci/github-script/lint-commits.js | 3 +--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/de/deploy-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
-index c0e82c194eae..3e733c06cf6b 100644
---- a/.github/workflows/lint.yml
-+++ b/.github/workflows/lint.yml
-@@ -126,6 +126,11 @@ jobs:
-           fi
+diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
+index ecd717721468..f5e6522fdbe4 100644
+--- a/pkgs/by-name/de/deploy-rs/package.nix
++++ b/pkgs/by-name/de/deploy-rs/package.nix
+@@ -6,13 +6,13 @@
  
-   commits:
-+    # Only check commits if we have access to the pull_request context.
-+    #
-+    # Luckily there's no need to lint commit messages in the Merge Queue, because
-+    # changes to the target branch can't change commit messages on the base branch.
-+    if: ${{ github.event.pull_request.number }}
-     runs-on: ubuntu-slim
-     timeout-minutes: 5
-     steps:
-diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
-index 1824c538b22f..4905517a142e 100644
---- a/ci/github-script/lint-commits.js
-+++ b/ci/github-script/lint-commits.js
-@@ -9,8 +9,7 @@ const { classify } = require('../supportedBranches.js')
-  * }} CheckCommitMessagesProps
-  */
- async function checkCommitMessages({ github, context, core }) {
--  // Do not run on merge groups: it'd be much harder, and there is no need
--  // (changes to the target branch can't change commit messages on the base branch).
-+  // This check should only be run when we have the pull_request context.
-   const pull_number = context.payload.pull_request?.number
-   if (!pull_number) {
-     core.info('This is not a pull request. Skipping checks.')
+ rustPlatform.buildRustPackage {
+   pname = "deploy-rs";
+-  version = "0-unstable-2025-06-05";
++  version = "0-unstable-2025-12-18";
+ 
+   src = fetchFromGitHub {
+     owner = "serokell";
+     repo = "deploy-rs";
+-    rev = "6bc76b872374845ba9d645a2f012b764fecd765f";
+-    hash = "sha256-hXh76y/wDl15almBcqvjryB50B0BaiXJKk20f314RoE=";
++    rev = "d5eff7f948535b9c723d60cd8239f8f11ddc90fa";
++    hash = "sha256-znKOwPXQnt3o7lDb3hdf19oDo0BLP4MfBOYiWkEHoik=";
+   };
+ 
+   cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
