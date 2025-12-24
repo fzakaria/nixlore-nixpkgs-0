@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.httpx-aiohttp: 0.1.9 -> 0.1.12
-Date: Wed, 24 Dec 2025 03:05:37 +0000
-Message-ID: <471562.merged.1766545537@nixpkgs.nixlore.dev>
-In-Reply-To: <471562@nixpkgs.nixlore.dev>
-References: <471562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanobind: 2.10.1 -> 2.10.2
+Date: Wed, 24 Dec 2025 03:18:04 +0000
+Message-ID: <471584.r3609813476@nixpkgs.nixlore.dev>
+In-Reply-To: <471584@nixpkgs.nixlore.dev>
+References: <471584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471562
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471584#pullrequestreview-3609813476
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8668475f7bc53cc1a7b7b1eef38515f829ad841f.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
