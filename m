@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] python313Packages.pysigma: 0.11.23 -> 1.0.2
-Date: Wed, 24 Dec 2025 20:30:56 +0000
-Message-ID: <473396.reopened.1766608256@nixpkgs.nixlore.dev>
-In-Reply-To: <473396@nixpkgs.nixlore.dev>
-References: <473396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Wed, 24 Dec 2025 20:58:12 +0000
+Message-ID: <473267.rc2646250047@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2645662110@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2645662110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2646250047
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -139,17 +143,47 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    setupHook = writeText "setup-hook" ''
+>      export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
+>    '';
+>  
+> +  # While it seems like you could use stdenv.hostPlatform.parsed.cpu.arch for the next variable, you can't, as this always sets the correct host CPU, even if you're using i686 packages on x86_64
+> +  # This may not be correct on every CPU architecture as per, https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
+> +  postInstall = ''
+> +    cp "$out/share/openxr/1/openxr_monado.json" "$out/share/openxr/1/openxr_monado.${builtins.elemAt (lib.strings.splitString "-" stdenv.hostPlatform.system) 0}.json"
+
+Weird, I wonder why that works but `stdenv.hostPlatform.parsed.cpu.arch` doesn't.
