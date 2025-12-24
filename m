@@ -1,27 +1,29 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Wed, 24 Dec 2025 21:15:28 +0000
-Message-ID: <470774.c3690504747@nixpkgs.nixlore.dev>
-In-Reply-To: <470774@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 21:22:22 +0000
+Message-ID: <470774.rc2646267215@nixpkgs.nixlore.dev>
+In-Reply-To: <470774.patch.cea11ca72938@nixpkgs.nixlore.dev>
+References: <470774@nixpkgs.nixlore.dev> <470774.patch.cea11ca72938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3690504747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#discussion_r2646267215
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MattSturgeon I applied your suggestions in a new commit (since I have a hard time trying to squeeze it into the existing commits).
-> 
-> I hope that's ok, otherwise I can try going through it piece-by-piece.
+> diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+> @@ -300,7 +291,7 @@ stdenvNoCC.mkDerivation rec {
+>        -Dintellij.build.skip.build.steps=mac_artifacts,mac_dmg,mac_sit,windows_exe_installer,windows_sign,repair_utility_bundle_step,sources_archive \
+>        -Dintellij.build.unix.snaps=false \
+>        --java-argfile-target=java_argfile \
+> -      /build/source \
+> +      $PWD \
 
-Awesome, thanks!
+When passing a variable as an argument to a shell command, we should quote it to prevent it being split into multiple arguments if it contains whitespace.
 
-A separate "fixup" commit does technically conflict with https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions:
+In this case, it's probably safe to assume `$PWD` has no whitespace. But as a general best practice, always quote variable expansion unless you know what you're doing.
 
-> - Create one commit for each logical unit.
-> - If you have commits `pkg-name: oh, forgot to insert whitespace`: squash commits in this case.
->   Use `git rebase -i`. See [Squashing Commits](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History#_squashing) for additional information.
-
-So it'd be _better_ if the changes were squashed into the relevant commits, if possible. I try not to _block_ on relatively minor stuff, but still prefer we get it right when possible.
+```suggestion
+      "$PWD" \
+```
