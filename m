@@ -1,19 +1,28 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_xivlauncher_1.2.1_=E2=86=92_1.3.1?=
-Date: Wed, 24 Dec 2025 06:57:24 +0000
-Message-ID: <473669.c3688876722@nixpkgs.nixlore.dev>
-In-Reply-To: <473669@nixpkgs.nixlore.dev>
-References: <473669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gogup: 0.28.1 -> 0.28.2
+Date: Wed, 24 Dec 2025 06:57:28 +0000
+Message-ID: <473779.c3688876861@nixpkgs.nixlore.dev>
+In-Reply-To: <473779@nixpkgs.nixlore.dev>
+References: <473779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473669#issuecomment-3688876722
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473779#issuecomment-3688876861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're aware of this, and the package has been updated to 1.3.0 already (#472659, #473405). An update to 1.3.1 will follow as soon as one of us has time, or the automatic update bot picks it up.
+@phanirithvij wants to merge this PR.
 
-Depending on your system configuration, it will take some more days until the update is available for you: refer to https://nixpkgs-tracker.ocfox.me/?pr=472659 or https://nixpkgs-tracker.ocfox.me/?pr=473405 for the current status of the 1.3.0 update.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
 
-Until then, you should be able to disable Dalamud in order to launch the game, or use one of the workarounds posted in the XIVLauncher & Dalamud Discord server.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
