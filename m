@@ -1,25 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: init at 2.12
-Date: Wed, 24 Dec 2025 08:28:03 +0000
-Message-ID: <473703.c3689078311@nixpkgs.nixlore.dev>
-In-Reply-To: <473703@nixpkgs.nixlore.dev>
-References: <473703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pangolin-cli: init at 0.2.0
+Date: Wed, 24 Dec 2025 08:28:57 +0000
+Message-ID: <473806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473703#issuecomment-3689078311
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473806
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When built with `cudaSupport`, some `onnxscript` tests crash with:
-```
-onnxscript/rewriter/rules/common/_basic_rules_test.py .......s....Fatal Python error: Aborted
+This adds the Pangolin CLI, a VPN client for accessing private resources in Pangolin.
 
-Current thread 0x00007ffff7603740 (most recent call first):
-  File "/nix/store/7smdv1zy2z48jxghc0daj61rd30c8dd0-python3.13-onnxruntime-1.22.2/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 561 in _create_inference_session
-  File "/nix/store/7smdv1zy2z48jxghc0daj61rd30c8dd0-python3.13-onnxruntime-1.22.2/lib/python3.13/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 472 in __init__
-  File "/build/source/onnxscript/rewriter/testing.py", line 124 in _ort_session_initializer
-  File "/build/source/onnxscript/rewriter/testing.py", line 86 in assert_numerically_equal
-  File "/build/source/onnxscript/rewriter/rules/common/_basic_rules_test.py", line 482 in test_reshape_reshape_rule
-```
+Adding this package requires a small, cherry-picked patch to get the deps derivation built, this patch can get removed in a future release.
+
+Docs: https://docs.pangolin.net/manage/clients/understanding-clients
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473806
+base-commit: f92e02488663e3b290fde1640e53c9ccb010b00b
