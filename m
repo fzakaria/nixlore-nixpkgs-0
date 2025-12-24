@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] n8n: mark vulnerable to CVE-2025-68613
-Date: Wed, 24 Dec 2025 10:23:08 +0000
-Message-ID: <473821.c3689360991@nixpkgs.nixlore.dev>
-In-Reply-To: <473821@nixpkgs.nixlore.dev>
-References: <473821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] n8n: 1.119.2 -> 1.120.4
+Date: Wed, 24 Dec 2025 10:23:35 +0000
+Message-ID: <473820.merged.1766571815@nixpkgs.nixlore.dev>
+In-Reply-To: <473820@nixpkgs.nixlore.dev>
+References: <473820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473821#issuecomment-3689360991
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473820
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently line breaks in the footer are not respected :)
+Merged into release-25.11 as f50859c3abbaaee254106843688e48430529872e.
