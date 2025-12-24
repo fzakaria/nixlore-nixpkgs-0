@@ -1,15 +1,19 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-git: fix tag fetching and restore .git hash compatibility for `postCheckout` PR
-Date: Wed, 24 Dec 2025 01:57:14 +0000
-Message-ID: <473411.c3688396948@nixpkgs.nixlore.dev>
-In-Reply-To: <473411@nixpkgs.nixlore.dev>
-References: <473411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: 1.2.0 -> 1.3.0
+Date: Wed, 24 Dec 2025 01:59:12 +0000
+Message-ID: <473465.r3609725485@nixpkgs.nixlore.dev>
+In-Reply-To: <473465@nixpkgs.nixlore.dev>
+References: <473465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473411#issuecomment-3688396948
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473465#pullrequestreview-3609725485
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, restores previous behavior for my derivations without having to manually set fetchTags.
+Approved.
+
+Works as intended :}
+
+Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
