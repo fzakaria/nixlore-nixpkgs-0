@@ -1,57 +1,39 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.python3-application: fix build by adding setuptools
-Date: Wed, 24 Dec 2025 09:41:37 +0000
-Message-ID: <473815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.python3-application: fix build by adding setuptools
+Date: Wed, 24 Dec 2025 09:41:38 +0000
+Message-ID: <473815.patch.4424b24396cc@nixpkgs.nixlore.dev>
+In-Reply-To: <473815@nixpkgs.nixlore.dev>
+References: <473815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473815/commits/4424b24396ccf2934a013d71212ec93d795bda34
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the package is built with `setup.py`. Maybe some dependencies stopped propagating this?
-
-Fixes: https://hydra.nixos.org/build/316883567/nixlog/1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../development/python-modules/python3-application/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473815
-base-commit: 86e5f06c6e850a8f4e53bcb00ab561ad8ef8dcca
+diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
+index 3101e29049d1..212a90f2bede 100644
+--- a/pkgs/development/python-modules/python3-application/default.nix
++++ b/pkgs/development/python-modules/python3-application/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   gitUpdater,
++  setuptools,
+   zope-interface,
+   twisted,
+ }:
+@@ -22,6 +23,8 @@ buildPythonPackage rec {
+     hash = "sha256-79Uu9zaBIuuc+1O5Y7Vp4Qg2/aOrwvmdi5G/4AvL+T4=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   dependencies = [
+     zope-interface
+     twisted
