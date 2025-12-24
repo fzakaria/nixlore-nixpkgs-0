@@ -1,44 +1,44 @@
-From: "escpod" <escpod@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] citrix_workspace: 25.05 -> 25.08.10
-Date: Wed, 24 Dec 2025 15:47:41 +0000
-Message-ID: <464965.c3690132479@nixpkgs.nixlore.dev>
-In-Reply-To: <464965@nixpkgs.nixlore.dev>
-References: <464965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: add setting openFirewall
+Date: Wed, 24 Dec 2025 16:23:38 +0000
+Message-ID: <464984.rc2646004509@nixpkgs.nixlore.dev>
+In-Reply-To: <464984.rc2645150966@nixpkgs.nixlore.dev>
+References: <464984@nixpkgs.nixlore.dev> <464984.rc2645150966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464965#issuecomment-3690132479
-X-GitHub-Login: escpod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464984#discussion_r2646004509
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, it looks like i was applying the diff incorrectly 🤡 I'm now getting the same error as @khaneliman, with these logs: `$ journalctl -p 3 `
-> 
-> ```
-> citrix-selfservice[1952971]: Failed to connect with logd.
-> citrix-selfservice[1952971]: Failed to extract Base64 string from arguments
-> citrix-wfica[1952979]: Failed to connect with logd.
-> citrix-wfica[1952979]: Failed to connect with logd.
-> citrix-selfservice[1952971]: Failed to connect with logd.
-> systemd-coredump[1952998]: [🡕] Process 1952971 (.selfservice-wr) of user 1000 terminated abnormally without generating a coredump.
-> ```
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -229,6 +229,14 @@ in
+>          '';
+>        };
+>  
+> +      openFirewall = lib.mkOption {
 
-I see the same logs in working fedora install, so that looks to be normal (except the laste coredump line).
+The hard part is offering the flexibility to bind certain services to certain ports.
 
-I got rid of the @khaneliman EGL warning message by adding "--set GDK_BACKEND x11" but still get stuck at blank screen.
+Maybe something like this, but it has to be a list because of multiple bindings for the same service. If you set nothing (empty list) just don't set the option and it will use the default. So you can just open the default port in that case. 
 
-Comparing to fedora, its supposed to pop up a new window for your org's authentication. This gets printed in the terminal:
-```
-** (PrimaryAuthManager:93742): WARNING **: 10:36:41.760: webkit_settings_set_enable_offline_web_application_cache is deprecated and does nothing.
-Load of Auth page started..
-Page is redirected
-Page is redirected
-Loading uri..
-Load finished..
-Load of Auth page started..
-Loading uri..
-Load finished..
-Load of Auth page started..
-Loading uri..
-Load finished..
+```nix
+{
+  bindings = [
+    {
+      service = "badges";
+      address = "*";
+      port = 19999;
+      ssl = false;
+    }
+    {
+      service = "badges";
+      address = "192.168.1.2";
+      port = 19999;
+      ssl = true;
+    } 
+    ... 
+  ];
+}
 ```
