@@ -1,57 +1,48 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "Jack Cummings" <jack@mudshark.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] widelands: 1.2.1 -> 1.3
-Date: Wed, 24 Dec 2025 20:03:46 +0000
-Message-ID: <473917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] widelands: 1.2.1 -> 1.3
+Date: Wed, 24 Dec 2025 20:03:47 +0000
+Message-ID: <473917.patch.2b42ee21f0ef@nixpkgs.nixlore.dev>
+In-Reply-To: <473917@nixpkgs.nixlore.dev>
+References: <473917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473917/commits/2b42ee21f0eff3e0b24e59bba686379c6080ed52
 X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The widelands maintainers send a handwritten email to the maintainers of the different distributions every major release. It is really quite thoughtful. 
-
-https://www.widelands.org/news/2025/Dec/21/widelands-1-3-released/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wi/widelands/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473917
-base-commit: d167098f7eb010974df342c7c9c2848dee5f9f14
+diff --git a/pkgs/by-name/wi/widelands/package.nix b/pkgs/by-name/wi/widelands/package.nix
+index 692cab29ced2..8a2ba417c0a6 100644
+--- a/pkgs/by-name/wi/widelands/package.nix
++++ b/pkgs/by-name/wi/widelands/package.nix
+@@ -30,23 +30,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "widelands";
+-  version = "1.2.1";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "widelands";
+     repo = "widelands";
+     rev = "v${version}";
+-    sha256 = "sha256-/MEeb0KnefK812w5y238Icd4gW85d/pvZ08xnlVXDdk=";
++    sha256 = "sha256-943/pkxiIbhnZQMwMNpeu5KKkS+j58zU6r9i6mZGSMg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "modern-asio.patch";
+-      url = "https://codeberg.org/wl/widelands/pulls/5025.patch";
+-      sha256 = "sha256-ip9ZG9u/z7G+yG7xrEvi+DH9vsjRzYWhEe0rEjxHzzY=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace xdg/org.widelands.Widelands.desktop \
+       --replace 'Exec=widelands' "Exec=$out/bin/widelands"
