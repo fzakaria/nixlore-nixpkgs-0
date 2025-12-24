@@ -1,53 +1,50 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warzone2100: 4.6.1 -> 4.6.2
-Date: Wed, 24 Dec 2025 15:44:31 +0000
-Message-ID: <473880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warzone2100: 4.6.1 -> 4.6.2
+Date: Wed, 24 Dec 2025 15:44:32 +0000
+Message-ID: <473880.patch.3c6d239ab74a@nixpkgs.nixlore.dev>
+In-Reply-To: <473880@nixpkgs.nixlore.dev>
+References: <473880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473880/commits/3c6d239ab74a205bac1bdec5d04e7d872bc6dace
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wa/warzone2100/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473880
-base-commit: 0d2a39bf3ca3deee4d6426aaa258f553d2d17f7e
+diff --git a/pkgs/by-name/wa/warzone2100/package.nix b/pkgs/by-name/wa/warzone2100/package.nix
+index 5db194848747..4f050b508f6d 100644
+--- a/pkgs/by-name/wa/warzone2100/package.nix
++++ b/pkgs/by-name/wa/warzone2100/package.nix
+@@ -9,7 +9,7 @@
+   asciidoctor,
+   gettext,
+ 
+-  SDL2,
++  sdl3,
+   libtheora,
+   libvorbis,
+   libopus,
+@@ -49,15 +49,15 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname;
+-  version = "4.6.1";
++  version = "4.6.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/warzone2100/releases/${finalAttrs.version}/warzone2100_src.tar.xz";
+-    hash = "sha256-JqxVOEYCQ/ihSdMSZNpxyqTTPvaoAQA37/JOdyeMpQs=";
++    hash = "sha256-hWIW2r6vLgOuj351jDlbJ9IYif6LX+RfOvznAP3n1x8=";
+   };
+ 
+   buildInputs = [
+-    SDL2
++    sdl3
+     libtheora
+     libvorbis
+     libopus
