@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs-kernel: invalid variable name: `KERNEL_KCFLAGS+'
-Date: Wed, 24 Dec 2025 00:01:38 +0000
-Message-ID: <473637.closed.1766534498@nixpkgs.nixlore.dev>
-In-Reply-To: <473637@nixpkgs.nixlore.dev>
-References: <473637@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pdf2djvu
+Date: Wed, 24 Dec 2025 00:07:28 +0000
+Message-ID: <473713.c3688248286@nixpkgs.nixlore.dev>
+In-Reply-To: <473713@nixpkgs.nixlore.dev>
+References: <473713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473637
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473713#issuecomment-3688248286
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+- pdf2djvu was removing in https://github.com/NixOS/nixpkgs/pull/468475
