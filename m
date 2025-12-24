@@ -1,27 +1,27 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-init: read required data from boot.json
-Date: Wed, 24 Dec 2025 13:44:09 +0000
-Message-ID: <473273.rc2645720792@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 13:47:23 +0000
+Message-ID: <473273.rc2645725265@nixpkgs.nixlore.dev>
 In-Reply-To: <473273.patch.b5bb5d22da42@nixpkgs.nixlore.dev>
 References: <473273@nixpkgs.nixlore.dev> <473273.patch.b5bb5d22da42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273#discussion_r2645720792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273#discussion_r2645725265
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/find_etc.rs b/pkgs/by-name/ni/nixos-init/src/find_etc.rs
-> @@ -12,20 +13,21 @@ use crate::{SYSROOT_PATH, canonicalize_in_chroot, find_toplevel_in_prefix};
+> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+> @@ -33,18 +33,35 @@ let
 > [...]
->      let toplevel = find_toplevel_in_prefix(SYSROOT_PATH)?;
-> +    let config = Config::from_toplevel(&toplevel, Some(SYSROOT_PATH))?;
-> 
-> -    let etc_metadata_image = Path::new(SYSROOT_PATH).join(
-> -        canonicalize_in_chroot(SYSROOT_PATH, &toplevel.join("etc-metadata-image"))?
-> -            .strip_prefix("/")?,
-> -    );
-> +    if let (Some(basedir), Some(metadata_image)) = (config.etc_basedir, config.etc_metadata_image) {
+>  
+>      echo -n "systemd ${toString config.systemd.package.interfaceVersion}" > $out/init-interface-version
+>      echo -n "$nixosLabel" > $out/nixos-version
+>      echo -n "${config.boot.kernelPackages.stdenv.hostPlatform.system}" > $out/system
+>  
+> +    # Copy the file to avoid needing to do another fork in initrd to canonicalise the path
+> +    cp "${
+> +      pkgs.writers.writeJSON "nixos-metadata.json" (
 
-We should add a debug log in the else case that nothing is being linked.
+I find this quite unreadable. Plese put the nix expression in a let binding and only copy the file here in this block.
