@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 0.28.1 -> 0.28.2
-Date: Wed, 24 Dec 2025 05:44:42 +0000
-Message-ID: <473585.r3609986560@nixpkgs.nixlore.dev>
-In-Reply-To: <473585@nixpkgs.nixlore.dev>
-References: <473585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-12-15 -> 0-unstable-2025-12-23
+Date: Wed, 24 Dec 2025 05:44:45 +0000
+Message-ID: <473745.r3609986635@nixpkgs.nixlore.dev>
+In-Reply-To: <473745@nixpkgs.nixlore.dev>
+References: <473745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473585#pullrequestreview-3609986560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473745#pullrequestreview-3609986635
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
