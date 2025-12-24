@@ -1,55 +1,107 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "Gus" <58223632+thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-continuwuity: 0.5.0-rc.8.1 -> 0.5.0, nixos/matrix-continuwuity: set TimeoutStartSec to account for database migrations
-Date: Wed, 24 Dec 2025 07:15:00 +0000
-Message-ID: <473790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-continuwuity: 0.5.0-rc.8.1 -> 0.5.0
+Date: Wed, 24 Dec 2025 07:15:01 +0000
+Message-ID: <473790.patch.d7030cb57916@nixpkgs.nixlore.dev>
+In-Reply-To: <473790@nixpkgs.nixlore.dev>
+References: <473790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473790/commits/d7030cb579163b70a2da200fa37ebf52baa24bde
 X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is no longer needed since 0.5.0 includes it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../continuwuity-exploit-fix.diff             | 51 -------------------
+ .../ma/matrix-continuwuity/package.nix        | 11 ++--
+ 2 files changed, 3 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/matrix-continuwuity/continuwuity-exploit-fix.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473790
-base-commit: edd5b38be54d222c74caf60810cf9f47598183a6
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/continuwuity-exploit-fix.diff b/pkgs/by-name/ma/matrix-continuwuity/continuwuity-exploit-fix.diff
+deleted file mode 100644
+index 5f1f4f0f0c12..000000000000
+--- a/pkgs/by-name/ma/matrix-continuwuity/continuwuity-exploit-fix.diff
++++ /dev/null
+@@ -1,51 +0,0 @@
+-diff --git a/src/api/server/invite.rs b/src/api/server/invite.rs
+-index 78a65fe8..d284fedd 100644
+---- a/src/api/server/invite.rs
+-+++ b/src/api/server/invite.rs
+-@@ -61,6 +61,46 @@ pub(crate) async fn create_invite_route(
+- 	let mut signed_event = utils::to_canonical_object(&body.event)
+- 		.map_err(|_| err!(Request(InvalidParam("Invite event is invalid."))))?;
+- 
+-+	// Ensure this is a membership event
+-+	if signed_event
+-+		.get("type")
+-+		.expect("event must have a type")
+-+		.as_str()
+-+		.expect("type must be a string")
+-+		!= "m.room.member"
+-+	{
+-+		return Err!(Request(BadJson(
+-+			"Not allowed to send non-membership event to invite endpoint."
+-+		)));
+-+	}
+-+
+-+	let content: RoomMemberEventContent = serde_json::from_value(
+-+		signed_event
+-+			.get("content")
+-+			.ok_or_else(|| err!(Request(BadJson("Event missing content property"))))?
+-+			.clone()
+-+			.into(),
+-+	)
+-+	.map_err(|e| err!(Request(BadJson(warn!("Event content is empty or invalid: {e}")))))?;
+-+
+-+	// Ensure this is an invite membership event
+-+	if content.membership != MembershipState::Invite {
+-+		return Err!(Request(BadJson(
+-+			"Not allowed to send a non-invite membership event to invite endpoint."
+-+		)));
+-+	}
+-+
+-+	// Ensure the sending user isn't a lying bozo
+-+	let sender_server = signed_event
+-+		.get("sender")
+-+		.try_into()
+-+		.map(UserId::server_name)
+-+		.map_err(|e| err!(Request(InvalidParam("Invalid sender property: {e}"))))?;
+-+	if sender_server != body.origin() {
+-+		return Err!(Request(Forbidden("Sender's server does not match the origin server.",)));
+-+	}
+-+
+-+	// Ensure the target user belongs to this server
+- 	let recipient_user: OwnedUserId = signed_event
+- 		.get("state_key")
+- 		.try_into()
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 4654fd566af7..b22e8f393da6 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -77,22 +77,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "0.5.0-rc.8.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitea {
+     domain = "forgejo.ellis.link";
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UHlKAYgIkVtZJV+H2Xl7HssV03Q3XNxluMfLRY2e+Do=";
++    hash = "sha256-k+B7OjOoVd/vcy/jKBEXAXOolnWt4RoPhJucMwYxyEk=";
+   };
+ 
+-  # https://forgejo.ellis.link/continuwuation/continuwuity/commit/b2bead67ac8bc45de9a612578f295e5b7fc6c2b5
+-  # https://forgejo.ellis.link/continuwuation/continuwuity/commit/7fa4fa98628593c1a963f5aa8dbc3657d604b047
+-  # this patch is probably unneeded with the next release
+-  patches = [ ./continuwuity-exploit-fix.diff ];
+-
+-  cargoHash = "sha256-imfpl+72zlqeEREdTGFG3bsMdPTXe/sb1uGvMC6BGT0=";
++  cargoHash = "sha256-xqP2wOaGJEcn/ZF8u1Ol6j7zyr/3dLHKU6eYQfIBr7o=";
+ 
+   nativeBuildInputs = [
+     pkg-config
