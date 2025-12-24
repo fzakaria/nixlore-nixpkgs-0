@@ -1,31 +1,20 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/jellyfin: Add more lockdown options
-Date: Wed, 24 Dec 2025 15:35:37 +0000
-Message-ID: <469282.c3690111777@nixpkgs.nixlore.dev>
-In-Reply-To: <469282@nixpkgs.nixlore.dev>
-References: <469282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pandas: add missing dependency `pyxlsb` to `excel` optdepends
+Date: Wed, 24 Dec 2025 19:28:27 +0000
+Message-ID: <469376.c3690410795@nixpkgs.nixlore.dev>
+In-Reply-To: <469376@nixpkgs.nixlore.dev>
+References: <469376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469282#issuecomment-3690111777
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469376#issuecomment-3690410795
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RavingGrob it shouldn't, but you can test removing some of the hardening options by running:
+## `nixpkgs-review` result
 
-```
-systemctl --runtime edit jellyfin.service 
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-And adding this to the drop-in file:
-
-```dosini
-[service]
-CapabilityBoundingSet=~
-ProcSubset=all
-ProtectClock=false
-ProtectProc=default
-ProtectSystem=false
-SystemCallFilter=
-```
+Command: `nixpkgs-review pr 469376`
+Commit: `939b36b98bd56850752eb5bcb4f1e25a23b10e5a`
