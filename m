@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python313Packages.qtile{,-extras}: 0.34.0 -> 0.34.1
-Date: Wed, 24 Dec 2025 07:32:51 +0000
-Message-ID: <470821.r3610161278@nixpkgs.nixlore.dev>
-In-Reply-To: <470821@nixpkgs.nixlore.dev>
-References: <470821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Wed, 24 Dec 2025 07:36:58 +0000
+Message-ID: <470883.rc2645026618@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.patch.71f1b82b973b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470821#pullrequestreview-3610161278
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2645026618
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost perfect :).
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+
+`:checkhealth nvim-treesitter` does not work, because [this](https://github.com/nvim-treesitter/nvim-treesitter/blob/6e42d823ce0a5a76180c473c119c7677738a09d1/lua/nvim-treesitter/config.lua#L10) points to `~/.local/share/nvim/site/` instead of /nix/store. Not sure what to do about that
