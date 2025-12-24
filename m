@@ -1,15 +1,15 @@
-From: "skissue" <skissue@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkit: 126 -> 127
-Date: Wed, 24 Dec 2025 17:45:21 +0000
-Message-ID: <473068.c3690302896@nixpkgs.nixlore.dev>
-In-Reply-To: <473068@nixpkgs.nixlore.dev>
-References: <473068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.validobj: 1.3 -> 1.5
+Date: Wed, 24 Dec 2025 19:30:42 +0000
+Message-ID: <473251.merged.1766604642@nixpkgs.nixlore.dev>
+In-Reply-To: <473251@nixpkgs.nixlore.dev>
+References: <473251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068#issuecomment-3690302896
-X-GitHub-Login: skissue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473251
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the target branch from `master` to `staging` according to the contributor guidelines (due to the large number of rebuilds).
+Merged into master as b2dc8751017127cb22877b4da5125ff40934ab06.
