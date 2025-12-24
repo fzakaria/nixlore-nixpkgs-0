@@ -1,15 +1,15 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "SrTobi" <SrTobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] cups: 2.4.15 -> 2.4.16
-Date: Wed, 24 Dec 2025 00:13:07 +0000
-Message-ID: <468820.c3688255677@nixpkgs.nixlore.dev>
-In-Reply-To: <468820@nixpkgs.nixlore.dev>
-References: <468820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-linux-shell: init at 1.0.0-beta.13
+Date: Wed, 24 Dec 2025 01:03:43 +0000
+Message-ID: <468728.c3688321006@nixpkgs.nixlore.dev>
+In-Reply-To: <468728@nixpkgs.nixlore.dev>
+References: <468728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468820#issuecomment-3688255677
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468728#issuecomment-3688321006
+X-GitHub-Login: SrTobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes an insane number of rebuilds, which are aggravated by many nixpkgs tests being so brittle and without a simple way to disable them. Do so many things (e.g. libSDL, QEMU, gitFull: wtf?) really need to depend on CUPS?
+Thanks. I had to add `libxkbcommon` to `--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL libxkbcommon ]}` to make it work (otherwise I got a failure because a so could not be loaded)
