@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] blockbench: 5.0.4 -> 5.0.6
-Date: Wed, 24 Dec 2025 00:20:09 +0000
-Message-ID: <473717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blockbench: 5.0.4 -> 5.0.6
+Date: Wed, 24 Dec 2025 00:20:10 +0000
+Message-ID: <473717.patch.41292f1950b8@nixpkgs.nixlore.dev>
+In-Reply-To: <473717@nixpkgs.nixlore.dev>
+References: <473717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473717/commits/41292f1950b8efb80f41e566608aec7339696fd4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473542.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8cfe61aeee6e1e6ac6453ec57d3e58f8c6aa4646)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473717
-base-commit: 177ae3cc6cd45c43ab1d4d08546085575e5f4830
+ pkgs/by-name/bl/blockbench/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blockbench/package.nix b/pkgs/by-name/bl/blockbench/package.nix
+index cdbfd7a99efd..e47e9bcdd314 100644
+--- a/pkgs/by-name/bl/blockbench/package.nix
++++ b/pkgs/by-name/bl/blockbench/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "blockbench";
+-  version = "5.0.4";
++  version = "5.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "JannisX11";
+     repo = "blockbench";
+     tag = "v${version}";
+-    hash = "sha256-f7+/OXdQEyN9XSkVRDRVUUdNGGEgyu3e/Y2oS7De96Y=";
++    hash = "sha256-AQAyxNVt8PCDCU/jViYY3IlPdNiesgx5kT9W7yrNJ4I=";
+   };
+ 
+   nativeBuildInputs = [
