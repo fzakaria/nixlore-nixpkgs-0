@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 0.22.6 -> 0.22.8
-Date: Wed, 24 Dec 2025 10:09:48 +0000
-Message-ID: <473795.merged.1766570988@nixpkgs.nixlore.dev>
-In-Reply-To: <473795@nixpkgs.nixlore.dev>
-References: <473795@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_xivlauncher_1.2.1_=E2=86=92_1.3.1?=
+Date: Wed, 24 Dec 2025 10:13:29 +0000
+Message-ID: <473669.c3689339410@nixpkgs.nixlore.dev>
+In-Reply-To: <473669@nixpkgs.nixlore.dev>
+References: <473669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473795
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473669#issuecomment-3689339410
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 605837dac7b2086774eb8e775d738318d1091041.
+There is nothing we can do regarding outdated packages (before 1.3.0) on any given channel; the relevant PRs have been merged and updates will be available once automated CI processes are complete.
