@@ -1,17 +1,22 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Wed, 24 Dec 2025 10:13:30 +0000
-Message-ID: <470774.c3689339432@nixpkgs.nixlore.dev>
-In-Reply-To: <470774@nixpkgs.nixlore.dev>
-References: <470774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/types: add types json from pkgs.formats
+Date: Wed, 24 Dec 2025 10:40:11 +0000
+Message-ID: <470842.rc2645393839@nixpkgs.nixlore.dev>
+In-Reply-To: <470842.rc2617543818@nixpkgs.nixlore.dev>
+References: <470842@nixpkgs.nixlore.dev> <470842.rc2617543818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3689339432
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470842#discussion_r2645393839
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon I applied your suggestions in a new commit (since I have a hard time trying to squeeze it into the existing commits).
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -72,23 +71,11 @@ let
+>    mkStructuredType =
+>      {
+>        typeName,
+> -      nullable ? true,
 
-I hope that's ok, otherwise I can try going through it piece-by-piece.
+waiting for the rebase with https://github.com/NixOS/nixpkgs/pull/471967
