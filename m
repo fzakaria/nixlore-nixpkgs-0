@@ -1,195 +1,151 @@
-From: "ikcii" <ikcikor@gmail.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] audiosource: init at 1.4
-Date: Wed, 24 Dec 2025 05:55:13 +0000
-Message-ID: <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
-In-Reply-To: <473776@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev>
+Subject: gopls: build failure on darwin systems during versionCheckPhase
+Date: Wed, 24 Dec 2025 05:56:00 +0000
+Message-ID: <473777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776/commits/101cace000e1322ac81e16d92c46f05a61662be2
-X-GitHub-Login: ikcii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473777
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audiosource/package.nix       | 80 ++++++++++++++++++
- .../unused-logic-removal-and-args-fix.patch   | 82 +++++++++++++++++++
- 2 files changed, 162 insertions(+)
- create mode 100644 pkgs/by-name/au/audiosource/package.nix
- create mode 100644 pkgs/by-name/au/audiosource/unused-logic-removal-and-args-fix.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/au/audiosource/package.nix b/pkgs/by-name/au/audiosource/package.nix
-new file mode 100644
-index 000000000000..18aebf5b35fc
---- /dev/null
-+++ b/pkgs/by-name/au/audiosource/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  makeWrapper,
-+  installShellFiles,
-+  python3,
-+  android-tools,
-+  pulseaudio,
-+  coreutils,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "audiosource";
-+  version = "1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "gdzx";
-+    repo = "audiosource";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SlX8gjs7X5jfoeU6pyk4n8f6oMJgneGVt0pmFs48+mQ=";
-+  };
-+
-+  patches = [
-+    # Removes build-related logic from the script that is unused in the package and fixes a small bug with adb args on new Android versions
-+    ./unused-logic-removal-and-args-fix.patch
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace audiosource \
-+      --replace-fail "@apkPath@" "$out/share/audiosource/audiosource.apk"
-+  '';
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/audiosource
-+    cp ${finalAttrs.passthru.apk} $out/share/audiosource/audiosource.apk
-+
-+    installBin audiosource
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/audiosource \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          python3
-+          android-tools
-+          pulseaudio
-+          coreutils
-+        ]
-+      }
-+  '';
-+
-+  passthru.apk = fetchurl {
-+    url = "https://github.com/gdzx/audiosource/releases/download/v${finalAttrs.version}/audiosource.apk";
-+    hash = "sha256-vDIF+NZ3JgTT67Dem4qeajWsA5m/MFt2nRDpWUqC9aU=";
-+  };
-+
-+  meta = {
-+    description = "Use an Android device as a USB microphone";
-+    homepage = "https://github.com/gdzx/audiosource";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ikci ];
-+    mainProgram = "audiosource";
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryBytecode
-+    ];
-+  };
-+})
-diff --git a/pkgs/by-name/au/audiosource/unused-logic-removal-and-args-fix.patch b/pkgs/by-name/au/audiosource/unused-logic-removal-and-args-fix.patch
-new file mode 100644
-index 000000000000..3a8b331c432f
---- /dev/null
-+++ b/pkgs/by-name/au/audiosource/unused-logic-removal-and-args-fix.patch
-@@ -0,0 +1,82 @@
-+diff --git a/audiosource b/audiosource
-+index b06127a..0bccddf 100755
-+--- a/audiosource
-++++ b/audiosource
-+@@ -2,15 +2,7 @@
-+ 
-+ set -eu
-+ 
-+-AUDIOSOURCE_PROFILE=${AUDIOSOURCE_PROFILE:-debug}
-+-
-+-if [ "$AUDIOSOURCE_PROFILE" = 'release' ]; then
-+-	AUDIOSOURCE_DEFAULT_APK=app/build/outputs/apk/release/app-release.apk
-+-else
-+-	AUDIOSOURCE_DEFAULT_APK=app/build/outputs/apk/debug/app-debug.apk
-+-fi
-+-
-+-AUDIOSOURCE_APK=${AUDIOSOURCE_APK:-"$AUDIOSOURCE_DEFAULT_APK"}
-++AUDIOSOURCE_APK=${AUDIOSOURCE_APK:-"@apkPath@"}
-+ ANDROID_SERIAL=${ANDROID_SERIAL:-}
-+ 
-+ PYSOCAT="$(cat <<EOF
-+@@ -81,22 +73,12 @@ install() {
-+ 
-+ 	echo '[+] Installing Audio Source'
-+ 
-+-	adb install -rtg "$AUDIOSOURCE_APK" || {
-++	adb install -r -t -g "$AUDIOSOURCE_APK" || {
-+ 		adb uninstall fr.dzx.audiosource
-+-		adb install -tg "$AUDIOSOURCE_APK"
-++		adb install -t -g "$AUDIOSOURCE_APK"
-+ 	}
-+ }
-+ 
-+-_release() {
-+-	AUDIOSOURCE_PROFILE=release
-+-	AUDIOSOURCE_APK=app/build/outputs/apk/release/app-release.apk
-+-
-+-	build
-+-
-+-	cp -a "$AUDIOSOURCE_APK" audiosource.apk
-+-	sha256sum audiosource.apk > audiosource.apk.sha256
-+-}
-+-
-+ _unload() {
-+ 	for id in `pactl list modules short | sed -n "/module-pipe-source\tsource_name=$AUDIOSOURCE_NAME/p" | cut -f1`; do
-+ 		pactl unload-module "$id"
-+@@ -146,7 +128,7 @@ volume() {
-+ 
-+ main_help() {
-+ 	cat <<-EOF
-+-		Usage: ./audiosource [-s SERIAL] COMMAND [ARGS...]
-++		Usage: audiosource [-s SERIAL] COMMAND [ARGS...]
-+ 
-+ 		Options:
-+ 
-+@@ -154,15 +136,13 @@ main_help() {
-+ 
-+ 		Commands:
-+ 
-+-		   build         Build Audio Source APK (default: debug)
-+-		   install       Install Audio Source to Android device (default: debug)
-++		   install       Install Audio Source to Android device
-+ 		   run           Run Audio Source and start forwarding
-+ 		   volume LEVEL  Set volume to LEVEL (for example, 250%)
-+ 
-+ 		Environment:
-+ 
-+-		   AUDIOSOURCE_APK      APK path (default: app/build/outputs/apk/\$profile/app-\$profile.apk)
-+-		   AUDIOSOURCE_PROFILE  Build profile (debug or release, default: build)
-++		   AUDIOSOURCE_APK      APK path (default: @apkPath@)
-+ 		   AUDIOSOURCE_NAME     Name of the PulseAudio source (default: android-<serial-hash>)
-+ 		   ANDROID_SERIAL       Device serial number to connect to (default: unset)
-+ 	EOF
-+@@ -200,7 +180,7 @@ main() {
-+ 	shift
-+ 
-+ 	case "$cmd" in
-+-		build|install|run|volume|_release)
-++		install|run|volume)
-+ 			"$cmd" "$@"
-+ 			;;
-+ 		*)
+- Unstable (26.05)
+
+### Describe the bug
+
+Attempts to rebuild system that have applications that depend on `gopls` fail to build
+
+### Steps to reproduce
+
+1. `nix run github:NixOS/nixpkgs/9395fe9d12bc930ba6e3f4893f22ac3a6a87655e#gopls --impure`
+
+### Expected behaviour
+
+`gopls` should build on local or pulled from cache.nixos.org on macOS
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+# nh darwin switch
+...
+...
+error: Cannot build '/nix/store/9ziiha04cxm45lsbhw2g65azcsr287a2-gopls-0.21.0.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0
+       Last 19 log lines:
+       > Using versionCheckHook
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/ba7p1n83qzxd8jskja9w0yxq639z74fr-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Building subPackage ./.
+       > Building subPackage ./internal/analysis/modernize/cmd/modernize
+       > Running phase: installPhase
+       > Running phase: fixupPhase
+       > checking for references to /nix/var/nix/builds/nix-28225-2082725265/ in /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0...
+       > patching script interpreter paths in /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0
+       > stripping (with command strip and flags -S) in  /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0/bin
+       > Running phase: installCheckPhase
+       > Executing versionCheckPhase
+       > Did not find version 0.21.0 in the output of the command /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0/bin/gopls version
+       > 2025/12/23 23:32:14 gopls cannot access its persistent index (disk full?): can't create cache: mkdir /tmp/gopls/90656082: permission denied
+       For full logs, run:
+         nix log /nix/store/9ziiha04cxm45lsbhw2g65azcsr287a2-gopls-0.21.0.drv
+error: Cannot build '/nix/store/15lrwn0a71m13y5p2bx1w3rjs0r10pql-home-manager-applications.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/nsdpv0rmdfx8y248444ncdf15jgzkim7-home-manager-applications
+error: Cannot build '/nix/store/hclyyr1zh15w6wwq4yqp0hm9b6nqy0h5-home-manager-fonts.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/z7lkk311x3ad5ni3izr65avn019ssyvj-home-manager-fonts
+error: Cannot build '/nix/store/53qg3pwap396341psbapiqb2xb9448wz-home-manager-path.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/qwb18d1ih915y1sbmc6l3yxz6gkjgwcr-home-manager-path
+
+# nix run github:NixOS/nixpkgs/9395fe9d12bc930ba6e3f4893f22ac3a6a87655e#gopls --impure
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+error: Cannot build '/nix/store/9ziiha04cxm45lsbhw2g65azcsr287a2-gopls-0.21.0.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0
+       Last 19 log lines:
+       > Using versionCheckHook
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/ba7p1n83qzxd8jskja9w0yxq639z74fr-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Building subPackage ./.
+       > Building subPackage ./internal/analysis/modernize/cmd/modernize
+       > Running phase: installPhase
+       > Running phase: fixupPhase
+       > checking for references to /nix/var/nix/builds/nix-31810-2992907985/ in /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0...
+       > patching script interpreter paths in /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0
+       > stripping (with command strip and flags -S) in  /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0/bin
+       > Running phase: installCheckPhase
+       > Executing versionCheckPhase
+       > Did not find version 0.21.0 in the output of the command /nix/store/4s7fb36fqfgdhmkjn3p1d4wglcs0avm0-gopls-0.21.0/bin/gopls version
+       > 2025/12/23 23:47:51 gopls cannot access its persistent index (disk full?): can't create cache: mkdir /tmp/gopls/90656082: permission denied
+       For full logs, run:
+         nix log /nix/store/9ziiha04cxm45lsbhw2g65azcsr287a2-gopls-0.21.0.drv
+```
+
+### Additional context
+
+- same build failure found on hydra -- https://hydra.nixos.org/build/316208252/nixlog/1
+
+### System metadata
+
+```
+# nix-shell -p nix-info --run "nix-info -m"  
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/hhyjq4dr4w4dwssm8vzq4cfjzxixhanp-source`
+```
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@Mic92 @rski @SuperSandro2000 @zimbatm
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/473777
