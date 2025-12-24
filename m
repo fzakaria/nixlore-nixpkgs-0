@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.torchao, python3Packages.torchtune: disable tests that fail on darwin, adopt
-Date: Wed, 24 Dec 2025 09:18:21 +0000
-Message-ID: <471546.rc2645226834@nixpkgs.nixlore.dev>
-In-Reply-To: <471546.patch.afdf13c128f8@nixpkgs.nixlore.dev>
-References: <471546@nixpkgs.nixlore.dev> <471546.patch.afdf13c128f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0b2 -> 0.14.0
+Date: Wed, 24 Dec 2025 13:43:03 +0000
+Message-ID: <471443.merged.1766583783@nixpkgs.nixlore.dev>
+In-Reply-To: <471443@nixpkgs.nixlore.dev>
+References: <471443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471546#discussion_r2645226834
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471443
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
-> @@ -85,6 +85,8 @@ buildPythonPackage rec {
->      writableTmpDirAsHomeHook
->    ];
->  
-> +  enabledTestPaths = [ "tests/torchtune" ];
-
-Ideally, mention why we are setting this. What tests are being excluded? Why?
+Merged into master as c61c2ea23951221f44a26c5579789a4aacb0cf38.
