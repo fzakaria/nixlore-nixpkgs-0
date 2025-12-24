@@ -1,29 +1,24 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: init at 0.2.0
-Date: Wed, 24 Dec 2025 10:47:14 +0000
-Message-ID: <473806.rc2645408980@nixpkgs.nixlore.dev>
-In-Reply-To: <473806.rc2645403660@nixpkgs.nixlore.dev>
-References: <473806@nixpkgs.nixlore.dev> <473806.rc2645403660@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_cvc5:_1.3.1_=E2=86=92_1.3.?= =?utf-8?q?2?=
+Date: Wed, 24 Dec 2025 10:52:53 +0000
+Message-ID: <473829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473806#discussion_r2645408980
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      --bash <($out/bin/pangolin completion bash) \
-> +      --fish <($out/bin/pangolin completion fish) \
-> +      --zsh <($out/bin/pangolin completion zsh)
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckKeepEnvironment = [ "HOME" ];
+Bot-based backport to `release-25.11`, triggered by a label in #471803.
 
-Yes. If `versionKeepCheckEnvironment` is omitted, it fails with `failed to get home directory: $HOME is not defined`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-It doesn't require `$HOME` to be writable in order to check the version, just that it is actually set.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473829
+base-commit: f50859c3abbaaee254106843688e48430529872e
