@@ -1,30 +1,44 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.mitmproxy: add mainProgram
-Date: Wed, 24 Dec 2025 02:04:39 +0000
-Message-ID: <473739.patch.0c43e592fa4d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_webkitgtk=5F6=5F0:_2.50.3_=E2=86=92_2.50.4?=
+Date: Wed, 24 Dec 2025 02:04:40 +0000
+Message-ID: <473739.patch.a12325f42439@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/0c43e592fa4d591bc7a7a1bad41e9daa328e0f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/a12325f4243984a5e524372d177a19e7d0ebf00e
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b91e11556cb77443ba37a80b7925b95c58c42b0)
+https://webkitgtk.org/2025/12/16/webkitgtk2.50.4-released.html
+https://webkitgtk.org/security/WSA-2025-0010.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.3...webkitgtk-2.50.4
+(cherry picked from commit 6a9685fecd6291a4f4d3ae3c80a0f1d7d3f5d241)
 ---
- pkgs/development/python-modules/mitmproxy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index ac8c44685f6c..018ac6209de4 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -155,5 +155,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+    mainProgram = "mitmproxy";
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index 4415907483df..3e1a38195ac4 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -86,7 +86,7 @@ in
+ # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.50.3";
++  version = "2.50.4";
+   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
+ 
+   outputs = [
+@@ -101,7 +101,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-cKAGtGlbtrLhV+gB9aDQKfQRDwUMbwiC3s2KO/WU1U8=";
++    hash = "sha256-07+kc4Raz6tyY1utpeDRNP2meSxblcXFzRQbRhJb2OQ=";
    };
- }
+ 
+   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
