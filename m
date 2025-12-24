@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-rq: 3.2.1 -> 3.2.2
-Date: Wed, 24 Dec 2025 11:19:58 +0000
-Message-ID: <473832.patch.eda3355fc3f9@nixpkgs.nixlore.dev>
-In-Reply-To: <473832@nixpkgs.nixlore.dev>
-References: <473832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 146.0 -> 146.0.1
+Date: Wed, 24 Dec 2025 11:20:40 +0000
+Message-ID: <473634.merged.1766575240@nixpkgs.nixlore.dev>
+In-Reply-To: <473634@nixpkgs.nixlore.dev>
+References: <473634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473832/commits/eda3355fc3f99ac803d6d17ad72c0a1c7f12c55a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473634
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rq/django-rq/releases/tag/v3.2.2
----
- pkgs/development/python-modules/django-rq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-rq/default.nix b/pkgs/development/python-modules/django-rq/default.nix
-index 52c43cf0781e..c78668faa22a 100644
---- a/pkgs/development/python-modules/django-rq/default.nix
-+++ b/pkgs/development/python-modules/django-rq/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-rq";
--  version = "3.2.1";
-+  version = "3.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rq";
-     repo = "django-rq";
-     tag = "v${version}";
--    hash = "sha256-oHBQpGRiNJFt07KEPC+KcCF6qM5PgSTyr0t35iyYhK4=";
-+    hash = "sha256-vKvEFySTgIWqe6RYnl3POtjCEbCJZsRKL2KcRs9bv30=";
-   };
- 
-   build-system = [ hatchling ];
+Merged into master as 77df50d959b3108b184b1ad415e316edbb666d4f.
