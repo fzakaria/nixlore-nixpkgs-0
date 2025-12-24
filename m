@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] treewide: move LDFLAGS into env for structuredAttrs
-Date: Wed, 24 Dec 2025 20:58:49 +0000
-Message-ID: <473918.closed.1766609929@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 20:58:50 +0000
+Message-ID: <473918.reopened.1766609930@nixpkgs.nixlore.dev>
 In-Reply-To: <473918@nixpkgs.nixlore.dev>
 References: <473918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
