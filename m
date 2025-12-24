@@ -1,31 +1,27 @@
-From: "aleksana" <me@aleksana.moe>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] setserial: add meta.mainProgram
-Date: Wed, 24 Dec 2025 09:45:53 +0000
-Message-ID: <473818.patch.2d232461815f@nixpkgs.nixlore.dev>
-In-Reply-To: <473818@nixpkgs.nixlore.dev>
-References: <473818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: init at 0.2.0
+Date: Wed, 24 Dec 2025 09:47:23 +0000
+Message-ID: <473806.rc2645288546@nixpkgs.nixlore.dev>
+In-Reply-To: <473806.rc2645218373@nixpkgs.nixlore.dev>
+References: <473806@nixpkgs.nixlore.dev> <473806.rc2645218373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473818/commits/2d232461815f2bccdf2605e68932c68604d0fec8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473806#discussion_r2645288546
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 755c449eae831cf7075fa21ccfa5d39c3b8f919e)
----
- pkgs/by-name/se/setserial/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  patches = [ ./use-tagged-newt-and-olm.patch ];
+> +
+> +  vendorHash = "sha256-7LPnmbrIgWV5p4KCHfVVljRvadtZfg2FwLWIE/m3pi4=";
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-diff --git a/pkgs/by-name/se/setserial/package.nix b/pkgs/by-name/se/setserial/package.nix
-index fa873f457a5a..ecc662f2ab93 100644
---- a/pkgs/by-name/se/setserial/package.nix
-+++ b/pkgs/by-name/se/setserial/package.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://setserial.sourceforge.net";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl2Only;
-+    mainProgram = "setserial";
-     maintainers = [ lib.maintainers.mmlb ];
-   };
- }
+OK, running the version check required $HOME to be defined, so I left it in the exported env vars for that phase.
