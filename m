@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pangolin-cli: init at 0.2.0
-Date: Wed, 24 Dec 2025 09:14:45 +0000
-Message-ID: <473806.rc2645218373@nixpkgs.nixlore.dev>
-In-Reply-To: <473806.patch.a772721da00b@nixpkgs.nixlore.dev>
-References: <473806@nixpkgs.nixlore.dev> <473806.patch.a772721da00b@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 09:14:57 +0000
+Message-ID: <473806.rc2645218822@nixpkgs.nixlore.dev>
+In-Reply-To: <473806.rc2645218373@nixpkgs.nixlore.dev>
+References: <473806@nixpkgs.nixlore.dev> <473806.rc2645218373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473806#discussion_r2645218373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473806#discussion_r2645218822
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-```suggestion
-  doInstallCheck = true;
-
-  nativeInstallCheckInputs = [ versionCheckHook ];
-```
+And better to put this under `postInstall`
