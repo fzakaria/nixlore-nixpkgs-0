@@ -1,32 +1,57 @@
-From: "pinage404" <pinage404@gmail.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gk-cli: remove me as maintainer
-Date: Wed, 24 Dec 2025 21:24:27 +0000
-Message-ID: <473935.patch.2b62f3f1750d@nixpkgs.nixlore.dev>
-In-Reply-To: <473935@nixpkgs.nixlore.dev>
-References: <473935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srcOnly: override output{Dev,Bin,...}. fixes #308050
+Date: Wed, 24 Dec 2025 21:26:14 +0000
+Message-ID: <473936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473935/commits/2b62f3f1750de815a9a4c5f24326aabd41d772a3
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473936
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gitkraken/gk-cli/issues/136
----
- pkgs/by-name/gk/gk-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This wouldn't matter, except pkgs/build-support/setup-hooks/multiple-outputs.sh uses these and errors if they're set to a non-existent output.
 
-diff --git a/pkgs/by-name/gk/gk-cli/package.nix b/pkgs/by-name/gk/gk-cli/package.nix
-index 52083ce92625..cce70ae497fe 100644
---- a/pkgs/by-name/gk/gk-cli/package.nix
-+++ b/pkgs/by-name/gk/gk-cli/package.nix
-@@ -131,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.gitkraken.com";
-     license = lib.licenses.unfree;
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
--    maintainers = [ lib.maintainers.pinage404 ];
-+    maintainers = [ ];
-     mainProgram = "gk";
-     platforms = builtins.attrNames finalAttrs.passthru.sources;
-   };
+Ex: if `outputDev=dev`, then multiple-outputs tries to set `outputInclude=$dev`, but `dev` isn't set.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux: `nix-build --expr 'let pkgs = import ./. {}; in pkgs.srcOnly pkgs.gtk2'`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality: `nix-build --attr tests.srcOnly`
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473936
+base-commit: 8867bb714d08692ed927452dd91ce0a8394f09c8
