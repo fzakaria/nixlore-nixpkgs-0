@@ -1,10 +1,12 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-alertmanager-receiver: 2025.11.26 -> 2025.12.24
-Date: Wed, 24 Dec 2025 14:34:27 +0000
-Message-ID: <473863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.11.26 -> 2025.12.24
+Date: Wed, 24 Dec 2025 14:34:28 +0000
+Message-ID: <473863.patch.a3151b460ab3@nixpkgs.nixlore.dev>
+In-Reply-To: <473863@nixpkgs.nixlore.dev>
+References: <473863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473863/commits/a3151b460ab33f1c5777bfad2f5fdc651cc382a1
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/metio/matrix-alertmanager-receiver/releases/tag/2025.12.24
 Full changelog: https://github.com/metio/matrix-alertmanager-receiver/compare/2025.11.26...2025.12.24
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473863
-base-commit: 9466ae74c351a97e4512396819d5c16e545cc763
+diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
+index 4c3a33b113d0..e6c0936efa71 100644
+--- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
++++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "matrix-alertmanager-receiver";
+-  version = "2025.11.26";
++  version = "2025.12.24";
+ 
+   src = fetchFromGitHub {
+     owner = "metio";
+     repo = "matrix-alertmanager-receiver";
+     tag = finalAttrs.version;
+-    hash = "sha256-VIyz+9flJeeXkLW2y5hoUMb73LdwM/VUu7mgyALYioU=";
++    hash = "sha256-RK9Z/QeA0AjOfFROtOYKd3uCPn3NN+eyeuLQVWxlH6U=";
+   };
+ 
+-  vendorHash = "sha256-x0KpYURQQxNPFO9Pd9F+OQ/Xw6xIYRA4UyQkV0kxGGU=";
++  vendorHash = "sha256-HJEpWf3WeMw9vLj7L6thx1ur5YuC5xjIuMCHaFZ2tS8=";
+ 
+   env.CGO_ENABLED = "0";
+ 
