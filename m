@@ -1,55 +1,44 @@
-From: "bahrom04" <bahrom04@users.noreply.github.com>
+From: "bahrom04" <magdiyevbahrom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] e-imzo-manager: 1.0.2 -> 1.1.0
-Date: Wed, 24 Dec 2025 06:56:14 +0000
-Message-ID: <473786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] e-imzo-manager: 1.0.2 -> 1.1.0
+Date: Wed, 24 Dec 2025 06:56:15 +0000
+Message-ID: <473786.patch.f7a6d3f83d1e@nixpkgs.nixlore.dev>
+In-Reply-To: <473786@nixpkgs.nixlore.dev>
+References: <473786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473786/commits/f7a6d3f83d1ea2b0639e2bd598b2dd82ebb3aeb9
 X-GitHub-Login: bahrom04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-e-imzo-manager: 1.0.2 -> 1.1.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/e-/e-imzo-manager/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473786
-base-commit: edd5b38be54d222c74caf60810cf9f47598183a6
+diff --git a/pkgs/by-name/e-/e-imzo-manager/package.nix b/pkgs/by-name/e-/e-imzo-manager/package.nix
+index 98b565dabda9..0f44d22a597c 100644
+--- a/pkgs/by-name/e-/e-imzo-manager/package.nix
++++ b/pkgs/by-name/e-/e-imzo-manager/package.nix
+@@ -22,18 +22,18 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "e-imzo-manager";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xinux-org";
+     repo = "e-imzo-manager";
+     tag = finalAttrs.version;
+-    hash = "sha256-JXALTSgxIULDHdw90RjxlNQiLT+GKrzpkqPlMY0h+8c=";
++    hash = "sha256-8olOo67dxanmUj+NcGwGs7rnpZRMlPjNi28UIEf/Azg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-x9V0FHrSpM1pIWjDjcTuhPz4p0blXxKDJVvT0I0Op9M=";
++    hash = "sha256-K9crHcYCDRknK53bB6NH5TnsU9dpgWbPqSWhFvnAWa8=";
+   };
+ 
+   strictDeps = true;
