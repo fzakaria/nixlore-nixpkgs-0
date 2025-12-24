@@ -1,33 +1,16 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "JakeStanger" <JakeStanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duktape: fix for structuredAttrs
-Date: Wed, 24 Dec 2025 18:46:18 +0000
-Message-ID: <473906.patch.c57a7ee43f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <473906@nixpkgs.nixlore.dev>
-References: <473906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ironbar_0.17.1_=E2=86=92_0.18.0?=
+Date: Wed, 24 Dec 2025 18:51:43 +0000
+Message-ID: <473882.c3690377166@nixpkgs.nixlore.dev>
+In-Reply-To: <473882@nixpkgs.nixlore.dev>
+References: <473882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473906/commits/c57a7ee43f9bd5e325df94a99ecb497595b1475d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473882#issuecomment-3690377166
+X-GitHub-Login: JakeStanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change the build succees, but packages that use the library
-can run into linking issues (e.g. qt6declarative).
----
- pkgs/by-name/du/duktape/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/du/duktape/package.nix b/pkgs/by-name/du/duktape/package.nix
-index 21649033a5e2..31a733872abb 100644
---- a/pkgs/by-name/du/duktape/package.nix
-+++ b/pkgs/by-name/du/duktape/package.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   # https://github.com/svaarala/duktape/issues/2464
--  LDFLAGS = [ "-lm" ];
-+  env.LDFLAGS = "-lm";
- 
-   nativeBuildInputs = [
-     validatePkgConfig
+PR is open and ready to merge 
+https://github.com/NixOS/nixpkgs/pull/471935
