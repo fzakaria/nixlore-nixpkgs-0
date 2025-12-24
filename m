@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Delete pkgs/by-name/th/threema-desktop/package.nix
-Date: Wed, 24 Dec 2025 20:21:48 +0000
-Message-ID: <473867.closed.1766607708@nixpkgs.nixlore.dev>
-In-Reply-To: <473867@nixpkgs.nixlore.dev>
-References: <473867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.leanblueprint: 0.0.19 -> 0.0.20
+Date: Wed, 24 Dec 2025 20:22:31 +0000
+Message-ID: <473725.merged.1766607751@nixpkgs.nixlore.dev>
+In-Reply-To: <473725@nixpkgs.nixlore.dev>
+References: <473725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473867
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473725
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0997ad8d6e05dc6f66f6d32118bf7c8e5b33ad2a.
