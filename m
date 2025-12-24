@@ -1,31 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/29] nemo-fileroller: move PKG_CONFIG env variables into env for structuredAttrs
-Date: Wed, 24 Dec 2025 22:28:52 +0000
-Message-ID: <473942.patch.0e9d5e426816@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/29] nemo-python: move PKG_CONFIG env variables into env for structuredAttrs
+Date: Wed, 24 Dec 2025 22:28:53 +0000
+Message-ID: <473942.patch.717ad373feab@nixpkgs.nixlore.dev>
 In-Reply-To: <473942@nixpkgs.nixlore.dev>
 References: <473942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942/commits/0e9d5e426816021c0ad8c90e50523f36dc326eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942/commits/717ad373feabaa368802699c2d8118825aed486a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nemo-fileroller/package.nix | 2 +-
+ pkgs/by-name/ne/nemo-python/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/nemo-fileroller/package.nix b/pkgs/by-name/ne/nemo-fileroller/package.nix
-index 3f2abc7be5e5..39225ebed4fa 100644
---- a/pkgs/by-name/ne/nemo-fileroller/package.nix
-+++ b/pkgs/by-name/ne/nemo-fileroller/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-       --replace "GNOMELOCALEDIR" "${cinnamon-translations}/share/locale"
+diff --git a/pkgs/by-name/ne/nemo-python/package.nix b/pkgs/by-name/ne/nemo-python/package.nix
+index 4a962984b427..60c5aeb60d67 100644
+--- a/pkgs/by-name/ne/nemo-python/package.nix
++++ b/pkgs/by-name/ne/nemo-python/package.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+       --replace "get_option('prefix'), get_option('libdir')" "'${python3}/lib'"
    '';
  
 -  PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
 +  env.PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
  
-   meta = {
-     homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-fileroller";
+   passthru.nemoPythonExtensionDeps = [ python3.pkgs.pygobject3 ];
+ 
