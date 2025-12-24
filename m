@@ -1,50 +1,15 @@
-From: "Atlas Yu" <pseudoc@163.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nixos-generate-config: fix intel-npu imports
-Date: Wed, 24 Dec 2025 01:23:17 +0000
-Message-ID: <473735.patch.f2f3ce2af819@nixpkgs.nixlore.dev>
-In-Reply-To: <473735@nixpkgs.nixlore.dev>
-References: <473735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvmi: 0.14.0-unstable-2025-12-14 -> 0.14.0-unstable-2025-12-17
+Date: Wed, 24 Dec 2025 01:24:34 +0000
+Message-ID: <473636.merged.1766539474@nixpkgs.nixlore.dev>
+In-Reply-To: <473636@nixpkgs.nixlore.dev>
+References: <473636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473735/commits/f2f3ce2af81912b28e6f99c3f092300cf5b2c860
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473636
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generated configuration during the installation will failed to
-evaluate "error: The option `hardware.cpu.intel.npu' does not exist."
-on Intel CPUs have NPU support.
-
-- Fix this by adding the missing imports when PCI ID matches.
-- Also update the PCI ID list (linux v6.18).
-
-Closes: #470638
----
- .../installer/tools/nixos-generate-config.pl        | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 77139976e7ad..bbd0a093b998 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -205,10 +205,15 @@ sub pciCheck {
-         ($device eq "0x4229" || $device eq "0x4230" ||
-          $device eq "0x4222" || $device eq "0x4227");
- 
--    push @attrs, "hardware.cpu.intel.npu.enable = true;" if
--        $vendor eq "0x8086" &&
--        ($device eq "0x7d1d" || $device eq "0xad1d" ||
--         $device eq "0x643e" || $device eq "0xb03e");
-+    # Intel NPU driver
-+    # list taken from linux(v6.18): drivers/accel/ivpu/ivpu_drv.h
-+    if ($vendor eq "0x8086" &&
-+        ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
-+         $device eq "0x643e" || $device eq "0xb03e"))
-+    {
-+        push @imports, "(modulesPath + \"/hardware/cpu/intel-npu.nix\")";
-+        push @attrs, "hardware.cpu.intel.npu.enable = true;";
-+    }
- 
-     # Assume that all NVIDIA cards are supported by the NVIDIA driver.
-     # There may be exceptions (e.g. old cards).
+Merged into master as 065193dcd1cfb5e53e17c73824df3cf70e85416b.
