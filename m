@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elasticsearch8: 8.19.2 -> 8.19.3
-Date: Wed, 24 Dec 2025 19:48:19 +0000
-Message-ID: <473726.r3611508382@nixpkgs.nixlore.dev>
-In-Reply-To: <473726@nixpkgs.nixlore.dev>
-References: <473726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: 2.8.2 -> 2.8.3
+Date: Wed, 24 Dec 2025 19:49:08 +0000
+Message-ID: <473849.r3611508851@nixpkgs.nixlore.dev>
+In-Reply-To: <473849@nixpkgs.nixlore.dev>
+References: <473849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473726#pullrequestreview-3611508382
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473849#pullrequestreview-3611508851
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM, cherry-picked on master and cryptsetup.tests pass still after #472374. Thanks for the quick bump, marking for backport. :heavy_check_mark:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: numinit <numinit@users.noreply.github.com>
