@@ -1,36 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python315: 3.15.0a2 -> 3.15.0a3
-Date: Wed, 24 Dec 2025 02:03:22 +0000
-Message-ID: <473739.patch.9f60dbe63b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] rundeck: 5.17.0 -> 5.18.0
+Date: Wed, 24 Dec 2025 02:03:23 +0000
+Message-ID: <473739.patch.065f0d870f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/9f60dbe63b58002b15d295ae5ea5555906978572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/065f0d870f8cb8939330286ac64918b84a6dd3a4
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.15/whatsnew/changelog.html#python-3-15-0-alpha-3
-(cherry picked from commit db88301a81dd383664133dcc5fe49b4e7a62bb38)
+(cherry picked from commit cdc8020b2b327be5338edef9935b01a21ca76de2)
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
+ pkgs/by-name/ru/rundeck/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 2bc80e5df118..d1ac795c472f 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -104,9 +104,9 @@
-         major = "3";
-         minor = "15";
-         patch = "0";
--        suffix = "a2";
-+        suffix = "a3";
-       };
--      hash = "sha256-2KCi9Kfz1wkM8ZXoGBTv6V9wVUlVVX9A4UnYaUpmJ1E=";
-+      hash = "sha256-arAs2sJFBXeYd7sdkYlDLWfpDd8qm4t7Nz6tVKwHtgc=";
-       inherit passthruFun;
-     };
+diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
+index ff338d4480df..01a0ab82591d 100644
+--- a/pkgs/by-name/ru/rundeck/package.nix
++++ b/pkgs/by-name/ru/rundeck/package.nix
+@@ -12,11 +12,11 @@
  
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rundeck";
+-  version = "5.17.0-20251103";
++  version = "5.18.0-20251216";
+ 
+   src = fetchurl {
+     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
+-    hash = "sha256-Bw/aLsJ65BSr1NDmOWanOm6lsClaYpKdmeGpYiO0KNc=";
++    hash = "sha256-VCxOD54gMgMSDhEgkDI1FDaK8RDGxKwtUwXrfK4JmpM=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
