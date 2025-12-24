@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sof-tools: 2.14 -> 2.14.2
-Date: Wed, 24 Dec 2025 15:23:39 +0000
-Message-ID: <473874.patch.5c98be4c599a@nixpkgs.nixlore.dev>
-In-Reply-To: <473874@nixpkgs.nixlore.dev>
-References: <473874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 22.0.3 -> 22.0.4
+Date: Wed, 24 Dec 2025 15:26:24 +0000
+Message-ID: <473873.c3690097182@nixpkgs.nixlore.dev>
+In-Reply-To: <473873@nixpkgs.nixlore.dev>
+References: <473873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473874/commits/5c98be4c599aa1ce407d2817d744ed5f6bcee9b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473873#issuecomment-3690097182
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sof-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sof-tools/package.nix b/pkgs/by-name/so/sof-tools/package.nix
-index 0e62ccd5e348..ae6dcf31ef29 100644
---- a/pkgs/by-name/so/sof-tools/package.nix
-+++ b/pkgs/by-name/so/sof-tools/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sof-tools";
--  version = "2.14";
-+  version = "2.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "thesofproject";
-     repo = "sof";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y3byJmoANVeilJpO82aljBZas/6u6VqfynYl0csW1as=";
-+    hash = "sha256-1LLpmcwz0NYhJ9eCeuQWCwjROPptS6MWq+LkkN4Bsek=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473873`
+Commit: `784ee28c6349097f49ebf3e973913e798ebde284`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dolibarr
