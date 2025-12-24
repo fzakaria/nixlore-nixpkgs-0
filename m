@@ -1,27 +1,27 @@
-From: "Red-M" <Red-M@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Wed, 24 Dec 2025 04:00:03 +0000
-Message-ID: <473267.rc2644733910@nixpkgs.nixlore.dev>
-In-Reply-To: <473267.rc2644479379@nixpkgs.nixlore.dev>
-References: <473267@nixpkgs.nixlore.dev> <473267.rc2644479379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: use setupHook attribute on zig derivation
+Date: Wed, 24 Dec 2025 04:40:27 +0000
+Message-ID: <473413.rc2644777100@nixpkgs.nixlore.dev>
+In-Reply-To: <473413.rc2643701818@nixpkgs.nixlore.dev>
+References: <473413@nixpkgs.nixlore.dev> <473413.rc2643701818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2644733910
-X-GitHub-Login: Red-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473413#discussion_r2644777100
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-> @@ -139,17 +143,53 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -2731,11 +2731,14 @@
 > [...]
->      export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
->    '';
->  
-> +  platformPath = # https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
-> +    {
-> +      "i686-linux" = "i686";
-> +      "x86_64-linux" = "x86_64";
-> +      "aarch64-linux" = "aarch64";
+>    ],
+> -  "zig-hook-variables-honored": [
+> -    "index.html#zig-hook-variables-honored"
+> +  "zig-similar-variables": [
+> +    "index.html#zig-similar-variables"
+> +  ],
+> +  "zig-variables-honored": [
+> +    "index.html#zig-variables-honored"
 
-I've modified the way this is handled, if this new method isn't acceptable then I'll change `meta.platforms` to match the reduced set.
+should be fixed
