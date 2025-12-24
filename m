@@ -1,41 +1,15 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] deploy-rs: 0-unstable-2024-06-05 -> 0-unstable-2025-12-18
-Date: Wed, 24 Dec 2025 02:03:31 +0000
-Message-ID: <473739.patch.a8efe46a5cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] [Backport release-25.11] mautrix-whatsapp: 25.11 -> 25.12 (#471832)
+Date: Wed, 24 Dec 2025 02:03:32 +0000
+Message-ID: <473739.patch.45516ea2575e@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/a8efe46a5cdc1e425e5b81fe3392f4811673c89a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/45516ea2575e9d6548adbf3011fc053cf372aaa4
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/serokell/deploy-rs/compare/6bc76b872374845ba9d645a2f012b764fecd765f...d5eff7f948535b9c723d60cd8239f8f11ddc90fa
-(cherry picked from commit 8f66e799dc53b63b6ef5a6a5d6372bab79d17b70)
----
- pkgs/by-name/de/deploy-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
-index ecd717721468..f5e6522fdbe4 100644
---- a/pkgs/by-name/de/deploy-rs/package.nix
-+++ b/pkgs/by-name/de/deploy-rs/package.nix
-@@ -6,13 +6,13 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "0-unstable-2025-06-05";
-+  version = "0-unstable-2025-12-18";
- 
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "6bc76b872374845ba9d645a2f012b764fecd765f";
--    hash = "sha256-hXh76y/wDl15almBcqvjryB50B0BaiXJKk20f314RoE=";
-+    rev = "d5eff7f948535b9c723d60cd8239f8f11ddc90fa";
-+    hash = "sha256-znKOwPXQnt3o7lDb3hdf19oDo0BLP4MfBOYiWkEHoik=";
-   };
- 
-   cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
+[nixlore: commit 45516ea2575e9d6548adbf3011fc053cf372aaa4 is a merge and has no patch of its own.]
