@@ -1,53 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sasasasasasasasasasasaasd" <simolin2000@tutamail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update package.nix
-Date: Wed, 24 Dec 2025 15:04:26 +0000
-Message-ID: <473869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update package.nix
+Date: Wed, 24 Dec 2025 15:04:27 +0000
+Message-ID: <473869.patch.6cfaf34dec44@nixpkgs.nixlore.dev>
+In-Reply-To: <473869@nixpkgs.nixlore.dev>
+References: <473869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473869/commits/6cfaf34dec44fa8e0f55c101fb72726c90ebce3a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/th/threema-desktop/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473869
-base-commit: 9466ae74c351a97e4512396819d5c16e545cc763
+diff --git a/pkgs/by-name/th/threema-desktop/package.nix b/pkgs/by-name/th/threema-desktop/package.nix
+index 9f328cd0beef..f0e2e8b2827b 100644
+--- a/pkgs/by-name/th/threema-desktop/package.nix
++++ b/pkgs/by-name/th/threema-desktop/package.nix
+@@ -10,26 +10,26 @@
+ }:
+ 
+ let
+-  version = "1.2.48";
++  version = "1.2.49";
+   electronSrc = fetchFromGitHub {
+     owner = "threema-ch";
+     repo = "threema-web-electron";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-u1rzKFDrLxU/o7Oc2o/WBwbAncNWKJ9GAUBaNDPViZI=";
++    hash = "sha256-8Zy+LMxszqCT17FFz8sEMAtBSTXhU/F2Nz9MfEA82xw=";
+   };
+ 
+   threema-web = buildNpmPackage rec {
+     pname = "threema-web";
+-    version = "2.6.2";
++    version = "2.6.3";
+ 
+     src = fetchFromGitHub {
+       owner = "threema-ch";
+       repo = "threema-web";
+       rev = "refs/tags/v${version}";
+-      hash = "sha256-GmyWKJdDgiRS7XxNjCyvt92Bn48kpP3+ZsfRouyUCM0=";
++      hash = "sha256-xrCbx17rLxZGhp7wqyxBCDe6Z0GZAUHOJvEc1xP1Fnw=";
+     };
+ 
+-    npmDepsHash = "sha256-KDkJ2jdtHVK40b0ja/Nj6t5Bcl5frh7rzteWD74AKOM=";
++    npmDepsHash = "sha256-fIjOiRBTe2PLqFGAwoyFxeMEwDEWP1/to0mUkJ2+5sM=";
+     npmBuildScript = "dist";
+ 
+     nativeBuildInputs = [
+@@ -54,7 +54,7 @@ let
+     inherit version;
+     src = electronSrc;
+     sourceRoot = "${src.name}/app";
+-    npmDepsHash = "sha256-mafB7lC1YpIZ71R6IT3TnSzFDieK4AsAzIqpWcy9480=";
++    npmDepsHash = "sha256-Nn1WIyGRAG009GlJIedl0QUeKLalY+H3Mj8w4J1GE6I=";
+     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     dontNpmBuild = true;
+     prePatch = ''
+@@ -73,7 +73,7 @@ buildNpmPackage rec {
+   inherit version;
+   src = electronSrc;
+ 
+-  npmDepsHash = "sha256-A7XvzURCCM0+ISlSLpnreFIxKku4FnVdWLsF2WxQfBY=";
++  npmDepsHash = "sha256-i37rIAIhoIU9tnioyhPFR1GWBfygMREZ0HCYE7ujXuE=";
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
