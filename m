@@ -1,28 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oterm: 0.14.6 -> 0.14.7
-Date: Wed, 24 Dec 2025 21:16:44 +0000
-Message-ID: <473513.c3690505873@nixpkgs.nixlore.dev>
-In-Reply-To: <473513@nixpkgs.nixlore.dev>
-References: <473513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph: remove geph5-client-gui
+Date: Wed, 24 Dec 2025 22:19:25 +0000
+Message-ID: <473540.c3690561418@nixpkgs.nixlore.dev>
+In-Reply-To: <473540@nixpkgs.nixlore.dev>
+References: <473540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473513#issuecomment-3690505873
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473540#issuecomment-3690561418
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :x: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: gaelj is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 473540`
+Commit: [`3c396a480367ad4f15b9dcbfb4ffef699ca2177f`](https://github.com/NixOS/nixpkgs/commit/3c396a480367ad4f15b9dcbfb4ffef699ca2177f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c396a480367ad4f15b9dcbfb4ffef699ca2177f..pull/473540/head))
+Merge: [`c6a3f09cff4d7e808e020cd460898cbddef72222`](https://github.com/NixOS/nixpkgs/commit/c6a3f09cff4d7e808e020cd460898cbddef72222)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/20494373555
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- geph
