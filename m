@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdlib: 1.8.58 -> 1.8.59
-Date: Wed, 24 Dec 2025 19:07:53 +0000
-Message-ID: <473910.patch.602f145d56b6@nixpkgs.nixlore.dev>
-In-Reply-To: <473910@nixpkgs.nixlore.dev>
-References: <473910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] figtree: init at 2.0.3
+Date: Wed, 24 Dec 2025 19:10:30 +0000
+Message-ID: <473902.rc2646173266@nixpkgs.nixlore.dev>
+In-Reply-To: <473902.rc2646148147@nixpkgs.nixlore.dev>
+References: <473902@nixpkgs.nixlore.dev> <473902.rc2646148147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473910/commits/602f145d56b6d0fd25ddcdfdca34654b0134bdfa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473902#discussion_r2646173266
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdlib/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fi/figtree/package.nix b/pkgs/by-name/fi/figtree/package.nix
 
-diff --git a/pkgs/by-name/td/tdlib/package.nix b/pkgs/by-name/td/tdlib/package.nix
-index 09ad238082a9..ac8883979caa 100644
---- a/pkgs/by-name/td/tdlib/package.nix
-+++ b/pkgs/by-name/td/tdlib/package.nix
-@@ -38,7 +38,7 @@ in
- 
- stdenv.mkDerivation {
-   pname = if tde2eOnly then "tde2e" else "tdlib";
--  version = "1.8.58";
-+  version = "1.8.59";
- 
-   src = fetchFromGitHub {
-     owner = "tdlib";
-@@ -47,8 +47,8 @@ stdenv.mkDerivation {
-     # The tdlib authors do not set tags for minor versions, but
-     # external programs depending on tdlib constrain the minor
-     # version, hence we set a specific commit with a known version.
--    rev = "282f96ca66421c348ed75aaca84471b3e39e64dd";
--    hash = "sha256-Qry/jL/7pyPribh1Nn6L5hx5BfNNn+EG0YeOs5Z0M9Q=";
-+    rev = "89e7366783e13d63085878ba407da83107ccd401";
-+    hash = "sha256-7w/PDv58o2U23gOLqFV9TFfCejud4xcjdflX3gkRDUE=";
-   };
- 
-   buildInputs = [
+Right, thanks :pray:
