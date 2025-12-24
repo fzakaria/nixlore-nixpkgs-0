@@ -1,45 +1,24 @@
-From: "Morgan Jones" <me@numin.it>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armagetronad: 0.2.9.2.3 -> 0.2.9.2.5
-Date: Wed, 24 Dec 2025 08:06:13 +0000
-Message-ID: <473802.patch.49acaae78667@nixpkgs.nixlore.dev>
-In-Reply-To: <473802@nixpkgs.nixlore.dev>
-References: <473802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] signal-desktop-bin: 7.80.0 -> 7.83.0
+Date: Wed, 24 Dec 2025 08:06:26 +0000
+Message-ID: <473803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473802/commits/49acaae78667cbd41d4635f739a8d5caf8280c58
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/armagetronad/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468115.
 
-diff --git a/pkgs/by-name/ar/armagetronad/package.nix b/pkgs/by-name/ar/armagetronad/package.nix
-index 146fe963c05e..78d217979804 100644
---- a/pkgs/by-name/ar/armagetronad/package.nix
-+++ b/pkgs/by-name/ar/armagetronad/package.nix
-@@ -50,9 +50,9 @@ let
-       # https://gitlab.com/armagetronad/armagetronad/-/tags
-       ${latestVersionMajor} =
-         let
--          version = "${latestVersionMajor}.2.3";
-+          version = "${latestVersionMajor}.2.5";
-           rev = "v${version}";
--          hash = "sha256-lfYJ3luGK9hB0aiiBiJIqq5ddANqGaVtKXckbo4fl2g=";
-+          hash = "sha256-bj+oUqz0WHAjZ0iS7GlbIfLeMFSPQkH99mPaLdapkPo=";
-         in
-         dedicatedServer: {
-           inherit version;
-@@ -98,8 +98,8 @@ let
-       # https://gitlab.com/armagetronad/armagetronad/-/commits/hack-0.2.8-sty+ct+ap/?ref_type=heads
-       "${latestVersionMajor}-sty+ct+ap" =
-         let
--          rev = "c907ee3efd76f3b1e6eb41257cf7127f3eab280c";
--          hash = "sha256-d5uWBSz07OinbGHoxUQ64go3eOugLu/tWNjeihobQdo=";
-+          rev = "22fdbee08ca301c09ae4dee7210ccef02536670d";
-+          hash = "sha256-F+nnQxI2TTTa+gJYWjQPFjd8tQLCh/dEu/oTV0ie8BI=";
-         in
-         dedicatedServer: {
-           version = "${latestVersionMajor}-sty+ct+ap-${lib.substring 0 8 rev}";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473803
+base-commit: bdf616e6e92efb1abf48fb36438ad03319f4eb77
