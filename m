@@ -1,40 +1,15 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nixos/vector: Tweak journald/clickhouse test to check the absence of zero results instead
-Date: Wed, 24 Dec 2025 02:04:14 +0000
-Message-ID: <473739.patch.68333d091ea4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_[Backport_release-25.11]_matrix-authentication-?= =?utf-8?q?service:_1.7.0_->_1.8.=E2=80=A6?=
+Date: Wed, 24 Dec 2025 02:04:15 +0000
+Message-ID: <473739.patch.f347a3fcfdb2@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/68333d091ea4c63347e06cbb6ce7139487d63cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/f347a3fcfdb210d431cdd79b0d82a80432aa8511
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes small race-condition between database being ready and Vector being
-able to log into it and then the result number changing
-
-(cherry picked from commit b330f72bafdc5734c336ca456ecf9bca1155a98e)
----
- nixos/tests/vector/journald-clickhouse.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/vector/journald-clickhouse.nix b/nixos/tests/vector/journald-clickhouse.nix
-index 2cef987d5676..640fdf947ab3 100644
---- a/nixos/tests/vector/journald-clickhouse.nix
-+++ b/nixos/tests/vector/journald-clickhouse.nix
-@@ -199,11 +199,11 @@ in
-         )
- 
-       clickhouse.fail(
--        "cat ${selectQuery} | clickhouse-client --user vector --password helloclickhouseworld | grep 2"
-+        "cat ${selectQuery} | clickhouse-client --user vector --password helloclickhouseworld | grep -v 0"
-       )
- 
-       clickhouse.wait_until_succeeds(
--        "cat ${selectQuery} | clickhouse-client --user grafana --password helloclickhouseworld2 | grep 2"
-+        "cat ${selectQuery} | clickhouse-client --user grafana --password helloclickhouseworld2 | grep -v 0"
-       )
-     '';
- }
+[nixlore: commit f347a3fcfdb210d431cdd79b0d82a80432aa8511 is a merge and has no patch of its own.]
