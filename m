@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.26.7 -> 0.26.8
-Date: Wed, 24 Dec 2025 21:28:15 +0000
-Message-ID: <473937.patch.2d600490228c@nixpkgs.nixlore.dev>
-In-Reply-To: <473937@nixpkgs.nixlore.dev>
-References: <473937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: enable ibus to fix keyboard handling
+Date: Wed, 24 Dec 2025 21:35:04 +0000
+Message-ID: <473607.r3611599261@nixpkgs.nixlore.dev>
+In-Reply-To: <473607@nixpkgs.nixlore.dev>
+References: <473607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473937/commits/2d600490228ca4a50bd9ccc2c02a73af00f7fb71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473607#pullrequestreview-3611599261
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 9b80ad800b4f..7de0dcc0aef9 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "c2patool";
--  version = "0.26.7";
-+  version = "0.26.8";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = "c2pa-rs";
-     tag = "c2patool-v${finalAttrs.version}";
--    hash = "sha256-Nc72JDKQXrwL7izFGkqyig9GB5Ov5qmJ0YBC3bseC9M=";
-+    hash = "sha256-2LZeXy/uuWH2BW9bmpRs+a2G7BOFOTPGS03Efn96Dp8=";
-   };
- 
--  cargoHash = "sha256-incPpMqapRqQsyaNcG1k132vBsQEgmj42jKDl8FGqxc=";
-+  cargoHash = "sha256-Qdl7uIfS993a3FPwAXbQVLwsEgFHLaYN48Elw4JMYpQ=";
- 
-   # use the non-vendored openssl
-   env.OPENSSL_NO_VENDOR = 1;
+Yeah, I think this is probably the best solution. It has been a de-facto dependency for a long time.
+
+We might want to add release notes.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
