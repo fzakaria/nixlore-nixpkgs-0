@@ -1,85 +1,62 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gopls: build failure on darwin systems during versionCheckPhase
-Date: Wed, 24 Dec 2025 21:47:28 +0000
-Message-ID: <473777.c3690536270@nixpkgs.nixlore.dev>
-In-Reply-To: <473777@nixpkgs.nixlore.dev>
-References: <473777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk: 5.4.4 -> 5.4.5
+Date: Wed, 24 Dec 2025 21:47:58 +0000
+Message-ID: <473912.c3690536619@nixpkgs.nixlore.dev>
+In-Reply-To: <473912@nixpkgs.nixlore.dev>
+References: <473912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473777#issuecomment-3690536270
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473912#issuecomment-3690536619
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like gopls starts its cache before returning the version and that fails for darwin for whatever reason. I have no experience with darwin, the only hint I can offer is that GOPLSCACHE sets the directory so maybe setting it to some other value during versionCheckHook will help
+## `nixpkgs-review` result
 
-I took a second look at this, and tried to build an overlay with your suggestion:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}:
-{
-  nixpkgs.overlays = [
-    (final: prev: {
-      gopls = prev.gopls.overrideAttrs (old: {
-        env = {
-          GOPLSCACHE = "/tmp/debug/goppls/"; # created manually
-        };
-      });
-    })
-  ];
-}
+Command: `nixpkgs-review pr 473912`
+Commit: `acaf5df47c22059c124ed7ab5a19678fdf8a0383`
 
-```
+---
+### `x86_64-linux`
 
-Didn't seem to help or fix issue, or perhaps I just misunderstood or implemented it wrong.
+  :white_check_mark: 36 packages built:
 
-Did take another look at the error:
-
-> ... can't create cache: mkdir /tmp/gopls/90656082: permission denied
-
-Inspected perms on directory:
-
-```
-# sudo ls -hal /tmp
-...
-drwx------  3 _nixbld12 wheel   96 Dec 23 23:06 gopls
-...
-
-# sudo ls -hal /tmp/gopls
-total 0
-drwx------  3 _nixbld12 wheel   96 Dec 23 23:06 .
-drwxrwxrwt 38 root      wheel 1.2K Dec 24 15:30 ..
-drwx------  2 _nixbld12 wheel   64 Dec 23 23:06 90656082
-```
-
-Nothing really stood out here, so just decided to move/rename the `/tmp/gopls` directory with `sudo mv /tmp/gopls /tmp/gopls1` and re-build.
-
-Now the `versionCheckPhase` error is gone:
-
-```
-# nix log /nix/store/gpjzxs9pbf20irhw9wcvjhrzh333vxy4-gopls-0.21.0.drv
-...
-Executing versionCheckPhase
-Successfully managed to find version 0.21.0 in the output of the command /nix/store/cqd8b7w0krdhvp8l8pxn75syg1cdlgif-gopls-0.21.0/bin/gopls version
-golang.org/x/tools/gopls v0.21.0
-Finished versionCheckPhase
-no Makefile or custom installCheckPhase, doing nothing
-```
-
-But run into:
-
-```
-┏━ 8 Errors:
- ⋮
-┃ error: Cannot build '/nix/store/1r3f3zn01z7hdiibzc5rasmi0xfg1d2r-home-manager-applications.drv'.
-┃        Reason: 1 dependency failed.                                                                                               ┃        Output paths:
-┃          /nix/store/x5s3vkbh9z97wn7ab2vla2zyfcciqr1m-home-manager-applications
-┃ error: output '/nix/store/cqd8b7w0krdhvp8l8pxn75syg1cdlgif-gopls-0.21.0' is not allowed to refer to the following paths:
-┃          /nix/store/52f5kjcmgmvgrz3rij676b3rjmgg5l5g-go-1.25.4
-```
+- ants
+- c3d
+- elastix
+- itk (itk_5)
+- mrtrix
+- python312Packages.itk
+- python312Packages.medpy
+- python312Packages.medpy.dist
+- python312Packages.medvol
+- python312Packages.medvol.dist
+- python312Packages.napari-nifti
+- python312Packages.napari-nifti.dist
+- python312Packages.pymedio
+- python312Packages.pymedio.dist
+- python312Packages.pyradiomics
+- python312Packages.pyradiomics.dist
+- python312Packages.simpleitk
+- python312Packages.simpleitk.dist
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python313Packages.itk
+- python313Packages.medpy
+- python313Packages.medpy.dist
+- python313Packages.medvol
+- python313Packages.medvol.dist
+- python313Packages.napari-nifti
+- python313Packages.napari-nifti.dist
+- python313Packages.pymedio
+- python313Packages.pymedio.dist
+- python313Packages.pyradiomics
+- python313Packages.pyradiomics.dist
+- python313Packages.simpleitk
+- python313Packages.simpleitk.dist
+- python313Packages.torchio
+- python313Packages.torchio.dist
+- simpleitk
