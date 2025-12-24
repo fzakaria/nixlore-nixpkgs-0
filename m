@@ -1,15 +1,24 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_xivlauncher_1.2.1_=E2=86=92_1.3.1?=
-Date: Wed, 24 Dec 2025 10:13:29 +0000
-Message-ID: <473669.c3689339410@nixpkgs.nixlore.dev>
-In-Reply-To: <473669@nixpkgs.nixlore.dev>
-References: <473669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beetcamp: move beets dependency to `nativeBuildInputs`
+Date: Wed, 24 Dec 2025 10:15:35 +0000
+Message-ID: <473678.rc2645347590@nixpkgs.nixlore.dev>
+In-Reply-To: <473678.rc2644978032@nixpkgs.nixlore.dev>
+References: <473678@nixpkgs.nixlore.dev> <473678.rc2644978032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473669#issuecomment-3689339410
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473678#discussion_r2645347590
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is nothing we can do regarding outdated packages (before 1.3.0) on any given channel; the relevant PRs have been merged and updates will be available once automated CI processes are complete.
+> diff --git a/pkgs/development/python-modules/beetcamp/default.nix b/pkgs/development/python-modules/beetcamp/default.nix
+> @@ -58,7 +61,16 @@ buildPythonPackage {
+>      "test_get_html"
+>    ];
+>  
+> -  passthru.updateScript = nix-update-script { };
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+
+This is not something added in this pr so it should not block this pr in anyway.
