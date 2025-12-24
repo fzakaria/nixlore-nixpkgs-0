@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] setserial: add meta.mainProgram
-Date: Wed, 24 Dec 2025 09:45:52 +0000
-Message-ID: <473818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setserial: add meta.mainProgram
+Date: Wed, 24 Dec 2025 09:45:53 +0000
+Message-ID: <473818.patch.2d232461815f@nixpkgs.nixlore.dev>
+In-Reply-To: <473818@nixpkgs.nixlore.dev>
+References: <473818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473818/commits/2d232461815f2bccdf2605e68932c68604d0fec8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471622.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 755c449eae831cf7075fa21ccfa5d39c3b8f919e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473818
-base-commit: 654abd6c3b33fc7600c52d37554e42b37ac3b12a
+ pkgs/by-name/se/setserial/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/se/setserial/package.nix b/pkgs/by-name/se/setserial/package.nix
+index fa873f457a5a..ecc662f2ab93 100644
+--- a/pkgs/by-name/se/setserial/package.nix
++++ b/pkgs/by-name/se/setserial/package.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://setserial.sourceforge.net";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Only;
++    mainProgram = "setserial";
+     maintainers = [ lib.maintainers.mmlb ];
+   };
+ }
