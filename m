@@ -1,19 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.9 -> 0.10.10
-Date: Wed, 24 Dec 2025 20:37:13 +0000
-Message-ID: <473724.r3611552458@nixpkgs.nixlore.dev>
-In-Reply-To: <473724@nixpkgs.nixlore.dev>
-References: <473724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 8.0.8 -> 8.0.9
+Date: Wed, 24 Dec 2025 20:37:18 +0000
+Message-ID: <473893.r3611552498@nixpkgs.nixlore.dev>
+In-Reply-To: <473893@nixpkgs.nixlore.dev>
+References: <473893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473724#pullrequestreview-3611552458
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473893#pullrequestreview-3611552498
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This fixes a critical security vulnerability and should be merged as soon as possible.
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
