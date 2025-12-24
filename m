@@ -1,58 +1,36 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "pinage404" <pinage404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-gamble: fix nix-update
-Date: Wed, 24 Dec 2025 21:14:45 +0000
-Message-ID: <473933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-gamble: fix nix-update
+Date: Wed, 24 Dec 2025 21:14:46 +0000
+Message-ID: <473933.patch.0ca6d4f04cc2@nixpkgs.nixlore.dev>
+In-Reply-To: <473933@nixpkgs.nixlore.dev>
+References: <473933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473933/commits/0ca6d4f04cc28fd63e3373816c77e746bf9c29aa
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-* fix nix-update
-* refactor replace makeWrapper with makeWrapperArgs
-* use finalAttrs
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gi/git-gamble/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473933
-base-commit: 6c47c404407939618108afe3e9a105b8faa0f509
+diff --git a/pkgs/by-name/gi/git-gamble/package.nix b/pkgs/by-name/gi/git-gamble/package.nix
+index 4814ac90978c..436cd353f2bf 100644
+--- a/pkgs/by-name/gi/git-gamble/package.nix
++++ b/pkgs/by-name/gi/git-gamble/package.nix
+@@ -53,7 +53,12 @@ rustPlatform.buildRustPackage {
+     installManPage git-gamble.1
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "version/(.*)"
++    ];
++  };
+ 
+   meta = {
+     description = "Tool that blends TDD (Test Driven Development) + TCR (`test && commit || revert`)";
