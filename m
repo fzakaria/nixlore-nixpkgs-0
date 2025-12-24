@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.iamdata: 0.1.202512221 -> 0.1.202512231
-Date: Wed, 24 Dec 2025 19:45:31 +0000
-Message-ID: <473913.patch.26aca99af7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.iamdata: 0.1.202512231 -> 0.1.202512241
+Date: Wed, 24 Dec 2025 19:45:32 +0000
+Message-ID: <473913.patch.eecae9bb58d0@nixpkgs.nixlore.dev>
 In-Reply-To: <473913@nixpkgs.nixlore.dev>
 References: <473913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473913/commits/26aca99af7fe3eead44d11c8b6812f5e09047925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473913/commits/eecae9bb58d0eed7dc36f3761960a80dc21c3c14
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512221...v0.1.202512231
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512231...v0.1.202512241
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512231
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512241
 ---
  pkgs/development/python-modules/iamdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 4958b9730c56..76ae1451092f 100644
+index 76ae1451092f..e70b6af4c618 100644
 --- a/pkgs/development/python-modules/iamdata/default.nix
 +++ b/pkgs/development/python-modules/iamdata/default.nix
 @@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
    pname = "iamdata";
--  version = "0.1.202512221";
-+  version = "0.1.202512231";
+-  version = "0.1.202512231";
++  version = "0.1.202512241";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "cloud-copilot";
      repo = "iam-data-python";
      tag = "v${version}";
--    hash = "sha256-IEFEynR5gLS9kdIMlytK1XKOawsnxsT+vWvLGZ6yd5g=";
-+    hash = "sha256-TR36VDYNLyPIEcE1cJp8n2lHOG0LOBd/VyuWuOaNKD4=";
+-    hash = "sha256-TR36VDYNLyPIEcE1cJp8n2lHOG0LOBd/VyuWuOaNKD4=";
++    hash = "sha256-q6spPE5sIQP2c/u4gbGIe4MOwM8dfQqg1cvAur1iD/k=";
    };
  
    __darwinAllowLocalNetworking = true;
