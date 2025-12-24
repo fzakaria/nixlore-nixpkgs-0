@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fira-go: fix fetchzip usage
-Date: Wed, 24 Dec 2025 20:07:34 +0000
-Message-ID: <471702.c3690447566@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 20:07:42 +0000
+Message-ID: <471702.c3690447702@nixpkgs.nixlore.dev>
 In-Reply-To: <471702@nixpkgs.nixlore.dev>
 References: <471702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471702#issuecomment-3690447566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471702#issuecomment-3690447702
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
