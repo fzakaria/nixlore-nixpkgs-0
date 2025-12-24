@@ -1,49 +1,57 @@
 From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] update-octave-packages: update tag instead of rev
-Date: Wed, 24 Dec 2025 12:37:40 +0000
-Message-ID: <473846.patch.86296ba0a6e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] libreoffice-src-collabora: use `tag =` instead of `rev = refs/tags/...`
+Date: Wed, 24 Dec 2025 12:37:41 +0000
+Message-ID: <473846.patch.97dee9102c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <473846@nixpkgs.nixlore.dev>
 References: <473846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846/commits/86296ba0a6e144da20a81b0b1f3f767dd751cba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846/commits/97dee9102c1f4b449f8c1ba877bd5aadd579b789
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/update-octave-packages | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/office/libreoffice/src-collabora/help.nix     | 2 +-
+ pkgs/applications/office/libreoffice/src-collabora/main.nix     | 2 +-
+ .../office/libreoffice/src-collabora/translations.nix           | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/scripts/update-octave-packages b/maintainers/scripts/update-octave-packages
-index 00a1646184d5..49ff2ef71e6b 100755
---- a/maintainers/scripts/update-octave-packages
-+++ b/maintainers/scripts/update-octave-packages
-@@ -351,20 +351,20 @@ def _update_package(path, target):
-         text = _replace_value('hash', sri_hash, text)
- 
-     if fetcher == 'fetchFromGitHub':
--        # in the case of fetchFromGitHub, it's common to see `rev = version;` or `rev = "v${version}";`
-+        # in the case of fetchFromGitHub, it's common to see `tag = version;` or `tag = "v${version}";`
-         # in which no string value is meant to be substituted. However, we can just overwrite the previous value.
--        regex = '(rev\s+=\s+[^;]*;)'
-+        regex = '(tag\s+=\s+[^;]*;)'
-         regex = re.compile(regex)
-         matches = regex.findall(text)
-         n = len(matches)
- 
-         if n == 0:
--            raise ValueError("Unable to find rev value for {}.".format(pname))
-+            raise ValueError("Unable to find tag value for {}.".format(pname))
-         else:
--            # forcefully rewrite rev, incase tagging conventions changed for a release
-+            # forcefully rewrite tag, incase tagging conventions changed for a release
-             match = matches[0]
--            text = text.replace(match, f'rev = "refs/tags/{prefix}${{version}}";')
--            # incase there's no prefix, just rewrite without interpolation
-+            text = text.replace(match, f'tag = "{prefix}${{version}}";')
-+            # in case there's no prefix, just rewrite without interpolation
-             text = text.replace('"${version}";', 'version;')
- 
-     with open(path, 'w') as f:
+diff --git a/pkgs/applications/office/libreoffice/src-collabora/help.nix b/pkgs/applications/office/libreoffice/src-collabora/help.nix
+index 0fa16c0e036b..25d53a527288 100644
+--- a/pkgs/applications/office/libreoffice/src-collabora/help.nix
++++ b/pkgs/applications/office/libreoffice/src-collabora/help.nix
+@@ -1,6 +1,6 @@
+ { fetchgit, ... }:
+ fetchgit {
+   url = "https://gerrit.libreoffice.org/help";
+-  rev = "refs/tags/cp-25.04.1-1";
++  tag = "cp-25.04.1-1";
+   hash = "sha256-jKcrkvdxpebCTeILrjA7bKfcsWw8VFjS7eimJI1dgFQ=";
+ }
+diff --git a/pkgs/applications/office/libreoffice/src-collabora/main.nix b/pkgs/applications/office/libreoffice/src-collabora/main.nix
+index aa8d54321099..1d085b100488 100644
+--- a/pkgs/applications/office/libreoffice/src-collabora/main.nix
++++ b/pkgs/applications/office/libreoffice/src-collabora/main.nix
+@@ -1,7 +1,7 @@
+ { fetchgit, ... }:
+ fetchgit {
+   url = "https://gerrit.libreoffice.org/core";
+-  rev = "refs/tags/cp-25.04.1-1";
++  tag = "cp-25.04.1-1";
+   hash = "sha256-WhNNKL1RC0hWi21wH5EJRZ8V8U7jk6z8h3E3mVR56zk=";
+   fetchSubmodules = false;
+ }
+diff --git a/pkgs/applications/office/libreoffice/src-collabora/translations.nix b/pkgs/applications/office/libreoffice/src-collabora/translations.nix
+index 1248c511813a..8a96bf99e801 100644
+--- a/pkgs/applications/office/libreoffice/src-collabora/translations.nix
++++ b/pkgs/applications/office/libreoffice/src-collabora/translations.nix
+@@ -1,6 +1,6 @@
+ { fetchgit, ... }:
+ fetchgit {
+   url = "https://gerrit.libreoffice.org/translations";
+-  rev = "refs/tags/cp-25.04.1-1";
++  tag = "cp-25.04.1-1";
+   hash = "sha256-kZ5LwhEMWYv9peYPjTL14wjYv4LHUMtaM7XGYSVw68U=";
+ }
