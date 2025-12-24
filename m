@@ -1,45 +1,15 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] netbox_4_4: 4.4.6 -> 4.4.8
-Date: Wed, 24 Dec 2025 02:04:35 +0000
-Message-ID: <473739.patch.4007deccaf61@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_[Backport_release-25.11]_nixos/vector:_Tweak_jo?= =?utf-8?q?urnald/clickhouse_test=E2=80=A6?=
+Date: Wed, 24 Dec 2025 02:04:36 +0000
+Message-ID: <473739.patch.ff2da5fee8b3@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/4007deccaf61921285583d04749a07b933fda086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/ff2da5fee8b3248cac330f14eac98228620beab0
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-  - https://github.com/netbox-community/netbox/releases/tag/v4.4.7
-  - https://github.com/netbox-community/netbox/releases/tag/v4.4.8
-Full changelog: https://github.com/netbox-community/netbox/compare/v4.4.6...v4.4.8
-
-(cherry picked from commit 6faf085b4f5466a5fd9294eb8ce3613330a2f4d6)
----
- pkgs/by-name/ne/netbox_4_4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netbox_4_4/package.nix b/pkgs/by-name/ne/netbox_4_4/package.nix
-index 4653e670577b..ddb098392e8d 100644
---- a/pkgs/by-name/ne/netbox_4_4/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_4/package.nix
-@@ -16,14 +16,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "netbox";
--  version = "4.4.6";
-+  version = "4.4.8";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "netbox-community";
-     repo = "netbox";
-     tag = "v${version}";
--    hash = "sha256-i/S9/WR+GKo7wb9t23nYYERf9F6DPsSOTef3tvfFENk=";
-+    hash = "sha256-C7tzY6gp/jfoCf6uPGfAvO8+xHkGe7T0o0Dod+D6YRU=";
-   };
- 
-   patches = [
+[nixlore: commit ff2da5fee8b3248cac330f14eac98228620beab0 is a merge and has no patch of its own.]
