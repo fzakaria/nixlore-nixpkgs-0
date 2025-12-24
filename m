@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aMOPel" <aMOPel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/45] fetchDenoDeps: init
-Date: Wed, 24 Dec 2025 01:25:20 +0000
-Message-ID: <453904.rc2644555297@nixpkgs.nixlore.dev>
-In-Reply-To: <453904.patch.8fb60294ea97@nixpkgs.nixlore.dev>
-References: <453904@nixpkgs.nixlore.dev> <453904.patch.8fb60294ea97@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 12:15:21 +0000
+Message-ID: <453904.rc2645569805@nixpkgs.nixlore.dev>
+In-Reply-To: <453904.rc2644555297@nixpkgs.nixlore.dev>
+References: <453904@nixpkgs.nixlore.dev> <453904.rc2644555297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904#discussion_r2644555297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453904#discussion_r2645569805
+X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          DENO_DIR=./.deno deno run --cached-only --frozen --vendor ./main.ts
 > +        '';
 
-Can't we do this in a hook like pnpm does?
+Oh, there is a whole `buildDenoPackage` build helper, but it is not part of this PR as to not inflate its size any further (please don't start a discussion about this, I have been reslicing the components of this PR multiple times now)
+
+So this example really is just a minimal form of that build helper to make the fetcher at least usable immediately.
