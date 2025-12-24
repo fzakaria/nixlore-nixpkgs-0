@@ -1,44 +1,66 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_webkitgtk=5F6=5F0:_2.50.3_=E2=86=92_2.50.4?=
-Date: Wed, 24 Dec 2025 02:04:40 +0000
-Message-ID: <473739.patch.a12325f42439@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] mate.mate-menus: 1.28.0 -> 1.28.1
+Date: Wed, 24 Dec 2025 02:04:41 +0000
+Message-ID: <473739.patch.43044617bb19@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/a12325f4243984a5e524372d177a19e7d0ebf00e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/43044617bb19b9f658b6c42fbf381b7f53effab5
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2025/12/16/webkitgtk2.50.4-released.html
-https://webkitgtk.org/security/WSA-2025-0010.html
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.50.3...webkitgtk-2.50.4
-(cherry picked from commit 6a9685fecd6291a4f4d3ae3c80a0f1d7d3f5d241)
+https://github.com/mate-desktop/mate-menus/compare/v1.28.0...v1.28.1
+(cherry picked from commit a18e3df5c7476d49a112ef4b1e739cef89ca1e09)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/mate/mate-menus/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 4415907483df..3e1a38195ac4 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -86,7 +86,7 @@ in
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.50.3";
-+  version = "2.50.4";
-   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
+diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
+index 9a8a2c1ddcf5..4ae59c13f4d0 100644
+--- a/pkgs/desktops/mate/mate-menus/default.nix
++++ b/pkgs/desktops/mate/mate-menus/default.nix
+@@ -1,28 +1,35 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoconf-archive,
++  autoreconfHook,
+   pkg-config,
+   gettext,
+   glib,
+   gobject-introspection,
++  mate-common,
+   python3,
+   mateUpdateScript,
+ }:
  
-   outputs = [
-@@ -101,7 +101,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "mate-menus";
+-  version = "1.28.0";
++  version = "1.28.1";
  
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-cKAGtGlbtrLhV+gB9aDQKfQRDwUMbwiC3s2KO/WU1U8=";
-+    hash = "sha256-07+kc4Raz6tyY1utpeDRNP2meSxblcXFzRQbRhJb2OQ=";
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "z0DHXH1vCq0dSWmCj8YgJcYiK8aoTwu51urX5FlwUI0=";
++  src = fetchFromGitHub {
++    owner = "mate-desktop";
++    repo = "mate-menus";
++    tag = "v${version}";
++    hash = "sha256-GAc9DPsXdswmyNKlbY6cyHBWO2OSKCBygtzttNHN/p4=";
    };
+-
+   nativeBuildInputs = [
++    autoconf-archive
++    autoreconfHook
+     pkg-config
+     gettext
+     gobject-introspection
++    mate-common # mate-common.m4 macros
+   ];
  
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
+   buildInputs = [
