@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix cross compilation
-Date: Wed, 24 Dec 2025 10:18:33 +0000
-Message-ID: <472619.merged.1766571513@nixpkgs.nixlore.dev>
-In-Reply-To: <472619@nixpkgs.nixlore.dev>
-References: <472619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: add support for auto-login
+Date: Wed, 24 Dec 2025 10:28:57 +0000
+Message-ID: <473013.c3689372504@nixpkgs.nixlore.dev>
+In-Reply-To: <473013@nixpkgs.nixlore.dev>
+References: <473013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472619
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473013#issuecomment-3689372504
+X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 140e8f39adaabe7348024442325199a7721f1d36.
+@Aleksanaa Is there any chance you could take a look at this PR? Thanks!
