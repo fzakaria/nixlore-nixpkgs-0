@@ -1,32 +1,40 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixosTests.syncthing-many-devices: reduce curl's #retries
-Date: Wed, 24 Dec 2025 02:04:17 +0000
-Message-ID: <473739.patch.6452d419ee86@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nixosTests.syncthing-many-devices: fix
+Date: Wed, 24 Dec 2025 02:04:18 +0000
+Message-ID: <473739.patch.b64540cacdf9@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/6452d419ee8622db7d346ed8ac80d396560d0eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/b64540cacdf9dadae2cd552d7b7e58773d718382
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c857f20038d2ea8d7dd9eff5fa16feeabd3caab)
+Use a name & path attributes for device & folder JSON object, otherwise
+the following error is observed when running manually the script:
+
+    folder "DeleteMe": folder has empty path
+
+(cherry picked from commit 97d5c7782dd3e8bf741d7a0dcf4fb001f3347cb4)
 ---
- nixos/tests/syncthing/many-devices.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/syncthing/many-devices.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/tests/syncthing/many-devices.nix b/nixos/tests/syncthing/many-devices.nix
-index 0c704b3d4048..8b0fffee0517 100644
+index 8b0fffee0517..dd2d509601a3 100644
 --- a/nixos/tests/syncthing/many-devices.nix
 +++ b/nixos/tests/syncthing/many-devices.nix
-@@ -138,7 +138,7 @@ let
-         (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
- 
-         ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
--            --retry 1000 --retry-delay 1 --retry-all-errors \
-+            --retry 5 --retry-delay 1 --retry-all-errors \
+@@ -141,9 +141,9 @@ let
+             --retry 5 --retry-delay 1 --retry-all-errors \
              "$@"
      }
-     curl -d ${lib.escapeShellArg (builtins.toJSON { deviceID = IDsToDelete.device; })} \
+-    curl -d ${lib.escapeShellArg (builtins.toJSON { deviceID = IDsToDelete.device; })} \
++    curl -d ${lib.escapeShellArg (builtins.toJSON { deviceID = IDsToDelete.device; name = "DeleteMe"; })} \
+         -X POST 127.0.0.1:8384/rest/config/devices
+-    curl -d ${lib.escapeShellArg (builtins.toJSON { id = IDsToDelete.folder; })} \
++    curl -d ${lib.escapeShellArg (builtins.toJSON { id = IDsToDelete.folder; path = "/var/lib/syncthing/DeleteMe"; })} \
+         -X POST 127.0.0.1:8384/rest/config/folders
+   '';
+ in
