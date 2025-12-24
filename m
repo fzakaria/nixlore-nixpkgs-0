@@ -1,23 +1,19 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] build-support/php: improve PHP builder stability
-Date: Wed, 24 Dec 2025 16:18:02 +0000
-Message-ID: <459254.c3690185955@nixpkgs.nixlore.dev>
-In-Reply-To: <459254@nixpkgs.nixlore.dev>
-References: <459254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: fix patch on darwin
+Date: Wed, 24 Dec 2025 22:28:58 +0000
+Message-ID: <459113.c3690567681@nixpkgs.nixlore.dev>
+In-Reply-To: <459113@nixpkgs.nixlore.dev>
+References: <459113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459254#issuecomment-3690185955
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459113#issuecomment-3690567681
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an interesting case. This package doesn't have composer.lock as it doesn't have any external dependencies.
+> > You might want to rebase your fork and create the patch from there, @sternenseemann.
+> 
+> #473876, for some reason you've disallowed maintainer pushes here.
 
-In this case we shouldn't fail, but we do.
-
-```
-No composer.lock file present. Updating dependencies to latest instead of installing from lock
-```
-
-This is definitely a regression.
+Uhm, no, the checkbox is set as normal for me. Odd.
