@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wcarlsen" <wcarlsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-axes: 8.0.0 -> 8.1.0
-Date: Wed, 24 Dec 2025 13:49:16 +0000
-Message-ID: <473742.merged.1766584156@nixpkgs.nixlore.dev>
-In-Reply-To: <473742@nixpkgs.nixlore.dev>
-References: <473742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2-instance-selector: 3.1.2 -> 3.1.3
+Date: Wed, 24 Dec 2025 13:50:55 +0000
+Message-ID: <473746.r3611028504@nixpkgs.nixlore.dev>
+In-Reply-To: <473746@nixpkgs.nixlore.dev>
+References: <473746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473742
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473746#pullrequestreview-3611028504
+X-GitHub-Login: wcarlsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df718e3a97f4a5f852f2a5762ce3160ebfe33747.
+Approved.
+
+Reviewed-by: wcarlsen <wcarlsen@users.noreply.github.com>
