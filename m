@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stzx" <silence.m@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] udpspeeder: fix crash
-Date: Wed, 24 Dec 2025 10:54:09 +0000
-Message-ID: <473830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udpspeeder: fix crash
+Date: Wed, 24 Dec 2025 10:54:10 +0000
+Message-ID: <473830.patch.131a2df3dca0@nixpkgs.nixlore.dev>
+In-Reply-To: <473830@nixpkgs.nixlore.dev>
+References: <473830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473830/commits/131a2df3dca037754c6a7c833c75a8a1641fdcdb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470619.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 06a3aaa51cf280a73ab5dec7d791d2064a770db1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/473830
-base-commit: f50859c3abbaaee254106843688e48430529872e
+ pkgs/by-name/ud/udpspeeder/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ud/udpspeeder/package.nix b/pkgs/by-name/ud/udpspeeder/package.nix
+index c1be213d7195..1d1f08631254 100644
+--- a/pkgs/by-name/ud/udpspeeder/package.nix
++++ b/pkgs/by-name/ud/udpspeeder/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  cmake,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -18,15 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-hrwkPSxY1DTEXt9vxDECDEJaoTDzBUS7rVI609uZwdU=";
+   };
+ 
+-  preBuild = ''
+-    echo "const char *gitversion = \"${finalAttrs.version}\";" > git_version.h # From Makefile
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$PWD"
++  postPatch = ''
++    substituteInPlace makefile \
++      --replace-fail " -static " " " \
++      --replace-fail "\$(shell git rev-parse HEAD)" ${finalAttrs.version}
+   '';
+ 
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+   installPhase = ''
+     runHook preInstall
+ 
