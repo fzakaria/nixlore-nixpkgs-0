@@ -1,53 +1,42 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] treewide: move PKG_CONFIG env variables into env for structuredAttrs
-Date: Wed, 24 Dec 2025 22:28:33 +0000
-Message-ID: <473942@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] fprintd: move PKG_CONFIG env variables into env for structuredAttrs
+Date: Wed, 24 Dec 2025 22:28:34 +0000
+Message-ID: <473942.patch.dceb977696a1@nixpkgs.nixlore.dev>
+In-Reply-To: <473942@nixpkgs.nixlore.dev>
+References: <473942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942/commits/dceb977696a1baca4e40e1cf91ebbd2d14fdcaec
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/fp/fprintd/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473942
-base-commit: b72f284b1be41575c3e36cd777a191c29a7adf6a
+diff --git a/pkgs/by-name/fp/fprintd/package.nix b/pkgs/by-name/fp/fprintd/package.nix
+index 8f30b1437c8b..7682e45f07b2 100644
+--- a/pkgs/by-name/fp/fprintd/package.nix
++++ b/pkgs/by-name/fp/fprintd/package.nix
+@@ -80,12 +80,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dsystemd_system_unit_dir=${placeholder "out"}/lib/systemd/system"
+   ];
+ 
+-  PKG_CONFIG_DBUS_1_INTERFACES_DIR = "${placeholder "out"}/share/dbus-1/interfaces";
+-  PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "${placeholder "out"}/share/polkit-1/actions";
+-  PKG_CONFIG_DBUS_1_DATADIR = "${placeholder "out"}/share";
++  env = {
++    PKG_CONFIG_DBUS_1_INTERFACES_DIR = "${placeholder "out"}/share/dbus-1/interfaces";
++    PKG_CONFIG_POLKIT_GOBJECT_1_POLICYDIR = "${placeholder "out"}/share/polkit-1/actions";
++    PKG_CONFIG_DBUS_1_DATADIR = "${placeholder "out"}/share";
+ 
+-  # FIXME: Ugly hack for tests to find libpam_wrapper.so
+-  LIBRARY_PATH = lib.makeLibraryPath [ python3.pkgs.pypamtest ];
++    # FIXME: Ugly hack for tests to find libpam_wrapper.so
++    LIBRARY_PATH = lib.makeLibraryPath [ python3.pkgs.pypamtest ];
++  };
+ 
+   mesonCheckFlags = [
+     # PAM related checks are timing out
