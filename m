@@ -1,24 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/opentabletdriver: fix "Daemon is already running"
-Date: Wed, 24 Dec 2025 08:08:37 +0000
-Message-ID: <473683.rc2645086082@nixpkgs.nixlore.dev>
-In-Reply-To: <473683.rc2645067147@nixpkgs.nixlore.dev>
-References: <473683@nixpkgs.nixlore.dev> <473683.rc2645067147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-12-19 -> 0-unstable-2025-12-23
+Date: Wed, 24 Dec 2025 08:08:48 +0000
+Message-ID: <473689.c3689030979@nixpkgs.nixlore.dev>
+In-Reply-To: <473689@nixpkgs.nixlore.dev>
+References: <473689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473683#discussion_r2645086082
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473689#issuecomment-3689030979
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
-> @@ -60,6 +63,12 @@ in
->  
->        serviceConfig = {
->          Type = "simple";
-> +        # workaround for https://github.com/NixOS/nixpkgs/issues/469340
-> +        ExecStartPre = pkgs.writeShellScript "disable-for-gdm-greeter" ''
-> +          if [[ "$USER" = "gdm-greeter" ]]; then
+@delafthi wants to merge this PR.
 
-Oh `!@system` would be better, this should filter out all system users
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
