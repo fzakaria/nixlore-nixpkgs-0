@@ -1,31 +1,45 @@
-From: "Malix | Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia: blacklistedKernelModules add `nova_core`
-Date: Wed, 24 Dec 2025 08:36:43 +0000
-Message-ID: <473809.patch.c16771797674@nixpkgs.nixlore.dev>
-In-Reply-To: <473809@nixpkgs.nixlore.dev>
-References: <473809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiosource: init at 1.4
+Date: Wed, 24 Dec 2025 08:37:33 +0000
+Message-ID: <473776.c3689098721@nixpkgs.nixlore.dev>
+In-Reply-To: <473776@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473809/commits/c167717976748c0b6b19c856ac18a8158ac8656d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#issuecomment-3689098721
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9560a8490da8e4e70e4ded62423c9ca6ea4b69df)
----
- nixos/modules/hardware/video/nvidia.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 0f9dc1fb1bbf..776d4c23f193 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -350,6 +350,7 @@ in
-           boot = {
-             blacklistedKernelModules = [
-               "nouveau"
-+              "nova_core"
-               "nvidiafb"
-             ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473776`
+Commit: [`c291f78f77b19241dc1e65cdf17a8890c1f63581`](https://github.com/NixOS/nixpkgs/commit/c291f78f77b19241dc1e65cdf17a8890c1f63581) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c291f78f77b19241dc1e65cdf17a8890c1f63581..pull/473776/head))
+Merge: [`7e44b95329b0ec6b509ac94b929f79ed47bce1f8`](https://github.com/NixOS/nixpkgs/commit/7e44b95329b0ec6b509ac94b929f79ed47bce1f8)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/20481985471
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audiosource
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- audiosource
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
