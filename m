@@ -1,15 +1,31 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2Packages.pack: add make runtime dependency
-Date: Wed, 24 Dec 2025 17:52:07 +0000
-Message-ID: <473887.merged.1766598727@nixpkgs.nixlore.dev>
-In-Reply-To: <473887@nixpkgs.nixlore.dev>
-References: <473887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20251122 -> 20251222
+Date: Wed, 24 Dec 2025 17:53:59 +0000
+Message-ID: <473868.c3690312274@nixpkgs.nixlore.dev>
+In-Reply-To: <473868@nixpkgs.nixlore.dev>
+References: <473868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473887
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473868#issuecomment-3690312274
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 519d141f34c4756b364d46f8aa1fe06b2abd54eb.
+@tomberek wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tomberek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tomberek is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
