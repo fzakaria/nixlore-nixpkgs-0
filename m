@@ -1,17 +1,15 @@
-From: "kashu-02" <kashu-02@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/snmptrapd: init
-Date: Wed, 24 Dec 2025 00:53:51 +0000
-Message-ID: <472280.c3688309404@nixpkgs.nixlore.dev>
-In-Reply-To: <472280@nixpkgs.nixlore.dev>
-References: <472280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-generate-config: fix intel-npu imports
+Date: Wed, 24 Dec 2025 01:14:45 +0000
+Message-ID: <472318.merged.1766538885@nixpkgs.nixlore.dev>
+In-Reply-To: <472318@nixpkgs.nixlore.dev>
+References: <472318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472280#issuecomment-3688309404
-X-GitHub-Login: kashu-02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472318
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash commits like "fix: ..." into a single init commit; the first commit should probably the one where you add yourself as a maintainer :)
-
-Thank you. I fixed it.
+Merged into master as 8e2badec37f320d3a80db03f58cc17958f73eef1.
