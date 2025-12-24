@@ -1,17 +1,51 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-screenshot: remove
-Date: Wed, 24 Dec 2025 12:43:58 +0000
-Message-ID: <473840.c3689705600@nixpkgs.nixlore.dev>
-In-Reply-To: <473840@nixpkgs.nixlore.dev>
-References: <473840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kitsas: 5.9 -> 5.11.1, modernize
+Date: Wed, 24 Dec 2025 12:46:51 +0000
+Message-ID: <473836.c3689713986@nixpkgs.nixlore.dev>
+In-Reply-To: <473836@nixpkgs.nixlore.dev>
+References: <473836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473840#issuecomment-3689705600
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473836#issuecomment-3689713986
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Yes.](https://github.com/linuxmint/mint-dev-tools/blob/1c1b86de477c9caeac397ab5f5940bd58a90cc32/usr/share/mint-dev-tools/manifests/mint-22.2-cinnamon/filesystem.manifest#L324)
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/dbe0952d-d253-493a-ab44-93a18bcb300a
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473836`
+Commit: [`4bf30dd3c44fc289c55baa3f512765bdf97c6cfd`](https://github.com/NixOS/nixpkgs/commit/4bf30dd3c44fc289c55baa3f512765bdf97c6cfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4bf30dd3c44fc289c55baa3f512765bdf97c6cfd..pull/473836/head))
+Merge: [`54d4b081107fa7a219e6c6e1fa80a6161295f998`](https://github.com/NixOS/nixpkgs/commit/54d4b081107fa7a219e6c6e1fa80a6161295f998)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20485872354
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kitsas
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kitsas
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kitsas
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kitsas
