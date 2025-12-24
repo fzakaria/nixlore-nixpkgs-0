@@ -1,15 +1,15 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Equibop: Corrupt desktop icon on Plasma Desktop
-Date: Sun, 21 Dec 2025 00:51:48 +0000
-Message-ID: <453095.c3678281779@nixpkgs.nixlore.dev>
-In-Reply-To: <453095@nixpkgs.nixlore.dev>
-References: <453095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: modernize, bump
+Date: Wed, 24 Dec 2025 18:38:11 +0000
+Message-ID: <453117.closed.1766601491@nixpkgs.nixlore.dev>
+In-Reply-To: <453117@nixpkgs.nixlore.dev>
+References: <453117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453095#issuecomment-3678281779
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453117
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-U can probably remove the the "on Plasma desktop" cuz it happens to me on hyprland as well, if u look in the nix store u can see the images are broken
+Closed without merging.
