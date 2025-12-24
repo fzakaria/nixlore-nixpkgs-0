@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-pomodoro: 0.28.0 -> 0.28.1
-Date: Wed, 24 Dec 2025 12:41:24 +0000
-Message-ID: <473848.patch.644624c2465a@nixpkgs.nixlore.dev>
-In-Reply-To: <473848@nixpkgs.nixlore.dev>
-References: <473848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.81.0 -> 7.82.0
+Date: Wed, 24 Dec 2025 12:42:24 +0000
+Message-ID: <473827.c3689702272@nixpkgs.nixlore.dev>
+In-Reply-To: <473827@nixpkgs.nixlore.dev>
+References: <473827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473848/commits/644624c2465a957ad302353d8b4f5dbb08435704
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473827#issuecomment-3689702272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-pomodoro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@marcin-serwin wants to merge this PR.
 
-diff --git a/pkgs/by-name/gn/gnome-pomodoro/package.nix b/pkgs/by-name/gn/gnome-pomodoro/package.nix
-index 958ef3e745c9..910f4e10025b 100644
---- a/pkgs/by-name/gn/gnome-pomodoro/package.nix
-+++ b/pkgs/by-name/gn/gnome-pomodoro/package.nix
-@@ -24,13 +24,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "gnome-pomodoro";
--  version = "0.28.0";
-+  version = "0.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "gnome-pomodoro";
-     repo = "gnome-pomodoro";
-     rev = version;
--    hash = "sha256-cVuBJ1Rwh/mjlFKKRJkKmdtDHdWNc6uiEE3ywCesirU=";
-+    hash = "sha256-1G0Sv6uR4rE+/TZqEM57mCdBaXoJNpC0cznY4pnPEa4=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.05) for merge (#306934)
