@@ -1,23 +1,28 @@
-From: "p-linnane" <p-linnane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dysk: 3.5.0 -> 3.6.0b
-Date: Wed, 24 Dec 2025 06:40:29 +0000
-Message-ID: <473664.rc2644934149@nixpkgs.nixlore.dev>
-In-Reply-To: <473664.rc2644821435@nixpkgs.nixlore.dev>
-References: <473664@nixpkgs.nixlore.dev> <473664.rc2644821435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 25.12.6 -> 25.12.7
+Date: Wed, 24 Dec 2025 06:41:12 +0000
+Message-ID: <473771.c3688848958@nixpkgs.nixlore.dev>
+In-Reply-To: <473771@nixpkgs.nixlore.dev>
+References: <473771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473664#discussion_r2644934149
-X-GitHub-Login: p-linnane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473771#issuecomment-3688848958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dy/dysk/package.nix b/pkgs/by-name/dy/dysk/package.nix
-> @@ -7,16 +7,16 @@
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "dysk";
-> -  version = "3.5.0";
-> +  version = "3.6.0";
+@pbek wants to merge this PR.
 
-Upstream has published a new tag (v3.6.0b) that's fixed this issue.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
