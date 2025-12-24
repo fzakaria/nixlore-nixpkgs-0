@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: drop lostnet
-Date: Wed, 24 Dec 2025 12:28:31 +0000
-Message-ID: <473841.closed.1766579311@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 12:28:33 +0000
+Message-ID: <473841.reopened.1766579313@nixpkgs.nixlore.dev>
 In-Reply-To: <473841@nixpkgs.nixlore.dev>
 References: <473841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
