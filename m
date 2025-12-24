@@ -1,38 +1,62 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] linuxPackages.nvidiaPackages.vulkan_beta: 580.94.11 -> 580.94.13
-Date: Wed, 24 Dec 2025 02:04:53 +0000
-Message-ID: <473739.patch.41d638e22226@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] cargo-deny: 0.18.5 -> 0.18.6
+Date: Wed, 24 Dec 2025 02:04:54 +0000
+Message-ID: <473739.patch.0673f5899c07@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/41d638e22226e206898c9cfe1719649328510f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/0673f5899c07da6d0b9556ef221cc287dd8c91a2
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9e17cc347189c5d9da70644c08acb6a82b25528)
+(cherry picked from commit 56ee3f7d3886be0b2ddfedf28c45250ee25d55ce)
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-deny/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 5ead9e00683c..0c004de69928 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -101,11 +101,11 @@ rec {
-   # Vulkan developer beta driver
-   # See here for more information: https://developer.nvidia.com/vulkan-driver
-   vulkan_beta = generic rec {
--    version = "580.94.11";
-+    version = "580.94.13";
-     persistencedVersion = "580.95.05";
-     settingsVersion = "580.95.05";
--    sha256_64bit = "sha256-zcyK5mz8XubxdjdNbTJvaIHW1ehyV4jKZ8kNByKNDQU=";
--    openSha256 = "sha256-Eb6RJo4u08lWp1cs8WBThPH7r90Pj6MPtUYI5N3rOEI=";
-+    sha256_64bit = "sha256-Hg9LOxG1n2cupWUIi/miGf67y/vvzQEsOtni8KzGx40=";
-+    openSha256 = "sha256-vDXx6cH/02TAaM7pWrJdTFw65GmydRMmyIYFeUAzHFg=";
-     settingsSha256 = "sha256-F2wmUEaRrpR1Vz0TQSwVK4Fv13f3J9NJLtBe4UP2f14=";
-     persistencedSha256 = "sha256-QCwxXQfG/Pa7jSTBB0xD3lsIofcerAWWAHKvWjWGQtg=";
-     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+diff --git a/pkgs/by-name/ca/cargo-deny/package.nix b/pkgs/by-name/ca/cargo-deny/package.nix
+index d7764f7b33c2..114277da5360 100644
+--- a/pkgs/by-name/ca/cargo-deny/package.nix
++++ b/pkgs/by-name/ca/cargo-deny/package.nix
+@@ -6,18 +6,18 @@
+   zstd,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-deny";
+-  version = "0.18.5";
++  version = "0.18.6";
+ 
+   src = fetchFromGitHub {
+     owner = "EmbarkStudios";
+     repo = "cargo-deny";
+-    tag = version;
+-    hash = "sha256-FYVMeq/728uXayGbDKVK2kZNkf9tdXET+uEorJ6WNto=";
++    tag = finalAttrs.version;
++    hash = "sha256-w3SFU0FSX7nmqzyxey0erJfq8YsFEEukfNhDg5g0I04=";
+   };
+ 
+-  cargoHash = "sha256-QfylAFybghBJzxgtrKIPGz/6EM1DlNJ/uJIEtMXpTbo=";
++  cargoHash = "sha256-yrVSXrxfJ4vB85rARq6g71AswRMXhn25tfYZqXm1zoo=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Cargo plugin for linting your dependencies";
+     mainProgram = "cargo-deny";
+     homepage = "https://github.com/EmbarkStudios/cargo-deny";
+-    changelog = "https://github.com/EmbarkStudios/cargo-deny/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/EmbarkStudios/cargo-deny/blob/${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       asl20 # or
+       mit
+@@ -48,4 +48,4 @@ rustPlatform.buildRustPackage rec {
+       jk
+     ];
+   };
+-}
++})
