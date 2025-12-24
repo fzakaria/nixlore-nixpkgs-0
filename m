@@ -1,45 +1,31 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/29] mutter: move PKG_CONFIG env variables into env for structuredAttrs
-Date: Wed, 24 Dec 2025 22:28:51 +0000
-Message-ID: <473942.patch.a0e123948946@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/29] nemo-fileroller: move PKG_CONFIG env variables into env for structuredAttrs
+Date: Wed, 24 Dec 2025 22:28:52 +0000
+Message-ID: <473942.patch.0e9d5e426816@nixpkgs.nixlore.dev>
 In-Reply-To: <473942@nixpkgs.nixlore.dev>
 References: <473942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942/commits/a0e1239489461b16a50d6cb6455b51e698eaafdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942/commits/0e9d5e426816021c0ad8c90e50523f36dc326eb6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/mutter/package.nix   | 2 +-
- pkgs/by-name/mu/mutter46/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/nemo-fileroller/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 4653bb2c718d..7e4936322523 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -198,7 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ne/nemo-fileroller/package.nix b/pkgs/by-name/ne/nemo-fileroller/package.nix
+index 3f2abc7be5e5..39225ebed4fa 100644
+--- a/pkgs/by-name/ne/nemo-fileroller/package.nix
++++ b/pkgs/by-name/ne/nemo-fileroller/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+       --replace "GNOMELOCALEDIR" "${cinnamon-translations}/share/locale"
    '';
  
-   # Install udev files into our own tree.
--  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
-+  env.PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
+-  PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
++  env.PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
  
-   separateDebugInfo = true;
-   strictDeps = true;
-diff --git a/pkgs/by-name/mu/mutter46/package.nix b/pkgs/by-name/mu/mutter46/package.nix
-index f215ef9fd523..c2045eeb3060 100644
---- a/pkgs/by-name/mu/mutter46/package.nix
-+++ b/pkgs/by-name/mu/mutter46/package.nix
-@@ -184,7 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   # Install udev files into our own tree.
--  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
-+  env.PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
- 
-   separateDebugInfo = true;
- 
+   meta = {
+     homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-fileroller";
