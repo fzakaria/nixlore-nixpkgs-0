@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] anubis: 1.23.1 -> 1.24.0
-Date: Wed, 24 Dec 2025 09:44:42 +0000
-Message-ID: <473817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.23.1 -> 1.24.0
+Date: Wed, 24 Dec 2025 09:44:43 +0000
+Message-ID: <473775.c3689271725@nixpkgs.nixlore.dev>
+In-Reply-To: <473775@nixpkgs.nixlore.dev>
+References: <473775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473775#issuecomment-3689271725
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473775.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473817
-base-commit: 654abd6c3b33fc7600c52d37554e42b37ac3b12a
+Successfully created backport PR for `release-25.11`:
+- #473817
