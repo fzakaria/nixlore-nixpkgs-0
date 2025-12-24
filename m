@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rendercv-fonts: 0.4.0 -> 0.5.1
-Date: Wed, 24 Dec 2025 07:14:34 +0000
-Message-ID: <473789.patch.90eaf4c320dc@nixpkgs.nixlore.dev>
-In-Reply-To: <473789@nixpkgs.nixlore.dev>
-References: <473789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-continuwuity: 0.5.0-rc.8.1 -> 0.5.0, nixos/matrix-continuwuity: set TimeoutStartSec to account for database migrations
+Date: Wed, 24 Dec 2025 07:15:00 +0000
+Message-ID: <473790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473789/commits/90eaf4c320dc0b24e9aa7746486bfcd4a89eb538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473790
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rendercv-fonts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The patch is no longer needed since 0.5.0 includes it.
 
-diff --git a/pkgs/development/python-modules/rendercv-fonts/default.nix b/pkgs/development/python-modules/rendercv-fonts/default.nix
-index 570aeb766933..798262ffe6b7 100644
---- a/pkgs/development/python-modules/rendercv-fonts/default.nix
-+++ b/pkgs/development/python-modules/rendercv-fonts/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "rendercv-fonts";
--  version = "0.4.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "rendercv";
-     repo = "rendercv-fonts";
-     tag = "v${version}";
--    hash = "sha256-fQ9iNN3hRCrhut+1F6q3dJEWoKUQyPol0/SyTPUPK1c=";
-+    hash = "sha256-rwMiDoa/93FY3DFDxzR3sPyB8tCJzOnNbMZq8mBcx7M=";
-   };
- 
-   build-system = [ hatchling ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473790
+base-commit: edd5b38be54d222c74caf60810cf9f47598183a6
