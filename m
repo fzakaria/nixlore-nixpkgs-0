@@ -1,53 +1,75 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "Will Young" <1422781+lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: drop lostnet
-Date: Wed, 24 Dec 2025 12:21:54 +0000
-Message-ID: <473841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: drop lostnet
+Date: Wed, 24 Dec 2025 12:21:55 +0000
+Message-ID: <473841.patch.3f74d0a077ed@nixpkgs.nixlore.dev>
+In-Reply-To: <473841@nixpkgs.nixlore.dev>
+References: <473841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473841/commits/3f74d0a077ede92d2aea0aebdd732cb9786e535c
 X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix                       | 6 ------
+ pkgs/by-name/fo/foundationdb/package.nix              | 1 -
+ pkgs/development/interpreters/spidermonkey/common.nix | 1 -
+ pkgs/servers/http/couchdb/3.nix                       | 2 +-
+ 4 files changed, 1 insertion(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473841
-base-commit: 8b53679fd2b058bf0aa96b46033d1e496110fe94
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1adc9a129e3c..3f4c88e909da 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15277,12 +15277,6 @@
+     matrix = "@lostmsu:matrix.org";
+     name = "Victor Nova";
+   };
+-  lostnet = {
+-    email = "lost.networking@gmail.com";
+-    github = "lostnet";
+-    githubId = 1422781;
+-    name = "Will Young";
+-  };
+   loucass003 = {
+     name = "Lucas Lelievre";
+     email = "loucass003@gmail.com";
+diff --git a/pkgs/by-name/fo/foundationdb/package.nix b/pkgs/by-name/fo/foundationdb/package.nix
+index dd4cb12813a5..c035a8e27bf3 100644
+--- a/pkgs/by-name/fo/foundationdb/package.nix
++++ b/pkgs/by-name/fo/foundationdb/package.nix
+@@ -178,7 +178,6 @@ stdenv.mkDerivation rec {
+     broken = stdenv.buildPlatform != stdenv.hostPlatform;
+     maintainers = with lib.maintainers; [
+       thoughtpolice
+-      lostnet
+       kornholi
+     ];
+   };
+diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
+index 024250c929d5..df1b377cbf60 100644
+--- a/pkgs/development/interpreters/spidermonkey/common.nix
++++ b/pkgs/development/interpreters/spidermonkey/common.nix
+@@ -181,7 +181,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://spidermonkey.dev/";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [
+-      lostnet
+       catap
+       bobby285271
+     ];
+diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
+index 6c5e67fc4ce1..a8cb95fd82e6 100644
+--- a/pkgs/servers/http/couchdb/3.nix
++++ b/pkgs/servers/http/couchdb/3.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://couchdb.apache.org";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ lostnet ];
++    maintainers = [ ];
+     broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+ }
