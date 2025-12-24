@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umap: 3.4.2 -> 3.5.0
-Date: Wed, 24 Dec 2025 21:01:00 +0000
-Message-ID: <473929.patch.b859b0338a3a@nixpkgs.nixlore.dev>
-In-Reply-To: <473929@nixpkgs.nixlore.dev>
-References: <473929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-conduit: 0.10.9 -> 0.10.10
+Date: Wed, 24 Dec 2025 21:03:09 +0000
+Message-ID: <473926.c3690493651@nixpkgs.nixlore.dev>
+In-Reply-To: <473926@nixpkgs.nixlore.dev>
+References: <473926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473929/commits/b859b0338a3a91e5e79a8ccff61876a0f36c3345
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473926#issuecomment-3690493651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SchweGELBin wants to merge this PR.
 
-diff --git a/pkgs/by-name/um/umap/package.nix b/pkgs/by-name/um/umap/package.nix
-index 5991dff94f94..dc6dadddc3a4 100644
---- a/pkgs/by-name/um/umap/package.nix
-+++ b/pkgs/by-name/um/umap/package.nix
-@@ -19,14 +19,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "umap";
--  version = "3.4.2";
-+  version = "3.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "umap-project";
-     repo = "umap";
-     rev = version;
--    hash = "sha256-qQ0OwbwNP4g96QYNOid4Rywpv0xXIOfn5+5obi49m8Y=";
-+    hash = "sha256-6izKVZWXlP7yk1vvDDeaSNnzlWCF1xLLUyELaeTngN0=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: SchweGELBin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchweGELBin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
