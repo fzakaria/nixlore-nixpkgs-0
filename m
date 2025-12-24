@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] setserial: add meta.mainProgram
-Date: Wed, 24 Dec 2025 09:55:14 +0000
-Message-ID: <473818.merged.1766570114@nixpkgs.nixlore.dev>
-In-Reply-To: <473818@nixpkgs.nixlore.dev>
-References: <473818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] anubis: 1.23.1 -> 1.24.0
+Date: Wed, 24 Dec 2025 09:56:48 +0000
+Message-ID: <473817.r3610517336@nixpkgs.nixlore.dev>
+In-Reply-To: <473817@nixpkgs.nixlore.dev>
+References: <473817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473818
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473817#pullrequestreview-3610517336
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 554eea1eb6eaf641703a7760f8e86bef8eca7039.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
