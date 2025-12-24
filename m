@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.9.0 -> 11.9.1
-Date: Wed, 24 Dec 2025 14:59:51 +0000
-Message-ID: <473857.c3690035282@nixpkgs.nixlore.dev>
-In-Reply-To: <473857@nixpkgs.nixlore.dev>
-References: <473857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update linux/hardened
+Date: Wed, 24 Dec 2025 15:00:25 +0000
+Message-ID: <473807.c3690036256@nixpkgs.nixlore.dev>
+In-Reply-To: <473807@nixpkgs.nixlore.dev>
+References: <473807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473857#issuecomment-3690035282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473807#issuecomment-3690036256
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdombroski wants to merge this PR.
+> 6.12 builds but not 6.17
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cdombroski is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Until it does, I believe you need to add a `draft:` prefix the the MR title
