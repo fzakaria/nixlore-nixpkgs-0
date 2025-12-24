@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "permahorse" <permahorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherance: 1.8.3 -> 25.3.0
-Date: Tue, 23 Dec 2025 18:25:50 +0000
-Message-ID: <466097.merged.1766514350@nixpkgs.nixlore.dev>
-In-Reply-To: <466097@nixpkgs.nixlore.dev>
-References: <466097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] houdini: 21.0.440 -> 21.0.559
+Date: Wed, 24 Dec 2025 11:58:27 +0000
+Message-ID: <466074.c3689596884@nixpkgs.nixlore.dev>
+In-Reply-To: <466074@nixpkgs.nixlore.dev>
+References: <466074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466097
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466074#issuecomment-3689596884
+X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b05ca0c28563c8c50ccfe02242e91202021bf6b3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `b5d08c8720bcbae65899b823dd6774016b63c266`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- houdini
