@@ -1,45 +1,39 @@
-From: "Shelvacu" <git@shelvacu.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srcOnly: override output{Dev,Bin,...}. fixes #308050
-Date: Wed, 24 Dec 2025 21:26:15 +0000
-Message-ID: <473936.patch.0b960b8595ed@nixpkgs.nixlore.dev>
-In-Reply-To: <473936@nixpkgs.nixlore.dev>
-References: <473936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: 3.4.2 -> 3.5.0
+Date: Wed, 24 Dec 2025 21:26:56 +0000
+Message-ID: <473929.c3690517518@nixpkgs.nixlore.dev>
+In-Reply-To: <473929@nixpkgs.nixlore.dev>
+References: <473929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473936/commits/0b960b8595ed799fb3bdf74640355f5a20d7a483
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473929#issuecomment-3690517518
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This wouldn't matter, except pkgs/build-support/setup-hooks/multiple-outputs.sh uses these and errors if they're set to a non-existent output.
+## `nixpkgs-review` result
 
-Ex: if `outputDev=dev`, then multiple-outputs tries to set `outputInclude=$dev`, but `dev` isn't set.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473929`
+Commit: [`b859b0338a3a91e5e79a8ccff61876a0f36c3345`](https://github.com/NixOS/nixpkgs/commit/b859b0338a3a91e5e79a8ccff61876a0f36c3345) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b859b0338a3a91e5e79a8ccff61876a0f36c3345..pull/473929/head))
+Merge: [`c7ca36cf2b51fd0f632a77f5047932f03bc893e8`](https://github.com/NixOS/nixpkgs/commit/c7ca36cf2b51fd0f632a77f5047932f03bc893e8)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20493985466
+
 ---
- pkgs/build-support/src-only/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-index b732c6156041..f44e41a62eef 100644
---- a/pkgs/build-support/src-only/default.nix
-+++ b/pkgs/build-support/src-only/default.nix
-@@ -54,6 +54,19 @@ let
- 
-     dontInstall = false;
-     installPhase = "cp -pr --reflink=auto -- . $out";
-+
-+    # the original derivation might've set something like outputDev = "lib", but "lib" isn't an output anymore
-+    # some things get confused and error if one of these is set to an output that doesn't exist
-+    # ex: pkgs/build-support/setup-hooks/multiple-outputs.sh
-+    outputDev = "out";
-+    outputBin = "out";
-+    outputInclude = "out";
-+    outputLib = "out";
-+    outputDoc = "out";
-+    outputDevdoc = "out";
-+    outputMan = "out";
-+    outputDevman = "out";
-+    outputInfo = "out";
-   };
- in
- 
+  :white_check_mark: 2 packages built:
+
+- umap
+- umap.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- umap
+- umap.dist
