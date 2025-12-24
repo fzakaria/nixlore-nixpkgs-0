@@ -1,15 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains: drop bundled plugins
-Date: Wed, 24 Dec 2025 10:05:13 +0000
-Message-ID: <470147.c3689319698@nixpkgs.nixlore.dev>
-In-Reply-To: <470147@nixpkgs.nixlore.dev>
-References: <470147@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 20:59:11 +0000
+Message-ID: <470147.rc2646250613@nixpkgs.nixlore.dev>
+In-Reply-To: <470147.patch.1daa63c6d381@nixpkgs.nixlore.dev>
+References: <470147@nixpkgs.nixlore.dev> <470147.patch.1daa63c6d381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470147#issuecomment-3689319698
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470147#discussion_r2646250613
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon Thanks for your suggestions, I applied them.
+> diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
+> @@ -8,92 +8,19 @@
+> [...]
+>            plugin
+> -        else if byId ? "${plugin}" then
+> -          byId."${plugin}" ide.pname ide.buildNumber
+> -        else if byName ? "${plugin}" then
+> -          byName."${plugin}" ide.pname ide.buildNumber
+>          else
+> -          throw "Could not resolve plugin ${plugin}";
+> +          throw "Could not resolve plugin ${plugin}. Note that plugins can no longer be added by name/ID since NixOS 26.05.";
+
+We could simplify to `lib.throwIfNot (lib.isDerivation plugin) "..." plugin`
