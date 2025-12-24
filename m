@@ -1,17 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kashu-02" <kashu-02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.8.1 -> 2.8.2
-Date: Tue, 23 Dec 2025 22:28:00 +0000
-Message-ID: <472374.c3688127323@nixpkgs.nixlore.dev>
-In-Reply-To: <472374@nixpkgs.nixlore.dev>
-References: <472374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/snmptrapd: init
+Date: Wed, 24 Dec 2025 00:53:51 +0000
+Message-ID: <472280.c3688309404@nixpkgs.nixlore.dev>
+In-Reply-To: <472280@nixpkgs.nixlore.dev>
+References: <472280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472374#issuecomment-3688127323
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472280#issuecomment-3688309404
+X-GitHub-Login: kashu-02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like 2.8.3 is already out but it's just a bitlocker fix for big-endian systems :shrug: 
+> Please squash commits like "fix: ..." into a single init commit; the first commit should probably the one where you add yourself as a maintainer :)
 
-https://gitlab.com/cryptsetup/cryptsetup/-/raw/v2.8.3/docs/v2.8.3-ReleaseNotes
+Thank you. I fixed it.
