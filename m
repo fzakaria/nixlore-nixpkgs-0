@@ -1,28 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LycheeSlicer: 7.5.4 -> 7.5.5
-Date: Wed, 24 Dec 2025 12:16:57 +0000
-Message-ID: <473662.c3689653682@nixpkgs.nixlore.dev>
-In-Reply-To: <473662@nixpkgs.nixlore.dev>
-References: <473662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.119 -> 0.8.121
+Date: Wed, 24 Dec 2025 12:17:41 +0000
+Message-ID: <473733.r3610860183@nixpkgs.nixlore.dev>
+In-Reply-To: <473733@nixpkgs.nixlore.dev>
+References: <473733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473662#issuecomment-3689653682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473733#pullrequestreview-3610860183
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tarinaky wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Tarinaky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Tarinaky is a maintainer of all touched packages.
+The darwin failures seem to be caused by some DNS issue on GitHub Action runners:
+```
+fatal: unable to access 'https://github.com/marzer/tomlplusplus/': Could not resolve host: github.com (Could not contact DNS servers)
+```
+I've successfully built it manually on darwin community runner.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
