@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mint-y-icons: 1.9.0 -> 1.9.1
-Date: Wed, 24 Dec 2025 15:32:00 +0000
-Message-ID: <473877.patch.0436a73c082c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] xapp-symbolic-icons: 1.0.6 -> 1.0.7
+Date: Wed, 24 Dec 2025 15:32:01 +0000
+Message-ID: <473877.patch.b1d3a16e9e29@nixpkgs.nixlore.dev>
 In-Reply-To: <473877@nixpkgs.nixlore.dev>
 References: <473877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473877/commits/0436a73c082cce29583100c47ed33b005dfd1f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473877/commits/b1d3a16e9e290e42790c1d71ccba53aca869ee45
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-y-icons/compare/1.9.0...1.9.1
+https://github.com/xapp-project/xapp-symbolic-icons/compare/1.0.6...1.0.7
 ---
- pkgs/by-name/mi/mint-y-icons/package.nix | 4 ++--
+ pkgs/by-name/xa/xapp-symbolic-icons/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint-y-icons/package.nix b/pkgs/by-name/mi/mint-y-icons/package.nix
-index bcf294e97eac..b5482b6d5d94 100644
---- a/pkgs/by-name/mi/mint-y-icons/package.nix
-+++ b/pkgs/by-name/mi/mint-y-icons/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+index ed655051286a..b3de50a7d954 100644
+--- a/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
++++ b/pkgs/by-name/xa/xapp-symbolic-icons/package.nix
+@@ -9,13 +9,13 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "1.9.0";
-+  version = "1.9.1";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "xapp-symbolic-icons";
+-  version = "1.0.6";
++  version = "1.0.7";
  
    src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "mint-y-icons";
-     rev = version;
--    hash = "sha256-1ymx9qcv7YyIK1+mwKaXn8afh1o6I6jMIZtdvId8dEg=";
-+    hash = "sha256-YciWUzvu+2krbSGz5mqpCVRE22T8/gl4Ln4rILB5Tq8=";
+     owner = "xapp-project";
+     repo = "xapp-symbolic-icons";
+     tag = finalAttrs.version;
+-    hash = "sha256-vKQLqpKII790bl+oXvKP08sOBCsgpKwHIR2N/bq3pcM=";
++    hash = "sha256-zBU7LyINEKZB3F6AiQe5k5ZGJBdLJAaPXJhGudZ37eY=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
