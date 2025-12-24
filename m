@@ -1,66 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] mate.mate-menus: 1.28.0 -> 1.28.1
-Date: Wed, 24 Dec 2025 02:04:41 +0000
-Message-ID: <473739.patch.43044617bb19@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_085/100]_[Backport_release-25.11]_python3Packages.mitmpr?= =?utf-8?q?oxy:_add_mainProgram_(=E2=80=A6?=
+Date: Wed, 24 Dec 2025 02:04:42 +0000
+Message-ID: <473739.patch.f4e975bff267@nixpkgs.nixlore.dev>
 In-Reply-To: <473739@nixpkgs.nixlore.dev>
 References: <473739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/43044617bb19b9f658b6c42fbf381b7f53effab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473739/commits/f4e975bff26764bd96e378b8c36cd037af4f72b6
 X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-menus/compare/v1.28.0...v1.28.1
-(cherry picked from commit a18e3df5c7476d49a112ef4b1e739cef89ca1e09)
----
- pkgs/desktops/mate/mate-menus/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
-index 9a8a2c1ddcf5..4ae59c13f4d0 100644
---- a/pkgs/desktops/mate/mate-menus/default.nix
-+++ b/pkgs/desktops/mate/mate-menus/default.nix
-@@ -1,28 +1,35 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-+  autoconf-archive,
-+  autoreconfHook,
-   pkg-config,
-   gettext,
-   glib,
-   gobject-introspection,
-+  mate-common,
-   python3,
-   mateUpdateScript,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "mate-menus";
--  version = "1.28.0";
-+  version = "1.28.1";
- 
--  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "z0DHXH1vCq0dSWmCj8YgJcYiK8aoTwu51urX5FlwUI0=";
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "mate-menus";
-+    tag = "v${version}";
-+    hash = "sha256-GAc9DPsXdswmyNKlbY6cyHBWO2OSKCBygtzttNHN/p4=";
-   };
--
-   nativeBuildInputs = [
-+    autoconf-archive
-+    autoreconfHook
-     pkg-config
-     gettext
-     gobject-introspection
-+    mate-common # mate-common.m4 macros
-   ];
- 
-   buildInputs = [
+[nixlore: commit f4e975bff26764bd96e378b8c36cd037af4f72b6 is a merge and has no patch of its own.]
