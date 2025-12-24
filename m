@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.torchWithRocm: Memory access fault on Strix Halo AMD RYZEN AI MAX+ 395 w/ Radeon 8060S (GFX1151)
-Date: Wed, 24 Dec 2025 23:20:34 +0000
-Message-ID: <472876.closed.1766618434@nixpkgs.nixlore.dev>
-In-Reply-To: <472876@nixpkgs.nixlore.dev>
-References: <472876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.80.4 -> 0.81.0
+Date: Wed, 24 Dec 2025 23:23:31 +0000
+Message-ID: <472776.r3611668919@nixpkgs.nixlore.dev>
+In-Reply-To: <472776@nixpkgs.nixlore.dev>
+References: <472776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472876
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472776#pullrequestreview-3611668919
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
