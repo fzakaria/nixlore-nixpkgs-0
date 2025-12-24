@@ -1,49 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anubis: 1.23.1 -> 1.24.0
-Date: Wed, 24 Dec 2025 09:44:43 +0000
-Message-ID: <473817.patch.be9c5d5c8297@nixpkgs.nixlore.dev>
-In-Reply-To: <473817@nixpkgs.nixlore.dev>
-References: <473817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] setserial: add meta.mainProgram
+Date: Wed, 24 Dec 2025 09:45:52 +0000
+Message-ID: <473818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473817/commits/be9c5d5c8297e55562034abbdb68c4a4b1c9654a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473818
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2634c36b6616be240efa9c5f06b6ff1ad3224199)
----
- pkgs/by-name/an/anubis/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #471622.
 
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index eb12f2b5b96f..faf678b6df56 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -15,21 +15,21 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "anubis";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "TecharoHQ";
-     repo = "anubis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nE6LXB0+q313UatT3f4Cn/hbTxc4mSMHQnUm0xzTuvE=";
-+    hash = "sha256-CZpQT3Uu0TNC4ra9f+OZWfovOJ+xFyumomETc10fOGA=";
-   };
- 
--  vendorHash = "sha256-45SQUDvTX2xc8jJ8NXerbqRkQhBv6xyOPypJQf+tExU=";
-+  vendorHash = "sha256-9CMD8Rn4q8b+hyrph+BqqS32ijZyJRNsop6ML7z5Zuk=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "anubis-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-zlJD/Mv39bUHx+q+QSXpYWhELvbk7MCNWXLWcB4SP2A=";
-+    hash = "sha256-wozZu00ir7V3mO6BLBamaxhI5fTdWgXQK+xGvr3T1gU=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473818
+base-commit: 654abd6c3b33fc7600c52d37554e42b37ac3b12a
