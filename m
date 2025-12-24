@@ -1,32 +1,24 @@
-From: "Red_M" <git@red-m.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrizer: Allow multiarch builds to work
-Date: Wed, 24 Dec 2025 00:11:23 +0000
-Message-ID: <473714.patch.2c9d56b1441e@nixpkgs.nixlore.dev>
-In-Reply-To: <473714@nixpkgs.nixlore.dev>
-References: <473714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.44.2 -> 0.46.0
+Date: Wed, 24 Dec 2025 00:12:43 +0000
+Message-ID: <473715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473714/commits/2c9d56b1441e039820352f6121f7437defc3d845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473715
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 261e6a65d9b171b6b9735b6757b08466ca9673e4)
----
- pkgs/by-name/xr/xrizer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #469349.
 
-diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
-index 40796824ac14..fc77532e1949 100644
---- a/pkgs/by-name/xr/xrizer/package.nix
-+++ b/pkgs/by-name/xr/xrizer/package.nix
-@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall = ''
-     mkdir -p $out/lib/xrizer/$platformPath
--    ln -s "$out/lib/libxrizer.so" "$out/lib/xrizer/$platformPath/vrclient.so"
-+    mv "$out/lib/libxrizer.so" "$out/lib/xrizer/$platformPath/vrclient.so"
-   '';
- 
-   platformPath =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/473715
+base-commit: 177ae3cc6cd45c43ab1d4d08546085575e5f4830
