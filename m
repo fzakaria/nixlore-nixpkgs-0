@@ -1,39 +1,106 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 646 -> 652
-Date: Wed, 24 Dec 2025 08:17:02 +0000
-Message-ID: <473805.patch.3908f2504d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <473805@nixpkgs.nixlore.dev>
-References: <473805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.27 -> 3.27.2
+Date: Wed, 24 Dec 2025 08:21:58 +0000
+Message-ID: <473780.c3689063823@nixpkgs.nixlore.dev>
+In-Reply-To: <473780@nixpkgs.nixlore.dev>
+References: <473780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473805/commits/3908f2504d6cf29f330a8f0725369c5e74474da4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473780#issuecomment-3689063823
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydrus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hydrus/package.nix b/pkgs/by-name/hy/hydrus/package.nix
-index e7ba489e65e3..eafb97d2c3fc 100644
---- a/pkgs/by-name/hy/hydrus/package.nix
-+++ b/pkgs/by-name/hy/hydrus/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "hydrus";
--  version = "646";
-+  version = "652";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     tag = "v${version}";
--    hash = "sha256-0vnX39OcONN2j7Xyae/Hb1QhH4o5WlJ6serYIPrjBUk=";
-+    hash = "sha256-3N6iuKY2+desdUeEZuYSVjqHi7d89oXnPySZwdUKEtE=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473780`
+Commit: `077cb274dfe6dfea4bcdccb17343194eb04d06e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 80 packages built:
+
+- alfred
+- direwolf-unstable
+- foxtrotgps
+- gpredict
+- gpredict-unstable
+- gpsd
+- indi-3rdparty.indi-gpsd
+- indi-full
+- indi-full-nonfree
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kinfocenter
+- kdePackages.kinfocenter.debug
+- kdePackages.kinfocenter.dev
+- kdePackages.kinfocenter.devtools
+- kdePackages.koi
+- kdePackages.kup
+- kdePackages.kup.debug
+- kdePackages.kup.dev
+- kdePackages.kup.devtools
+- kdePackages.kwin-x11
+- kdePackages.kwin-x11.debug
+- kdePackages.kwin-x11.dev
+- kdePackages.kwin-x11.devtools
+- kdePackages.marble
+- kdePackages.marble.debug
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-sdk
+- kdePackages.plasma-sdk.debug
+- kdePackages.plasma-sdk.dev
+- kdePackages.plasma-sdk.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.plasma5support
+- kdePackages.plasma5support.debug
+- kdePackages.plasma5support.dev
+- kdePackages.plasma5support.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.wacomtablet
+- kdePackages.wacomtablet.debug
+- kdePackages.wacomtablet.dev
+- kdePackages.wacomtablet.devtools
+- kdePackages.xdg-desktop-portal-kde
+- kdePackages.xdg-desktop-portal-kde.debug
+- kdePackages.xdg-desktop-portal-kde.dev
+- kdePackages.xdg-desktop-portal-kde.devtools
+- kgeotag
+- kstars
+- mepo
+- merkaartor
+- nixpkgs-manual
+- nordic
+- nordic.sddm
+- plasma-panel-colorizer
+- plasma-panel-spacer-extended
+- utterly-nord-plasma
+- viking
+- waybar
