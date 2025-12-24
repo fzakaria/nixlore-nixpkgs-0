@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoho-mail-desktop: 1.7.2 -> 1.7.4
-Date: Wed, 24 Dec 2025 17:21:02 +0000
-Message-ID: <471790.merged.1766596862@nixpkgs.nixlore.dev>
-In-Reply-To: <471790@nixpkgs.nixlore.dev>
-References: <471790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fira-go: fix fetchzip usage
+Date: Wed, 24 Dec 2025 20:07:34 +0000
+Message-ID: <471702.c3690447566@nixpkgs.nixlore.dev>
+In-Reply-To: <471702@nixpkgs.nixlore.dev>
+References: <471702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471702#issuecomment-3690447566
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 983105145b08d3063888c5f689133fd9b6c91bef.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-471702-to-release-25.05 origin/release-25.05
+cd .worktree/backport-471702-to-release-25.05
+git switch --create backport-471702-to-release-25.05
+git cherry-pick -x 6a16cfa1ad559a5026fd1d94294b9ba924329078
+```
