@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.20 -> 0.3.22
-Date: Thu, 25 Dec 2025 08:14:36 +0000
-Message-ID: <473994.c3691121955@nixpkgs.nixlore.dev>
-In-Reply-To: <473994@nixpkgs.nixlore.dev>
-References: <473994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.62.0 -> 0.62.2
+Date: Thu, 25 Dec 2025 08:15:18 +0000
+Message-ID: <473949.merged.1766650518@nixpkgs.nixlore.dev>
+In-Reply-To: <473949@nixpkgs.nixlore.dev>
+References: <473949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473994#issuecomment-3691121955
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473949
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b01abe55e8f67081e0809bb279af0579c38caae1.
