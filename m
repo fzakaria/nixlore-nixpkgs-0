@@ -1,79 +1,54 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lazrs: 0.8.0 -> 0.8.1
-Date: Thu, 25 Dec 2025 19:22:55 +0000
-Message-ID: <474116.c3691687394@nixpkgs.nixlore.dev>
-In-Reply-To: <474116@nixpkgs.nixlore.dev>
-References: <474116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] luarocks-packages-updater: fix broken update script; luaPackages: update on 2025-12-24
+Date: Thu, 25 Dec 2025 19:23:54 +0000
+Message-ID: <474180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474116#issuecomment-3691687394
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474180
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+Updating to work with refactoring in `nixpkgs-plugin-update` script recently. Also, adding ability to add/update a single plugin to make it easier to contribute.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 474116`
-Commit: [`17b2525c7037d4902b25583c1abb3d9abc38a71b`](https://github.com/NixOS/nixpkgs/commit/17b2525c7037d4902b25583c1abb3d9abc38a71b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17b2525c7037d4902b25583c1abb3d9abc38a71b..pull/474116/head))
-Merge: [`9d5ce3d414a039d1230d28b7ec57f5b80a9324b8`](https://github.com/NixOS/nixpkgs/commit/9d5ce3d414a039d1230d28b7ec57f5b80a9324b8)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/20509712975
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.laspy
-- python312Packages.laspy.dist
-- python312Packages.lazrs
-- python312Packages.lazrs.dist
-- python313Packages.laspy
-- python313Packages.laspy.dist
-- python313Packages.lazrs
-- python313Packages.lazrs.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.laspy
-- python312Packages.laspy.dist
-- python312Packages.lazrs
-- python312Packages.lazrs.dist
-- python313Packages.laspy
-- python313Packages.laspy.dist
-- python313Packages.lazrs
-- python313Packages.lazrs.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.laspy
-- python312Packages.laspy.dist
-- python312Packages.lazrs
-- python312Packages.lazrs.dist
-- python313Packages.laspy
-- python313Packages.laspy.dist
-- python313Packages.lazrs
-- python313Packages.lazrs.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.laspy
-- python312Packages.laspy.dist
-- python312Packages.lazrs
-- python312Packages.lazrs.dist
-- python313Packages.laspy
-- python313Packages.laspy.dist
-- python313Packages.lazrs
-- python313Packages.lazrs.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/474180
+base-commit: 9048967b346a39e4f927b5a01accdb9ffc4197ec
