@@ -1,60 +1,101 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.furo: Fix build on platforms without nodejs
-Date: Thu, 25 Dec 2025 00:19:39 +0000
-Message-ID: <473963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.furo: Fix build on platforms without nodejs
+Date: Thu, 25 Dec 2025 00:19:40 +0000
+Message-ID: <473963.patch.43c19133f4d7@nixpkgs.nixlore.dev>
+In-Reply-To: <473963@nixpkgs.nixlore.dev>
+References: <473963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473963/commits/43c19133f4d71287c831b3a4f8f661de081d3fb3
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nodejs` will be marked unavailable on ppc64 by #473938. `furo` contains an npm package, and it is needed for `tox` (via `pyproject-api`), so this would affect abunch of Python things.
-
-To not make this package partially borked from just ripping out the web stuff, fetch the "built" JS & CSS files from upstream's wheel when we can't build them ourselves.
-
-If we want both `web-native` and `web-bin` to be testable without messing with the file or nodejs' status, then I could add them to `passthru`?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux (with `nodejs` unavailable)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When nodejs is unavailable, fetch the JS & CSS files from upstream's wheel.
 ---
+ .../python-modules/furo/default.nix           | 44 ++++++++++++++++++-
+ 1 file changed, 43 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/473963
-base-commit: 657425eae213891b30a03a2fed57010e3d087acd
+diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
+index aaccb336fa97..f676a9b0b979 100644
+--- a/pkgs/development/python-modules/furo/default.nix
++++ b/pkgs/development/python-modules/furo/default.nix
+@@ -1,19 +1,38 @@
+ {
++  stdenv,
+   lib,
++  nodejs,
+   buildNpmPackage,
+   buildPythonPackage,
++  runCommand,
+   fetchFromGitHub,
++  fetchPypi,
+   flit-core,
+   accessible-pygments,
+   beautifulsoup4,
+   pygments,
+   sphinx,
+   sphinx-basic-ng,
++  unzip,
+ }:
+ 
+ let
+   pname = "furo";
+   version = "2025.07.19";
++  # version on pypi doesn't have month & day padded with 0
++  pypiVersion =
++    let
++      versionComponents = lib.strings.splitString "." version;
++      dropLeadingZero = lib.strings.removePrefix "0";
++    in
++    # year
++    (lib.lists.elemAt versionComponents 0)
++    + "."
++    # month
++    + (dropLeadingZero (lib.lists.elemAt versionComponents 1))
++    + "."
++    # day
++    + (dropLeadingZero (lib.lists.elemAt versionComponents 2));
+ 
+   src = fetchFromGitHub {
+     owner = "pradyunsg";
+@@ -22,7 +41,28 @@ let
+     hash = "sha256-pIF5zrh5YbkuSkrateEB/tDULSNbeVn2Qx+Fm3nOYGE=";
+   };
+ 
+-  web = buildNpmPackage {
++  web-bin =
++    let
++      web-bin-src = fetchPypi {
++        inherit pname;
++        version = pypiVersion;
++        format = "wheel";
++        dist = "py3";
++        python = "py3";
++        hash = "sha256-veqGmCLf0rSU6oTAlzk3410Vda8Ii2chopx/eHityeM=";
++      };
++    in
++    runCommand "${pname}-web-bin"
++      {
++        nativeBuildInputs = [ unzip ];
++      }
++      ''
++        mkdir $out
++        unzip ${web-bin-src}
++        cp -rv furo/theme/furo/static/{scripts,styles} $out/
++      '';
++
++  web-native = buildNpmPackage {
+     pname = "${pname}-web";
+     inherit version src;
+ 
+@@ -35,6 +75,8 @@ let
+       popd
+     '';
+   };
++
++  web = if (lib.meta.availableOn stdenv.buildPlatform nodejs) then web-native else web-bin;
+ in
+ 
+ buildPythonPackage rec {
