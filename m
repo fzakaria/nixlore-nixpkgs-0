@@ -1,34 +1,28 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Gtk2: fix build with gcc15
-Date: Thu, 25 Dec 2025 09:42:28 +0000
-Message-ID: <474043.patch.422e35fb81c2@nixpkgs.nixlore.dev>
-In-Reply-To: <474043@nixpkgs.nixlore.dev>
-References: <474043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.22.43 -> 1.22.49
+Date: Thu, 25 Dec 2025 09:44:33 +0000
+Message-ID: <474004.c3691233354@nixpkgs.nixlore.dev>
+In-Reply-To: <474004@nixpkgs.nixlore.dev>
+References: <474004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474043/commits/422e35fb81c20fec0bad7475d890d658d1b804fb
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474004#issuecomment-3691233354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@chewblacka wants to merge this PR.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7f9b9dd29b46..84899f7f0880 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -15282,6 +15282,11 @@ with self;
-       url = "mirror://cpan/authors/id/X/XA/XAOC/Gtk2-1.24993.tar.gz";
-       hash = "sha256-ScRDdDsu7+EadoACck9/akxI78lP8806VZ+357aTyWc=";
-     };
-+
-+    env = lib.optionalAttrs stdenv.cc.isGNU {
-+      NIX_CFLAGS_COMPILE = "-std=gnu17";
-+    };
-+
-     patches = [
-       # Fix incompatible function pointer conversion (assigning `GdkNativeWindow` to `guint32`).
-       ../development/perl-modules/Gtk2-fix-incompatible-pointer-conversion.patch
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
