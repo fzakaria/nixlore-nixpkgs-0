@@ -1,25 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
-Date: Thu, 25 Dec 2025 04:57:05 +0000
-Message-ID: <440681.c3690873509@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 04:59:21 +0000
+Message-ID: <440681.c3690887019@nixpkgs.nixlore.dev>
 In-Reply-To: <440681@nixpkgs.nixlore.dev>
 References: <440681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3690873509
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3690887019
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error:
-```
-       error: syntax error, unexpected '(', expecting INHERIT or '}'
-       at /etc/nixos/generic/overlays/default.nix:52:7:
-           51|       libvirt = super.libvirt.override { enableXen = false; };
-           52|       (_: prevPkgs: { nix = prevPkgs.nixVersions.stable.overrideScope (final: prev: { nix-store = prev.nix-store.override { withAWS = false; }; })})
-             |       ^
-           53|       wireshark-cli = super.wireshark-cli.override { libpcap = super.libpcap.override { withBluez = false; }; };
-Command 'nix-build '<nixpkgs/nixos>' --attr config.system.build.toplevel --dry-run' returned non-zero exit status 1.
-
-```
+Sorry, I was typing on the phone. Just fix the parenthesis, but the gist is that. You can just look up how to specify overlays in the relevant nixpkgs documentation.
