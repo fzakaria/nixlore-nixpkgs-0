@@ -1,27 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 25.11] linkwarden: 2.13.1 -> 2.13.3
-Date: Thu, 25 Dec 2025 20:22:50 +0000
-Message-ID: <474184.rc2647250406@nixpkgs.nixlore.dev>
-In-Reply-To: <474184.rc2647247217@nixpkgs.nixlore.dev>
-References: <474184@nixpkgs.nixlore.dev> <474184.rc2647247217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.sourcegraph.amp: 0.0.1766080982 -> 0.0.1766678962
+Date: Thu, 25 Dec 2025 20:23:11 +0000
+Message-ID: <474171.r3612524458@nixpkgs.nixlore.dev>
+In-Reply-To: <474171@nixpkgs.nixlore.dev>
+References: <474171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474184#discussion_r2647250406
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474171#pullrequestreview-3612524458
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-> @@ -73,23 +71,27 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +    inherit (finalAttrs) src missingHashes;
-> +    hash = "sha256-TCjTG3nbS7uTJA9eVe0imR6+s73yu2FU8Vk3nwRKd4c=";
->    };
->  
->    nativeBuildInputs = [
->      makeBinaryWrapper
->      nodejs
-> -    prisma
+Approved.
 
-No idea how that happenend, but I fixed it now
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
