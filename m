@@ -1,55 +1,59 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aiden.schembri.23@um.edu.mt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vesktop: 1.6.1 -> 1.6.3
-Date: Thu, 25 Dec 2025 08:06:41 +0000
-Message-ID: <474029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vesktop: 1.6.1 -> 1.6.3
+Date: Thu, 25 Dec 2025 08:06:42 +0000
+Message-ID: <474029.patch.16243ae56792@nixpkgs.nixlore.dev>
+In-Reply-To: <474029@nixpkgs.nixlore.dev>
+References: <474029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474029/commits/16243ae5679223e006736f44184f2fe7b7d44208
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Vencord/Vesktop/releases/tag/v1.6.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ve/vesktop/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474029
-base-commit: b7f169d13770194502f664561246584f2177eaf7
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index b72a7346ab3c..f6c9f3c1c639 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -26,13 +26,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+-  version = "1.6.1";
++  version = "1.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Vencord";
+     repo = "Vesktop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ZFAsyH+5duKerZissOR/lESLetqqEMLk86msLlQO1xU=";
++    hash = "sha256-Ceo66G9Dhz6cL4PlXXrM0Es9QrqFCvlaHgvP/c1aJfQ=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_10;
+     fetcherVersion = 2;
+-    hash = "sha256-7fYD4lTSLCMOa+CqGlL45Mjw6qMfIJddPcRF5/dGGrk=";
++    hash = "sha256-H5O08/2cWNj1KfYV1be+uYobDYGEdEfO0nlazbtiqvc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -72,10 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.getLib stdenv.cc.cc)
+   ];
+ 
+-  patches = [
+-    ./fix_read_only_settings.patch
+-  ]
+-  ++ lib.optional withSystemVencord (
++  patches = lib.optional withSystemVencord (
+     replaceVars ./use_system_vencord.patch {
+       inherit vencord;
+     }
