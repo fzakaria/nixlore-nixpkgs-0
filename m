@@ -1,15 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso: 0.3.2 -> 0.4.0-pre.18
-Date: Thu, 25 Dec 2025 00:04:04 +0000
-Message-ID: <473884.closed.1766621044@nixpkgs.nixlore.dev>
-In-Reply-To: <473884@nixpkgs.nixlore.dev>
-References: <473884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] treewide: move PKG_CONFIG env variables into env for structuredAttrs
+Date: Thu, 25 Dec 2025 00:07:08 +0000
+Message-ID: <473942.c3690632218@nixpkgs.nixlore.dev>
+In-Reply-To: <473942@nixpkgs.nixlore.dev>
+References: <473942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473884
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473942#issuecomment-3690632218
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Sigmanificient Thanks! I did just a fairly minimal grep for things I actually ran into, but it's nice to cover more at once.
