@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202512241 -> 0.1.202512251
-Date: Thu, 25 Dec 2025 10:02:54 +0000
-Message-ID: <474049.patch.f8d339886922@nixpkgs.nixlore.dev>
-In-Reply-To: <474049@nixpkgs.nixlore.dev>
-References: <474049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Gtk2: fix build with gcc15
+Date: Thu, 25 Dec 2025 10:03:15 +0000
+Message-ID: <474043.rc2646820380@nixpkgs.nixlore.dev>
+In-Reply-To: <474043.patch.422e35fb81c2@nixpkgs.nixlore.dev>
+References: <474043@nixpkgs.nixlore.dev> <474043.patch.422e35fb81c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474049/commits/f8d339886922aaa1cec8aedda02b5369b0831dc9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474043#discussion_r2646820380
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512241...v0.1.202512251
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -15282,6 +15282,9 @@ with self;
+>        url = "mirror://cpan/authors/id/X/XA/XAOC/Gtk2-1.24993.tar.gz";
+>        hash = "sha256-ScRDdDsu7+EadoACck9/akxI78lP8806VZ+357aTyWc=";
+>      };
+> +
+> +    env.NIX_CFLAGS_COMPILE ="-std=gnu17";
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512251
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```suggestion
+    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu17";
+```
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index e70b6af4c618..29559233be1b 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512241";
-+  version = "0.1.202512251";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-q6spPE5sIQP2c/u4gbGIe4MOwM8dfQqg1cvAur1iD/k=";
-+    hash = "sha256-p9rHa2ibeZjHwu3qYaIIK/4wPocQSL3B75A4bXqcwiY=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+This will break clang somehow (or `optionalAttrs` may be better)?
