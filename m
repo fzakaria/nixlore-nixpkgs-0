@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cronie: fix build with gcc 15
-Date: Thu, 25 Dec 2025 10:17:13 +0000
-Message-ID: <473837.merged.1766657833@nixpkgs.nixlore.dev>
-In-Reply-To: <473837@nixpkgs.nixlore.dev>
-References: <473837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.41.0 -> 1.41.1
+Date: Thu, 25 Dec 2025 10:20:26 +0000
+Message-ID: <473644.r3612109345@nixpkgs.nixlore.dev>
+In-Reply-To: <473644@nixpkgs.nixlore.dev>
+References: <473644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473837
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473644#pullrequestreview-3612109345
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as ebb98047949872aae3172c41891fba5c3927a532.
+Approved.
+
+Built locally and seems to work as expected.
+
+```
+$ ./scalingo --version
+scalingo version 1.41.1
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>
