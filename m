@@ -1,34 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nitrokey-app2: 2.4.1 -> 2.4.3
-Date: Thu, 25 Dec 2025 15:36:13 +0000
-Message-ID: <473959.r3612438789@nixpkgs.nixlore.dev>
-In-Reply-To: <473959@nixpkgs.nixlore.dev>
-References: <473959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda-client: 25.3.2 -> 25.3.3
+Date: Thu, 25 Dec 2025 15:54:20 +0000
+Message-ID: <474038.merged.1766678060@nixpkgs.nixlore.dev>
+In-Reply-To: <474038@nixpkgs.nixlore.dev>
+References: <474038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473959#pullrequestreview-3612438789
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474038
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with a nk3 device.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473959`
-Commit: `e2da115c28138d6291b1cccb9a7c4d8b63da5b43`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nitrokey-app2
-- nitrokey-app2.dist
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Merged into master as 8e4d8873674e5020997ab5b67f7b84556076cb85.
