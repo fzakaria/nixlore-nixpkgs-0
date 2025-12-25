@@ -1,40 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.solax: 3.2.3 -> 3.2.4
-Date: Thu, 25 Dec 2025 17:17:25 +0000
-Message-ID: <474154.patch.7cf629adb6b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.solax: modernize
+Date: Thu, 25 Dec 2025 17:17:26 +0000
+Message-ID: <474154.patch.264032905e0c@nixpkgs.nixlore.dev>
 In-Reply-To: <474154@nixpkgs.nixlore.dev>
 References: <474154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474154/commits/7cf629adb6b97e9c285490f3535e0c58282cec73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474154/commits/264032905e0cf513ad935c85b7ec35e3432a2058
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/squishykid/solax/releases/tag/v3.2.4
 ---
- pkgs/development/python-modules/solax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/solax/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/solax/default.nix b/pkgs/development/python-modules/solax/default.nix
-index 8cd6f0754b52..01fa4f432854 100644
+index 01fa4f432854..79dfb3a0577f 100644
 --- a/pkgs/development/python-modules/solax/default.nix
 +++ b/pkgs/development/python-modules/solax/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "solax";
--  version = "3.2.3";
-+  version = "3.2.4";
+@@ -7,7 +7,6 @@
+   pytest-asyncio,
+   pytest-httpserver,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools-scm,
+   voluptuous,
+ }:
+@@ -17,8 +16,6 @@ buildPythonPackage rec {
+   version = "3.2.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
+-  disabled = pythonOlder "3.8";
+-
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-ht+UP/is9+galMiVz/pkwtre1BXfCTT39SpSz4Vctvs=";
-+    hash = "sha256-60FIDhd60zaWcwPnq7P7WxuXQc1MivWNTctj3TuZF3k=";
+     hash = "sha256-60FIDhd60zaWcwPnq7P7WxuXQc1MivWNTctj3TuZF3k=";
+@@ -50,7 +47,7 @@ buildPythonPackage rec {
+     description = "Python wrapper for the Solax Inverter API";
+     homepage = "https://github.com/squishykid/solax";
+     changelog = "https://github.com/squishykid/solax/releases/tag/v${version}";
+-    license = with lib.licenses; [ mit ];
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools-scm ];
+ }
