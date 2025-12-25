@@ -1,25 +1,55 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] keycloak: add plugin, updates, and support for Unix socket auth
-Date: Wed, 24 Dec 2025 22:52:04 +0000
-Message-ID: <472219.c3690584716@nixpkgs.nixlore.dev>
-In-Reply-To: <472219@nixpkgs.nixlore.dev>
-References: <472219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.71.1 -> 3.71.4
+Date: Thu, 25 Dec 2025 00:04:44 +0000
+Message-ID: <472338.c3690630228@nixpkgs.nixlore.dev>
+In-Reply-To: <472338@nixpkgs.nixlore.dev>
+References: <472338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472219#issuecomment-3690584716
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472338#issuecomment-3690630228
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nix-formatting do you know what's going on here? The `Lint / treefmt` workflow says
+## `nixpkgs-review` result for [#472338](https://github.com/NixOS/nixpkgs/pull/472338)
 
-```
-warning: error: unable to download 'https://github.com/numtide/treefmt-nix/archive/5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4.tar.gz': HTTP error 504
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-`nix fmt` locally gives me `formatted 0 files (0 changed)`.
+Command: `nixpkgs-review pr 472338`
+Commit: [`0f419fcbb39488f94f7c0bfeb1eee502f47fbf43`](https://github.com/NixOS/nixpkgs/commit/0f419fcbb39488f94f7c0bfeb1eee502f47fbf43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f419fcbb39488f94f7c0bfeb1eee502f47fbf43..pull/472338/head))
+Merge: [`b67c221bb354804e1332871b72819cd13470dd30`](https://github.com/NixOS/nixpkgs/commit/b67c221bb354804e1332871b72819cd13470dd30)
 
-----
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/20495717150
 
-edit: huh, must've been a transient error. Retriggering CI fixed it.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
