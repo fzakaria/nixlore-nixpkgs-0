@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-12-24
-Date: Thu, 25 Dec 2025 16:36:58 +0000
-Message-ID: <473898.merged.1766680618@nixpkgs.nixlore.dev>
-In-Reply-To: <473898@nixpkgs.nixlore.dev>
-References: <473898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fast-simplification: 0.1.12 -> 0.1.13
+Date: Thu, 25 Dec 2025 16:43:32 +0000
+Message-ID: <474044.merged.1766681012@nixpkgs.nixlore.dev>
+In-Reply-To: <474044@nixpkgs.nixlore.dev>
+References: <474044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473898
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474044
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648cc1b7f02712dcefb441b3250a7485b7a173cc.
+Merged into master as 3337d0149d4db6128faa4fe1e06c41eae4440ae2.
