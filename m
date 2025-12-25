@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 4.12 -> 4.13
-Date: Thu, 25 Dec 2025 10:26:41 +0000
-Message-ID: <473954.c3691284115@nixpkgs.nixlore.dev>
-In-Reply-To: <473954@nixpkgs.nixlore.dev>
-References: <473954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opentabletdriver: fix "Daemon is already running"
+Date: Thu, 25 Dec 2025 10:27:53 +0000
+Message-ID: <473683.rc2646842227@nixpkgs.nixlore.dev>
+In-Reply-To: <473683.rc2645067147@nixpkgs.nixlore.dev>
+References: <473683@nixpkgs.nixlore.dev> <473683.rc2645067147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473954#issuecomment-3691284115
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473683#discussion_r2646842227
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JacoMalan1 wants to merge this PR.
+> diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
+> @@ -60,6 +63,12 @@ in
+>  
+>        serviceConfig = {
+>          Type = "simple";
+> +        # workaround for https://github.com/NixOS/nixpkgs/issues/469340
+> +        ExecStartPre = pkgs.writeShellScript "disable-for-gdm-greeter" ''
+> +          if [[ "$USER" = "gdm-greeter" ]]; then
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: JacoMalan1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JacoMalan1 is a maintainer of all touched packages.
+> These don't seem to work, looking at the [man page](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html?#ConditionUser=), `@system` can be set but it doesn't mention negation.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It's weird that there are indeed a lot of `!@system` usage in-tree: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20!%40system&type=code
