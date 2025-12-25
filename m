@@ -1,53 +1,52 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntfy-sh: 2.14.0 -> 2.15.0
-Date: Thu, 25 Dec 2025 13:32:41 +0000
-Message-ID: <474105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntfy-sh: 2.14.0 -> 2.15.0
+Date: Thu, 25 Dec 2025 13:32:42 +0000
+Message-ID: <474105.patch.bf1b07245aaf@nixpkgs.nixlore.dev>
+In-Reply-To: <474105@nixpkgs.nixlore.dev>
+References: <474105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474105/commits/bf1b07245aafe2fad779e0cf6f4c4eae88bac705
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/nt/ntfy-sh/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474105
-base-commit: d470988cee8fd3c7657f91e7f5c979cfc94d38e0
+diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
+index 0a437fd65e31..084dd0497bc0 100644
+--- a/pkgs/by-name/nt/ntfy-sh/package.nix
++++ b/pkgs/by-name/nt/ntfy-sh/package.nix
+@@ -17,7 +17,7 @@ buildGoModule (
+     ui = buildNpmPackage {
+       inherit (finalAttrs) src version;
+       pname = "ntfy-sh-ui";
+-      npmDepsHash = "sha256-LmEJ7JuaAdjB816VspVXAQC+I46lpNAjwfLTxeNeLPc=";
++      npmDepsHash = "sha256-VxGNZgAp+w3vl6XaqUmkew2JYOgwiymInUwiyZ6/Gvs=";
+ 
+       prePatch = ''
+         cd web/
+@@ -37,16 +37,16 @@ buildGoModule (
+   in
+   {
+     pname = "ntfy-sh";
+-    version = "2.14.0";
++    version = "2.15.0";
+ 
+     src = fetchFromGitHub {
+       owner = "binwiederhier";
+       repo = "ntfy";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-8BqJ2/u+g5P68ekYu/ztzjdQ91c8dIazeNdLRFpqVy0=";
++      hash = "sha256-vQ6cugoPLtuYqpZRj9gOR0x3+vOTRAkcBnkUyA6qmMw=";
+     };
+ 
+-    vendorHash = "sha256-3adQNZ2G0wKW3aV+gsGo/il6NsrIhGPbI7P4elWrKZQ=";
++    vendorHash = "sha256-7oFBD3FblGXZRyfvd2t9s3sKbmCB1L+IkeN83IjnGUk=";
+ 
+     doCheck = false;
+ 
