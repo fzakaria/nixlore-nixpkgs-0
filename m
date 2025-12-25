@@ -1,25 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Thu, 25 Dec 2025 11:29:21 +0000
-Message-ID: <470774.c3691346194@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 11:40:54 +0000
+Message-ID: <470774.c3691354968@nixpkgs.nixlore.dev>
 In-Reply-To: <470774@nixpkgs.nixlore.dev>
 References: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3691346194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3691354968
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please credit the suggestions provided by the reviewers via `Co-authored-by` so we are not breaking licensing.
+> Note for myself: I did not add plugin updates here, I expect #470147 to be merged first, if we backport this we should also run the plugin update script for the backport.
+> 
+> I'm removing the label to do a manual backport later.
 
-While `Co-authored-by` metadata can be nice to have, I don't think it's a licensing requirement.
+SGTM. I've ~~queued~~ merged #470147.
 
-Git commit metadata isn't the authoritative source of copyright in nixpkgs; licensing is covered by [`COPYING`](https://github.com/NixOS/nixpkgs/blob/master/COPYING), which attributes copyright collectively to:
+When backporting, you'll probably end up cherry picking this and doing a separate "update plugins" commit with a `Not-cherry-picked-because` tag. The same will apply to future updates, I imagine.
 
-> Copyright (c) 2003-2025 Eelco Dolstra and the Nixpkgs/NixOS contributors
+> Not-cherry-picked-because: plugins are only maintained on 25.11
 
-Regardless, I'm fine for my suggestions to be merged into Nixpkgs without attribution.
+Or 
 
-TL;DR: Adding `Co-authored-by` can be good practice, but it isn't required here for licensing reasons.
+> Not-cherry-picked-because: plugins have been dropped in 26.05
