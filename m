@@ -1,32 +1,37 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgsf: fix homepage, add changelog
-Date: Thu, 25 Dec 2025 15:14:00 +0000
-Message-ID: <474133.patch.795bd6d51390@nixpkgs.nixlore.dev>
-In-Reply-To: <474133@nixpkgs.nixlore.dev>
-References: <474133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou-plugins: 0.68.0 -> 0.69.0
+Date: Thu, 25 Dec 2025 15:21:28 +0000
+Message-ID: <474129.c3691536102@nixpkgs.nixlore.dev>
+In-Reply-To: <474129@nixpkgs.nixlore.dev>
+References: <474129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474133/commits/795bd6d513905cd07e82b897074acf8de7802c4b
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474129#issuecomment-3691536102
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgsf/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libgsf/package.nix b/pkgs/by-name/li/libgsf/package.nix
-index 4b62c9e28ca6..e27be5d3e91a 100644
---- a/pkgs/by-name/li/libgsf/package.nix
-+++ b/pkgs/by-name/li/libgsf/package.nix
-@@ -92,7 +92,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "GNOME's Structured File Library";
--    homepage = "https://www.gnome.org/projects/libgsf";
-+    homepage = "https://gitlab.gnome.org/GNOME/libgsf";
-+    changelog = "https://gitlab.gnome.org/GNOME/libgsf/-/blob/${finalAttrs.src.tag}/ChangeLog";
-     license = lib.licenses.lgpl21Only;
-     maintainers = with lib.maintainers; [ lovek323 ];
-     platforms = lib.platforms.unix;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474129`
+Commit: [`60f4e1f252d58914f565b50c45cbeafb99fdf30a`](https://github.com/NixOS/nixpkgs/commit/60f4e1f252d58914f565b50c45cbeafb99fdf30a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60f4e1f252d58914f565b50c45cbeafb99fdf30a..pull/474129/head))
+Merge: [`4cb0f2bbd18d536be61399e534eca47bb541dc2b`](https://github.com/NixOS/nixpkgs/commit/4cb0f2bbd18d536be61399e534eca47bb541dc2b)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20507041456
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uhhyou-plugins
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uhhyou-plugins
