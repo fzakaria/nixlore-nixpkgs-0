@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.7.9 -> 0.7.10
-Date: Thu, 25 Dec 2025 05:45:20 +0000
-Message-ID: <473425.c3690963792@nixpkgs.nixlore.dev>
-In-Reply-To: <473425@nixpkgs.nixlore.dev>
-References: <473425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.28.1 -> 1.28.2
+Date: Thu, 25 Dec 2025 05:45:21 +0000
+Message-ID: <473417.c3690963812@nixpkgs.nixlore.dev>
+In-Reply-To: <473417@nixpkgs.nixlore.dev>
+References: <473417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473425#issuecomment-3690963792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473417#issuecomment-3690963812
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
