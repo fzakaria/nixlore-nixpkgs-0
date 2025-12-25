@@ -1,62 +1,55 @@
-From: "mytagssma" <mytagssma@users.noreply.github.com>
+From: "mytagssma" <161827049+mytagssma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btop: Allowing gpu usage in btop
-Date: Thu, 25 Dec 2025 06:49:33 +0000
-Message-ID: <474020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allowing gpu usage in btop
+Date: Thu, 25 Dec 2025 06:49:34 +0000
+Message-ID: <474020.patch.293492a0b2d7@nixpkgs.nixlore.dev>
+In-Reply-To: <474020@nixpkgs.nixlore.dev>
+References: <474020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474020/commits/293492a0b2d775496eb2804e3539017e1477b5e7
 X-GitHub-Login: mytagssma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Summary
-
-This PR adds a small NixOS module that provides an optional `security.wrappers` setup for `btop`, granting it the `cap_perfmon` capability when explicitly enabled.
-
-`btop` can display CPU and GPU performance counters via Linux perf events, but on NixOS this functionality is unavailable by default because the binary lacks the required capability. Users currently have to either run `btop` as root or manually apply `setcap`, which is impermanent and non-declarative.
-
-This module offers a declarative, opt-in solution that aligns with NixOS security practices by:
-- avoiding full root privileges,
-- limiting escalation to the minimal required capability,
-- and making the configuration reproducible.
-
-The module does not change default behavior; it only takes effect when `programs.btop.enable = true` is set.
-
 ---
+ nixos/modules/hardware/video/btop.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 nixos/modules/hardware/video/btop.nix
 
-### Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests (not applicable for a simple wrapper module)
-  - [ ] Package tests at `passthru.tests`
-  - [ ] Tests in lib/tests or pkgs/test
-- [ ] Ran `nixpkgs-review` on this PR
-- [x] Tested basic functionality of the wrapped binary (`btop`):
-  - Verified GPU and perf counters are visible without running as root
-
-- Nixpkgs Release Notes
-  - [ ] Package update
-
-- NixOS Release Notes
-  - [x] Module addition
-
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md, and related guidelines
-
----
-
-### Notes for reviewers
-
-- The module is intentionally minimal and opt-in.
-- `cap_perfmon` is required for access to perf events used by `btop` for detailed CPU and GPU metrics.
-- This follows existing patterns for performance tools that rely on Linux capabilities rather than SUID.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474020
-base-commit: c81588cf39b22307b4931f0a7ea20a6ef5e68985
+diff --git a/nixos/modules/hardware/video/btop.nix b/nixos/modules/hardware/video/btop.nix
+new file mode 100644
+index 000000000000..b27efb5bafe5
+--- /dev/null
++++ b/nixos/modules/hardware/video/btop.nix
+@@ -0,0 +1,30 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.btop;
++in
++{
++  options = {
++    programs.btop = {
++      enable = lib.mkEnableOption "a setcap wrapper for btop";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    security.wrappers.btop = {
++      owner = "root";
++      group = "root";
++      source = "${pkgs.btop}/bin/btop";
++      capabilities = "cap_perfmon+ep";
++    };
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ mytagssma ];
++  };
++}
