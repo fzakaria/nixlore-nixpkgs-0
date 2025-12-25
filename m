@@ -1,27 +1,17 @@
-From: "spacedentist" <spacedentist@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: init at 3.7.5
-Date: Thu, 25 Dec 2025 10:05:36 +0000
-Message-ID: <470084.rc2646822721@nixpkgs.nixlore.dev>
-In-Reply-To: <470084.rc2639233300@nixpkgs.nixlore.dev>
-References: <470084@nixpkgs.nixlore.dev> <470084.rc2639233300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: drop bundled plugins
+Date: Thu, 25 Dec 2025 10:38:31 +0000
+Message-ID: <470147.r3612121883@nixpkgs.nixlore.dev>
+In-Reply-To: <470147@nixpkgs.nixlore.dev>
+References: <470147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470084#discussion_r2646822721
-X-GitHub-Login: spacedentist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470147#pullrequestreview-3612121883
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +
-> +    cp -R \
-> +      Assets Bin Commons CREDITS.md Helpers Modules Services Shaders Widgets shell.qml \
-> +      $out/share/noctalia-shell
-> +
-> +    rm -R $out/share/noctalia-shell/Assets/Screenshots
-> +    rm -R $out/share/noctalia-shell/Bin/dev
-> +  '';
+Approved.
 
-:+1:
+Reviewed-by: qweered <qweered@users.noreply.github.com>
