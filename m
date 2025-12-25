@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.6 -> 0.0.7
-Date: Thu, 25 Dec 2025 13:53:18 +0000
-Message-ID: <474039.merged.1766670798@nixpkgs.nixlore.dev>
-In-Reply-To: <474039@nixpkgs.nixlore.dev>
-References: <474039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.32.0 -> 2.32.1
+Date: Thu, 25 Dec 2025 14:02:28 +0000
+Message-ID: <473977.c3691470082@nixpkgs.nixlore.dev>
+In-Reply-To: <473977@nixpkgs.nixlore.dev>
+References: <473977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474039
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473977#issuecomment-3691470082
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fd0e050d456268ca7665c4776ea08092b00a868.
+Should we backport 2.32.x to 25.11? or leave as the older release for its lifecycle?
