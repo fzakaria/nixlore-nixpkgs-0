@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiohomeconnect: 0.24.0 -> 0.26.0
-Date: Thu, 25 Dec 2025 20:54:26 +0000
-Message-ID: <474162.c3691737853@nixpkgs.nixlore.dev>
-In-Reply-To: <474162@nixpkgs.nixlore.dev>
-References: <474162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snitch: 0.2.0 -> 0.2.1
+Date: Thu, 25 Dec 2025 20:57:51 +0000
+Message-ID: <474187.c3691739455@nixpkgs.nixlore.dev>
+In-Reply-To: <474187@nixpkgs.nixlore.dev>
+References: <474187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474162#issuecomment-3691737853
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474187#issuecomment-3691739455
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 474162`
-Commit: `99e897ea136e944c121e93ab129ac56574cd17f6`
+Command: `nixpkgs-review pr 474187`
+Commit: `d627fc4a4e2b535e6ee4a00c2d176c8cb21f62e9`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-component-tests.home_connect
-- python312Packages.aiohomeconnect
-- python312Packages.aiohomeconnect.dist
-- python313Packages.aiohomeconnect
-- python313Packages.aiohomeconnect.dist
+- nixpkgs-manual
+- snitch
