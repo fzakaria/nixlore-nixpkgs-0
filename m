@@ -1,55 +1,32 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] Some packages figsoda maintained previously: Add myself as maintainer
-Date: Thu, 25 Dec 2025 12:02:12 +0000
-Message-ID: <474084@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] dogdns: Add matthiasbeyer as maintainer
+Date: Thu, 25 Dec 2025 12:02:13 +0000
+Message-ID: <474084.patch.0a0938d490a3@nixpkgs.nixlore.dev>
+In-Reply-To: <474084@nixpkgs.nixlore.dev>
+References: <474084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474084/commits/0a0938d490a3ff9d3fa67482d7a20c79d9f7ca34
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/458096
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/do/dogdns/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474084
-base-commit: e2eb5989de3ebe9497eda0d84dbf776541f78ab4
+diff --git a/pkgs/by-name/do/dogdns/package.nix b/pkgs/by-name/do/dogdns/package.nix
+index dae372c049a7..5601dfee0957 100644
+--- a/pkgs/by-name/do/dogdns/package.nix
++++ b/pkgs/by-name/do/dogdns/package.nix
+@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage {
+     description = "Command-line DNS client";
+     homepage = "https://dns.lookup.dog";
+     license = lib.licenses.eupl12;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.matthiasbeyer ];
+     mainProgram = "dog";
+   };
+ }
