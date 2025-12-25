@@ -1,35 +1,36 @@
-From: "ehrenschwan" <luca@ehrenschwan.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer: add ehrenschwan-gh
+Subject: [PATCH 1/1] networkmanager-openvpn: 1.12.3 -> 1.12.5
 Date: Thu, 25 Dec 2025 11:17:51 +0000
-Message-ID: <474068.patch.60f96eb34459@nixpkgs.nixlore.dev>
-In-Reply-To: <474068@nixpkgs.nixlore.dev>
-References: <474068@nixpkgs.nixlore.dev>
+Message-ID: <474069.patch.9aa26f3d9837@nixpkgs.nixlore.dev>
+In-Reply-To: <474069@nixpkgs.nixlore.dev>
+References: <474069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068/commits/60f96eb34459a8f736ca242ddd5fced7509a4e7e
-X-GitHub-Login: ehrenschwan-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474069/commits/9aa26f3d98371afe2d6f41292af4ebcb00d7e39a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ne/networkmanager-openvpn/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3fb6c89bf258..8d9eb2e17b2b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7583,6 +7583,12 @@
-     githubId = 20847625;
-     name = "Elizabeth Paź";
+diff --git a/pkgs/by-name/ne/networkmanager-openvpn/package.nix b/pkgs/by-name/ne/networkmanager-openvpn/package.nix
+index 8ea6dd63f8db..694b68ed936f 100644
+--- a/pkgs/by-name/ne/networkmanager-openvpn/package.nix
++++ b/pkgs/by-name/ne/networkmanager-openvpn/package.nix
+@@ -22,11 +22,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "NetworkManager-openvpn";
+-  version = "1.12.3";
++  version = "1.12.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager-openvpn/${lib.versions.majorMinor finalAttrs.version}/NetworkManager-openvpn-${finalAttrs.version}.tar.xz";
+-    sha256 = "S9ochVm7jDX28THAntrpDN/M0DFOi4y5isVeCbYAWtw=";
++    sha256 = "zjLjiwUA7d8vyAcsoXZ5gX/C0165H2/3uZBCCcFLWv0=";
    };
-+  ehrenschwan-gh = {
-+    email = "luca@ehrenschwan.dev";
-+    github = "ehrenschwan-gh";
-+    githubId = 25820532;
-+    name = "Luca Schwan";
-+  };
-   eigengrau = {
-     email = "seb@schattenkopie.de";
-     name = "Sebastian Reuße";
+ 
+   patches = [
