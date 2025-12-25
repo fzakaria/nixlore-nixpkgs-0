@@ -1,17 +1,15 @@
-From: "penalty1083" <penalty1083@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: remove geph5-client-gui
-Date: Thu, 25 Dec 2025 08:55:48 +0000
-Message-ID: <473540.r3612036449@nixpkgs.nixlore.dev>
-In-Reply-To: <473540@nixpkgs.nixlore.dev>
-References: <473540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmhash: fix build regression with clang
+Date: Thu, 25 Dec 2025 09:29:06 +0000
+Message-ID: <473512.c3691217711@nixpkgs.nixlore.dev>
+In-Reply-To: <473512@nixpkgs.nixlore.dev>
+References: <473512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473540#pullrequestreview-3612036449
-X-GitHub-Login: penalty1083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473512#issuecomment-3691217711
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: penalty1083 <penalty1083@users.noreply.github.com>
+@vcunat There are some other fixes as well, could you help check them 😶‍🌫️
