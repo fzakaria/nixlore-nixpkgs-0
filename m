@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.doorbirdpy: 3.0.11 -> 3.0.12
-Date: Thu, 25 Dec 2025 09:30:50 +0000
-Message-ID: <474022.r3612068834@nixpkgs.nixlore.dev>
-In-Reply-To: <474022@nixpkgs.nixlore.dev>
-References: <474022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.22.43 -> 1.22.49
+Date: Thu, 25 Dec 2025 09:31:45 +0000
+Message-ID: <474004.r3612069620@nixpkgs.nixlore.dev>
+In-Reply-To: <474004@nixpkgs.nixlore.dev>
+References: <474004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474022#pullrequestreview-3612068834
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474004#pullrequestreview-3612069620
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
