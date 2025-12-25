@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.uvloop: skip flakey test_cancel_post_init
-Date: Thu, 25 Dec 2025 08:03:44 +0000
-Message-ID: <473859.closed.1766649824@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 08:03:45 +0000
+Message-ID: <473859.reopened.1766649825@nixpkgs.nixlore.dev>
 In-Reply-To: <473859@nixpkgs.nixlore.dev>
 References: <473859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
