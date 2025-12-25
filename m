@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] p2pool: 4.12 -> 4.13
-Date: Thu, 25 Dec 2025 10:33:16 +0000
-Message-ID: <474060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p2pool: 4.12 -> 4.13
+Date: Thu, 25 Dec 2025 10:33:17 +0000
+Message-ID: <474060.patch.ab3984e021d6@nixpkgs.nixlore.dev>
+In-Reply-To: <474060@nixpkgs.nixlore.dev>
+References: <474060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474060/commits/ab3984e021d61634b7caff3bd50a9777bd879ad6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473954.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 504b543290e910175354a980536ae121ae80c8fc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474060
-base-commit: ae9528bba8eed6f0405c552330df3b372cbff2a2
+ pkgs/by-name/p2/p2pool/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
+index fe56cad06d58..e31438bc7afe 100644
+--- a/pkgs/by-name/p2/p2pool/package.nix
++++ b/pkgs/by-name/p2/p2pool/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "p2pool";
+-  version = "4.12";
++  version = "4.13";
+ 
+   src = fetchFromGitHub {
+     owner = "SChernykh";
+     repo = "p2pool";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Yrc36tibHanXZcE3I+xcmkCzBALE09zi1Zg0Lz3qS2g=";
++    hash = "sha256-HeimLu3KomXVEnd8ChnfsDm0Y48yablLheJQ/yfIl7o=";
+     fetchSubmodules = true;
+   };
+ 
