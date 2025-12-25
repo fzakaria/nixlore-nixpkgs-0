@@ -1,87 +1,72 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/neo4j: Unrecognized setting dbms.ssl.policy.default.trust_all
-Date: Thu, 25 Dec 2025 20:15:15 +0000
-Message-ID: <474188@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] python3Packages.langchain*: fixes and updates; python3Packages.groq: 0.37.1 -> 1.0.0
+Date: Thu, 25 Dec 2025 20:20:29 +0000
+Message-ID: <474189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474188
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474189
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Changes
 
-- Stable (25.11)
+### IMPORTANT
 
-### Describe the bug
+Fixes [CVE-2025-68664](https://github.com/advisories/GHSA-c67j-w6g6-q2cm) in langchain by updating langchain-core.
 
-Possible problem with neo4j module.
+Langchain advisory: [GHSA-c67j-w6g6-q2cm](https://github.com/langchain-ai/langchain/security/advisories/GHSA-c67j-w6g6-q2cm)
 
-### Steps to reproduce
+(Thank you @LeSuisse for pointing this out)
 
-```nix
-{
-  services.neo4j = {
-    enable = true;
-    bolt.sslPolicy = "default";
-    https.sslPolicy = "default";
-    ssl.policies.default.allowKeyGeneration = true;
-  };
-}
-```
-Check `journalctl -u neo4j`
+### Changed
 
-### Expected behaviour
+1. Updated foundational packages
+2. langchain-classic now has tagged releases (🎉), so switched to a tagged release and enabled updating.
+3. Brought everything up to current
+4. Disabled broken serialization/deserialiazation tests across the board. (Largely a snapshot issue where the snapshots are old.)
+5. `python3Packages.groq` version bump (used by langchain-groq). (1.0.0 is a minor update and backwards compatible. The major version changed to mark this release as stable.)
 
-Certificate configuration
+Closes: #475299
+## Things done
 
-### Screenshots
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-_No response_
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Relevant log output
-
-```console
-> Validating Neo4j configuration: /var/lib/neo4j/conf/neo4j.conf
-> 1 issue found.
-> Error: Unrecognized setting. No declared setting with name: dbms.ssl.policy.default.trust_all. Cleanup the config or disable 'server.config.strict_validation.enabled' to continue.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.17.12, NixOS, 25.11 (Xantusia), 25.11.20251215.c8cfcd6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.32.4`
- - nixpkgs: `/nix/store/1pga6kbxmh6i8pylg4w7k88xksx3lwvx-source`
-
-### Notify maintainers
-
-Module is not being maintained anymore...
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/474188
+GitHub: https://github.com/NixOS/nixpkgs/pull/474189
+base-commit: 56a5a89b7eec00b77e3c4ab0bbaaf5ec872addf2
