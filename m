@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.2.0 -> 2.2.1
-Date: Thu, 25 Dec 2025 14:35:51 +0000
-Message-ID: <473507.c3691497525@nixpkgs.nixlore.dev>
-In-Reply-To: <473507@nixpkgs.nixlore.dev>
-References: <473507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-git: fix tag fetching and restore .git hash compatibility for `postCheckout` PR
+Date: Thu, 25 Dec 2025 15:08:01 +0000
+Message-ID: <473411.r3612426287@nixpkgs.nixlore.dev>
+In-Reply-To: <473411@nixpkgs.nixlore.dev>
+References: <473411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473507#issuecomment-3691497525
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473411#pullrequestreview-3612426287
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting since this should fix https://github.com/containerd/containerd/issues/12503
+Approved.
+
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
