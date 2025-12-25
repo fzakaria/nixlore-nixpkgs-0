@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "aln730" <aln730@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] cryptsetup: 2.8.2 -> 2.8.3
-Date: Thu, 25 Dec 2025 01:47:01 +0000
-Message-ID: <473916.merged.1766627221@nixpkgs.nixlore.dev>
-In-Reply-To: <473916@nixpkgs.nixlore.dev>
-References: <473916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bpftune_0-unstable-2025-03-20_=E2=86=92_0.4?= =?utf-8?q?-2?=
+Date: Thu, 25 Dec 2025 01:48:30 +0000
+Message-ID: <473904.c3690710151@nixpkgs.nixlore.dev>
+In-Reply-To: <473904@nixpkgs.nixlore.dev>
+References: <473904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473916
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473904#issuecomment-3690710151
+X-GitHub-Login: aln730
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 32f5302c3a4f881ade2134cfcfffeafd30fc0606.
+https://github.com/NixOS/nixpkgs/pull/473980
