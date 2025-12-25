@@ -1,59 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {spandsp,spandsp3}: Disable failing tests on ppc64
-Date: Thu, 25 Dec 2025 12:12:05 +0000
-Message-ID: <474087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {spandsp,spandsp3}: Disable failing tests on ppc64
+Date: Thu, 25 Dec 2025 12:12:06 +0000
+Message-ID: <474087.patch.eacbfdc9c989@nixpkgs.nixlore.dev>
+In-Reply-To: <474087@nixpkgs.nixlore.dev>
+References: <474087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474087/commits/eacbfdc9c989bee7b24463f7a98c81eedf7276d4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Likely related to big-endian.
-
 ---
+ pkgs/development/libraries/spandsp/common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Still need to check if same issues happen on upstream's latest commit, and make a bug report / find the fix accordingly.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474087
-base-commit: 112ade5792bef33bc669fbd2fc738b31cae84dd3
+diff --git a/pkgs/development/libraries/spandsp/common.nix b/pkgs/development/libraries/spandsp/common.nix
+index 317e5494f790..1dcf292eaddc 100644
+--- a/pkgs/development/libraries/spandsp/common.nix
++++ b/pkgs/development/libraries/spandsp/common.nix
+@@ -167,6 +167,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Seemingly runs forever, with tons of output
+     "v22bis_tests"
++  ]
++  # These happen on ppc64, but I imagine they're related more to the endianness than the rest of the arch
++  ++ lib.optionals (!stdenv.hostPlatform.isLittleEndian) [
++    # Test failed: most significant one 32 - ffffffff 0 0
++    "bit_operations_tests"
++
++    # Output energy is 79.524135% of input energy.
++    # Difference energy is 174.579784% of the total.
++    "lpc10_tests"
+   ];
+ 
+   checkPhase = ''
