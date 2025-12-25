@@ -1,61 +1,24 @@
-From: "whoomee" <tobias@miglix.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosh: add withClient to allow perlless server-only builds
-Date: Thu, 25 Dec 2025 11:18:44 +0000
-Message-ID: <474070.patch.4a68ad730a11@nixpkgs.nixlore.dev>
-In-Reply-To: <474070@nixpkgs.nixlore.dev>
-References: <474070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/release-notes: mention ibus change for GNOME 49
+Date: Thu, 25 Dec 2025 11:19:25 +0000
+Message-ID: <474071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474070/commits/4a68ad730a1130eafe4660b33479fb903b802ca1
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mosh/package.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #473947.
 
-diff --git a/pkgs/by-name/mo/mosh/package.nix b/pkgs/by-name/mo/mosh/package.nix
-index b5b016340d27..362835e86745 100644
---- a/pkgs/by-name/mo/mosh/package.nix
-+++ b/pkgs/by-name/mo/mosh/package.nix
-@@ -15,6 +15,8 @@
-   fetchpatch,
-   withUtempter ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl,
-   libutempter,
-+  # build server binary only when set to false (useful for perlless systems)
-+  withClient ? true,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -41,6 +43,8 @@ stdenv.mkDerivation rec {
-     zlib
-     openssl
-     bash-completion
-+  ]
-+  ++ lib.optionals withClient [
-     perl
-   ]
-   ++ lib.optional withUtempter libutempter;
-@@ -70,9 +74,17 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-completion" ] ++ lib.optional withUtempter "--with-utempter";
- 
--  postInstall = ''
--    wrapProgram $out/bin/mosh --prefix PERL5LIB : $PERL5LIB
--  '';
-+  postInstall =
-+    if withClient then
-+      ''
-+        wrapProgram $out/bin/mosh --prefix PERL5LIB : $PERL5LIB
-+      ''
-+    else
-+      ''
-+        rm $out/bin/mosh
-+        rm $out/bin/mosh-client
-+        rm -r $out/share/{man,bash-completion}
-+      '';
- 
-   meta = {
-     homepage = "https://mosh.org/";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474071
+base-commit: 0f532cea6b33c4797a40046988e6307f46c8271a
