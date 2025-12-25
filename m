@@ -1,27 +1,24 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glance: add `configFile` option
-Date: Thu, 25 Dec 2025 08:56:41 +0000
-Message-ID: <473922.rc2646756560@nixpkgs.nixlore.dev>
-In-Reply-To: <473922.patch.5f593153dce6@nixpkgs.nixlore.dev>
-References: <473922@nixpkgs.nixlore.dev> <473922.patch.5f593153dce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] librewolf-bin: mark with `knownVulnerabilities` due to lack of maintenance in nixpkgs
+Date: Thu, 25 Dec 2025 08:59:00 +0000
+Message-ID: <474035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473922#discussion_r2646756560
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
-> @@ -99,6 +99,16 @@ in
-> [...]
->  
-> +    configFile = mkOption {
-> +      type = types.nullOr types.path;
-> +      default = null;
-> +      example = lib.literalExpression "./glance.yaml";
-> +      description = ''
-> +        Path to a YAML configuration file for Glance.
-> +        If set, `services.glance.settings` will be ignored.
+Bot-based backport to `release-25.05`, triggered by a label in #471969.
 
-You could add [an assertion](https://nlewo.github.io/nixos-manual-sphinx/development/assertions.xml.html) to enforce this
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474035
+base-commit: 4080cb75104a01a8e51841b4196c86d3ec7a931f
