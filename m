@@ -1,49 +1,57 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: Add `versionCheckHook`
-Date: Thu, 25 Dec 2025 14:48:40 +0000
-Message-ID: <474126.patch.b703359a4873@nixpkgs.nixlore.dev>
-In-Reply-To: <474126@nixpkgs.nixlore.dev>
-References: <474126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.python-mystrom: 2.5.0 -> 2.6.0
+Date: Thu, 25 Dec 2025 14:51:50 +0000
+Message-ID: <474127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474126/commits/b703359a487373f91620382ea7cd9135e3c502d8
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474127
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse-backup/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/home-assistant-ecosystem/python-mystrom/compare/2.5.0...2.6.0
 
-diff --git a/pkgs/by-name/cl/clickhouse-backup/package.nix b/pkgs/by-name/cl/clickhouse-backup/package.nix
-index 9910bf9ed84d..aabb2a8d539b 100644
---- a/pkgs/by-name/cl/clickhouse-backup/package.nix
-+++ b/pkgs/by-name/cl/clickhouse-backup/package.nix
-@@ -1,11 +1,10 @@
- {
-   buildGoModule,
--  clickhouse-backup,
-   fetchFromGitHub,
-   lib,
-   ps,
-   stdenv,
--  testers,
-+  versionCheckHook,
- }:
- 
- buildGoModule rec {
-@@ -35,9 +34,10 @@ buildGoModule rec {
- 
-   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "-skip=TestParseCallback" ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = clickhouse-backup;
--  };
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
- 
-   meta = {
-     description = "Tool for easy ClickHouse backup and restore using object storage for backup files";
+Changelog: https://github.com/home-assistant-ecosystem/python-mystrom/releases/tag/2.6.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474127
+base-commit: d470988cee8fd3c7657f91e7f5c979cfc94d38e0
