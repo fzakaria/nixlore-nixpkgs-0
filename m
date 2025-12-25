@@ -1,28 +1,52 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "habere-et-dispertire" <habere-et-dispertire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snitch: 0.2.0 -> 0.2.1
-Date: Thu, 25 Dec 2025 20:57:51 +0000
-Message-ID: <474187.c3691739455@nixpkgs.nixlore.dev>
-In-Reply-To: <474187@nixpkgs.nixlore.dev>
-References: <474187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rakudo_2025.06.01_=E2=86=92_2025.12?=
+Date: Thu, 25 Dec 2025 20:59:56 +0000
+Message-ID: <474191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474187#issuecomment-3691739455
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474191
+X-GitHub-Login: habere-et-dispertire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 474187`
-Commit: `d627fc4a4e2b535e6ee4a00c2d176c8cb21f62e9`
+### Package name
+
+rakudo
+
+### Upstream version
+
+2025.12
+
+### Nixpkgs version
+
+2025.06.01
+
+### Changelog
+
+https://github.com/rakudo/rakudo/blob/main/docs/ChangeLog
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+🎄
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- snitch
+GitHub: https://github.com/NixOS/nixpkgs/issues/474191
