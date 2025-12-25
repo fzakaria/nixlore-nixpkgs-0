@@ -1,28 +1,35 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "ehrenschwan-gh" <ehrenschwan-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synology-drive-client: 3.5.1-16101 -> 4.0.1-17885
-Date: Thu, 25 Dec 2025 11:16:19 +0000
-Message-ID: <474063.c3691335306@nixpkgs.nixlore.dev>
-In-Reply-To: <474063@nixpkgs.nixlore.dev>
-References: <474063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] argonaut: init at 2.14.1
+Date: Thu, 25 Dec 2025 11:17:50 +0000
+Message-ID: <474068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474063#issuecomment-3691335306
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068
+X-GitHub-Login: ehrenschwan-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[`argonaut`](https://github.com/darksworm/argonaut) is a tui program for working with ArgoCD. A kubernetes continous delivery platform. It is similar in design to [`k9s`](https://github.com/derailed/k9s)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474063`
-Commit: `e50881c1e550b0f84eadbfd144f0740084318420`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- synology-drive-client
+GitHub: https://github.com/NixOS/nixpkgs/pull/474068
+base-commit: c7802e9cf4c57c8348cca7396b641430e0fd9ec0
