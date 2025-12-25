@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nom: 2.20.0 -> 3.0.0
-Date: Thu, 25 Dec 2025 15:29:54 +0000
-Message-ID: <474108.c3691541913@nixpkgs.nixlore.dev>
-In-Reply-To: <474108@nixpkgs.nixlore.dev>
-References: <474108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gancio: 1.28.1 -> 1.28.2
+Date: Thu, 25 Dec 2025 15:35:21 +0000
+Message-ID: <474075.merged.1766676921@nixpkgs.nixlore.dev>
+In-Reply-To: <474075@nixpkgs.nixlore.dev>
+References: <474075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474108#issuecomment-3691541913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474075
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into release-25.11 as 9985c79e9d2945aa61241393f14663a6fb3e03c7.
