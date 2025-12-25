@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emmylua-doc-cli: 0.18.0 -> 0.19.0
-Date: Thu, 25 Dec 2025 16:42:20 +0000
-Message-ID: <474149.patch.9254fb4cd55c@nixpkgs.nixlore.dev>
-In-Reply-To: <474149@nixpkgs.nixlore.dev>
-References: <474149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkwarden: 2.13.1 -> 2.13.3
+Date: Thu, 25 Dec 2025 16:43:17 +0000
+Message-ID: <474085.c3691593139@nixpkgs.nixlore.dev>
+In-Reply-To: <474085@nixpkgs.nixlore.dev>
+References: <474085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474149/commits/9254fb4cd55c6516ecab1e506b4f6a032ec19770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474085#issuecomment-3691593139
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emmylua-doc-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/em/emmylua-doc-cli/package.nix b/pkgs/by-name/em/emmylua-doc-cli/package.nix
-index bc8fe81093a0..dbd6d81d6f13 100644
---- a/pkgs/by-name/em/emmylua-doc-cli/package.nix
-+++ b/pkgs/by-name/em/emmylua-doc-cli/package.nix
-@@ -6,18 +6,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "emmylua_doc_cli";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "EmmyLuaLs";
-     repo = "emmylua-analyzer-rust";
-     tag = finalAttrs.version;
--    hash = "sha256-JXe+I0CViJAXOnWzilYpjWquYFzZGIP5y6HS6KosYPU=";
-+    hash = "sha256-bdvJInMuWJq7MZa+4wrKBn0myLTHCayhDAhB8Stjp6A=";
-   };
- 
-   buildAndTestSubdir = "crates/emmylua_doc_cli";
- 
--  cargoHash = "sha256-UVuXeGmSvAwHs/U0s/mByiZCwa2refz1l8eJvcCoagk=";
-+  cargoHash = "sha256-bF6bdTbcHDecj+wVoNsaKBzsz96d3vo6cqp5MjSbT4E=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474085`
+Commit: `ea089b1968654cdda2d0ee05d5c9f01669fe6283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linkwarden
