@@ -1,28 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.223.0 -> 2.224.2
-Date: Thu, 25 Dec 2025 17:13:29 +0000
-Message-ID: <474118.c3691613270@nixpkgs.nixlore.dev>
-In-Reply-To: <474118@nixpkgs.nixlore.dev>
-References: <474118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] search-vulns: init at 0.8.4
+Date: Thu, 25 Dec 2025 17:13:33 +0000
+Message-ID: <474150.c3691613310@nixpkgs.nixlore.dev>
+In-Reply-To: <474150@nixpkgs.nixlore.dev>
+References: <474150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474118#issuecomment-3691613270
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474150#issuecomment-3691613310
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 474150`
+Commit: `32769b43e30e94832fe34a0f91f233c3ba00d433`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.cpe-search
+- python312Packages.cpe-search.dist
+- python313Packages.cpe-search
+- python313Packages.cpe-search.dist
+- search-vulns
+- search-vulns.dist
