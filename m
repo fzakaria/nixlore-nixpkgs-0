@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] your_spotify: 1.15.0 -> 1.16.0
-Date: Thu, 25 Dec 2025 18:06:42 +0000
-Message-ID: <474170.patch.c22e8716a8c4@nixpkgs.nixlore.dev>
-In-Reply-To: <474170@nixpkgs.nixlore.dev>
-References: <474170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 12.14.2 -> 12.15.0
+Date: Thu, 25 Dec 2025 18:07:43 +0000
+Message-ID: <474165.c3691645598@nixpkgs.nixlore.dev>
+In-Reply-To: <474165@nixpkgs.nixlore.dev>
+References: <474165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474170/commits/c22e8716a8c47c7bf71eba6ed293c0c6b7ad6e96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474165#issuecomment-3691645598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/your_spotify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yo/your_spotify/package.nix b/pkgs/by-name/yo/your_spotify/package.nix
-index 83fe39de047d..7a15506a7728 100644
---- a/pkgs/by-name/yo/your_spotify/package.nix
-+++ b/pkgs/by-name/yo/your_spotify/package.nix
-@@ -14,18 +14,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "your_spotify_server";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yooooomi";
-     repo = "your_spotify";
-     tag = finalAttrs.version;
--    hash = "sha256-i/R5tvt+9DD/ZUPLBq6EOJjuyHSv5zljTWuLwo+JBYA=";
-+    hash = "sha256-eVKBrYE6U80G1SS/7nIl4fZb2BELb9lQizKcdcEIJIM=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-2Z5bOiPenlDTzOAMrIt73k4pi0v3SAN7HXXJDoOo8Qc=";
-+    hash = "sha256-JP5enfy8yyMjZpp0U72S0uR5zJkhpvxog38icOBtQRQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474165`
+Commit: `93e117e7a32db48b1e93e968bbaea576b4ea3b36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnspec
