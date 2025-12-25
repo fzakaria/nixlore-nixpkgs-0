@@ -1,30 +1,15 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lua-language-server: drop maintainer sei40kr
-Date: Thu, 25 Dec 2025 11:46:15 +0000
-Message-ID: <474081.patch.0e032794b8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <474081@nixpkgs.nixlore.dev>
-References: <474081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.bthome-ble: 3.16.0 -> 3.17.0
+Date: Thu, 25 Dec 2025 11:46:45 +0000
+Message-ID: <474057.merged.1766663205@nixpkgs.nixlore.dev>
+In-Reply-To: <474057@nixpkgs.nixlore.dev>
+References: <474057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474081/commits/0e032794b8cd0decfb7d0cefecdff356f194e142
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474057
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lua-language-server/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-index 04150a0c6acc..571b7b7a4564 100644
---- a/pkgs/by-name/lu/lua-language-server/package.nix
-+++ b/pkgs/by-name/lu/lua-language-server/package.nix
-@@ -138,7 +138,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       gepbird
--      sei40kr
-     ];
-     mainProgram = "lua-language-server";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+Merged into master as 9bbcaadce70db8973848dea70a1a5b75e571ffcf.
