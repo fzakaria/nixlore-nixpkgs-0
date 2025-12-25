@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.polyfactory: 3.1.0 -> 3.2.0
-Date: Thu, 25 Dec 2025 09:34:04 +0000
-Message-ID: <473804.merged.1766655244@nixpkgs.nixlore.dev>
-In-Reply-To: <473804@nixpkgs.nixlore.dev>
-References: <473804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylxd: 2.3.2 -> 2.3.7
+Date: Thu, 25 Dec 2025 09:34:32 +0000
+Message-ID: <473798.merged.1766655272@nixpkgs.nixlore.dev>
+In-Reply-To: <473798@nixpkgs.nixlore.dev>
+References: <473798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473798
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8914baa96a4896b2828bca147834a9eab2821197.
+Merged into master as a5c8eacb48a3728f117f657f14cb56b7a694df5f.
