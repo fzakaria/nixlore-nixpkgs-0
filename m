@@ -1,12 +1,12 @@
 From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hyprland: Update uwsm bin path
-Date: Thu, 25 Dec 2025 16:35:47 +0000
-Message-ID: <471349.c3691588560@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 16:35:48 +0000
+Message-ID: <471349.c3691588576@nixpkgs.nixlore.dev>
 In-Reply-To: <471349@nixpkgs.nixlore.dev>
 References: <471349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471349#issuecomment-3691588560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471349#issuecomment-3691588576
 X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
