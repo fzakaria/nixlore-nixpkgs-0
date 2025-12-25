@@ -1,27 +1,55 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.setuptools-rust: fix python version inconsistency
-Date: Thu, 25 Dec 2025 12:57:30 +0000
-Message-ID: <473299.rc2646989321@nixpkgs.nixlore.dev>
-In-Reply-To: <473299.patch.956686248551@nixpkgs.nixlore.dev>
-References: <473299@nixpkgs.nixlore.dev> <473299.patch.956686248551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.2.0 -> 1.3.0
+Date: Thu, 25 Dec 2025 13:44:04 +0000
+Message-ID: <473457.c3691456381@nixpkgs.nixlore.dev>
+In-Reply-To: <473457@nixpkgs.nixlore.dev>
+References: <473457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473299#discussion_r2646989321
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473457#issuecomment-3691456381
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-> @@ -44,20 +45,12 @@ buildPythonPackage rec {
-> [...]
->    # integrate the setup hook to set up the build environment for cross compilation
->    # this hook is automatically propagated to consumers using setuptools-rust as build-system
-> -  #
-> -  # Only include the setup hook if targetPackages.python3 is defined.
-> -  # targetPackages.python3 is not always available, for example when including
-> -  # setuptools-rust via buildInputs instead of nativeBuildInputs or building it directly.
-> -  setupHook =
-> -    if !(targetPackages ? python3) then
+## `nixpkgs-review` result
 
-The previous workaround is still needed, I'll add it back
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473457`
+Commit: [`50618ad0dae4c9be288036c1a84c45abfa0d6877`](https://github.com/NixOS/nixpkgs/commit/50618ad0dae4c9be288036c1a84c45abfa0d6877) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50618ad0dae4c9be288036c1a84c45abfa0d6877..pull/473457/head))
+Merge: [`a2e851d0ab66268ebc22df9ab6772a79248292d2`](https://github.com/NixOS/nixpkgs/commit/a2e851d0ab66268ebc22df9ab6772a79248292d2)
+
+Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/20505737676
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
