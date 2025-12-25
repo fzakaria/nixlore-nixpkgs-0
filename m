@@ -1,27 +1,60 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Gtk2: fix build with gcc15
-Date: Thu, 25 Dec 2025 10:03:15 +0000
-Message-ID: <474043.rc2646820380@nixpkgs.nixlore.dev>
-In-Reply-To: <474043.patch.422e35fb81c2@nixpkgs.nixlore.dev>
-References: <474043@nixpkgs.nixlore.dev> <474043.patch.422e35fb81c2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tailscale_1.90.9_=E2=86=92_1.92.4?=
+Date: Thu, 25 Dec 2025 10:06:03 +0000
+Message-ID: <474050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474043#discussion_r2646820380
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474050
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -15282,6 +15282,9 @@ with self;
->        url = "mirror://cpan/authors/id/X/XA/XAOC/Gtk2-1.24993.tar.gz";
->        hash = "sha256-ScRDdDsu7+EadoACck9/akxI78lP8806VZ+357aTyWc=";
->      };
-> +
-> +    env.NIX_CFLAGS_COMPILE ="-std=gnu17";
+### Nixpkgs version
 
-```suggestion
-    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu17";
-```
+- Stable (25.11)
 
-This will break clang somehow (or `optionalAttrs` may be better)?
+### Package name
+
+tailscale
+
+### Upstream version
+
+ 1.92.4
+
+### Nixpkgs version
+
+ 1.90.9
+
+### Changelog
+
+https://tailscale.com/changelog
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@martinbaillie @06kellyjac @mfrw @philiptaron @pyrox0 @ryan4yin 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474050
