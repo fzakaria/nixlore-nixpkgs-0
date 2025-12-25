@@ -1,15 +1,31 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/60] Merge bc0da6f230efdc7772bac7f1e6f925da75145728 into haskell-updates
-Date: Thu, 25 Dec 2025 18:57:11 +0000
-Message-ID: <474176.patch.758f58ca9e1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/60] git-annex: update sha256 for 10.20251114
+Date: Thu, 25 Dec 2025 18:57:12 +0000
+Message-ID: <474176.patch.18d6699359b0@nixpkgs.nixlore.dev>
 In-Reply-To: <474176@nixpkgs.nixlore.dev>
 References: <474176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474176/commits/758f58ca9e1dbc44e1a7f927236dc2c4ac78484a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474176/commits/18d6699359b01bee312aa17baa326cfd21df4043
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 758f58ca9e1dbc44e1a7f927236dc2c4ac78484a is a merge and has no patch of its own.]
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 26390afb5f4c..4acb2da3c061 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -600,7 +600,7 @@ with haskellLib;
+         name = "git-annex-${super.git-annex.version}-src";
+         url = "git://git-annex.branchable.com/";
+         rev = "refs/tags/" + super.git-annex.version;
+-        sha256 = "sha256-hDbwkpu7qpJZmLNe/rF4eOewLrozo/qpCjFEczZv9S4=";
++        sha256 = "sha256-+OLFMrqpf1Ooy7CQ9S+N/H5R5+aHQtbO1pYwDF4ln8A=";
+         # delete android and Android directories which cause issues on
+         # darwin (case insensitive directory). Since we don't need them
+         # during the build process, we can delete it to prevent a hash
