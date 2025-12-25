@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beetcamp: move beets dependency to `nativeBuildInputs`
-Date: Thu, 25 Dec 2025 10:15:57 +0000
-Message-ID: <473678.merged.1766657757@nixpkgs.nixlore.dev>
-In-Reply-To: <473678@nixpkgs.nixlore.dev>
-References: <473678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libultrahdr: fix build with gcc 15
+Date: Thu, 25 Dec 2025 10:16:03 +0000
+Message-ID: <473825.merged.1766657763@nixpkgs.nixlore.dev>
+In-Reply-To: <473825@nixpkgs.nixlore.dev>
+References: <473825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473678
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473825
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4163776f123bc273003e4d24de95711c9deb3d7d.
+Merged into staging-next as e31143645306d881ec7b8e03141570c655afd4cb.
