@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcdiag: 0.5.9 -> 0.5.10
-Date: Thu, 25 Dec 2025 16:36:39 +0000
-Message-ID: <474146.patch.538b376e3c55@nixpkgs.nixlore.dev>
-In-Reply-To: <474146@nixpkgs.nixlore.dev>
-References: <474146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.82.0 -> 7.83.0
+Date: Thu, 25 Dec 2025 16:40:54 +0000
+Message-ID: <474079.merged.1766680854@nixpkgs.nixlore.dev>
+In-Reply-To: <474079@nixpkgs.nixlore.dev>
+References: <474079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474146/commits/538b376e3c554e36a6b516e0fc397dc3d20da9a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474079
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcdiag/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hc/hcdiag/package.nix b/pkgs/by-name/hc/hcdiag/package.nix
-index 9f6fde89862e..5b35011b9417 100644
---- a/pkgs/by-name/hc/hcdiag/package.nix
-+++ b/pkgs/by-name/hc/hcdiag/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "hcdiag";
--  version = "0.5.9";
-+  version = "0.5.10";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "hcdiag";
-     tag = "v${version}";
--    hash = "sha256-OLL7yrlVacw51NyroW6kalqXDrw3YKwBTPThiCYUjuw=";
-+    hash = "sha256-uJjgQG4ce73/yT2b0lfx9L2Z2Jy93d/uAIs3aTxmjms=";
-   };
- 
--  vendorHash = "sha256-ZuG++2bItCdnTcSaeBumIS2DqF+U6ZP7UTYM2DC+YGw=";
-+  vendorHash = "sha256-mUqXnUAnN052RMsMtiUpOTlDVb59Xh3+++E/BtEEQGk=";
- 
-   nativeInstallCheckHooks = [
-     versionCheckHook
+Merged into master as fee3654703f67d2a0290d2f1109ce3e56f511d49.
