@@ -1,53 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontconfig: fix make-fonts-cache for structuredAttrs
-Date: Thu, 25 Dec 2025 16:41:45 +0000
-Message-ID: <474148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontconfig: fix make-fonts-cache for structuredAttrs
+Date: Thu, 25 Dec 2025 16:41:46 +0000
+Message-ID: <474148.patch.bc88417ed5fd@nixpkgs.nixlore.dev>
+In-Reply-To: <474148@nixpkgs.nixlore.dev>
+References: <474148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474148/commits/bc88417ed5fdf1ffbf5c9fab3bd25e274f875614
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../libraries/fontconfig/make-fonts-cache.nix      | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474148
-base-commit: fee3654703f67d2a0290d2f1109ce3e56f511d49
+diff --git a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+index 9054cf6756ba..9351a5179226 100644
+--- a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
++++ b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+@@ -1,5 +1,6 @@
+ {
+   buildPackages,
++  writeText,
+   fontconfig,
+   lib,
+   runCommand,
+@@ -13,15 +14,16 @@ in
+   fontDirectories,
+ }:
+ 
++let
++  fontDirsPath = writeText "font-dirs" ''
++    <!-- Font directories -->
++    ${lib.concatStringsSep "\n" (map (font: "<dir>${font}</dir>") fontDirectories)}
++  '';
++in
+ runCommand "fc-cache"
+   {
+     preferLocalBuild = true;
+     allowSubstitutes = false;
+-    passAsFile = [ "fontDirs" ];
+-    fontDirs = ''
+-      <!-- Font directories -->
+-      ${lib.concatStringsSep "\n" (map (font: "<dir>${font}</dir>") fontDirectories)}
+-    '';
+   }
+   ''
+     export FONTCONFIG_FILE=$(pwd)/fonts.conf
+@@ -33,7 +35,7 @@ runCommand "fc-cache"
+       <include>${fontconfig.out}/etc/fonts/fonts.conf</include>
+       <cachedir>$out</cachedir>
+     EOF
+-    cat "$fontDirsPath" >> fonts.conf
++    cat "${fontDirsPath}" >> fonts.conf
+     echo "</fontconfig>" >> fonts.conf
+ 
+     # N.B.: fc-cache keys its cache entries by architecture.
