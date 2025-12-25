@@ -1,59 +1,72 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vcmi: 1.6.8 -> 1.7.0
-Date: Thu, 25 Dec 2025 04:18:18 +0000
-Message-ID: <474005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libsquish: init at 1.15
+Date: Thu, 25 Dec 2025 04:18:19 +0000
+Message-ID: <474005.patch.0b213f9c5de7@nixpkgs.nixlore.dev>
+In-Reply-To: <474005@nixpkgs.nixlore.dev>
+References: <474005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474005/commits/0b213f9c5de79a87b1f033b5e61f1285d61b56df
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #473934
-
-- **libsquish: init at 1.15**
-- **vcmi: 1.6.8 -> 1.7.0**
-- **vcmi: rework derivation**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libsquish/package.nix | 47 +++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/li/libsquish/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474005
-base-commit: 6a81c8cfb009e8dbd462d8c75f49a121efcb6e17
+diff --git a/pkgs/by-name/li/libsquish/package.nix b/pkgs/by-name/li/libsquish/package.nix
+new file mode 100644
+index 000000000000..e62af249fa52
+--- /dev/null
++++ b/pkgs/by-name/li/libsquish/package.nix
+@@ -0,0 +1,47 @@
++{
++  cmake,
++  fetchurl,
++  lib,
++  libpng,
++  ninja,
++  stdenv,
++  zlib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libsquish";
++  version = "1.15";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/project/libsquish/libsquish-${finalAttrs.version}.tgz";
++    hash = "sha256-YoeW7rpgiGYYOmHQgNRpZ8ndpnI7wKPsUjJMhdIUcmk=";
++  };
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  buildInputs = [
++    libpng
++    zlib
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
++  ];
++
++  meta = {
++    description = "Library for compressing images with the DXT/S3TC standard";
++    longDescription = ''
++      The libSquish library compresses images with the DXT standard (also known
++      as S3TC). This standard is mainly used by OpenGL and DirectX for the lossy
++      compression of RGBA textures.
++    '';
++    homepage = "https://libsquish.sourceforge.io";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.azahi ];
++    platforms = lib.platforms.all;
++  };
++})
