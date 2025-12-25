@@ -1,15 +1,17 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcOnly: override output{Dev,Bin,...}. fixes #308050
-Date: Thu, 25 Dec 2025 01:30:10 +0000
-Message-ID: <473936.c3690695224@nixpkgs.nixlore.dev>
-In-Reply-To: <473936@nixpkgs.nixlore.dev>
-References: <473936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.0-rc.8.1 -> 0.5.0, nixos/matrix-continuwuity: set TimeoutStartSec to account for database migrations
+Date: Thu, 25 Dec 2025 01:32:35 +0000
+Message-ID: <473790.r3611720146@nixpkgs.nixlore.dev>
+In-Reply-To: <473790@nixpkgs.nixlore.dev>
+References: <473790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473936#issuecomment-3690695224
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473790#pullrequestreview-3611720146
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-ran `nix-build --expr 'let pkgs = import ./. {}; in pkgs.srcOnly pkgs.gtk2'` and `nix-build --attr tests.srcOnly` after the rebase, still works.
+Approved.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
