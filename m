@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.uiprotect: 7.33.2 -> 7.33.3
-Date: Thu, 25 Dec 2025 10:33:00 +0000
-Message-ID: <474059.patch.3309d1247d08@nixpkgs.nixlore.dev>
-In-Reply-To: <474059@nixpkgs.nixlore.dev>
-References: <474059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] p2pool: 4.12 -> 4.13
+Date: Thu, 25 Dec 2025 10:33:16 +0000
+Message-ID: <474060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474059/commits/3309d1247d082c1e4fb0b13c5b34dfb0e0f9633c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uilibs/uiprotect/compare/v7.33.2...v7.33.3
+Bot-based backport to `release-25.11`, triggered by a label in #473954.
 
-Changelog: https://github.com/uilibs/uiprotect/blob/v7.33.3/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index b4bc2c7045be..bcaf1d417bb7 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -39,14 +39,14 @@
- 
- buildPythonPackage rec {
-   pname = "uiprotect";
--  version = "7.33.2";
-+  version = "7.33.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
-     tag = "v${version}";
--    hash = "sha256-zGw77uP9Na+NnSzpxJ0Nf10L+nfbGuodVQNfomtaHhA=";
-+    hash = "sha256-sVWgomaCrfZSlJpoLfYLkZXgJE0dw8ki8+VTbhkoDaE=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/474060
+base-commit: ae9528bba8eed6f0405c552330df3b372cbff2a2
