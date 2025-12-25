@@ -1,55 +1,33 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: update homepage
-Date: Thu, 25 Dec 2025 05:04:00 +0000
-Message-ID: <474012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: update homepage
+Date: Thu, 25 Dec 2025 05:04:01 +0000
+Message-ID: <474012.patch.0f0a9432ce68@nixpkgs.nixlore.dev>
+In-Reply-To: <474012@nixpkgs.nixlore.dev>
+References: <474012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474012/commits/0f0a9432ce685e5b58aa77250c0ec63d762ce03c
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Freedesktop page says "This page has been obsoleted and replaced. All the new contents are on the new website: https://systemd.io/."
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The Freedesktop page says "This page has been obsoleted and replaced. All
+the new contents are on the new website: https://systemd.io/."
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474012
-base-commit: da17a1944ec82b351320ed4e25dcf476e9a723ba
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 071d67509065..4831c9cffd93 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -1016,7 +1016,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    homepage = "https://www.freedesktop.org/wiki/Software/systemd/";
++    homepage = "https://systemd.io";
+     description = "System and service manager for Linux";
+     longDescription = ''
+       systemd is a suite of basic building blocks for a Linux system. It
