@@ -1,15 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pdns: 4.9.8 -> 5.0.2
-Date: Wed, 24 Dec 2025 08:10:38 +0000
-Message-ID: <447341.c3689036324@nixpkgs.nixlore.dev>
-In-Reply-To: <447341@nixpkgs.nixlore.dev>
-References: <447341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.powercalc: init at 1.20.0
+Date: Thu, 25 Dec 2025 23:04:38 +0000
+Message-ID: <447189.c3691804510@nixpkgs.nixlore.dev>
+In-Reply-To: <447189@nixpkgs.nixlore.dev>
+References: <447189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447341#issuecomment-3689036324
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447189#issuecomment-3691804510
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What can we do to move this PR along? Does anyone have a list of the downstream projects?
+I've updated this to 1.19.5 and all the tests now run without any mock filesystem anymore and no tests disabled. They did a reorganization of tests and that seems to have resolved the issues I was having. @dotlambda Is it okay to merge?
