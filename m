@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd-notification: 0.9.2 -> 0.9.3
-Date: Thu, 25 Dec 2025 14:44:04 +0000
-Message-ID: <474099.c3691505525@nixpkgs.nixlore.dev>
-In-Reply-To: <474099@nixpkgs.nixlore.dev>
-References: <474099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 1.1.2 -> 1.1.3
+Date: Thu, 25 Dec 2025 14:44:07 +0000
+Message-ID: <474100.c3691505556@nixpkgs.nixlore.dev>
+In-Reply-To: <474100@nixpkgs.nixlore.dev>
+References: <474100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474099#issuecomment-3691505525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474100#issuecomment-3691505556
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 474099`
-Commit: `c6b308f4441aacb1a52d771b3b9f81c46b40d908`
+Command: `nixpkgs-review pr 474100`
+Commit: `1761af0deb9b9b903c16aec967e8c09cace8e252`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- mpd-notification
+- goshs
