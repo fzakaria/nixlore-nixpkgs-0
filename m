@@ -1,15 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 13.0.0 -> 13.1.0
-Date: Thu, 25 Dec 2025 01:02:38 +0000
-Message-ID: <469623.merged.1766624558@nixpkgs.nixlore.dev>
-In-Reply-To: <469623@nixpkgs.nixlore.dev>
-References: <469623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-discord: refactor
+Date: Thu, 25 Dec 2025 07:00:42 +0000
+Message-ID: <469813.c3691039458@nixpkgs.nixlore.dev>
+In-Reply-To: <469813@nixpkgs.nixlore.dev>
+References: <469813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469623
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469813#issuecomment-3691039458
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39975b7471c4a360da75d10dbbc1dd32884524ae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469813`
+Commit: `39d581402d08df46aebc8805825b23ec18573063`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
