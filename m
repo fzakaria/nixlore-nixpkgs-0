@@ -1,35 +1,43 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] oxlint: specify tag in updateScript
-Date: Thu, 25 Dec 2025 04:24:33 +0000
-Message-ID: <474006.patch.6db224587c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oxlint: 1.12.0 -> 1.35.0
+Date: Thu, 25 Dec 2025 04:24:34 +0000
+Message-ID: <474006.patch.0a81c0a8e191@nixpkgs.nixlore.dev>
 In-Reply-To: <474006@nixpkgs.nixlore.dev>
 References: <474006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474006/commits/6db224587c405f47737549ba725241a415753ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474006/commits/0a81c0a8e1914d95ec3ffcb37e33d44938dee059
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The repository has multiple tag patterns like `oxfmt_*``, `crates_*``, and `apps_*`.
-Specify the tag to select the right one.
+Diff: https://github.com/oxc-project/oxc/compare/oxlint_v1.12.0...oxlint_v1.35.0
 ---
- pkgs/by-name/ox/oxlint/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ox/oxlint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index f604e36a4aec..ae0a3cd2a52c 100644
+index ae0a3cd2a52c..6fb091cc0f0d 100644
 --- a/pkgs/by-name/ox/oxlint/package.nix
 +++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -38,7 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
+@@ -10,16 +10,16 @@
  
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=^oxlint_v([0-9.]+)$" ];
-+  };
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oxlint";
+-  version = "1.12.0";
++  version = "1.35.0";
  
-   meta = {
-     description = "Collection of JavaScript tools written in Rust";
+   src = fetchFromGitHub {
+     owner = "oxc-project";
+     repo = "oxc";
+     tag = "oxlint_v${finalAttrs.version}";
+-    hash = "sha256-HH98Q4mvCrylnRmvmfqKksF3ECT3rkoT93bSTqV4xOY=";
++    hash = "sha256-WHSdT4IMl/TUnMJycL3sYfA8aVLtag54dOYSXrDuN9g=";
+   };
+ 
+-  cargoHash = "sha256-lAEAOB6JkIkwckhwXU2/fRMkGOkEZnNtiyx/Xm+0JKc=";
++  cargoHash = "sha256-OTxSxDjNDN8MZV7hVg914xQDl199+yjAMukN9jTmQsU=";
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [
