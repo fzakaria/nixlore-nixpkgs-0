@@ -1,72 +1,60 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.agate: fix build on darwin
-Date: Thu, 25 Dec 2025 04:18:39 +0000
-Message-ID: <474003.c3690844565@nixpkgs.nixlore.dev>
-In-Reply-To: <474003@nixpkgs.nixlore.dev>
-References: <474003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oxlint: correct updateScript and 1.12.0 -> 1.35.0
+Date: Thu, 25 Dec 2025 04:24:32 +0000
+Message-ID: <474006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474003#issuecomment-3690844565
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474006
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+nixpkgs-update has stopped. It appears the script failed due to matching other tags or failing to extract the correct version.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://nixpkgs-update-logs.nix-community.org/oxlint/2025-09-10.log
+https://nixpkgs-update-logs.nix-community.org/oxlint/2025-12-23.log
 
-Command: `nixpkgs-review pr 474003`
-Commit: `eda8c1b8b5d69794d4118b8ed3faebb72d78bcb5`
+Diff: https://github.com/oxc-project/oxc/compare/oxlint_v1.12.0...oxlint_v1.35.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. # Tested only `bin/oxlint`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 46 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- csvkit
-- csvkit.dist
-- dbt (python313Packages.dbt-core)
-- dbt.dist (python313Packages.dbt-core.dist)
-- python312Packages.agate
-- python312Packages.agate-dbf
-- python312Packages.agate-dbf.dist
-- python312Packages.agate-excel
-- python312Packages.agate-excel.dist
-- python312Packages.agate-sql
-- python312Packages.agate-sql.dist
-- python312Packages.agate.dist
-- python312Packages.dbt-adapters
-- python312Packages.dbt-adapters.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.dbt-common
-- python312Packages.dbt-common.dist
-- python312Packages.dbt-core
-- python312Packages.dbt-core.dist
-- python312Packages.dbt-postgres
-- python312Packages.dbt-postgres.dist
-- python312Packages.dbt-redshift
-- python312Packages.dbt-redshift.dist
-- python312Packages.dbt-snowflake
-- python312Packages.dbt-snowflake.dist
-- python313Packages.agate
-- python313Packages.agate-dbf
-- python313Packages.agate-dbf.dist
-- python313Packages.agate-excel
-- python313Packages.agate-excel.dist
-- python313Packages.agate-sql
-- python313Packages.agate-sql.dist
-- python313Packages.agate.dist
-- python313Packages.dbt-adapters
-- python313Packages.dbt-adapters.dist
-- python313Packages.dbt-bigquery
-- python313Packages.dbt-bigquery.dist
-- python313Packages.dbt-common
-- python313Packages.dbt-common.dist
-- python313Packages.dbt-postgres
-- python313Packages.dbt-postgres.dist
-- python313Packages.dbt-redshift
-- python313Packages.dbt-redshift.dist
-- python313Packages.dbt-snowflake
-- python313Packages.dbt-snowflake.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474006
+base-commit: 6a81c8cfb009e8dbd462d8c75f49a121efcb6e17
