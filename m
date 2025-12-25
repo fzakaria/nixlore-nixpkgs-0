@@ -1,32 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tuya-device-sharing-sdk: 0.2.6 -> 0.2.7
-Date: Thu, 25 Dec 2025 10:35:50 +0000
-Message-ID: <474062.patch.4af461648c55@nixpkgs.nixlore.dev>
-In-Reply-To: <474062@nixpkgs.nixlore.dev>
-References: <474062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] p2pool: 4.12 -> 4.13
+Date: Thu, 25 Dec 2025 10:38:32 +0000
+Message-ID: <474060.c3691294636@nixpkgs.nixlore.dev>
+In-Reply-To: <474060@nixpkgs.nixlore.dev>
+References: <474060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474062/commits/4af461648c550610a5192db07ce4c1c5b6578100
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474060#issuecomment-3691294636
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tuya/tuya-device-sharing-sdk/compare/86c0510e7229b9cf41b2bae57f3557a4d83c1928...86c0510e7229b9cf41b2bae57f3557a4d83c1928
----
- .../python-modules/tuya-device-sharing-sdk/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-index 50e58af395ff..be59e736e811 100644
---- a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-@@ -9,7 +9,7 @@
- }:
- let
-   pname = "tuya-device-sharing-sdk";
--  version = "0.2.6";
-+  version = "0.2.7";
- in
- buildPythonPackage {
-   inherit pname version;
+@NixOS/nixpkgs-merge-bot merge
