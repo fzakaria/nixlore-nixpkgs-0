@@ -1,48 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.typst: 0.14.4 -> 0.14.5
-Date: Thu, 25 Dec 2025 17:41:44 +0000
-Message-ID: <474161.patch.1c620ae249f8@nixpkgs.nixlore.dev>
-In-Reply-To: <474161@nixpkgs.nixlore.dev>
-References: <474161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aiohomeconnect: 0.24.0 -> 0.26.0
+Date: Thu, 25 Dec 2025 17:41:53 +0000
+Message-ID: <474162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474161/commits/1c620ae249f8aaa52691fe70f462029ba8a3c09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474162
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/messense/typst-py/compare/v0.14.4...v0.14.5
+Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/v0.24.0...v0.26.0
 
-Changelog: https://github.com/messense/typst-py/releases/tag/vv0.14.5
+Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/v0.26.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/typst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typst/default.nix b/pkgs/development/python-modules/typst/default.nix
-index a093aacf788c..a84e03025b12 100644
---- a/pkgs/development/python-modules/typst/default.nix
-+++ b/pkgs/development/python-modules/typst/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage rec {
-   pname = "typst";
--  version = "0.14.4";
-+  version = "0.14.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = "typst-py";
-     tag = "v${version}";
--    hash = "sha256-rG7W6kgkAQf4z+qPjGE0bJsBtXX9GclMXGXjNu+ig0w=";
-+    hash = "sha256-Slo9cstmh9ZjxcqVdRldU+n82JK1cGf89cHE9Rrh7z0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-Cy3OOG5zdoVdjGqWIZmq6WsqJi9nENw+uZN11P/6YeQ=";
-+    hash = "sha256-haEthOKjyQkHhPgYPo40uLjfv29BDCC084KWmGRwkVk=";
-   };
- 
-   build-system = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474162
+base-commit: bccbca19b995fe566b161e920171b79ba70ddb8d
