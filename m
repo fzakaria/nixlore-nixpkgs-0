@@ -1,15 +1,15 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwtch-ui: 1.16.1 -> 1.16.3
-Date: Thu, 25 Dec 2025 16:20:16 +0000
-Message-ID: <473961.c3691578867@nixpkgs.nixlore.dev>
-In-Reply-To: <473961@nixpkgs.nixlore.dev>
-References: <473961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-12-24
+Date: Thu, 25 Dec 2025 16:21:46 +0000
+Message-ID: <473898.c3691579862@nixpkgs.nixlore.dev>
+In-Reply-To: <473898@nixpkgs.nixlore.dev>
+References: <473898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473961#issuecomment-3691578867
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473898#issuecomment-3691579862
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, thanks! If you have some time, I'd appreciate an approval on https://github.com/NixOS/nixpkgs/pull/447618.
+Weird couldn't recreate the error locally, had to initiate a review to see it. Looks like they updated the line for the patch, should work now.
