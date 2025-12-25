@@ -1,15 +1,24 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_18/60]_Merge_commit_'c840f3de26e798e19e0e6ed7bf8decf9cfb?= =?utf-8?q?34d2f'_into_haskell-=E2=80=A6?=
+Subject: Re: [PATCH 00/60] [WIP draft] haskellPackages.reanimate: minimal patches to unbreak and work with latest GHC versions
 Date: Thu, 25 Dec 2025 18:56:44 +0000
-Message-ID: <474176.patch.7e867e0a7a0d@nixpkgs.nixlore.dev>
+Message-ID: <474176.r3612504072@nixpkgs.nixlore.dev>
 In-Reply-To: <474176@nixpkgs.nixlore.dev>
 References: <474176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474176/commits/7e867e0a7a0dd793a3a9f8b10fab981fc869824c
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474176#pullrequestreview-3612504072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7e867e0a7a0dd793a3a9f8b10fab981fc869824c is a merge and has no patch of its own.]
+Changes requested.
+
+The PR's base branch is set to `master`, but 58 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto d2b635a26f0bc11715a2bdd595831c7cecb29aa1 523f44c1ea1d2864e2c3c2c999a92725d9798c20
+  git push --force-with-lease
+  ```
