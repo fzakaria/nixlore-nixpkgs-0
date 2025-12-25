@@ -1,32 +1,70 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/60] haskellPackages.pdftotext: remove redundant poppler input
-Date: Thu, 25 Dec 2025 18:56:38 +0000
-Message-ID: <474176.patch.df4f4e2b06ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/60] haskellPackages.crucible*: adjust to package updates
+Date: Thu, 25 Dec 2025 18:56:39 +0000
+Message-ID: <474176.patch.f3d6f2c77381@nixpkgs.nixlore.dev>
 In-Reply-To: <474176@nixpkgs.nixlore.dev>
 References: <474176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474176/commits/df4f4e2b06ea80971234b7ae81c3a7f65b92b17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474176/commits/f3d6f2c773814039f91c405cce1f739516760f0a
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatically provided since 5a80601f9795a42d12c6358a3fa10c025df79046.
+- Some patches have been released properly.
+- what4 1.7.1.0 has been released.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-common.nix  | 30 +++++--------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4fb08c1ce696..af78708b231b 100644
+index af78708b231b..837ad13463d7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2944,7 +2944,7 @@ with haskellLib;
-       substituteInPlace pdftotext.cabal --replace-quiet BSD3 BSD-3-Clause
-     ''
-     + (drv.postPatch or "");
--  }) (addExtraLibrary pkgs.pkg-config (addExtraLibrary pkgs.poppler super.pdftotext));
-+  }) super.pdftotext;
+@@ -3109,7 +3109,7 @@ with haskellLib;
+       ]
+     ) super)
+     what4
+-    what4_1_7
++    what4_1_7_1_0
+     ;
  
-   # QuickCheck <2.15
-   # https://github.com/google/proto-lens/issues/403
+   copilot-theorem = lib.pipe super.copilot-theorem [
+@@ -3171,29 +3171,15 @@ with haskellLib;
+       # https://github.com/tweag/monad-bayes/issues/378
+       (doJailbreak super.monad-bayes);
+ 
+-  crucible =
+-    lib.pipe
+-      (super.crucible.override {
+-        what4 = self.what4_1_7;
+-      })
+-      [
+-        # 2025-04-13: jailbreak to allow th-abstraction >= 0.7
+-        (warnAfterVersion "0.7.2")
+-        doJailbreak
+-
+-        # Prevent clashes with now exported Prelude.foldl'
+-        (appendPatch (
+-          pkgs.fetchpatch {
+-            name = "base-4.20-foldl'.patch";
+-            url = "https://github.com/GaloisInc/crucible/commit/10f372e4b0389dd3966e04163dcd67d71e651709.patch";
+-            relative = "crucible";
+-            sha256 = "sha256-frxTs5SB1ENjH+X0lIlQ8k6pDIDOANylrqIOQpEtObU=";
+-          }
+-        ))
+-      ];
++  # 2025-04-13: jailbreak to allow th-abstraction >= 0.7
++  crucible = doJailbreak (
++    super.crucible.override {
++      what4 = self.what4_1_7_1_0;
++    }
++  );
+ 
+   crucible-llvm = super.crucible-llvm.override {
+-    what4 = self.what4_1_7;
++    what4 = self.what4_1_7_1_0;
+   };
+ 
+   # Test suite invokes cabal-install in a way incompatible with our generic builder
