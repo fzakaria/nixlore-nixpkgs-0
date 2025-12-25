@@ -1,36 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512241 -> 0.1.202512251
-Date: Thu, 25 Dec 2025 10:46:25 +0000
-Message-ID: <474049.c3691301728@nixpkgs.nixlore.dev>
-In-Reply-To: <474049@nixpkgs.nixlore.dev>
-References: <474049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: 0.45.2 -> 0.46.1
+Date: Thu, 25 Dec 2025 10:46:27 +0000
+Message-ID: <473944.merged.1766659587@nixpkgs.nixlore.dev>
+In-Reply-To: <473944@nixpkgs.nixlore.dev>
+References: <473944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474049#issuecomment-3691301728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473944
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474049`
-Commit: `f8d339886922aaa1cec8aedda02b5369b0831dc9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+Merged into master as 63ab4fd49b2e1e6693fb63c91af60caef9ef9af1.
