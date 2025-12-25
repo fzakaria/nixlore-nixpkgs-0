@@ -1,89 +1,55 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
-Date: Thu, 25 Dec 2025 17:40:58 +0000
-Message-ID: <474159.c3691630771@nixpkgs.nixlore.dev>
-In-Reply-To: <474159@nixpkgs.nixlore.dev>
-References: <474159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aiocoap: 0.4.15 -> 0.4.17
+Date: Thu, 25 Dec 2025 17:41:32 +0000
+Message-ID: <474160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474159#issuecomment-3691630771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474160
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/chrysn/aiocoap/blob/0.4.17/NEWS
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 474159`
-Commit: `74501852bcb63044abf07d6a2615c422c63b00ad`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :x: 2 packages failed to build:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-
-  :white_check_mark: 32 packages built:
-
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-config
-- python312Packages.mypy-boto3-config.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-guardduty
-- python312Packages.mypy-boto3-guardduty.dist
-- python312Packages.mypy-boto3-pinpoint-sms-voice-v2
-- python312Packages.mypy-boto3-pinpoint-sms-voice-v2.dist
-- python312Packages.mypy-boto3-s3
-- python312Packages.mypy-boto3-s3.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-config
-- python313Packages.mypy-boto3-config.dist
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-ec2.dist
-- python313Packages.mypy-boto3-guardduty
-- python313Packages.mypy-boto3-guardduty.dist
-- python313Packages.mypy-boto3-pinpoint-sms-voice-v2
-- python313Packages.mypy-boto3-pinpoint-sms-voice-v2.dist
-- python313Packages.mypy-boto3-s3
-- python313Packages.mypy-boto3-s3.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-linux`
+Add a :+1: [reaction] to [pull requests you find important].
 
-aws-sam-cli
-<pre>adding &#x27;samcli/vendor/serverlessrepo/publish.py&#x27;
-adding &#x27;aws_sam_cli-1.143.0.dist-info/METADATA&#x27;
-adding &#x27;aws_sam_cli-1.143.0.dist-info/WHEEL&#x27;
-adding &#x27;aws_sam_cli-1.143.0.dist-info/entry_points.txt&#x27;
-adding &#x27;aws_sam_cli-1.143.0.dist-info/top_level.txt&#x27;
-adding &#x27;aws_sam_cli-1.143.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built aws_sam_cli-1.143.0-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/aws_sam_cli-1.143.0...OK
-Repacking wheel as ./aws_sam_cli-1.143.0-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for aws_sam_cli-1.143.0-py3-none-any.whl
-  - click==8.1.8 not satisfied by version 8.2.1
-  - aws-lambda-builders==1.57.0 not satisfied by version 1.58.0</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474160
+base-commit: bccbca19b995fe566b161e920171b79ba70ddb8d
