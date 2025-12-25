@@ -1,15 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] easyeffects: 8.0.8 -> 8.0.9
-Date: Thu, 25 Dec 2025 14:32:43 +0000
-Message-ID: <473925.c3691495295@nixpkgs.nixlore.dev>
-In-Reply-To: <473925@nixpkgs.nixlore.dev>
-References: <473925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.traits: 7.0.2 -> 7.1.0
+Date: Thu, 25 Dec 2025 14:34:45 +0000
+Message-ID: <473589.c3691496738@nixpkgs.nixlore.dev>
+In-Reply-To: <473589@nixpkgs.nixlore.dev>
+References: <473589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473925#issuecomment-3691495295
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473589#issuecomment-3691496738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Bot-wxt1221 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Bot-wxt1221 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
