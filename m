@@ -1,43 +1,51 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsvm: 3.33 -> 333
-Date: Wed, 24 Dec 2025 23:32:12 +0000
-Message-ID: <473004.r3611671427@nixpkgs.nixlore.dev>
-In-Reply-To: <473004@nixpkgs.nixlore.dev>
-References: <473004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecspresso: 2.6.5 -> 2.7.0
+Date: Thu, 25 Dec 2025 00:06:04 +0000
+Message-ID: <472613.c3690631299@nixpkgs.nixlore.dev>
+In-Reply-To: <472613@nixpkgs.nixlore.dev>
+References: <472613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473004#pullrequestreview-3611671427
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472613#issuecomment-3690631299
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result for [#472613](https://github.com/NixOS/nixpkgs/pull/472613)
 
-LGTM. Might be good to upgrade to the latest version on the new source though?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-## `nixpkgs-review` result
+Command: `nixpkgs-review pr 472613`
+Commit: [`c07854c2fafc5167f9f32438de7e9d774eb7f380`](https://github.com/NixOS/nixpkgs/commit/c07854c2fafc5167f9f32438de7e9d774eb7f380) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c07854c2fafc5167f9f32438de7e9d774eb7f380..pull/472613/head))
+Merge: [`13e926ee48421b6b28209df211025a8f097609b6`](https://github.com/NixOS/nixpkgs/commit/13e926ee48421b6b28209df211025a8f097609b6)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473004`
-Commit: `b6c1e422c2169b316c266d33770180e903fb010a`
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/20495732263
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 1 package built:
 
-- grass
-- libsvm
-- libsvm.bin
-- libsvm.dev
-- nixpkgs-manual
-- otb
-- python312Packages.pyotb
-- python312Packages.pyotb.dist
-- python313Packages.pyotb
-- python313Packages.pyotb.dist
-- saga
+- ecspresso
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ecspresso
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ecspresso
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ecspresso
