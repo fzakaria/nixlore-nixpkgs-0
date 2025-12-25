@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemmy-server: 0.19.14 -> 0.19.15
-Date: Thu, 25 Dec 2025 06:20:15 +0000
-Message-ID: <474018.patch.fd28d315a674@nixpkgs.nixlore.dev>
-In-Reply-To: <474018@nixpkgs.nixlore.dev>
-References: <474018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2025-12-16 -> 0-unstable-2026-01-10
+Date: Thu, 25 Dec 2025 06:28:30 +0000
+Message-ID: <473797.c3691005499@nixpkgs.nixlore.dev>
+In-Reply-To: <473797@nixpkgs.nixlore.dev>
+References: <473797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474018/commits/fd28d315a674b962aeaa90e211665e1c93711c2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473797#issuecomment-3691005499
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/lemmy/pin.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result for [#473797](https://github.com/NixOS/nixpkgs/pull/473797)
 
-diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
-index 5f2c54575200..c427d821544e 100644
---- a/pkgs/servers/web-apps/lemmy/pin.json
-+++ b/pkgs/servers/web-apps/lemmy/pin.json
-@@ -1,8 +1,8 @@
- {
--  "serverVersion": "0.19.14",
--  "uiVersion": "0.19.14",
--  "serverHash": "sha256-3Y9TnwnU1k+ITqiS8nbzAD36IlnlcDCTOshoMbFEH7Q=",
--  "serverCargoHash": "sha256-R0jM7HL//yZKP3ZiaJLcZF84gWEsxl9xXyykO9vCdu8=",
--  "uiHash": "sha256-eTvRSpZjmeC+CuC1LtRPO8OoGX/AVQr+O12+MilPWbw=",
-+  "serverVersion": "0.19.15",
-+  "uiVersion": "0.19.15",
-+  "serverHash": "sha256-8j18F0I7GnZ4OxIvWM9N4CEe9TnRJKAqukb1160ygv8=",
-+  "serverCargoHash": "sha256-8I3ZoMhfxdfhOF/cmtNZew3QgjuIgKLbuftS9Y7FHhw=",
-+  "uiHash": "sha256-vynfOAi7sRBJbA9y/2RULq79PP0YkgvlUZz6jOxPlhs=",
-   "uiPNPMDepsHash": "sha256-tuarUG1uKx6Q1O+rF6DHyK8MEseF9lKk34qtRWWScAg="
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 473797`
+Commit: [`fc795d161eaf0f76572c695ac8aeda020663782d`](https://github.com/NixOS/nixpkgs/commit/fc795d161eaf0f76572c695ac8aeda020663782d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc795d161eaf0f76572c695ac8aeda020663782d..pull/473797/head))
+Merge: [`54617fb0c96f18af007181a6b6a576a022b5e018`](https://github.com/NixOS/nixpkgs/commit/54617fb0c96f18af007181a6b6a576a022b5e018)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20500305699
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dokieli
