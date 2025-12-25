@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.newrelic_newrelic: 3.76.3 -> 3.76.4
-Date: Thu, 25 Dec 2025 09:53:18 +0000
-Message-ID: <474048.patch.b8720f332caf@nixpkgs.nixlore.dev>
-In-Reply-To: <474048@nixpkgs.nixlore.dev>
-References: <474048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.myhdl: unstable-2022-04-26 -> 0.11.51
+Date: Thu, 25 Dec 2025 09:54:31 +0000
+Message-ID: <473855.r3612087766@nixpkgs.nixlore.dev>
+In-Reply-To: <473855@nixpkgs.nixlore.dev>
+References: <473855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474048/commits/b8720f332cafe224f2f3023fb2101064acf4d27b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473855#pullrequestreview-3612087766
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 6306545193e3..6e295133981c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -959,13 +959,13 @@
-     "vendorHash": "sha256-OAd8SeTqTrH0kMoM2LsK3vM2PI23b3gl57FaJYM9hM0="
-   },
-   "newrelic_newrelic": {
--    "hash": "sha256-3ZOttg3B4V76ke2RcQzxUTIgJx71lDf4MBDkRwMvoOM=",
-+    "hash": "sha256-LgFxxOKNONsqIgQulWh9KR4qHamqejAaEhXRV2SZlHA=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.76.3",
-+    "rev": "v3.76.4",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-qWuRxVSSIxJ9RwS5L5EHnvabLYfNcv6d+Oiox+SPyTY="
-+    "vendorHash": "sha256-XkwWyL+1fC5NYiNagCNK15E+QjKU7y2HHbx3feTKxAY="
-   },
-   "ns1-terraform_ns1": {
-     "hash": "sha256-vSq6502jHjEQEgKmgMpUrid88jhsENOVF+3MA6Zm8lg=",
+Looks good I guess. It's sad to hear they don't publish releases on GitHub and that in general the GitHub project seems unmaintained.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
