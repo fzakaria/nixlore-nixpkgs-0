@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lazrs: 0.8.0 -> 0.8.1
-Date: Thu, 25 Dec 2025 19:41:12 +0000
-Message-ID: <474116.r3612515222@nixpkgs.nixlore.dev>
-In-Reply-To: <474116@nixpkgs.nixlore.dev>
-References: <474116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.3.0 -> 0.3.1
+Date: Thu, 25 Dec 2025 19:41:16 +0000
+Message-ID: <474094.r3612515239@nixpkgs.nixlore.dev>
+In-Reply-To: <474094@nixpkgs.nixlore.dev>
+References: <474094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474116#pullrequestreview-3612515222
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474094#pullrequestreview-3612515239
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
