@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: make it easier to override builtin plugins
-Date: Thu, 25 Dec 2025 10:26:01 +0000
-Message-ID: <471166.r3612113835@nixpkgs.nixlore.dev>
-In-Reply-To: <471166@nixpkgs.nixlore.dev>
-References: <471166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] footage: don't build on darwin
+Date: Thu, 25 Dec 2025 13:29:54 +0000
+Message-ID: <471127.c3691445816@nixpkgs.nixlore.dev>
+In-Reply-To: <471127@nixpkgs.nixlore.dev>
+References: <471127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471166#pullrequestreview-3612113835
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471127#issuecomment-3691445816
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hmm the `beets.passthru.tests.beets-with-new-builtin-plugin` fail..
+Would it be better to use `meta.badPlatforms = lib.platforms.darwin;` instead?
