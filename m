@@ -1,15 +1,15 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "wenbin-liu" <wenbin-liu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.52.4 -> 0.53.1
-Date: Thu, 25 Dec 2025 01:14:44 +0000
-Message-ID: <473263.c3690684013@nixpkgs.nixlore.dev>
-In-Reply-To: <473263@nixpkgs.nixlore.dev>
-References: <473263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seadrive-gui: 3.0.18 -> 3.0.19
+Date: Thu, 25 Dec 2025 01:57:24 +0000
+Message-ID: <473327.c3690728329@nixpkgs.nixlore.dev>
+In-Reply-To: <473327@nixpkgs.nixlore.dev>
+References: <473327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473263#issuecomment-3690684013
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473327#issuecomment-3690728329
+X-GitHub-Login: wenbin-liu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anytype on current unstable gets stuck in the initial loading screen for me and this update seems to fix it.
+This release seems to be deleted by upstream
