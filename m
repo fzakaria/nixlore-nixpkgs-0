@@ -1,15 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.policy-sentry: 0.14.1 -> 0.15.1
-Date: Thu, 25 Dec 2025 17:23:46 +0000
-Message-ID: <474078.merged.1766683426@nixpkgs.nixlore.dev>
-In-Reply-To: <474078@nixpkgs.nixlore.dev>
-References: <474078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.timezonefinder: 8.1.0 -> 8.2.0
+Date: Thu, 25 Dec 2025 17:25:01 +0000
+Message-ID: <474156.c3691620279@nixpkgs.nixlore.dev>
+In-Reply-To: <474156@nixpkgs.nixlore.dev>
+References: <474156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474156#issuecomment-3691620279
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73c114a8a0d533cf607a99b288eefe1302f21bb3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474156`
+Commit: `600ad5903714800ba610e153d7479677dd38ba5f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.timezonefinder
+- python312Packages.timezonefinder.dist
+- python313Packages.timezonefinder
+- python313Packages.timezonefinder.dist
