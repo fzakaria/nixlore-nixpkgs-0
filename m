@@ -1,17 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.2.36 -> 0.2.37
-Date: Thu, 25 Dec 2025 12:19:56 +0000
-Message-ID: <473791.r3612230749@nixpkgs.nixlore.dev>
-In-Reply-To: <473791@nixpkgs.nixlore.dev>
-References: <473791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.6 -> 0.0.7
+Date: Thu, 25 Dec 2025 12:21:10 +0000
+Message-ID: <474039.c3691388892@nixpkgs.nixlore.dev>
+In-Reply-To: <474039@nixpkgs.nixlore.dev>
+References: <474039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473791#pullrequestreview-3612230749
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474039#issuecomment-3691388892
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474039`
+Commit: `228e14138ac543ad4a92e2f27f25b325b6cf0ca6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
