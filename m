@@ -1,68 +1,77 @@
-From: "Chance Harrison" <7481945+ChanceHarrison@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unoconv: update patch
-Date: Thu, 25 Dec 2025 07:44:13 +0000
-Message-ID: <474026.patch.98c762fbdf62@nixpkgs.nixlore.dev>
-In-Reply-To: <474026@nixpkgs.nixlore.dev>
-References: <474026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-ui-toolkit: 1.3.5901 -> 1.3.5902
+Date: Thu, 25 Dec 2025 07:47:26 +0000
+Message-ID: <474001.r3611975773@nixpkgs.nixlore.dev>
+In-Reply-To: <474001@nixpkgs.nixlore.dev>
+References: <474001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474026/commits/98c762fbdf621325e9477ff343f132b49e97212a
-X-GitHub-Login: ChanceHarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474001#pullrequestreview-3611975773
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...mpatibility-fixes-for-very-old-LO-OO.patch | 37 ++++++-------------
- 1 file changed, 12 insertions(+), 25 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch b/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch
-index 25eaf0ab5f93..f392c1ee7fcb 100644
---- a/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch
-+++ b/pkgs/by-name/un/unoconv/0001-Remove-compatibility-fixes-for-very-old-LO-OO.patch
-@@ -1,14 +1,4 @@
--From 363d17cec4d097a8160926467db33978da4001cf Mon Sep 17 00:00:00 2001
--From: flakeuser <2792697+Jdogzz@users.noreply.github.com>
--Date: Wed, 17 Dec 2025 17:44:21 -0800
--Subject: [PATCH] Remove compatibility fixes for very old LO/OO.
--
-----
-- unoconv | 11 ++---------
-- 1 file changed, 2 insertions(+), 9 deletions(-)
--
- diff --git a/unoconv b/unoconv
--index 6aa1bfa..ae2159f 100755
- --- a/unoconv
- +++ b/unoconv
- @@ -16,7 +16,6 @@
-@@ -31,18 +21,15 @@ index 6aa1bfa..ae2159f 100755
-                  if op.userProfile:
-                      args.append("-env:UserInstallation=file://" + realpath(op.userProfile))
-                  info(2, '%s listener arguments are %s.' % (product.ooName, args))
--@@ -1287,10 +1283,7 @@ def die(ret, msg=None):
--         if convertor.desktop.getCurrentFrame():
--             info(2, 'Trying to stop %s GUI listener.' % product.ooName)
--             try:
---                if product.ooName != "LibreOffice" or product.ooSetupVersion <= 3.3:
---                    subprocess.Popen([office.binary, "-headless", "-invisible", "-nocrashreport", "-nodefault", "-nofirststartwizard", "-nologo", "-norestore", "-unaccept=%s" % op.connection], env=os.environ)
---                else:
---                    subprocess.Popen([office.binary, "--headless", "--invisible", "--nocrashreport", "--nodefault", "--nofirststartwizard", "--nologo", "--norestore", "--unaccept=%s" % op.connection], env=os.environ)
--+                subprocess.Popen([office.binary, "--headless", "--invisible", "--nocrashreport", "--nodefault", "--nofirststartwizard", "--nologo", "--norestore", "--unaccept=%s" % op.connection], env=os.environ)
--                 ooproc.wait()
--                 info(2, '%s listener successfully disabled.' % product.ooName)
--             except Exception as e:
---- 
--2.51.2
--
-+@@ -1228,10 +1224,7 @@ class Listener:
-+             else:
-+                 info(1, "Existing %s listener found, nothing to do." % product.ooName)
-+                 return
-+-            if product.ooName != "LibreOffice" or LooseVersion(product.ooSetupVersion) <= LooseVersion('3.3'):
-+-                cmd = [office.binary, "-headless", "-invisible", "-nocrashreport", "-nodefault", "-nologo", "-nofirststartwizard", "-norestore", "-accept=%s" % op.connection]
-+-            else:
-+-                cmd = [office.binary, "--headless", "--invisible", "--nocrashreport", "--nodefault", "--nologo", "--nofirststartwizard", "--norestore", "--accept=%s" % op.connection]
-++            cmd = [office.binary, "--headless", "--invisible", "--nocrashreport", "--nodefault", "--nologo", "--nofirststartwizard", "--norestore", "--accept=%s" % op.connection]
-+ 
-+             # The rationale for using subprocess.Popen is to be able to handle
-+             # a SIGTERM signal below and properly terminate the started office
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474001`
+Commit: `d7308689ff7ac08b0af39b1da48982e1b59e652f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 43 packages built:
+
+- ayatana-indicator-bluetooth
+- ayatana-indicator-datetime
+- ayatana-indicator-display
+- ayatana-indicator-power
+- ayatana-indicator-session
+- ayatana-indicator-sound
+- libayatana-common
+- lomiri.lomiri
+- lomiri.lomiri-calculator-app
+- lomiri.lomiri-calendar-app
+- lomiri.lomiri-camera-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-content-hub
+- lomiri.lomiri-content-hub.dev
+- lomiri.lomiri-content-hub.doc
+- lomiri.lomiri-content-hub.examples
+- lomiri.lomiri-docviewer-app
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-gallery-app
+- lomiri.lomiri-indicator-datetime
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-mediaplayer-app
+- lomiri.lomiri-music-app
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-telephony-service
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-ui-extras
+- lomiri.lomiri-ui-toolkit
+- lomiri.lomiri-ui-toolkit.dev
+- lomiri.lomiri-ui-toolkit.doc
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.lomiri-url-dispatcher.lib
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.teleports
+- nixpkgs-manual
+
+---
+
+All `.passthru.tests` of all rebuilt packages pass. LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
