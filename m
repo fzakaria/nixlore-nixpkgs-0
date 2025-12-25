@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.20 -> 0.3.22
-Date: Thu, 25 Dec 2025 15:01:40 +0000
-Message-ID: <473994.merged.1766674900@nixpkgs.nixlore.dev>
-In-Reply-To: <473994@nixpkgs.nixlore.dev>
-References: <473994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.reolink-aio: 0.17.1 -> 0.18.0
+Date: Thu, 25 Dec 2025 15:04:01 +0000
+Message-ID: <474055.merged.1766675041@nixpkgs.nixlore.dev>
+In-Reply-To: <474055@nixpkgs.nixlore.dev>
+References: <474055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29c0086e62999fde500172952e1019dfc87bc740.
+Merged into master as 8dcd6d0cad025fa4e4fa641aee187a4bb5851aba.
