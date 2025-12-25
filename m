@@ -1,72 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amp-cli: 0.0.1766030962-g4f8aa0 -> 0.0.1766634431-g578c41
-Date: Thu, 25 Dec 2025 08:11:05 +0000
-Message-ID: <474030.patch.ccd4daff7293@nixpkgs.nixlore.dev>
-In-Reply-To: <474030@nixpkgs.nixlore.dev>
-References: <474030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.gitlab.runner: block unstable only on x86_64-linux
+Date: Thu, 25 Dec 2025 08:12:16 +0000
+Message-ID: <474031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474030/commits/ccd4daff7293dd412bec404bb13f73df43a13ef4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474031
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amp-cli/package-lock.json | 8 ++++----
- pkgs/by-name/am/amp-cli/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+aarch64-linux test doesn't seem to work here (and it's new):
+https://hydra.nixos.org/build/317058545#tabs-buildsteps
 
-diff --git a/pkgs/by-name/am/amp-cli/package-lock.json b/pkgs/by-name/am/amp-cli/package-lock.json
-index 8b12628cd906..0a30fc04566b 100644
---- a/pkgs/by-name/am/amp-cli/package-lock.json
-+++ b/pkgs/by-name/am/amp-cli/package-lock.json
-@@ -5,7 +5,7 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@sourcegraph/amp": "^0.0.1766030962-g4f8aa0"
-+        "@sourcegraph/amp": "^0.0.1766634431-g578c41"
-       }
-     },
-     "node_modules/@napi-rs/keyring": {
-@@ -228,9 +228,9 @@
-       }
-     },
-     "node_modules/@sourcegraph/amp": {
--      "version": "0.0.1766030962-g4f8aa0",
--      "resolved": "https://registry.npmjs.org/@sourcegraph/amp/-/amp-0.0.1766030962-g4f8aa0.tgz",
--      "integrity": "sha512-wPG/khaiirfsNYdp29k3mrvGv5PEY9l1GUkH9b8Nqxw5xppuoIvBJqKFX78ksNrai7UawroMFEBPG8tslXXb8A==",
-+      "version": "0.0.1766634431-g578c41",
-+      "resolved": "https://registry.npmjs.org/@sourcegraph/amp/-/amp-0.0.1766634431-g578c41.tgz",
-+      "integrity": "sha512-k5qEQdnWGeLTjrov69uGCGRXZG7IxJbkqr5RUhB/8AkiD+XcKz3CwzyZqFBoaZXZ2Q6KxZ6Ws2k9p611K89b7w==",
-       "license": "Amp Commercial License",
-       "dependencies": {
-         "@napi-rs/keyring": "1.1.9"
-diff --git a/pkgs/by-name/am/amp-cli/package.nix b/pkgs/by-name/am/amp-cli/package.nix
-index a582bdd849b0..de6ccb8159c1 100644
---- a/pkgs/by-name/am/amp-cli/package.nix
-+++ b/pkgs/by-name/am/amp-cli/package.nix
-@@ -9,11 +9,11 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "amp-cli";
--  version = "0.0.1766030962-g4f8aa0";
-+  version = "0.0.1766634431-g578c41";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@sourcegraph/amp/-/amp-${finalAttrs.version}.tgz";
--    hash = "sha256-Ka+8bDtlCOYf6k1KFicx1SE/J5IQH33AyoJ0CeEL7is=";
-+    hash = "sha256-Bp9fvN7KgkTSr23iVY1FLWqac+gjC/WO+YjMf9pv0B8=";
-   };
- 
-   postPatch = ''
-@@ -45,7 +45,7 @@ buildNpmPackage (finalAttrs: {
-     chmod +x bin/amp-wrapper.js
-   '';
- 
--  npmDepsHash = "sha256-f7kx0hSkoUwcE74mPs4+wE2UteYDIUNRGSZNeN5jKOM=";
-+  npmDepsHash = "sha256-mmNPrBTnTQ96rrVFAELl2o9YCApWmkJEHHnmPHozkt0=";
- 
-   propagatedBuildInputs = [
-     ripgrep
+## Things done
+
+_Normal checklist doesn't apply in this case really._
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474031
+base-commit: 45378e701fdc0ba429b02a8c81a4613b1614928e
