@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "lloeki" <lloeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.9.0 -> 1.12.1
-Date: Wed, 24 Dec 2025 10:06:17 +0000
-Message-ID: <465693.merged.1766570777@nixpkgs.nixlore.dev>
-In-Reply-To: <465693@nixpkgs.nixlore.dev>
-References: <465693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 3.5.0-preview1 -> 4.0.0-preview2
+Date: Thu, 25 Dec 2025 18:11:33 +0000
+Message-ID: <465621.c3691648104@nixpkgs.nixlore.dev>
+In-Reply-To: <465621@nixpkgs.nixlore.dev>
+References: <465621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465693
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465621#issuecomment-3691648104
+X-GitHub-Login: lloeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeecf3493e0834fba2ce5cc4d2c2f1d0d67e5f98.
+Obsoleted by https://github.com/NixOS/nixpkgs/pull/471354
