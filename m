@@ -1,112 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-git: fix tag fetching and restore .git hash compatibility for `postCheckout` PR
-Date: Thu, 25 Dec 2025 00:15:47 +0000
-Message-ID: <473411.c3690639215@nixpkgs.nixlore.dev>
-In-Reply-To: <473411@nixpkgs.nixlore.dev>
-References: <473411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.52.4 -> 0.53.1
+Date: Thu, 25 Dec 2025 01:14:44 +0000
+Message-ID: <473263.c3690684013@nixpkgs.nixlore.dev>
+In-Reply-To: <473263@nixpkgs.nixlore.dev>
+References: <473263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473411#issuecomment-3690639215
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473263#issuecomment-3690684013
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473411`
-Commit: `09030960d56e73f712bf9926985cfa5a86109c01`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 86 packages built:
-
-- bundix
-- cabal2nix
-- corto
-- crate2nix
-- crush
-- crystal2nix
-- dub-to-nix
-- gcalcli
-- gcalcli.dist
-- git-unroll
-- haskellPackages.cli-nix
-- haskellPackages.cli-nix.doc
-- haskellPackages.nix-thunk
-- haskellPackages.nix-thunk.doc
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- haskellPackages.update-nix-fetchgit
-- haskellPackages.update-nix-fetchgit.doc
-- kcl
-- lixPackageSets.git.nix-update
-- lixPackageSets.git.nix-update.dist
-- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_94.nix-update)
-- lixPackageSets.latest.nix-update.dist (lixPackageSets.lix_2_94.nix-update.dist)
-- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_93.nix-update)
-- lixPackageSets.stable.nix-update.dist (lixPackageSets.lix_2_93.nix-update.dist)
-- localtunnel
-- lon
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- mdwatch
-- meshlab
-- nim_lk
-- nix-prefetch-git
-- nix-prefetch-scripts
-- nix-update
-- nix-update-source
-- nix-update-source.dist
-- nix-update.dist
-- npins
-- nvfetcher
-- prefetch-yarn-deps
-- prowlarr
-- python312Packages.pymeshlab
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
-- python313Packages.pymeshlab
-- radarr
-- sonarr
-- sus-compiler
-- tests.fetchFromBitbucket.withEncodedWhitespaceGit
-- tests.fetchFromGitHub.fetchTags
-- tests.fetchFromGitHub.leave-git
-- tests.fetchFromGitHub.rootDir
-- tests.fetchFromGitHub.sparseCheckout
-- tests.fetchFromGitHub.sparseCheckoutNonConeMode
-- tests.fetchFromGitHub.submodule-deep
-- tests.fetchFromGitHub.submodule-leave-git
-- tests.fetchFromGitHub.submodule-leave-git-deep
-- tests.fetchFromGitHub.submodule-simple
-- tests.fetchgit.cached-prefetch-avoids-fetch
-- tests.fetchgit.collect-rev
-- tests.fetchgit.describe-tag
-- tests.fetchgit.dumb-http-signed-tag
-- tests.fetchgit.fetchTags
-- tests.fetchgit.leave-git
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.fetchgit.rootDir
-- tests.fetchgit.simple
-- tests.fetchgit.simple-tag
-- tests.fetchgit.sparseCheckout
-- tests.fetchgit.sparseCheckoutNonConeMode
-- tests.fetchgit.submodule-deep
-- tests.fetchgit.submodule-leave-git
-- tests.fetchgit.submodule-leave-git-deep
-- tests.fetchgit.submodule-revision-count
-- tests.fetchgit.submodule-simple
-- tests.fetchgit.withGitConfig
-- tests.fetchurl.header
-- tests.testers.runCommand.bork
-- typescript-language-server
-- update-nix-fetchgit
-- update-python-libraries
-- vclab-nexus
-- vclab-nexus.bin
-- vimPluginsUpdater
-- yarn2nix
+anytype on current unstable gets stuck in the initial loading screen for me and this update seems to fix it.
