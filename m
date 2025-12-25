@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] cups: 2.4.15 -> 2.4.16
-Date: Thu, 25 Dec 2025 11:19:23 +0000
-Message-ID: <468820.c3691337987@nixpkgs.nixlore.dev>
-In-Reply-To: <468820@nixpkgs.nixlore.dev>
-References: <468820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binaryninja-free: 5.2.8614 -> 5.2.8722 (+ add myself to maintainers)
+Date: Thu, 25 Dec 2025 23:33:00 +0000
+Message-ID: <468801.c3691818329@nixpkgs.nixlore.dev>
+In-Reply-To: <468801@nixpkgs.nixlore.dev>
+References: <468801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468820#issuecomment-3691337987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468801#issuecomment-3691818329
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Additionally uploaded a commit to take over maintainership, @spencerpogo hasn't been responding to review requests for some time and if my GitHub search skills aren't failing me their last nixpkgs interaction was at the end of July.
 
-https://discourse.nixos.org/t/printing-dialog-gets-stuck-or-crashes-in-gtk-applications/73539/6
+As usual, the ping here will serve as a CC on the maintainership change.
