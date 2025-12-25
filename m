@@ -1,15 +1,19 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] systemd: update homepage
-Date: Thu, 25 Dec 2025 07:58:06 +0000
-Message-ID: <474025.merged.1766649486@nixpkgs.nixlore.dev>
-In-Reply-To: <474025@nixpkgs.nixlore.dev>
-References: <474025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gk-cli: remove me as a maintainer
+Date: Thu, 25 Dec 2025 08:02:00 +0000
+Message-ID: <473935.c3691106871@nixpkgs.nixlore.dev>
+In-Reply-To: <473935@nixpkgs.nixlore.dev>
+References: <473935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473935#issuecomment-3691106871
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6607c9b0b02f678f6c249fff3a53121d321f34b7.
+Please add `pkgs/top-level/aliases.nix`
+
+> I don't use it anymore
+
+You can abandon it instead of removing it
