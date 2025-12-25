@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.scipp: 25.11.0 -> 25.12.0
-Date: Thu, 25 Dec 2025 16:25:41 +0000
-Message-ID: <473227.merged.1766679941@nixpkgs.nixlore.dev>
-In-Reply-To: <473227@nixpkgs.nixlore.dev>
-References: <473227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alioth: 0.9.0 -> 0.10.0
+Date: Thu, 25 Dec 2025 20:48:02 +0000
+Message-ID: <473110.r3612529946@nixpkgs.nixlore.dev>
+In-Reply-To: <473110@nixpkgs.nixlore.dev>
+References: <473110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473227
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473110#pullrequestreview-3612529946
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0662c280ef7e1fe3ed73254b9ce6c7deec821127.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
