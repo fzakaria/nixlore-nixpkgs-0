@@ -1,53 +1,52 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] espflash: 4.2.0 -> 4.3.0
-Date: Thu, 25 Dec 2025 13:32:53 +0000
-Message-ID: <474106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] espflash: 4.2.0 -> 4.3.0
+Date: Thu, 25 Dec 2025 13:32:54 +0000
+Message-ID: <474106.patch.e099f6b5b351@nixpkgs.nixlore.dev>
+In-Reply-To: <474106@nixpkgs.nixlore.dev>
+References: <474106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474106/commits/e099f6b5b3511f15a4bc246e0409a12935d5837c
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/es/espflash/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474106
-base-commit: 0b72e585e4f71181bb00a0dcf41cf534c8fe4f24
+diff --git a/pkgs/by-name/es/espflash/package.nix b/pkgs/by-name/es/espflash/package.nix
+index 69e35a0021dd..b8642210061b 100644
+--- a/pkgs/by-name/es/espflash/package.nix
++++ b/pkgs/by-name/es/espflash/package.nix
+@@ -11,15 +11,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "espflash";
+-  version = "4.2.0";
++  version = "4.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "esp-rs";
+     repo = "espflash";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ia7o2u7egBTlzQAWnME6+/8V+5Go70wwXi/nJLKbGZM=";
++    hash = "sha256-CeXkC+3M22EmHG0KL0wMXn49bUbxgD33ojQvbeaf5Gs=";
+   };
+ 
++  cargoHash = "sha256-Vgf3k0pT8VswESXuWIIeZlCFLm861BYrteRFkmhk/3M=";
++
+   nativeBuildInputs = [
+     pkg-config
+     installShellFiles
+@@ -30,8 +32,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [ openssl ];
+ 
+-  cargoHash = "sha256-Jh5JoHHfbrpwedXHuCBlIJxCTYjKfofjAoWD8QhGSH8=";
+-
+   cargoBuildFlags = [
+     "--exclude xtask"
+     "--workspace"
