@@ -1,26 +1,32 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: Allow setting --enable-cxx-flags in platform
-Date: Thu, 25 Dec 2025 21:20:08 +0000
-Message-ID: <473799.rc2647271299@nixpkgs.nixlore.dev>
-In-Reply-To: <473799.rc2647183968@nixpkgs.nixlore.dev>
-References: <473799@nixpkgs.nixlore.dev> <473799.rc2647183968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-12-15 -> 2025-12-22
+Date: Thu, 25 Dec 2025 22:08:15 +0000
+Message-ID: <473617.c3691776684@nixpkgs.nixlore.dev>
+In-Reply-To: <473617@nixpkgs.nixlore.dev>
+References: <473617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473799#discussion_r2647271299
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473617#issuecomment-3691776684
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-> @@ -83,3 +83,14 @@ lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
->  + lib.optionalString (
->    (!lib.systems.equals targetPlatform hostPlatform) && withoutTargetLibc && enableShared
->  ) (import ./libgcc-buildstuff.nix { inherit lib stdenv; })
-> +
-> +# Allow setting --enable-cxx-flags (https://gcc.gnu.org/onlinedocs/libstdc++/manual/configure.html)
-> +# This would better belong in platform-flags.nix, but this value contains spaces, which configureFlags does not support.
+## `nixpkgs-review` result
 
-Quite possibly, though I'm scared to mess too much with GCC 😅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That will also cause mass rebuilds and have to go into staging.
+Command: `nixpkgs-review pr 473617`
+Commit: `a53bf79009ff07d20a219f86429410edd5a5c02a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nixpkgs-manual
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vimPlugins.YouCompleteMe
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
