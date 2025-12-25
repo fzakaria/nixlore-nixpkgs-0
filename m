@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everdo: fix download URL
-Date: Thu, 25 Dec 2025 10:41:38 +0000
-Message-ID: <474046.merged.1766659298@nixpkgs.nixlore.dev>
-In-Reply-To: <474046@nixpkgs.nixlore.dev>
-References: <474046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.checkdmarc: 5.10.12 -> 5.13.0
+Date: Thu, 25 Dec 2025 10:41:44 +0000
+Message-ID: <473941.r3612123864@nixpkgs.nixlore.dev>
+In-Reply-To: <473941@nixpkgs.nixlore.dev>
+References: <473941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474046
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473941#pullrequestreview-3612123864
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f45679e3efc853a32c3c3dfaaaaccfd706171a7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
