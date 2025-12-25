@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Educorreia932" <Educorreia932@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fclones[-gui]: add progrm_jarvis to maintainers
-Date: Thu, 25 Dec 2025 15:34:42 +0000
-Message-ID: <471338.merged.1766676882@nixpkgs.nixlore.dev>
-In-Reply-To: <471338@nixpkgs.nixlore.dev>
-References: <471338@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: paperless-ngx
+Date: Thu, 25 Dec 2025 16:15:19 +0000
+Message-ID: <471510.c3691575198@nixpkgs.nixlore.dev>
+In-Reply-To: <471510@nixpkgs.nixlore.dev>
+References: <471510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471338
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471510#issuecomment-3691575198
+X-GitHub-Login: Educorreia932
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 591cf5508f1e114effb4cc02183b525cb1c907e4.
+Yes, it seems like the most recent build is now succeeding. Just in time for Christmas :) 
+https://hydra.nixos.org/build/314876114
