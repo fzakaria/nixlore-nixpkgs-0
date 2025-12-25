@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.medvol: 0.0.17 -> 0.0.18
-Date: Thu, 25 Dec 2025 03:07:20 +0000
-Message-ID: <473992.patch.b43cadbc6e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.medvol: modernize
+Date: Thu, 25 Dec 2025 03:07:21 +0000
+Message-ID: <473992.patch.bf7801183bde@nixpkgs.nixlore.dev>
 In-Reply-To: <473992@nixpkgs.nixlore.dev>
 References: <473992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473992/commits/b43cadbc6e3b231dbae68a888029acda81cfbdaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473992/commits/bf7801183bde96070894e3908749d7385edbfe7b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/medvol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/medvol/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/medvol/default.nix b/pkgs/development/python-modules/medvol/default.nix
-index d84be27050f6..30498103870b 100644
+index 30498103870b..254db56a7fa2 100644
 --- a/pkgs/development/python-modules/medvol/default.nix
 +++ b/pkgs/development/python-modules/medvol/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "medvol";
--  version = "0.0.17";
-+  version = "0.0.18";
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+   setuptools,
+   numpy,
+@@ -13,12 +12,10 @@ buildPythonPackage rec {
+   version = "0.0.18";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
      owner = "MIC-DKFZ";
      repo = "medvol";
-     rev = "v${version}";
--    hash = "sha256-AuVTJvKalRXf/ObxXFk0aBVkqRffo4Ph5/LJ2vDK1nU=";
-+    hash = "sha256-PUZZRF5KzfvwI335H1tnUtGa2+zdnL6J5NArqQWL7tM=";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-PUZZRF5KzfvwI335H1tnUtGa2+zdnL6J5NArqQWL7tM=";
    };
  
-   build-system = [ setuptools ];
+@@ -36,7 +33,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Wrapper for loading medical 3D image volumes such as NIFTI or NRRD images";
+     homepage = "https://github.com/MIC-DKFZ/medvol";
+-    changelog = "https://github.com/MIC-DKFZ/MedVol/releases/tag/v${version}";
++    changelog = "https://github.com/MIC-DKFZ/MedVol/releases/tag/${src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+   };
