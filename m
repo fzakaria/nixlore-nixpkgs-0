@@ -1,29 +1,27 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix broken-string-escape
-Date: Thu, 25 Dec 2025 15:22:41 +0000
-Message-ID: <473065.rc2647116569@nixpkgs.nixlore.dev>
-In-Reply-To: <473065.rc2646856656@nixpkgs.nixlore.dev>
-References: <473065@nixpkgs.nixlore.dev> <473065.rc2646856656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.5.0 -> 0.5.4
+Date: Thu, 25 Dec 2025 15:29:46 +0000
+Message-ID: <473136.c3691541828@nixpkgs.nixlore.dev>
+In-Reply-To: <473136@nixpkgs.nixlore.dev>
+References: <473136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473065#discussion_r2647116569
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473136#issuecomment-3691541828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
-> @@ -500,13 +500,13 @@ in
-> [...]
-> +            "~ /vendor/.*\\.php$" = {
->                extraConfig = ''
->                  deny all;
->                  return 404;
->                '';
->              };
-> -            "~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$" = {
-> +            "~* \\.(js|css|png|jpg|jpeg|gif|ico|svg)$" = {
+@fxzzi wants to merge this PR.
 
-Unclear whether or not Drupal even supports apng to begin with-- I don't think it's one of the default file formats the application accepts. Then again, this part of the config is just server plumbing, so making the server accept apng is a matter of modifying this config and mirroring that on the application side, which is trivial.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: fxzzi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
- I would rather encourage server admins to decide for themselves which file formats their application will take when building their website.
+:x: Pull Request could not be merged (#305350)
