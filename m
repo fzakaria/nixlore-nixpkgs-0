@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.go2rtc-client: 0.3.0 -> 0.4.0
-Date: Thu, 25 Dec 2025 22:48:06 +0000
-Message-ID: <474207.patch.f9090e054d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.go2rtc-client: allow local networking on darwin
+Date: Thu, 25 Dec 2025 22:48:07 +0000
+Message-ID: <474207.patch.86552a81307f@nixpkgs.nixlore.dev>
 In-Reply-To: <474207@nixpkgs.nixlore.dev>
 References: <474207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474207/commits/f9090e054d217f57dd9ff65769c3a4b6a989883b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474207/commits/86552a81307f2d36f51dae3407b27bf4daa509ef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/go2rtc-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/go2rtc-client/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/go2rtc-client/default.nix b/pkgs/development/python-modules/go2rtc-client/default.nix
-index 3a269871b6c3..571fc3dcb656 100644
+index 571fc3dcb656..25cc4087f92f 100644
 --- a/pkgs/development/python-modules/go2rtc-client/default.nix
 +++ b/pkgs/development/python-modules/go2rtc-client/default.nix
-@@ -18,7 +18,7 @@
+@@ -57,6 +57,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "go2rtc-client";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
+   pythonImportsCheck = [ "go2rtc_client" ];
  
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-go2rtc-client";
-     tag = version;
--    hash = "sha256-TJl4797z1q4fbjTX7d+KyWJukn6SwMwGUsNzuQg8hmc=";
-+    hash = "sha256-+/ko59AeFl8R/fRNjB5SykFPXm8PR3s6Imccj/bHkJI=";
-   };
- 
-   postPatch = ''
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Module for interacting with go2rtc";
+     homepage = "https://github.com/home-assistant-libs/python-go2rtc-client";
