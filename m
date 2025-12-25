@@ -1,17 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pear-desktop: rename from youtube-music, migrate to by-name
-Date: Thu, 25 Dec 2025 10:46:24 +0000
-Message-ID: <473695.r3612126824@nixpkgs.nixlore.dev>
-In-Reply-To: <473695@nixpkgs.nixlore.dev>
-References: <473695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512241 -> 0.1.202512251
+Date: Thu, 25 Dec 2025 10:46:25 +0000
+Message-ID: <474049.c3691301728@nixpkgs.nixlore.dev>
+In-Reply-To: <474049@nixpkgs.nixlore.dev>
+References: <474049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473695#pullrequestreview-3612126824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474049#issuecomment-3691301728
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474049`
+Commit: `f8d339886922aaa1cec8aedda02b5369b0831dc9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
