@@ -1,90 +1,125 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mquickjs: init at 0-unstable-2026-11-09
-Date: Thu, 25 Dec 2025 19:27:46 +0000
-Message-ID: <474181.patch.1174e2a418da@nixpkgs.nixlore.dev>
-In-Reply-To: <474181@nixpkgs.nixlore.dev>
-References: <474181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.3.0 -> 0.3.1
+Date: Thu, 25 Dec 2025 19:40:18 +0000
+Message-ID: <474094.c3691696440@nixpkgs.nixlore.dev>
+In-Reply-To: <474094@nixpkgs.nixlore.dev>
+References: <474094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474181/commits/1174e2a418daf887b759b9b71881d73693cf44f3
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474094#issuecomment-3691696440
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mq/mquickjs/package.nix | 65 ++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/mq/mquickjs/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mq/mquickjs/package.nix b/pkgs/by-name/mq/mquickjs/package.nix
-new file mode 100644
-index 000000000000..12433a1c30de
---- /dev/null
-+++ b/pkgs/by-name/mq/mquickjs/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenv,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "mquickjs";
-+  version = "0-unstable-2026-11-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "bellard";
-+    repo = "mquickjs";
-+    rev = "4119f6819ccb5bae2d21a18a106e89522d18ad45";
-+    hash = "sha256-k4HTfzxSB5pcWOzJwyclo05ncP35lSKCWf6iN7sSeg4=";
-+  };
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "HOST_CC=${stdenv.cc.targetPrefix}cc"
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 ./mqjs -t $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    PATH="$out/bin:$PATH"
-+
-+    # Programs exit with code 1 when testing help, so grep for a string
-+    (mqjs --help 2>&1 || true) | grep --quiet "MicroQuickJS"
-+
-+    mqjs --eval "console.log('Output from eval');" | grep --quiet "Output from eval"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/bellard/mquickjs";
-+    description = "Micro QuickJS, a JavaScript engine for microcontrollers";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
-+    mainProgram = "mqjs";
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474094`
+Commit: `ddd4c545405e724d140e8ede5e1c3085069e456e`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.executorch
+- python312Packages.executorch.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+
+  :white_check_mark: 92 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-classic
+- python312Packages.langchain-classic.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint-mongodb
+- python312Packages.langgraph-checkpoint-mongodb.dist
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph-store-mongodb
+- python312Packages.langgraph-store-mongodb.dist
+- python312Packages.langgraph.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.torchtune
+- python312Packages.torchtune.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
