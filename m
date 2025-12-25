@@ -1,118 +1,93 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/movim: fails to load the login page
-Date: Thu, 25 Dec 2025 17:27:15 +0000
-Message-ID: <474157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcdiag: 0.5.9 -> 0.5.10
+Date: Thu, 25 Dec 2025 17:29:20 +0000
+Message-ID: <474146.c3691622727@nixpkgs.nixlore.dev>
+In-Reply-To: <474146@nixpkgs.nixlore.dev>
+References: <474146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474157
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474146#issuecomment-3691622727
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 474146`
+Commit: [`538b376e3c554e36a6b516e0fc397dc3d20da9a0`](https://github.com/NixOS/nixpkgs/commit/538b376e3c554e36a6b516e0fc397dc3d20da9a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/538b376e3c554e36a6b516e0fc397dc3d20da9a0..pull/474146/head))
+Merge: [`5fa5958bc308293ef348e34bd403dcf360c8830b`](https://github.com/NixOS/nixpkgs/commit/5fa5958bc308293ef348e34bd403dcf360c8830b)
 
-Fresh install of movim fails to load a login page with “Unknown error”.
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/20508464756
 
-### Steps to reproduce
+Download packages from cache:
 
-1. Configure a movim instance like so:
-```nix
-    services = {
-      movim = {
-        enable = true;
-
-        domain = "movim.example.com";
-
-        database = {
-          type = "postgresql";
-          name = "movim";
-          user = "movim";
-          createLocally = true;
-        };
-
-        nginx = {
-          enableACME = true;
-          forceSSL = true;
-        };
-      };
-    };
-
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-474146-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/a2lp1f8ac937nxg1dy57x5v0v64x697a-hcdiag-0.5.10
 ```
-2. Switch to this configuration.
-3. Go to "https://movim.example.com"
-
-### Expected behaviour
-
-Should just work.
-
-### Screenshots
-
-https://github.com/user-attachments/assets/39a71a84-b12d-4c2d-ba85-055ac1c606c8
-
-https://github.com/user-attachments/assets/4c6cee59-add4-4610-84ff-d2988ff38e62
-This is Firefox, the same problem persists in Chromium.
-
-### Relevant log output
-```console
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Dialog_dialog.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Dialog_dialog.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Dialog_dialog.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Dialog_dialog.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Drawer_drawer.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Drawer_drawer.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Drawer_drawer.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Drawer_drawer.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Preview_preview.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Preview_preview.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Preview_preview.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Preview_preview.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Notif_notif.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Notif_notif.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Notif_notif.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Notif_notif.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Toast_toast.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Toast_toast.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Toast_toast.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Toast_toast.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Visio_visio_utils.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Visio_visio_utils.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
-Dec 25 17:02:31 manwe nginx[64680]: 2025/12/25 17:02:31 [crit] 64680#64680: *3431 stat() "/nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache/Visio_visio_utils.js" failed (13: Permission denied), client: 10.69.1.1, server: [DOMAIN], request: "GET /cache/Visio_visio_utils.js?t=1 HTTP/2.0", host: "[DOMAIN]", referrer: "https://[DOMAIN]/login"
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-474146-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/sdciqigd672jzrqj3s6w10wcc7kr04y3-hcdiag-0.5.10
 ```
-### Additional context
-
-Logs for `movim.service` and `phpfpm-movim.service` don't contain anything interesting. Nginx on the other hand has these file permission errors. Nginx service/user indeed doesn't have access to these files:
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-474146-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/vwpzb6fdk7cg65rs51cx5z7qhxdqwmwz-hcdiag-0.5.10
 ```
-[nginx@manwe:/home/azahi]$ ls -lha /nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache
-lrwxrwxrwx 1 root root 27 Jan  1  1970 /nix/store/kc0sl7b5ncsrkb95z2rf7jv8qhcz930x-movim-0.32.1/share/php/movim/public/cache -> /var/lib/movim/public/cache
-
-[nginx@manwe:/home/azahi]$ ls -lha /var/lib/movim/public/cache/Visio_visio_utils.js
-ls: cannot access '/var/lib/movim/public/cache/Visio_visio_utils.js': Permission denied
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-474146-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/i1kwfkyja5kfr963jc1g5f79pwvz3jh0-hcdiag-0.5.10
 ```
-This might be unrelated, though.
+---
+### `x86_64-linux`
 
-### System metadata
+  :white_check_mark: 1 package built:
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.58, NixOS, 26.05 (Yarara), 26.05.20251223.8142186`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.32.4`
- - nixpkgs: `/nix/store/v8da5wgl4qb5dxwcc483j65vb1xl10y6-source`
-
-### Notify maintainers
-
-@toastal
+- hcdiag
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- hcdiag
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/474157
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hcdiag
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hcdiag
