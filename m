@@ -1,27 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
-Date: Thu, 25 Dec 2025 10:01:41 +0000
-Message-ID: <473282.rc2646819029@nixpkgs.nixlore.dev>
-In-Reply-To: <473282.rc2646333511@nixpkgs.nixlore.dev>
-References: <473282@nixpkgs.nixlore.dev> <473282.rc2646333511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyprland: 2.5.0 -> 2.5.1
+Date: Thu, 25 Dec 2025 10:15:18 +0000
+Message-ID: <473528.merged.1766657718@nixpkgs.nixlore.dev>
+In-Reply-To: <473528@nixpkgs.nixlore.dev>
+References: <473528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#discussion_r2646819029
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473528
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switchable-system.nix b/nixos/modules/system/activation/switchable-system.nix
-> @@ -16,38 +16,129 @@
-> [...]
-> +        name = "switch-inhibitors";
-> +        text = lib.concatMapStringsSep "\n" (drv: drv.outPath) config.system.switch.inhibitors;
-> +      };
-> +
-> +      preSwitchChecks.switchInhibitors =
-> +        let
-> +          realpath = lib.getExe' pkgs.coreutils "realpath";
-> +          hashsum = lib.getExe' pkgs.coreutils "hashsum";
-
-Ugh, sorry, I was already half asleep it seems. Fixed this now.
+Merged into master as 3baa047d955049a010b07aa24460ba81ebbaa60a.
