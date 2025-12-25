@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.mayim: add changelog to meta
-Date: Thu, 25 Dec 2025 01:55:30 +0000
-Message-ID: <473981.patch.aff20df14d14@nixpkgs.nixlore.dev>
-In-Reply-To: <473981@nixpkgs.nixlore.dev>
-References: <473981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libipld: fix meta.changelog
+Date: Thu, 25 Dec 2025 01:59:02 +0000
+Message-ID: <473951.r3611744050@nixpkgs.nixlore.dev>
+In-Reply-To: <473951@nixpkgs.nixlore.dev>
+References: <473951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473981/commits/aff20df14d1472998e70aad734f137d2e0907793
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473951#pullrequestreview-3611744050
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mayim/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mayim/default.nix b/pkgs/development/python-modules/mayim/default.nix
-index 269c22b73987..f4206133a07a 100644
---- a/pkgs/development/python-modules/mayim/default.nix
-+++ b/pkgs/development/python-modules/mayim/default.nix
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Asynchronous SQL hydrator";
-     homepage = "https://github.com/ahopkins/mayim";
-+    changelog = "https://github.com/ahopkins/mayim/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ huyngo ];
-   };
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
