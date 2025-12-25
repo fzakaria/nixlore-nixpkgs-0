@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.82.0 -> 7.83.0
-Date: Thu, 25 Dec 2025 16:41:27 +0000
-Message-ID: <474147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 7.82.0 -> 7.83.0
+Date: Thu, 25 Dec 2025 16:41:28 +0000
+Message-ID: <474147.patch.f08b0d62b527@nixpkgs.nixlore.dev>
+In-Reply-To: <474147@nixpkgs.nixlore.dev>
+References: <474147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474147/commits/f08b0d62b5273da0bf934bb15c33681c27b2e2b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474079.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d2577f77e7103ac1fdb21d8130416a996a852c7c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474147
-base-commit: 9985c79e9d2945aa61241393f14663a6fb3e03c7
+ pkgs/by-name/si/signal-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 18b721276819..ce6c6c948eac 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -54,13 +54,13 @@ let
+     '';
+   });
+ 
+-  version = "7.82.0";
++  version = "7.83.0";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "Signal-Desktop";
+     tag = "v${version}";
+-    hash = "sha256-TcOLv5i1F9zQxbL8p8Smkil01OcnYpiLcfU2QwCGmXA=";
++    hash = "sha256-hzeioXrO9kdFFTGhhY4klrCxRgS1eoGY7+7fTGsN4cY=";
+   };
+ 
+   sticker-creator = stdenv.mkDerivation (finalAttrs: {
+@@ -148,7 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
+-    SOURCE_DATE_EPOCH = 1765407102;
++    SOURCE_DATE_EPOCH = 1766066770;
+   };
+ 
+   preBuild = ''
