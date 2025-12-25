@@ -1,27 +1,73 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains: idea-oss, pycharm-oss: 2025.1.1.1 -> 2025.3.1
-Date: Thu, 25 Dec 2025 11:40:54 +0000
-Message-ID: <470774.c3691354968@nixpkgs.nixlore.dev>
+Date: Thu, 25 Dec 2025 12:01:19 +0000
+Message-ID: <470774.c3691371250@nixpkgs.nixlore.dev>
 In-Reply-To: <470774@nixpkgs.nixlore.dev>
 References: <470774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3691354968
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470774#issuecomment-3691371250
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note for myself: I did not add plugin updates here, I expect #470147 to be merged first, if we backport this we should also run the plugin update script for the backport.
-> 
-> I'm removing the label to do a manual backport later.
+## `nixpkgs-review` result
 
-SGTM. I've ~~queued~~ merged #470147.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-When backporting, you'll probably end up cherry picking this and doing a separate "update plugins" commit with a `Not-cherry-picked-because` tag. The same will apply to future updates, I imagine.
+Command: `nixpkgs-review pr 470774`
+Commit: [`3624c534f9bf0b37890764543fbf9d596e3bf98d`](https://github.com/NixOS/nixpkgs/commit/3624c534f9bf0b37890764543fbf9d596e3bf98d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3624c534f9bf0b37890764543fbf9d596e3bf98d..pull/470774/head))
+Merge: [`039b9d95d6bae25e7f565e6ae0d99621f0953339`](https://github.com/NixOS/nixpkgs/commit/039b9d95d6bae25e7f565e6ae0d99621f0953339)
 
-> Not-cherry-picked-because: plugins are only maintained on 25.11
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/20503865501
 
-Or 
+---
+### `x86_64-linux`
 
-> Not-cherry-picked-because: plugins have been dropped in 26.05
+  :white_check_mark: 15 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.idea-oss
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.pycharm-oss
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.idea-oss
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.pycharm-oss
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
