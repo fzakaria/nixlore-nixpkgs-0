@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/activation: avoid build failure with large activation script
-Date: Fri, 26 Dec 2025 16:42:18 +0000
-Message-ID: <474379.closed.1766767338@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 16:42:19 +0000
+Message-ID: <474379.reopened.1766767339@nixpkgs.nixlore.dev>
 In-Reply-To: <474379@nixpkgs.nixlore.dev>
 References: <474379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
