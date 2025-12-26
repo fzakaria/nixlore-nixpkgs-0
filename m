@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-screenshot: remove
-Date: Fri, 26 Dec 2025 16:03:15 +0000
-Message-ID: <473840.c3693053177@nixpkgs.nixlore.dev>
-In-Reply-To: <473840@nixpkgs.nixlore.dev>
-References: <473840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildHomeAssistantComponent: reintroduce nativeCheckInputs
+Date: Fri, 26 Dec 2025 16:12:31 +0000
+Message-ID: <473565.r3613652783@nixpkgs.nixlore.dev>
+In-Reply-To: <473565@nixpkgs.nixlore.dev>
+References: <473565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473840#issuecomment-3693053177
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473565#pullrequestreview-3613652783
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the project has been archived.
+Approved.
 
-Also relevant for GNOME Flashback https://gitlab.gnome.org/GNOME/gnome-flashback/-/issues/108
+Reviewed-by: jpds <jpds@users.noreply.github.com>
