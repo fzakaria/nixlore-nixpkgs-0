@@ -1,80 +1,28 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsLLVM.plasticscm-client-core: improve eval failure
-Date: Fri, 26 Dec 2025 22:00:22 +0000
-Message-ID: <474447.patch.f51f77aa3aa8@nixpkgs.nixlore.dev>
-In-Reply-To: <474447@nixpkgs.nixlore.dev>
-References: <474447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netexec: 1.4.0 -> 1.5.0
+Date: Fri, 26 Dec 2025 22:00:32 +0000
+Message-ID: <474254.c3693409557@nixpkgs.nixlore.dev>
+In-Reply-To: <474254@nixpkgs.nixlore.dev>
+References: <474254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474447/commits/f51f77aa3aa8f1345ca80933d11fe5bde310f73c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474254#issuecomment-3693409557
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails with uncatchable error:
+## `nixpkgs-review` result
 
-    $ nix build --no-link -f. pkgsLLVM.plasticscm-client-core
-    error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating derivation 'plasticscm-client-core-11.0.16.9791'
-         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:541:13
+Command: `nixpkgs-review pr 474254`
+Commit: `b81005737857834d57051ee4674ae7a778317041`
 
-       … while evaluating attribute 'buildCommand' of derivation 'plasticscm-client-core-11.0.16.9791'
-         at pkgs/build-support/trivial-builders/default.nix:80:17:
-           79|         enableParallelBuilding = true;
-           80|         inherit buildCommand name;
-             |                 ^
-           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: expected a set but found null: null
-
-After the change it's a more typical `throw` failure:
-
-    $ nix build --no-link -f. pkgsLLVM.plasticscm-client-core
-    error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'plasticscm-client-core-11.0.16.9791'
-         whose name attribute is located at pkgs/stdenv/generic/make-derivation.nix:541:13
-
-       … while evaluating attribute 'buildCommand' of derivation 'plasticscm-client-core-11.0.16.9791'
-         at pkgs/build-support/trivial-builders/default.nix:80:17:
-           79|         enableParallelBuilding = true;
-           80|         inherit buildCommand name;
-             |                 ^
-           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: can't satisfy 'libgcc.lib' attribute
 ---
- pkgs/by-name/pl/plasticscm-client-core/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pl/plasticscm-client-core/package.nix b/pkgs/by-name/pl/plasticscm-client-core/package.nix
-index a6bb4b0e78df..2a7073123872 100644
---- a/pkgs/by-name/pl/plasticscm-client-core/package.nix
-+++ b/pkgs/by-name/pl/plasticscm-client-core/package.nix
-@@ -25,7 +25,7 @@ buildFHSEnv {
-     [
-       # Dependencies from the Debian package
-       glibc.out
--      libgcc.lib
-+      (libgcc.lib or (throw "can't satisfy 'libgcc.lib' attribute"))
-       libz
-       krb5.lib
-       lttng-ust.out
+  :white_check_mark: 2 packages built:
+
+- netexec
+- netexec.dist
