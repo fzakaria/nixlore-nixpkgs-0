@@ -1,17 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.git-doc: improve eval error
-Date: Fri, 26 Dec 2025 08:50:45 +0000
-Message-ID: <474199.r3613062774@nixpkgs.nixlore.dev>
-In-Reply-To: <474199@nixpkgs.nixlore.dev>
-References: <474199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-doc-cli: 0.18.0 -> 0.19.0
+Date: Fri, 26 Dec 2025 08:51:10 +0000
+Message-ID: <474149.merged.1766739070@nixpkgs.nixlore.dev>
+In-Reply-To: <474149@nixpkgs.nixlore.dev>
+References: <474149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474199#pullrequestreview-3613062774
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+Merged into master as c35d1cb83ade4e003695df842d5633ec646f5328.
