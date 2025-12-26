@@ -1,15 +1,19 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
-Date: Fri, 26 Dec 2025 09:36:02 +0000
-Message-ID: <473285.c3692562487@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.call-stack: fix tests with GHC>=9.10
+Date: Fri, 26 Dec 2025 11:09:46 +0000
+Message-ID: <473414.r3613287112@nixpkgs.nixlore.dev>
+In-Reply-To: <473414@nixpkgs.nixlore.dev>
+References: <473414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-3692562487
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473414#pullrequestreview-3613287112
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, here's the documentation page: [https://bayang.github.io/jelu-web/](https://bayang.github.io/jelu-web/)
+Approved.
+
+Diff LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
