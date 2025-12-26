@@ -1,27 +1,22 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-12-17 -> 2025-12-26
-Date: Fri, 26 Dec 2025 17:07:36 +0000
-Message-ID: <474321.c3693120461@nixpkgs.nixlore.dev>
-In-Reply-To: <474321@nixpkgs.nixlore.dev>
-References: <474321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gitlab.runner: correct `aarch` test disabling/enabling
+Date: Fri, 26 Dec 2025 17:07:43 +0000
+Message-ID: <474345.rc2648462547@nixpkgs.nixlore.dev>
+In-Reply-To: <474345.patch.14963ac6abee@nixpkgs.nixlore.dev>
+References: <474345@nixpkgs.nixlore.dev> <474345.patch.14963ac6abee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474321#issuecomment-3693120461
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474345#discussion_r2648462547
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/gitlab/runner.nix b/nixos/tests/gitlab/runner.nix
+> @@ -36,8 +38,10 @@ let
+>      #  - All jobs run in an unprivileged container, e.g. with image
+>      #    (`local/nix`, `local/alpine`, `local/ubuntu`)
+>      podman = {
+> +      enabled = pkgs.stdenv.buildPlatform.isx86_64; # Due to container images. // TODO.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474321`
-Commit: `7ee0aedb1c93ce22cf701ae53667ed7d89615b7e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+Perhaps replacing the TODO with a link to an issue would be great ?
