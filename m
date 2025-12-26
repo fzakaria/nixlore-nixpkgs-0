@@ -1,15 +1,27 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emscripten: 4.0.21 -> 4.0.22
-Date: Fri, 26 Dec 2025 23:09:52 +0000
-Message-ID: <474383.c3693460869@nixpkgs.nixlore.dev>
-In-Reply-To: <474383@nixpkgs.nixlore.dev>
-References: <474383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: 3.1.2-1054 -> 3.1.3-1062
+Date: Fri, 26 Dec 2025 23:10:34 +0000
+Message-ID: <474422.rc2648742715@nixpkgs.nixlore.dev>
+In-Reply-To: <474422.rc2648661558@nixpkgs.nixlore.dev>
+References: <474422@nixpkgs.nixlore.dev> <474422.rc2648661558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474383#issuecomment-3693460869
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474422#discussion_r2648742715
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me know if this is working for you now @sikmir -- I think I got all the snags out. Caught the first thing that depends on LLVM 22 for now, hopefully not too many more before 22 is released.
+> diff --git a/pkgs/by-name/ne/netcoredbg/package.nix b/pkgs/by-name/ne/netcoredbg/package.nix
+> @@ -12,17 +12,17 @@
+> [...]
+> +  build = "1062";
+> +  release = "3.1.3";
+>    version = "${release}-${build}";
+> -  hash = "sha256-WORGZXbq6d3sxGqyG8oZSwcBoVaD3D56t9K6PJoKFsM=";
+> +  hash = "sha256-Ci4GwHYTCn7BoEG73WsjxyplCCThSF5uVi39lLVZDXY=";
+>  
+> -  coreclr-version = "v8.0.16";
+> +  coreclr-version = "v8.0.22";
+
+thanks for the tip, it builds now
