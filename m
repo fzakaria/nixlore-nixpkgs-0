@@ -1,75 +1,107 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] apk-tools: prepare for pkgs/by-name
-Date: Fri, 26 Dec 2025 18:41:14 +0000
-Message-ID: <474396.patch.6cb828248e1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nixos/tests/os-prober.nix: fix
+Date: Fri, 26 Dec 2025 18:41:15 +0000
+Message-ID: <474396.patch.088554095a2e@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/6cb828248e1bc3b92463263777148d5518c93e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/088554095a2e30ffcc53d90c3fabf218f20b1c1e
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/apk-tools/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                     |  4 +---
- 2 files changed, 6 insertions(+), 8 deletions(-)
+ nixos/tests/os-prober.nix | 35 ++++++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
-index 2a4ab60ee1a7..8dbd4be4bbe1 100644
---- a/pkgs/tools/package-management/apk-tools/default.nix
-+++ b/pkgs/tools/package-management/apk-tools/default.nix
-@@ -8,7 +8,7 @@
-   zlib,
-   zstd,
-   luaSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
--  lua,
-+  lua5_3,
- }:
+diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
+index 529bd9df48a7..ba0d484a3dcf 100644
+--- a/nixos/tests/os-prober.nix
++++ b/nixos/tests/os-prober.nix
+@@ -35,6 +35,7 @@ import ./make-test-python.nix (
+           update-grub
+       '';
+     };
++    zfsSupport = false;
  
- stdenv.mkDerivation rec {
-@@ -28,15 +28,15 @@ stdenv.mkDerivation rec {
-     scdoc
-   ]
-   ++ lib.optionals luaSupport [
--    lua
--    lua.pkgs.lua-zlib
-+    lua5_3
-+    lua5_3.pkgs.lua-zlib
-   ];
-   buildInputs = [
-     openssl
-     zlib
-     zstd
-   ]
--  ++ lib.optional luaSupport lua;
-+  ++ lib.optional luaSupport lua5_3;
-   strictDeps = true;
+     # a part of the configuration of the test vm
+     simpleConfig = {
+@@ -52,6 +53,8 @@ import ./make-test-python.nix (
+       };
+       # save some memory
+       documentation.enable = false;
++      # this option is only there to enable more direct copy paste from the installer test
++      boot.supportedFilesystems.zfs = zfsSupport;
+     };
+     # /etc/nixos/configuration.nix for the vm
+     configFile = pkgs.writeText "configuration.nix" ''
+@@ -84,6 +87,11 @@ import ./make-test-python.nix (
+           # The test cannot access the network, so any packages
+           # nixos-rebuild needs must be included in the VM.
+           system.extraDependencies = with pkgs; [
++            os-prober
++
++            # list copied from installer test nixos/tests/installer.nix
++            stdenv
++
+             bintools
+             brotli
+             brotli.dev
+@@ -91,25 +99,22 @@ import ./make-test-python.nix (
+             desktop-file-utils
+             docbook5
+             docbook_xsl_ns
+-            grub2
+-            nixos-artwork.wallpapers.simple-dark-gray-bootloader
+-            perlPackages.FileCopyRecursive
+-            perlPackages.XMLSAX
+-            perlPackages.XMLSAXBase
+-            kbd
+             kbd.dev
+             kmod.dev
+-            libarchive
+             libarchive.dev
+             libxml2.bin
+             libxslt.bin
+             nixos-artwork.wallpapers.simple-dark-gray-bottom
++            (nixos-rebuild-ng.override {
++              withNgSuffix = false;
++              withReexec = true;
++            })
++            ntp
+             perlPackages.ConfigIniFiles
+             perlPackages.FileSlurp
+             perlPackages.JSON
+             perlPackages.ListCompare
+             perlPackages.XMLLibXML
+-            # make-options-doc/default.nix
+             (python3.withPackages (p: [ p.mistune ]))
+             shared-mime-info
+             sudo
+@@ -117,11 +122,23 @@ import ./make-test-python.nix (
+             texinfo
+             unionfs-fuse
+             xorg.lndir
+-            os-prober
++            shellcheck-minimal
++
++            # Only the out output is included here, which is what is
++            # required to build the NixOS udev rules
++            # See the comment in services/hardware/udev.nix
++            systemdMinimal.out
  
-   makeFlags = [
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     "SBINDIR=$(out)/bin"
-     "LIBDIR=$(out)/lib"
-     "LUA=${if luaSupport then "lua" else "no"}"
--    "LUA_LIBDIR=$(out)/lib/lua/${lib.versions.majorMinor lua.version}"
-+    "LUA_LIBDIR=$(out)/lib/lua/${lib.versions.majorMinor lua5_3.version}"
-     "MANDIR=$(out)/share/man"
-     "DOCDIR=$(out)/share/doc/apk"
-     "INCLUDEDIR=$(out)/include"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c81b8be72489..7773e5f8ac07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1451,9 +1451,7 @@ with pkgs;
- 
-   angie-console-light = callPackage ../servers/http/angie/console-light.nix { };
- 
--  apk-tools = callPackage ../tools/package-management/apk-tools {
--    lua = lua5_3;
--  };
-+  apk-tools = callPackage ../tools/package-management/apk-tools { };
- 
-   appimage-run = callPackage ../tools/package-management/appimage-run { };
-   appimage-run-tests = callPackage ../tools/package-management/appimage-run/test.nix {
+             # add curl so that rather than seeing the test attempt to download
+             # curl's tarball, we see what it's trying to download
+             curl
++
++            (pkgs.grub2.override { inherit zfsSupport; })
++            (pkgs.grub2_efi.override { inherit zfsSupport; })
++            pkgs.nixos-artwork.wallpapers.simple-dark-gray-bootloader
++            pkgs.perlPackages.FileCopyRecursive
++            pkgs.perlPackages.XMLSAX
++            pkgs.perlPackages.XMLSAXBase
+           ];
+         }
+       );
