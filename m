@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2025-12-15 -> 0-unstable-2025-12-23
-Date: Fri, 26 Dec 2025 07:44:45 +0000
-Message-ID: <474141.c3692375255@nixpkgs.nixlore.dev>
-In-Reply-To: <474141@nixpkgs.nixlore.dev>
-References: <474141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: 2025-01-29 -> 0-unstable-2025-11-10
+Date: Fri, 26 Dec 2025 07:46:37 +0000
+Message-ID: <474125.r3612963631@nixpkgs.nixlore.dev>
+In-Reply-To: <474125@nixpkgs.nixlore.dev>
+References: <474125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474141#issuecomment-3692375255
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474125#pullrequestreview-3612963631
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mBornand wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mBornand is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
