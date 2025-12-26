@@ -1,53 +1,47 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python314Packages.pydantic: fix build with python 3.14.1
-Date: Fri, 26 Dec 2025 14:26:08 +0000
-Message-ID: <474347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.pydantic: fix build with python 3.14.1
+Date: Fri, 26 Dec 2025 14:26:09 +0000
+Message-ID: <474347.patch.b451b7f65fef@nixpkgs.nixlore.dev>
+In-Reply-To: <474347@nixpkgs.nixlore.dev>
+References: <474347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474347/commits/b451b7f65fefdd767064861b1dec2e5afe005478
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/pydantic/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474347
-base-commit: 72ac93c4f31e5674b3cae06b64706939e5ecb9f0
+diff --git a/pkgs/development/python-modules/pydantic/default.nix b/pkgs/development/python-modules/pydantic/default.nix
+index 4d1d825794f6..2047ef5c4388 100644
+--- a/pkgs/development/python-modules/pydantic/default.nix
++++ b/pkgs/development/python-modules/pydantic/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  python,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   hatchling,
+@@ -35,6 +37,14 @@ buildPythonPackage rec {
+     hash = "sha256-CHJahAgs+vQQzhIZjP+6suvbmRrGZI0H5UxoXg4I90o=";
+   };
+ 
++  patches = lib.optionals (lib.versionAtLeast python.version "3.14.1") [
++    # Fix build with python 3.14.1
++    (fetchpatch {
++      url = "https://github.com/pydantic/pydantic/commit/53cb5f830207dd417d20e0e55aab2e6764f0d6fc.patch";
++      hash = "sha256-Y1Ob1Ei0rrw0ua+0F5L2iE2r2RdpI9DI2xuiu9pLr5Y=";
++    })
++  ];
++
+   postPatch = ''
+     sed -i "/--benchmark/d" pyproject.toml
+   '';
