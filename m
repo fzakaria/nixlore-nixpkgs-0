@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_2025.06.2_=E2=86=92_2025.06.3?=
-Date: Fri, 26 Dec 2025 08:13:17 +0000
-Message-ID: <472096.c3692447509@nixpkgs.nixlore.dev>
-In-Reply-To: <472096@nixpkgs.nixlore.dev>
-References: <472096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usync: update src.rev and src.hash
+Date: Fri, 26 Dec 2025 08:39:36 +0000
+Message-ID: <472222.c3692483060@nixpkgs.nixlore.dev>
+In-Reply-To: <472222@nixpkgs.nixlore.dev>
+References: <472222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472096#issuecomment-3692447509
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472222#issuecomment-3692483060
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #474272
+This package was dropped in https://github.com/NixOS/nixpkgs/pull/471970/commits/52130821e6a898957b1cb23b17876347ad87fa12.
