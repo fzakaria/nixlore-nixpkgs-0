@@ -1,15 +1,17 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
-Date: Sat, 20 Dec 2025 13:25:54 +0000
-Message-ID: <452978.c3677822146@nixpkgs.nixlore.dev>
-In-Reply-To: <452978@nixpkgs.nixlore.dev>
-References: <452978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 8.2.2 -> 8.2.3
+Date: Fri, 26 Dec 2025 09:29:14 +0000
+Message-ID: <452782.c3692553416@nixpkgs.nixlore.dev>
+In-Reply-To: <452782@nixpkgs.nixlore.dev>
+References: <452782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978#issuecomment-3677822146
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452782#issuecomment-3692553416
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow after rebasing, the build hang at "warning: `steel-core` (lib) generated...". However prior testing seems fine on my machine.
+Fixes CVE-2025-62507.
+
+https://github.com/redis/redis/releases/tag/8.2.3
