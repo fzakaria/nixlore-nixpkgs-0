@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dioxus-cli: drop xanderio as maintainer
-Date: Fri, 26 Dec 2025 13:18:56 +0000
-Message-ID: <474325.merged.1766755136@nixpkgs.nixlore.dev>
-In-Reply-To: <474325@nixpkgs.nixlore.dev>
-References: <474325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: add kconfig to optional packages to fix xdg-terminal
+Date: Fri, 26 Dec 2025 13:20:34 +0000
+Message-ID: <474326.merged.1766755234@nixpkgs.nixlore.dev>
+In-Reply-To: <474326@nixpkgs.nixlore.dev>
+References: <474326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474325
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474326
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 1ee0808a7c59e4a8e93db10a4306b6126ba1d095.
+Merged into master as 5c6d740a7d181a69419d58694c21d353cb3ad61b.
