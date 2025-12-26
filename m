@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] copybara: 20251215 -> 20251222
+Subject: [PATCH 1/2] lasuite-meet: 1.0.1 -> 1.1.0
 Date: Fri, 26 Dec 2025 18:41:36 +0000
-Message-ID: <474396.patch.93bc3c9eefff@nixpkgs.nixlore.dev>
-In-Reply-To: <474396@nixpkgs.nixlore.dev>
-References: <474396@nixpkgs.nixlore.dev>
+Message-ID: <474397.patch.bbc1c67e5898@nixpkgs.nixlore.dev>
+In-Reply-To: <474397@nixpkgs.nixlore.dev>
+References: <474397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/93bc3c9eefffff75f0b4d95afc2735f758463070
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474397/commits/bbc1c67e58980456a8d11d0023699cb21b4eb6b2
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/suitenumerique/meet/blob/v1.1.0/CHANGELOG.md
 ---
- pkgs/by-name/co/copybara/package.nix | 4 ++--
+ pkgs/by-name/la/lasuite-meet/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-index 41491784c2ce..b3b4a8690468 100644
---- a/pkgs/by-name/co/copybara/package.nix
-+++ b/pkgs/by-name/co/copybara/package.nix
-@@ -13,11 +13,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "copybara";
--  version = "20251215";
-+  version = "20251222";
+diff --git a/pkgs/by-name/la/lasuite-meet/package.nix b/pkgs/by-name/la/lasuite-meet/package.nix
+index 532cb29e7056..f723057b35c2 100644
+--- a/pkgs/by-name/la/lasuite-meet/package.nix
++++ b/pkgs/by-name/la/lasuite-meet/package.nix
+@@ -13,14 +13,14 @@ in
  
-   src = fetchurl {
-     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
--    hash = "sha256-URmJ7bFyOcvM77dY2L/N7Im0KU8R5ccN9pStiWmPKrM=";
-+    hash = "sha256-QRr/3McBxf88T2eO0DH+Ka/i6j4/HV6wgS+fLkw07sE=";
+ python.pkgs.buildPythonApplication rec {
+   pname = "lasuite-meet";
+-  version = "1.0.1";
++  version = "1.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "meet";
+     tag = "v${version}";
+-    hash = "sha256-QtaP0b8Aj//tCS6uo4NJcK+IjyrSBTOZ+/ijG3T3ePE=";
++    hash = "sha256-wa0KhS/UeFbw9fJVuFLIPtsLaC5+7Euaew8n6p2jC5Q=";
    };
  
-   nativeBuildInputs = [
+   sourceRoot = "source/src/backend";
