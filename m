@@ -1,127 +1,23 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] boxfort: 0.1.4 -> 0.1.5; criterion: 2.4.2 -> 2.4.3
-Date: Thu, 25 Dec 2025 17:09:39 +0000
-Message-ID: <455711.c3691610583@nixpkgs.nixlore.dev>
-In-Reply-To: <455711@nixpkgs.nixlore.dev>
-References: <455711@nixpkgs.nixlore.dev>
+Subject: Re: nixos/firefox-syncserver: Crashes with Access denied for user 'firefox-syncserver'@'localhost'
+Date: Fri, 26 Dec 2025 10:47:12 +0000
+Message-ID: <455602.c3692683230@nixpkgs.nixlore.dev>
+In-Reply-To: <455602@nixpkgs.nixlore.dev>
+References: <455602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455711#issuecomment-3691610583
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/455602#issuecomment-3692683230
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I had already switched to DynamicUser=false before, but during the upgrade to 25.11 I encountered this crash and [this comment](https://github.com/NixOS/nixpkgs/issues/455602#issuecomment-3497326152) solved the crash. However, the server is not really functional:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/user-attachments/assets/7d3e4c52-6800-445a-9e77-668327369ebc
 
-Command: `nixpkgs-review pr 455711 --additional-package criterion.passthru.tests.version`
-Commit: `c56e245600292b5a630cf19bcee0ca9418c3f94d`
+clicking on "sync now" does not result in the last sync being 0 minutes ago, and checking/unchecking password sync has no effect: the checkbox resets to its original state.
 
----
-### `x86_64-linux`
+I bisected the issue down to this commit: a3d749711c5a3a2604b983c52e67bfe34e7c96ac syncstorage-rs: 0.18.3 -> 0.19.1
 
-  :white_check_mark: 13 packages built:
-
-- boxfort
-- boxfort.dev
-- criterion
-- criterion.dev
-- criterion.passthru.tests.version
-- openroad
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python312Packages.ortools (python312Packages.ortools.python)
-- scipopt-gcg
-- scipopt-scip
-- scipopt-ug
-- siril
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- openroad
-
-  :white_check_mark: 12 packages built:
-
-- boxfort
-- boxfort.dev
-- criterion
-- criterion.dev
-- criterion.passthru.tests.version
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python312Packages.ortools (python312Packages.ortools.python)
-- scipopt-gcg
-- scipopt-scip
-- scipopt-ug
-- siril
-
----
-### `x86_64-darwin`
-
-  :x: 6 packages failed to build:
-
-- openroad
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python312Packages.ortools (python312Packages.ortools.python)
-- scipopt-scip
-- scipopt-ug
-
-  :white_check_mark: 5 packages built:
-
-- boxfort
-- boxfort.dev
-- criterion
-- criterion.dev
-- criterion.passthru.tests.version
-
----
-### `aarch64-darwin`
-
-  :x: 6 packages failed to build:
-
-- openroad
-- or-tools
-- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
-- python312Packages.ortools (python312Packages.ortools.python)
-- scipopt-scip
-- scipopt-ug
-
-  :white_check_mark: 5 packages built:
-
-- boxfort
-- boxfort.dev
-- criterion
-- criterion.dev
-- criterion.passthru.tests.version
-
----
-
-Error logs: `aarch64-linux`
-
-openroad
-<pre>IntegrationTest tcl stt log_compare            =   4.56 sec*proc (7 tests)
-IntegrationTest tcl tap log_compare            =   9.56 sec*proc (25 tests)
-IntegrationTest tcl upf log_compare            =   3.71 sec*proc (3 tests)
-IntegrationTest tcl utl log_compare            =   1.73 sec*proc (6 tests)
-IntegrationTest tcl utl passfail               =   0.32 sec*proc (1 test)
-
-Total Test time (real) = 2735.77 sec
-
-The following tests FAILED:
-        542 - dpo.multi_height1.tcl (Failed)                    IntegrationTest tcl dpo log_compare
-        730 - cts.balance_levels.tcl (Failed)                   IntegrationTest tcl cts log_compare
-        731 - cts.balance_levels.py (Failed)                    IntegrationTest python cts log_compare
-        747 - cts.lvt_lib.tcl (Failed)                          IntegrationTest tcl cts log_compare
-        921 - psm.gcd_all_vss.tcl (Failed)                      IntegrationTest tcl psm log_compare
-        922 - psm.gcd_em_test_vdd.tcl (Failed)                  IntegrationTest tcl psm log_compare
-        923 - psm.gcd_em_test_vdd.py (Failed)                   IntegrationTest python psm log_compare
-        936 - psm.insert_decap1.tcl (Failed)                    IntegrationTest tcl psm log_compare
-        938 - psm.insert_decap_with_padding1.tcl (Failed)       IntegrationTest tcl psm log_compare
-Errors while running CTest
-make: *** [Makefile:71: test] Error 8</pre>
+given the changelog I suspect the issue is solved in https://github.com/mozilla-services/syncstorage-rs/pull/1856 which is not present in a release yet. However I failed to cherry-pick the patch to the latest release. To have a functional syncserver, I must either keep on 0.18.3 or run master
