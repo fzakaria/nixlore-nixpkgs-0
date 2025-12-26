@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igraph: 1.0.0 -> 1.0.1
-Date: Fri, 26 Dec 2025 15:01:26 +0000
-Message-ID: <474356.patch.b4815f45ee6b@nixpkgs.nixlore.dev>
-In-Reply-To: <474356@nixpkgs.nixlore.dev>
-References: <474356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] luarocks-packages-updater: fix broken update script; luaPackages: update on 2025-12-24
+Date: Fri, 26 Dec 2025 15:02:06 +0000
+Message-ID: <474180.c3692981914@nixpkgs.nixlore.dev>
+In-Reply-To: <474180@nixpkgs.nixlore.dev>
+References: <474180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474356/commits/b4815f45ee6b2cb2d6ed2c2dc3e3ffa337cac6da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474180#issuecomment-3692981914
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igraph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+pretty cool that you improve the script o/
 
-diff --git a/pkgs/by-name/ig/igraph/package.nix b/pkgs/by-name/ig/igraph/package.nix
-index 752d70417e19..046952aee7c0 100644
---- a/pkgs/by-name/ig/igraph/package.nix
-+++ b/pkgs/by-name/ig/igraph/package.nix
-@@ -25,13 +25,13 @@ assert (blas.isILP64 == lapack.isILP64 && blas.isILP64 == arpack.isILP64 && !bla
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "igraph";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "igraph";
-     repo = "igraph";
-     tag = finalAttrs.version;
--    hash = "sha256-SwcihzISSmeVhpMrysOhWrUzVVuB4ZBVEjC0vHJwrdw=";
-+    hash = "sha256-mXaW9UOTPN5iM7ZNoV2NjH+2Maez5A/YfABeQRe0vgY=";
-   };
- 
-   postPatch = ''
+I tried running it and got
+```
+$  nix run .#luarocks-packages-updater
+...
+$ nix flake prefetch --extra-experimental-features 'nix-command flakes' --json github:notomo/vusted/v2.5.3
+$ nix flake prefetch --extra-experimental-features 'nix-command flakes' --json github:manoelcampos/xml2lua/v1.6-2
+updated pkgs/development/lua-modules/generated-packages.nix
+warning: copied large path '/home/teto/nixpkgs/' to the store (185.3 MiB)
+INFO config: searching for tree root using tree-root-file: .git-blame-ignore-revs
+INFO config: tree root: /home/teto/nixpkgs
+INFO formatter | nixf-diagnose: 1 file(s) processed in 20.918289ms
+INFO formatter | keep-sorted: 1 file(s) processed in 12.804338ms
+INFO formatter | nixfmt: 1 file(s) processed in 164.116028ms
+INFO formatter | editorconfig-checker[1]: 1 file(s) processed in 33.518183ms
+traversed 1 files
+emitted 1 files for processing
+formatted 1 files (1 changed) in 254ms
+Traceback (most recent call last):
+  File "/nix/store/0vrfm0dn3jsxv8bbzr5azh2n9q82p0bm-luarocks-packages-updater-0.0.1/bin/.luarocks-packages-updater-wrapped", line 9, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/nix/store/0vrfm0dn3jsxv8bbzr5azh2n9q82p0bm-luarocks-packages-updater-0.0.1/lib/python3.13/site-packages/updater.py", line 260, in main
+    editor.run()
+    ~~~~~~~~~~^^
+  File "/nix/store/gqcas6sywx3wmgvkvv2xza0z0gwhgvq6-python3.13-nixpkgs-plugin-update-0.1.0/lib/python3.13/site-packages/nixpkgs_plugin_update/__init__.py", line 966, in run
+    getattr(self, command)(args)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/nix/store/0vrfm0dn3jsxv8bbzr5azh2n9q82p0bm-luarocks-packages-updater-0.0.1/lib/python3.13/site-packages/updater.py", line 115, in update
+    update_plugins(self, args)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/nix/store/gqcas6sywx3wmgvkvv2xza0z0gwhgvq6-python3.13-nixpkgs-plugin-update-0.1.0/lib/python3.13/site-packages/nixpkgs_plugin_update/__init__.py", line 1224, in update_plugins
+    redirects, updated_plugins = update()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+```
