@@ -1,38 +1,38 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucx: 1.19.0 -> 1.19.1
+Subject: [PATCH 1/1] aflplusplus: 4.34c -> 4.35c
 Date: Fri, 26 Dec 2025 15:43:47 +0000
-Message-ID: <474369.patch.efb58c86b8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <474369@nixpkgs.nixlore.dev>
-References: <474369@nixpkgs.nixlore.dev>
+Message-ID: <474370.patch.91940d1a7827@nixpkgs.nixlore.dev>
+In-Reply-To: <474370@nixpkgs.nixlore.dev>
+References: <474370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474369/commits/efb58c86b8a29d7e4b61ab49b8e9902c7736a18d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474370/commits/91940d1a782752f71928d46d663a38347b7f02a3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uc/ucx/package.nix | 4 ++--
+ pkgs/tools/security/aflplusplus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
-index ac43c32435bd..9c984b3913ac 100644
---- a/pkgs/by-name/uc/ucx/package.nix
-+++ b/pkgs/by-name/uc/ucx/package.nix
-@@ -42,13 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
+diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
+index 55cd35e0949e..b3e2e5e3fbb1 100644
+--- a/pkgs/tools/security/aflplusplus/default.nix
++++ b/pkgs/tools/security/aflplusplus/default.nix
+@@ -37,13 +37,13 @@ let
+   libtokencap = callPackage ./libtokencap.nix { inherit aflplusplus; };
+   aflplusplus = stdenvNoCC.mkDerivation rec {
+     pname = "aflplusplus";
+-    version = "4.34c";
++    version = "4.35c";
  
-   pname = "ucx";
--  version = "1.19.0";
-+  version = "1.19.1";
+     src = fetchFromGitHub {
+       owner = "AFLplusplus";
+       repo = "AFLplusplus";
+       tag = "v${version}";
+-      hash = "sha256-ymHt746cuZ+jyWs0vB3R1qNgpgAu6pUVXp9/g9Km9JI=";
++      hash = "sha256-j5YH39JKcjYuDqyl+KRMtgn3UoeWEW1z7m4ysf2uilc=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "openucx";
-     repo = "ucx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n3xJmbvUXZzfhotOBJRyH2OEL4NFZIKyB808HwEQSYo=";
-+    hash = "sha256-54yLejOFdCa2KYstZuo+hZ5lSQR8WTZMa7lS0prc5NY=";
-   };
- 
-   outputs = [
+     enableParallelBuilding = true;
