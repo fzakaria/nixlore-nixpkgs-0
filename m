@@ -1,35 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharpier: 1.2.3 -> 1.2.4
-Date: Fri, 26 Dec 2025 16:57:16 +0000
-Message-ID: <474381.patch.382c2a0bc395@nixpkgs.nixlore.dev>
-In-Reply-To: <474381@nixpkgs.nixlore.dev>
-References: <474381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM.git-doc: improve eval error
+Date: Fri, 26 Dec 2025 16:58:25 +0000
+Message-ID: <474199.c3693110787@nixpkgs.nixlore.dev>
+In-Reply-To: <474199@nixpkgs.nixlore.dev>
+References: <474199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474381/commits/382c2a0bc395a7359def30f9c92ebd973f95ca00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474199#issuecomment-3693110787
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csharpier/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't understand the relation of this PR to #432788 or why is `gitFull.outputs` dependent upon `pkgs` v.s `pkgsLLVM` but I guess this makes sense.
 
-diff --git a/pkgs/by-name/cs/csharpier/package.nix b/pkgs/by-name/cs/csharpier/package.nix
-index e4e7b1c12f45..9e439b537528 100644
---- a/pkgs/by-name/cs/csharpier/package.nix
-+++ b/pkgs/by-name/cs/csharpier/package.nix
-@@ -2,10 +2,10 @@
- 
- buildDotnetGlobalTool {
-   pname = "csharpier";
--  version = "1.2.3";
-+  version = "1.2.4";
-   executables = "csharpier";
- 
--  nugetHash = "sha256-mUpciGlqLVkQW+V1KEe1/p99cy4+NYCG8PGYSynNhbs=";
-+  nugetHash = "sha256-kgVQpFxQmMT/eoWkGyA8A0z//p7VponlyYF+CV7Txs8=";
- 
-   meta = {
-     description = "Opinionated code formatter for C#";
+Before PR #432788 `git-doc` failed the eval as:
+
+> error: assertion '(sendEmailSupport -> perlSupport)' failed
+
+That it's a typical way to declare "no support". `builtins.tryEval` can catch it.
+
+Note that `pkgsLLVM` is a cross-target (thus PR #432788 changes the eval behaviour):
+
+```
+nix-repl> pkgsLLVM.stdenv.buildPlatform == pkgsLLVM.stdenv.hostPlatform
+false
+```
+
+After PR #432788 `git-doc` started failing on a missing attribute:
+
+> error: attribute 'doc' missing
