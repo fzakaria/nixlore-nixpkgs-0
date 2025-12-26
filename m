@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.groupie: init at 0.2.1
-Date: Fri, 26 Dec 2025 16:05:33 +0000
-Message-ID: <474368.r3613646386@nixpkgs.nixlore.dev>
-In-Reply-To: <474368@nixpkgs.nixlore.dev>
-References: <474368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numr: 0.3.0 -> 0.3.1
+Date: Fri, 26 Dec 2025 16:05:35 +0000
+Message-ID: <474104.merged.1766765135@nixpkgs.nixlore.dev>
+In-Reply-To: <474104@nixpkgs.nixlore.dev>
+References: <474104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474368#pullrequestreview-3613646386
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474104
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-a few small changes but overall generally lgtm
+Merged into master as 078802b8514c827be342fa0940265324ad4f84d8.
