@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] quarkus: 3.30.4 -> 3.30.5
-Date: Fri, 26 Dec 2025 18:42:11 +0000
-Message-ID: <474396.patch.89be86b2097b@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] tlsinfo: 0.1.51 -> 0.1.52
+Date: Fri, 26 Dec 2025 18:42:12 +0000
+Message-ID: <474396.patch.a263a64925a3@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/89be86b2097b73c46a5b2f6adf4f2d767fc3c57a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/a263a64925a38bf55e37593392ce844a49fae99b
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/quarkus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tl/tlsinfo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-index 2075e4b1430e..a0929652b3ca 100644
---- a/pkgs/by-name/qu/quarkus/package.nix
-+++ b/pkgs/by-name/qu/quarkus/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/by-name/tl/tlsinfo/package.nix b/pkgs/by-name/tl/tlsinfo/package.nix
+index 522fe50daf82..ae800d52fbcc 100644
+--- a/pkgs/by-name/tl/tlsinfo/package.nix
++++ b/pkgs/by-name/tl/tlsinfo/package.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarkus-cli";
--  version = "3.30.4";
-+  version = "3.30.5";
+ buildGoModule rec {
+   pname = "tlsinfo";
+-  version = "0.1.51";
++  version = "0.1.52";
  
-   src = fetchurl {
-     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-0EDFWcv3IujCxmBbqPTgFOGdv977pWgx8ujO2NZ5EJQ=";
-+    hash = "sha256-x+G4DwqRMNEO75NND5r388pWnDZMjG7o/6MoCfVZyvk=";
+   src = fetchFromGitHub {
+     owner = "paepckehh";
+     repo = "tlsinfo";
+     tag = "v${version}";
+-    hash = "sha256-UD/dy8pEulsoNOC5W+hkC+n4y8SjpZ0QOOECGPVy1ws=";
++    hash = "sha256-ZAK8F6qQo3lAwtal1fh7OVLYC3gjBTeLQPQQjrmfTSM=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+-  vendorHash = "sha256-SkCuyYUwVcbCDSN0NtX29BNP/pPlFHqo0jU0Qo02mNk=";
++  vendorHash = "sha256-2jO7pd90gD0CWrj18gOwK7vBVKDeWARzvkcutOlmggc=";
+ 
+   ldflags = [
+     "-s"
