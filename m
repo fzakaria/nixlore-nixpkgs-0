@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.jsonargparse: 4.44.0 -> 4.45.0
-Date: Fri, 26 Dec 2025 21:38:35 +0000
-Message-ID: <474442.patch.fb775b902193@nixpkgs.nixlore.dev>
-In-Reply-To: <474442@nixpkgs.nixlore.dev>
-References: <474442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix write_version_suffix with --file
+Date: Fri, 26 Dec 2025 21:40:57 +0000
+Message-ID: <474438.c3693395057@nixpkgs.nixlore.dev>
+In-Reply-To: <474438@nixpkgs.nixlore.dev>
+References: <474438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474442/commits/fb775b902193b94a34cd86cd0221daef620e0191
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474438#issuecomment-3693395057
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/omni-us/jsonargparse/compare/v4.44.0...v4.45.0
-
-Changelog: https://github.com/omni-us/jsonargparse/blob/v4.45.0/CHANGELOG.rst
----
- pkgs/development/python-modules/jsonargparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
-index d60d056ebcab..df9708a08466 100644
---- a/pkgs/development/python-modules/jsonargparse/default.nix
-+++ b/pkgs/development/python-modules/jsonargparse/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "jsonargparse";
--  version = "4.44.0";
-+  version = "4.45.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "omni-us";
-     repo = "jsonargparse";
-     tag = "v${version}";
--    hash = "sha256-VcCfoWT54/SGPYBOTLJuyX4507HMqwrZMQbUt0sN0Wg=";
-+    hash = "sha256-bp1oQAVlFSNecE2vOyekfA8ij5Pq2PK0fasTIpoKmqs=";
-   };
- 
-   build-system = [ setuptools ];
+In theory, sure, but I don't see an easy way to make that work: --file and --attr specify an instance of nixos, not nixpkgs, and as arbitrary nix code, not just a path. So it seems like it would have to evaluate the nix code, do something like `<attr>.pkgs.path` to get a path, then look for `.git` in that?
