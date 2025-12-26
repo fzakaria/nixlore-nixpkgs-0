@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/31] linuxKernel.kernels.linux_zen: 6.18.1 -> 6.18.2
-Date: Fri, 26 Dec 2025 20:15:35 +0000
-Message-ID: <474419.patch.e7571cc74519@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_28/31]_[Backport_release-25.11]_linuxKernel.kernels.linu?= =?utf-8?q?x=5Fzen:_6.18.1_->_6.1=E2=80=A6?=
+Date: Fri, 26 Dec 2025 20:15:36 +0000
+Message-ID: <474419.patch.6f185a72d13a@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/e7571cc74519348c32c3cf748da442220874907b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/6f185a72d13a82620d3c32417121abe2db03c8f8
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 984fd7e251c5d9045ce756de20d601b7480fafbb)
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index ff059b76904e..77bc36841a80 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -16,9 +16,9 @@ let
-   variants = {
-     # ./update-zen.py zen
-     zen = {
--      version = "6.18.1"; # zen
--      suffix = "zen1"; # zen
--      sha256 = "1y3xp1zf6d1vxqb6crnpp1wn6j4xfcpjd11k05h85ggsq3ry10z5"; # zen
-+      version = "6.18.2"; # zen
-+      suffix = "zen2"; # zen
-+      sha256 = "1jagav0yp2s09461wrn7vjmhvb92qnhlqdhx6pdza21zbzbscpvj"; # zen
-       isLqx = false;
-     };
-     # ./update-zen.py lqx
+[nixlore: commit 6f185a72d13a82620d3c32417121abe2db03c8f8 is a merge and has no patch of its own.]
