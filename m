@@ -1,20 +1,28 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nvrs: init at 0.1.9
-Date: Fri, 26 Dec 2025 03:45:05 +0000
-Message-ID: <474222.r3612700207@nixpkgs.nixlore.dev>
-In-Reply-To: <474222@nixpkgs.nixlore.dev>
-References: <474222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: add mp4decrypt and MP4Box to wrapper $PATH
+Date: Fri, 26 Dec 2025 03:50:03 +0000
+Message-ID: <474235.c3692028456@nixpkgs.nixlore.dev>
+In-Reply-To: <474235@nixpkgs.nixlore.dev>
+References: <474235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474222#pullrequestreview-3612700207
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474235#issuecomment-3692028456
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-thanks
-approved automatically by [`nixpkgs-review-gha`](https://github.com/adamperkowski/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: koibtw <koibtw@users.noreply.github.com>
+Command: `nixpkgs-review pr 474235`
+Commit: `6bd2631ed13c15cdc3bcb24a0685ff4717da4d00`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dash-mpd-cli
+- nixpkgs-manual
