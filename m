@@ -1,17 +1,27 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snitch: 0.2.0 -> 0.2.1
-Date: Thu, 25 Dec 2025 23:52:54 +0000
-Message-ID: <474187.r3612570290@nixpkgs.nixlore.dev>
-In-Reply-To: <474187@nixpkgs.nixlore.dev>
-References: <474187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 5.16.2 -> 6.0.0
+Date: Fri, 26 Dec 2025 00:03:42 +0000
+Message-ID: <474175.c3691833598@nixpkgs.nixlore.dev>
+In-Reply-To: <474175@nixpkgs.nixlore.dev>
+References: <474175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474187#pullrequestreview-3612570290
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474175#issuecomment-3691833598
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474175`
+Commit: `8896d02afd2096c1ca70d1f19a6e7fc41c3383f6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- node-core-utils
