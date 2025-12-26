@@ -1,30 +1,15 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: drop xanderio as maintainer
-Date: Fri, 26 Dec 2025 12:49:16 +0000
-Message-ID: <474324.patch.d4c495c889b5@nixpkgs.nixlore.dev>
-In-Reply-To: <474324@nixpkgs.nixlore.dev>
-References: <474324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] blender: 5.0.0 -> 5.0.1
+Date: Fri, 26 Dec 2025 13:03:13 +0000
+Message-ID: <474249.merged.1766754193@nixpkgs.nixlore.dev>
+In-Reply-To: <474249@nixpkgs.nixlore.dev>
+References: <474249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474324/commits/d4c495c889b59e26a377cae6f6f231d38446ca8d
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474249
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dioxus-cli/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index 32415afce045..8464548ca211 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -74,7 +74,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20
-     ];
-     maintainers = with lib.maintainers; [
--      xanderio
-       cathalmullan
-     ];
-     platforms = lib.platforms.all;
+Merged into release-25.11 as 0cbc869f6cfad2adb1cb8d347c318c6c29b2261d.
