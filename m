@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.phing: 3.1.0 -> 3.1.1
-Date: Fri, 26 Dec 2025 23:55:30 +0000
-Message-ID: <474457.patch.dd002a414ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <474457@nixpkgs.nixlore.dev>
-References: <474457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.kulala-nvim: fix
+Date: Fri, 26 Dec 2025 23:55:34 +0000
+Message-ID: <474451.rc2648763999@nixpkgs.nixlore.dev>
+In-Reply-To: <474451.rc2648737779@nixpkgs.nixlore.dev>
+References: <474451@nixpkgs.nixlore.dev> <474451.rc2648737779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474457/commits/dd002a414ad4947a7da81f5e5ccb2e77d3af3172
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474451#discussion_r2648763999
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1558,21 +1559,37 @@ assertNoAdditions {
+> [...]
+> +          location = "lua/tree-sitter";
+> +          generate = false;
+> +        }
+> +      );
+> +    in
+> +    {
+> +      dependencies = with self; [
+> +        nvim-treesitter
 
-diff --git a/pkgs/development/php-packages/phing/default.nix b/pkgs/development/php-packages/phing/default.nix
-index 7d76d08f7753..f35900674f5f 100644
---- a/pkgs/development/php-packages/phing/default.nix
-+++ b/pkgs/development/php-packages/phing/default.nix
-@@ -8,16 +8,16 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ xsl ]))).buildComposerProject2
-   (finalAttrs: {
-     pname = "phing";
--    version = "3.1.0";
-+    version = "3.1.1";
- 
-     # Upstream no longer provides the composer.lock in their release artifact
-     src = fetchgit {
-       url = "https://github.com/phingofficial/phing";
-       tag = finalAttrs.version;
--      hash = "sha256-gY6ocmkd7eJIMaBrewfxYL7gTr+1qNHTkuAp+w9ApUU=";
-+      hash = "sha256-2v16ojUDIECLfwWy8/Rbp1A6LlAXnjr4/dJLh6oog8w=";
-     };
- 
--    vendorHash = "sha256-zrHOw7Uyq8H7AyxrfCo5VthX1EeoSB44ynrRt38u3Sk=";
-+    vendorHash = "sha256-dBk4/Mz2jh7Bq9VfdfvnWqSufbeAeVdC85zAnXVFQNA=";
- 
-     nativeInstallCheckInputs = [
-       versionCheckHook
+We just went through and cleaned up unnecessary dependencies on `nvim-treesitter`, we don't want to include it if we find out we don't really need it. It is confusing, though, because they have it listed as dependent and they have multiple locations in code where they try to use `nvim-treesitter` explicitly. 
+
+1.  https://github.com/mistweaverco/kulala.nvim/blob/cd3eaa83b8d60533837202dede73238334d71832/lua/kulala/config/init.lua#L46C27-L46C27
+2. https://github.com/mistweaverco/kulala.nvim/blob/cd3eaa83b8d60533837202dede73238334d71832/lua/kulala/config/init.lua#L91
+3. https://github.com/mistweaverco/kulala.nvim/blob/cd3eaa83b8d60533837202dede73238334d71832/lua/cli/kulala_cli.lua#L15
+
+
+If we're patching in the installation do we just remove the `nvim-treesitter` dependency? Since we're not actually using the plugin here anymore.
