@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcrook: init at 2.3.2
-Date: Fri, 26 Dec 2025 20:23:48 +0000
-Message-ID: <474424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcrook: init at 2.3.2
+Date: Fri, 26 Dec 2025 20:23:49 +0000
+Message-ID: <474424.patch.ae907f70cf3d@nixpkgs.nixlore.dev>
+In-Reply-To: <474424@nixpkgs.nixlore.dev>
+References: <474424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474424/commits/ae907f70cf3da4354639583b89ba64c3c13f6265
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,55 @@ Content-Transfer-Encoding: 8bit
 Tool to do OSINT
 
 https://github.com/ax-i-om/bitcrook
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bitcrook/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bitcrook/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474424
-base-commit: 54aecdfb06d84cbc3df2cc91bf88626217285feb
+diff --git a/pkgs/by-name/bi/bitcrook/package.nix b/pkgs/by-name/bi/bitcrook/package.nix
+new file mode 100644
+index 000000000000..3dcf27e3ba5f
+--- /dev/null
++++ b/pkgs/by-name/bi/bitcrook/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++buildGoModule rec {
++  pname = "bitcrook";
++  version = "2.3.2";
++
++  src = fetchFromGitHub {
++    owner = "ax-i-om";
++    repo = "bitcrook";
++    tag = "v${version}";
++    hash = "sha256-O2u5e6LmfrxsfrBY3OPFTottheGO+ue8qMLqbDVMBhA=";
++  };
++
++  vendorHash = "sha256-19uN+jTqZDqIu/rqS/U9JSnZWowTlLAgHG7+YhXaOd4=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  doInstallCheck = true;
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = {
++    description = "Tool to do OSINT";
++    homepage = "https://github.com/ax-i-om/bitcrook";
++    changelog = "https://github.com/ax-i-om/bitcrook/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "bitcrook";
++  };
++}
