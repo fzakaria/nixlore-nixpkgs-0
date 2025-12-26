@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: export build flags as a shell variable
-Date: Fri, 26 Dec 2025 11:39:12 +0000
-Message-ID: <463887.merged.1766749152@nixpkgs.nixlore.dev>
-In-Reply-To: <463887@nixpkgs.nixlore.dev>
-References: <463887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webkitgtk: replace `systemd` with `systemdLibs`
+Date: Fri, 26 Dec 2025 14:07:14 +0000
+Message-ID: <463759.rc2648290966@nixpkgs.nixlore.dev>
+In-Reply-To: <463759.patch.6ff94a184696@nixpkgs.nixlore.dev>
+References: <463759@nixpkgs.nixlore.dev> <463759.patch.6ff94a184696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463759#discussion_r2648290966
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 916a35c1e0fcb1f6b1b4cacc691cf552e83f772a.
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -1,8 +1,6 @@
+>  {
+>    lib,
+>    clangStdenv,
+> -  buildPackages,
+> -  runCommand,
+
+Nit: I'd put this cleanup in a separate commit.
