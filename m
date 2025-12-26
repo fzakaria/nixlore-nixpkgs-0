@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versionCheckHook: use current coreutils env
-Date: Fri, 26 Dec 2025 14:00:14 +0000
-Message-ID: <474203.c3692908251@nixpkgs.nixlore.dev>
-In-Reply-To: <474203@nixpkgs.nixlore.dev>
-References: <474203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] util-linux: 2.41.2 -> 2.41.3
+Date: Fri, 26 Dec 2025 14:00:41 +0000
+Message-ID: <474236.merged.1766757641@nixpkgs.nixlore.dev>
+In-Reply-To: <474236@nixpkgs.nixlore.dev>
+References: <474236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474203#issuecomment-3692908251
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474236
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was getting an "env: unrecognized option '--argv0=less'" error when using a package that used this hook in the bootstrap sequence.
-
-Could you give an example for a package in the bootstrap sequence that would not fail thanks to the changes here? Will you be using a different `env` implementation or something?
+Merged into staging-25.11 as 159b77637f43e96dbfaf5394e6e43ca2a86ddfa8.
