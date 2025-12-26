@@ -1,15 +1,52 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] edmarketconnector: 5.13.3 -> 6.0.0 (#470854)
-Date: Fri, 26 Dec 2025 18:42:16 +0000
-Message-ID: <474396.patch.009d5cdeb52a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] doc/stdenv: add a note about `strictDeps`
+Date: Fri, 26 Dec 2025 18:42:17 +0000
+Message-ID: <474396.patch.33a4e537d1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/009d5cdeb52a6d8a4e9a5db552c4463f48b2320b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/33a4e537d1ba05b835ce6aa7fbe9b40d234b6aaf
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 009d5cdeb52a6d8a4e9a5db552c4463f48b2320b is a merge and has no patch of its own.]
+---
+ doc/redirects.json           | 3 +++
+ doc/stdenv/stdenv.chapter.md | 8 ++++++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/doc/redirects.json b/doc/redirects.json
+index ffa10799fa6f..879145eed084 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -788,6 +788,9 @@
+   "var-stdenv-depsTargetTargetPropagated": [
+     "index.html#var-stdenv-depsTargetTargetPropagated"
+   ],
++  "var-stdenv-strictDeps": [
++    "index.html#var-stdenv-strictDeps"
++  ],
+   "ssec-stdenv-attributes": [
+     "index.html#ssec-stdenv-attributes"
+   ],
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 6013436f2b8a..e4bc4ec516af 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -487,6 +487,14 @@ The propagated equivalent of `buildInputs`. This would be called `depsHostTarget
+ 
+ The propagated equivalent of `depsTargetTarget`. This is prefixed for the same reason of alerting potential users.
+ 
++##### `strictDeps` {#var-stdenv-strictDeps}
++
++When using native compilation, `stdenv` is lenient towards incorrect placement of a dependency into one of the dependency lists described above. That means a dependency needed at runtime often works, even if it is only present in `nativeBuildInputs`. Vice-versa, dependencies containing binaries that need to be executed during the build will work even if they are only listed in `buildInputs`.
++
++While convenient for getting to a package quickly, this behavior can break cross-compilation. Adding `strictDeps = true` as a parameter to `mkDerivation` or any of its language specific wrappers disables this behavior.
++
++The specialized `build*` functions for dlang, emacs, go, nim, ocaml, python, and rust enable this option by default.
++
+ ## Attributes {#ssec-stdenv-attributes}
+ 
+ ### Variables affecting `stdenv` initialisation {#variables-affecting-stdenv-initialisation}
