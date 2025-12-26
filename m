@@ -1,96 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.56 -> 0.60
-Date: Fri, 26 Dec 2025 11:23:02 +0000
-Message-ID: <471062.c3692730223@nixpkgs.nixlore.dev>
-In-Reply-To: <471062@nixpkgs.nixlore.dev>
-References: <471062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] knot-resolver-manager_6: simplify handling of paths, including in the NixOS service
+Date: Fri, 26 Dec 2025 12:52:45 +0000
+Message-ID: <471340.merged.1766753565@nixpkgs.nixlore.dev>
+In-Reply-To: <471340@nixpkgs.nixlore.dev>
+References: <471340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471062#issuecomment-3692730223
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471340
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 471062`
-Commit: `936c503cfd3c872e896f41efb0555a5fc6c3f7a0`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- yosys-synlig
-
-  :white_check_mark: 40 packages built:
-
-- cynthion (python313Packages.cynthion)
-- cynthion.dist (python313Packages.cynthion.dist)
-- fusesoc
-- fusesoc.dist
-- glasgow
-- glasgow.dist
-- mcy
-- openroad
-- python312Packages.amaranth
-- python312Packages.amaranth-boards
-- python312Packages.amaranth-boards.dist
-- python312Packages.amaranth-soc
-- python312Packages.amaranth-soc.dist
-- python312Packages.amaranth.dist
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-- python312Packages.edalize
-- python312Packages.edalize.dist
-- python312Packages.luna-soc
-- python312Packages.luna-soc.dist
-- python312Packages.luna-usb
-- python312Packages.luna-usb.dist
-- python312Packages.yosys
-- python313Packages.amaranth
-- python313Packages.amaranth-boards
-- python313Packages.amaranth-boards.dist
-- python313Packages.amaranth-soc
-- python313Packages.amaranth-soc.dist
-- python313Packages.amaranth.dist
-- python313Packages.edalize
-- python313Packages.edalize.dist
-- python313Packages.luna-soc
-- python313Packages.luna-soc.dist
-- python313Packages.luna-usb
-- python313Packages.luna-usb.dist
-- yosys (python313Packages.yosys)
-- sby
-- silice
-- yosys-bluespec
-- yosys-ghdl
-
----
-
-Error logs: `x86_64-linux`
-
-yosys-synlig
-<pre>      | ^
-/nix/store/ijqprnmpr9gmf9cd04g1hc8cd15sxbsc-yosys-0.60/share/yosys/include/kernel/constids.inc:1012:3: note: previous declaration as &#x27;constexpr const Yosys::RTLIL::IdString Yosys::RTLIL::ID::z&#x27;
- 1012 | X(z)
-      |   ^
-/nix/store/ijqprnmpr9gmf9cd04g1hc8cd15sxbsc-yosys-0.60/share/yosys/include/kernel/rtlil.h:673:35: note: in definition of macro &#x27;X&#x27;
-  673 | #define X(_id) constexpr IdString _id(StaticId::_id);
-      |                                   ^~~
-/build/source/src/frontends/systemverilog/compat_symbols.cc:8:32: error: conflicting declaration &#x27;Yosys::RTLIL::IdString Yosys::RTLIL::ID::z_o&#x27;
-    8 | #define X(_id) RTLIL::IdString RTLIL::ID::_id = &quot;\\&quot; #_id;
-      |                                ^~~~~
-/nix/store/ijqprnmpr9gmf9cd04g1hc8cd15sxbsc-yosys-0.60/share/yosys/include/kernel/constids.inc:1013:1: note: in expansion of macro &#x27;X&#x27;
- 1013 | X(z_o)
-      | ^
-/nix/store/ijqprnmpr9gmf9cd04g1hc8cd15sxbsc-yosys-0.60/share/yosys/include/kernel/constids.inc:1013:3: note: previous declaration as &#x27;constexpr const Yosys::RTLIL::IdString Yosys::RTLIL::ID::z_o&#x27;
- 1013 | X(z_o)
-      |   ^~~
-/nix/store/ijqprnmpr9gmf9cd04g1hc8cd15sxbsc-yosys-0.60/share/yosys/include/kernel/rtlil.h:673:35: note: in definition of macro &#x27;X&#x27;
-  673 | #define X(_id) constexpr IdString _id(StaticId::_id);
-      |                                   ^~~
-make: *** [Makefile:426: /build/source/build/release/systemverilog-plugin/compat_symbols.o] Error 1</pre>
+Merged into master as a2eef3d4a9e42d1bfb122c4ca9550544ec7ccab1.
