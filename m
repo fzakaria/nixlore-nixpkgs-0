@@ -1,40 +1,37 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/31] wechat: 4.1.6.11-33044 -> 4.1.6.37-33433 for darwin
-Date: Fri, 26 Dec 2025 20:15:14 +0000
-Message-ID: <474419.patch.5f044ae911b9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/31]_jasmin-compiler:_2025.06.2_=E2=86=92_2025.06.3?=
+Date: Fri, 26 Dec 2025 20:15:15 +0000
+Message-ID: <474419.patch.e1e73089ae0a@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/5f044ae911b9e62f6d53f6bb34cec1af49de8283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/e1e73089ae0a0a651765d4ea8d1947cb52f94687
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68b0b551e9d8d36884e5954b4a34a755d8803eb3)
+(cherry picked from commit 95c0cfdc1c5e8ed33a30c581bb71389f4af75b84)
 ---
- pkgs/by-name/we/wechat/package.nix | 4 ++--
+ pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index f45148740e40..0858cdc469e5 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -30,14 +30,14 @@ let
-       # https://dldir1.qq.com/weixin/mac/mac-release.xml
-       any-darwin =
-         let
--          version = "4.1.6.11-33044";
-+          version = "4.1.6.37-33433";
-           version' = lib.replaceString "-" "_" version;
-         in
-         {
-           inherit version;
-           src = fetchurl {
-             url = "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_${version'}.dmg";
--            hash = "sha256-A9K5NvBaQev0PXPlwbGmS6nMhbDNI5S+NMhYHaLhcLo=";
-+            hash = "sha256-2FWfC0W07fE4PI5H8mZzRfffIzWv0qVCsQaI1C3NDtM=";
-           };
-         };
-     in
+diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
+index 81c386202ce9..f261f62f6b0d 100644
+--- a/pkgs/by-name/ja/jasmin-compiler/package.nix
++++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jasmin-compiler";
+-  version = "2025.06.2";
++  version = "2025.06.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-qg0h9TLBVgoJOSRM/RyEFLorQsnRQDlg9FhQBEbLHrs=";
++    hash = "sha256-56r9iR61TonUHZ19G72p3bHN3F/fA1nYjCt7QXrko5s=";
+   };
+ 
+   nativeBuildInputs = with ocamlPackages; [
