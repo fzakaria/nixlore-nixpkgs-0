@@ -1,55 +1,117 @@
-From: "savedra1" <savedra1@users.noreply.github.com>
+From: "savedram" <michael.savedra@ovo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipse: v1.1.0 -> v1.2.0
-Date: Fri, 26 Dec 2025 18:52:56 +0000
-Message-ID: <474401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipse: 1.1.0 -> 1.2.0
+Date: Fri, 26 Dec 2025 18:52:57 +0000
+Message-ID: <474401.patch.fb180a50b387@nixpkgs.nixlore.dev>
+In-Reply-To: <474401@nixpkgs.nixlore.dev>
+References: <474401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474401/commits/fb180a50b387f4c67e1c40f17a3200a56a1dd429
 X-GitHub-Login: savedra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to update the Nix package to stay in-line with the latest clipse release. Recent updates have introduced CGO to the project, meaning the build now requires different tags depending on the display server used on the host machine. I have therefore added passthru's for x11 and darwin, that will enable CGO if building in those environments. Wayland Linux is set as the default when installing without using a passthru.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/cl/clipse/package.nix | 73 ++++++++++++++++++++++--------
+ pkgs/top-level/all-packages.nix    |  5 ++
+ 2 files changed, 58 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474401
-base-commit: 1aaadb28cf5372a93384c137ff8adabdf794a640
+diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
+index 5cda92da7892..c4c501eab238 100644
+--- a/pkgs/by-name/cl/clipse/package.nix
++++ b/pkgs/by-name/cl/clipse/package.nix
+@@ -2,26 +2,59 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  stdenv,
++  enableWayland ? true,
++  enableX11 ? false,
+ }:
+ 
+-buildGoModule rec {
++let
+   pname = "clipse";
+-  version = "1.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "savedra1";
+-    repo = "clipse";
+-    rev = "v${version}";
+-    hash = "sha256-yUkHT7SZT7Eudvk1n43V+WGWqUKtXaV+p4ySMK/XzQw=";
+-  };
+-
+-  vendorHash = "sha256-+9uoB/1g4qucdM8RJRs+fSc5hpcgaCK0GrUOFgHWeKo=";
+-
+-  meta = {
+-    description = "Useful clipboard manager TUI for Unix";
+-    homepage = "https://github.com/savedra1/clipse";
+-    license = lib.licenses.mit;
+-    mainProgram = "clipse";
+-    maintainers = [ lib.maintainers.savedra1 ];
+-  };
+-}
++  version = "1.2.0";
++
++  tags =
++    if stdenv.hostPlatform.isDarwin then
++      [ "darwin" ]
++    else if enableWayland then
++      [ "wayland" ]
++    else if enableX11 then
++      [ "linux" ]
++    else
++      [ ];
++
++  cgoEnabled = enableX11 || stdenv.hostPlatform.isDarwin;
++
++  packageName = if enableX11 then "${pname}-x11" else pname;
++in
++(
++  assert lib.assertMsg (
++    stdenv.hostPlatform.isLinux -> (lib.xor enableX11 enableWayland)
++  ) "Exactly one of enableWayland, enableX11 must be true";
++
++  buildGoModule {
++    pname = packageName;
++    inherit version;
++
++    src = fetchFromGitHub {
++      owner = "savedra1";
++      repo = "clipse";
++      rev = "v${version}";
++      hash = "sha256-17ZzmgXm8aJGG4D48wJv+rBCvJZMH3b2trHwhTqwb8s=";
++    };
++
++    vendorHash = "sha256-6lOUSRo1y4u8+8G/L6BvhU052oYrsthqxrsgUtbGhYM=";
++
++    inherit tags;
++
++    env = {
++      CGO_ENABLED = if cgoEnabled then "1" else "0";
++    };
++
++    meta = {
++      description = "Useful clipboard manager TUI for Unix";
++      homepage = "https://github.com/savedra1/clipse";
++      license = lib.licenses.mit;
++      mainProgram = "clipse";
++      maintainers = [ lib.maintainers.savedra1 ];
++    };
++  }
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69aeee083d1c..72cb18671bc5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14154,4 +14154,9 @@ with pkgs;
+   gpac-unstable = callPackage ../by-name/gp/gpac/package.nix {
+     releaseChannel = "unstable";
+   };
++
++  clipse-x11 = callPackage ../by-name/cl/clipse/package.nix {
++    enableWayland = false;
++    enableX11 = true;
++  };
+ }
