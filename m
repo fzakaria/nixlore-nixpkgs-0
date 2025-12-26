@@ -1,21 +1,17 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-tailscale-exporter: 0.2.5 -> 0.3.0
-Date: Fri, 26 Dec 2025 19:23:34 +0000
-Message-ID: <474348.c3693267765@nixpkgs.nixlore.dev>
-In-Reply-To: <474348@nixpkgs.nixlore.dev>
-References: <474348@nixpkgs.nixlore.dev>
+Subject: fix: `nixosTests.gitlab.runner` should test also on `aarch`.
+Date: Fri, 26 Dec 2025 19:23:48 +0000
+Message-ID: <474409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474348#issuecomment-3693267765
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474409
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be possible to get it also for aarch64 Darwin and Linux? 🙃
->
->@squat
+Currently the `nixosTests.gitlab.runner` on `master` uses fixed container images hashes only for `x86_64-linux`, it would be
+nice to also have it tested on `aarch`.
 
-@koalalorenzo it's already configured to build for aarch64 on both Darwin and Linux ❤️ you can see the available build targets here: https://search.nixos.org/packages?channel=25.11&show=prometheus-tailscale-exporter&query=tailscale-exporter
-
-I only checked off the x86_64-linux box in the PR description because that's the only platform I manually tested the fix on locally, though the PR fixes the build for every platform.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474409
