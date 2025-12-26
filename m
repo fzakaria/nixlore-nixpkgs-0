@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.4.5 -> 1.4.6
-Date: Fri, 26 Dec 2025 22:06:23 +0000
-Message-ID: <474384.c3693414619@nixpkgs.nixlore.dev>
-In-Reply-To: <474384@nixpkgs.nixlore.dev>
-References: <474384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM.plasticscm-client-core: improve eval failure
+Date: Fri, 26 Dec 2025 22:06:57 +0000
+Message-ID: <474447.c3693415075@nixpkgs.nixlore.dev>
+In-Reply-To: <474447@nixpkgs.nixlore.dev>
+References: <474447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474384#issuecomment-3693414619
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474447#issuecomment-3693415075
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,32 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 474384`
-Commit: `0005fb136e9b0cb0cbffebe859a648867370e372`
+Command: `nixpkgs-review pr 474447`
+Commit: `f51f77aa3aa8f1345ca80933d11fe5bde310f73c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- btop
-- btop-cuda
-- btop-rocm
-- hyprpanel
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- btop
-- btop-cuda
-- hyprpanel
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- btop
-- btop-cuda
+- nixpkgs-manual
