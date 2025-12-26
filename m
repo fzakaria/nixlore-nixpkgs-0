@@ -1,15 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.FinanceQuote: 1.67 -> 1.68
-Date: Fri, 26 Dec 2025 10:26:42 +0000
-Message-ID: <474232.merged.1766744802@nixpkgs.nixlore.dev>
-In-Reply-To: <474232@nixpkgs.nixlore.dev>
-References: <474232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-sendxmpp: 0.15.3 -> 0.15.4
+Date: Fri, 26 Dec 2025 10:29:44 +0000
+Message-ID: <474264.r3613242829@nixpkgs.nixlore.dev>
+In-Reply-To: <474264@nixpkgs.nixlore.dev>
+References: <474264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474232
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474264#pullrequestreview-3613242829
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as d1f59fc2af6bca22aac05e63a0b2274077847403.
+Approved.
+
+Tests pass locally.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
