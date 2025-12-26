@@ -1,17 +1,28 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fix: `nixosTests.gitlab.runner` should test also on `aarch`.
-Date: Fri, 26 Dec 2025 19:23:48 +0000
-Message-ID: <474409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ivpn-service: Add v2ray support
+Date: Fri, 26 Dec 2025 19:26:27 +0000
+Message-ID: <474377.c3693270517@nixpkgs.nixlore.dev>
+In-Reply-To: <474377@nixpkgs.nixlore.dev>
+References: <474377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474409
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474377#issuecomment-3693270517
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the `nixosTests.gitlab.runner` on `master` uses fixed container images hashes only for `x86_64-linux`, it would be
-nice to also have it tested on `aarch`.
+Thanks for the PR!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/474409
+Have you had success using v2ray on this branch?
+Having tried it just now, I ran into an error:
+
+```
+❯ nix run github:nixos/nixpkgs/refs/pull/474377/head#ivpn -- connect -v2ray quic -p wireguard -fastest
+[...]
+Error: failed to connect: V2Ray binary: stat /nix/store/dgpk1pn9ykm6y1k1rj1i53ja7y9qiwf9-ivpn-service-3.15.0/v2ray/v2ray: no such file or directory
+```
+
+I also couldn't find a `v2ray` build tag anywhere in the codebase, could you point me to where you got that from?
+
+I believe that in order to build with `v2ray`, we'd need to pull in the nix packaged version of it and make `ivpn` find it like it does `obfs4proxy` and similar, [see here](https://github.com/NixOS/nixpkgs/blob/3e2499d5539c16d0d173ba53552a4ff8547f4539/pkgs/by-name/iv/ivpn-service/package.nix#L51)
