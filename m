@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/snmptrapd: init
-Date: Fri, 26 Dec 2025 14:41:40 +0000
-Message-ID: <472280.c3692960512@nixpkgs.nixlore.dev>
-In-Reply-To: <472280@nixpkgs.nixlore.dev>
-References: <472280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2025-12-18
+Date: Fri, 26 Dec 2025 15:01:01 +0000
+Message-ID: <472459.c3692980635@nixpkgs.nixlore.dev>
+In-Reply-To: <472459@nixpkgs.nixlore.dev>
+References: <472459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472280#issuecomment-3692960512
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472459#issuecomment-3692980635
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should probably add the new module to the release notes of 26.05. Example: #462287
+Should be fixed if you rebase.
