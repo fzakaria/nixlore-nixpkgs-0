@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.4.5 -> 1.4.6
-Date: Fri, 26 Dec 2025 22:12:17 +0000
-Message-ID: <474384.merged.1766787137@nixpkgs.nixlore.dev>
-In-Reply-To: <474384@nixpkgs.nixlore.dev>
-References: <474384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 0.7.3 -> 0.7.4
+Date: Fri, 26 Dec 2025 22:12:32 +0000
+Message-ID: <474206.r3613918804@nixpkgs.nixlore.dev>
+In-Reply-To: <474206@nixpkgs.nixlore.dev>
+References: <474206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474384
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474206#pullrequestreview-3613918804
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab553c8fc700c6d07534be63ad7a13f3c99b9183.
+Approved.
+
+Reviewed-by: tlvince <tlvince@users.noreply.github.com>
