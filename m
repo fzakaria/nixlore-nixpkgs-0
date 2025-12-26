@@ -1,42 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsinfo: 0.1.51 -> 0.1.52
-Date: Fri, 26 Dec 2025 12:20:53 +0000
-Message-ID: <474319.patch.56109d976a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <474319@nixpkgs.nixlore.dev>
-References: <474319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb_*: fix build of older versions
+Date: Fri, 26 Dec 2025 12:20:56 +0000
+Message-ID: <474275.c3692795279@nixpkgs.nixlore.dev>
+In-Reply-To: <474275@nixpkgs.nixlore.dev>
+References: <474275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474319/commits/56109d976a9a5cf051485875c0e43d9fb6381667
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474275#issuecomment-3692795279
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlsinfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tl/tlsinfo/package.nix b/pkgs/by-name/tl/tlsinfo/package.nix
-index 522fe50daf82..ae800d52fbcc 100644
---- a/pkgs/by-name/tl/tlsinfo/package.nix
-+++ b/pkgs/by-name/tl/tlsinfo/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "tlsinfo";
--  version = "0.1.51";
-+  version = "0.1.52";
- 
-   src = fetchFromGitHub {
-     owner = "paepckehh";
-     repo = "tlsinfo";
-     tag = "v${version}";
--    hash = "sha256-UD/dy8pEulsoNOC5W+hkC+n4y8SjpZ0QOOECGPVy1ws=";
-+    hash = "sha256-ZAK8F6qQo3lAwtal1fh7OVLYC3gjBTeLQPQQjrmfTSM=";
-   };
- 
--  vendorHash = "sha256-SkCuyYUwVcbCDSN0NtX29BNP/pPlFHqo0jU0Qo02mNk=";
-+  vendorHash = "sha256-2jO7pd90gD0CWrj18gOwK7vBVKDeWARzvkcutOlmggc=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474275 -p rocksdb_6_23 -p rocksdb_7_10 -p rocksdb_8_11 -p rocksdb_8_3 -p rocksdb_9_10`
+Commit: [`fc9d8731467bfc07ae05222790257dbf7942d227`](https://github.com/NixOS/nixpkgs/commit/fc9d8731467bfc07ae05222790257dbf7942d227) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc9d8731467bfc07ae05222790257dbf7942d227..pull/474275/head))
+Merge: [`ae079c9a780168befd9dfcd27d83a6217fffd603`](https://github.com/NixOS/nixpkgs/commit/ae079c9a780168befd9dfcd27d83a6217fffd603)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20520939274
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- rocksdb_6_23
+- rocksdb_6_23.tools (rocksdb_6_23.tools.tools)
+- rocksdb_7_10
+- rocksdb_7_10.tools (rocksdb_7_10.tools.tools)
+- rocksdb_8_11
+- rocksdb_8_11.tools (rocksdb_8_11.tools.tools)
+- rocksdb_8_3
+- rocksdb_8_3.tools (rocksdb_8_3.tools.tools)
+- rocksdb_9_10
+- rocksdb_9_10.tools (rocksdb_9_10.tools.tools)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- rocksdb_6_23
+- rocksdb_6_23.tools (rocksdb_6_23.tools.tools)
+- rocksdb_7_10
+- rocksdb_7_10.tools (rocksdb_7_10.tools.tools)
+- rocksdb_8_11
+- rocksdb_8_11.tools (rocksdb_8_11.tools.tools)
+- rocksdb_8_3
+- rocksdb_8_3.tools (rocksdb_8_3.tools.tools)
+- rocksdb_9_10
+- rocksdb_9_10.tools (rocksdb_9_10.tools.tools)
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 10 packages built:
+
+- rocksdb_6_23
+- rocksdb_6_23.tools (rocksdb_6_23.tools.tools)
+- rocksdb_7_10
+- rocksdb_7_10.tools (rocksdb_7_10.tools.tools)
+- rocksdb_8_11
+- rocksdb_8_11.tools (rocksdb_8_11.tools.tools)
+- rocksdb_8_3
+- rocksdb_8_3.tools (rocksdb_8_3.tools.tools)
+- rocksdb_9_10
+- rocksdb_9_10.tools (rocksdb_9_10.tools.tools)
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 10 packages built:
+
+- rocksdb_6_23
+- rocksdb_6_23.tools (rocksdb_6_23.tools.tools)
+- rocksdb_7_10
+- rocksdb_7_10.tools (rocksdb_7_10.tools.tools)
+- rocksdb_8_11
+- rocksdb_8_11.tools (rocksdb_8_11.tools.tools)
+- rocksdb_8_3
+- rocksdb_8_3.tools (rocksdb_8_3.tools.tools)
+- rocksdb_9_10
+- rocksdb_9_10.tools (rocksdb_9_10.tools.tools)
