@@ -1,27 +1,27 @@
-From: "mattkang" <mattkang@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gurk-rs: 0.6.4 -> 0.8.0
-Date: Fri, 26 Dec 2025 11:31:53 +0000
-Message-ID: <474301.c3692738859@nixpkgs.nixlore.dev>
-In-Reply-To: <474301@nixpkgs.nixlore.dev>
-References: <474301@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 11:34:11 +0000
+Message-ID: <474301.rc2648069502@nixpkgs.nixlore.dev>
+In-Reply-To: <474301.patch.919240a185fc@nixpkgs.nixlore.dev>
+References: <474301@nixpkgs.nixlore.dev> <474301.patch.919240a185fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474301#issuecomment-3692738859
-X-GitHub-Login: mattkang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474301#discussion_r2648069502
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gu/gurk-rs/package.nix b/pkgs/by-name/gu/gurk-rs/package.nix
+> @@ -10,25 +10,24 @@
+> [...]
+>    nix-update-script,
+> -  gurk-rs,
+>  }:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "gurk-rs";
+> -  version = "0.6.4";
+> +  version = "0.8.0-dev";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474301`
-Commit: `719ac91c32af2bd74962bbfe824eb86639f673c7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gurk-rs
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
