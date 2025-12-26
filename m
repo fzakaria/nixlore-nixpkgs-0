@@ -1,37 +1,43 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/31]_jasmin-compiler:_2025.06.2_=E2=86=92_2025.06.3?=
-Date: Fri, 26 Dec 2025 20:15:15 +0000
-Message-ID: <474419.patch.e1e73089ae0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/31] rumdl: 0.0.195 -> 0.0.203
+Date: Fri, 26 Dec 2025 20:15:16 +0000
+Message-ID: <474419.patch.cc13468e5499@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/e1e73089ae0a0a651765d4ea8d1947cb52f94687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/cc13468e549902e1b75518c5b2e4c0d4d78c83cc
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95c0cfdc1c5e8ed33a30c581bb71389f4af75b84)
+(cherry picked from commit 80f8ebf1cb8cf0d1fff5bc22fc82937a20fc7b2a)
 ---
- pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
-index 81c386202ce9..f261f62f6b0d 100644
---- a/pkgs/by-name/ja/jasmin-compiler/package.nix
-+++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index 6f9644e0b74f..a28dcaca7afc 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -9,16 +9,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jasmin-compiler";
--  version = "2025.06.2";
-+  version = "2025.06.3";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.0.195";
++  version = "0.0.203";
  
-   src = fetchurl {
-     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
--    hash = "sha256-qg0h9TLBVgoJOSRM/RyEFLorQsnRQDlg9FhQBEbLHrs=";
-+    hash = "sha256-56r9iR61TonUHZ19G72p3bHN3F/fA1nYjCt7QXrko5s=";
+   src = fetchFromGitHub {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-g0cbn+VhSqCiSLxVHMpWoTzBaM9zkK4Neo3Z91ts8ic=";
++    hash = "sha256-co+DlgUUxHR77wXCapzCSScImL3NPzFXM5d1YFPZxgk=";
    };
  
-   nativeBuildInputs = with ocamlPackages; [
+-  cargoHash = "sha256-sK7HM0lTQFTCCS7dC/Q3+XyskepGBM3r3GORsA0zgsw=";
++  cargoHash = "sha256-gZw1DsKsIh4xeovJYj3lgQ+2cqqy8GfkEhtDfgq7LWs=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
