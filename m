@@ -1,15 +1,22 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.2.36 -> 0.2.37
-Date: Fri, 26 Dec 2025 16:30:33 +0000
-Message-ID: <473791.c3693082105@nixpkgs.nixlore.dev>
-In-Reply-To: <473791@nixpkgs.nixlore.dev>
-References: <473791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix nolibc build
+Date: Fri, 26 Dec 2025 16:34:48 +0000
+Message-ID: <473755.rc2648433746@nixpkgs.nixlore.dev>
+In-Reply-To: <473755.patch.8c4fa80840cc@nixpkgs.nixlore.dev>
+References: <473755@nixpkgs.nixlore.dev> <473755.patch.8c4fa80840cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473791#issuecomment-3693082105
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473755#discussion_r2648433746
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -61,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+>          ''
+>          + ''
+>            cp -r ${monorepoSrc}/compiler-rt "$out"
+> +          cp -r ${monorepoSrc}/llvm "$out"
+
+Will this lead to rebuilding extra stuff that was already built in libllvm?
