@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuban: 0.3.0 -> 0.4.0
-Date: Fri, 26 Dec 2025 21:13:20 +0000
-Message-ID: <473525.r3613890183@nixpkgs.nixlore.dev>
-In-Reply-To: <473525@nixpkgs.nixlore.dev>
-References: <473525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.2.3 -> 0.2.4
+Date: Fri, 26 Dec 2025 21:14:21 +0000
+Message-ID: <473547.r3613890721@nixpkgs.nixlore.dev>
+In-Reply-To: <473547@nixpkgs.nixlore.dev>
+References: <473547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473525#pullrequestreview-3613890183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473547#pullrequestreview-3613890721
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
