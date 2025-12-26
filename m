@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvapich: 2.3.7 -> 4.1
-Date: Fri, 26 Dec 2025 20:12:13 +0000
-Message-ID: <474418.c3693315717@nixpkgs.nixlore.dev>
-In-Reply-To: <474418@nixpkgs.nixlore.dev>
-References: <474418@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ibus march, mtune
+Date: Fri, 26 Dec 2025 20:14:01 +0000
+Message-ID: <474411.c3693318265@nixpkgs.nixlore.dev>
+In-Reply-To: <474411@nixpkgs.nixlore.dev>
+References: <474411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474418#issuecomment-3693315717
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474411#issuecomment-3693318265
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build scalapack
+This is not a build failure with the standard package, you're asking for an enhancement with your custom flags - that's not an opinion, just fact.
