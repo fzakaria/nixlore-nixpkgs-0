@@ -1,41 +1,45 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isc-cron: fix build with gcc 15
-Date: Fri, 26 Dec 2025 07:07:47 +0000
-Message-ID: <474261.patch.46b7ce62b380@nixpkgs.nixlore.dev>
-In-Reply-To: <474261@nixpkgs.nixlore.dev>
-References: <474261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wechat: fix linux, 4.1.6.11-33044 -> 4.1.6.37-33433 for darwin
+Date: Fri, 26 Dec 2025 07:09:03 +0000
+Message-ID: <474257.c3692312612@nixpkgs.nixlore.dev>
+In-Reply-To: <474257@nixpkgs.nixlore.dev>
+References: <474257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474261/commits/46b7ce62b380746e610938421e3476e7d56f0d1e
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474257#issuecomment-3692312612
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isc-cron/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/is/isc-cron/package.nix b/pkgs/by-name/is/isc-cron/package.nix
-index fb9b58c586f7..21409812255b 100644
---- a/pkgs/by-name/is/isc-cron/package.nix
-+++ b/pkgs/by-name/is/isc-cron/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  fetchpatch,
-   fetchurl,
-   stdenv,
-   replaceVars,
-@@ -28,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
-         "/bin"
-       ];
-     })
-+    # Fix build with gcc 15
-+    (fetchpatch {
-+      url = "https://github.com/vixie/cron/commit/3ce0c3acdf086a82638818635961c70cba2b6ba7.patch";
-+      hash = "sha256-d1vN3TGAAOMlWpMZKnHU/RlZ5pBOl3+IXjZ4UALVqLI=";
-+    })
-   ];
- 
-   makeFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474257`
+Commit: [`68b0b551e9d8d36884e5954b4a34a755d8803eb3`](https://github.com/NixOS/nixpkgs/commit/68b0b551e9d8d36884e5954b4a34a755d8803eb3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68b0b551e9d8d36884e5954b4a34a755d8803eb3..pull/474257/head))
+Merge: [`cb9e8b025a01d8fa3cfb5b4b0357031013fdf6f0`](https://github.com/NixOS/nixpkgs/commit/cb9e8b025a01d8fa3cfb5b4b0357031013fdf6f0)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20517932069
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wechat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wechat
