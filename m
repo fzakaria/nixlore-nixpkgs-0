@@ -1,15 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: 0.8.7 -> 0.9.0
-Date: Thu, 25 Dec 2025 18:32:30 +0000
-Message-ID: <465805.c3691659569@nixpkgs.nixlore.dev>
-In-Reply-To: <465805@nixpkgs.nixlore.dev>
-References: <465805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duat: 0.7.7 -> 0.10.0
+Date: Fri, 26 Dec 2025 23:49:47 +0000
+Message-ID: <465828.c3693486766@nixpkgs.nixlore.dev>
+In-Reply-To: <465828@nixpkgs.nixlore.dev>
+References: <465828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465805#issuecomment-3691659569
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465828#issuecomment-3693486766
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind to backport this to stable? The package is broken there.
+> @yzhou216 Could you please either figure out a Nix way to cleanly compile its configuration, or remove it?
+
+Do you mean to add cargo and rustc as dependencies?
