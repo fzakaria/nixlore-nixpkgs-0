@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.streamlit: 1.51.0 -> 1.52.2
-Date: Fri, 26 Dec 2025 18:41:24 +0000
-Message-ID: <474396.patch.28d644ef826d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] xnec2c: 4.4.17 -> 4.4.18
+Date: Fri, 26 Dec 2025 18:41:25 +0000
+Message-ID: <474396.patch.590fe62f1025@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/28d644ef826d802702c119e3d4ca3ecff143bc42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/590fe62f1025eccc201af8847050131a4a0fb223
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/streamlit/default.nix | 4 ++--
+ pkgs/by-name/xn/xnec2c/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index 8bf44bcddf16..75336df4a048 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -29,14 +29,14 @@
+diff --git a/pkgs/by-name/xn/xnec2c/package.nix b/pkgs/by-name/xn/xnec2c/package.nix
+index ea2e3a0076ba..78873adc504f 100644
+--- a/pkgs/by-name/xn/xnec2c/package.nix
++++ b/pkgs/by-name/xn/xnec2c/package.nix
+@@ -16,13 +16,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
  
- buildPythonPackage rec {
-   pname = "streamlit";
--  version = "1.51.0";
-+  version = "1.52.2";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xnec2c";
+-  version = "4.4.17";
++  version = "4.4.18";
  
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HnQqnAtpj0Zsb1v1jTM77aWh++jeZgdDl2eRtcFEbvY=";
-+    hash = "sha256-ZKTdqLxc3Te/1JDpO7U9o1qu+Ub8/Cg6eYDazfFlEIs=";
+   src = fetchFromGitHub {
+     owner = "KJ7LNW";
+     repo = "xnec2c";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZxKpClB5IBfcpIOJsGVSiZU8WGu/8Yzeru96uCKkCGQ=";
++    hash = "sha256-bmbSuk/bgjLVs6IOIYpOTdeDCYKTZbsCgMv57cLKsEw=";
    };
  
-   patches = [
+   nativeBuildInputs = [
