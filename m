@@ -1,57 +1,42 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netdata: add netdata to system path
-Date: Fri, 26 Dec 2025 03:11:55 +0000
-Message-ID: <474234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netdata: add netdata to system path
+Date: Fri, 26 Dec 2025 03:11:56 +0000
+Message-ID: <474234.patch.24dfc7b41ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <474234@nixpkgs.nixlore.dev>
+References: <474234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474234/commits/24dfc7b41ca3b8896d41413766ba059fe204f3c7
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the netdata package to `PATH` so you can use the `netdatacli` without needing to figure out the path.
-
-Also simplified the module config.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/services/monitoring/netdata.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474234
-base-commit: 34d1d6dab137dd1d8b8a6b5be18b774b6f2d0126
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 6c53a3bb8315..6f107a2fd5b8 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -266,8 +266,17 @@ in
+     services.netdata.configDir.".opt-out-from-anonymous-statistics" = lib.mkIf (
+       !cfg.enableAnalyticsReporting
+     ) (pkgs.writeText ".opt-out-from-anonymous-statistics" "");
+-    environment.etc."netdata/netdata.conf".source = configFile;
+-    environment.etc."netdata/conf.d".source = configDirectory;
++
++    environment = {
++      etc = {
++        "netdata/netdata.conf".source = configFile;
++        "netdata/conf.d".source = configDirectory;
++      };
++
++      systemPackages = [
++        cfg.package
++      ];
++    };
+ 
+     systemd.tmpfiles.settings = lib.mkIf cfg.package.withNdsudo {
+       "95-netdata-ndsudo" = {
