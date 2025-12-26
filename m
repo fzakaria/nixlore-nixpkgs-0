@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-sendxmpp: 0.15.3 -> 0.15.4
-Date: Fri, 26 Dec 2025 09:14:44 +0000
-Message-ID: <474264.c3692532515@nixpkgs.nixlore.dev>
-In-Reply-To: <474264@nixpkgs.nixlore.dev>
-References: <474264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.195 -> 0.0.203
+Date: Fri, 26 Dec 2025 09:14:47 +0000
+Message-ID: <474267.c3692532582@nixpkgs.nixlore.dev>
+In-Reply-To: <474267@nixpkgs.nixlore.dev>
+References: <474267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474264#issuecomment-3692532515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474267#issuecomment-3692532582
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpds wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jpds is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+@NixOS/nixpkgs-merge-bot merge
