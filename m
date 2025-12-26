@@ -1,80 +1,55 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] knot-resolver*_6: simplify path overrides
-Date: Fri, 26 Dec 2025 18:41:10 +0000
-Message-ID: <474396.patch.694bd7cf8f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] apk-tools: 2.14.10 -> 3.0.3
+Date: Fri, 26 Dec 2025 18:41:11 +0000
+Message-ID: <474396.patch.1e713ac2fbc0@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/694bd7cf8f7971b8311ccbd5ab0efb542e63bd9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/1e713ac2fbc0def6a418e393b85f8c77ff248dad
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add zstd to prevent build failure.
 ---
- .../by-name/kn/knot-resolver-manager_6/package.nix |  1 -
- pkgs/by-name/kn/knot-resolver_6/package.nix        | 12 ++----------
- pkgs/by-name/kn/knot-resolver_6/paths.patch        | 14 ++++++++++++++
- 3 files changed, 16 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/by-name/kn/knot-resolver_6/paths.patch
+ pkgs/tools/package-management/apk-tools/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-index c7c6f7d7f493..3d3b4c89d326 100644
---- a/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver-manager_6/package.nix
-@@ -23,7 +23,6 @@ python3Packages.buildPythonPackage {
-   # But the install-time etc differs from a sensible run-time etc.
-   postPatch = ''
-     substitute '${knot-resolver.unwrapped.config_py}'/knot_resolver/constants.py ./python/knot_resolver/constants.py \
--      --replace-fail '${knot-resolver.unwrapped.out}/etc' '/etc' \
-       --replace-fail '${knot-resolver.unwrapped.out}/sbin' '${knot-resolver}/bin'
-   ''
-   # On non-Linux let's simplify construction of the knot-resolver command line,
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-index f961f28e4209..b49175965034 100644
---- a/pkgs/by-name/kn/knot-resolver_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -56,20 +56,12 @@ let
-         excludes = [ "NEWS" ];
-         hash = "sha256-3w33v8UfhGdA50BlkfHpQLFxg+5ELk0lp7RzgvkSzK8=";
-       })
-+      # Install-time paths sometimes differ from run-time paths in nixpkgs.
-+      ./paths.patch
-     ];
+diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
+index 3823a384c777..2a4ab60ee1a7 100644
+--- a/pkgs/tools/package-management/apk-tools/default.nix
++++ b/pkgs/tools/package-management/apk-tools/default.nix
+@@ -6,20 +6,21 @@
+   scdoc,
+   openssl,
+   zlib,
++  zstd,
+   luaSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
+   lua,
+ }:
  
--    # Path fixups for the NixOS service.
-     # systemd Exec* options are difficult to override in NixOS *if present*, so we drop them.
-     postPatch = ''
--      patch meson.build <<EOF
--      @@ -50,2 +50,3 @@
--      -systemd_work_dir = prefix / get_option('localstatedir') / 'lib' / 'knot-resolver'
--      -systemd_cache_dir = prefix / get_option('localstatedir') / 'cache' / 'knot-resolver'
--      +systemd_work_dir  = '/var/lib/knot-resolver'
--      +systemd_cache_dir = '/var/cache/knot-resolver'
--      +run_dir = '/run/knot-resolver'
--      EOF
--
-       sed -e '/^ExecStart=/d' -e '/^ExecReload=/d' \
-         -i systemd/knot-resolver.service.in
-     ''
-diff --git a/pkgs/by-name/kn/knot-resolver_6/paths.patch b/pkgs/by-name/kn/knot-resolver_6/paths.patch
-new file mode 100644
-index 000000000000..75d2fcea9c57
---- /dev/null
-+++ b/pkgs/by-name/kn/knot-resolver_6/paths.patch
-@@ -0,0 +1,14 @@
-+--- a/meson.build
-++++ b/meson.build
-+@@ -50,2 +50,3 @@
-+-systemd_work_dir = prefix / get_option('localstatedir') / 'lib' / 'knot-resolver'
-+-systemd_cache_dir = prefix / get_option('localstatedir') / 'cache' / 'knot-resolver'
-++systemd_work_dir  = '/var/lib/knot-resolver'
-++systemd_cache_dir = '/var/cache/knot-resolver'
-++run_dir = '/run/knot-resolver'
-+
-+--- a/python/knot_resolver/constants.py.in
-++++ b/python/knot_resolver/constants.py.in
-+@@ -12 +12 @@
-+-ETC_DIR = Path("@etc_dir@")
-++ETC_DIR = Path("/etc/knot-resolver")
+ stdenv.mkDerivation rec {
+   pname = "apk-tools";
+-  version = "2.14.10";
++  version = "3.0.3";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.alpinelinux.org";
+     owner = "alpine";
+     repo = "apk-tools";
+     rev = "v${version}";
+-    sha256 = "sha256-9TSkcJe7FVdTtfcCmwp+IWMYa/OL9OXJwPcKLyj5AAA=";
++    sha256 = "sha256-ydqJiLkz80TQGyf9m/l8HSXfoTAvi0av7LHETk1c0GI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     openssl
+     zlib
++    zstd
+   ]
+   ++ lib.optional luaSupport lua;
+   strictDeps = true;
