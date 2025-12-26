@@ -1,34 +1,40 @@
-From: "ralichkov" <ralichkov@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glance: add `configFile` option
-Date: Fri, 26 Dec 2025 19:33:00 +0000
-Message-ID: <473922.rc2648591941@nixpkgs.nixlore.dev>
-In-Reply-To: <473922.rc2646756560@nixpkgs.nixlore.dev>
-References: <473922@nixpkgs.nixlore.dev> <473922.rc2646756560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildHomeAssistantComponent: reintroduce nativeCheckInputs
+Date: Fri, 26 Dec 2025 19:42:08 +0000
+Message-ID: <473565.c3693285178@nixpkgs.nixlore.dev>
+In-Reply-To: <473565@nixpkgs.nixlore.dev>
+References: <473565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473922#discussion_r2648591941
-X-GitHub-Login: ralichkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473565#issuecomment-3693285178
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
-> @@ -99,6 +99,16 @@ in
-> [...]
->  
-> +    configFile = mkOption {
-> +      type = types.nullOr types.path;
-> +      default = null;
-> +      example = lib.literalExpression "./glance.yaml";
-> +      description = ''
-> +        Path to a YAML configuration file for Glance.
-> +        If set, `services.glance.settings` will be ignored.
+## `nixpkgs-review` result
 
-In this case:
-1. `services.glance.settings` is  not nullable
-2. Its default value is actually a populated attribute set
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Without any user configuration, `cfg.settings` evaluates to:
-```nix
-{"pages":[{"columns":[{"size":"full","widgets":[{"type":"calendar"}]}],"name":"Calendar"}],"server":{"host":"127.0.0.1","port":8080}}
-```
+Command: `nixpkgs-review pr 473565`
+Commit: `72698607a136ecef14ce60cc7d2b682c4addda37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- home-assistant-custom-components.dreo
+- home-assistant-custom-components.elegoo_printer
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.mypyllant
+- home-assistant-custom-components.octopus_energy
+- home-assistant-custom-components.oref_alert
+- home-assistant-custom-components.pirate-weather
+- home-assistant-custom-components.scene_presets
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.yandex-station
