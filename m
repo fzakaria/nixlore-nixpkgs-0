@@ -1,56 +1,45 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "Stephen Huan" <stephen.huan@cgdct.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ltspice: 26.0.0 -> 26.0.1
-Date: Fri, 26 Dec 2025 20:17:00 +0000
-Message-ID: <474421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ltspice: 26.0.0 -> 26.0.1
+Date: Fri, 26 Dec 2025 20:17:01 +0000
+Message-ID: <474421.patch.1b17aa203a8c@nixpkgs.nixlore.dev>
+In-Reply-To: <474421@nixpkgs.nixlore.dev>
+References: <474421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474421/commits/1b17aa203a8cf69e415ef3152b527bf4ed47f218
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit c11f176a3b58aa25dfa7556ba5e78e2f706b8f67)
-manual backport since ltspice is broken right now on stable
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/lt/ltspice/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474421
-base-commit: 807fc8f01652591d91381c6f1a76b3535e31b0a4
+diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
+index dcb6e4fafced..88440254f8b6 100644
+--- a/pkgs/by-name/lt/ltspice/package.nix
++++ b/pkgs/by-name/lt/ltspice/package.nix
+@@ -11,10 +11,10 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ltspice";
+-  version = "24.1.10";
++  version = "26.0.1";
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20251117140534if_/https://ltspice.analog.com/software/LTspice64.msi";
+-    hash = "sha256-2t/6idUniSRHLdJQ+5OuvcRNGRIs2PR0iiezpZ0ovY8=";
++    url = "https://ltspice.analog.com/download/${finalAttrs.version}/LTspice64.msi";
++    hash = "sha256-7DUCZpftMtKuV7F746PIh3tjH2QrZjJkkamAjEfsAIE=";
+   };
+   dontUnpack = true;
+   dontConfigure = true;
+@@ -81,6 +81,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "SPICE simulator, schematic capture and waveform viewer";
+     homepage = "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html";
++    changelog = "https://ltspice.analog.com/download/updates.txt";
+     license = lib.licenses.unfree;
+     mainProgram = "ltspice";
+     maintainers = [ lib.maintainers.zimward ];
