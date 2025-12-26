@@ -1,27 +1,24 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasso: 2.8.2 -> 2.9.0
-Date: Fri, 26 Dec 2025 17:44:12 +0000
-Message-ID: <474281.rc2648496509@nixpkgs.nixlore.dev>
-In-Reply-To: <474281.patch.5d0faf7d3a78@nixpkgs.nixlore.dev>
-References: <474281@nixpkgs.nixlore.dev> <474281.patch.5d0faf7d3a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] Fix OCaml cross-compilation issue for dune and opaline
+Date: Fri, 26 Dec 2025 17:47:51 +0000
+Message-ID: <474386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474281#discussion_r2648496509
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lasso/package.nix b/pkgs/by-name/la/lasso/package.nix
-> @@ -19,31 +19,25 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "https://dev.entrouvert.org/lasso/lasso-${version}.tar.gz";
-> -    hash = "sha256-ahgxv9v49CTHUIq6R7BF1RNB7A/ekSLziwuGsJbvUz4=";
-> +  src = fetchFromGitea {
-> +    domain = "git.entrouvert.org";
-> +    owner = "entrouvert";
-> +    repo = "lasso";
-> +    rev = "v${version}";
+Bot-based backport to `release-25.11`, triggered by a label in #473890.
 
-Shouldn't this be tag instead of rev ?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474386
+base-commit: 807fc8f01652591d91381c6f1a76b3535e31b0a4
