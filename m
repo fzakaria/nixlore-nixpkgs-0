@@ -1,32 +1,82 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcoredbg: 3.1.2-1054 -> 3.1.3-1062
-Date: Fri, 26 Dec 2025 21:47:57 +0000
-Message-ID: <474422.rc2648696151@nixpkgs.nixlore.dev>
-In-Reply-To: <474422.rc2648661558@nixpkgs.nixlore.dev>
-References: <474422@nixpkgs.nixlore.dev> <474422.rc2648661558@nixpkgs.nixlore.dev>
+Subject: nixos/nixos-init: silently skips configured boot-time scripts
+Date: Fri, 26 Dec 2025 21:48:27 +0000
+Message-ID: <474445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474422#discussion_r2648696151
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474445
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netcoredbg/package.nix b/pkgs/by-name/ne/netcoredbg/package.nix
-> @@ -12,17 +12,17 @@
-> [...]
-> +  build = "1062";
-> +  release = "3.1.3";
->    version = "${release}-${build}";
-> -  hash = "sha256-WORGZXbq6d3sxGqyG8oZSwcBoVaD3D56t9K6PJoKFsM=";
-> +  hash = "sha256-Ci4GwHYTCn7BoEG73WsjxyplCCThSF5uVi39lLVZDXY=";
->  
-> -  coreclr-version = "v8.0.16";
-> +  coreclr-version = "v8.0.22";
+### Nixpkgs version
 
-Hmm, ok, I think the issue is that it expects to be able to create files in coreclr source dir, but we pass it as a nix store path, which ofc is read-only.
+- Stable (25.11)
 
-Should be fixable by using `srcs` and `sourceRoot` properly, like shown here https://discourse.nixos.org/t/how-to-create-package-with-multiple-sources/9308/3
-So coreclr should be our second src, `-DCORECLR_DIR` adjusted properly, and the issue should be solved.
+### Describe the bug
 
-In case of problems I should be able to take a look over the weekend.
+Currently, the following options are **silently** ignored when `nixos-init` is enabled:
+
+- `boot.postBootCommands`
+- `powerManagement.powerUpCommands`
+- `system.activationScripts`
+
+Since these options may be configured by other modules, users may be unaware that some functionality has been disabled. Or, they may be unaware that all of these options conflict with `nixos-init`.
+
+### Steps to reproduce
+
+1. Configure one of the options listed above.
+2. Reboot, observing the script executes.
+3. Configure `system.nixos-init.enable = true`.
+4. Reboot, observing the script no longer executes.
+
+### Expected behaviour
+
+Evaluation error on build, indicating that `nixos-init` is incompatible with options that configure scripts to run at boot.
+
+### Additional context
+
+These options can easily be asserted to be empty when `nixos-init` is enabled:
+
+- `boot.postBootCommands` is configured by a few modules in-tree, but it is empty in most systems.
+- `powerManagement.powerUpCommands` is not configured at all in-tree.
+
+But `system.activationScripts` has a lot in it, even when the system is properly configured to use `nixos-init`.
+
+It would be nice to tag each activation script with a flag indicating whether it runs at boot or only during `switch`/`test`, so that `nixos-init` could assert that no activation scripts are required that run at boot. Other features like e.g. `system.etc.overlay` could adjust that flag on the activation scripts.
+
+In this way, instead of asserting that `nixos-init` requires `system.etc.overlay`, we can let that fact emerge from the incompatibility of `nixos-init` with activation scripts.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.60, NixOS, 25.11 (Xantusia), 25.11.20251204.c97c47f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+
+### Notify maintainers
+
+@nikstur 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474445
