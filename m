@@ -1,31 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuwaita-icon-theme: init at unstable-2025-12-04
-Date: Fri, 26 Dec 2025 09:38:13 +0000
-Message-ID: <474120.rc2647918727@nixpkgs.nixlore.dev>
-In-Reply-To: <474120.patch.7d2273a07719@nixpkgs.nixlore.dev>
-References: <474120@nixpkgs.nixlore.dev> <474120.patch.7d2273a07719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wine-staging: 10.18 -> 10.19
+Date: Fri, 26 Dec 2025 09:38:18 +0000
+Message-ID: <474288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474120#discussion_r2647918727
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474288
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neuwaita-icon-theme/package.nix b/pkgs/by-name/ne/neuwaita-icon-theme/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  hicolor-icon-theme,
-> +  gitUpdater,
-> +  color ? null,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "neuwaita-icon-theme";
-> +  version = "unstable-2025-12-04";
+Bot-based backport to `release-25.11`, triggered by a label in #461907.
 
-```suggestion
-  version = "0-unstable-2025-12-04";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-also commit message
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474288
+base-commit: f560ccec6b1116b22e6ed15f4c510997d99d5852
