@@ -1,25 +1,19 @@
-From: "jhrcek" <jhrcek@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.elm-street: fix build, unmark broken
-Date: Fri, 26 Dec 2025 14:44:42 +0000
-Message-ID: <470951.rc2648330771@nixpkgs.nixlore.dev>
-In-Reply-To: <470951.rc2620850629@nixpkgs.nixlore.dev>
-References: <470951@nixpkgs.nixlore.dev> <470951.rc2620850629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Fri, 26 Dec 2025 14:51:51 +0000
+Message-ID: <470883.c3692971000@nixpkgs.nixlore.dev>
+In-Reply-To: <470883@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470951#discussion_r2648330771
-X-GitHub-Login: jhrcek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3692971000
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -214346,8 +214346,8 @@ self: {
->      }:
->      mkDerivation {
->        pname = "elm-street";
-> -      version = "0.2.2.1";
-> -      sha256 = "0hn3fxpmrwb162r8diijg0dp3rpz241nizdcbclq8friii13c3m4";
-> +      version = "0.2.2.2";
-> +      sha256 = "17b44glmry1cm04jwqgsxvi2kq8jmgccwlinq4r95gs0qlchzllx";
+Looks like the issue is in the upstream Nix queries
 
-Thank you, done.
+https://github.com/nvim-treesitter/nvim-treesitter/discussions/8370#discussioncomment-15342640
+
+This is still a blocker, since everyone here uses Nix
