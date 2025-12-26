@@ -1,37 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/29] Revert "haskellPackages.egison-pattern-src-th-mode: remove jailbreak"
-Date: Fri, 26 Dec 2025 11:09:51 +0000
-Message-ID: <474305.patch.56ddb31ca48b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/29] git-annex: update sha256 for 10.20251215
+Date: Fri, 26 Dec 2025 11:09:52 +0000
+Message-ID: <474305.patch.ea971e11e82f@nixpkgs.nixlore.dev>
 In-Reply-To: <474305@nixpkgs.nixlore.dev>
 References: <474305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474305/commits/56ddb31ca48b62ec45fe42390d3a05d465679c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474305/commits/ea971e11e82f46eae11077064b0542bdc83ba679
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6d7e41fa9a6202309ca9935800e57cf58fe1a7ef.
-
-Reason for revert: we need  < 0.2.2 which requires this override.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 155e09153d5b..dddb9f3bb04c 100644
+index dddb9f3bb04c..de5e6135091c 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3129,6 +3129,11 @@ with haskellLib;
-     (addTestToolDepends (with pkgs; [ z3 ]))
-   ];
- 
-+  # 2025-04-09: jailbreak to allow mtl >= 2.3, template-haskell >= 2.17, text >= 1.3
-+  egison-pattern-src-th-mode = warnAfterVersion "0.2.1.2" (
-+    doJailbreak super.egison-pattern-src-th-mode
-+  );
-+
-   # 2025-04-09: jailbreak to allow base >= 4.17, hasql >= 1.6, hasql-transaction-io >= 0.2
-   hasql-streams-core = warnAfterVersion "0.1.0.0" (doJailbreak super.hasql-streams-core);
- 
+@@ -604,7 +604,7 @@ with haskellLib;
+         name = "git-annex-${super.git-annex.version}-src";
+         url = "git://git-annex.branchable.com/";
+         rev = "refs/tags/" + super.git-annex.version;
+-        sha256 = "sha256-+OLFMrqpf1Ooy7CQ9S+N/H5R5+aHQtbO1pYwDF4ln8A=";
++        sha256 = "sha256-Cnkohi1sl7kS4JECCsNDbxXKIWBus1gDcWoO3xZtXoM=";
+         # delete android and Android directories which cause issues on
+         # darwin (case insensitive directory). Since we don't need them
+         # during the build process, we can delete it to prevent a hash
