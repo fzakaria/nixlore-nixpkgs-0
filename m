@@ -1,55 +1,97 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "thtrf" <thtrf@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xtrackcad: init at 5.3.1
-Date: Fri, 26 Dec 2025 18:49:18 +0000
-Message-ID: <474400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xtrackcad: init at 5.3.1
+Date: Fri, 26 Dec 2025 18:49:19 +0000
+Message-ID: <474400.patch.93f2f50ab0b9@nixpkgs.nixlore.dev>
+In-Reply-To: <474400@nixpkgs.nixlore.dev>
+References: <474400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474400/commits/93f2f50ab0b9b2c94135693b2a73a3fd70ad116c
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/projects/xtrkcad-fork/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/xt/xtrackcad/package.nix | 72 +++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/xt/xtrackcad/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474400
-base-commit: 799130bdc8e126fbc417b8a81efa259d10595cc1
+diff --git a/pkgs/by-name/xt/xtrackcad/package.nix b/pkgs/by-name/xt/xtrackcad/package.nix
+new file mode 100644
+index 000000000000..e2f42c133d84
+--- /dev/null
++++ b/pkgs/by-name/xt/xtrackcad/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  cmake,
++  pkg-config,
++  gtk2,
++  pandoc,
++  libsysprof-capture,
++  pcre2,
++  glib,
++  util-linux,
++  libselinux,
++  libsepol,
++  fribidi,
++  libthai,
++  libdatrie,
++  libxdmcp,
++  libdeflate,
++  lerc,
++  xz,
++  zstd,
++  libwebp,
++  inkscape,
++  libzip,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xtrackcad";
++  version = "5.3.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/xtrkcad-fork/xtrkcad-source-${finalAttrs.version}GA.tar.gz";
++    hash = "sha256-WwKgNSwj+QsAEQKcfiw/Eqb2d5QlxMR8H3XWuKDbVyw=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    gtk2
++    pandoc
++    libsysprof-capture
++    pcre2
++    glib
++    util-linux
++    libselinux
++    libsepol
++    fribidi
++    libthai
++    libdatrie
++    libxdmcp
++    libdeflate
++    lerc
++    xz
++    zstd
++    libwebp
++    inkscape
++    libzip
++  ];
++
++  meta = {
++    description = "Model Railway CAD program";
++    homepage = "https://sourceforge.net/projects/xtrkcad-fork/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ thtrf ];
++    mainProgram = "xtrkcad";
++    platforms = lib.platforms.linux;
++  };
++})
