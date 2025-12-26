@@ -1,21 +1,23 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "clason" <clason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Fri, 26 Dec 2025 20:55:54 +0000
-Message-ID: <470883.c3693357474@nixpkgs.nixlore.dev>
-In-Reply-To: <470883@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 21:11:35 +0000
+Message-ID: <470883.rc2648673253@nixpkgs.nixlore.dev>
+In-Reply-To: <470883.rc2628563001@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev> <470883.rc2628563001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3693357474
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#discussion_r2648673253
+X-GitHub-Login: clason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the issue is in the upstream Nix queries
-> 
-> [nvim-treesitter/nvim-treesitter#8370 (reply in thread)](https://github.com/nvim-treesitter/nvim-treesitter/discussions/8370#discussioncomment-15342640)
-> 
-> This is still a blocker, since everyone here uses Nix
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+> @@ -15,30 +14,53 @@ self: super:
+>  let
+>    inherit (neovimUtils) grammarToPlugin;
+>  
+> -  overrides = prev: {
+> +  buildQueries =
 
-https://github.com/nvim-treesitter/nvim-treesitter/pull/8375
+No, that is _not_ the plan. I just added this so people can use it to easily dogfood their own parser and queries. The sole purpose of the project (until the last shred is finally upstreamed and I can burn it in a fire) is to offer a set of curated **matching** parser and queries bundles.
