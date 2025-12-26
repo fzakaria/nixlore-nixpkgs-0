@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-wayland: 1.1.20 -> 1.1.21
-Date: Fri, 26 Dec 2025 11:16:13 +0000
-Message-ID: <469393.merged.1766747773@nixpkgs.nixlore.dev>
-In-Reply-To: <469393@nixpkgs.nixlore.dev>
-References: <469393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] re2c: 4.3 -> 4.3.1
+Date: Fri, 26 Dec 2025 14:03:29 +0000
+Message-ID: <469078.merged.1766757809@nixpkgs.nixlore.dev>
+In-Reply-To: <469078@nixpkgs.nixlore.dev>
+References: <469078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469393
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469078
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c633f572eded8c4f3c75b8010129854ed404a6ce.
+Merged into staging-25.11 as 7069ac4ff363f16002d15dfec7c2bb4db4955e99.
