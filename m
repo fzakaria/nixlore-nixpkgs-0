@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
-Date: Fri, 26 Dec 2025 10:59:13 +0000
-Message-ID: <458884.c3692696121@nixpkgs.nixlore.dev>
-In-Reply-To: <458884@nixpkgs.nixlore.dev>
-References: <458884@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs on/for ppc64
+Date: Fri, 26 Dec 2025 14:28:19 +0000
+Message-ID: <458983.closed.1766759299@nixpkgs.nixlore.dev>
+In-Reply-To: <458983@nixpkgs.nixlore.dev>
+References: <458983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#issuecomment-3692696121
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458983
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/474302
+Closed.
