@@ -1,31 +1,58 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragonfly-reverb: include CLAP and VST3 plugin in derivation output
-Date: Fri, 26 Dec 2025 20:25:06 +0000
-Message-ID: <474373.r3613859550@nixpkgs.nixlore.dev>
-In-Reply-To: <474373@nixpkgs.nixlore.dev>
-References: <474373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.colcon-cd: fix typo to re-enable pythonImportsCheck
+Date: Fri, 26 Dec 2025 20:25:54 +0000
+Message-ID: <474425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474373#pullrequestreview-3613859550
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474425
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-## `nixpkgs-review` result
+Add missing `s`:
+`pythonImportCheck` -> `pythonImportsCheck`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+cc @Amronos
 
-Command: `nixpkgs-review pr 474373`
-Commit: `afbc2317ee899a785f0e06353ab93262031ce498`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dragonfly-reverb
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474425
+base-commit: 54aecdfb06d84cbc3df2cc91bf88626217285feb
