@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.liberty-parser: 0.0.25 -> 0.0.27
-Date: Fri, 26 Dec 2025 21:24:31 +0000
-Message-ID: <473436.r3613896017@nixpkgs.nixlore.dev>
-In-Reply-To: <473436@nixpkgs.nixlore.dev>
-References: <473436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-perplexity: 2025.10.0 -> 2025.12.0
+Date: Fri, 26 Dec 2025 21:24:55 +0000
+Message-ID: <473441.r3613896210@nixpkgs.nixlore.dev>
+In-Reply-To: <473441@nixpkgs.nixlore.dev>
+References: <473441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473436#pullrequestreview-3613896017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473441#pullrequestreview-3613896210
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
