@@ -1,17 +1,17 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: fix typo
-Date: Fri, 26 Dec 2025 20:52:09 +0000
-Message-ID: <474433.r3613877184@nixpkgs.nixlore.dev>
-In-Reply-To: <474433@nixpkgs.nixlore.dev>
-References: <474433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calcmysky: 0.3.5 -> 0.4.0
+Date: Fri, 26 Dec 2025 20:55:29 +0000
+Message-ID: <474434.r3613879072@nixpkgs.nixlore.dev>
+In-Reply-To: <474434@nixpkgs.nixlore.dev>
+References: <474434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474433#pullrequestreview-3613877184
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474434#pullrequestreview-3613879072
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
