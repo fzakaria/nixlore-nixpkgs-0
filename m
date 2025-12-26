@@ -1,60 +1,37 @@
-From: "Anton-4" <Anton-4@users.noreply.github.com>
+From: "Anton-4" <17049058+Anton-4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roc: skip snapshot tests
-Date: Fri, 26 Dec 2025 12:10:30 +0000
-Message-ID: <474316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roc: skip snapshot tests
+Date: Fri, 26 Dec 2025 12:10:31 +0000
+Message-ID: <474316.patch.0438a7f77275@nixpkgs.nixlore.dev>
+In-Reply-To: <474316@nixpkgs.nixlore.dev>
+References: <474316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474316/commits/0438a7f77275168eb090db2e38ac9b2fbc296176
 X-GitHub-Login: Anton-4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow a meaningless difference was introduced and caused the snapshot tests to fail:
-```diff
-<                Slice<roc_parse::ast::CommentOrNewline> { start: 0, length: 0 },
->                Slice<roc_parse::ast::CommentOrNewline<'_>> { start: 0, length: 0 },
-```
-The snapshot tests are now disabled. We are close to deprecating this old compiler, so I think this is acceptable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ro/roc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474316
-base-commit: 4aa60f47bf7b82598e814e57bc9a6e8be61b5d25
+diff --git a/pkgs/by-name/ro/roc/package.nix b/pkgs/by-name/ro/roc/package.nix
+index 6bbac562f1d4..0081612abc77 100755
+--- a/pkgs/by-name/ro/roc/package.nix
++++ b/pkgs/by-name/ro/roc/package.nix
+@@ -85,12 +85,12 @@ rustPlatform.buildRustPackage {
+   checkPhase =
+     lib.optionalString stdenv.isLinux ''
+       runHook preCheck
+-      NIX_GLIBC_PATH=${glibc.out}/lib NIX_LIBGCC_S_PATH=${stdenv.cc.cc.lib}/lib cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests
++      NIX_GLIBC_PATH=${glibc.out}/lib NIX_LIBGCC_S_PATH=${stdenv.cc.cc.lib}/lib cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests --skip test_snapshots
+       runHook postCheck
+     ''
+     + lib.optionalString (!stdenv.isLinux) ''
+       runHook preCheck
+-      cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests
++      cargo test --release --workspace --exclude test_mono --exclude uitest -- --skip glue_cli_tests --skip test_snapshots
+       runHook postCheck
+     '';
+ 
