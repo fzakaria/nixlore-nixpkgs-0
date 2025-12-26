@@ -1,46 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AhuracMusic" <AhuracMusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-gcr: 2.1.30 -> 2.1.31
-Date: Fri, 26 Dec 2025 16:12:34 +0000
-Message-ID: <474372.patch.fe4eff7f7a25@nixpkgs.nixlore.dev>
-In-Reply-To: <474372@nixpkgs.nixlore.dev>
-References: <474372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dragonfly-reverb: include CLAP and VST3 plugin in derivation output
+Date: Fri, 26 Dec 2025 16:16:37 +0000
+Message-ID: <474373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474372/commits/fe4eff7f7a25c7ee35a3840a30100dbaafa080c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474373
+X-GitHub-Login: AhuracMusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-credential-gcr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/do/docker-credential-gcr/package.nix b/pkgs/by-name/do/docker-credential-gcr/package.nix
-index 8decf4d0cb56..f7868d4b9921 100644
---- a/pkgs/by-name/do/docker-credential-gcr/package.nix
-+++ b/pkgs/by-name/do/docker-credential-gcr/package.nix
-@@ -9,20 +9,20 @@
- 
- buildGoModule rec {
-   pname = "docker-credential-gcr";
--  version = "2.1.30";
-+  version = "2.1.31";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
-     tag = "v${version}";
--    hash = "sha256-ZHQLZLw5Qe+60POSxfUZ5nh9punLXHzlXbjrUVR9MKU=";
-+    hash = "sha256-DAqMdVayRRf8MqcE+Vfm3Inh7ja7CjMaHCuvg7/AcUA=";
-   };
- 
-   postPatch = ''
-     rm -rf ./test
-   '';
- 
--  vendorHash = "sha256-eQ9ZsJqW+FF3XHrqaDm254/vdLxR1Mw5wt+TkWqtXBg=";
-+  vendorHash = "sha256-6NLem27nG6SMxxoIWOg5xLyCo8ZDb8kGPSX3TKWi/N4=";
- 
-   env.CGO_ENABLED = 0;
- 
+Dragonfly Reverb is an audio plugin suite available as VST2, VST3, LV2 and CLAP plugin formats. Current derivation for package `dragonfly-reverb` includes LV2 and VST2 versions and omits VST3 and CLAP. This change includes the latter formats in the output of the derivation because VST3 and CLAP are more modern standards for audio plugins, users are likely to prefer using these versions.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474373
+base-commit: cb48717c767376d77c490b2d67f2a6a845deb714
