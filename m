@@ -1,22 +1,15 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add `gabyx` to `gitlab` teams
-Date: Fri, 26 Dec 2025 13:37:27 +0000
-Message-ID: <474333.rc2648255768@nixpkgs.nixlore.dev>
-In-Reply-To: <474333.patch.649fbd076ff1@nixpkgs.nixlore.dev>
-References: <474333@nixpkgs.nixlore.dev> <474333.patch.649fbd076ff1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/hardened/patches/6.12: v6.12.56-hardened1 -> v6.12.61-hardened1
+Date: Fri, 26 Dec 2025 13:44:45 +0000
+Message-ID: <474298.merged.1766756685@nixpkgs.nixlore.dev>
+In-Reply-To: <474298@nixpkgs.nixlore.dev>
+References: <474298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474333#discussion_r2648255768
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474298
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -426,6 +426,7 @@ with lib.maintainers;
->        leona
->        talyz
->        yayayayaka
-> +      gabyx
-
-The maintainer list must be kept alphabetically sorted as stated in the file header (line 28-29). The entry for `gabyx` should be placed before `krav` to maintain alphabetical order.
+Merged into master as bdbba57c9393d3c83754268b74efcd3a93fb42e4.
