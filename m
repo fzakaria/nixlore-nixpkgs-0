@@ -1,19 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.kanagawa: 0-unstable-2025-02-10 -> 0-unstable-2025-12-17
-Date: Fri, 26 Dec 2025 14:42:30 +0000
-Message-ID: <474114.r3613568644@nixpkgs.nixlore.dev>
-In-Reply-To: <474114@nixpkgs.nixlore.dev>
-References: <474114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-tailscale-exporter: 0.2.5 -> 0.3.0
+Date: Fri, 26 Dec 2025 14:42:47 +0000
+Message-ID: <474348.c3692961679@nixpkgs.nixlore.dev>
+In-Reply-To: <474348@nixpkgs.nixlore.dev>
+References: <474348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474114#pullrequestreview-3613568644
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474348#issuecomment-3692961679
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm
-
-Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
+cc @Dvd-Znf @koalalorenzo
