@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] rain: 1.24.1 -> 1.24.2
+Subject: [PATCH 2/2] lasuite-meet-frontend: 1.0.1 -> 1.1.0
 Date: Fri, 26 Dec 2025 18:41:37 +0000
-Message-ID: <474396.patch.63d61bfa13c4@nixpkgs.nixlore.dev>
-In-Reply-To: <474396@nixpkgs.nixlore.dev>
-References: <474396@nixpkgs.nixlore.dev>
+Message-ID: <474397.patch.79faea96ac56@nixpkgs.nixlore.dev>
+In-Reply-To: <474397@nixpkgs.nixlore.dev>
+References: <474397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/63d61bfa13c4a7996bd47174461fb8af78d83ea4
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474397/commits/79faea96ac56312586f2183f5223e81303fc5a78
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/suitenumerique/meet/blob/v1.1.0/CHANGELOG.md
 ---
- pkgs/by-name/ra/rain/package.nix | 4 ++--
+ pkgs/by-name/la/lasuite-meet-frontend/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rain/package.nix b/pkgs/by-name/ra/rain/package.nix
-index 34bb6fa045b6..874a93160135 100644
---- a/pkgs/by-name/ra/rain/package.nix
-+++ b/pkgs/by-name/ra/rain/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/la/lasuite-meet-frontend/package.nix b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
+index 18a4de1ae5b4..128ff921c6de 100644
+--- a/pkgs/by-name/la/lasuite-meet-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "rain";
--  version = "1.24.1";
-+  version = "1.24.2";
+ buildNpmPackage rec {
+   pname = "lasuite-meet-frontend";
+-  version = "1.0.1";
++  version = "1.1.0";
  
    src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = "rain";
-     rev = "v${version}";
--    sha256 = "sha256-3Otjy6cZBEUCJI9l0B1+pL3/qmLI9PjPTl3Wd/mhaIE=";
-+    sha256 = "sha256-xCozToZJRJvebS9H5NH6rHQprgTM3cy0cssJNh9AQmI=";
+     owner = "suitenumerique";
+     repo = "meet";
+     tag = "v${version}";
+-    hash = "sha256-QtaP0b8Aj//tCS6uo4NJcK+IjyrSBTOZ+/ijG3T3ePE=";
++    hash = "sha256-wa0KhS/UeFbw9fJVuFLIPtsLaC5+7Euaew8n6p2jC5Q=";
    };
  
-   vendorHash = "sha256-Egh7NzjHHgQATezlqFOk6FjUwhvtM0MJqCUJTDeHZG0=";
+   sourceRoot = "source/src/frontend";
