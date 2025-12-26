@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] phpactor: 2025.10.17.0 -> 2025.12.21.0
-Date: Fri, 26 Dec 2025 18:42:10 +0000
-Message-ID: <474396.patch.6cf1bdfa5b3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] quarkus: 3.30.4 -> 3.30.5
+Date: Fri, 26 Dec 2025 18:42:11 +0000
+Message-ID: <474396.patch.89be86b2097b@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/6cf1bdfa5b3d673fe523cdc90e6084ba032f0208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/89be86b2097b73c46a5b2f6adf4f2d767fc3c57a
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phpactor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qu/quarkus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
-index af4b76562c55..90d1703f3da5 100644
---- a/pkgs/by-name/ph/phpactor/package.nix
-+++ b/pkgs/by-name/ph/phpactor/package.nix
-@@ -7,16 +7,16 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpactor";
--  version = "2025.10.17.0";
-+  version = "2025.12.21.0";
+diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+index 2075e4b1430e..a0929652b3ca 100644
+--- a/pkgs/by-name/qu/quarkus/package.nix
++++ b/pkgs/by-name/qu/quarkus/package.nix
+@@ -8,11 +8,11 @@
  
-   src = fetchFromGitHub {
-     owner = "phpactor";
-     repo = "phpactor";
-     tag = finalAttrs.version;
--    hash = "sha256-A/ajGQ75z/EdWFFJK0kLjcSFfa9z15TZCNZZpwq9k2E=";
-+    hash = "sha256-wMyHkkN15kd2Q9BN3H2gJ3iNlRodric2DqWiWLU1Fj0=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quarkus-cli";
+-  version = "3.30.4";
++  version = "3.30.5";
+ 
+   src = fetchurl {
+     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-0EDFWcv3IujCxmBbqPTgFOGdv977pWgx8ujO2NZ5EJQ=";
++    hash = "sha256-x+G4DwqRMNEO75NND5r388pWnDZMjG7o/6MoCfVZyvk=";
    };
  
--  vendorHash = "sha256-Y0U5GH2NGOhwDSqsJnDxUe+VOQbKrCOZDX6f2pCeUqY=";
-+  vendorHash = "sha256-T4YiYL2RBpmLluk5rm4hkpD96wXKmrlX/1pzHRb//68=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [ makeWrapper ];
