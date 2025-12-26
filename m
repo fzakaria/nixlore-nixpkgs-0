@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "edwrap" <edwrap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: Mark most BE Linux targets unsupported
-Date: Fri, 26 Dec 2025 12:04:30 +0000
-Message-ID: <473938.rc2648104975@nixpkgs.nixlore.dev>
-In-Reply-To: <473938.rc2647939110@nixpkgs.nixlore.dev>
-References: <473938@nixpkgs.nixlore.dev> <473938.rc2647939110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.27.1 -> 1.28.0
+Date: Fri, 26 Dec 2025 12:30:28 +0000
+Message-ID: <473921.c3692805701@nixpkgs.nixlore.dev>
+In-Reply-To: <473921@nixpkgs.nixlore.dev>
+References: <473921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473938#discussion_r2648104975
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473921#issuecomment-3692805701
+X-GitHub-Login: edwrap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -556,7 +556,12 @@ let
-> [...]
->          license = lib.licenses.mit;
->          maintainers = with lib.maintainers; [ aduh95 ];
-> +        # https://github.com/nodejs/node/blob/732ab9d658e057af5191d4ecd156d38487509462/BUILDING.md#platform-list
->          platforms = lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd;
-> +        # Only supported BE Linux arch is s390x
-> +        badPlatforms = lib.lists.filter (platform: !lib.lists.elem platform [ "s390x-linux" ]) (
-> +          lib.lists.intersectLists lib.platforms.linux lib.platforms.bigEndian
-> +        );
-
-Neat! search.nixos.org might need some support for that, but the issue there is just cosmetical ig.
+Going by the release notes, I believe this may be a breaking change for anyone using authType = “none”, like myself. Will likely need to add the UnsafeAutologin extension to continue logging in without a password
