@@ -1,90 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.google-cloud-run: init at 0.13.0
-Date: Fri, 26 Dec 2025 09:13:16 +0000
-Message-ID: <474283.patch.a1d34fb2ccc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] luminaut: init at 0.13.2
+Date: Fri, 26 Dec 2025 09:13:17 +0000
+Message-ID: <474283.patch.1c590c0777ba@nixpkgs.nixlore.dev>
 In-Reply-To: <474283@nixpkgs.nixlore.dev>
 References: <474283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474283/commits/a1d34fb2ccc3de0cf04bb1f6e5aa5bfb49f1c3c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474283/commits/1c590c0777ba6017f3b858a8a0c2fe6586b5cf1e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Google Cloud Run API client library
+Tool to detect exposure of resources deployed in AWS
 
-https://pypi.org/project/google-cloud-run/
+https://github.com/luminaut-org/luminaut
 ---
- .../google-cloud-run/default.nix              | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-cloud-run/default.nix
+ pkgs/by-name/lu/luminaut/package.nix | 66 ++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/lu/luminaut/package.nix
 
-diff --git a/pkgs/development/python-modules/google-cloud-run/default.nix b/pkgs/development/python-modules/google-cloud-run/default.nix
+diff --git a/pkgs/by-name/lu/luminaut/package.nix b/pkgs/by-name/lu/luminaut/package.nix
 new file mode 100644
-index 000000000000..26d895b62960
+index 000000000000..83e2debe0337
 --- /dev/null
-+++ b/pkgs/development/python-modules/google-cloud-run/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/lu/luminaut/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  google-api-core,
-+  google-auth,
-+  grpc-google-iam-v1,
-+  grpcio,
-+  proto-plus,
-+  protobuf,
-+  setuptools,
++  fetchFromGitHub,
++  nmap,
++  python3,
++  whatweb,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "google-cloud-run";
-+  version = "0.13.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "luminaut";
++  version = "0.13.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "google_cloud_run";
-+    inherit version;
-+    hash = "sha256-l1NK1206LCBH0STAoKKUpIIvzCQzHroPKUyt+xk8Sa0=";
++  src = fetchFromGitHub {
++    owner = "luminaut-org";
++    repo = "luminaut";
++    tag = "v${version}";
++    hash = "sha256-TPb/Rk1cLCwItfsv/R2qyixCXA8aNnltiGePjdpO6GM=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = true;
++
++  build-system = with python3.pkgs; [ hatchling ];
 +
 +  dependencies = [
-+    google-api-core
-+    google-auth
-+    grpc-google-iam-v1
-+    grpcio
-+    proto-plus
-+    protobuf
++    nmap
++    whatweb
++  ]
++  ++ (with python3.pkgs; [
++    boto3
++    google-cloud-compute
++    google-cloud-logging
++    google-cloud-run
++    orjson
++    python3-nmap
++    rich
++    shodan
++    tqdm
++  ]);
++
++  nativeCheckInputs = with python3.pkgs; [
++    moto
++    pytest-cov-stub
++    pytestCheckHook
 +  ];
 +
-+  # Tests are only available in the google-cloud-python monorepo
-+  doCheck = false;
++  pythonImportsCheck = [ "luminaut" ];
 +
-+  pythonImportsCheck = [ "google.cloud.run" ];
++  disabledTests = [
++    # Tests require setting a region
++    "test_explore_region"
++    "test_list_security_group_rules"
++    "test_setup_client_region"
++    "test_skip_resource"
++    "test_discover_public_ips_only_runs_if_aws_enabled"
++  ];
 +
 +  meta = {
-+    description = "Google Cloud Run API client library";
-+    homepage = "https://pypi.org/project/google-cloud-run/";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-run-v${version}/packages/google-cloud-run/CHANGELOG.md";
-+    license = lib.licenses.asl20;
++    description = "Tool to detect exposure of resources deployed in AWS";
++    homepage = "https://github.com/luminaut-org/luminaut";
++    changelog = "https://github.com/luminaut-org/luminaut/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "luminaut";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f3f78755ab6e..1501047406c5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6316,6 +6316,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/google-cloud-resource-manager
-       { };
- 
-+  google-cloud-run = callPackage ../development/python-modules/google-cloud-run { };
-+
-   google-cloud-runtimeconfig =
-     callPackage ../development/python-modules/google-cloud-runtimeconfig
-       { };
