@@ -1,19 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crosstool-ng: init at 1.28.0
-Date: Fri, 26 Dec 2025 14:41:38 +0000
-Message-ID: <473480.r3613567794@nixpkgs.nixlore.dev>
-In-Reply-To: <473480@nixpkgs.nixlore.dev>
-References: <473480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkg: 2.1.4 -> 2.5.0
+Date: Fri, 26 Dec 2025 16:32:26 +0000
+Message-ID: <473498.c3693084105@nixpkgs.nixlore.dev>
+In-Reply-To: <473498@nixpkgs.nixlore.dev>
+References: <473498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473480#pullrequestreview-3613567794
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473498#issuecomment-3693084105
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, though I didn't try to cross compile anything with it.
-
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+@OfBorg build pkgsCross.x86_64-freebsd.evdev-proto
