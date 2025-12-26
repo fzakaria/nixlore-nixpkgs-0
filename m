@@ -1,31 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.git-doc: improve eval error
-Date: Fri, 26 Dec 2025 13:53:07 +0000
-Message-ID: <474199.rc2648273141@nixpkgs.nixlore.dev>
-In-Reply-To: <474199.patch.0ce6504c6c06@nixpkgs.nixlore.dev>
-References: <474199@nixpkgs.nixlore.dev> <474199.patch.0ce6504c6c06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] linux/hardened/patches/6.12: v6.12.56-hardened1 -> v6.12.61-hardened1
+Date: Fri, 26 Dec 2025 13:55:17 +0000
+Message-ID: <474334.merged.1766757317@nixpkgs.nixlore.dev>
+In-Reply-To: <474334@nixpkgs.nixlore.dev>
+References: <474334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474199#discussion_r2648273141
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474334
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1156,13 +1156,18 @@ with pkgs;
-> [...]
-> -    description = "Additional documentation for Git";
-> -    longDescription = ''
-> -      This package contains additional documentation (HTML and text files) that
-> -      is referenced in the man pages of Git.
-> -    '';
-> -  } gitFull.doc;
-> +  git-doc =
-> +    # doc attribnute is not present at least for pkgsLLVM
-
-Typo:
-
-```suggestion
-    # doc attribute is not present at least for pkgsLLVM
-```
+Merged into release-25.11 as 7ed5e6d4f2924a6f61622d2c58db4458d0a761da.
