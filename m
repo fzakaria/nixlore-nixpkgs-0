@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.elm-street: fix build, unmark broken
-Date: Fri, 26 Dec 2025 17:45:56 +0000
-Message-ID: <470951.merged.1766771156@nixpkgs.nixlore.dev>
-In-Reply-To: <470951@nixpkgs.nixlore.dev>
-References: <470951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
+Date: Fri, 26 Dec 2025 20:55:54 +0000
+Message-ID: <470883.c3693357474@nixpkgs.nixlore.dev>
+In-Reply-To: <470883@nixpkgs.nixlore.dev>
+References: <470883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470951
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3693357474
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 9a713a1038879c9ce47d8a1cf836907f9cb1fa29.
+> Looks like the issue is in the upstream Nix queries
+> 
+> [nvim-treesitter/nvim-treesitter#8370 (reply in thread)](https://github.com/nvim-treesitter/nvim-treesitter/discussions/8370#discussioncomment-15342640)
+> 
+> This is still a blocker, since everyone here uses Nix
+
+https://github.com/nvim-treesitter/nvim-treesitter/pull/8375
