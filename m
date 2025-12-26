@@ -1,103 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bbot: init at 2.7.2
-Date: Fri, 26 Dec 2025 21:10:54 +0000
-Message-ID: <474437.patch.7ffcd121282a@nixpkgs.nixlore.dev>
-In-Reply-To: <474437@nixpkgs.nixlore.dev>
-References: <474437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: fix write_version_suffix with --file
+Date: Fri, 26 Dec 2025 21:11:05 +0000
+Message-ID: <474438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474437/commits/7ffcd121282af845b36d2d9b77c941b6acaf4a67
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474438
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OSINT automation for hackers
+I started using nixos-rebuild-ng with `--file` recently and noticed that it was printing a misleading and useless error:
 
-https://pypi.org/project/bbot/
+`error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)`
+
+I tracked this down to `services.write_version_suffix`, which looks on `NIX_PATH`, being called when it didn't make sense.
+
+This now updates write_version_suffix to respect `--file` and `--attr`.
+
+(The original version just skipped it.)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/bb/bbot/package.nix | 75 ++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/bb/bbot/package.nix
 
-diff --git a/pkgs/by-name/bb/bbot/package.nix b/pkgs/by-name/bb/bbot/package.nix
-new file mode 100644
-index 000000000000..967bd75d2a17
---- /dev/null
-+++ b/pkgs/by-name/bb/bbot/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  python3,
-+  fetchPypi,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "bbot";
-+  version = "2.7.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-vpKezG1nJVxQE4Qijf8feeRFD4hjy98HznVDXL+MBkE=";
-+  };
-+
-+  pythonRelaxDeps = [
-+    "dnspython"
-+    "radixtarget"
-+    "regex"
-+    "tabulate"
-+  ];
-+
-+  build-system = with python3.pkgs; [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-+    ansible-core
-+    ansible-runner
-+    beautifulsoup4
-+    cachetools
-+    cloudcheck
-+    deepdiff
-+    dnspython
-+    httpx
-+    idna
-+    jinja2
-+    lxml
-+    mmh3
-+    omegaconf
-+    orjson
-+    psutil
-+    puremagic
-+    pycryptodome
-+    pydantic
-+    pyjwt
-+    pyzmq
-+    radixtarget
-+    regex
-+    setproctitle
-+    socksio
-+    tabulate
-+    tldextract
-+    unidecode
-+    websockets
-+    wordninja
-+    xmltojson
-+    xxhash
-+    yara-python
-+
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "OSINT automation for hackers";
-+    homepage = "https://pypi.org/project/bbot/";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "bbot";
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474438
+base-commit: 3d8004303903f946d3cddd6191de4818c404d9e5
