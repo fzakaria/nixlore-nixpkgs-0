@@ -1,53 +1,37 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksdb_*: fix build of older versions
-Date: Fri, 26 Dec 2025 08:17:10 +0000
-Message-ID: <474275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksdb_*: fix build of older versions
+Date: Fri, 26 Dec 2025 08:17:11 +0000
+Message-ID: <474275.patch.fc9d8731467b@nixpkgs.nixlore.dev>
+In-Reply-To: <474275@nixpkgs.nixlore.dev>
+References: <474275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474275/commits/fc9d8731467bfc07ae05222790257dbf7942d227
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ro/rocksdb/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474275
-base-commit: a22a538fab93708cb4f88b8f16e0189affcc802a
+diff --git a/pkgs/by-name/ro/rocksdb/package.nix b/pkgs/by-name/ro/rocksdb/package.nix
+index 66fdd3f4e75d..f2b4c98885fc 100644
+--- a/pkgs/by-name/ro/rocksdb/package.nix
++++ b/pkgs/by-name/ro/rocksdb/package.nix
+@@ -90,6 +90,14 @@ stdenv.mkDerivation (finalAttrs: {
+       sed -e '1i #include <cstdint>' -i util/string_util.h
+       sed -e '1i #include <cstdint>' -i include/rocksdb/utilities/checkpoint.h
+     ''
++    + lib.optionalString (lib.versionOlder finalAttrs.version "10.4.2") ''
++      # Fix gcc-15 build failures due to missing <cstdint>
++      sed -e '1i #include <cstdint>' -i db/blob/blob_file_meta.h
++      sed -e '1i #include <cstdint>' -i include/rocksdb/sst_partitioner.h
++      sed -e '1i #include <cstdint>' -i include/rocksdb/write_batch_base.h
++      # Some older versions don't have this
++      sed -e '1i #include <cstdint>' -i include/rocksdb/trace_record.h || true
++    ''
+     + lib.optionalString (lib.versionOlder finalAttrs.version "7") ''
+       # Fix gcc-13 build failures due to missing <cstdint> and
+       # <system_error> includes, fixed upstyream sice 7.x
