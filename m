@@ -1,19 +1,33 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxyman: 3.5.0 -> 3.6.0
-Date: Thu, 25 Dec 2025 15:30:41 +0000
-Message-ID: <471874.r3612436305@nixpkgs.nixlore.dev>
-In-Reply-To: <471874@nixpkgs.nixlore.dev>
-References: <471874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] karakeep: v0.27.1 -> v0.29.3
+Date: Fri, 26 Dec 2025 07:46:32 +0000
+Message-ID: <471957.r3612963385@nixpkgs.nixlore.dev>
+In-Reply-To: <471957@nixpkgs.nixlore.dev>
+References: <471957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471874#pullrequestreview-3612436305
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471957#pullrequestreview-3612963385
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Changes seem to work.
+Looks good.
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471957`
+Commit: `cee0fc6e3609dc30b695816fbee3bd9339d3b93b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- karakeep
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
