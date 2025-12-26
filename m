@@ -1,8 +1,8 @@
 From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] linkwarden: 2.13.3 -> 2.13.4
-Date: Fri, 26 Dec 2025 10:44:13 +0000
-Message-ID: <474296.closed.1766745853@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 10:44:16 +0000
+Message-ID: <474296.reopened.1766745856@nixpkgs.nixlore.dev>
 In-Reply-To: <474296@nixpkgs.nixlore.dev>
 References: <474296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
