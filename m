@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.call-stack: fix tests with GHC>=9.10
-Date: Fri, 26 Dec 2025 11:39:12 +0000
-Message-ID: <473414.merged.1766749152@nixpkgs.nixlore.dev>
-In-Reply-To: <473414@nixpkgs.nixlore.dev>
-References: <473414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
+Date: Fri, 26 Dec 2025 11:50:24 +0000
+Message-ID: <473403.c3692757650@nixpkgs.nixlore.dev>
+In-Reply-To: <473403@nixpkgs.nixlore.dev>
+References: <473403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473414
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#issuecomment-3692757650
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 9a826d8b27c4638368ac3dbf7b2ffdb779df19b5.
+I'd be quite sad to see a cycle with completely broken musl.  We can apply this to staging-next with conditionally-applied gnumake patches once the tarballs are uploaded.
+
+(If the cycle had been started with the make patches, and then the tarballs were updated once uploaded, this would have been completely avoidable without the need for any conditionals or anything else requiring further cleanup on staging...)
