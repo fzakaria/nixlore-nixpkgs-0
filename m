@@ -1,38 +1,108 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pt2-clone: 1.78 -> 1.80.1
-Date: Fri, 26 Dec 2025 18:41:34 +0000
-Message-ID: <474396.patch.cd5d3860d9e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] kde6Packages.sddm: split unwrapped build out of wrapper expression
+Date: Fri, 26 Dec 2025 18:41:35 +0000
+Message-ID: <474396.patch.39b3be17a99b@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/cd5d3860d9e143181d8e77829a5eebed2df633ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/39b3be17a99bc1041ac9a5ae1e714b65185ec210
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pt/pt2-clone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This makes overlaying sddm somewhat easier. Before:
 
-diff --git a/pkgs/by-name/pt/pt2-clone/package.nix b/pkgs/by-name/pt/pt2-clone/package.nix
-index 2c712efcaf53..c87243e84237 100644
---- a/pkgs/by-name/pt/pt2-clone/package.nix
-+++ b/pkgs/by-name/pt/pt2-clone/package.nix
-@@ -10,13 +10,13 @@
+  (self: super: {
+    qt6Packages = super.qt6Packages.overrideScope (qtself: qtsuper: {
+      sddm = qtsuper.sddm.override (o: {
+        unwrapped = qtsuper.sddm.unwrapped.overrideAttrs (o: {
+          patches = o.patches ++ [./sddm.patch];
+        });
+      });
+    });
+  })
+
+After:
+
+  (self: super: {
+    qt6Packages = super.qt6Packages.overrideScope (qtself: qtsuper: {
+      sddm-unwrapped = qtsuper.sddm-unwrapped.overrideAttrs (o: {
+        patches = o.patches ++ [./sddm.patch];
+      });
+    })
+  })
+---
+ .../display-managers/sddm/default.nix         | 20 +++++++++----------
+ pkgs/top-level/qt6-packages.nix               |  1 +
+ 2 files changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index f4f5e95c8ba6..6492b9c1684e 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -3,41 +3,41 @@
+   callPackage,
+   runCommand,
+   wrapQtAppsHook,
+-  unwrapped ? callPackage ./unwrapped.nix { },
++  sddm-unwrapped,
+   extraPackages ? [ ],
+ }:
+ runCommand "sddm-wrapped"
+   {
+-    inherit (unwrapped) version outputs;
++    inherit (sddm-unwrapped) version outputs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pt2-clone";
--  version = "1.78";
-+  version = "1.80.1";
+-    buildInputs = unwrapped.buildInputs ++ extraPackages;
++    buildInputs = sddm-unwrapped.buildInputs ++ extraPackages;
+     nativeBuildInputs = [ wrapQtAppsHook ];
  
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "pt2-clone";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-qbzs+EaypbulB1jkKQHMbhXwJIQwoyqVCdSvx5vYk2A=";
-+    sha256 = "sha256-GJT9TxlM6O1PT1CKAgRtnivbC3RtzcglROx26S4G0Bc=";
-   };
+     strictDeps = true;
  
-   nativeBuildInputs = [ cmake ];
+     passthru = {
+-      inherit unwrapped;
+-      inherit (unwrapped.passthru) tests;
++      unwrapped = sddm-unwrapped;
++      inherit (sddm-unwrapped.passthru) tests;
+     };
+ 
+-    meta = unwrapped.meta;
++    meta = sddm-unwrapped.meta;
+   }
+   ''
+     mkdir -p $out/bin
+ 
+-    cd ${unwrapped}
++    cd ${sddm-unwrapped}
+ 
+     for i in *; do
+       if [ "$i" == "bin" ]; then
+         continue
+       fi
+-      ln -s ${unwrapped}/$i $out/$i
++      ln -s ${sddm-unwrapped}/$i $out/$i
+     done
+ 
+     for i in bin/*; do
+-      makeQtWrapper ${unwrapped}/$i $out/$i --set SDDM_GREETER_DIR $out/bin
++      makeQtWrapper ${sddm-unwrapped}/$i $out/$i --set SDDM_GREETER_DIR $out/bin
+     done
+ 
+     mkdir -p $man
+-    ln -s ${lib.getMan unwrapped}/* $man/
++    ln -s ${lib.getMan sddm-unwrapped}/* $man/
+   ''
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index ba4fcb23320a..42d87e0f4d62 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -138,6 +138,7 @@ makeScopeWithSplicing' {
+         callPackage ../development/libraries/sailfish-access-control-plugin
+           { };
+ 
++      sddm-unwrapped = kdePackages.callPackage ../applications/display-managers/sddm/unwrapped.nix { };
+       sddm = kdePackages.callPackage ../applications/display-managers/sddm { };
+ 
+       sierra-breeze-enhanced =
