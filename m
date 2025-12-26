@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud-spreed-signaling: init module
-Date: Fri, 26 Dec 2025 10:47:41 +0000
-Message-ID: <458884.c3692683731@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 10:59:13 +0000
+Message-ID: <458884.c3692696121@nixpkgs.nixlore.dev>
 In-Reply-To: <458884@nixpkgs.nixlore.dev>
 References: <458884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#issuecomment-3692683731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458884#issuecomment-3692696121
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-458884-to-release-25.11 origin/release-25.11
-cd .worktree/backport-458884-to-release-25.11
-git switch --create backport-458884-to-release-25.11
-git cherry-pick -x fd676936a36ef7ce4995736decd2f3ac33ac70e9
-```
+See https://github.com/NixOS/nixpkgs/pull/474302
