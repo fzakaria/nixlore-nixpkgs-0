@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-12-18 -> 0.4.0-unstable-2025-12-23
-Date: Fri, 26 Dec 2025 20:58:03 +0000
-Message-ID: <474244.r3613880858@nixpkgs.nixlore.dev>
-In-Reply-To: <474244@nixpkgs.nixlore.dev>
-References: <474244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: 3.1.2-1054 -> 3.1.3-1062
+Date: Fri, 26 Dec 2025 20:58:39 +0000
+Message-ID: <474422.r3613879437@nixpkgs.nixlore.dev>
+In-Reply-To: <474422@nixpkgs.nixlore.dev>
+References: <474422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474244#pullrequestreview-3613880858
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474422#pullrequestreview-3613879437
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Changes requested.
