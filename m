@@ -1,48 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: fix build
-Date: Fri, 26 Dec 2025 20:24:49 +0000
-Message-ID: <474420.c3693329708@nixpkgs.nixlore.dev>
-In-Reply-To: <474420@nixpkgs.nixlore.dev>
-References: <474420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragonfly-reverb: include CLAP and VST3 plugin in derivation output
+Date: Fri, 26 Dec 2025 20:25:06 +0000
+Message-ID: <474373.r3613859550@nixpkgs.nixlore.dev>
+In-Reply-To: <474373@nixpkgs.nixlore.dev>
+References: <474373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474420#issuecomment-3693329708
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474373#pullrequestreview-3613859550
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 474420`
-Commit: `1b9d10225c284f9e186ccb11a129dee83036e88c`
+Command: `nixpkgs-review pr 474373`
+Commit: `afbc2317ee899a785f0e06353ab93262031ce498`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- terragrunt
+- dragonfly-reverb
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terragrunt
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- terragrunt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- terragrunt
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
