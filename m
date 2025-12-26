@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gk-cli: remove me as a maintainer
-Date: Fri, 26 Dec 2025 04:58:43 +0000
-Message-ID: <473935.closed.1766725123@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 04:58:46 +0000
+Message-ID: <473935.reopened.1766725126@nixpkgs.nixlore.dev>
 In-Reply-To: <473935@nixpkgs.nixlore.dev>
 References: <473935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
