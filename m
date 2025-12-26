@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] addwater: 1.2.6 -> 1.2.7
-Date: Fri, 26 Dec 2025 00:45:13 +0000
-Message-ID: <470753.merged.1766709913@nixpkgs.nixlore.dev>
-In-Reply-To: <470753@nixpkgs.nixlore.dev>
-References: <470753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
+Date: Fri, 26 Dec 2025 02:14:26 +0000
+Message-ID: <470797.c3691932258@nixpkgs.nixlore.dev>
+In-Reply-To: <470797@nixpkgs.nixlore.dev>
+References: <470797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470753
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470797#issuecomment-3691932258
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b3ac0a134c7b42b84af8811881087555f4c3df9.
+There are the tags `10.rebuild-linux: 501+` and  `10.rebuild-linux: 501-1000`
+
+Should i change the base of this PR from `master` to `staging` or `staging-next` or `staging-25.11` or `staging-next-25.11` ?
