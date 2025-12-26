@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-gemini: 0.28.1 -> 0.28.2
-Date: Fri, 26 Dec 2025 15:54:16 +0000
-Message-ID: <474349.merged.1766764456@nixpkgs.nixlore.dev>
-In-Reply-To: <474349@nixpkgs.nixlore.dev>
-References: <474349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manager-io-server: init at 25.12.21.3153
+Date: Fri, 26 Dec 2025 15:55:10 +0000
+Message-ID: <474240.rc2648398397@nixpkgs.nixlore.dev>
+In-Reply-To: <474240.patch.2b96639da925@nixpkgs.nixlore.dev>
+References: <474240@nixpkgs.nixlore.dev> <474240.patch.2b96639da925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474349
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474240#discussion_r2648398397
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9048967b346a39e4f927b5a01accdb9ffc4197ec.
+> diff --git a/pkgs/by-name/ma/manager-io-server/package.nix b/pkgs/by-name/ma/manager-io-server/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Manager.io Server Edition (ManagerServer)";
+> +    homepage = "https://www.manager.io/server-edition";
+> +    license = licenses.unfree;
+> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
+> +    mainProgram = "ManagerServer";
+> +    sourceProvenance = [ sourceTypes.binaryNativeCode ];
+> +  };
+
+You can add your GitHub user as maintainer if you want. You'll also need to add yourself to the global maintainers file. You'll get notified of auto update PRs.
