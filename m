@@ -1,17 +1,28 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Fri, 26 Dec 2025 15:54:22 +0000
-Message-ID: <470883.c3693043917@nixpkgs.nixlore.dev>
-In-Reply-To: <470883@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.elm-street: fix build, unmark broken
+Date: Fri, 26 Dec 2025 17:37:59 +0000
+Message-ID: <470951.c3693153313@nixpkgs.nixlore.dev>
+In-Reply-To: <470951@nixpkgs.nixlore.dev>
+References: <470951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3693043917
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470951#issuecomment-3693153313
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is still a blocker, since everyone here uses Nix
+## `nixpkgs-review` result
 
-The parser and queries for Nix are still the same, I wouldn't consider it a blocker just because of performance issues that are unrelated to this update
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470951`
+Commit: `c9e03a8f707662daecb79917a997f9da823910a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskell.package-list
+- haskellPackages.elm-street
