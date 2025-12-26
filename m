@@ -1,76 +1,55 @@
-From: "AndreiCravtov" <AndreiCravtov@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnomeExtensions.astra-monitor: cannot detect libgtop
-Date: Fri, 26 Dec 2025 22:18:27 +0000
-Message-ID: <474449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortls: migrate to by-name, add tests, modernize
+Date: Fri, 26 Dec 2025 22:18:28 +0000
+Message-ID: <474361.c3693423907@nixpkgs.nixlore.dev>
+In-Reply-To: <474361@nixpkgs.nixlore.dev>
+References: <474361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474449
-X-GitHub-Login: AndreiCravtov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474361#issuecomment-3693423907
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 474361`
+Commit: [`bc658387b5573ee0e249e0f3df263c121d158541`](https://github.com/NixOS/nixpkgs/commit/bc658387b5573ee0e249e0f3df263c121d158541) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc658387b5573ee0e249e0f3df263c121d158541..pull/474361/head))
+Merge: [`0093ba3b167ff0880d2fbb6b9fe8f3acfb95d0a8`](https://github.com/NixOS/nixpkgs/commit/0093ba3b167ff0880d2fbb6b9fe8f3acfb95d0a8)
 
-The Astra Monitor extension does not see libgtop.
-
-### Steps to reproduce
-
-Just include it in your packages and see 'GTop' not found or similar, even if its installed.
-
-### Expected behaviour
-
-It should be found
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-_No response_
-
-### Additional context
-
-The reason it doesn't work is because the GTop path needs patching. I've already fixed it in [my private overlay](https://github.com/AndreiCravtov/nixos-config/blob/main/overlays/astra-monitor.nix) ([here](https://github.com/AndreiCravtov/nixos-config/blob/main/overlays/fix_astra-monitor_gtop.patch) is the patch file) by doing what is already being done [for other extensions in nixpkgs](https://github.com/NixOS/nixpkgs/blob/e981466fbb08e6231a1377539ff17fbba3270fda/pkgs/by-name/gn/gnome-shell-extensions/package.nix#L25-L32).
-
-PS: [Gnome 49 introduces breaking changes for this patch method](https://discourse.gnome.org/t/access-to-repository-configuration-from-language-bindings-with-girepository-3-0/31257/2) so the existing two extension patches ([this](https://github.com/NixOS/nixpkgs/blob/e981466fbb08e6231a1377539ff17fbba3270fda/pkgs/by-name/gn/gnome-shell-extensions/fix_gmenu.patch) and [this](https://github.com/NixOS/nixpkgs/blob/e981466fbb08e6231a1377539ff17fbba3270fda/pkgs/by-name/gn/gnome-shell-extensions/fix_gtop.patch) respectively) need to be updated accordingly (i.e. to no longer use `GIRepository.Repository.prepend_search_path` as it doesn't exist).
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.0, NixOS, 26.05 (Yarara), 26.05.20251211.2fbfb1d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2+1`
- - nixpkgs: `/nix/store/3x4zykgw2993df9a4l3dqcl7la79f4hf-source`
-
-### Notify maintainers
-
-@honnip 
-@jtojnar 
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/20530193146
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- fortls
+- fortls.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/474449
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fortls
+- fortls.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- fortls
+- fortls.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- fortls
+- fortls.dist
