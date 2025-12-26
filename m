@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mattkang" <mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foomatic-db: 0-unstable-2024-12-05 -> 0-unstable-2025-11-22
-Date: Fri, 26 Dec 2025 09:57:16 +0000
-Message-ID: <463826.c3692612988@nixpkgs.nixlore.dev>
-In-Reply-To: <463826@nixpkgs.nixlore.dev>
-References: <463826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gurk-rs: 0.6.4 -> 0.7.2
+Date: Fri, 26 Dec 2025 10:43:06 +0000
+Message-ID: <463811.closed.1766745786@nixpkgs.nixlore.dev>
+In-Reply-To: <463811@nixpkgs.nixlore.dev>
+References: <463811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463826#issuecomment-3692612988
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463811
+X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6204
+Closed without merging.
