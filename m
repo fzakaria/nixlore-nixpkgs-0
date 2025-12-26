@@ -1,71 +1,36 @@
-From: "Adam Perkowski" <me@adamperkowski.dev>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/31] nixos/nvrs: init module
-Date: Fri, 26 Dec 2025 20:15:10 +0000
-Message-ID: <474419.patch.adb94e585d7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/31] perlPackages.FinanceQuote: 1.67 -> 1.68
+Date: Fri, 26 Dec 2025 20:15:11 +0000
+Message-ID: <474419.patch.74750f7f4bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/adb94e585d7c3c7374b0e78ab0f5be204e93e734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/74750f7f4bb8de0d75a20ad3a58b3b25d69d63af
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: azey <me@azey.net>
-Signed-off-by: adam <me@adamperkowski.dev>
-(cherry picked from commit 9352b633750186f73ca32e6aac245b8745836629)
+(cherry picked from commit 0a035f4a90c384450df71d6d27b7ae307ca38641)
 ---
- nixos/modules/programs/nvrs.nix | 43 +++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 nixos/modules/programs/nvrs.nix
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/nvrs.nix b/nixos/modules/programs/nvrs.nix
-new file mode 100644
-index 000000000000..c8bc8817adcb
---- /dev/null
-+++ b/nixos/modules/programs/nvrs.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  pkgs,
-+  config,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.nvrs;
-+  settingsFormat = pkgs.formats.toml { };
-+in
-+{
-+  meta.maintainers = with lib.maintainers; [ adamperkowski ];
-+
-+  options.programs.nvrs = {
-+    enable = lib.mkEnableOption "nvrs";
-+
-+    package = lib.mkPackageOption pkgs "nvrs" { };
-+
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = settingsFormat.type;
-+      };
-+
-+      default = { };
-+      description = ''
-+        Configuration written to {file}`$XDG_CONFIG_HOME/nvrs/config.toml`
-+
-+        See <https://nvrs.adamperkowski.dev/configuration.html> for details.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    environment.etc = {
-+      "nvrs/nvrs.toml" = lib.mkIf (cfg.settings != { }) {
-+        source = settingsFormat.generate "nvrs-config.toml" cfg.settings;
-+      };
-+    };
-+  };
-+}
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7825a12c8905..c0a1a023ccbd 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14233,10 +14233,10 @@ with self;
+ 
+   FinanceQuote = buildPerlPackage rec {
+     pname = "Finance-Quote";
+-    version = "1.67";
++    version = "1.68";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-${version}.tar.gz";
+-      hash = "sha256-uqip/AS5o4+nh77gAWvNTMMwHMmi8KbDeBGaNdre6zA=";
++      hash = "sha256-MuyDh8qZZr/iTob1TiR/mgt9d5mrwADM+k8oI6+iREE=";
+     };
+     buildInputs = [
+       DateManip
