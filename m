@@ -1,110 +1,48 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.{ft2-clone,pt2-clone,sfxr-qt}: fix
-Date: Fri, 26 Dec 2025 18:15:09 +0000
-Message-ID: <474389.patch.7c02395ba399@nixpkgs.nixlore.dev>
-In-Reply-To: <474389@nixpkgs.nixlore.dev>
-References: <474389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-12-19 -> 0.0.27-unstable-2025-12-22
+Date: Fri, 26 Dec 2025 18:16:51 +0000
+Message-ID: <474385.c3693200452@nixpkgs.nixlore.dev>
+In-Reply-To: <474385@nixpkgs.nixlore.dev>
+References: <474385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474389/commits/7c02395ba399dddbbfb91e248fa995b427dbecca
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474385#issuecomment-3693200452
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide a usable audio device so the programs can start
----
- nixos/tests/ft2-clone.nix |  9 +++++++--
- nixos/tests/pt2-clone.nix | 12 +++++++-----
- nixos/tests/sfxr-qt.nix   |  8 +++++++-
- 3 files changed, 21 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/ft2-clone.nix b/nixos/tests/ft2-clone.nix
-index c4f1475ad710..faea0d30aa50 100644
---- a/nixos/tests/ft2-clone.nix
-+++ b/nixos/tests/ft2-clone.nix
-@@ -11,6 +11,13 @@
-       imports = [
-         ./common/x11.nix
-       ];
-+
-+      boot.kernelModules = [ "snd-dummy" ];
-+      services.pulseaudio = {
-+        enable = true;
-+        systemWide = true;
-+      };
-+      services.pipewire.enable = false;
-       environment.systemPackages = [ pkgs.ft2-clone ];
-     };
- 
-@@ -18,8 +25,6 @@
- 
-   testScript = ''
-     machine.wait_for_x()
--    # Add a dummy sound card, or the program won't start
--    machine.execute("modprobe snd-dummy")
- 
-     machine.execute("ft2-clone >&2 &")
- 
-diff --git a/nixos/tests/pt2-clone.nix b/nixos/tests/pt2-clone.nix
-index 160431175f8d..de48f93e1ed5 100644
---- a/nixos/tests/pt2-clone.nix
-+++ b/nixos/tests/pt2-clone.nix
-@@ -12,7 +12,12 @@
-         ./common/x11.nix
-       ];
- 
--      services.xserver.enable = true;
-+      boot.kernelModules = [ "snd-dummy" ];
-+      services.pulseaudio = {
-+        enable = true;
-+        systemWide = true;
-+      };
-+      services.pipewire.enable = false;
-       environment.systemPackages = [ pkgs.pt2-clone ];
-     };
- 
-@@ -20,16 +25,13 @@
- 
-   testScript = ''
-     machine.wait_for_x()
--    # Add a dummy sound card, or the program won't start
--    machine.execute("modprobe snd-dummy")
- 
-     machine.execute("pt2-clone >&2 &")
- 
-     machine.wait_for_window(r"ProTracker")
-     machine.sleep(5)
-     # One of the few words that actually get recognized
--    if "LENGTH" not in machine.get_screen_text():
--        raise Exception("Program did not start successfully")
-+    machine.wait_for_text("LENGTH")
-     machine.screenshot("screen")
-   '';
- }
-diff --git a/nixos/tests/sfxr-qt.nix b/nixos/tests/sfxr-qt.nix
-index f62eeacafbd5..764911610ed7 100644
---- a/nixos/tests/sfxr-qt.nix
-+++ b/nixos/tests/sfxr-qt.nix
-@@ -5,7 +5,7 @@
-     maintainers = [ fgaz ];
-   };
- 
--  machine =
-+  nodes.machine =
-     { config, pkgs, ... }:
-     {
-       imports = [
-@@ -13,6 +13,12 @@
-       ];
- 
-       services.xserver.enable = true;
-+      boot.kernelModules = [ "snd-dummy" ];
-+      services.pulseaudio = {
-+        enable = true;
-+        systemWide = true;
-+      };
-+      services.pipewire.enable = false;
-       environment.systemPackages = [ pkgs.sfxr-qt ];
-     };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474385`
+Commit: `4e63b4e1950adf240ff6731643f1fcebb3915aea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
