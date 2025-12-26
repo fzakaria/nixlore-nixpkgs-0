@@ -1,54 +1,185 @@
-From: "ToasterUwU" <Aki@ToasterUwU.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] edmarketconnector: 5.13.3 -> 6.0.0
-Date: Fri, 26 Dec 2025 18:41:20 +0000
-Message-ID: <474396.patch.609ff4383076@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] apk-tools: move to pkgs/by-name
+Date: Fri, 26 Dec 2025 18:41:21 +0000
+Message-ID: <474396.patch.ddfdc17c2f21@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/609ff43830763952c5ce8033e7a0e0dcc4b74904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/ddfdc17c2f2119570a0d670ddfae834f2a5a7de2
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ed/edmarketconnector/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ap/apk-tools/package.nix         | 69 +++++++++++++++++++
+ .../package-management/apk-tools/default.nix  | 69 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 69 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/ap/apk-tools/package.nix
+ delete mode 100644 pkgs/tools/package-management/apk-tools/default.nix
 
-diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
-index acbf59605006..a69139a8f7db 100644
---- a/pkgs/by-name/ed/edmarketconnector/package.nix
-+++ b/pkgs/by-name/ed/edmarketconnector/package.nix
-@@ -18,19 +18,19 @@ let
-       })
-       semantic-version
-       psutil
-+      tomli-w
-     ];
--    ignoreCollisions = true;
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edmarketconnector";
--  version = "5.13.3";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "EDCD";
-     repo = "EDMarketConnector";
-     tag = "Release/${finalAttrs.version}";
--    hash = "sha256-bcfLPrAIGBB8S7GtEpWpawiP2KFEG0xHeKXZAzqOjuU=";
-+    hash = "sha256-FByD4JC/MZ++LcA6tWgvLpZs76Os8KZuv0quG8yW0kw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     longDescription = "Downloads commodity market and other station data from the game Elite: Dangerous for use with all popular online and offline trading tools.";
-     changelog = "https://github.com/EDCD/EDMarketConnector/releases/tag/Release%2F${finalAttrs.version}";
-     license = lib.licenses.gpl2Only;
--    platforms = lib.platforms.x86_64;
+diff --git a/pkgs/by-name/ap/apk-tools/package.nix b/pkgs/by-name/ap/apk-tools/package.nix
+new file mode 100644
+index 000000000000..8dbd4be4bbe1
+--- /dev/null
++++ b/pkgs/by-name/ap/apk-tools/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  scdoc,
++  openssl,
++  zlib,
++  zstd,
++  luaSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
++  lua5_3,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "apk-tools";
++  version = "3.0.3";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.alpinelinux.org";
++    owner = "alpine";
++    repo = "apk-tools";
++    rev = "v${version}";
++    sha256 = "sha256-ydqJiLkz80TQGyf9m/l8HSXfoTAvi0av7LHETk1c0GI=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    scdoc
++  ]
++  ++ lib.optionals luaSupport [
++    lua5_3
++    lua5_3.pkgs.lua-zlib
++  ];
++  buildInputs = [
++    openssl
++    zlib
++    zstd
++  ]
++  ++ lib.optional luaSupport lua5_3;
++  strictDeps = true;
++
++  makeFlags = [
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++    "SBINDIR=$(out)/bin"
++    "LIBDIR=$(out)/lib"
++    "LUA=${if luaSupport then "lua" else "no"}"
++    "LUA_LIBDIR=$(out)/lib/lua/${lib.versions.majorMinor lua5_3.version}"
++    "MANDIR=$(out)/share/man"
++    "DOCDIR=$(out)/share/doc/apk"
++    "INCLUDEDIR=$(out)/include"
++    "PKGCONFIGDIR=$(out)/lib/pkgconfig"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-Wno-error=unused-result"
++    "-Wno-error=deprecated-declarations"
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://gitlab.alpinelinux.org/alpine/apk-tools";
++    description = "Alpine Package Keeper";
++    maintainers = [ ];
++    license = lib.licenses.gpl2Only;
 +    platforms = lib.platforms.linux;
-     mainProgram = "edmarketconnector";
-     maintainers = with lib.maintainers; [
-       jiriks74
++    mainProgram = "apk";
++  };
++}
+diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
+deleted file mode 100644
+index 8dbd4be4bbe1..000000000000
+--- a/pkgs/tools/package-management/apk-tools/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitLab,
+-  pkg-config,
+-  scdoc,
+-  openssl,
+-  zlib,
+-  zstd,
+-  luaSupport ? stdenv.hostPlatform == stdenv.buildPlatform,
+-  lua5_3,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "apk-tools";
+-  version = "3.0.3";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.alpinelinux.org";
+-    owner = "alpine";
+-    repo = "apk-tools";
+-    rev = "v${version}";
+-    sha256 = "sha256-ydqJiLkz80TQGyf9m/l8HSXfoTAvi0av7LHETk1c0GI=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    scdoc
+-  ]
+-  ++ lib.optionals luaSupport [
+-    lua5_3
+-    lua5_3.pkgs.lua-zlib
+-  ];
+-  buildInputs = [
+-    openssl
+-    zlib
+-    zstd
+-  ]
+-  ++ lib.optional luaSupport lua5_3;
+-  strictDeps = true;
+-
+-  makeFlags = [
+-    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+-    "SBINDIR=$(out)/bin"
+-    "LIBDIR=$(out)/lib"
+-    "LUA=${if luaSupport then "lua" else "no"}"
+-    "LUA_LIBDIR=$(out)/lib/lua/${lib.versions.majorMinor lua5_3.version}"
+-    "MANDIR=$(out)/share/man"
+-    "DOCDIR=$(out)/share/doc/apk"
+-    "INCLUDEDIR=$(out)/include"
+-    "PKGCONFIGDIR=$(out)/lib/pkgconfig"
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    "-Wno-error=unused-result"
+-    "-Wno-error=deprecated-declarations"
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = "https://gitlab.alpinelinux.org/alpine/apk-tools";
+-    description = "Alpine Package Keeper";
+-    maintainers = [ ];
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
+-    mainProgram = "apk";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7773e5f8ac07..d09389be74ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1451,8 +1451,6 @@ with pkgs;
+ 
+   angie-console-light = callPackage ../servers/http/angie/console-light.nix { };
+ 
+-  apk-tools = callPackage ../tools/package-management/apk-tools { };
+-
+   appimage-run = callPackage ../tools/package-management/appimage-run { };
+   appimage-run-tests = callPackage ../tools/package-management/appimage-run/test.nix {
+     appimage-run = appimage-run.override {
