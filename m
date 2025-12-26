@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JuggerbAUT" <JuggerbAUT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-cve-search: update hash
-Date: Fri, 26 Dec 2025 20:43:27 +0000
-Message-ID: <472267.merged.1766781807@nixpkgs.nixlore.dev>
-In-Reply-To: <472267@nixpkgs.nixlore.dev>
-References: <472267@nixpkgs.nixlore.dev>
+Subject: Re: ddclient NixOS module generates incorrect service unit, referencing old system generations
+Date: Fri, 26 Dec 2025 23:36:56 +0000
+Message-ID: <472547.c3693479551@nixpkgs.nixlore.dev>
+In-Reply-To: <472547@nixpkgs.nixlore.dev>
+References: <472547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472267
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472547#issuecomment-3693479551
+X-GitHub-Login: JuggerbAUT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72ea2b8d93bc9d88afc3ced7ab418d8fe5c44d15.
+> That's odd. I had a look in the NixOS module and didn't spot anything that could cause such behaviour.
+
+
+Ok weird, I fixed it for my machine by deleting the pckg manually and rebuild my config. But maybe take a look at it again if someone else runs into same the issue.
