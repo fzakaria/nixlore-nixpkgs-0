@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Shota Arakaki" <syotaa1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] Fix OCaml cross-compilation issue for dune and opaline
-Date: Fri, 26 Dec 2025 17:47:51 +0000
-Message-ID: <474386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: resolve cross-compilation issue for dune and opaline
+Date: Fri, 26 Dec 2025 17:47:52 +0000
+Message-ID: <474386.patch.ea6a2d4f9dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <474386@nixpkgs.nixlore.dev>
+References: <474386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474386/commits/ea6a2d4f9dd7954784d482f28a240424b8c20f47
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473890.
+- Inherit ocamlPackages in dune package definition
+- Add opaline package with proper ocamlPackages inheritance
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d5e1eeece2f057face74a69859847ee75a357fa9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474386
-base-commit: 807fc8f01652591d91381c6f1a76b3535e31b0a4
+ pkgs/top-level/all-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cb5f60ace1d..73c27ab1ca5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1903,9 +1903,12 @@ with pkgs;
+ 
+   dune_2 = callPackage ../by-name/du/dune/package.nix {
+     version = "2.9.3";
++    inherit ocamlPackages;
+   };
+ 
+-  dune_3 = callPackage ../by-name/du/dune/package.nix { };
++  dune_3 = callPackage ../by-name/du/dune/package.nix {
++    inherit ocamlPackages;
++  };
+ 
+   dvc = with python3.pkgs; toPythonApplication dvc;
+ 
+@@ -2175,6 +2178,8 @@ with pkgs;
+ 
+   online-judge-tools = with python3.pkgs; toPythonApplication online-judge-tools;
+ 
++  opaline = callPackage ../by-name/op/opaline/package.nix { inherit ocamlPackages; };
++
+   inherit (ocamlPackages) patdiff;
+ 
+   patool = with python3Packages; toPythonApplication patool;
