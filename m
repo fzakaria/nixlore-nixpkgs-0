@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix write_version_suffix with --file
-Date: Fri, 26 Dec 2025 21:16:37 +0000
-Message-ID: <474438.r3613891858@nixpkgs.nixlore.dev>
-In-Reply-To: <474438@nixpkgs.nixlore.dev>
-References: <474438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luminaut: init at 0.13.2
+Date: Fri, 26 Dec 2025 21:17:32 +0000
+Message-ID: <474283.merged.1766783852@nixpkgs.nixlore.dev>
+In-Reply-To: <474283@nixpkgs.nixlore.dev>
+References: <474283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474438#pullrequestreview-3613891858
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The fix here would be to respect the `--file` and pass it to the `write_version_suffix` instead of ignoring when `--file` is used.
+Merged into master as 1891f4edb3147bec86688ffa0b427a7ffadf4b48.
