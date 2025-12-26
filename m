@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsinfo: 0.1.51 -> 0.1.52
-Date: Fri, 26 Dec 2025 17:33:20 +0000
-Message-ID: <474319.c3693148407@nixpkgs.nixlore.dev>
-In-Reply-To: <474319@nixpkgs.nixlore.dev>
-References: <474319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: Switch retry() to use monotonic timer
+Date: Fri, 26 Dec 2025 17:35:14 +0000
+Message-ID: <474139.rc2648488420@nixpkgs.nixlore.dev>
+In-Reply-To: <474139.rc2647725329@nixpkgs.nixlore.dev>
+References: <474139@nixpkgs.nixlore.dev> <474139.rc2647725329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474319#issuecomment-3693148407
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474139#discussion_r2648488420
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paepckehh wants to merge this PR.
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -93,20 +93,25 @@ def make_command(args: list) -> str:
+> [...]
+> -    for _ in range(timeout):
+> +    while time.monotonic() - start_time < timeout:
+>          if fn(False):
+>              return
+> -        time.sleep(1)
+> +        time.sleep(interval)
+> 
+> -    if not fn(True):
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: paepckehh is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thank you for explaining this - it looked weird with the `return` before in the function when I first looked at it
