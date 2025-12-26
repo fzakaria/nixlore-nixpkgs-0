@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.371 -> 0.0.372
-Date: Fri, 26 Dec 2025 06:32:54 +0000
-Message-ID: <474233.merged.1766730774@nixpkgs.nixlore.dev>
-In-Reply-To: <474233@nixpkgs.nixlore.dev>
-References: <474233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] blender: 5.0.0 -> 5.0.1
+Date: Fri, 26 Dec 2025 06:34:12 +0000
+Message-ID: <474249.c3692256942@nixpkgs.nixlore.dev>
+In-Reply-To: <474249@nixpkgs.nixlore.dev>
+References: <474249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474233
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474249#issuecomment-3692256942
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b554487235037f6e18df83617055c2ea4808c89f.
+nixpkgs-review and `blender.tests` passed
