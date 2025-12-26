@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 1.13.0 -> 1.14.0
-Date: Fri, 26 Dec 2025 00:59:24 +0000
-Message-ID: <474221.patch.e3bb1b80db9f@nixpkgs.nixlore.dev>
-In-Reply-To: <474221@nixpkgs.nixlore.dev>
-References: <474221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nvrs: init at 0.1.9
+Date: Fri, 26 Dec 2025 01:02:31 +0000
+Message-ID: <474222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474221/commits/e3bb1b80db9faf9e675d4d58f2e3e84f86576236
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/gleam/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #452082.
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index 92c711dac5e3..e6ee6cc036e4 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gleam";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = "gleam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-06ap5z1vtv2Rsd98LcLRpvxff1NfkuHNdI844DZuEhQ=";
-+    hash = "sha256-KAk5tz7Dlq6cxNv3CTd8lOx7lxuK5do6aSajp0NFBw0=";
-   };
- 
--  cargoHash = "sha256-TzHjXW9sSbOJv7PrUaQzZ0jOPocVci1DjcmLzv7aaBY=";
-+  cargoHash = "sha256-v7+D8mlvJbEjJZinLYHum93PuHOWBVzJKno19qPbZWs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474222
+base-commit: 5b312a6495bbfc1bd8f68a47571bb62919165623
