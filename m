@@ -1,39 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mcpelauncer-{client,ui-qt}: 1.5.3-qt6 -> 1.5.5-qt6
-Date: Fri, 26 Dec 2025 19:19:50 +0000
-Message-ID: <474407.c3693264069@nixpkgs.nixlore.dev>
-In-Reply-To: <474407@nixpkgs.nixlore.dev>
-References: <474407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-tailscale-exporter: 0.2.5 -> 0.3.0
+Date: Fri, 26 Dec 2025 19:23:34 +0000
+Message-ID: <474348.c3693267765@nixpkgs.nixlore.dev>
+In-Reply-To: <474348@nixpkgs.nixlore.dev>
+References: <474348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474407#issuecomment-3693264069
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474348#issuecomment-3693267765
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Would it be possible to get it also for aarch64 Darwin and Linux? 🙃
+>
+>@squat
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+@koalalorenzo it's already configured to build for aarch64 on both Darwin and Linux ❤️ you can see the available build targets here: https://search.nixos.org/packages?channel=25.11&show=prometheus-tailscale-exporter&query=tailscale-exporter
 
-Command: `nixpkgs-review pr 474407`
-Commit: [`da5a53428b1eadb613eac9c30bac42e2a10ac16b`](https://github.com/NixOS/nixpkgs/commit/da5a53428b1eadb613eac9c30bac42e2a10ac16b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da5a53428b1eadb613eac9c30bac42e2a10ac16b..pull/474407/head))
-Merge: [`6ab1e1b7240e5d64bb2d0e77cedd7ab9571d67c9`](https://github.com/NixOS/nixpkgs/commit/6ab1e1b7240e5d64bb2d0e77cedd7ab9571d67c9)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20527909442
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcpelauncher-client
-- mcpelauncher-ui-qt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mcpelauncher-client
-- mcpelauncher-ui-qt
+I only checked off the x86_64-linux box in the PR description because that's the only platform I manually tested the fix on locally, though the PR fixes the build for every platform.
