@@ -1,55 +1,48 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skia: 129-unstable-2024-09-18 -> 144-unstable-2025-12-02, ladybird: 0-unstable-2025-12-03 -> 0-unstable-2025-12-24
-Date: Fri, 26 Dec 2025 14:30:39 +0000
-Message-ID: <474350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skia: 129-unstable-2024-09-18 -> 144-unstable-2025-12-02
+Date: Fri, 26 Dec 2025 14:30:40 +0000
+Message-ID: <474350.patch.7de1f10607e3@nixpkgs.nixlore.dev>
+In-Reply-To: <474350@nixpkgs.nixlore.dev>
+References: <474350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474350/commits/7de1f10607e30625c88824dd94ee384f914607eb
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #473728
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sk/skia/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474350
-base-commit: b2214a4631f93c25f056685441dc56eb32501659
+diff --git a/pkgs/by-name/sk/skia/package.nix b/pkgs/by-name/sk/skia/package.nix
+index 09c3c3851a62..d1395ac59e5e 100644
+--- a/pkgs/by-name/sk/skia/package.nix
++++ b/pkgs/by-name/sk/skia/package.nix
+@@ -30,19 +30,21 @@ stdenv.mkDerivation (finalAttrs: {
+   # Version from https://skia.googlesource.com/skia/+/refs/heads/main/RELEASE_NOTES.md
+   # or https://chromiumdash.appspot.com/releases
+   # plus date of the tip of the corresponding chrome/m$version branch
+-  version = "129-unstable-2024-09-18";
++  version = "144-unstable-2025-12-02";
+ 
+   src = fetchgit {
+     url = "https://skia.googlesource.com/skia.git";
+     # Tip of the chrome/m$version branch
+-    rev = "dda581d538cb6532cda841444e7b4ceacde01ec9";
+-    hash = "sha256-NZiZFsABebugszpYsBusVlTYnYda+xDIpT05cZ8Jals=";
++    rev = "ee20d565acb08dece4a32e3f209cdd41119015ca";
++    hash = "sha256-0LiFK/8873gei70iVhNGRlcFeGIp7tjDEfxTBz1LYv8=";
+   };
+ 
+   postPatch = ''
++    substituteInPlace BUILD.gn \
++      --replace-fail 'rebase_path("//bin/gn")' '"gn"'
+     # System zlib detection bug workaround
+     substituteInPlace BUILD.gn \
+-      --replace-fail 'deps = [ "//third_party/zlib" ]' 'deps = []'
++      --replace-fail '"//third_party/zlib",' ""
+   '';
+ 
+   strictDeps = true;
