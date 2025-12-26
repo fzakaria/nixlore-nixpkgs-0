@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.keycloak_keycloak: 5.5.0 -> 5.6.0
-Date: Fri, 26 Dec 2025 21:18:12 +0000
-Message-ID: <474271.merged.1766783892@nixpkgs.nixlore.dev>
-In-Reply-To: <474271@nixpkgs.nixlore.dev>
-References: <474271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: fix rendering issue in postgresql documentation
+Date: Fri, 26 Dec 2025 21:18:14 +0000
+Message-ID: <474426.r3613892715@nixpkgs.nixlore.dev>
+In-Reply-To: <474426@nixpkgs.nixlore.dev>
+References: <474426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474271
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474426#pullrequestreview-3613892715
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 454fed6833b03338a3f22ebbdd51b657007548ab.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
