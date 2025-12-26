@@ -1,36 +1,77 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] perlPackages.FinanceQuote: 1.67 -> 1.68
-Date: Fri, 26 Dec 2025 20:15:11 +0000
-Message-ID: <474419.patch.74750f7f4bb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] blender: 5.0.0 -> 5.0.1
+Date: Fri, 26 Dec 2025 20:15:12 +0000
+Message-ID: <474419.patch.d73fcf241ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/74750f7f4bb8de0d75a20ad3a58b3b25d69d63af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/d73fcf241ab6eb50a277a3657ca555c50a7a2733
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a035f4a90c384450df71d6d27b7ae307ca38641)
+(cherry picked from commit 8d108db955c24525749b7c895da7a31212501ced)
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bl/blender/fix-hip-path.patch | 25 ----------------------
+ pkgs/by-name/bl/blender/package.nix        |  8 ++-----
+ 2 files changed, 2 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/bl/blender/fix-hip-path.patch
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7825a12c8905..c0a1a023ccbd 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -14233,10 +14233,10 @@ with self;
+diff --git a/pkgs/by-name/bl/blender/fix-hip-path.patch b/pkgs/by-name/bl/blender/fix-hip-path.patch
+deleted file mode 100644
+index 8d28dc3441fa..000000000000
+--- a/pkgs/by-name/bl/blender/fix-hip-path.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-commit 0c7159ed66e28b4da4275cd79e01b2d0669808a3 (HEAD -> fix-hip-path-syntax-error, amarshall/fix-hip-path-syntax-error)
+-Author: Andrew Marshall <andrew@johnandrewmarshall.com>
+-Date:   Thu Nov 20 20:24:20 2025 -0500
+-
+-    Fix: Incorrect HIP load path on Linux
+-    
+-    Missing comma meant the following line was concatenated with this one,
+-    causing the path to be
+-    "/opt/rocm/hip/lib/libamdhip64.so.6libamdhip64.so.7".
+-    
+-    Broken in 14bd7a531feddb81a0e522b7db76288639f1ad05.
+-
+-diff --git a/extern/hipew/src/hipew.c b/extern/hipew/src/hipew.c
+-index 3ce13ef7c32..e72ccde69ef 100644
+---- a/extern/hipew/src/hipew.c
+-+++ b/extern/hipew/src/hipew.c
+-@@ -244,7 +244,7 @@ static int hipewHipInit(void) {
+-   const char* hip_paths[] = { "libamdhip64.so",
+-                             "libamdhip64.so.6",
+-                             "/opt/rocm/lib/libamdhip64.so.6",
+--                            "/opt/rocm/hip/lib/libamdhip64.so.6"
+-+                            "/opt/rocm/hip/lib/libamdhip64.so.6",
+-                             "libamdhip64.so.7",
+-                             "/opt/rocm/lib/libamdhip64.so.7",
+-                             "/opt/rocm/hip/lib/libamdhip64.so.7",
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index f9453a6d40e2..c27f27613067 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -117,18 +117,14 @@ in
  
-   FinanceQuote = buildPerlPackage rec {
-     pname = "Finance-Quote";
--    version = "1.67";
-+    version = "1.68";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-${version}.tar.gz";
--      hash = "sha256-uqip/AS5o4+nh77gAWvNTMMwHMmi8KbDeBGaNdre6zA=";
-+      hash = "sha256-MuyDh8qZZr/iTob1TiR/mgt9d5mrwADM+k8oI6+iREE=";
-     };
-     buildInputs = [
-       DateManip
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "blender";
+-  version = "5.0.0";
++  version = "5.0.1";
+ 
+   src = fetchzip {
+     name = "source";
+     url = "https://download.blender.org/source/blender-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UUHsylDmMWRcr1gGiXuYnno7D6uMjLqTYd9ak4FnZis=";
++    hash = "sha256-fNnQRfGfNc7rbk8npkcYtoAqRjJc6MaV4mqtSJxd0EM=";
+   };
+ 
+-  patches = [
+-    ./fix-hip-path.patch # https://projects.blender.org/blender/blender/pulls/150321
+-  ];
+-
+   postPatch =
+     (lib.optionalString stdenv.hostPlatform.isDarwin ''
+       : > build_files/cmake/platform/platform_apple_xcode.cmake
