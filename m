@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.163 -> 4.167
-Date: Fri, 26 Dec 2025 18:47:01 +0000
-Message-ID: <474399.patch.afcca14776f2@nixpkgs.nixlore.dev>
-In-Reply-To: <474399@nixpkgs.nixlore.dev>
-References: <474399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mpv: fix sandbox-related versionCheck breakage on darwin
+Date: Fri, 26 Dec 2025 18:47:07 +0000
+Message-ID: <474394.c3693230952@nixpkgs.nixlore.dev>
+In-Reply-To: <474394@nixpkgs.nixlore.dev>
+References: <474394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474399/commits/afcca14776f28e7e864290da2472a957168b16ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474394#issuecomment-3693230952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svtplay-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SchweGELBin wants to merge this PR.
 
-diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
-index ff0671cada78..905d06d2f1fc 100644
---- a/pkgs/by-name/sv/svtplay-dl/package.nix
-+++ b/pkgs/by-name/sv/svtplay-dl/package.nix
-@@ -22,7 +22,7 @@ let
-     requests-mock
-     ;
- 
--  version = "4.163";
-+  version = "4.167";
- 
- in
- 
-@@ -35,7 +35,7 @@ buildPythonApplication {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-2Qge6jmmymIBPWVwaY43h/njlqGzQWPD718gsaIAYx0=";
-+    hash = "sha256-s7pAj+OKgeQT35QobfrIk4VPSYurIMXfAvHFR3KWzmY=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: SchweGELBin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
