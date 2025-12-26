@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: Mark most BE Linux targets unsupported
-Date: Fri, 26 Dec 2025 13:21:45 +0000
-Message-ID: <473938.c3692863114@nixpkgs.nixlore.dev>
-In-Reply-To: <473938@nixpkgs.nixlore.dev>
-References: <473938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update linux/hardened
+Date: Fri, 26 Dec 2025 13:38:42 +0000
+Message-ID: <473807.c3692883719@nixpkgs.nixlore.dev>
+In-Reply-To: <473807@nixpkgs.nixlore.dev>
+References: <473807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473938#issuecomment-3692863114
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473807#issuecomment-3692883719
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh here's a bad actor: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/gr/gren/package.nix#L54
+> Until it does, I believe you need to add a `draft:` prefix the the MR title
 
-Note that there's also a handful of packages referencing `nodejs.meta.platforms` directly in-tree, so putting `badPlatforms` here doesn't work either: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20nodejs.meta.platforms&type=code
+You're thinking of GitLab.  On GitHub it's a button.
