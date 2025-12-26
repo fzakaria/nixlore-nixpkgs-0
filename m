@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.haskellPackages.ghc: 9.4 -> 9.12
-Date: Fri, 26 Dec 2025 11:42:43 +0000
-Message-ID: <467571.merged.1766749363@nixpkgs.nixlore.dev>
-In-Reply-To: <467571@nixpkgs.nixlore.dev>
-References: <467571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: 0-unstable-2025-11-24 -> 0-unstable-2026-02-13
+Date: Fri, 26 Dec 2025 15:28:40 +0000
+Message-ID: <467601.c3693015277@nixpkgs.nixlore.dev>
+In-Reply-To: <467601@nixpkgs.nixlore.dev>
+References: <467601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467571
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467601#issuecomment-3693015277
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 6cfb065e3fe7a15f6818bbb3e5ba81cd529279ca.
+I'm seeing some errors when I test it.  Needs further investigation.
