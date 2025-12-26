@@ -1,30 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixos/plasma6: add kconfig to optional packages to fix xdg-terminal
-Date: Fri, 26 Dec 2025 18:42:01 +0000
-Message-ID: <474396.patch.65803fd9dba1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_kde6Packages.sddm:_split_unwrapped_build_out_of?= =?utf-8?q?_wrapper_expression_(#=E2=80=A6?=
+Date: Fri, 26 Dec 2025 18:42:02 +0000
+Message-ID: <474396.patch.a1c33b0ca199@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/65803fd9dba131abd8e81fff48c0617a73c44ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/a1c33b0ca199b64c0e0ef9906fd5be1461cd4182
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktop-managers/plasma6.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index 9f13a2eb7c76..f166fced35e1 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -167,6 +167,7 @@ in
-           spectacle
-           ffmpegthumbs
-           krdp
-+          kconfig # required for xdg-terminal from xdg-utils
-         ]
-         ++ lib.optionals config.hardware.sensor.iio.enable [
-           # This is required for autorotation in Plasma 6
+[nixlore: commit a1c33b0ca199b64c0e0ef9906fd5be1461cd4182 is a merge and has no patch of its own.]
