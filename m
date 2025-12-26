@@ -1,12 +1,12 @@
-From: "adam" <me@adamperkowski.dev>
+From: "Adam Perkowski" <me@adamperkowski.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] nvrs: init at 0.1.9
-Date: Fri, 26 Dec 2025 20:15:09 +0000
-Message-ID: <474419.patch.84d0c900376c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] nixos/nvrs: init module
+Date: Fri, 26 Dec 2025 20:15:10 +0000
+Message-ID: <474419.patch.adb94e585d7c@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/84d0c900376c4a409804f86c4f5ef0b43a660067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/adb94e585d7c3c7374b0e78ab0f5be204e93e734
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: azey <me@azey.net>
 Signed-off-by: adam <me@adamperkowski.dev>
-(cherry picked from commit 61b868358e019ae436a1b1c8e6fc4cee2a3aee1d)
+(cherry picked from commit 9352b633750186f73ca32e6aac245b8745836629)
 ---
- pkgs/by-name/nv/nvrs/package.nix | 56 ++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvrs/package.nix
+ nixos/modules/programs/nvrs.nix | 43 +++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 nixos/modules/programs/nvrs.nix
 
-diff --git a/pkgs/by-name/nv/nvrs/package.nix b/pkgs/by-name/nv/nvrs/package.nix
+diff --git a/nixos/modules/programs/nvrs.nix b/nixos/modules/programs/nvrs.nix
 new file mode 100644
-index 000000000000..e0509633fe8c
+index 000000000000..c8bc8817adcb
 --- /dev/null
-+++ b/pkgs/by-name/nv/nvrs/package.nix
-@@ -0,0 +1,56 @@
++++ b/nixos/modules/programs/nvrs.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
-+  nix-update-script,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  openssl,
++  pkgs,
++  config,
++  ...
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nvrs";
-+  version = "0.1.9";
++let
++  cfg = config.programs.nvrs;
++  settingsFormat = pkgs.formats.toml { };
++in
++{
++  meta.maintainers = with lib.maintainers; [ adamperkowski ];
 +
-+  src = fetchFromGitHub {
-+    owner = "adamperkowski";
-+    repo = "nvrs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6ATkebFYuOOvhzSO+gClPbtaz9/Zph4m8/cqkufRYFw=";
++  options.programs.nvrs = {
++    enable = lib.mkEnableOption "nvrs";
++
++    package = lib.mkPackageOption pkgs "nvrs" { };
++
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = settingsFormat.type;
++      };
++
++      default = { };
++      description = ''
++        Configuration written to {file}`$XDG_CONFIG_HOME/nvrs/config.toml`
++
++        See <https://nvrs.adamperkowski.dev/configuration.html> for details.
++      '';
++    };
 +  };
 +
-+  cargoHash = "sha256-h3egaj4RQImxIf0MB8ZM9V92Xlml5BK++s7RJQwAk+E=";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ];
-+
-+  buildFeatures = [ "cli" ];
-+  cargoBuildFlags = [
-+    "--bin"
-+    "nvrs"
-+  ];
-+
-+  # Skip tests that rely on network access.
-+  # We're also not running cli tokio tests because they don't implement skipping functionality.
-+  cargoTestFlags = [
-+    "--lib"
-+    "--"
-+    "--skip=api::aur::request_test"
-+    "--skip=api::crates_io::request_test"
-+    "--skip=api::gitea::request_test"
-+    "--skip=api::github::request_test"
-+    "--skip=api::gitlab::request_test"
-+    "--skip=api::regex::request_test"
-+  ];
-+
-+  passthru.update-script = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast new version checker for software releases";
-+    homepage = "https://nvrs.adamperkowski.dev";
-+    changelog = "https://github.com/adamperkowski/nvrs/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ adamperkowski ];
-+    mainProgram = "nvrs";
-+    platforms = lib.platforms.linux;
++    environment.etc = {
++      "nvrs/nvrs.toml" = lib.mkIf (cfg.settings != { }) {
++        source = settingsFormat.generate "nvrs-config.toml" cfg.settings;
++      };
++    };
 +  };
-+})
++}
