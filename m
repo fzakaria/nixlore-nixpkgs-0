@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luarocks-packages-updater: fix broken update script; luaPackages: update on 2025-12-24
-Date: Fri, 26 Dec 2025 15:34:49 +0000
-Message-ID: <474180.c3693024139@nixpkgs.nixlore.dev>
-In-Reply-To: <474180@nixpkgs.nixlore.dev>
-References: <474180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2025.10.17.0 -> 2025.12.21.0
+Date: Fri, 26 Dec 2025 15:35:21 +0000
+Message-ID: <474295.merged.1766763321@nixpkgs.nixlore.dev>
+In-Reply-To: <474295@nixpkgs.nixlore.dev>
+References: <474295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474180#issuecomment-3693024139
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some more cleanup/linting/formatting stuff to address ruff/mypy stuff. Also generates a cleaner diff before we run nix fmt on generated file. Noticed some extra / missing whitespace stuff that was hidden because of calling nix fmt.
+Merged into master as e4bf3f8e8e8465183f76a68790b1c26f70f96963.
