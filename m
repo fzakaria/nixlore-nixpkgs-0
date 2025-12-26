@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rip2: 0.9.5 -> 0.9.6
-Date: Fri, 26 Dec 2025 09:57:19 +0000
-Message-ID: <474291.patch.158f49080e46@nixpkgs.nixlore.dev>
-In-Reply-To: <474291@nixpkgs.nixlore.dev>
-References: <474291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde6Packages.sddm: split unwrapped build out of wrapper expression
+Date: Fri, 26 Dec 2025 09:57:38 +0000
+Message-ID: <474292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474291/commits/158f49080e465eade5574b0a2f7f9273c336e83c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474292
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rip2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This makes overlaying sddm somewhat easier. Before:
+```
+  (self: super: {
+    qt6Packages = super.qt6Packages.overrideScope (qtself: qtsuper: {
+      sddm = qtsuper.sddm.override (o: {
+        unwrapped = qtsuper.sddm.unwrapped.overrideAttrs (o: {
+          patches = o.patches ++ [./sddm.patch];
+        });
+      });
+    });
+  })
+```
+After:
+```
+  (self: super: {
+    qt6Packages = super.qt6Packages.overrideScope (qtself: qtsuper: {
+      sddm-unwrapped = qtsuper.sddm-unwrapped.overrideAttrs (o: {
+        patches = o.patches ++ [./sddm.patch];
+      });
+    })
+  })
+```
+cc maintainers @ttuegel @k900
 
-diff --git a/pkgs/by-name/ri/rip2/package.nix b/pkgs/by-name/ri/rip2/package.nix
-index ab1478d8adfe..4b2a6f5a3f49 100644
---- a/pkgs/by-name/ri/rip2/package.nix
-+++ b/pkgs/by-name/ri/rip2/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rip2";
--  version = "0.9.5";
-+  version = "0.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "MilesCranmer";
-     repo = "rip2";
-     rev = "v${version}";
--    hash = "sha256-vYkJlmzysUcX+jULGSs4Omu2RjUs4ZO4blN/zlzDcqc=";
-+    hash = "sha256-cqc9oZSs0JEMEJfHTHBAgN5Y5/zLPInPeQcOthj+EzQ=";
-   };
- 
--  cargoHash = "sha256-+8o4PFcJ/jMoMzfEA96tJ8wuH1CTqxnDwvFuegmPcEY=";
-+  cargoHash = "sha256-2rlxuxiyPiThOEhwaV3VUGBwKHnPTGKbQ6PPTaP9Rps=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (no change to derivations)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474292
+base-commit: 9064b65bd0f24f68f09d77139868e0b9ef5cf5a8
