@@ -1,18 +1,18 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvpl: 2.15.0 -> 2.16.0
-Date: Fri, 26 Dec 2025 22:45:33 +0000
-Message-ID: <471879.c3693443969@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 23:35:35 +0000
+Message-ID: <471879.c3693478721@nixpkgs.nixlore.dev>
 In-Reply-To: <471879@nixpkgs.nixlore.dev>
 References: <471879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471879#issuecomment-3693443969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471879#issuecomment-3693478721
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-obs studio plugins fail on master too, `python313Packages.clu` is caused by this.
+`python313Packages.clu` was just flaky, no new failures.
 
 ## `nixpkgs-review` result
 
@@ -28,14 +28,12 @@ Commit: `05d1e734af254aa1959c43896c2ef95cc92b0c09`
 
 - vokoscreen
 
-  :x: 4 packages failed to build:
+  :x: 2 packages failed to build:
 
 - obs-studio-plugins.obs-color-monitor
 - obs-studio-plugins.obs-vertical-canvas
-- python313Packages.clu
-- python313Packages.clu.dist
 
-  :white_check_mark: 287 packages built:
+  :white_check_mark: 289 packages built:
 
 - aider-chat
 - aider-chat-full
@@ -247,6 +245,8 @@ Commit: `05d1e734af254aa1959c43896c2ef95cc92b0c09`
 - python313Packages.aigpy.dist
 - python313Packages.auditok
 - python313Packages.auditok.dist
+- python313Packages.clu
+- python313Packages.clu.dist
 - python313Packages.dm-sonnet
 - python313Packages.dm-sonnet.dist
 - python313Packages.encodec
@@ -347,25 +347,3 @@ CMake Warning:
     CMAKE_EXPORT_NO_PACKAGE_REGISTRY
 
 CMake Generate step failed.  Build files cannot be regenerated correctly.</pre>
-
-python313Packages.clu
-<pre>    new_node = getattr(to, cls)()
-
-clu/metrics_test.py::MetricsTest::test_loss_std
-  /nix/store/h1nv6gkfigqqriz0r2ybyq79xxrwxm8p-python3.13-jax-0.8.1/lib/python3.13/site-packages/jax/_src/linear_util.py:421: DeprecationWarning: Passing arguments &#x27;a&#x27;, &#x27;a_min&#x27; or &#x27;a_max&#x27; to jax.numpy.clip is deprecated. Please use &#x27;arr&#x27;, &#x27;min&#x27; or &#x27;max&#x27; respectively instead.
-    ans = _fun(*args, **kwargs)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED clu/periodic_actions_test.py::PeriodicCallbackTest::test_async_execution - AssertionError: Lists differ: [0, 2, 1, 3] != [0, 1, 2, 3]
-
-First differing element 1:
-2
-1
-
-- [0, 2, 1, 3]
-?        ---
-
-+ [0, 1, 2, 3]
-?     +++
-==== 1 failed, 328 passed, 11 skipped, 1 deselected, 517 warnings in 14.37s ====</pre>
