@@ -1,15 +1,16 @@
-From: "edwrap" <edwrap@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpv: 0.40.0 -> 0.41.0
-Date: Fri, 26 Dec 2025 12:31:37 +0000
-Message-ID: <473235.c3692806959@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 18:40:40 +0000
+Message-ID: <473235.c3693224535@nixpkgs.nixlore.dev>
 In-Reply-To: <473235@nixpkgs.nixlore.dev>
 References: <473235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473235#issuecomment-3692806959
-X-GitHub-Login: edwrap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473235#issuecomment-3693224535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance to get this backported?
+Successfully created backport PR for `release-25.11`:
+- #474395
