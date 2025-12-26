@@ -1,43 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] rumdl: 0.0.195 -> 0.0.203
-Date: Fri, 26 Dec 2025 20:15:16 +0000
-Message-ID: <474419.patch.cc13468e5499@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] wine-staging: 10.18 -> 10.19
+Date: Fri, 26 Dec 2025 20:15:17 +0000
+Message-ID: <474419.patch.050d0e14e6d4@nixpkgs.nixlore.dev>
 In-Reply-To: <474419@nixpkgs.nixlore.dev>
 References: <474419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/cc13468e549902e1b75518c5b2e4c0d4d78c83cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474419/commits/050d0e14e6d43b2b5e794d4d0583f42b4481edeb
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80f8ebf1cb8cf0d1fff5bc22fc82937a20fc7b2a)
+(cherry picked from commit 5a8eefbddcc22456e5a6f159c086be214200b19c)
 ---
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ pkgs/applications/emulators/wine/sources.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 6f9644e0b74f..a28dcaca7afc 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index 44eaf9aed9b5..86368dfb1225 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -133,9 +133,9 @@ rec {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.0.195";
-+  version = "0.0.203";
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "10.18";
++    version = "10.19";
+     url = "https://dl.winehq.org/wine/source/10.x/wine-${version}.tar.xz";
+-    hash = "sha256-Uftyc9ZdCd6gMsSl4hl7EnJLJ8o2DhpiKyNz0e5QrXs=";
++    hash = "sha256-fOxYMjxvKq7nrKk1Fzecu/75biwsWAxo/4XdAAy73UY=";
  
-   src = fetchFromGitHub {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g0cbn+VhSqCiSLxVHMpWoTzBaM9zkK4Neo3Z91ts8ic=";
-+    hash = "sha256-co+DlgUUxHR77wXCapzCSScImL3NPzFXM5d1YFPZxgk=";
-   };
- 
--  cargoHash = "sha256-sK7HM0lTQFTCCS7dC/Q3+XyskepGBM3r3GORsA0zgsw=";
-+  cargoHash = "sha256-gZw1DsKsIh4xeovJYj3lgQ+2cqqy8GfkEhtDfgq7LWs=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+     patches = [
+       # Also look for root certificates at $NIX_SSL_CERT_FILE
+@@ -145,7 +145,7 @@ rec {
+     # see https://gitlab.winehq.org/wine/wine-staging
+     staging = fetchFromGitLab {
+       inherit version;
+-      hash = "sha256-vhIjeEbWLpcKtkBd/KeAeaLKOUZt7LAkH6GTebs3ROM=";
++      hash = "sha256-GmHeqHZPnFZkntMOJJzRDUN9H+G1qXdacy/Al6T5eZU=";
+       domain = "gitlab.winehq.org";
+       owner = "wine";
+       repo = "wine-staging";
