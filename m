@@ -1,34 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge: 2112 -> 2121
-Date: Fri, 26 Dec 2025 11:02:56 +0000
-Message-ID: <473759.r3613277621@nixpkgs.nixlore.dev>
-In-Reply-To: <473759@nixpkgs.nixlore.dev>
-References: <473759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: Mark most BE Linux targets unsupported
+Date: Fri, 26 Dec 2025 12:04:30 +0000
+Message-ID: <473938.rc2648104975@nixpkgs.nixlore.dev>
+In-Reply-To: <473938.rc2647939110@nixpkgs.nixlore.dev>
+References: <473938@nixpkgs.nixlore.dev> <473938.rc2647939110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473759#pullrequestreview-3613277621
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473938#discussion_r2648104975
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+> @@ -556,7 +556,12 @@ let
+> [...]
+>          license = lib.licenses.mit;
+>          maintainers = with lib.maintainers; [ aduh95 ];
+> +        # https://github.com/nodejs/node/blob/732ab9d658e057af5191d4ecd156d38487509462/BUILDING.md#platform-list
+>          platforms = lib.platforms.linux ++ lib.platforms.darwin ++ lib.platforms.freebsd;
+> +        # Only supported BE Linux arch is s390x
+> +        badPlatforms = lib.lists.filter (platform: !lib.lists.elem platform [ "s390x-linux" ]) (
+> +          lib.lists.intersectLists lib.platforms.linux lib.platforms.bigEndian
+> +        );
 
-Changes LGTM.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473759`
-Commit: `32be5af286df0e7a0beed80d58e22add2ac2f9eb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- sublime-merge
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Neat! search.nixos.org might need some support for that, but the issue there is just cosmetical ig.
