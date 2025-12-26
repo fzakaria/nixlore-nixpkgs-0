@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] fix pkgsMusl.stdenv
-Date: Fri, 26 Dec 2025 07:35:01 +0000
-Message-ID: <473403.c3692352417@nixpkgs.nixlore.dev>
-In-Reply-To: <473403@nixpkgs.nixlore.dev>
-References: <473403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
+Date: Fri, 26 Dec 2025 09:36:02 +0000
+Message-ID: <473285.c3692562487@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473403#issuecomment-3692352417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-3692562487
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And for the current `staging-next` iteration we just drop the musl parts from nixpkgs-unstable blockers?  (and return them with the next iteration where it should be fixed)
-https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+For reference, here's the documentation page: [https://bayang.github.io/jelu-web/](https://bayang.github.io/jelu-web/)
