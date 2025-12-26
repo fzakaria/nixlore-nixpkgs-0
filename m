@@ -1,35 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: terragrunt
-Date: Fri, 26 Dec 2025 20:16:11 +0000
-Message-ID: <472704.c3693321525@nixpkgs.nixlore.dev>
-In-Reply-To: <472704@nixpkgs.nixlore.dev>
-References: <472704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.geojson: jailbreak
+Date: Fri, 26 Dec 2025 20:20:10 +0000
+Message-ID: <472728.rc2648634139@nixpkgs.nixlore.dev>
+In-Reply-To: <472728.rc2638080612@nixpkgs.nixlore.dev>
+References: <472728@nixpkgs.nixlore.dev> <472728.rc2638080612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472704#issuecomment-3693321525
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472728#discussion_r2648634139
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unblocked myself w/:
-> 
-> ```
->       nixpkgs.overlays = [
->         (final: prev: {
->           terragrunt = prev.terragrunt.overrideAttrs (oldAttrs: {
->             proxyVendor = true;
->             
->             preBuild = ''
->               (export GOFLAGS="-mod=mod"; make generate-mocks)
->             '';
-> 
->             disallowedReferences = [ ];
-> 
->             vendorHash = "sha256-cjbVE8b8CKSl7cRkMuHMKcRb/Yj26oLKU3rAdRCBbk0";
->           });
->         })
->       ];
-> ```
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
 
-Thanks! I opened #474420
+They have [already been bumped](https://github.com/zellige/hs-geojson/commit/2a5ce5af6c23a93d780964d73a16e8fb9aea0d15)
