@@ -1,15 +1,57 @@
-From: "mattkang" <mattkang@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: 0.6.4 -> 0.8.0
-Date: Fri, 26 Dec 2025 11:01:16 +0000
-Message-ID: <474301.c3692698463@nixpkgs.nixlore.dev>
-In-Reply-To: <474301@nixpkgs.nixlore.dev>
-References: <474301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fastapi-cli: 0.0.8 -> 0.0.20
+Date: Fri, 26 Dec 2025 11:08:40 +0000
+Message-ID: <474303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474301#issuecomment-3692698463
-X-GitHub-Login: mattkang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474303
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping to `0.8.0-dev` to fix issue specific to nix build (see https://github.com/boxdot/gurk-rs/issues/451). Apologies: somehow managed to close #463811
+Diff: https://github.com/fastapi/fastapi-cli/compare/0.0.8...0.0.20
+Most of the mass rebuilds are from `fastapi` having `fasapi-cli` as an optional build input :D
+I can't really test the changes right now (as I can't build over 700 packages), so help with that would be appreciated. The package build fine tho and seems to work as expected.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474303
+base-commit: 65c647a09335b6dd9edc5948483f02bf6ef6e5de
