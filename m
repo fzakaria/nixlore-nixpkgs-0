@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 12.14.0 -> 12.15.0
-Date: Fri, 26 Dec 2025 01:13:59 +0000
-Message-ID: <473719.c3691883805@nixpkgs.nixlore.dev>
-In-Reply-To: <473719@nixpkgs.nixlore.dev>
-References: <473719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gk-cli: remove me as a maintainer
+Date: Fri, 26 Dec 2025 01:51:28 +0000
+Message-ID: <473935.c3691911755@nixpkgs.nixlore.dev>
+In-Reply-To: <473935@nixpkgs.nixlore.dev>
+References: <473935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473719#issuecomment-3691883805
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473935#issuecomment-3691911755
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mariuskimmina you should be able to merge this one yourself using the merge bot.
+>>  I don't use it anymore
+
+> You can abandon it instead of removing it
+
+How to abandon without being in charge of the maintenance ?
