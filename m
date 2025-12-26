@@ -1,13 +1,13 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 1.6.5 -> 1.6.7
-Date: Fri, 26 Dec 2025 03:14:40 +0000
-Message-ID: <474219.c3691989035@nixpkgs.nixlore.dev>
-In-Reply-To: <474219@nixpkgs.nixlore.dev>
-References: <474219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-19 -> 0.2.0-nightly-2025-12-26
+Date: Fri, 26 Dec 2025 03:17:27 +0000
+Message-ID: <474223.c3691991524@nixpkgs.nixlore.dev>
+In-Reply-To: <474223@nixpkgs.nixlore.dev>
+References: <474223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474219#issuecomment-3691989035
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474223#issuecomment-3691991524
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
