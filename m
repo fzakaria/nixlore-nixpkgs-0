@@ -1,39 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lasuite-meet-frontend: 1.0.1 -> 1.1.0
-Date: Fri, 26 Dec 2025 18:41:37 +0000
-Message-ID: <474397.patch.79faea96ac56@nixpkgs.nixlore.dev>
-In-Reply-To: <474397@nixpkgs.nixlore.dev>
-References: <474397@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] libvgm: 0-unstable-2025-12-11 -> 0-unstable-2025-12-15
+Date: Fri, 26 Dec 2025 18:41:38 +0000
+Message-ID: <474396.patch.f639a9a3c2a7@nixpkgs.nixlore.dev>
+In-Reply-To: <474396@nixpkgs.nixlore.dev>
+References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474397/commits/79faea96ac56312586f2183f5223e81303fc5a78
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/f639a9a3c2a7fba60368f0be39f34af4ff923a46
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/suitenumerique/meet/blob/v1.1.0/CHANGELOG.md
 ---
- pkgs/by-name/la/lasuite-meet-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libvgm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/la/lasuite-meet-frontend/package.nix b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
-index 18a4de1ae5b4..128ff921c6de 100644
---- a/pkgs/by-name/la/lasuite-meet-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-meet-frontend/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/li/libvgm/package.nix b/pkgs/by-name/li/libvgm/package.nix
+index 09dcb003a07a..306abc62a467 100644
+--- a/pkgs/by-name/li/libvgm/package.nix
++++ b/pkgs/by-name/li/libvgm/package.nix
+@@ -38,13 +38,13 @@ assert enableTools -> enableAudio && enableEmulation && enableLibplayer;
  
- buildNpmPackage rec {
-   pname = "lasuite-meet-frontend";
--  version = "1.0.1";
-+  version = "1.1.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libvgm";
+-  version = "0-unstable-2025-12-11";
++  version = "0-unstable-2025-12-15";
  
    src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "meet";
-     tag = "v${version}";
--    hash = "sha256-QtaP0b8Aj//tCS6uo4NJcK+IjyrSBTOZ+/ijG3T3ePE=";
-+    hash = "sha256-wa0KhS/UeFbw9fJVuFLIPtsLaC5+7Euaew8n6p2jC5Q=";
+     owner = "ValleyBell";
+     repo = "libvgm";
+-    rev = "f10668e07f0f29721a71b1711e5b05d865fd21a2";
+-    hash = "sha256-5zYljieUrD14JF8buK9bDcBQXYRCrmFodNvi9hgx+CQ=";
++    rev = "455a0898761269d8e158c5e1c799976940f01dd4";
++    hash = "sha256-9gqIjBzqUZIse0O+u/mZAmkx6Cb7AtEGYo3M1z53gYo=";
    };
  
-   sourceRoot = "source/src/frontend";
+   outputs = [
