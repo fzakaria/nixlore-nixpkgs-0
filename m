@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/vscode: add policy config option
-Date: Fri, 26 Dec 2025 15:22:22 +0000
-Message-ID: <474330.r3613609971@nixpkgs.nixlore.dev>
-In-Reply-To: <474330@nixpkgs.nixlore.dev>
-References: <474330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2025-12-18 -> 0-unstable-2025-12-25
+Date: Fri, 26 Dec 2025 15:22:45 +0000
+Message-ID: <474252.c3693009193@nixpkgs.nixlore.dev>
+In-Reply-To: <474252@nixpkgs.nixlore.dev>
+References: <474252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474330#pullrequestreview-3613609971
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474252#issuecomment-3693009193
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
