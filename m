@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] rio: 0.2.36 -> 0.2.37
-Date: Fri, 26 Dec 2025 18:41:26 +0000
-Message-ID: <474396.patch.ad9aad304b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] haskellPackages.streamly-core: Fix cross-compilation
+Date: Fri, 26 Dec 2025 18:41:27 +0000
+Message-ID: <474396.patch.90fae2480dfa@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/ad9aad304b9650e091b4bd477104c5e61b2d142a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/90fae2480dfa6f68c7e4f5714f1c09e234d7f2c1
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/rio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
-index fde71f28c022..ffa6d33146ce 100644
---- a/pkgs/by-name/ri/rio/package.nix
-+++ b/pkgs/by-name/ri/rio/package.nix
-@@ -50,16 +50,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rio";
--  version = "0.2.36";
-+  version = "0.2.37";
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 09b12e32d37f..4afe68dafaa8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -326,6 +326,15 @@ with haskellLib;
+   # 2025-02-10: Too strict bounds on tasty < 1.5
+   tasty-hunit-compat = doJailbreak super.tasty-hunit-compat;
  
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c/+agFoGRB+kvVSUo5+yc1LlSvLsgD5J1yk2ufDRgc4=";
-+    hash = "sha256-5otVXZf8C1yGpfJ8EC5cs8a97KB3+EOI8ulnCI1dspU=";
-   };
- 
--  cargoHash = "sha256-KITGepJC6luNwA7ypGDjajLtmBx5faV2ruJ0aXyrFVo=";
-+  cargoHash = "sha256-MGCH3l37ldBYygRv7IMDV5Coy1kjMi1a7ihjRS63ESA=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
++  # Makes cross-compilation hang
++  # https://github.com/composewell/streamly/issues/2840
++  streamly-core = overrideCabal (drv: {
++    postPatch = ''
++      substituteInPlace src/Streamly/Internal/Data/Array/Stream.hs \
++        --replace-fail '{-# INLINE splitAtArrayListRev #-}' ""
++    '';
++  }) super.streamly-core;
++
+   # Expected failures are fixed as of GHC-9.10,
+   # but the tests haven't been updated yet.
+   # https://github.com/ocharles/weeder/issues/198
