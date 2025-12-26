@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsCross.wasi32.buildPackages.rustc: fix build
-Date: Fri, 26 Dec 2025 17:37:47 +0000
-Message-ID: <463720.rc2648490772@nixpkgs.nixlore.dev>
-In-Reply-To: <463720.rc2616914061@nixpkgs.nixlore.dev>
-References: <463720@nixpkgs.nixlore.dev> <463720.rc2616914061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2025.10.5 -> 2025.11.0
+Date: Fri, 26 Dec 2025 21:26:16 +0000
+Message-ID: <463886.c3693383710@nixpkgs.nixlore.dev>
+In-Reply-To: <463886@nixpkgs.nixlore.dev>
+References: <463886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463720#discussion_r2648490772
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463886#issuecomment-3693383710
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+Sorry for necroposting, but I run into the same thing during the upgrade of my esphome to 25.11. First deployment of an esp32 failed. `/var/lib/private/esphome/.platformio/penv/bin` did not indeed contain `esptool` file, so the error is not lying.
 
-I'm not sure this leaves packaging of wasi rust packages in a working state tbh, but it gets us closer. We still weren't able to package https://github.com/extism/js-pdk after this PR due to [multilib errors](https://github.com/NixOS/nixpkgs/pull/463349#discussion_r2549715899). But that comment I just linked has a non-working example.
+Retry helped, the file is there now.
