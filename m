@@ -1,15 +1,15 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update the Omnissa Horizon Client to version 2025-12-16
-Date: Fri, 26 Dec 2025 09:56:01 +0000
-Message-ID: <472680.c3692611495@nixpkgs.nixlore.dev>
-In-Reply-To: <472680@nixpkgs.nixlore.dev>
-References: <472680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: add "6.topic: tree-sitter" label
+Date: Fri, 26 Dec 2025 11:10:58 +0000
+Message-ID: <473040.merged.1766747458@nixpkgs.nixlore.dev>
+In-Reply-To: <473040@nixpkgs.nixlore.dev>
+References: <473040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472680#issuecomment-3692611495
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473040
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @gepbird
+Merged into master as d599e459065269b8e0de294ccc73b28ba30ab480.
