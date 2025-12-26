@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] xenia-canary: 0-unstable-2025-12-18 -> 0-unstable-2025-12-25
-Date: Fri, 26 Dec 2025 18:41:42 +0000
-Message-ID: <474396.patch.fb2594253b07@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] numr: 0.3.0 -> 0.3.1
+Date: Fri, 26 Dec 2025 18:41:43 +0000
+Message-ID: <474396.patch.d93997e5d025@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/fb2594253b07c6c54077468974c693e51cd079fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/d93997e5d02506081da5e9e9fb41996154846572
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/xe/xenia-canary/package.nix | 6 +++---
+ pkgs/by-name/nu/numr/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xe/xenia-canary/package.nix b/pkgs/by-name/xe/xenia-canary/package.nix
-index 032f9c0c0e42..59a284b2e513 100644
---- a/pkgs/by-name/xe/xenia-canary/package.nix
-+++ b/pkgs/by-name/xe/xenia-canary/package.nix
-@@ -19,14 +19,14 @@
- }:
- llvmPackages_20.stdenv.mkDerivation {
-   pname = "xenia-canary";
--  version = "0-unstable-2025-12-18";
-+  version = "0-unstable-2025-12-25";
+diff --git a/pkgs/by-name/nu/numr/package.nix b/pkgs/by-name/nu/numr/package.nix
+index c4ca5534e104..fcf570fffbaa 100644
+--- a/pkgs/by-name/nu/numr/package.nix
++++ b/pkgs/by-name/nu/numr/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "numr";
+-  version = "0.3.0";
++  version = "0.3.1";
  
    src = fetchFromGitHub {
-     owner = "xenia-canary";
-     repo = "xenia-canary";
-     fetchSubmodules = true;
--    rev = "d78bc3a78934bab4bf609cd3ecee62af2aa3bc48";
--    hash = "sha256-w760nQwqHxsNHJJLogtevRbiqxpo2I7bAUh0N1QfhMY=";
-+    rev = "c42aeacf2518b7001d9192b555247503fd314869";
-+    hash = "sha256-ztiqkjFIvMQrm+sRb3MDrjMdkPyYJd6Z5+hAbsc55pg=";
+     owner = "nasedkinpv";
+     repo = "numr";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-fa/F1bE/iUdtLe4kgHIQF3lcT/LLyUgdiYSgE9pCCSc=";
++    hash = "sha256-VmI9GpmwDrR8LAH4OhbHeI2AnShx2K5Upg+CCBUpSsU=";
    };
  
-   dontConfigure = true;
+-  cargoHash = "sha256-onIhdgcB7MDiLCOi4qMysnu3VVpZ138jro9mZXDp9LI=";
++  cargoHash = "sha256-gVlZT3Buh8XQnR5kpknTuJ8nQPYKKGGqqCHve1JhFNA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
