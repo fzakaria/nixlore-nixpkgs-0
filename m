@@ -1,57 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mailman, pretix: pin to python312 for django 4.2 support
-Date: Fri, 26 Dec 2025 16:55:19 +0000
-Message-ID: <474380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pretix: pin to python312 for django 4.2 support
+Date: Fri, 26 Dec 2025 16:55:20 +0000
+Message-ID: <474380.patch.4cae5fd1d25d@nixpkgs.nixlore.dev>
+In-Reply-To: <474380@nixpkgs.nixlore.dev>
+References: <474380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474380/commits/4cae5fd1d25da693af70d21233398c579cbcf144
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out that Django 4.2 support only covers Python up to 3.12, so support on newer Python interpreters was disabled in 652c49568846f7cc9bf354c6b25950efd9c7eb5f due to regressions caused by newer Python versions.
-
-Closes: #473606
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pr/pretix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474380
-base-commit: 521b58ed4a77ab3a8cb2f35e0bf4133879414c87
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 94bc5950bfba..91aa344f3510 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   fetchPypi,
+   nodejs,
+-  python3,
++  python312,
+   gettext,
+   nixosTests,
+   pretix,
+@@ -12,7 +12,7 @@
+ }:
+ 
+ let
+-  python = python3.override {
++  python = python312.override {
+     self = python;
+     packageOverrides = self: super: {
+       django = super.django_4;
