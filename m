@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ToasterUwU" <Aki@ToasterUwU.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] edmarketconnector: 5.13.3 -> 6.0.0
-Date: Fri, 26 Dec 2025 14:08:55 +0000
-Message-ID: <474340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edmarketconnector: 5.13.3 -> 6.0.0
+Date: Fri, 26 Dec 2025 14:08:56 +0000
+Message-ID: <474340.patch.4dc0f71c16c4@nixpkgs.nixlore.dev>
+In-Reply-To: <474340@nixpkgs.nixlore.dev>
+References: <474340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474340/commits/4dc0f71c16c496a19c75541dda1fd4153fd2404f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #470854.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 600d320f2101ee0ec372c2bb81094156454281dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474340
-base-commit: 6f185a72d13a82620d3c32417121abe2db03c8f8
+ pkgs/by-name/ed/edmarketconnector/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
+index acbf59605006..a69139a8f7db 100644
+--- a/pkgs/by-name/ed/edmarketconnector/package.nix
++++ b/pkgs/by-name/ed/edmarketconnector/package.nix
+@@ -18,19 +18,19 @@ let
+       })
+       semantic-version
+       psutil
++      tomli-w
+     ];
+-    ignoreCollisions = true;
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edmarketconnector";
+-  version = "5.13.3";
++  version = "6.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "EDCD";
+     repo = "EDMarketConnector";
+     tag = "Release/${finalAttrs.version}";
+-    hash = "sha256-bcfLPrAIGBB8S7GtEpWpawiP2KFEG0xHeKXZAzqOjuU=";
++    hash = "sha256-FByD4JC/MZ++LcA6tWgvLpZs76Os8KZuv0quG8yW0kw=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+     longDescription = "Downloads commodity market and other station data from the game Elite: Dangerous for use with all popular online and offline trading tools.";
+     changelog = "https://github.com/EDCD/EDMarketConnector/releases/tag/Release%2F${finalAttrs.version}";
+     license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.x86_64;
++    platforms = lib.platforms.linux;
+     mainProgram = "edmarketconnector";
+     maintainers = with lib.maintainers; [
+       jiriks74
