@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wechat: fix linux, 4.1.6.11-33044 -> 4.1.6.37-33433 for darwin
-Date: Fri, 26 Dec 2025 07:09:03 +0000
-Message-ID: <474257.c3692312612@nixpkgs.nixlore.dev>
-In-Reply-To: <474257@nixpkgs.nixlore.dev>
-References: <474257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispell: fix build with gcc 15
+Date: Fri, 26 Dec 2025 07:16:48 +0000
+Message-ID: <474258.c3692324314@nixpkgs.nixlore.dev>
+In-Reply-To: <474258@nixpkgs.nixlore.dev>
+References: <474258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474257#issuecomment-3692312612
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474258#issuecomment-3692324314
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,30 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 474257`
-Commit: [`68b0b551e9d8d36884e5954b4a34a755d8803eb3`](https://github.com/NixOS/nixpkgs/commit/68b0b551e9d8d36884e5954b4a34a755d8803eb3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68b0b551e9d8d36884e5954b4a34a755d8803eb3..pull/474257/head))
-Merge: [`cb9e8b025a01d8fa3cfb5b4b0357031013fdf6f0`](https://github.com/NixOS/nixpkgs/commit/cb9e8b025a01d8fa3cfb5b4b0357031013fdf6f0)
+Command: `nixpkgs-review pr 474258 -p ispell`
+Commit: [`7c25efb42c7b4b33c89b2ce592a5a42cce2437de`](https://github.com/NixOS/nixpkgs/commit/7c25efb42c7b4b33c89b2ce592a5a42cce2437de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c25efb42c7b4b33c89b2ce592a5a42cce2437de..pull/474258/head))
+Merge: [`5551fd6ee88119a9cffd57eec0938ede3041f89c`](https://github.com/NixOS/nixpkgs/commit/5551fd6ee88119a9cffd57eec0938ede3041f89c)
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20517932069
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20518057009
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- ispell
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- ispell
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- wechat
+- ispell
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- wechat
+- ispell
