@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.0.195 -> 0.0.203
-Date: Fri, 26 Dec 2025 10:25:21 +0000
-Message-ID: <474287.merged.1766744721@nixpkgs.nixlore.dev>
-In-Reply-To: <474287@nixpkgs.nixlore.dev>
-References: <474287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] perlPackages.FinanceQuote: 1.67 -> 1.68
+Date: Fri, 26 Dec 2025 10:26:42 +0000
+Message-ID: <474232.merged.1766744802@nixpkgs.nixlore.dev>
+In-Reply-To: <474232@nixpkgs.nixlore.dev>
+References: <474232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474287
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474232
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as acb669f0d11a36a7f8128d74591d1a931b2adc1f.
+Merged into release-25.11 as d1f59fc2af6bca22aac05e63a0b2274077847403.
