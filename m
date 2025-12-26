@@ -1,15 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ibus march, mtune
-Date: Fri, 26 Dec 2025 20:27:10 +0000
-Message-ID: <474411.c3693331933@nixpkgs.nixlore.dev>
-In-Reply-To: <474411@nixpkgs.nixlore.dev>
-References: <474411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.2.0 -> 12.3.1
+Date: Fri, 26 Dec 2025 20:27:27 +0000
+Message-ID: <474231.merged.1766780847@nixpkgs.nixlore.dev>
+In-Reply-To: <474231@nixpkgs.nixlore.dev>
+References: <474231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474411#issuecomment-3693331933
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474231
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your view on what counts as a enhancement or build failure. I will keep this in mind, but that is offtopic for this issue.
+Merged into master as da4f2f8f8aec8960c6eb6c171302fe3d6e516d23.
