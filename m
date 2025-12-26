@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linux-firmware: 20251125 -> unstable-2025-12-18
-Date: Fri, 26 Dec 2025 08:14:50 +0000
-Message-ID: <472939.merged.1766736890@nixpkgs.nixlore.dev>
-In-Reply-To: <472939@nixpkgs.nixlore.dev>
-References: <472939@nixpkgs.nixlore.dev>
+Subject: Re: Please update the Omnissa Horizon Client to version 2025-12-16
+Date: Fri, 26 Dec 2025 09:56:01 +0000
+Message-ID: <472680.c3692611495@nixpkgs.nixlore.dev>
+In-Reply-To: <472680@nixpkgs.nixlore.dev>
+References: <472680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472939
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472680#issuecomment-3692611495
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f560ccec6b1116b22e6ed15f4c510997d99d5852.
+Thanks @gepbird
