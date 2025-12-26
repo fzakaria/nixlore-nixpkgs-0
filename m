@@ -1,15 +1,24 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ibus march, mtune
-Date: Fri, 26 Dec 2025 19:52:44 +0000
-Message-ID: <474411.c3693296160@nixpkgs.nixlore.dev>
-In-Reply-To: <474411@nixpkgs.nixlore.dev>
-References: <474411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] limine: 10.5.0 -> 10.5.1
+Date: Fri, 26 Dec 2025 19:53:16 +0000
+Message-ID: <474414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474411#issuecomment-3693296160
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your opinion on "unsupported scenarios", but do not change my issue.
+Bot-based backport to `release-25.11`, triggered by a label in #474363.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474414
+base-commit: 807fc8f01652591d91381c6f1a76b3535e31b0a4
