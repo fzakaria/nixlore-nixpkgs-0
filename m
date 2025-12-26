@@ -1,32 +1,53 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "sarunint" <sarunint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] modrinth-app,modrinth-app-unwrapped: mark darwin as broken
-Date: Fri, 26 Dec 2025 19:04:20 +0000
-Message-ID: <474404.patch.39dc4cd08843@nixpkgs.nixlore.dev>
-In-Reply-To: <474404@nixpkgs.nixlore.dev>
-References: <474404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] muse-sounds-manager: 2.0.4.872 -> 2.1.1.912
+Date: Fri, 26 Dec 2025 19:04:34 +0000
+Message-ID: <474405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474404/commits/39dc4cd08843b43aa33fc3b4b5c8f58da1a229a3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474405
+X-GitHub-Login: sarunint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 990c4a36dc9fd788347cedacbcd0996e017b765b)
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 3b5310094372..491b8d4af218 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -166,7 +166,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # This builds on architectures like aarch64, but the launcher itself does not support them yet.
-     # Darwin is the only exception
-     # See https://github.com/modrinth/code/issues/776#issuecomment-1742495678
--    broken = !stdenv.hostPlatform.isx86_64 && !stdenv.hostPlatform.isDarwin;
-+    broken = !stdenv.hostPlatform.isx86_64 || !stdenv.hostPlatform.isLinux;
-     sourceProvenance = with lib.sourceTypes; [
-       fromSource
-       binaryBytecode # mitm cache
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474405
+base-commit: e1e99ecac4cc322073db24b5550799fd79db9b09
