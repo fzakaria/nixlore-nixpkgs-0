@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Micha=C5=82_K=C5=82eczek?= <michal@kleczek.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] esphome: 2025.12.1 -> 2025.12.2
-Date: Fri, 26 Dec 2025 18:42:19 +0000
-Message-ID: <474396.patch.f6e1a8ce9c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] postgresqlPackages.pg_background: init at 1.5
+Date: Fri, 26 Dec 2025 18:42:20 +0000
+Message-ID: <474396.patch.523f74efe1c8@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/f6e1a8ce9c9dba18b8ca35a50182db23a2774e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/523f74efe1c8f682bc7e7e6c40cc4b1180869dca
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2025.12.2
+Add https://github.com/vibhorkum/pg_background, which allows you to execute arbitrary SQL commands in background worker processes within PostgreSQL (version >= 9.5). It provides a convenient way to offload long-running tasks, perform operations asynchronously, and implement autonomous transactions.
 ---
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sql/postgresql/ext/pg_background.nix      | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_background.nix
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 9dfbe0f8b72f..040055bade5f 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2025.12.1";
-+  version = "2025.12.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-SElaxk81Psv1fkXGazMlUqmjlGLgNMm1t588zT+7r44=";
-+    hash = "sha256-+9pWInWG7pWOrdU7OkdjRVy8YcN2JtIq5BIj0BopPms=";
-   };
- 
-   patches = [
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_background.nix b/pkgs/servers/sql/postgresql/ext/pg_background.nix
+new file mode 100644
+index 000000000000..0c1379331b05
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_background.nix
+@@ -0,0 +1,30 @@
++{
++  fetchFromGitHub,
++  lib,
++  postgresql,
++  postgresqlBuildExtension,
++  openssl,
++}:
++
++postgresqlBuildExtension (finalAttrs: {
++  pname = "pg_background";
++  version = "1.5";
++
++  src = fetchFromGitHub {
++    owner = "vibhorkum";
++    repo = "pg_background";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9fW5wHdo9r5fLwU8zN2EEVSWxa+7q2qMjPpMo6iCavg=";
++  };
++
++  buildInputs = postgresql.buildInputs;
++
++  meta = {
++    description = "Run PostgreSQL Commands in Background Workers";
++    homepage = "https://github.com/vibhorkum/pg_background";
++    changelog = "https://github.com/vibhorkum/pg_background/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ mkleczek ];
++    platforms = postgresql.meta.platforms;
++    license = lib.licenses.gpl3Only;
++  };
++})
