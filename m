@@ -1,60 +1,51 @@
-From: "dbydd" <dbydd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_nushell_0.108.0_=E2=86=92_0.109.1?=
-Date: Fri, 26 Dec 2025 07:56:04 +0000
-Message-ID: <474270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdrtools: fix build with gcc 15
+Date: Fri, 26 Dec 2025 07:56:49 +0000
+Message-ID: <474256.c3692406424@nixpkgs.nixlore.dev>
+In-Reply-To: <474256@nixpkgs.nixlore.dev>
+References: <474256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474270
-X-GitHub-Login: dbydd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474256#issuecomment-3692406424
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 474256 -p cdrtools`
+Commit: [`27d436e1122d3736defde8ad2f4f2d03f255e463`](https://github.com/NixOS/nixpkgs/commit/27d436e1122d3736defde8ad2f4f2d03f255e463) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27d436e1122d3736defde8ad2f4f2d03f255e463..pull/474256/head))
+Merge: [`7e454f105258a0e400cbc85a08bf32623ab42bca`](https://github.com/NixOS/nixpkgs/commit/7e454f105258a0e400cbc85a08bf32623ab42bca)
 
-nushell
-
-### Upstream version
-
-0.109.1
-
-### Nixpkgs version
-
-0.108.0
-
-### Changelog
-
-https://www.nushell.sh/blog/2025-12-02-nushell_v0_109_1.html
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20517895498
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- cdrtools
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/474270
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cdrtools
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cdrtools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cdrtools
