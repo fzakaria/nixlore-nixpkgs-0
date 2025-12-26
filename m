@@ -1,70 +1,62 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pytensor: 2.36.0 -> 2.36.1
-Date: Fri, 26 Dec 2025 18:18:08 +0000
-Message-ID: <474390.patch.06489209df7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pymc: 5.26.1 -> 5.27.0
+Date: Fri, 26 Dec 2025 18:18:09 +0000
+Message-ID: <474390.patch.862aa989eca9@nixpkgs.nixlore.dev>
 In-Reply-To: <474390@nixpkgs.nixlore.dev>
 References: <474390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474390/commits/06489209df7d60db669a2218695f1016ace88ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474390/commits/862aa989eca9b4517f6a769b27c70a1975109f4e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pymc-devs/pytensor/compare/rel-2.36.0...rel-2.36.1
+Diff: https://github.com/pymc-devs/pymc/compare/v5.26.1...v5.27.0
 
-Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.36.1
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v5.27.0
 ---
- .../python-modules/pytensor/default.nix           | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymc/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-index 8c10e0ec811f..923b148212f9 100644
---- a/pkgs/development/python-modules/pytensor/default.nix
-+++ b/pkgs/development/python-modules/pytensor/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   setuptools,
-@@ -33,7 +34,7 @@
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index a017f9320c59..feb82d14628f 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -18,18 +18,20 @@
+   scipy,
+   threadpoolctl,
+   typing-extensions,
++
++  writableTmpDirAsHomeHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "pytensor";
--  version = "2.36.0";
-+  version = "2.36.1";
+   pname = "pymc";
+-  version = "5.26.1";
++  version = "5.27.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -43,9 +44,18 @@ buildPythonPackage rec {
-     postFetch = ''
-       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${src.tag})"/' $out/pytensor/_version.py
-     '';
--    hash = "sha256-tzwiPp0+xNKmndTn9Y1AXiqscQWaCC8gKgQHEtkyGag=";
-+    hash = "sha256-rXLtrkuwmEe5+64Aao490VqD96LJ37/mxekWOzWRMlw=";
+     owner = "pymc-devs";
+     repo = "pymc";
+     tag = "v${version}";
+-    hash = "sha256-j1v8MzAFfOmkN7pDcF91dS5Xprls8qfTQHWdaFUO4GU=";
++    hash = "sha256-wBeWydrHrF+wNZnqWa2k8tCaUvjcoiSrmY85LUhrQds=";
    };
  
-+  patches = [
-+    # https://github.com/pymc-devs/pytensor/pull/1805
-+    (fetchpatch {
-+      name = "fix-test-tri-nonconcrete-jax-compatibility.patch";
-+      url = "https://github.com/pymc-devs/pytensor/commit/86310f074267e24d1b3b99ecf3d9cc0b593b170d.patch";
-+      hash = "sha256-KRywJLixmdDJ1GGYsd5Twjiwgce0ZFxUidhTgM6Obmg=";
-+    })
-+  ];
-+
    build-system = [
-     setuptools
-     cython
-@@ -160,7 +170,6 @@ buildPythonPackage rec {
-     # Don't run the most compute-intense tests
-     "tests/scan/"
-     "tests/tensor/"
--    "tests/sparse/sandbox/"
+@@ -50,6 +52,13 @@ buildPythonPackage rec {
+     typing-extensions
    ];
  
-   passthru.updateScript = nix-update-script {
++  nativeBuildInputs = [
++    # Arviz (imported by pymc) wants to write a stamp file to the homedir at import time.
++    # Without $HOME being writable, `pythonImportsCheck` fails.
++    # https://github.com/arviz-devs/arviz/commit/4db612908f588d89bb5bfb6b83a08ada3d54fd02
++    writableTmpDirAsHomeHook
++  ];
++
+   # The test suite is computationally intensive and test failures are not
+   # indicative for package usability hence tests are disabled by default.
+   doCheck = false;
