@@ -1,55 +1,58 @@
-From: "feathecutie" <feathecutie@users.noreply.github.com>
+From: "Fea" <mails@feathecutie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alistral: Add shell completions
-Date: Fri, 26 Dec 2025 00:15:31 +0000
-Message-ID: <474218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alistral: Add shell completions
+Date: Fri, 26 Dec 2025 00:15:32 +0000
+Message-ID: <474218.patch.a59f4acaa122@nixpkgs.nixlore.dev>
+In-Reply-To: <474218@nixpkgs.nixlore.dev>
+References: <474218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474218/commits/a59f4acaa122c58e7e70cb4a7b04e191416cb03d
 X-GitHub-Login: feathecutie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the shell completions alistral can generate to the nix package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/al/alistral/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474218
-base-commit: 70ea8ef9d0395dbda93731d4b8681457c3b26944
+diff --git a/pkgs/by-name/al/alistral/package.nix b/pkgs/by-name/al/alistral/package.nix
+index a94c8219489f..95a5cfb11253 100644
+--- a/pkgs/by-name/al/alistral/package.nix
++++ b/pkgs/by-name/al/alistral/package.nix
+@@ -6,6 +6,8 @@
+   nix-update-script,
+   pkg-config,
+   openssl,
++  installShellFiles,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -27,6 +29,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     pkg-config
++  ]
++  ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    installShellFiles
++    # When invoked in postInstall, alistral tries to write logfiles to its config dir on invocation, and fails if it can't find a writable one.
++    # The config dir falls back to a directory relative to $HOME on both Darwin and Linux, so setting a writable $HOME is enough.
++    writableTmpDirAsHomeHook
+   ];
+ 
+   buildInputs = [
+@@ -38,6 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd alistral \
++      --bash <($out/bin/alistral --generate bash) \
++      --fish <($out/bin/alistral --generate fish) \
++      --zsh <($out/bin/alistral --generate zsh)
++  '';
++
+   meta = {
+     homepage = "https://rustynova016.github.io/Alistral/";
+     changelog = "https://github.com/RustyNova016/Alistral/blob/${finalAttrs.src.tag}/CHANGELOG.md";
