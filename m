@@ -1,15 +1,15 @@
-From: "lloeki" <lloeki@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 3.5.0-preview1 -> 4.0.0-preview2
-Date: Thu, 25 Dec 2025 18:11:33 +0000
-Message-ID: <465621.closed.1766686293@nixpkgs.nixlore.dev>
-In-Reply-To: <465621@nixpkgs.nixlore.dev>
-References: <465621@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: spotify
+Date: Fri, 26 Dec 2025 12:32:10 +0000
+Message-ID: <465676.c3692807501@nixpkgs.nixlore.dev>
+In-Reply-To: <465676@nixpkgs.nixlore.dev>
+References: <465676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465621
-X-GitHub-Login: lloeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465676#issuecomment-3692807501
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by https://github.com/NixOS/nixpkgs/pull/470535
