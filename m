@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_jasmin-compiler:_2025.06.2?= =?utf-8?q?_=E2=86=92_2025.06.3?=
-Date: Fri, 26 Dec 2025 08:13:16 +0000
-Message-ID: <474272@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_jasmin-compiler:_2025.06.2_=E2=86=92_2025.06.3?=
+Date: Fri, 26 Dec 2025 08:13:17 +0000
+Message-ID: <474272.patch.e1e73089ae0a@nixpkgs.nixlore.dev>
+In-Reply-To: <474272@nixpkgs.nixlore.dev>
+References: <474272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474272/commits/e1e73089ae0a0a651765d4ea8d1947cb52f94687
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472096.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 95c0cfdc1c5e8ed33a30c581bb71389f4af75b84)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474272
-base-commit: 9edf68ddd33a62eb651bbef4257264a3779b309b
+ pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
+index 81c386202ce9..f261f62f6b0d 100644
+--- a/pkgs/by-name/ja/jasmin-compiler/package.nix
++++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jasmin-compiler";
+-  version = "2025.06.2";
++  version = "2025.06.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-qg0h9TLBVgoJOSRM/RyEFLorQsnRQDlg9FhQBEbLHrs=";
++    hash = "sha256-56r9iR61TonUHZ19G72p3bHN3F/fA1nYjCt7QXrko5s=";
+   };
+ 
+   nativeBuildInputs = with ocamlPackages; [
