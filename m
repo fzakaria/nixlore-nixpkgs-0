@@ -1,15 +1,15 @@
-From: "hukasu" <hukasu@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Have `services.ratbagd` create a folder on `.local` for custom devices and add path to `XDG_DATA_DIRS`
-Date: Fri, 26 Dec 2025 14:04:10 +0000
-Message-ID: <474338.c3692916366@nixpkgs.nixlore.dev>
-In-Reply-To: <474338@nixpkgs.nixlore.dev>
-References: <474338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-contract: 2.4.2 -> 2.4.3
+Date: Fri, 26 Dec 2025 14:05:50 +0000
+Message-ID: <474276.merged.1766757950@nixpkgs.nixlore.dev>
+In-Reply-To: <474276@nixpkgs.nixlore.dev>
+References: <474276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474338#issuecomment-3692916366
-X-GitHub-Login: hukasu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474276
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discord.com/channels/568306982717751326/1271855869541355540
+Merged into master as 4ea6a3aee0d9d447a84ca41b37c598334b21f070.
