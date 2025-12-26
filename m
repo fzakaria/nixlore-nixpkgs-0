@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.12.13 -> 1.12.14
-Date: Fri, 26 Dec 2025 21:01:24 +0000
-Message-ID: <474072.merged.1766782884@nixpkgs.nixlore.dev>
-In-Reply-To: <474072@nixpkgs.nixlore.dev>
-References: <474072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.13 -> 1.12.14
+Date: Fri, 26 Dec 2025 21:02:00 +0000
+Message-ID: <474435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474072
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474435
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ede624a91762096092fcbc7f0e9c4b5f80dabd9.
+Bot-based backport to `release-25.11`, triggered by a label in #474072.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474435
+base-commit: fe815d152123a7d4b01a70eca84c9dc14be51474
