@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] workflows/labels: add "6.topic: tree-sitter" label
-Date: Fri, 26 Dec 2025 11:12:02 +0000
-Message-ID: <474307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/labels: add "6.topic: tree-sitter" label
+Date: Fri, 26 Dec 2025 11:12:03 +0000
+Message-ID: <474307.patch.1ffb2f724f95@nixpkgs.nixlore.dev>
+In-Reply-To: <474307@nixpkgs.nixlore.dev>
+References: <474307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474307/commits/1ffb2f724f95c21fcc5637d18c59c96a89d2e732
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473040.
+Add automatic labeling for tree-sitter related changes including:
+- Tree-sitter core parsing tools
+- Python tree-sitter modules and bindings
+- Vim/Neovim tree-sitter plugins
+- Emacs tree-sitter packages
+- Tree-sitter documentation
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e8518435e8a38113be58d4f74d622b61a9ee5830)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474307
-base-commit: 4b1be87c8210083497cb45f6af5cd86d7093c206
+ .github/labeler.yml | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 1f534ca4b171..749f3d546816 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -526,6 +526,19 @@
+               - pkgs/test/texlive/**
+               - pkgs/tools/typesetting/tex/**/*
+ 
++"6.topic: tree-sitter":
++  - any:
++      - changed-files:
++          - any-glob-to-any-file:
++              - doc/packages/python-tree-sitter.section.md
++              - pkgs/applications/editors/emacs/elisp-packages/manual-packages/tree-sitter-langs/**/*
++              - pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/**/*
++              - pkgs/applications/editors/vim/plugins/nvim-treesitter/**/*
++              - pkgs/by-name/*/*tree-sitter*/**/*
++              - pkgs/by-name/ne/neovim-unwrapped/treesitter-parsers.nix
++              - pkgs/development/python-modules/*tree-sitter*/**/*
++              - pkgs/development/tools/parsing/tree-sitter/**/*
++
+ "6.topic: updaters":
+   - any:
+       - changed-files:
