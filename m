@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2025-12-19 -> 0.2.0-nightly-2025-12-26
-Date: Fri, 26 Dec 2025 03:26:42 +0000
-Message-ID: <474223.c3692001831@nixpkgs.nixlore.dev>
-In-Reply-To: <474223@nixpkgs.nixlore.dev>
-References: <474223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: add mp4decrypt and MP4Box to wrapper $PATH
+Date: Fri, 26 Dec 2025 03:30:36 +0000
+Message-ID: <474235.c3692007494@nixpkgs.nixlore.dev>
+In-Reply-To: <474235@nixpkgs.nixlore.dev>
+References: <474235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474223#issuecomment-3692001831
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474235#issuecomment-3692007494
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@normalcea wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: normalcea is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: normalcea is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 474235`
+Commit: `6bd2631ed13c15cdc3bcb24a0685ff4717da4d00`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dash-mpd-cli
+- nixpkgs-manual
