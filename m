@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stable-diffusion-cpp-cuda: master-468-885e62e -> master-475-2efd199
-Date: Fri, 26 Dec 2025 03:44:59 +0000
-Message-ID: <474238.patch.7e237d105a5c@nixpkgs.nixlore.dev>
-In-Reply-To: <474238@nixpkgs.nixlore.dev>
-References: <474238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nvrs: init at 0.1.9
+Date: Fri, 26 Dec 2025 03:45:04 +0000
+Message-ID: <474222.c3692024489@nixpkgs.nixlore.dev>
+In-Reply-To: <474222@nixpkgs.nixlore.dev>
+References: <474222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474238/commits/7e237d105a5cbba34505c3f80b50086e3c16f603
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474222#issuecomment-3692024489
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stable-diffusion-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-index 795878ab0a88..25fbed45c9d4 100644
---- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-+++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-@@ -42,13 +42,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "stable-diffusion-cpp";
--  version = "master-468-885e62e";
-+  version = "master-475-2efd199";
- 
-   src = fetchFromGitHub {
-     owner = "leejet";
-     repo = "stable-diffusion.cpp";
--    rev = "master-468-885e62e";
--    hash = "sha256-KGbHKUZ1YbANB5RQl2cGq3MkHANLosloia3ntLhIS+o=";
-+    rev = "master-475-2efd199";
-+    hash = "sha256-ic0mnkKjgfL8k94ZCyqckjDR953NL7kBZ/tlIfLgZYo=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/adamperkowski/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474222`
+Commit: [`adb94e585d7c3c7374b0e78ab0f5be204e93e734`](https://github.com/NixOS/nixpkgs/commit/adb94e585d7c3c7374b0e78ab0f5be204e93e734) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/adb94e585d7c3c7374b0e78ab0f5be204e93e734..pull/474222/head))
+Merge: [`c6b53511f090ad07fb7c1c66cdd048bf0e99d05f`](https://github.com/NixOS/nixpkgs/commit/c6b53511f090ad07fb7c1c66cdd048bf0e99d05f)
+
+Logs: https://github.com/adamperkowski/nixpkgs-review-gha/actions/runs/20515342505
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nvrs
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nvrs
