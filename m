@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] libretro.beetle-psx: 0-unstable-2025-11-28 -> 0-unstable-2025-12-19
-Date: Fri, 26 Dec 2025 18:41:29 +0000
-Message-ID: <474396.patch.ca74d8347aad@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.oslo-log: 7.2.1 -> 8.0.0
+Date: Fri, 26 Dec 2025 18:41:30 +0000
+Message-ID: <474396.patch.c9ccf592cfdb@nixpkgs.nixlore.dev>
 In-Reply-To: <474396@nixpkgs.nixlore.dev>
 References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/ca74d8347aad8b915a6f4087cfa38dd64d7ca714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396/commits/c9ccf592cfdb9535054c58bc0787ca256437af6e
 X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/libretro/cores/beetle-psx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/oslo-log/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-index c82acc46df55..b6be35974dcd 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-psx" + lib.optionalString withHw "-hw";
--  version = "0-unstable-2025-11-28";
-+  version = "0-unstable-2025-12-19";
+diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
+index 9fb3bc01ae84..5a46fa9115b2 100644
+--- a/pkgs/development/python-modules/oslo-log/default.nix
++++ b/pkgs/development/python-modules/oslo-log/default.nix
+@@ -25,14 +25,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "oslo-log";
+-  version = "7.2.1";
++  version = "8.0.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-psx-libretro";
--    rev = "1420c90299b1d9f4ef59373b3e5fa538a1e17a65";
--    hash = "sha256-w7Mcg80LiErWQdFiTfd+RTqJgCjH8qVf/N73KGOwyO4=";
-+    rev = "ee3e73cf7b3959ad75f01f30afde286d427a5bee";
-+    hash = "sha256-w0ADn4R7KzYokKtBDuKcdrTD/3XAZ1uz4LM2zPOhic8=";
+     owner = "openstack";
+     repo = "oslo.log";
+     tag = version;
+-    hash = "sha256-DEKRkVaGJeHx/2k3pC/OxtJ0lzFj1IXtRFz1uJJPgR8=";
++    hash = "sha256-XCQc0ByjnXU4/ArgJ6sGgm/EO2DevDdBgma85pjhdSc=";
    };
  
-   extraBuildInputs = lib.optionals withHw [
+   # Manually set version because prb wants to get it from the git upstream repository (and we are
