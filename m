@@ -1,19 +1,28 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.30.4 -> 3.30.5
-Date: Fri, 26 Dec 2025 15:29:55 +0000
-Message-ID: <474318.r3613616664@nixpkgs.nixlore.dev>
-In-Reply-To: <474318@nixpkgs.nixlore.dev>
-References: <474318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2025.10.17.0 -> 2025.12.21.0
+Date: Fri, 26 Dec 2025 15:30:08 +0000
+Message-ID: <474295.c3693017450@nixpkgs.nixlore.dev>
+In-Reply-To: <474295@nixpkgs.nixlore.dev>
+References: <474295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474318#pullrequestreview-3613616664
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474295#issuecomment-3693017450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@patka-123 wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages.
 
-Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
