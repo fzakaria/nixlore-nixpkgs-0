@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] mpv: fix sandbox-related versionCheck breakage on darwin
-Date: Fri, 26 Dec 2025 18:39:04 +0000
-Message-ID: <474394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: fix sandbox-related versionCheck breakage on darwin
+Date: Fri, 26 Dec 2025 18:39:05 +0000
+Message-ID: <474394.patch.90d2998d2ded@nixpkgs.nixlore.dev>
+In-Reply-To: <474394@nixpkgs.nixlore.dev>
+References: <474394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474394/commits/90d2998d2ded7c4a73e873e74681852c5affe35d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472452.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 77f10837e69733b23dd501a27943a2a292da50c2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474394
-base-commit: 807fc8f01652591d91381c6f1a76b3535e31b0a4
+ pkgs/applications/video/mpv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 8b95f6171a23..d5fdb5cea908 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -264,6 +264,10 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+   '';
+ 
++  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    (allow mach-lookup (global-name "com.apple.coreservices.launchservicesd"))
++  '';
++
+   postInstall = ''
+     # Use a standard font
+     mkdir -p $out/share/mpv
