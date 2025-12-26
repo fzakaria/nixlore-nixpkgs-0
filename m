@@ -1,93 +1,46 @@
-From: "Duran" <duranjeppe@gmail.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.rocketcea: init at 1.2.1
-Date: Fri, 26 Dec 2025 06:37:00 +0000
-Message-ID: <474253.patch.4349cb04b327@nixpkgs.nixlore.dev>
-In-Reply-To: <474253@nixpkgs.nixlore.dev>
-References: <474253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] netexec: 1.4.0 -> 1.5.0
+Date: Fri, 26 Dec 2025 06:37:07 +0000
+Message-ID: <474254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474253/commits/4349cb04b3279bbadc2f1bf2d03cc0b2cf23c5fc
-X-GitHub-Login: duranmartin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474254
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rocketcea/default.nix      | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/rocketcea/default.nix
+Update netexec to 1.5.0.
 
-diff --git a/pkgs/development/python-modules/rocketcea/default.nix b/pkgs/development/python-modules/rocketcea/default.nix
-new file mode 100644
-index 000000000000..8e23bc4f6180
---- /dev/null
-+++ b/pkgs/development/python-modules/rocketcea/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gfortran,
-+  meson,
-+  ninja,
-+  meson-python,
-+  setuptools,
-+  wheel,
-+  numpy,
-+  scipy,
-+  matplotlib,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rocketcea";
-+  version = "1.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sonofeft";
-+    repo = "RocketCEA";
-+    tag = "v${version}";
-+    hash = "sha256-nklc6aofTeOT8LJ//c8R/Ch9tJueJ+yHKLVsMukKmnY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gfortran
-+    meson
-+    ninja
-+  ];
-+
-+  build-system = [
-+    meson-python
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    numpy
-+    scipy
-+    matplotlib
-+  ];
-+
-+  pythonImportsCheck = [ "rocketcea" ];
-+
-+  meta = {
-+    description = "RocketCEA: Wraps NASA CEA for rocket propulsion analysis";
-+    homepage = "https://github.com/sonofeft/RocketCEA";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ duranmartin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 159bf67230b3..a595307be927 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16721,6 +16721,8 @@ self: super: with self; {
- 
-   rocket-errbot = callPackage ../development/python-modules/rocket-errbot { };
- 
-+  rocketcea = callPackage ../development/python-modules/rocketcea { };
-+
-   rocketchat-api = callPackage ../development/python-modules/rocketchat-api { };
- 
-   rocksdict = callPackage ../development/python-modules/rocksdict { };
+  Changelog: https://github.com/Pennyw0rth/NetExec/releases/tag/v1.5.0
+
+  ## Things done
+
+  - Built on platform:
+    - [x] x86_64-linux
+    - [ ] aarch64-linux
+    - [ ] x86_64-darwin
+    - [ ] aarch64-darwin
+  - Tested, as applicable:
+    - [ ] [NixOS tests] in [nixos/tests].
+    - [ ] [Package tests] at `passthru.tests`.
+    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - Nixpkgs Release Notes
+    - [ ] Package update: when the change is major or breaking.
+  - NixOS Release Notes
+    - [ ] Module addition: when adding a new NixOS module.
+    - [ ] Module update: when the change is significant.
+  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474254
+base-commit: b554487235037f6e18df83617055c2ea4808c89f
