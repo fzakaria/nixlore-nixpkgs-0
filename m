@@ -1,23 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd-notification: 0.9.2 -> 0.9.3
-Date: Sat, 27 Dec 2025 09:15:32 +0000
-Message-ID: <474099.rc2649048362@nixpkgs.nixlore.dev>
-In-Reply-To: <474099.rc2648267566@nixpkgs.nixlore.dev>
-References: <474099@nixpkgs.nixlore.dev> <474099.rc2648267566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rip2: 0.9.5 -> 0.9.6
+Date: Sat, 27 Dec 2025 09:18:36 +0000
+Message-ID: <474291.merged.1766827116@nixpkgs.nixlore.dev>
+In-Reply-To: <474291@nixpkgs.nixlore.dev>
+References: <474291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474099#discussion_r2649048362
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474291
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpd-notification/package.nix b/pkgs/by-name/mp/mpd-notification/package.nix
-> @@ -14,13 +14,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "mpd-notification";
-> -  version = "0.9.2";
-> +  version = "0.9.3";
-
-No worries! :laughing:
+Merged into master as 8ac59cf34b74b1a304095071e6e38790ab960edc.
