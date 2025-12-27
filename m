@@ -1,17 +1,15 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.10.2 -> 5.11.2
-Date: Sat, 27 Dec 2025 23:31:11 +0000
-Message-ID: <474611.c3694294974@nixpkgs.nixlore.dev>
-In-Reply-To: <474611@nixpkgs.nixlore.dev>
-References: <474611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpx: init at 1.2.0
+Date: Sat, 27 Dec 2025 23:31:33 +0000
+Message-ID: <474653.r3614462676@nixpkgs.nixlore.dev>
+In-Reply-To: <474653@nixpkgs.nixlore.dev>
+References: <474653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474611#issuecomment-3694294974
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474653#pullrequestreview-3614462676
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This update added a new optional dependency, libjpeg-turbo for webcam capture with mjpeg option. Should that optional dependency be specified somehow in the nix package? Only the .so file is needed (libturbojpeg.so.0), not the header files.
-
-Opened a PR for it #474667
+very nice overall. lgtm after this one small change. thank you for your contribution! neat package too
