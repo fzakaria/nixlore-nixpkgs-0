@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] imagemagick: fix cross compile
-Date: Sat, 27 Dec 2025 19:36:56 +0000
-Message-ID: <474586.closed.1766864216@nixpkgs.nixlore.dev>
+Date: Sat, 27 Dec 2025 19:36:57 +0000
+Message-ID: <474586.reopened.1766864217@nixpkgs.nixlore.dev>
 In-Reply-To: <474586@nixpkgs.nixlore.dev>
 References: <474586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
