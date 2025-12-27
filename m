@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ente-auth: broken?
-Date: Fri, 26 Dec 2025 23:34:41 +0000
-Message-ID: <459076.closed.1766792081@nixpkgs.nixlore.dev>
-In-Reply-To: <459076@nixpkgs.nixlore.dev>
-References: <459076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: 0.47.1 -> 0.47.3
+Date: Sat, 27 Dec 2025 13:02:14 +0000
+Message-ID: <459386.r3614314345@nixpkgs.nixlore.dev>
+In-Reply-To: <459386@nixpkgs.nixlore.dev>
+References: <459386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459076
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459386#pullrequestreview-3614314345
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
