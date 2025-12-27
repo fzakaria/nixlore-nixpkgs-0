@@ -1,51 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] install-nothing: init at 0.3.0
-Date: Sat, 27 Dec 2025 12:46:18 +0000
-Message-ID: <463934.c3693955398@nixpkgs.nixlore.dev>
-In-Reply-To: <463934@nixpkgs.nixlore.dev>
-References: <463934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.131.0 -> 1.138.0
+Date: Sat, 27 Dec 2025 13:15:54 +0000
+Message-ID: <463915.rc2649134079@nixpkgs.nixlore.dev>
+In-Reply-To: <463915.patch.2f56d23d2a05@nixpkgs.nixlore.dev>
+References: <463915@nixpkgs.nixlore.dev> <463915.patch.2f56d23d2a05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463934#issuecomment-3693955398
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463915#discussion_r2649134079
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
+> @@ -9,8 +9,16 @@
+> [...]
+> +  boost,
+> +  mimalloc,
+>    gitUpdater,
+>    callPackage,
+> +  versionCheckHook,
+> +
+> +  # sv-lang (slang) build is broken on darwin
+> +  enable_slang_frontend ? stdenv.hostPlatform.isLinux,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 463934`
-Commit: [`2f33bee583a77a5379e7b7e1628dc9bd1f68dacc`](https://github.com/NixOS/nixpkgs/commit/2f33bee583a77a5379e7b7e1628dc9bd1f68dacc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f33bee583a77a5379e7b7e1628dc9bd1f68dacc..pull/463934/head))
-Merge: [`28971a1dce6f8d8e954847862897b1bab638edc5`](https://github.com/NixOS/nixpkgs/commit/28971a1dce6f8d8e954847862897b1bab638edc5)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20539117947
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- install-nothing
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- install-nothing
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- install-nothing
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- install-nothing
+This should use `camelCase` per the [Syntax Guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax).
