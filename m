@@ -1,50 +1,39 @@
 From: "Tert0" <tert0byte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] velocity: fix build
-Date: Sat, 27 Dec 2025 10:33:08 +0000
-Message-ID: <474534.patch.4770160c74d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] velocity: 3.4.0-unstable-2025-11-09 -> 3.4.0-unstable-2025-12-07
+Date: Sat, 27 Dec 2025 10:33:09 +0000
+Message-ID: <474534.patch.f1717609d12a@nixpkgs.nixlore.dev>
 In-Reply-To: <474534@nixpkgs.nixlore.dev>
 References: <474534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474534/commits/4770160c74d891f9fc15d9001c8f7c982b4f2e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474534/commits/f1717609d12a3c520a86dc0f3fef9f99edb00e07
 X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/velocity/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/ve/velocity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ve/velocity/package.nix b/pkgs/by-name/ve/velocity/package.nix
-index eaa30ca3419c..84fd3db46008 100644
+index 84fd3db46008..54053a9a21c7 100644
 --- a/pkgs/by-name/ve/velocity/package.nix
 +++ b/pkgs/by-name/ve/velocity/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   gradle,
-   jdk17,
-+  jdk21,
-   makeBinaryWrapper,
-   openssl,
-   libdeflate,
-@@ -18,9 +19,7 @@
-   ],
- }:
- let
--  gradle_jdk17 = gradle.override {
--    javaToolchains = [ jdk17 ];
--  };
-+  gradle_jdk17 = gradle.override { javaToolchains = [ jdk17 ]; };
-   velocityNativePlatform =
-     {
-       x86_64-linux = "linux_x86_64";
-@@ -55,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libdeflate
+@@ -34,13 +34,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "velocity";
+-  version = "3.4.0-unstable-2025-11-09";
++  version = "3.4.0-unstable-2025-12-07";
  
-     # needed for building velocity-native jni
--    jdk17
-+    jdk21
-   ];
+   src = fetchFromGitHub {
+     owner = "PaperMC";
+     repo = "Velocity";
+-    rev = "6cc1be7746ec49d2b600b1af1dcec99584750d38";
+-    hash = "sha256-zDB9bIkclEBf+NdBkufmsmKM8Qo8uqeZ26OUdyzczi8=";
++    rev = "8f65a8142029717d3af09ecf82792f7345dc873a";
++    hash = "sha256-51n5ztuvGzWqvIfFOteV/CsvcInE7/aZmEeLCGonfLE=";
+   };
  
-   strictDeps = true;
+   nativeBuildInputs = [
