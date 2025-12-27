@@ -1,423 +1,91 @@
 From: "nanoyaki" <hanakretzer@nanoyaki.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] shokofin: init at 5.0.6
-Date: Sat, 27 Dec 2025 18:11:31 +0000
-Message-ID: <474610.patch.ad2187b5472f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] shokofin: add test
+Date: Sat, 27 Dec 2025 18:11:32 +0000
+Message-ID: <474610.patch.0e03079ab0ac@nixpkgs.nixlore.dev>
 In-Reply-To: <474610@nixpkgs.nixlore.dev>
 References: <474610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474610/commits/ad2187b5472fe5b8802ed2adfee1f47714af672a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474610/commits/0e03079ab0ac788fb8ce99d847bdc1411818be29
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shokofin/deps.json   | 337 +++++++++++++++++++++++++++
- pkgs/by-name/sh/shokofin/package.nix |  53 +++++
- 2 files changed, 390 insertions(+)
- create mode 100644 pkgs/by-name/sh/shokofin/deps.json
- create mode 100644 pkgs/by-name/sh/shokofin/package.nix
+ nixos/tests/shoko.nix                | 14 ++++++++++++++
+ pkgs/by-name/sh/shokofin/package.nix | 25 +++++++++++++++----------
+ 2 files changed, 29 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shokofin/deps.json b/pkgs/by-name/sh/shokofin/deps.json
-new file mode 100644
-index 000000000000..8e0b9f3a8e0f
---- /dev/null
-+++ b/pkgs/by-name/sh/shokofin/deps.json
-@@ -0,0 +1,337 @@
-+[
-+  {
-+    "pname": "AsyncKeyedLock",
-+    "version": "7.1.7",
-+    "hash": "sha256-gXITMqewgmts75I2SHzZ/AyihFihQ0Vo/JSletxz+r4="
-+  },
-+  {
-+    "pname": "BitFaster.Caching",
-+    "version": "2.5.4",
-+    "hash": "sha256-PWuVT1kKjL8ulMtv9hWmg0nMChFh8skr34xUl3mQ0Y8="
-+  },
-+  {
-+    "pname": "Diacritics",
-+    "version": "4.0.17",
-+    "hash": "sha256-O1pOeOV7c+dfD/EjwiOmqYhP5RDZyosVOk0OjVuK5Eg="
-+  },
-+  {
-+    "pname": "dotnet-ef",
-+    "version": "8.0.3",
-+    "hash": "sha256-fMIeT5eCXjqQRvX28rugI04V8OKMc0Gwqg7DTNv0i1I="
-+  },
-+  {
-+    "pname": "ICU4N",
-+    "version": "60.1.0-alpha.356",
-+    "hash": "sha256-1QyOgO7pNMeoEgBtl6o8IG4o91wD2hFUgRI0jM0ltxY="
-+  },
-+  {
-+    "pname": "ICU4N.Transliterator",
-+    "version": "60.1.0-alpha.356",
-+    "hash": "sha256-RLNwQNVqNz8Omfb/mC/rzQWVq8c7uCnNdG2qi4xJmds="
-+  },
-+  {
-+    "pname": "J2N",
-+    "version": "2.0.0",
-+    "hash": "sha256-YvtIWErlm2O49hg3lIRm5Ha8/owkQkfMudzuldC3EhA="
-+  },
-+  {
-+    "pname": "Jellyfin.Common",
-+    "version": "10.11.0",
-+    "hash": "sha256-sokoBuzXtM8q0Po6LW0ZISLaGUYzCLno6Y2Ch0EbJ6U="
-+  },
-+  {
-+    "pname": "Jellyfin.Controller",
-+    "version": "10.11.0",
-+    "hash": "sha256-G2IeYVT3ST3DWYY628bV9CKAr+u43K8EVOEYs2fx2L4="
-+  },
-+  {
-+    "pname": "Jellyfin.Data",
-+    "version": "10.11.0",
-+    "hash": "sha256-hxkpLiwImC/hHHx/pxLUd3mIqO3hYd8Ay3kTuTJitQE="
-+  },
-+  {
-+    "pname": "Jellyfin.Database.Implementations",
-+    "version": "10.11.0",
-+    "hash": "sha256-ut8/HY4tBA7DY4y9ZiISuo4cx1U2/5k7Avjyklu+/3g="
-+  },
-+  {
-+    "pname": "Jellyfin.Extensions",
-+    "version": "10.11.0",
-+    "hash": "sha256-TEFhbCfClSintgff7guhkA9lzPqgmEbeR71NaERvhUc="
-+  },
-+  {
-+    "pname": "Jellyfin.MediaEncoding.Keyframes",
-+    "version": "10.11.0",
-+    "hash": "sha256-P0WutO0ShOZih8YNTmxLb5JbcmNeIcbfR16NctZ4DFM="
-+  },
-+  {
-+    "pname": "Jellyfin.Model",
-+    "version": "10.11.0",
-+    "hash": "sha256-cGIOkgFcn2ZGgJa7YdLJBtuu6HlV7Gk1Hje5gru5Dr8="
-+  },
-+  {
-+    "pname": "Jellyfin.Naming",
-+    "version": "10.11.0",
-+    "hash": "sha256-hL55dkmKQhlvoP4mbXCxJWpLcCYRL0e7T/0sezIczkQ="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.Connections.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-4o05T9dNf3mBRo2QC+wa2N2n+78bOi3ShzaiauOWXZU="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.Http.Connections.Client",
-+    "version": "9.0.0",
-+    "hash": "sha256-eK92e37pNx+GIAUYsW4XS42JVrTj3LyKSURxburvOCE="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.Http.Connections.Common",
-+    "version": "9.0.0",
-+    "hash": "sha256-IkEyefTMiD4LLwzGSCroueZVHfR06Am3QSE/ufWRq2M="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.SignalR.Client",
-+    "version": "9.0.0",
-+    "hash": "sha256-yXqMffVsnSBf/VDzHln1QNXOsYLoeAC5QlmjpqlTgxc="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.SignalR.Client.Core",
-+    "version": "9.0.0",
-+    "hash": "sha256-tgXFINCIRruKZAB0wfCLTeKHcAEhSalQmkHX/Zfs1iw="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.SignalR.Common",
-+    "version": "9.0.0",
-+    "hash": "sha256-en6periuk86BXYnnJVy5zfeIqlAKjFVliR6DO5J2UiA="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.SignalR.Protocols.Json",
-+    "version": "9.0.0",
-+    "hash": "sha256-7x5ZJ7NP0+fnVtKPX7EFBgKqVifIw4qqAZWJTzzM2fE="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore",
-+    "version": "9.0.10",
-+    "hash": "sha256-Zm4oMVeloK2WmPskzg4l3SXjJuC+sRg3O5aiTK5rHvw="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Abstractions",
-+    "version": "9.0.10",
-+    "hash": "sha256-FB+8WtFYKn1PH9R3pgKw7dNJiJDCcS78UkeRkxdOuCk="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Analyzers",
-+    "version": "9.0.10",
-+    "hash": "sha256-q6w0uQ4qMAe2EuA65a3rk18rhGXuGVYMrdrIzD5Z+tw="
-+  },
-+  {
-+    "pname": "Microsoft.EntityFrameworkCore.Relational",
-+    "version": "9.0.10",
-+    "hash": "sha256-2XHQOKvs4mAXwl8vEZpdi6ZtDFhK2hPusRMFemu3Shw="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Abstractions",
-+    "version": "9.0.10",
-+    "hash": "sha256-W/9WhAG5t/hWPZxIL5+ILMsPKO/DjprHRymZUmU5YOA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Memory",
-+    "version": "2.0.0",
-+    "hash": "sha256-1fnNvp62KrviVwYlqVl1CbdaZVpCDah9eCZeNDGDbWM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Memory",
-+    "version": "9.0.10",
-+    "hash": "sha256-HIXNiUnBJaYN+QGzpTlHzkvkBwYmcU0QUlIgQDhVG5g="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "9.0.0",
-+    "hash": "sha256-uBLeb4z60y8z7NelHs9uT3cLD6wODkdwyfJm6/YZLDM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-xtG2USC9Qm0f2Nn6jkcklpyEDT3hcEZOxOwTc0ep7uc="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "9.0.10",
-+    "hash": "sha256-sRv0yS2sbyli7eejtnpmd7UIAz4PwSt5/Po5Irc1j98="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "9.0.0",
-+    "hash": "sha256-6ajYWcNOQX2WqftgnoUmVtyvC1kkPOtTCif4AiKEffU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "9.0.10",
-+    "hash": "sha256-4NEBx28byvjjIzo0wQPIUUymk9AzSgPS4fu5IRxkIt4="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "9.0.0",
-+    "hash": "sha256-dAH52PPlTLn7X+1aI/7npdrDzMEFPMXRv4isV1a+14k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "9.0.10",
-+    "hash": "sha256-f3r2msA/oV9gGdFn9OEr5bPAfINR17P+sS6/2/NnCuk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-CncVwkKZ5CsIG2O0+OM9qXuYXh3p6UGyueTHSLDVL+c="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.10",
-+    "hash": "sha256-5rwFXG+Wjbf+TkXeWrkGVKV4wfvOryTPadEkEyPyKj4="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "9.0.0",
-+    "hash": "sha256-JMbhtjdcWRlrcrbgPlowfj26+pM+MYhnPIaYKnv9byU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-wG1LcET+MPRjUdz3HIOTHVEnbG/INFJUqzPErCM79eY="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Features",
-+    "version": "9.0.0",
-+    "hash": "sha256-dggXnp8B+17+54anZ3iqZA/amBODUZQe2E9MYgtdV28="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Http",
-+    "version": "9.0.0",
-+    "hash": "sha256-MsStH3oUfyBbcSEoxm+rfxFBKI/rtB5PZrSGvtDjVe0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.0",
-+    "hash": "sha256-kR16c+N8nQrWeYLajqnXPg7RiXjZMSFLnKLEs4VfjcM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.10",
-+    "hash": "sha256-/Et36NBhpMoxQzI+p/moW7knwYDfjI7Ma7DF7KIYn+Q="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-iBTs9twjWXFeERt4CErkIIcoJZU1jrd1RWCI8V5j7KU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.10",
-+    "hash": "sha256-PtYXXHi+mbdQMh2QtA57NbWlt+JEpXiey36zLzbKTmo="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.0",
-+    "hash": "sha256-DT5euAQY/ItB5LPI8WIp6Dnd0lSvBRP35vFkOXC68ck="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.10",
-+    "hash": "sha256-QTNhi83xhjJuIQ/3QffzQs/KY7avNyBMvnkuuSr3pBo="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "9.0.0",
-+    "hash": "sha256-r1Z3sEVSIjeH2UKj+KMj86har68g/zybSqoSjESBcoA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.0",
-+    "hash": "sha256-ZNLusK1CRuq5BZYZMDqaz04PIKScE2Z7sS2tehU7EJs="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.10",
-+    "hash": "sha256-It7NQ+Ap/hrqFX3LXDVJqVz1Xl3j8QIapYDcG2MQ/7w="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "1.1.0",
-+    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Targets",
-+    "version": "1.1.0",
-+    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
-+  },
-+  {
-+    "pname": "NEbml",
-+    "version": "1.1.0.5",
-+    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
-+  },
-+  {
-+    "pname": "Polly",
-+    "version": "8.6.4",
-+    "hash": "sha256-Z+ZbhnHWMu55qgQkxvw3yMiMd+zIMzzQiFhvn/PeQ3I="
-+  },
-+  {
-+    "pname": "Polly.Core",
-+    "version": "8.6.4",
-+    "hash": "sha256-4Xrg/H481Y/WOHk1sGvFNEOfgaGrdKi+4U54PTXhh9I="
-+  },
-+  {
-+    "pname": "runtime.any.System.Globalization",
-+    "version": "4.3.0",
-+    "hash": "sha256-PaiITTFI2FfPylTEk7DwzfKeiA/g/aooSU1pDcdwWLU="
-+  },
-+  {
-+    "pname": "runtime.any.System.Runtime",
-+    "version": "4.3.0",
-+    "hash": "sha256-qwhNXBaJ1DtDkuRacgHwnZmOZ1u9q7N8j0cWOLYOELM="
-+  },
-+  {
-+    "pname": "runtime.native.System",
-+    "version": "4.3.0",
-+    "hash": "sha256-ZBZaodnjvLXATWpXXakFgcy6P+gjhshFXmglrL5xD5Y="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Private.Uri",
-+    "version": "4.3.0",
-+    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
-+  },
-+  {
-+    "pname": "System.Globalization",
-+    "version": "4.3.0",
-+    "hash": "sha256-caL0pRmFSEsaoeZeWN5BTQtGrAtaQPwFi8YOZPZG5rI="
-+  },
-+  {
-+    "pname": "System.Net.ServerSentEvents",
-+    "version": "9.0.0",
-+    "hash": "sha256-WOMFdUD4R7a+4OU6R0+Ch/yQ9LoepxBrMBBiq2Pnb7s="
-+  },
-+  {
-+    "pname": "System.Private.Uri",
-+    "version": "4.3.0",
-+    "hash": "sha256-fVfgcoP4AVN1E5wHZbKBIOPYZ/xBeSIdsNF+bdukIRM="
-+  },
-+  {
-+    "pname": "System.Runtime",
-+    "version": "4.3.0",
-+    "hash": "sha256-51813WXpBIsuA6fUtE5XaRQjcWdQ2/lmEokJt97u0Rg="
-+  },
-+  {
-+    "pname": "System.Text.Json",
-+    "version": "9.0.10",
-+    "hash": "sha256-wqeobpRw3PqOw21q8oGvauj5BkX1pS02Cm78E6c742w="
-+  },
-+  {
-+    "pname": "System.Threading.Channels",
-+    "version": "9.0.0",
-+    "hash": "sha256-depIorJqzjyWew0+aBRgbGh88KWivbp9RrtWZHFr+pI="
-+  },
-+  {
-+    "pname": "System.Threading.Tasks.Dataflow",
-+    "version": "9.0.10",
-+    "hash": "sha256-V3UjIEGn9Yrl/DQoKeEVg9pDpp4iNz8r9+WmQ09R1bg="
-+  }
-+]
+diff --git a/nixos/tests/shoko.nix b/nixos/tests/shoko.nix
+index 2d464d45d8ab..ed6b9c207d2a 100644
+--- a/nixos/tests/shoko.nix
++++ b/nixos/tests/shoko.nix
+@@ -6,10 +6,24 @@
+     services.shoko.enable = true;
+   };
+ 
++  nodes.machine2 =
++    { pkgs, ... }:
++
++    {
++      services.shoko = {
++        enable = true;
++        plugins = [ pkgs.shokofin ];
++      };
++    };
++
+   testScript = ''
+     machine.wait_for_unit("shoko.service")
+     machine.wait_for_open_port(8111)
+     machine.succeed("curl --fail http://localhost:8111")
++
++    machine2.wait_for_unit("shoko.service")
++    machine2.wait_for_open_port(8111)
++    machine2.succeed("curl --fail http://localhost:8111")
+   '';
+ 
+   meta.maintainers = with lib.maintainers; [
 diff --git a/pkgs/by-name/sh/shokofin/package.nix b/pkgs/by-name/sh/shokofin/package.nix
-new file mode 100644
-index 000000000000..84bb7d4c5faf
---- /dev/null
+index 84bb7d4c5faf..1dbf5b47b507 100644
+--- a/pkgs/by-name/sh/shokofin/package.nix
 +++ b/pkgs/by-name/sh/shokofin/package.nix
-@@ -0,0 +1,53 @@
-+# SPDX-FileCopyrightText: 2025 Hana Kretzer <hanakretzer@gmail.com>
-+#
-+# SPDX-License-Identifier: MIT
-+{
-+  lib,
-+  buildDotnetModule,
-+  fetchFromGitHub,
-+  dotnet-sdk_9,
-+  dotnet-aspnetcore_9,
-+  nix-update-script,
-+  _experimental-update-script-combinators,
-+}:
+@@ -9,6 +9,7 @@
+   dotnet-aspnetcore_9,
+   nix-update-script,
+   _experimental-update-script-combinators,
++  nixosTests,
+ }:
+ 
+ buildDotnetModule (finalAttrs: {
+@@ -31,16 +32,20 @@ buildDotnetModule (finalAttrs: {
+ 
+   executables = [ ];
+ 
+-  passthru.updateScript = _experimental-update-script-combinators.sequence [
+-    (nix-update-script {
+-      extraArgs = [
+-        "--version-regex"
+-        ''v([0-9]+\.[0-9]+\.[0-9]+).*''
+-        "--src-only"
+-      ];
+-    })
+-    finalAttrs.passthru.fetch-deps
+-  ];
++  passthru = {
++    updateScript = _experimental-update-script-combinators.sequence [
++      (nix-update-script {
++        extraArgs = [
++          "--version-regex"
++          ''v([0-9]+\.[0-9]+\.[0-9]+).*''
++          "--src-only"
++        ];
++      })
++      finalAttrs.passthru.fetch-deps
++    ];
 +
-+buildDotnetModule (finalAttrs: {
-+  pname = "shokofin";
-+  version = "5.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "ShokoAnime";
-+    repo = "Shokofin";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2B2vvdwfeRYAuuMM60nhjDlrOu0dWqBnw6LtCz8QvK4=";
++    tests = { inherit (nixosTests) shoko; };
 +  };
-+
-+  dotnet-sdk = dotnet-sdk_9;
-+  dotnet-runtime = dotnet-aspnetcore_9;
-+
-+  nugetDeps = ./deps.json;
-+  projectFile = "Shokofin/Shokofin.csproj";
-+  dotnetBuildFlags = "/p:InformationalVersion=\"channel=stable,tag=${finalAttrs.version}\"";
-+
-+  executables = [ ];
-+
-+  passthru.updateScript = _experimental-update-script-combinators.sequence [
-+    (nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        ''v([0-9]+\.[0-9]+\.[0-9]+).*''
-+        "--src-only"
-+      ];
-+    })
-+    finalAttrs.passthru.fetch-deps
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/ShokoAnime/Shokofin";
-+    changelog = "https://github.com/ShokoAnime/Shokofin/releases/tag/v${finalAttrs.version}";
-+    description = "Shoko anime Jellyfin integration plugin";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nanoyaki ];
-+    inherit (dotnet-sdk_9.meta) platforms;
-+  };
-+})
+ 
+   meta = {
+     homepage = "https://github.com/ShokoAnime/Shokofin";
