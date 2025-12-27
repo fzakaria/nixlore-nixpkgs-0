@@ -1,17 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versionCheckHook: use current coreutils env
-Date: Sat, 27 Dec 2025 16:07:00 +0000
-Message-ID: <474203.c3694065236@nixpkgs.nixlore.dev>
-In-Reply-To: <474203@nixpkgs.nixlore.dev>
-References: <474203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python314Packages.numpy: fix build with python3.14.1
+Date: Sat, 27 Dec 2025 16:10:32 +0000
+Message-ID: <474476.rc2649206635@nixpkgs.nixlore.dev>
+In-Reply-To: <474476.patch.fb7301747507@nixpkgs.nixlore.dev>
+References: <474476@nixpkgs.nixlore.dev> <474476.patch.fb7301747507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474203#issuecomment-3694065236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474476#discussion_r2649206635
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the root cause is that the bootstrap tools use coreutils 9.4, and --argv0 was added in coreutils 9.5 ([coreutils/coreutils@193449b](https://github.com/coreutils/coreutils/commit/193449b17334649a2abcbca589544d858fca92a1)). Maybe the better solution is to update the bootstrap tarballs, in that case?
+> diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+> @@ -73,12 +74,25 @@ buildPythonPackage rec {
+> [...]
+> +    ++
+> +      lib.optionals
+> +        (pythonAtLeast "3.14" && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
+> +        [
+> +          # don't assert RecursionError in monster dtype test
+> +          # see https://github.com/numpy/numpy/pull/30375
+> +          (fetchpatch2 {
+> +            url = "https://github.com/numpy/numpy/commit/eeaf04662e07cc8e2041f3e25bbd3698949a0c02.patch?full_index=1";
 
-OK thanks for explaining. I'm still a bit confused though as for `gzip.passthru.tests` because I don't see them in branch `master`, and in #474210 I don't see anything related to `versionCheckHook`. Maybe you could cherry pick the commit here to #474210 and then it'll be easier to see the changes? I won't mind reviewing the rest of #474210 which looks good on first sight :).
+Just FYI: The prefixes `.patch?full_index=1`, `.patch` and `.diff` all produce the same `fetchpatch` derivation with the same output hash.
