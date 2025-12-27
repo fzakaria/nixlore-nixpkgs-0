@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 5.0.2 -> 5.0.4
-Date: Sat, 27 Dec 2025 03:25:05 +0000
-Message-ID: <474277.merged.1766805905@nixpkgs.nixlore.dev>
-In-Reply-To: <474277@nixpkgs.nixlore.dev>
-References: <474277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.46.0 -> 0.46.1
+Date: Sat, 27 Dec 2025 03:25:27 +0000
+Message-ID: <474459.r3614005257@nixpkgs.nixlore.dev>
+In-Reply-To: <474459@nixpkgs.nixlore.dev>
+References: <474459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474277
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474459#pullrequestreview-3614005257
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e17864f295f24d6e8295579a946dd3b47231aedb.
+Approved.
+
+Reviewed-by: cybardev <cybardev@users.noreply.github.com>
