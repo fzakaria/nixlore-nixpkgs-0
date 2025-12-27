@@ -1,57 +1,39 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_linuxPackages=5Flatest.rtl8821cu:_unstable-2025-10-?= =?utf-8?q?09_->_unstable-2025-=E2=80=A6?=
-Date: Sat, 27 Dec 2025 05:53:22 +0000
-Message-ID: <474506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_latest.rtl8821cu: unstable-2025-10-09 -> unstable-2025-12-15
+Date: Sat, 27 Dec 2025 05:53:23 +0000
+Message-ID: <474506.patch.073f90de25d7@nixpkgs.nixlore.dev>
+In-Reply-To: <474506@nixpkgs.nixlore.dev>
+References: <474506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474506/commits/073f90de25d7995f00534d3044ae2471bd89beaa
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…12-15
-
-This fixes build with 6.18 kernel
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/os-specific/linux/rtl8821cu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474506
-base-commit: 4eec65df50d796a8fd9c146a09b5007916ce376b
+diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
+index de0d76316dc0..13968e41d98c 100644
+--- a/pkgs/os-specific/linux/rtl8821cu/default.nix
++++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rtl8821cu";
+-  version = "${kernel.version}-unstable-2025-10-09";
++  version = "${kernel.version}-unstable-2025-12-15";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+     repo = "8821cu-20210916";
+-    rev = "3d1fcf4bc838542ceb03b0b4e9e40600720cf6ae";
+-    hash = "sha256-N22f4TOPyGIROcmkiUtPgOASVEbbSqsyOKMZTQpqjLs=";
++    rev = "7f63a9da2e8ed83403f6f920e9b1628a37b38ef4";
++    hash = "sha256-RgGO6r2mx6MiDOWpPJIC0MvX7rejWu+TdHWtsW1PNOY=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
