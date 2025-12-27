@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] mongodb*: mark vulnerable to CVE-2025-14847
-Date: Sat, 27 Dec 2025 10:39:58 +0000
-Message-ID: <474530.c3693895373@nixpkgs.nixlore.dev>
-In-Reply-To: <474530@nixpkgs.nixlore.dev>
-References: <474530@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: allowbinaryNativeCode similar to allowUnfree
+Date: Sat, 27 Dec 2025 10:41:39 +0000
+Message-ID: <474537.c3693896162@nixpkgs.nixlore.dev>
+In-Reply-To: <474537@nixpkgs.nixlore.dev>
+References: <474537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474530#issuecomment-3693895373
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474537#issuecomment-3693896162
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating `mongodb-ce` in https://github.com/NixOS/nixpkgs/pull/474536
+allowNonSource and allowNonSourcePredicate
