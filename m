@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwz: 0.14 -> 0.16; debugedit: 5.0 -> 5.2
-Date: Sat, 27 Dec 2025 01:59:03 +0000
-Message-ID: <474245.merged.1766800743@nixpkgs.nixlore.dev>
-In-Reply-To: <474245@nixpkgs.nixlore.dev>
-References: <474245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thinkpad-scripts: migrate to by-name, modernize
+Date: Sat, 27 Dec 2025 02:04:11 +0000
+Message-ID: <474355.merged.1766801051@nixpkgs.nixlore.dev>
+In-Reply-To: <474355@nixpkgs.nixlore.dev>
+References: <474355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474245
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474355
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1272bd90d3d70a18c7ed79c98b111a606c6011d.
+Merged into master as fcd6e2636aba674d716d2505e8c4f409b480e770.
