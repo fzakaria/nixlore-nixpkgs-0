@@ -1,29 +1,80 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] rime-flypy: init at 20240827
-Date: Sat, 27 Dec 2025 12:46:21 +0000
-Message-ID: <474482.rc2649122629@nixpkgs.nixlore.dev>
-In-Reply-To: <474482@nixpkgs.nixlore.dev>
-References: <474482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 1.0.0 -> 1.0.1
+Date: Sat, 27 Dec 2025 12:48:16 +0000
+Message-ID: <474356.c3693956960@nixpkgs.nixlore.dev>
+In-Reply-To: <474356@nixpkgs.nixlore.dev>
+References: <474356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474482#discussion_r2649122629
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474356#issuecomment-3693956960
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-flypy/package.nix b/pkgs/by-name/ri/rime-flypy/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    "PREFIX=$(out)"
-> +  ];
-> +  nativeBuildInputs = [
-> +    librime
-> +  ];
-> +  meta = {
-> +    description = "flypy schema for rime";
-> +    longDescription = "小鹤音形 rime 挂接文件";
+## `nixpkgs-review` result
 
-```suggestion
-```
-too short
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474356`
+Commit: `b4815f45ee6b2cb2d6ed2c2dc3e3ffa337cac6da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 54 packages built:
+
+- checkov
+- checkov.dist
+- flattenReferencesGraph
+- flattenReferencesGraph.dist
+- igraph
+- igraph.dev
+- igraph.doc
+- libleidenalg
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.iplotx
+- python312Packages.iplotx.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- skytemple
+- skytemple.dist
