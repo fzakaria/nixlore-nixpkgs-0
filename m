@@ -1,15 +1,16 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
-Date: Sat, 27 Dec 2025 10:15:44 +0000
-Message-ID: <463029.c3693884595@nixpkgs.nixlore.dev>
-In-Reply-To: <463029@nixpkgs.nixlore.dev>
-References: <463029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnugrep, diffutils: fix cross on Darwin
+Date: Sat, 27 Dec 2025 15:23:07 +0000
+Message-ID: <462729.c3694040969@nixpkgs.nixlore.dev>
+In-Reply-To: <462729@nixpkgs.nixlore.dev>
+References: <462729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-3693884595
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462729#issuecomment-3694040969
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nixos-rebuild-target-host-interrupted
+I had to backport this pair to `staging-25.11` to fix aarch64-darwin stdenv build on Hydra.
+https://hydra.nixos.org/jobset/nixpkgs/staging-25.11
