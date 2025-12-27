@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mse63" <mse63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.teslemetry-stream: 0.8.2 -> 0.9.0
-Date: Sat, 27 Dec 2025 21:03:23 +0000
-Message-ID: <474119.merged.1766869403@nixpkgs.nixlore.dev>
-In-Reply-To: <474119@nixpkgs.nixlore.dev>
-References: <474119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyd 2.5.0 -> 2.6.0
+Date: Sat, 27 Dec 2025 21:03:55 +0000
+Message-ID: <474495.c3694223417@nixpkgs.nixlore.dev>
+In-Reply-To: <474495@nixpkgs.nixlore.dev>
+References: <474495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474119
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474495#issuecomment-3694223417
+X-GitHub-Login: mse63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e86f17284d31b3851f4c2602366ae29434a53c59.
+Thank you! I'm glad to have my first PR to nixpkgs.
+
+As for the syntax of the module update, I wasn't sure about that myself. I looked at the commit history of this file and of similar services like kanata and saw both nixos/keyd and nixos/services.keyd used on different occasions. Rechecking now, it seems like the nixos/keyd syntax is more common, so I'll assume that one is correct and switch to that.
