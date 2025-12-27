@@ -1,15 +1,23 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: folly
-Date: Sat, 27 Dec 2025 21:56:39 +0000
-Message-ID: <474194.c3694249754@nixpkgs.nixlore.dev>
-In-Reply-To: <474194@nixpkgs.nixlore.dev>
-References: <474194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.163 -> 4.167
+Date: Sat, 27 Dec 2025 22:00:31 +0000
+Message-ID: <474399.rc2649346620@nixpkgs.nixlore.dev>
+In-Reply-To: <474399.patch.afcca14776f2@nixpkgs.nixlore.dev>
+References: <474399@nixpkgs.nixlore.dev> <474399.patch.afcca14776f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474194#issuecomment-3694249754
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474399#discussion_r2649346620
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you able to reproduce this on `master`?  It builds for me.
+> diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
+> @@ -35,7 +35,7 @@ buildPythonApplication {
+>      owner = "spaam";
+>      repo = "svtplay-dl";
+>      rev = version;
+
+```suggestion
+    tag = version;
+```
