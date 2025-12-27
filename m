@@ -1,27 +1,15 @@
-From: "awa2333" <awa2333@users.noreply.github.com>
+From: "chungyinleo" <chungyinleo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] rime-flypy: init at 20240827
-Date: Sat, 27 Dec 2025 13:32:15 +0000
-Message-ID: <474482.rc2649140188@nixpkgs.nixlore.dev>
-In-Reply-To: <474482.rc2649122629@nixpkgs.nixlore.dev>
-References: <474482@nixpkgs.nixlore.dev> <474482.rc2649122629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qbt_go: init at v2.2.0
+Date: Sat, 27 Dec 2025 13:34:34 +0000
+Message-ID: <474398.c3693981344@nixpkgs.nixlore.dev>
+In-Reply-To: <474398@nixpkgs.nixlore.dev>
+References: <474398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474482#discussion_r2649140188
-X-GitHub-Login: awa2333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474398#issuecomment-3693981344
+X-GitHub-Login: chungyinleo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-flypy/package.nix b/pkgs/by-name/ri/rime-flypy/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    "PREFIX=$(out)"
-> +  ];
-> +  nativeBuildInputs = [
-> +    librime
-> +  ];
-> +  meta = {
-> +    description = "flypy schema for rime";
-> +    longDescription = "小鹤音形 rime 挂接文件";
-
-I am sorry about using short words as longDescription, but I saw some Chinese typing schema both using English as meta.description. I mean without "小鹤音形" in Chinese, It may make some Chinese hard to find this schema. Should I still remove the longDescription or just use Chinese in description?
+Updated the PR to patch the source code directly in postPatch and renamed the package directory. This ensures that the binary name, --help output, and shell completions are all natively consistent without needing to regex-patch the generated completion scripts.
