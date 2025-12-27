@@ -1,19 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: 258.2 -> 258.3
-Date: Sat, 27 Dec 2025 09:27:55 +0000
-Message-ID: <472183.r3614269145@nixpkgs.nixlore.dev>
-In-Reply-To: <472183@nixpkgs.nixlore.dev>
-References: <472183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcppt: 4.2.1 -> 5.0.0
+Date: Sat, 27 Dec 2025 10:33:27 +0000
+Message-ID: <472381.c3693892469@nixpkgs.nixlore.dev>
+In-Reply-To: <472381@nixpkgs.nixlore.dev>
+References: <472381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472183#pullrequestreview-3614269145
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472381#issuecomment-3693892469
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tests pass as expected on x86_64-linux. The tests you removed from aarch64-linux seem to be ones that were failing before. LGTM.
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6207
