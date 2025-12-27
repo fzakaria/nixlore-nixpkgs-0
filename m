@@ -1,17 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ivpn-service: Add v2ray support
-Date: Sat, 27 Dec 2025 21:46:19 +0000
-Message-ID: <474377.c3694244815@nixpkgs.nixlore.dev>
-In-Reply-To: <474377@nixpkgs.nixlore.dev>
-References: <474377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kirc: 1.0.0 -> 1.0.7
+Date: Sat, 27 Dec 2025 21:54:49 +0000
+Message-ID: <474512.r3614443808@nixpkgs.nixlore.dev>
+In-Reply-To: <474512@nixpkgs.nixlore.dev>
+References: <474512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474377#issuecomment-3694244815
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474512#pullrequestreview-3614443808
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`[netinf] Shell exec:` is one that's already patched, look for `[v2ray ] Shell exec:`. What command did you use to connect?
+Approved.
 
-I don't think it should find a system install of `ip` without explicit patching
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
