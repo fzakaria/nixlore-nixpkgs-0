@@ -1,82 +1,53 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2025.11.28.post1 -> 2025.12.26
-Date: Sat, 27 Dec 2025 12:09:46 +0000
-Message-ID: <474544.c3693937665@nixpkgs.nixlore.dev>
-In-Reply-To: <474544@nixpkgs.nixlore.dev>
-References: <474544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grayjay: 12 -> 13
+Date: Sat, 27 Dec 2025 12:12:23 +0000
+Message-ID: <474547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474544#issuecomment-3693937665
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474547
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 474544`
-Commit: [`c149379dd1a5a31cbbc7c09c80c3ef29403fe658`](https://github.com/NixOS/nixpkgs/commit/c149379dd1a5a31cbbc7c09c80c3ef29403fe658) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c149379dd1a5a31cbbc7c09c80c3ef29403fe658..pull/474544/head))
-Merge: [`0c56307d0626db9c5be5b82c54e61bf4cf7adb71`](https://github.com/NixOS/nixpkgs/commit/0c56307d0626db9c5be5b82c54e61bf4cf7adb71)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/20538715717
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-474544-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/l28wbci3zrcp2h1hds35b6yrfi7p9m8x-ytdl-sub-2025.12.26 \
-  /nix/store/g9wy084qklrrlrzbfcc4lkgxm5zd4njm-ytdl-sub-2025.12.26-dist
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-474544-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/8kadil43x6ffxa7nlcc9pv8mcnqrdwm7-ytdl-sub-2025.12.26 \
-  /nix/store/5j0wh8d3in140d3z73lqd1wlhc0js3xz-ytdl-sub-2025.12.26-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-474544-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/k3w24di5jf3n90y6zwhxiv5qishwqpc0-ytdl-sub-2025.12.26 \
-  /nix/store/wb125165jljm21dnyyblzzf6gbgs523q-ytdl-sub-2025.12.26-dist
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ytdl-sub
-- ytdl-sub.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ytdl-sub
-- ytdl-sub.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ytdl-sub
-- ytdl-sub.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/474547
+base-commit: 474cad8434103f88947c4295b6461753c6b69395
