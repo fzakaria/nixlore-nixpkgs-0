@@ -1,55 +1,48 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tor: use systemd cache directory
-Date: Sat, 27 Dec 2025 19:15:24 +0000
-Message-ID: <474615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tor: use systemd cache directory
+Date: Sat, 27 Dec 2025 19:15:25 +0000
+Message-ID: <474615.patch.1b689fe57e80@nixpkgs.nixlore.dev>
+In-Reply-To: <474615@nixpkgs.nixlore.dev>
+References: <474615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474615/commits/1b689fe57e80ec99c3853f0eccdd6a102806466c
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason not to use systemd’s [`CacheDirectory`](https://www.freedesktop.org/software/systemd/man/258/systemd.exec.html#RuntimeDirectory=)?
+Changes default cache directory from `/var/lib/tor` to `/var/cache/tor`.
 
-## Things done
+Reference:
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  - https://2019.www.torproject.org/docs/tor-manual.html.en#CacheDirectory
+  - https://www.freedesktop.org/software/systemd/man/258/systemd.exec.html#RuntimeDirectory=
 ---
+ nixos/modules/services/security/tor.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474615
-base-commit: 3c78825d92a8cbd72e1f30c7a1fe6bc717a1932d
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index 1c2cc65862e6..a13f5719f6f1 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -873,7 +873,9 @@ in
+           options.BridgeRelay = optionBool "BridgeRelay" // {
+             default = false;
+           };
+-          options.CacheDirectory = optionPath "CacheDirectory";
++          options.CacheDirectory = optionPath "CacheDirectory" // {
++            default = "/var/cache/tor";
++          };
+           options.CacheDirectoryGroupReadable = optionBool "CacheDirectoryGroupReadable"; # default is null and like "auto"
+           options.CellStatistics = optionBool "CellStatistics";
+           options.ClientAutoIPv6ORPort = optionBool "ClientAutoIPv6ORPort";
+@@ -1392,6 +1394,8 @@ in
+         TimeoutSec = cfg.settings.ShutdownWaitLength + 30; # Wait a bit longer than ShutdownWaitLength before actually timing out
+         Restart = "on-failure";
+         LimitNOFILE = 32768;
++        CacheDirectory = lib.mkIf (cfg.settings.CacheDirectory == "/var/cache/tor") "tor";
++        CacheDirectoryMode = "0700";
+         RuntimeDirectory = [
+           # g+x allows access to the control socket
+           "tor"
