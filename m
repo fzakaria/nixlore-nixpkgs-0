@@ -1,247 +1,219 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/40] xfce.xfce4-screensaver: move to top-level
-Date: Sat, 27 Dec 2025 02:31:32 +0000
-Message-ID: <474484.patch.b0e90ef6069d@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/40] xfce.xfce4-screenshooter: move to top-level
+Date: Sat, 27 Dec 2025 02:31:33 +0000
+Message-ID: <474484.patch.299d565a1f04@nixpkgs.nixlore.dev>
 In-Reply-To: <474484@nixpkgs.nixlore.dev>
 References: <474484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474484/commits/b0e90ef6069d02b884b01b2f82f52307770c04ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474484/commits/299d565a1f04b6c93b7bda7cf869c63744143070
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xf/xfce4-screensaver/package.nix | 96 +++++++++++++++++++
- .../xfce4-screensaver/default.nix             | 96 -------------------
+ .../xf/xfce4-screenshooter/package.nix        | 82 +++++++++++++++++++
+ .../xfce4-screenshooter/default.nix           | 82 -------------------
  pkgs/desktops/xfce/default.nix                |  3 +-
- 3 files changed, 97 insertions(+), 98 deletions(-)
- create mode 100644 pkgs/by-name/xf/xfce4-screensaver/package.nix
- delete mode 100644 pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+ 3 files changed, 83 insertions(+), 84 deletions(-)
+ create mode 100644 pkgs/by-name/xf/xfce4-screenshooter/package.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
 
-diff --git a/pkgs/by-name/xf/xfce4-screensaver/package.nix b/pkgs/by-name/xf/xfce4-screensaver/package.nix
+diff --git a/pkgs/by-name/xf/xfce4-screenshooter/package.nix b/pkgs/by-name/xf/xfce4-screenshooter/package.nix
 new file mode 100644
-index 000000000000..fb60ab05a706
+index 000000000000..d539966335bd
 --- /dev/null
-+++ b/pkgs/by-name/xf/xfce4-screensaver/package.nix
-@@ -0,0 +1,96 @@
++++ b/pkgs/by-name/xf/xfce4-screenshooter/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitLab,
-+  docbook_xml_dtd_412,
-+  docbook-xsl-ns,
 +  gettext,
++  glib,
 +  meson,
 +  ninja,
 +  pkg-config,
++  wayland-scanner,
 +  wrapGAppsHook3,
-+  xmlto,
-+  dbus-glib,
-+  garcon,
-+  glib,
++  xfce4-exo,
 +  gtk3,
++  gtk-layer-shell,
 +  libX11,
-+  libXScrnSaver,
-+  libXrandr,
-+  libwnck,
++  libXext,
++  libXfixes,
++  libXtst,
 +  libxfce4ui,
 +  libxfce4util,
-+  libxklavier,
-+  pam,
-+  python3,
-+  systemd,
++  wayland,
++  wlr-protocols,
++  xfce4-panel,
 +  xfconf,
-+  xfdesktop,
 +  gitUpdater,
 +}:
 +
-+let
-+  # For xfce4-screensaver-configure
-+  pythonEnv = python3.withPackages (pp: [ pp.pygobject3 ]);
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xfce4-screensaver";
-+  version = "4.20.1";
++  pname = "xfce4-screenshooter";
++  version = "1.11.3";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "xfce4-screensaver";
-+    tag = "xfce4-screensaver-${finalAttrs.version}";
-+    hash = "sha256-FdO6fZTKBPjncjBBe2rK5DSfVLHTRFpo9NtgZ5nFgRU=";
++    repo = "xfce4-screenshooter";
++    tag = "xfce4-screenshooter-${finalAttrs.version}";
++    hash = "sha256-VN9j5Ieg3MZwhS4mE4LMRbQ5AM9F8O2n5lx/V0Qk0Po=";
 +  };
 +
 +  strictDeps = true;
 +
++  depsBuildBuild = [
++    pkg-config
++  ];
++
 +  nativeBuildInputs = [
-+    docbook_xml_dtd_412
-+    docbook-xsl-ns
 +    gettext
 +    glib # glib-compile-resources
 +    meson
 +    ninja
 +    pkg-config
++    wayland-scanner
 +    wrapGAppsHook3
-+    xmlto
 +  ];
 +
 +  buildInputs = [
-+    dbus-glib
-+    garcon
-+    glib
++    xfce4-exo
 +    gtk3
++    gtk-layer-shell
 +    libX11
-+    libXScrnSaver
-+    libXrandr
-+    libwnck
++    libXext
++    libXfixes
++    libXtst
 +    libxfce4ui
 +    libxfce4util
-+    libxklavier
-+    pam
-+    pythonEnv
-+    systemd
++    wayland
++    wlr-protocols
++    xfce4-panel
 +    xfconf
 +  ];
 +
-+  preFixup = ''
-+    # For default wallpaper.
-+    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${xfdesktop}/share")
-+  '';
-+
-+  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-screensaver-"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-screenshooter-"; };
 +
 +  meta = {
-+    homepage = "https://gitlab.xfce.org/apps/xfce4-screensaver";
-+    description = "Screensaver for Xfce";
++    description = "Screenshot utility for the Xfce desktop";
++    homepage = "https://gitlab.xfce.org/apps/xfce4-screenshooter";
 +    license = lib.licenses.gpl2Plus;
-+    mainProgram = "xfce4-screensaver";
-+    maintainers = with lib.maintainers; [ symphorien ];
++    mainProgram = "xfce4-screenshooter";
 +    teams = [ lib.teams.xfce ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
 deleted file mode 100644
-index fb60ab05a706..000000000000
---- a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+index d539966335bd..000000000000
+--- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
 +++ /dev/null
-@@ -1,96 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitLab,
--  docbook_xml_dtd_412,
--  docbook-xsl-ns,
 -  gettext,
+-  glib,
 -  meson,
 -  ninja,
 -  pkg-config,
+-  wayland-scanner,
 -  wrapGAppsHook3,
--  xmlto,
--  dbus-glib,
--  garcon,
--  glib,
+-  xfce4-exo,
 -  gtk3,
+-  gtk-layer-shell,
 -  libX11,
--  libXScrnSaver,
--  libXrandr,
--  libwnck,
+-  libXext,
+-  libXfixes,
+-  libXtst,
 -  libxfce4ui,
 -  libxfce4util,
--  libxklavier,
--  pam,
--  python3,
--  systemd,
+-  wayland,
+-  wlr-protocols,
+-  xfce4-panel,
 -  xfconf,
--  xfdesktop,
 -  gitUpdater,
 -}:
 -
--let
--  # For xfce4-screensaver-configure
--  pythonEnv = python3.withPackages (pp: [ pp.pygobject3 ]);
--in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "xfce4-screensaver";
--  version = "4.20.1";
+-  pname = "xfce4-screenshooter";
+-  version = "1.11.3";
 -
 -  src = fetchFromGitLab {
 -    domain = "gitlab.xfce.org";
 -    owner = "apps";
--    repo = "xfce4-screensaver";
--    tag = "xfce4-screensaver-${finalAttrs.version}";
--    hash = "sha256-FdO6fZTKBPjncjBBe2rK5DSfVLHTRFpo9NtgZ5nFgRU=";
+-    repo = "xfce4-screenshooter";
+-    tag = "xfce4-screenshooter-${finalAttrs.version}";
+-    hash = "sha256-VN9j5Ieg3MZwhS4mE4LMRbQ5AM9F8O2n5lx/V0Qk0Po=";
 -  };
 -
 -  strictDeps = true;
 -
+-  depsBuildBuild = [
+-    pkg-config
+-  ];
+-
 -  nativeBuildInputs = [
--    docbook_xml_dtd_412
--    docbook-xsl-ns
 -    gettext
 -    glib # glib-compile-resources
 -    meson
 -    ninja
 -    pkg-config
+-    wayland-scanner
 -    wrapGAppsHook3
--    xmlto
 -  ];
 -
 -  buildInputs = [
--    dbus-glib
--    garcon
--    glib
+-    xfce4-exo
 -    gtk3
+-    gtk-layer-shell
 -    libX11
--    libXScrnSaver
--    libXrandr
--    libwnck
+-    libXext
+-    libXfixes
+-    libXtst
 -    libxfce4ui
 -    libxfce4util
--    libxklavier
--    pam
--    pythonEnv
--    systemd
+-    wayland
+-    wlr-protocols
+-    xfce4-panel
 -    xfconf
 -  ];
 -
--  preFixup = ''
--    # For default wallpaper.
--    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${xfdesktop}/share")
--  '';
--
--  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-screensaver-"; };
+-  passthru.updateScript = gitUpdater { rev-prefix = "xfce4-screenshooter-"; };
 -
 -  meta = {
--    homepage = "https://gitlab.xfce.org/apps/xfce4-screensaver";
--    description = "Screensaver for Xfce";
+-    description = "Screenshot utility for the Xfce desktop";
+-    homepage = "https://gitlab.xfce.org/apps/xfce4-screenshooter";
 -    license = lib.licenses.gpl2Plus;
--    mainProgram = "xfce4-screensaver";
--    maintainers = with lib.maintainers; [ symphorien ];
+-    mainProgram = "xfce4-screenshooter";
 -    teams = [ lib.teams.xfce ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 8078d962a8df..12a0b8042528 100644
+index 12a0b8042528..e02b1b5e6cbc 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
 @@ -24,8 +24,6 @@ makeScopeWithSplicing' {
  
        xfce4-terminal = callPackage ./applications/xfce4-terminal { };
  
--      xfce4-screensaver = callPackage ./applications/xfce4-screensaver { };
+-      xfce4-screenshooter = callPackage ./applications/xfce4-screenshooter { };
 -
-       xfce4-screenshooter = callPackage ./applications/xfce4-screenshooter { };
- 
        xfdashboard = callPackage ./applications/xfdashboard { };
-@@ -87,6 +85,7 @@ makeScopeWithSplicing' {
-   xfce4-dict = lib.warnOnInstantiate "‘xfce.xfce4-dict’ was moved to top-level. Please use ‘pkgs.xfce4-dict’ directly" pkgs.xfce4-dict; # Added on 2025-12-26
+ 
+       xfce4-volumed-pulse = callPackage ./applications/xfce4-volumed-pulse { };
+@@ -86,6 +84,7 @@ makeScopeWithSplicing' {
    xfce4-notifyd = lib.warnOnInstantiate "‘xfce.xfce4-notifyd’ was moved to top-level. Please use ‘pkgs.xfce4-notifyd’ directly" pkgs.xfce4-notifyd; # Added on 2025-12-26
    xfce4-panel-profiles = lib.warnOnInstantiate "‘xfce.xfce4-panel-profiles’ was moved to top-level. Please use ‘pkgs.xfce4-panel-profiles’ directly" pkgs.xfce4-panel-profiles; # Added on 2025-12-26
-+  xfce4-screensaver = lib.warnOnInstantiate "‘xfce.xfce4-screensaver’ was moved to top-level. Please use ‘pkgs.xfce4-screensaver’ directly" pkgs.xfce4-screensaver; # Added on 2025-12-26
+   xfce4-screensaver = lib.warnOnInstantiate "‘xfce.xfce4-screensaver’ was moved to top-level. Please use ‘pkgs.xfce4-screensaver’ directly" pkgs.xfce4-screensaver; # Added on 2025-12-26
++  xfce4-screenshooter = lib.warnOnInstantiate "‘xfce.xfce4-screenshooter’ was moved to top-level. Please use ‘pkgs.xfce4-screenshooter’ directly" pkgs.xfce4-screenshooter; # Added on 2025-12-26
  
    thunar-archive-plugin = lib.warnOnInstantiate "‘xfce.thunar-archive-plugin’ was moved to top-level. Please use ‘pkgs.thunar-archive-plugin’ directly" pkgs.thunar-archive-plugin; # Added on 2025-12-26
    thunar-dropbox-plugin = lib.warnOnInstantiate "‘xfce.thunar-dropbox-plugin’ was moved to top-level. Please use ‘pkgs.thunar-dropbox-plugin’ directly" pkgs.thunar-dropbox-plugin; # Added on 2025-12-26
