@@ -1,45 +1,30 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-pass: enable on darwin
-Date: Sat, 27 Dec 2025 15:54:52 +0000
-Message-ID: <472021.c3694058128@nixpkgs.nixlore.dev>
-In-Reply-To: <472021@nixpkgs.nixlore.dev>
-References: <472021@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: override.config.php still garbage collected
+Date: Sat, 27 Dec 2025 21:37:20 +0000
+Message-ID: <471903.c3694240399@nixpkgs.nixlore.dev>
+In-Reply-To: <471903@nixpkgs.nixlore.dev>
+References: <471903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472021#issuecomment-3694058128
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471903#issuecomment-3694240399
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`home` is only used for the apps etc. the actual config is in `datadir`, ie. `/media/nextcloud` (`/config/override.config.php`). And that's mounted at boot, so impermanence shouldn't have any effect in that regard.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I just updated my server, and the override file seemed to be updated correctly. I have no clue when it ISN'T updated correctly however. It's kind of hard to spot/debug :/
 
-Command: `nixpkgs-review pr 472021`
-Commit: [`8ffac52b5f98aaded06f677fce6f9b0055e0d02b`](https://github.com/NixOS/nixpkgs/commit/8ffac52b5f98aaded06f677fce6f9b0055e0d02b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ffac52b5f98aaded06f677fce6f9b0055e0d02b..pull/472021/head))
-Merge: [`755359faef2012129b666922f826fe5c57c0e995`](https://github.com/NixOS/nixpkgs/commit/755359faef2012129b666922f826fe5c57c0e995)
-
-Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/20541045951
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-pass
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-pass
+```
+root@srtoffee /m/n/config# ll
+total 6
+-rw-r----- 1 nextcloud nextcloud 2333 Dec 18 06:20 config.php
+-rw-r--r-- 1 nextcloud nextcloud    2 Nov  1 10:27 mimetypemapping.json
+lrwxrwxrwx 1 root      root        64 Dec 18 06:20 override.config.php -> /nix/store/b24bbp4xyrbfhq2rybyak455nj0f9sc7-nextcloud-config.php
+root@srtoffee /m/n/config# ll
+total 6
+-rw-r----- 1 nextcloud nextcloud 2333 Dec 27 21:33 config.php
+-rw-r--r-- 1 nextcloud nextcloud    2 Nov  1 10:27 mimetypemapping.json
+lrwxrwxrwx 1 root      root        64 Dec 27 21:33 override.config.php -> /nix/store/mfa98rrbcir9jdjynpxnvd5i54mm9y0s-nextcloud-config.php
+```
