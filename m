@@ -1,27 +1,27 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "duranmartin" <duranmartin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-next] fix pkgsMusl.stdenv without mass-rebuild
-Date: Sat, 27 Dec 2025 11:30:20 +0000
-Message-ID: <474358.rc2649095762@nixpkgs.nixlore.dev>
-In-Reply-To: <474358.rc2648371241@nixpkgs.nixlore.dev>
-References: <474358@nixpkgs.nixlore.dev> <474358.rc2648371241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rocketcea: init at 1.2.1
+Date: Sat, 27 Dec 2025 11:47:25 +0000
+Message-ID: <474253.rc2649101491@nixpkgs.nixlore.dev>
+In-Reply-To: <474253.rc2649015918@nixpkgs.nixlore.dev>
+References: <474253@nixpkgs.nixlore.dev> <474253.rc2649015918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474358#discussion_r2649095762
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474253#discussion_r2649101491
+X-GitHub-Login: duranmartin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gnumake/musl-patches/0005-Fix-signatures-for-getenv-getopt.patch b/pkgs/development/tools/build-managers/gnumake/musl-patches/0005-Fix-signatures-for-getenv-getopt.patch
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/python-modules/rocketcea/default.nix b/pkgs/development/python-modules/rocketcea/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
 > +
-> +Fixes
-> +lib/fnmatch.c:124:14: error: conflicting types for 'getenv'; have 'char *(void)'
-> +|   124 | extern char *getenv ();
-> +|       |              ^~~~~~
+> +  build-system = [
+> +    meson-python
+> +    setuptools
+> +    wheel
+> +  ];
 > +
-> +lib/fnmatch.c: Define parameters of getenv()
-> +---
+> +  propagatedBuildInputs = [
 
-it was in the commit message but now also as a Link tag
+Resolved, thank you.
