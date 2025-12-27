@@ -1,64 +1,24 @@
-From: "PedroBrantes" <58346706+PedroBrantes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gemini-cli: 0.22.2 -> 0.22.4
-Date: Sat, 27 Dec 2025 15:28:52 +0000
-Message-ID: <474579.patch.776341a9e3af@nixpkgs.nixlore.dev>
-In-Reply-To: <474579@nixpkgs.nixlore.dev>
-References: <474579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] pgbouncer: 1.24.1 -> 1.25.1
+Date: Sat, 27 Dec 2025 15:30:42 +0000
+Message-ID: <474580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474579/commits/776341a9e3afe4e8b538974823a6e0cc26f4e0a0
-X-GitHub-Login: pedrobrantes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474580
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        | 2 +-
- pkgs/by-name/ge/gemini-cli/package.nix | 7 ++++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #474285.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 053b3248067b..7800400be7ef 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3830,7 +3830,7 @@
-     githubId = 4546722;
-   };
-   brantes = {
--    name = "Pedro Brantes"
-+    name = "Pedro Brantes";
-     email = "contact@brantes.simplelogin.com";
-     github = "pedrobrantes";
-     githubId = 58346706;
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 6840391be2ce..c35944a55473 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -14,16 +14,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.22.2";
-+  version = "0.22.4";
- 
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wVIGMkft/hamsuyJH+Ku8vIAZ2ITMfH9LqmtUIP8xN0=";
-+    hash = "sha256-gYh8GpuBwkowdBNCYkh7w2MFSTw8xXYO4XbQBezzFlQ=";
-   };
- 
--  npmDepsHash = "sha256-gyv2yVTNPuwEiWDXfYr21wc+Sii5ac8nRE/04KkPmJg=";
-+  npmDepsHash = "sha256-f5s2T+826rZU8IXe4fv26JiR3laPunbKeJSRnst6upw=";
- 
-   nativeBuildInputs = [
-     jq
-@@ -97,6 +97,7 @@ buildNpmPackage (finalAttrs: {
-     license = lib.licenses.asl20;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-     maintainers = with lib.maintainers; [
-+      brantes
-       xiaoxiangmoe
-       FlameFlag
-       taranarmo
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474580
+base-commit: 799013d71f32e69bacde52df19ec4251ae2aebe3
