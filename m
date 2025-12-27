@@ -1,55 +1,36 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harfbuzz: 12.1.0 -> 12.3.0
-Date: Sat, 27 Dec 2025 22:10:05 +0000
-Message-ID: <474643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harfbuzz: 12.1.0 -> 12.3.0
+Date: Sat, 27 Dec 2025 22:10:06 +0000
+Message-ID: <474643.patch.aa6e732aa315@nixpkgs.nixlore.dev>
+In-Reply-To: <474643@nixpkgs.nixlore.dev>
+References: <474643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474643/commits/aa6e732aa31532a4ac6a829ac47f6c8484c6c824
 X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor bump, two versions at once because I didn't get to work much on nixpkgs until CCC.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ha/harfbuzz/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474643
-base-commit: f5e140321e2657e8626f1706583130037c33c0bf
+diff --git a/pkgs/by-name/ha/harfbuzz/package.nix b/pkgs/by-name/ha/harfbuzz/package.nix
+index d172d5922dd9..9bc4691a6628 100644
+--- a/pkgs/by-name/ha/harfbuzz/package.nix
++++ b/pkgs/by-name/ha/harfbuzz/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "harfbuzz${lib.optionalString withIcu "-icu"}";
+-  version = "12.1.0";
++  version = "12.3.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/harfbuzz/harfbuzz/releases/download/${finalAttrs.version}/harfbuzz-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-5cgbf24LEC37AAz6QkU4uOiWq3ii9Lil7IyuYqtDNp4=";
++    hash = "sha256-hmDr08J9lAf8hDO10XK6+6XwMXywu0M58o5TcMk9Qrc=";
+   };
+ 
+   postPatch = ''
