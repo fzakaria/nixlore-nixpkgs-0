@@ -1,15 +1,19 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor:init at 0.1.56
-Date: Sat, 27 Dec 2025 05:08:24 +0000
-Message-ID: <472278.c3693683179@nixpkgs.nixlore.dev>
-In-Reply-To: <472278@nixpkgs.nixlore.dev>
-References: <472278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 258.2 -> 258.3
+Date: Sat, 27 Dec 2025 09:27:55 +0000
+Message-ID: <472183.r3614269145@nixpkgs.nixlore.dev>
+In-Reply-To: <472183@nixpkgs.nixlore.dev>
+References: <472183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472278#issuecomment-3693683179
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472183#pullrequestreview-3614269145
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message (and PR title) are also missing a space after `fresh-editor:`
+Approved.
+
+Tests pass as expected on x86_64-linux. The tests you removed from aarch64-linux seem to be ones that were failing before. LGTM.
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
