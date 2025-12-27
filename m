@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rocketcea: init at 1.2.1
-Date: Sat, 27 Dec 2025 08:05:42 +0000
-Message-ID: <474253.rc2649015918@nixpkgs.nixlore.dev>
-In-Reply-To: <474253.patch.4349cb04b327@nixpkgs.nixlore.dev>
-References: <474253@nixpkgs.nixlore.dev> <474253.patch.4349cb04b327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot-resolver: skip config validation when cross-compiling
+Date: Sat, 27 Dec 2025 08:10:19 +0000
+Message-ID: <474509.c3693821028@nixpkgs.nixlore.dev>
+In-Reply-To: <474509@nixpkgs.nixlore.dev>
+References: <474509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474253#discussion_r2649015918
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474509#issuecomment-3693821028
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rocketcea/default.nix b/pkgs/development/python-modules/rocketcea/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  build-system = [
-> +    meson-python
-> +    setuptools
-> +    wheel
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-
-```suggestion
-  dependencies = [
-```
+config validation of a service like this is a valuable thing to have (may lose connectivity if config is malformed). is it possible to validate using the configured package, by means of `stdenv.hostPlatform.emulator buildPackages`?
