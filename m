@@ -1,78 +1,47 @@
 From: =?utf-8?q?Magnus_Gro=C3=9F?= <magnus@mggross.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] arcan: 0.7.0.1 -> 0.7.1
-Date: Sat, 27 Dec 2025 10:52:36 +0000
-Message-ID: <474538.patch.a3eecdbc4a97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cat9: 0-unstable-2024-06-17 -> 0-unstable-2025-12-26
+Date: Sat, 27 Dec 2025 10:52:37 +0000
+Message-ID: <474538.patch.e55c523a171e@nixpkgs.nixlore.dev>
 In-Reply-To: <474538@nixpkgs.nixlore.dev>
 References: <474538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474538/commits/a3eecdbc4a97ab3b65d061aeef7d2322782ec87f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474538/commits/e55c523a171ed8a4d947246a90cdc0f8c8326cd1
 X-GitHub-Login: vimpostor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arcan/package.nix | 12 ------------
- pkgs/by-name/ar/arcan/sources.nix |  8 +++++---
- 2 files changed, 5 insertions(+), 15 deletions(-)
+ pkgs/by-name/ca/cat9/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
-index 43dd94383e6d..0f723a613e20 100644
---- a/pkgs/by-name/ar/arcan/package.nix
-+++ b/pkgs/by-name/ar/arcan/package.nix
-@@ -4,7 +4,6 @@
-   callPackage,
-   cmake,
-   espeak-ng,
--  fetchpatch2,
-   ffmpeg,
-   file,
-   freetype,
-@@ -164,17 +163,6 @@ stdenv.mkDerivation (finalAttrs: {
-       popd
-     '';
- 
--  patches = [
--    # Upstream patch to support ffmpeg 8
--    (fetchpatch2 {
--      name = "0001-build-fix-build-with-latest-ffmpeg.patch";
--      url = "https://chiselapp.com/user/letoram/repository/arcan/vpatch?from=cc6f24de2134282a&to=25bbde5eec7033d3";
--      hash = "sha256-i8d/X/xmEGWpO9fG6BerW//JnosPwDolXvMFsuv39IM=";
--      stripLen = 1;
--      extraPrefix = "src/";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace ./src/platform/posix/paths.c \
-       --replace-fail "/usr/bin" "$out/bin" \
-diff --git a/pkgs/by-name/ar/arcan/sources.nix b/pkgs/by-name/ar/arcan/sources.nix
-index 8197cc1fb668..2296acf66870 100644
---- a/pkgs/by-name/ar/arcan/sources.nix
-+++ b/pkgs/by-name/ar/arcan/sources.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/by-name/ca/cat9/package.nix b/pkgs/by-name/ca/cat9/package.nix
+index 87ab4e51f3f7..47d105555b55 100644
+--- a/pkgs/by-name/ca/cat9/package.nix
++++ b/pkgs/by-name/ca/cat9/package.nix
+@@ -1,18 +1,19 @@
  {
-   fetchFromGitHub,
+   lib,
+-  fetchFromGitHub,
 +  fetchFromGitea,
+   stdenvNoCC,
  }:
  
- {
-@@ -7,13 +8,14 @@
-     let
-       self = {
-         pname = "arcan";
--        version = "0.7.0.1";
-+        version = "0.7.1";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cat9";
+-  version = "0-unstable-2024-06-17";
++  version = "0-unstable-2025-12-26";
  
--        src = fetchFromGitHub {
-+        src = fetchFromGitea {
-+          domain = "codeberg.org";
-           owner = "letoram";
-           repo = "arcan";
-           tag = self.version;
--          hash = "sha256-AbIMZOyEvRQzlmNetImLnBBoSaFUsy4k1NNSO0mI8FI=";
-+          hash = "sha256-rADO6xLkUa3iIOSOR96fr1mR7wAUJpsSPoVn+CTNyOo=";
-         };
-       };
-     in
+-  src = fetchFromGitHub {
++  src = fetchFromGitea {
++    domain = "codeberg.org";
+     owner = "letoram";
+     repo = "cat9";
+-    rev = "f00e8791c1826065d4a93ace12e55ab5732d17a7";
+-    hash = "sha256-xFw6r7SQK0T5j7hVK3U39U2Q/qZow6Ad/R0Cl6nqUQw=";
++    rev = "8d2b30545c3e87c8f2e161d755b53c23a48bcf05";
++    hash = "sha256-KSXfa7K8SxnyPmSNCXZs8C+gGYxkLRu0MFbJ3cotSEQ=";
+   };
+ 
+   dontConfigure = true;
