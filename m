@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] valkey: 8.1.4 -> 9.0.1
-Date: Sat, 27 Dec 2025 15:05:05 +0000
-Message-ID: <457386.c3694030714@nixpkgs.nixlore.dev>
+Date: Sat, 27 Dec 2025 16:33:24 +0000
+Message-ID: <457386.c3694080195@nixpkgs.nixlore.dev>
 In-Reply-To: <457386@nixpkgs.nixlore.dev>
 References: <457386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457386#issuecomment-3694030714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457386#issuecomment-3694080195
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 457386`
-Commit: `72bfde5c18c574c643bc8042e38300877e4e0d5d`
+Commit: `5b01520e86b2b9bb6ffc4922f017a4315d9bf912`
 
 ---
 ### `x86_64-linux`
@@ -29,136 +29,12 @@ Commit: `72bfde5c18c574c643bc8042e38300877e4e0d5d`
 - netbox_4_2
 - netbox_4_3
 
-  :x: 126 packages failed to build:
+  :x: 2 packages failed to build:
 
 - faraday-agent-dispatcher
 - faraday-agent-dispatcher.dist
-- python312Packages.aioambient
-- python312Packages.aioambient.dist
-- python312Packages.aioaudiobookshelf
-- python312Packages.aioaudiobookshelf.dist
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.bumps
-- python312Packages.bumps.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.django-modelsearch
-- python312Packages.django-modelsearch.dist
-- python312Packages.django-tasks
-- python312Packages.django-tasks.dist
-- python312Packages.dockerflow
-- python312Packages.dockerflow.dist
-- python312Packages.executorch
-- python312Packages.executorch.dist
-- python312Packages.fakeredis
-- python312Packages.fakeredis.dist
-- python312Packages.fastapi-mail
-- python312Packages.fastapi-mail.dist
-- python312Packages.flask-limiter
-- python312Packages.flask-limiter.dist
-- python312Packages.flask-socketio
-- python312Packages.flask-socketio.dist
-- python312Packages.gitingest
-- python312Packages.gitingest.dist
-- python312Packages.langchain
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-classic
-- python312Packages.langchain-classic.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-deepseek
-- python312Packages.langchain-deepseek.dist
-- python312Packages.langchain-experimental
-- python312Packages.langchain-experimental.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-mongodb
-- python312Packages.langgraph-checkpoint-mongodb.dist
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
-- python312Packages.langgraph-runtime-inmem
-- python312Packages.langgraph-runtime-inmem.dist
-- python312Packages.langgraph-store-mongodb
-- python312Packages.langgraph-store-mongodb.dist
-- python312Packages.langgraph.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
-- python312Packages.limits
-- python312Packages.limits.dist
-- python312Packages.locust
-- python312Packages.locust-cloud
-- python312Packages.locust-cloud.dist
-- python312Packages.locust.dist
-- python312Packages.logutils
-- python312Packages.logutils.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.nicegui
-- python312Packages.nicegui-highcharts
-- python312Packages.nicegui-highcharts.dist
-- python312Packages.nicegui.dist
-- python312Packages.opentelemetry-instrumentation-redis
-- python312Packages.opentelemetry-instrumentation-redis.dist
-- python312Packages.optuna
-- python312Packages.optuna-dashboard
-- python312Packages.optuna-dashboard.dist
-- python312Packages.optuna.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.pymoo
-- python312Packages.pymoo.dist
-- python312Packages.python-socketio
-- python312Packages.python-socketio.dist
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python312Packages.sasmodels
-- python312Packages.sasmodels.dist
-- python312Packages.slowapi
-- python312Packages.slowapi.dist
-- python312Packages.tago
-- python312Packages.tago.dist
-- python312Packages.tagoio-sdk
-- python312Packages.tagoio-sdk.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- python312Packages.uptime-kuma-api
-- python312Packages.uptime-kuma-api.dist
-- python312Packages.valkey
-- python312Packages.valkey.dist
-- python312Packages.wagtail
-- python312Packages.wagtail-factories
-- python312Packages.wagtail-factories.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python312Packages.wagtail-modeladmin
-- python312Packages.wagtail-modeladmin.dist
-- python312Packages.wagtail.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python312Packages.yalexs
-- python312Packages.yalexs.dist
 
-  :white_check_mark: 342 packages built:
+  :white_check_mark: 466 packages built:
 
 - appdaemon
 - appdaemon.dist
@@ -234,12 +110,24 @@ Commit: `72bfde5c18c574c643bc8042e38300877e4e0d5d`
 - prometheus-redis-exporter
 - pyload-ng
 - pyload-ng.dist
+- python312Packages.aioambient
+- python312Packages.aioambient.dist
+- python312Packages.aioaudiobookshelf
+- python312Packages.aioaudiobookshelf.dist
 - python312Packages.aiocache
 - python312Packages.aiocache.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.bumps
+- python312Packages.bumps.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
 - python312Packages.django-cachalot
 - python312Packages.django-cachalot.dist
 - python312Packages.django-cacheops
 - python312Packages.django-cacheops.dist
+- python312Packages.django-modelsearch
+- python312Packages.django-modelsearch.dist
 - python312Packages.django-q2
 - python312Packages.django-q2.dist
 - python312Packages.django-ratelimit
@@ -248,14 +136,76 @@ Commit: `72bfde5c18c574c643bc8042e38300877e4e0d5d`
 - python312Packages.django-redis.dist
 - python312Packages.django-rq
 - python312Packages.django-rq.dist
+- python312Packages.django-tasks
+- python312Packages.django-tasks.dist
+- python312Packages.dockerflow
+- python312Packages.dockerflow.dist
+- python312Packages.executorch
+- python312Packages.executorch.dist
+- python312Packages.fakeredis
+- python312Packages.fakeredis.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
 - python312Packages.flask-session
 - python312Packages.flask-session-captcha
 - python312Packages.flask-session-captcha.dist
 - python312Packages.flask-session.dist
 - python312Packages.flask-session2
 - python312Packages.flask-session2.dist
+- python312Packages.flask-socketio
+- python312Packages.flask-socketio.dist
+- python312Packages.gitingest
+- python312Packages.gitingest.dist
 - python312Packages.graphite-web
 - python312Packages.graphite-web.dist
+- python312Packages.langchain
+- python312Packages.langchain-anthropic
+- python312Packages.langchain-anthropic.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-classic
+- python312Packages.langchain-classic.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-deepseek
+- python312Packages.langchain-deepseek.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint-mongodb
+- python312Packages.langgraph-checkpoint-mongodb.dist
+- python312Packages.langgraph-cli
+- python312Packages.langgraph-cli.dist
+- python312Packages.langgraph-runtime-inmem
+- python312Packages.langgraph-runtime-inmem.dist
+- python312Packages.langgraph-store-mongodb
+- python312Packages.langgraph-store-mongodb.dist
+- python312Packages.langgraph.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.limits
+- python312Packages.limits.dist
+- python312Packages.locust
+- python312Packages.locust-cloud
+- python312Packages.locust-cloud.dist
+- python312Packages.locust.dist
+- python312Packages.logutils
+- python312Packages.logutils.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
 - python312Packages.mocket
 - python312Packages.mocket.dist
 - python312Packages.moddb
@@ -276,24 +226,74 @@ Commit: `72bfde5c18c574c643bc8042e38300877e4e0d5d`
 - python312Packages.netbox-reorder-rack.dist
 - python312Packages.netbox-routing
 - python312Packages.netbox-routing.dist
+- python312Packages.nicegui
+- python312Packages.nicegui-highcharts
+- python312Packages.nicegui-highcharts.dist
+- python312Packages.nicegui.dist
+- python312Packages.opentelemetry-instrumentation-redis
+- python312Packages.opentelemetry-instrumentation-redis.dist
+- python312Packages.optuna
+- python312Packages.optuna-dashboard
+- python312Packages.optuna-dashboard.dist
+- python312Packages.optuna.dist
 - python312Packages.psnawp
 - python312Packages.psnawp.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pymoo
+- python312Packages.pymoo.dist
 - python312Packages.pyrate-limiter
 - python312Packages.pyrate-limiter.dist
 - python312Packages.python-redis-lock
 - python312Packages.python-redis-lock.dist
 - python312Packages.python-roborock
 - python312Packages.python-roborock.dist
+- python312Packages.python-socketio
+- python312Packages.python-socketio.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
 - python312Packages.rq
 - python312Packages.rq.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python312Packages.slowapi
+- python312Packages.slowapi.dist
 - python312Packages.swh-auth
 - python312Packages.swh-auth.dist
 - python312Packages.swh-scanner
 - python312Packages.swh-scanner.dist
 - python312Packages.swh-web-client
 - python312Packages.swh-web-client.dist
+- python312Packages.tago
+- python312Packages.tago.dist
+- python312Packages.tagoio-sdk
+- python312Packages.tagoio-sdk.dist
+- python312Packages.torchtune
+- python312Packages.torchtune.dist
+- python312Packages.uptime-kuma-api
+- python312Packages.uptime-kuma-api.dist
+- python312Packages.valkey
+- python312Packages.valkey.dist
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
 - python312Packages.walrus
 - python312Packages.walrus.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python312Packages.yalexs
+- python312Packages.yalexs.dist
 - python313Packages.aioambient
 - python313Packages.aioambient.dist
 - python313Packages.aioaudiobookshelf
@@ -528,25 +528,3 @@ Running phase: pythonRuntimeDepsCheckHook
 Executing pythonRuntimeDepsCheck
 Checking runtime dependencies for faraday_agent_dispatcher-3.4.2-py2.py3-none-any.whl
   - python-owasp-zap-v2-4 not installed</pre>
-
-python312Packages.valkey
-<pre>                pool = ConnectionPool(**url_args)
-            return Valkey.from_pool(pool)
-
-        called = 0
-
-        def mock_disconnect(_):
-            nonlocal called
-            called += 1
-
-        with patch.object(ConnectionPool, &quot;disconnect&quot;, mock_disconnect):
-            with get_valkey_connection() as r1:
-                assert r1.auto_close_connection_pool is True
-
-&gt;       assert called == 1
-E       assert 2 == 1
-
-tests/test_connection.py:297: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_connection.py::test_valkey_from_pool[from_url] - assert 2 == 1
-= 1 failed, 1962 passed, 485 skipped, 615 deselected, 1 xfailed, 22 xpassed in 97.91s (0:01:37) =</pre>
