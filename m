@@ -1,15 +1,15 @@
-From: "pelikanade" <pelikanade@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitestudio: 3.4.18 -> 3.4.19
-Date: Sat, 27 Dec 2025 03:36:26 +0000
-Message-ID: <474483.c3693621338@nixpkgs.nixlore.dev>
-In-Reply-To: <474483@nixpkgs.nixlore.dev>
-References: <474483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-compose: migrate to by-name, add tests
+Date: Sat, 27 Dec 2025 03:36:31 +0000
+Message-ID: <474371.merged.1766806591@nixpkgs.nixlore.dev>
+In-Reply-To: <474371@nixpkgs.nixlore.dev>
+References: <474371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474483#issuecomment-3693621338
-X-GitHub-Login: pelikanade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474371
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8ab39bb3f97ea0a2af94921e6a296ad1bd6d3a74.
