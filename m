@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bsol-grub2-theme: init at 1.0
-Date: Sat, 27 Dec 2025 13:56:59 +0000
-Message-ID: <474472.c3693993235@nixpkgs.nixlore.dev>
-In-Reply-To: <474472@nixpkgs.nixlore.dev>
-References: <474472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rime-flypy: init at 20240827
+Date: Sat, 27 Dec 2025 14:00:14 +0000
+Message-ID: <474482.rc2649151885@nixpkgs.nixlore.dev>
+In-Reply-To: <474482.rc2649122629@nixpkgs.nixlore.dev>
+References: <474482@nixpkgs.nixlore.dev> <474482.rc2649122629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474472#issuecomment-3693993235
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474482#discussion_r2649151885
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ri/rime-flypy/package.nix b/pkgs/by-name/ri/rime-flypy/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    "PREFIX=$(out)"
+> +  ];
+> +  nativeBuildInputs = [
+> +    librime
+> +  ];
+> +  meta = {
+> +    description = "flypy schema for rime";
+> +    longDescription = "小鹤音形 rime 挂接文件";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6208
+should be able to use parentheses to add Chinese in the description.
