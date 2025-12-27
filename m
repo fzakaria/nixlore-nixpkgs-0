@@ -1,115 +1,44 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.freshrss: improve tests
-Date: Sat, 27 Dec 2025 16:37:05 +0000
-Message-ID: <474594.patch.84e6934ef30e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/freshrss: improve script generation
+Date: Sat, 27 Dec 2025 16:37:06 +0000
+Message-ID: <474594.patch.aa6673bacf2f@nixpkgs.nixlore.dev>
 In-Reply-To: <474594@nixpkgs.nixlore.dev>
 References: <474594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474594/commits/84e6934ef30ef34ac61a5731c4a0583032ae8516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474594/commits/aa6673bacf2f47b6ef4fe7ad6c66ab0edaf2082b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/freshrss/caddy-sqlite.nix | 2 +-
- nixos/tests/freshrss/extensions.nix   | 9 +++++----
- nixos/tests/freshrss/http-auth.nix    | 2 +-
- nixos/tests/freshrss/nginx-sqlite.nix | 2 +-
- nixos/tests/freshrss/none-auth.nix    | 2 +-
- nixos/tests/freshrss/pgsql.nix        | 2 +-
- 6 files changed, 10 insertions(+), 9 deletions(-)
+ nixos/modules/services/web-apps/freshrss.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/freshrss/caddy-sqlite.nix b/nixos/tests/freshrss/caddy-sqlite.nix
-index 3c2e60e5e3bb..ebee8a06446d 100644
---- a/nixos/tests/freshrss/caddy-sqlite.nix
-+++ b/nixos/tests/freshrss/caddy-sqlite.nix
-@@ -22,7 +22,7 @@
-   testScript = ''
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' http://localhost:80/i/")
-+    response = machine.succeed("curl --fail-with-body --silent --header 'Host: freshrss' http://localhost:80/i/")
-     assert '<title>Login · FreshRSS</title>' in response, "Login page didn't load successfully"
-   '';
- }
-diff --git a/nixos/tests/freshrss/extensions.nix b/nixos/tests/freshrss/extensions.nix
-index bf624a6041b6..cbb033df4162 100644
---- a/nixos/tests/freshrss/extensions.nix
-+++ b/nixos/tests/freshrss/extensions.nix
-@@ -20,17 +20,18 @@
-   ];
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+index 758807b3c9b8..2544bd846424 100644
+--- a/nixos/modules/services/web-apps/freshrss.nix
++++ b/nixos/modules/services/web-apps/freshrss.nix
+@@ -357,15 +357,15 @@ in
  
-   testScript = ''
-+    from lxml import etree
+           script =
+             let
++              isUserAuth = cfg.authType == "form" || cfg.authType == "none";
 +
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -s http://localhost:80/i/?c=extension")
-+    response = machine.succeed("curl --fail-with-body --silent http://localhost:80/i/?c=extension")
-     assert '<span class="ext_name disabled">YouTube Video Feed</span>' in response, "Extension not present in extensions page."
- 
-     # enable Title-Wrap extension
--    from lxml import etree
-     tree = etree.HTML(response)
-     csrf = tree.xpath("/html/body/header/nav/form/input/@value")[0]
--    response = machine.succeed(f"curl --fail-with-body -s 'http://localhost:80/i/?c=extension&a=enable&e=Title-Wrap' -d '_csrf={csrf}'")
-+    machine.succeed(f"curl --fail-with-body --silent 'http://localhost:80/i/?c=extension&a=enable&e=Title-Wrap' -d '_csrf={csrf}'")
-     # verify that the Title-Wrap css is accessible.
--    machine.succeed("curl --fail-with-body -s 'http://localhost:80/ext.php?1=&f=xExtension-TitleWrap/static/title_wrap.css'")
-+    machine.succeed("curl --fail-with-body --silent 'http://localhost:80/ext.php?1=&f=xExtension-TitleWrap/static/title_wrap.css'")
-   '';
- }
-diff --git a/nixos/tests/freshrss/http-auth.nix b/nixos/tests/freshrss/http-auth.nix
-index 1f6fd1ad8e7d..c506e168bfd2 100644
---- a/nixos/tests/freshrss/http-auth.nix
-+++ b/nixos/tests/freshrss/http-auth.nix
-@@ -15,7 +15,7 @@
-   testScript = ''
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' -H 'Remote-User: testuser' http://localhost:80/i/")
-+    response = machine.succeed("curl --fail-with-body --silent -H 'Remote-User: testuser' http://localhost:80/i/")
-     assert 'Account: testuser' in response, "http_auth method didn't work."
-   '';
- }
-diff --git a/nixos/tests/freshrss/nginx-sqlite.nix b/nixos/tests/freshrss/nginx-sqlite.nix
-index c8097465d8cd..9c025523ea6d 100644
---- a/nixos/tests/freshrss/nginx-sqlite.nix
-+++ b/nixos/tests/freshrss/nginx-sqlite.nix
-@@ -20,7 +20,7 @@
-   testScript = ''
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' http://localhost:80/i/")
-+    response = machine.succeed("curl --fail-with-body --silent http://localhost:80/i/")
-     assert '<title>Login · FreshRSS</title>' in response, "Login page didn't load successfully"
-   '';
- }
-diff --git a/nixos/tests/freshrss/none-auth.nix b/nixos/tests/freshrss/none-auth.nix
-index 77d636f88071..b87da4522538 100644
---- a/nixos/tests/freshrss/none-auth.nix
-+++ b/nixos/tests/freshrss/none-auth.nix
-@@ -14,7 +14,7 @@
-   testScript = ''
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s http://localhost:80/i/")
-+    response = machine.succeed("curl --fail-with-body --silent http://localhost:80/i/")
-     assert '<title> · FreshRSS</title>' in response, "FreshRSS stream page didn't load successfully"
-   '';
- }
-diff --git a/nixos/tests/freshrss/pgsql.nix b/nixos/tests/freshrss/pgsql.nix
-index 5fceb98b0efb..ec9864499fad 100644
---- a/nixos/tests/freshrss/pgsql.nix
-+++ b/nixos/tests/freshrss/pgsql.nix
-@@ -46,7 +46,7 @@
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(5432)
-     machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' http://localhost:80/i/")
-+    response = machine.succeed("curl --fail-with-body --silent http://localhost:80/i/")
-     assert '<title>Login · FreshRSS</title>' in response, "Login page didn't load successfully"
-   '';
- }
+               userScriptArgs = ''--user ${cfg.defaultUser} ${
+                 optionalString (cfg.authType == "form") ''--password "$(cat ${cfg.passwordFile})"''
+               }'';
+-              updateUserScript = optionalString (cfg.authType == "form" || cfg.authType == "none") ''
+-                ./cli/update-user.php ${userScriptArgs}
+-              '';
+-              createUserScript = optionalString (cfg.authType == "form" || cfg.authType == "none") ''
+-                ./cli/create-user.php ${userScriptArgs}
+-              '';
++              mkUserScript = name: optionalString isUserAuth ''./cli/${name}.php ${userScriptArgs}'';
++
++              updateUserScript = mkUserScript "update-user";
++              createUserScript = mkUserScript "create-user";
+             in
+             ''
+               # do installation or reconfigure
