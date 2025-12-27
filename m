@@ -1,39 +1,18 @@
-From: "Tert0" <tert0byte@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] velocity: 3.4.0-unstable-2025-11-09 -> 3.4.0-unstable-2025-12-07
-Date: Sat, 27 Dec 2025 10:33:09 +0000
-Message-ID: <474534.patch.f1717609d12a@nixpkgs.nixlore.dev>
-In-Reply-To: <474534@nixpkgs.nixlore.dev>
-References: <474534@nixpkgs.nixlore.dev>
+Subject: fetchNpmDeps may need some fixes for nodejs 24
+Date: Sat, 27 Dec 2025 10:37:21 +0000
+Message-ID: <474535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474534/commits/f1717609d12a3c520a86dc0f3fef9f99edb00e07
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474535
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/velocity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In current staging-next (https://github.com/NixOS/nixpkgs/pull/471587), some packages with `buildNpmPackage` are failing because npm cannot find some dependencies from cached responses, for example https://hydra.nixos.org/build/317075862
 
-diff --git a/pkgs/by-name/ve/velocity/package.nix b/pkgs/by-name/ve/velocity/package.nix
-index 84fd3db46008..54053a9a21c7 100644
---- a/pkgs/by-name/ve/velocity/package.nix
-+++ b/pkgs/by-name/ve/velocity/package.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "velocity";
--  version = "3.4.0-unstable-2025-11-09";
-+  version = "3.4.0-unstable-2025-12-07";
- 
-   src = fetchFromGitHub {
-     owner = "PaperMC";
-     repo = "Velocity";
--    rev = "6cc1be7746ec49d2b600b1af1dcec99584750d38";
--    hash = "sha256-zDB9bIkclEBf+NdBkufmsmKM8Qo8uqeZ26OUdyzczi8=";
-+    rev = "8f65a8142029717d3af09ecf82792f7345dc873a";
-+    hash = "sha256-51n5ztuvGzWqvIfFOteV/CsvcInE7/aZmEeLCGonfLE=";
-   };
- 
-   nativeBuildInputs = [
+Probably related to nodejs update 22 -> 24: https://github.com/NixOS/nixpkgs/pull/462407
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474535
