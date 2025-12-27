@@ -1,62 +1,60 @@
-From: "Alexander Stage" <alexander.bugge.stage@gmail.com>
+From: "jukremer" <jukremer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srv: init at 0.1.0
-Date: Sat, 27 Dec 2025 11:09:39 +0000
-Message-ID: <474540.patch.f3c75d71d540@nixpkgs.nixlore.dev>
-In-Reply-To: <474540@nixpkgs.nixlore.dev>
-References: <474540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_hledger_1.50.2_=E2=86=92_1.51.1?=
+Date: Sat, 27 Dec 2025 11:18:39 +0000
+Message-ID: <474541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474540/commits/f3c75d71d54077c90736bd75d64d96b8ec30e24a
-X-GitHub-Login: stubbedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474541
+X-GitHub-Login: jukremer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/srv/package.nix | 37 +++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/sr/srv/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sr/srv/package.nix b/pkgs/by-name/sr/srv/package.nix
-new file mode 100644
-index 000000000000..9ed1b03d9dae
---- /dev/null
-+++ b/pkgs/by-name/sr/srv/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "srv";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "stubbedev";
-+    repo = "srv";
-+    rev = "v${version}";
-+    hash = "sha256-iMoR72iZG4HfGDggyoJzMzo16eiSFKqqLBQF+aZ0m9g=";
-+  };
-+
-+  vendorHash = "sha256-wwoPmFZGqFnPfWIDJ9H+g+d79F6FDB3gwFdrQLhlHHk=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=${version}"
-+    "-X main.Commit=${src.rev}"
-+    "-X main.BuildDate=1970-01-01T00:00:00Z"
-+  ];
-+
-+  meta = {
-+    description = "CLI tool for managing sites with Traefik reverse proxy";
-+    homepage = "https://github.com/stubbedev/srv";
-+    changelog = "https://github.com/stubbedev/srv/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+    mainProgram = "srv";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+- Unstable (26.05)
+
+### Package name
+
+hledger
+
+### Upstream version
+
+1.51.1
+
+### Nixpkgs version
+
+unstable
+
+### Changelog
+
+https://github.com/simonmichael/hledger/releases/tag/1.51.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@maralorn @sternenseemann
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474541
