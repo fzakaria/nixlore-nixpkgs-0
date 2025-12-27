@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] adopt-figsoda-pkgs: iamanaws
-Date: Sat, 27 Dec 2025 23:42:57 +0000
-Message-ID: <474646.merged.1766878977@nixpkgs.nixlore.dev>
-In-Reply-To: <474646@nixpkgs.nixlore.dev>
-References: <474646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.11] adopt-figsoda-pkgs: iamanaws
+Date: Sat, 27 Dec 2025 23:43:29 +0000
+Message-ID: <474668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474646
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4445ab1e1980794c611be5aab43083e44cb502cf.
+Bot-based backport to `release-25.11`, triggered by a label in #474646.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474668
+base-commit: 0f49ed2ce8c4c95f4a5463484c7472b9e02042b3
