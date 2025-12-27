@@ -1,15 +1,15 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "cjab" <cjab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor:init at 0.1.56
-Date: Sat, 27 Dec 2025 18:46:35 +0000
-Message-ID: <472278.c3694153906@nixpkgs.nixlore.dev>
-In-Reply-To: <472278@nixpkgs.nixlore.dev>
-References: <472278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix pkg-config wayland and zlib dependencies
+Date: Sat, 27 Dec 2025 18:50:28 +0000
+Message-ID: <472434.c3694155897@nixpkgs.nixlore.dev>
+In-Reply-To: <472434@nixpkgs.nixlore.dev>
+References: <472434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472278#issuecomment-3694153906
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472434#issuecomment-3694155897
+X-GitHub-Login: cjab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I am burnt out trying to build packages and keep up with maintenance. I don't have much free time as a dad of three and sole provider. So I will have to find another way to contribute that isn't as time consuming. Thank you for the comment.
+I updated this to patch the meson files directly and changed the base branch to staging.
