@@ -1,53 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mate.atril: 1.28.2 -> 1.28.3
-Date: Sat, 27 Dec 2025 15:40:05 +0000
-Message-ID: <474584.patch.15a8c4c05905@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xreader: Add fixme for mathjax-directory
+Date: Sat, 27 Dec 2025 15:40:06 +0000
+Message-ID: <474584.patch.8ec58fd618ea@nixpkgs.nixlore.dev>
 In-Reply-To: <474584@nixpkgs.nixlore.dev>
 References: <474584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474584/commits/15a8c4c05905805189a1d40829a4ccbb0222d4ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474584/commits/8ec58fd618ea4e6728fe1294d8d7eda21ac99633
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/atril/compare/v1.28.2...v1.28.3
+https://gitlab.archlinux.org/archlinux/packaging/packages/xreader/-/blob/4.6.0-1/PKGBUILD?ref_type=tags#L28
 ---
- pkgs/desktops/mate/atril/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/xr/xreader/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
-index 408eafaa96e1..a49be99b9381 100644
---- a/pkgs/desktops/mate/atril/default.nix
-+++ b/pkgs/desktops/mate/atril/default.nix
-@@ -33,14 +33,14 @@
+diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
+index 78d0c4d09588..6cbe4aa32ac7 100644
+--- a/pkgs/by-name/xr/xreader/package.nix
++++ b/pkgs/by-name/xr/xreader/package.nix
+@@ -57,6 +57,7 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atril";
--  version = "1.28.2";
-+  version = "1.28.3";
- 
-   src = fetchFromGitHub {
-     owner = "mate-desktop";
-     repo = "atril";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-NnWD3Gcxn8ZZKdHzg6iclLiSwj3sBvF+BwpNtcU+dSY=";
-+    hash = "sha256-y+J/goOl5ol3j0ySLkyQSndS8zc+dOKhyrPv0FmVkZg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -73,7 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
-   configureFlags =
-     [ ]
-     ++ lib.optionals enableDjvu [ "--enable-djvu" ]
--    ++ lib.optionals enableEpub [ "--enable-epub" ]
-+    ++ lib.optionals enableEpub [
-+      # FIXME: We ship this with non-existent fallback mathjax-directory
-+      # because `MathJax.js` is only available in MathJax 2.7.x.
-+      "--enable-epub"
-+    ]
-     ++ lib.optionals enablePostScript [ "--enable-ps" ]
-     ++ lib.optionals enableXps [ "--enable-xps" ]
-     ++ lib.optionals enableImages [ "--enable-pixbuf" ];
+   mesonFlags = [
++    # FIXME: `MathJax.js` is only available in MathJax 2.7.x.
+     "-Dmathjax-directory=${mathjax}"
+     "-Dintrospection=true"
+   ]
