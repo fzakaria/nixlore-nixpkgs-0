@@ -1,13 +1,13 @@
-From: "puiyq" <puiyq@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] animeko: fix build with gcc15
-Date: Sat, 27 Dec 2025 22:44:43 +0000
-Message-ID: <474649.c3694273481@nixpkgs.nixlore.dev>
-In-Reply-To: <474649@nixpkgs.nixlore.dev>
-References: <474649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typer: 0-unstable-2023-02-08 -> 0-unstable-2024-05-25
+Date: Sat, 27 Dec 2025 22:45:50 +0000
+Message-ID: <474654.c3694274046@nixpkgs.nixlore.dev>
+In-Reply-To: <474654@nixpkgs.nixlore.dev>
+References: <474654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474649#issuecomment-3694273481
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474654#issuecomment-3694274046
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,27 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 474649`
-Commit: [`24a904e79eb369aa73cb7bd10bfccd4dfff2ec4d`](https://github.com/NixOS/nixpkgs/commit/24a904e79eb369aa73cb7bd10bfccd4dfff2ec4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24a904e79eb369aa73cb7bd10bfccd4dfff2ec4d..pull/474649/head))
-Merge: [`3c91018eeb188fb0d140069816919fc78ac7edba`](https://github.com/NixOS/nixpkgs/commit/3c91018eeb188fb0d140069816919fc78ac7edba)
+Command: `nixpkgs-review pr 474654`
+Commit: [`8349e513cb59d2e7369ef728b581ce29b55d4b1a`](https://github.com/NixOS/nixpkgs/commit/8349e513cb59d2e7369ef728b581ce29b55d4b1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8349e513cb59d2e7369ef728b581ce29b55d4b1a..pull/474654/head))
+Merge: [`248b57c9a18288f72cd221b363b30aed1dae88f5`](https://github.com/NixOS/nixpkgs/commit/248b57c9a18288f72cd221b363b30aed1dae88f5)
 
-Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/20545170198
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/20545278772
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- animeko
+- typer
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- typer
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typer
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typer
