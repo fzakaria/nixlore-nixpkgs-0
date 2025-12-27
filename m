@@ -1,17 +1,23 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
-Date: Sat, 27 Dec 2025 10:01:16 +0000
-Message-ID: <427845.c3693877039@nixpkgs.nixlore.dev>
-In-Reply-To: <427845@nixpkgs.nixlore.dev>
-References: <427845@nixpkgs.nixlore.dev>
+Date: Sat, 27 Dec 2025 12:17:07 +0000
+Message-ID: <427845.rc2649112147@nixpkgs.nixlore.dev>
+In-Reply-To: <427845.patch.a77e2c167239@nixpkgs.nixlore.dev>
+References: <427845@nixpkgs.nixlore.dev> <427845.patch.a77e2c167239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#issuecomment-3693877039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#discussion_r2649112147
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the module again, it could be a good idea to expose `MEDIA_ROOT` as an option in the future.
+> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+> @@ -101,6 +106,10 @@ in
+>    };
+> 
+>    config = lib.mkIf cfg.enable {
+> +    warnings = lib.mkIf (!useNewMediaRoot && !(cfg.extraConfig ? MEDIA_ROOT)) [
+> +      "`services.tandoor-recipes.extraConfig.MEDIA_ROOT` is unset. This is considered insecure for `system.stateVersion` < 26.05. See https://nixos.org/manual/nixos/stable/#module-services-tandoor-recipes-migrating-media for migration instructions."
 
-I think a `settings`-style interface might be suitable here. I can take a look at this in a future PR :D
+I am a little unsure about the docs link here. As this won't be in the stable manual until 26.05, this is technically incorrect. What should we do?
