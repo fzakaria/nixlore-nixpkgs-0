@@ -1,19 +1,22 @@
 From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-ce: 8.0.15 -> 8.2.3
-Date: Sat, 27 Dec 2025 14:10:13 +0000
-Message-ID: <474536.r3614331459@nixpkgs.nixlore.dev>
-In-Reply-To: <474536@nixpkgs.nixlore.dev>
-References: <474536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srv: init at 0.1.0
+Date: Sat, 27 Dec 2025 14:33:43 +0000
+Message-ID: <474540.c3694014459@nixpkgs.nixlore.dev>
+In-Reply-To: <474540@nixpkgs.nixlore.dev>
+References: <474540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474536#pullrequestreview-3614331459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474540#issuecomment-3694014459
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+CI failure says:
 
-Lgtm
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Some files are not properly formatted
+Please format them by going to the Nixpkgs root directory and running one of:
+  nix-shell --run treefmt
+  nix develop --command treefmt
+  nix fmt
+Make sure your branch is up to date with master; rebase if not.
