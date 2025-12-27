@@ -1,55 +1,35 @@
-From: "maximumstock" <maximumstock@users.noreply.github.com>
+From: "Maximilian Stock" <mxmlnstock@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add hoymiles-wifi & ha-hoymiles-wifi packages
-Date: Sat, 27 Dec 2025 21:10:39 +0000
-Message-ID: <474630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add maximumstock
+Date: Sat, 27 Dec 2025 21:10:40 +0000
+Message-ID: <474630.patch.db303b1b4d1a@nixpkgs.nixlore.dev>
+In-Reply-To: <474630@nixpkgs.nixlore.dev>
+References: <474630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474630/commits/db303b1b4d1a931fd97827996a358e27a44ab766
 X-GitHub-Login: maximumstock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is adding the Python 3 lib & CLI tool [hoymiles-wifi@0.5.5](https://github.com/suaveolent/hoymiles-wifi) and a corresponding and depending Home-Assistant component package [ha-hoymiles-wifi@0.5.1](https://github.com/suaveolent/ha-hoymiles-wifi) in order to use Hoymiles inverter data in Home-Assistant.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474630
-base-commit: a58377983fabe0a90da0d7ca3adb3e09522e56b5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 372081244460..61cccd3b0d60 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17234,6 +17234,12 @@
+     githubId = 1472826;
+     name = "Max Smolin";
+   };
++  maximumstock = {
++    email = "mxmlnstock@gmail.com";
++    github = "maximumstock";
++    githubId = 9075718;
++    name = "Maximilian Stock";
++  };
+   maxmosk = {
+     email = "maximmosk4@gmail.com";
+     github = "maxmosk";
