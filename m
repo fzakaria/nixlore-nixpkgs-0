@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-ce: 8.0.15 -> 8.2.3
-Date: Sat, 27 Dec 2025 14:47:41 +0000
-Message-ID: <474536.c3694021689@nixpkgs.nixlore.dev>
-In-Reply-To: <474536@nixpkgs.nixlore.dev>
-References: <474536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dvc-objects: 5.1.2 -> 5.2.0
+Date: Sat, 27 Dec 2025 15:09:55 +0000
+Message-ID: <474553.r3614348637@nixpkgs.nixlore.dev>
+In-Reply-To: <474553@nixpkgs.nixlore.dev>
+References: <474553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474536#issuecomment-3694021689
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474553#pullrequestreview-3614348637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #474569
+Approved.
+
+Change looks looks go to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
