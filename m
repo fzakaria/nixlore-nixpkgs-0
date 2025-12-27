@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vcmi: 1.6.8 -> 1.7.0
-Date: Sat, 27 Dec 2025 13:36:29 +0000
-Message-ID: <474005.r3614322200@nixpkgs.nixlore.dev>
-In-Reply-To: <474005@nixpkgs.nixlore.dev>
-References: <474005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 14.2.0 -> 14.4.2
+Date: Sat, 27 Dec 2025 15:01:43 +0000
+Message-ID: <473952.merged.1766847703@nixpkgs.nixlore.dev>
+In-Reply-To: <473952@nixpkgs.nixlore.dev>
+References: <473952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474005#pullrequestreview-3614322200
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473952
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Merged into master as 6f14d9e8ade2290c68a981ba7c9dc9179b4c2778.
