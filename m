@@ -1,30 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] microsoft-edge: add maintainer iedame
-Date: Sat, 27 Dec 2025 22:38:18 +0000
-Message-ID: <474655.patch.feb35fd1f88d@nixpkgs.nixlore.dev>
-In-Reply-To: <474655@nixpkgs.nixlore.dev>
-References: <474655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.15.900 -> 2.15.901
+Date: Sat, 27 Dec 2025 22:38:25 +0000
+Message-ID: <474628.merged.1766875105@nixpkgs.nixlore.dev>
+In-Reply-To: <474628@nixpkgs.nixlore.dev>
+References: <474628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474655/commits/feb35fd1f88d6241d98fa59bb7dbdc2688330b14
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474628
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 5fd306230a8f..784535d2717a 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -274,6 +274,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       leleuvilela
-       bricklou
-       jonhermansen
-+      iedame
-     ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Merged into master as aa8a07224010860f7e3a1fce7e3ecf7142e83a99.
