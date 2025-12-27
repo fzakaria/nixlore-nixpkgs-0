@@ -1,39 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] duckdb: add versionCheckHook
-Date: Sat, 27 Dec 2025 17:42:56 +0000
-Message-ID: <474603.patch.15f9e59be45d@nixpkgs.nixlore.dev>
-In-Reply-To: <474603@nixpkgs.nixlore.dev>
-References: <474603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.duckdb: fix staging -> master merging
+Date: Sat, 27 Dec 2025 17:42:58 +0000
+Message-ID: <474604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474603/commits/15f9e59be45d19509e65fd938d28365541ff2744
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duckdb/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #469529.
 
-diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
-index c290d632a57d..2319a5576467 100644
---- a/pkgs/by-name/du/duckdb/package.nix
-+++ b/pkgs/by-name/du/duckdb/package.nix
-@@ -10,6 +10,7 @@
-   unixODBC,
-   withJdbc ? false,
-   withOdbc ? false,
-+  versionCheckHook,
- }:
- 
- let
-@@ -56,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doInstallCheck = true;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   installCheckPhase =
-     let
-       excludes = map (pattern: "exclude:'${pattern}'") (
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474604
+base-commit: 6405a0a6b7835d8efd2445a7d9234be7083decd0
