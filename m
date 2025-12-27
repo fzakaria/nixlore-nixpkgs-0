@@ -1,17 +1,24 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.46.0 -> 0.46.1
-Date: Sat, 27 Dec 2025 03:25:27 +0000
-Message-ID: <474459.r3614005257@nixpkgs.nixlore.dev>
-In-Reply-To: <474459@nixpkgs.nixlore.dev>
-References: <474459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 5.0.2 -> 5.0.4
+Date: Sat, 27 Dec 2025 03:25:44 +0000
+Message-ID: <474277.c3693615680@nixpkgs.nixlore.dev>
+In-Reply-To: <474277@nixpkgs.nixlore.dev>
+References: <474277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474459#pullrequestreview-3614005257
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474277#issuecomment-3693615680
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: cybardev <cybardev@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-474277-to-release-25.05 origin/release-25.05
+cd .worktree/backport-474277-to-release-25.05
+git switch --create backport-474277-to-release-25.05
+git cherry-pick -x a02d96192ebb0291bc1fd26c2739631243827ecc
+```
