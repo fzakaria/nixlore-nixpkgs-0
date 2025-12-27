@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.inspection-testing: mark broken in pkgsStatic
-Date: Sat, 27 Dec 2025 18:54:25 +0000
-Message-ID: <474609.c3694157758@nixpkgs.nixlore.dev>
-In-Reply-To: <474609@nixpkgs.nixlore.dev>
-References: <474609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.duckdb: fix staging -> master merging
+Date: Sat, 27 Dec 2025 18:56:30 +0000
+Message-ID: <474604.merged.1766861790@nixpkgs.nixlore.dev>
+In-Reply-To: <474604@nixpkgs.nixlore.dev>
+References: <474604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474609#issuecomment-3694157758
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474604
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we have `enableExternalInterpreter` for the generic builder we *could* use this in an override where we disable that, right?
-
-I think a better change would be to `doCheck = !self.inspection-testing.meta.broken && !old.enableExternalInterpreter` for `vector`?
+Merged into release-25.11 as f41b9b14ab5d4c4968666556c684f9a0b793e8cf.
