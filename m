@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildHomeAssistantComponent: reintroduce nativeCheckInputs
-Date: Sat, 27 Dec 2025 17:03:34 +0000
-Message-ID: <473565.merged.1766855014@nixpkgs.nixlore.dev>
-In-Reply-To: <473565@nixpkgs.nixlore.dev>
-References: <473565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vcmi: 1.6.8 -> 1.7.0
+Date: Sat, 27 Dec 2025 18:46:16 +0000
+Message-ID: <474005.merged.1766861176@nixpkgs.nixlore.dev>
+In-Reply-To: <474005@nixpkgs.nixlore.dev>
+References: <474005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473565
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474005
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bcadfd576803fe67b5df7bc8cebeea8d0b566ac.
+Merged into master as 0e20de40c2fcfd6d63160048f30a8d9ddf217e0d.
