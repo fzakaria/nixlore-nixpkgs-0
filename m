@@ -1,37 +1,39 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.duckdb: link duckdb.src instead of substituting dir name
-Date: Sat, 27 Dec 2025 17:42:55 +0000
-Message-ID: <474603.patch.c607503a74cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] duckdb: add versionCheckHook
+Date: Sat, 27 Dec 2025 17:42:56 +0000
+Message-ID: <474603.patch.15f9e59be45d@nixpkgs.nixlore.dev>
 In-Reply-To: <474603@nixpkgs.nixlore.dev>
 References: <474603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474603/commits/c607503a74cf94122230f90c9858058276db4a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474603/commits/15f9e59be45d19509e65fd938d28365541ff2744
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 ---
- pkgs/development/python-modules/duckdb/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/du/duckdb/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index cab0700f3e46..e762586eb953 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -37,10 +37,9 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+index c290d632a57d..2319a5576467 100644
+--- a/pkgs/by-name/du/duckdb/package.nix
++++ b/pkgs/by-name/du/duckdb/package.nix
+@@ -10,6 +10,7 @@
+   unixODBC,
+   withJdbc ? false,
+   withOdbc ? false,
++  versionCheckHook,
+ }:
  
-   postPatch = ''
--    # patch cmake to ignore absence of git submodule copy of duckdb
--    substituteInPlace cmake/duckdb_loader.cmake \
--      --replace-fail '"''${CMAKE_CURRENT_SOURCE_DIR}/external/duckdb"' \
--                     '"${duckdb.src}"'
-+    # The build depends on a duckdb git submodule
-+    rm -r external/duckdb
-+    ln -s ${duckdb.src} external/duckdb
+ let
+@@ -56,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-     # replace pybind11[global] with pybind11
-     substituteInPlace pyproject.toml \
+   doInstallCheck = true;
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   installCheckPhase =
+     let
+       excludes = map (pattern: "exclude:'${pattern}'") (
