@@ -1,55 +1,109 @@
-From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
+From: "Samir Talwar" <samir@functional.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] airconnect: init at 1.12.2
-Date: Sat, 27 Dec 2025 21:35:28 +0000
-Message-ID: <474636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] airconnect: init at 1.12.2
+Date: Sat, 27 Dec 2025 21:35:29 +0000
+Message-ID: <474636.patch.ba22d101a12e@nixpkgs.nixlore.dev>
+In-Reply-To: <474636@nixpkgs.nixlore.dev>
+References: <474636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474636/commits/ba22d101a12e628eb5263e5a5587b6c5e47744b2
 X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 AirConnect sends audio to UPnP/Sonos/Chromecast players using AirPlay.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ai/airconnect/package.nix | 83 ++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/ai/airconnect/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474636
-base-commit: cf39579c66ce8d9ac7e1ba0a8099d281ba37362c
+diff --git a/pkgs/by-name/ai/airconnect/package.nix b/pkgs/by-name/ai/airconnect/package.nix
+new file mode 100644
+index 000000000000..a884c2933139
+--- /dev/null
++++ b/pkgs/by-name/ai/airconnect/package.nix
+@@ -0,0 +1,83 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  openssl,
++}:
++let
++  # https://github.com/philippe44/cross-compiling/blob/master/README.md
++  #
++  # The author has their own way of managing cross-compilation.
++  # We hook into their `make` process with the correct "host" and "platform" to
++  # build the appropriate binaries.
++  #
++  # Supported targets are specified in:
++  #   https://github.com/philippe44/AirConnect/blob/master/build.sh
++  host =
++    if stdenv.hostPlatform.isLinux then
++      "linux"
++    else if stdenv.hostPlatform.isDarwin then
++      "macos"
++    else
++      throw "Unsupported operating system.";
++  platform =
++    if stdenv.hostPlatform.isLinux then
++      stdenv.targetPlatform.linuxArch
++    else if stdenv.hostPlatform.isDarwin then
++      stdenv.targetPlatform.darwinArch
++    else
++      throw "Unsupported architecture.";
++in
++stdenv.mkDerivation rec {
++  pname = "airconnect";
++  version = "1.12.2";
++
++  src = fetchFromGitHub {
++    owner = "philippe44";
++    repo = "AirConnect";
++    rev = version;
++    hash = "sha256-+oxRL+6qzEjN9uL/AM9hI/IvFjRk7qUGt3m4m/TlNRA=";
++    fetchSubmodules = true; # many dependencies pulled in through Git, most written by the same author
++  };
++
++  buildInputs = [
++    openssl
++  ];
++
++  env = {
++    # required by the `make` targets
++    PLATFORM = platform;
++    HOST = host;
++    # explicitly link in OpenSSL, as it's required but assumed
++    NIX_LDFLAGS = "-lcrypto -lssl";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    make -C aircast directory ../bin/aircast-${host}-${platform}
++    make -C airupnp directory ../bin/airupnp-${host}-${platform}
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -D bin/aircast-${host}-${platform} $out/bin/aircast
++    install -D bin/airupnp-${host}-${platform} $out/bin/airupnp
++    runHook postInstall
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Send audio to UPnP/Sonos/Chromecast players using AirPlay";
++    homepage = "https://github.com/philippe44/AirConnect";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ SamirTalwar ];
++    platforms = lib.platforms.linux;
++    # This should work on Darwin, but does not link correctly against OpenSSL
++    # Details: https://github.com/philippe44/AirConnect/discussions/511
++    badPlatforms = lib.platforms.darwin;
++    changelog = "https://github.com/philippe44/AirConnect/blob/master/CHANGELOG";
++  };
++}
