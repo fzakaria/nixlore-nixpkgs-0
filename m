@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acpidump-all: 25.09 -> 25.12
-Date: Sat, 27 Dec 2025 00:39:36 +0000
-Message-ID: <474468.patch.ac4c8895251d@nixpkgs.nixlore.dev>
-In-Reply-To: <474468@nixpkgs.nixlore.dev>
-References: <474468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uchmviewer: 8.4 -> 8.5
+Date: Sat, 27 Dec 2025 00:42:01 +0000
+Message-ID: <474353.c3693524696@nixpkgs.nixlore.dev>
+In-Reply-To: <474353@nixpkgs.nixlore.dev>
+References: <474353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474468/commits/ac4c8895251da9a1349ab8dbc081e96fc26519db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474353#issuecomment-3693524696
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreboot-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
-index b7556cc77d09..6a2951c56aa9 100644
---- a/pkgs/tools/misc/coreboot-utils/default.nix
-+++ b/pkgs/tools/misc/coreboot-utils/default.nix
-@@ -17,7 +17,7 @@
- }:
- 
- let
--  version = "25.09";
-+  version = "25.12";
- 
-   commonMeta = {
-     description = "Various coreboot-related tools";
-@@ -47,7 +47,7 @@ let
-         src = fetchgit {
-           url = "https://review.coreboot.org/coreboot";
-           rev = finalAttrs.version;
--          hash = "sha256-ItQVCDC/MiF5rgecmxeR000lqTQy1VCSSILl1z4bJmM=";
-+          hash = "sha256-9/dwx944lSS8ARBi0vD5ht9u+Tdl5WPF0tjFL07QRps=";
-         };
- 
-         enableParallelBuilding = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474353`
+Commit: `932e4e7e29ad585eec5349c5676618939f0d97fc`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
