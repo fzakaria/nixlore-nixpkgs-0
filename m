@@ -1,19 +1,26 @@
-From: "inschrift-spruch-raum" <inschrift-spruch-raum@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nvidia-container-toolkit:The CDI files automatically generated under WSL will mount the files in the wrong place.
-Date: Sat, 27 Dec 2025 08:38:24 +0000
-Message-ID: <473545.c3693835412@nixpkgs.nixlore.dev>
-In-Reply-To: <473545@nixpkgs.nixlore.dev>
-References: <473545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mstflint: 4.34.0-1 -> 4.34.1-2
+Date: Sat, 27 Dec 2025 12:39:31 +0000
+Message-ID: <473551.rc2649120219@nixpkgs.nixlore.dev>
+In-Reply-To: <473551.rc2645678457@nixpkgs.nixlore.dev>
+References: <473551@nixpkgs.nixlore.dev> <473551.rc2645678457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473545#issuecomment-3693835412
-X-GitHub-Login: inschrift-spruch-raum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473551#discussion_r2649120219
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your reply. However, we generally cannot enable this setting because
-```
-$ sudo docker run --rm --device nvidia.com/gpu=all ubuntu nvidia-smi -L
-Failed to initialize NVML: Unknown Error
-```
+> diff --git a/pkgs/by-name/ms/mstflint/package.nix b/pkgs/by-name/ms/mstflint/package.nix
+> @@ -27,12 +27,11 @@
+>  stdenv.mkDerivation rec {
+>    pname = "mstflint";
+>  
+> -  # if you update the version of this package, also update the input hash in mstflint_access!
+> -  version = "4.34.0-1";
+> +  version = "4.34.1-2";
+>  
+>    src = fetchurl {
+
+Fixed now. Thanks for your suggestion!
