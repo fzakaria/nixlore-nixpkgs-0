@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.versatile_thermostat: 8.3.1 -> 8.3.2
-Date: Sat, 27 Dec 2025 02:47:05 +0000
-Message-ID: <474487.patch.b567084fcfb1@nixpkgs.nixlore.dev>
-In-Reply-To: <474487@nixpkgs.nixlore.dev>
-References: <474487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-ce: 8.0.15 -> 8.0.17
+Date: Sat, 27 Dec 2025 02:47:19 +0000
+Message-ID: <474211.c3693594113@nixpkgs.nixlore.dev>
+In-Reply-To: <474211@nixpkgs.nixlore.dev>
+References: <474211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474487/commits/b567084fcfb117b881e48fe7dc7ccd7e9569a564
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474211#issuecomment-3693594113
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/versatile_thermostat/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-index 10b843cde7e3..0ce8c481003b 100644
---- a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "jmcollin78";
-   domain = "versatile_thermostat";
--  version = "8.3.1";
-+  version = "8.3.2";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Xs9EHlhNIacniYHpj0O413ZwjHw4qNfJBFK+Z8gGucU=";
-+    hash = "sha256-kHDLFxhrGTCpqkTvvjbplYSqXbrmN9KPhQuszTtoGQc=";
-   };
- 
-   passthru.updateScript = gitUpdater { ignoredVersions = "(Alpha|Beta|alpha|beta).*"; };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474211 --additional-package nixosTests.mongodb-ce`
+Commit: `cc0e11ad488dd70aa0ab82d6fefb76f6d4e9b505`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mongodb-ce
+
+  :white_check_mark: 1 package built:
+
+- mongodb-ce
