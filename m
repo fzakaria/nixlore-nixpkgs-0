@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.blessed:1.21.0 -> 1.25-unstable-2025-12-05
-Date: Sat, 27 Dec 2025 21:57:24 +0000
-Message-ID: <473814.merged.1766872644@nixpkgs.nixlore.dev>
-In-Reply-To: <473814@nixpkgs.nixlore.dev>
-References: <473814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherlock: 0.15.0 -> 0.16.0
+Date: Sat, 27 Dec 2025 22:15:23 +0000
+Message-ID: <473575.merged.1766873723@nixpkgs.nixlore.dev>
+In-Reply-To: <473575@nixpkgs.nixlore.dev>
+References: <473575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473575
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4d5114b63a72d5ee7140bf8665b095f90d625de8.
+Merged into master as ba9b1023f67123268d04258251eb46b060ad7861.
