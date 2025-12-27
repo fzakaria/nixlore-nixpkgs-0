@@ -1,12 +1,12 @@
 From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix broken-string-escape
-Date: Sat, 27 Dec 2025 04:58:24 +0000
-Message-ID: <473065.rc2648875422@nixpkgs.nixlore.dev>
+Date: Sat, 27 Dec 2025 04:58:25 +0000
+Message-ID: <473065.rc2648875434@nixpkgs.nixlore.dev>
 In-Reply-To: <473065.rc2639115622@nixpkgs.nixlore.dev>
 References: <473065@nixpkgs.nixlore.dev> <473065.rc2639115622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473065#discussion_r2648875422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473065#discussion_r2648875434
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
