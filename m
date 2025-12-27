@@ -1,39 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.cloudamqp_cloudamqp: 1.40.0 -> 1.41.0
-Date: Sat, 27 Dec 2025 18:47:02 +0000
-Message-ID: <474614.patch.353d299661d3@nixpkgs.nixlore.dev>
-In-Reply-To: <474614@nixpkgs.nixlore.dev>
-References: <474614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.duckdb: fix staging -> master merging
+Date: Sat, 27 Dec 2025 18:51:37 +0000
+Message-ID: <474604.c3694156408@nixpkgs.nixlore.dev>
+In-Reply-To: <474604@nixpkgs.nixlore.dev>
+References: <474604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474614/commits/353d299661d3b0b18e391e325fb54c5439099289
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474604#issuecomment-3694156408
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 29903547b2ce..77c38d8d041d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -191,13 +191,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
-   },
-   "cloudamqp_cloudamqp": {
--    "hash": "sha256-14fYDy0tMjKAnpmawUx2kS7qK6X4+qc1qkxAAz1keX8=",
-+    "hash": "sha256-2axehrpi72BFymgCICkXMjDdBsLplAh+eDqmo/bvvJY=",
-     "homepage": "https://registry.terraform.io/providers/cloudamqp/cloudamqp",
-     "owner": "cloudamqp",
-     "repo": "terraform-provider-cloudamqp",
--    "rev": "v1.40.0",
-+    "rev": "v1.41.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-LGxG7KEv11ppc6ptOsEY78y+iW0DcQpAhyGcXjhuTR0="
-+    "vendorHash": "sha256-sb3hfseEj7cm76MdYColhDtKzN0aKUDm7DT+7nZIuk8="
-   },
-   "cloudflare_cloudflare": {
-     "hash": "sha256-QBGgXdwmF6S2hmFGHPCBA+v8VBiOxX1T199ws0AKVhk=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474604  -p python3Packages.duckdb`
+Commit: [`b6068625225184fd7f74f0583abc1bce84b43e98`](https://github.com/NixOS/nixpkgs/commit/b6068625225184fd7f74f0583abc1bce84b43e98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6068625225184fd7f74f0583abc1bce84b43e98..pull/474604/head))
+Merge: [`a54f057248dbcd30154fd9c862a45ddd72f6b770`](https://github.com/NixOS/nixpkgs/commit/a54f057248dbcd30154fd9c862a45ddd72f6b770)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20542610375
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-474604-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/vwh15clr3sx5h7wg4xiavmbwk808qhyx-python3.13-duckdb-1.4.1 \
+  /nix/store/fm2wqxr4ajks8wqyd3jggcii8958pq7c-python3.13-duckdb-1.4.1-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-474604-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/9a6xf4kdzs13l9x8yaw30k4nik03ras8-python3.13-duckdb-1.4.1 \
+  /nix/store/pcfgsg1w0rn7p5vmh8p48sb3hqjl0lxf-python3.13-duckdb-1.4.1-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-474604-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/brn2g68aj07wz6x491wf7vyphyw053gn-python3.13-duckdb-1.4.1 \
+  /nix/store/s6isy6pdjw7rc94hjnbslldrh8ilxw37-python3.13-duckdb-1.4.1-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-474604-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/q2fwn1zmqyvszvw4gypy22mjgzr7j5vk-python3.13-duckdb-1.4.1 \
+  /nix/store/685ipyf0zb9cznxhbm0z6b772vm9kcgc-python3.13-duckdb-1.4.1-dist
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.duckdb
+- python3Packages.duckdb.dist (python3Packages.duckdb.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.duckdb
+- python3Packages.duckdb.dist (python3Packages.duckdb.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.duckdb
+- python3Packages.duckdb.dist (python3Packages.duckdb.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.duckdb
+- python3Packages.duckdb.dist (python3Packages.duckdb.dist.dist)
