@@ -1,15 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.[pyscf,gpaw]: fix build
-Date: Sat, 27 Dec 2025 15:35:11 +0000
-Message-ID: <473853.merged.1766849711@nixpkgs.nixlore.dev>
-In-Reply-To: <473853@nixpkgs.nixlore.dev>
-References: <473853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mhabit: 1.21.1+120 -> 1.22.6+133
+Date: Sat, 27 Dec 2025 15:36:31 +0000
+Message-ID: <474013.rc2649193063@nixpkgs.nixlore.dev>
+In-Reply-To: <474013.patch.93277ec7d7b2@nixpkgs.nixlore.dev>
+References: <474013@nixpkgs.nixlore.dev> <474013.patch.93277ec7d7b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473853
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474013#discussion_r2649193063
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a29b06f6a11ac574e77b22dbbdd064ed9a157d82.
+> diff --git a/pkgs/by-name/mh/mhabit/package.nix b/pkgs/by-name/mh/mhabit/package.nix
+> @@ -1,27 +1,33 @@
+>  {
+>    lib,
+>    fetchFromGitHub,
+> -  flutter329,
+> +  flutter332,
+>    sqlite,
+>    libsecret,
+> +  _experimental-update-script-combinators,
+
+TIL this exists.
