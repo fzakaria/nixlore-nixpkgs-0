@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] halloy: 2025.11 -> 2025.12
-Date: Sat, 27 Dec 2025 19:38:18 +0000
-Message-ID: <474621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halloy: 2025.11 -> 2025.12
+Date: Sat, 27 Dec 2025 19:38:19 +0000
+Message-ID: <474621.patch.df0b1865aa30@nixpkgs.nixlore.dev>
+In-Reply-To: <474621@nixpkgs.nixlore.dev>
+References: <474621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474621/commits/df0b1865aa303ce52fc028aac2eb952f6624d3a3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #467318.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 431cedd67e1d8f7f99ea786e493d082f1d21693f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474621
-base-commit: f41b9b14ab5d4c4968666556c684f9a0b793e8cf
+ pkgs/by-name/ha/halloy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index ffa767e5e3ef..074d88c7e8f4 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -18,16 +18,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "halloy";
+-  version = "2025.11";
++  version = "2025.12";
+ 
+   src = fetchFromGitHub {
+     owner = "squidowl";
+     repo = "halloy";
+     tag = version;
+-    hash = "sha256-5cYTHb3KK5EiPv5P8GZOoQwSSIe0FO+qBnpvLZtuByI=";
++    hash = "sha256-rVeh0nvmRjfOErwUhiWBx3hHla9bA2mSOORNSqSOrfw=";
+   };
+ 
+-  cargoHash = "sha256-gGVclMEcvgdl3ZTiEdhW48xhC9/eONeHp0KX1lHKKxU=";
++  cargoHash = "sha256-lxRLTVtc2Gu3x3bt4po4q5/sfmRXb7CslEQIP8hX0+Q=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
