@@ -1,22 +1,19 @@
 From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
-Date: Sat, 27 Dec 2025 09:37:47 +0000
-Message-ID: <427845.rc2649056225@nixpkgs.nixlore.dev>
-In-Reply-To: <427845.patch.a77e2c167239@nixpkgs.nixlore.dev>
-References: <427845@nixpkgs.nixlore.dev> <427845.patch.a77e2c167239@nixpkgs.nixlore.dev>
+Date: Sat, 27 Dec 2025 09:43:10 +0000
+Message-ID: <427845.r3614271430@nixpkgs.nixlore.dev>
+In-Reply-To: <427845@nixpkgs.nixlore.dev>
+References: <427845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#discussion_r2649056225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#pullrequestreview-3614271430
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -1552,6 +1552,7 @@ in
->    szurubooru = handleTest ./szurubooru.nix { };
->    taler = handleTest ./taler { };
->    tandoor-recipes = runTest ./tandoor-recipes.nix;
-> +  tandoor-recipes-media = runTest ./tandoor-recipes-media.nix { };
+Thanks for pulling through with the PR! I found one small nit.
 
-I believe the `{ }` are superfluous.
+Looking at the module again, it could be a good idea to expose `MEDIA_ROOT` as an option in the future. I believe you mentioned that before. Now the `env` variable contains defaults that are hidden from the user. Anyway that's not really relevant to this change.
+
+Happy holidays!
