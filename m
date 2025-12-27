@@ -1,18 +1,17 @@
-From: "JuggerbAUT" <JuggerbAUT@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ddclient NixOS module generates incorrect service unit, referencing old system generations
-Date: Fri, 26 Dec 2025 23:36:56 +0000
-Message-ID: <472547.c3693479551@nixpkgs.nixlore.dev>
-In-Reply-To: <472547@nixpkgs.nixlore.dev>
-References: <472547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 258.2 -> 258.3
+Date: Sat, 27 Dec 2025 02:08:38 +0000
+Message-ID: <472183.c3693569778@nixpkgs.nixlore.dev>
+In-Reply-To: <472183@nixpkgs.nixlore.dev>
+References: <472183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472547#issuecomment-3693479551
-X-GitHub-Login: JuggerbAUT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472183#issuecomment-3693569778
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's odd. I had a look in the NixOS module and didn't spot anything that could cause such behaviour.
+> I ran most of the tests on aarch64-linux. Though the systemd-boot tests don't work on aarch64-linux so would appreciate somebody else also giving running the tests in passthru a go
 
-
-Ok weird, I fixed it for my machine by deleting the pckg manually and rebuild my config. But maybe take a look at it again if someone else runs into same the issue.
+I could do this on x86_64-linux. What would be the relevant command to run?
