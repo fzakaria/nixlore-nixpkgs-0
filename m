@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.tpm2-pytss: fix build with gcc 15
-Date: Sat, 27 Dec 2025 07:52:14 +0000
-Message-ID: <474515.c3693810149@nixpkgs.nixlore.dev>
-In-Reply-To: <474515@nixpkgs.nixlore.dev>
-References: <474515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emscripten: 4.0.21 -> 4.0.22
+Date: Sat, 27 Dec 2025 07:55:11 +0000
+Message-ID: <474383.c3693811756@nixpkgs.nixlore.dev>
+In-Reply-To: <474383@nixpkgs.nixlore.dev>
+References: <474383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474515#issuecomment-3693810149
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474383#issuecomment-3693811756
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python314Packages.tpm2-pytss
+Still broken:
+```
+emscripten> Stdout:
+emscripten> /nix/store/9n5arngwndf7xrdxsjfjiv9w2k7w8q1j-emscripten-4.0.22/bin/emcc: /nix/store/9n5arngwndf7xrdxsjfjiv9w2k7w8q1j-emscripten-4.0.22/share/emscripten/emcc.py: /usr/bin/env: bad interpreter: No such file or directory
+emscripten>
+emscripten> None
+emscripten>
+emscripten> ----------------------------------------------------------------------
+emscripten> Ran 1 test in 0.019s
+emscripten>
+emscripten> FAILED (failures=1)
+```
