@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphidget22: 1.22.20250714 -> 1.23.20250925
-Date: Sat, 27 Dec 2025 13:25:41 +0000
-Message-ID: <446908.merged.1766841941@nixpkgs.nixlore.dev>
-In-Reply-To: <446908@nixpkgs.nixlore.dev>
-References: <446908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: rm -f tempfiles
+Date: Sat, 27 Dec 2025 14:26:58 +0000
+Message-ID: <446825.c3694010927@nixpkgs.nixlore.dev>
+In-Reply-To: <446825@nixpkgs.nixlore.dev>
+References: <446825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446908
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446825#issuecomment-3694010927
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 806560dc0a154807f629449f68d73e14e25a4213.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2711
