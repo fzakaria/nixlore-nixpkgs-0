@@ -1,43 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.46.0 -> 0.46.1
-Date: Fri, 26 Dec 2025 23:58:43 +0000
-Message-ID: <474459.patch.957c587855a0@nixpkgs.nixlore.dev>
-In-Reply-To: <474459@nixpkgs.nixlore.dev>
-References: <474459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: remove by-name overrides
+Date: Sat, 27 Dec 2025 00:04:00 +0000
+Message-ID: <474456.c3693495475@nixpkgs.nixlore.dev>
+In-Reply-To: <474456@nixpkgs.nixlore.dev>
+References: <474456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474459/commits/957c587855a08c01b55d3dae7089ed28fae8ac47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474456#issuecomment-3693495475
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Haven't reviewed all changes, but some preliminary notes:
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 1f1608d7ff49..bdaca11548c8 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.46.0";
-+  version = "0.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-Owsma92bEwjyYFOb2AOzdLmAYIY398NrR9ztZ0bYhMc=";
-+    hash = "sha256-BMGTUoIkDUaM1Ox+U8rquqZ822qB2oGuk7/5b1EnX2I=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-U3VlzjnsPmFlgaXdogqWOyJAv63vpPDULfcmcB5IHXc=";
-+  cargoHash = "sha256-mXJuZXf5zcxarC+ftT2W15+yvC7gt7rocoCMq00v9a0=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+- I feel like we really should avoid the `{ ... }@args` pattern. It's complex, difficult to understand for new maintainers, and there's really no good reason to have it when we can just have `luajit` in the list of function inputs.
+- Pinning dependencies like `stormlib` to older versions will likely have adverse security consequences.
