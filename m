@@ -1,17 +1,24 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] winboat: 0.8.7 -> 0.9.0
-Date: Sat, 27 Dec 2025 05:41:09 +0000
-Message-ID: <474471.r3614088023@nixpkgs.nixlore.dev>
-In-Reply-To: <474471@nixpkgs.nixlore.dev>
-References: <474471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uchmviewer: 8.4 -> 8.5
+Date: Sat, 27 Dec 2025 05:45:26 +0000
+Message-ID: <474505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474471#pullrequestreview-3614088023
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474505
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #474353.
 
-Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474505
+base-commit: 5304a675198a605af422fb77faa24fbdc1eb4223
