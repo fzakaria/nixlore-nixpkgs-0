@@ -1,30 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add hoymiles-wifi & ha-hoymiles-wifi packages
-Date: Sat, 27 Dec 2025 21:56:46 +0000
-Message-ID: <474630.rc2649345350@nixpkgs.nixlore.dev>
-In-Reply-To: <474630@nixpkgs.nixlore.dev>
-References: <474630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] zscaler-cacert: init at 2025-02-02
+Date: Sat, 27 Dec 2025 21:57:07 +0000
+Message-ID: <474641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474630#discussion_r2649345350
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ha-hoymiles-wifi/default.nix b/pkgs/development/python-modules/ha-hoymiles-wifi/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  pkgs,
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildHomeAssistantComponent,
-> +}:
-> +
-> +buildHomeAssistantComponent rec {
-> +  pname = "ha-hoymiles-wifi";
+Bot-based backport to `release-25.11`, triggered by a label in #468122.
 
-```suggestion
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-This is automatically composed from `owner` and `domain`.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474641
+base-commit: 4cfc82d2ce9f1445928f00e0c4f387526c7c81ba
