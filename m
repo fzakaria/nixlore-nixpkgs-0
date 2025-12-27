@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt5.qtbase: prepare for structuredAttrs
-Date: Sat, 27 Dec 2025 22:00:05 +0000
-Message-ID: <472655.c3694251297@nixpkgs.nixlore.dev>
-In-Reply-To: <472655@nixpkgs.nixlore.dev>
-References: <472655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: 6.0.3 -> 6.0.4
+Date: Sat, 27 Dec 2025 22:04:06 +0000
+Message-ID: <472987.merged.1766873046@nixpkgs.nixlore.dev>
+In-Reply-To: <472987@nixpkgs.nixlore.dev>
+References: <472987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472655#issuecomment-3694251297
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472987
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed the problem locally in a hacky way by rewriting the paths in fixup, I just have to do it properly before I re-open this for review.
+Merged into master as 3d45f196186299b1bcfd56023212ab6d229ee3e5.
