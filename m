@@ -1,36 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _9base: fix build with c23
-Date: Sat, 27 Dec 2025 16:00:06 +0000
-Message-ID: <474583.c3694060974@nixpkgs.nixlore.dev>
-In-Reply-To: <474583@nixpkgs.nixlore.dev>
-References: <474583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mongodb-7_0: modernize, 7.0.26 -> 7.0.28
+Date: Sat, 27 Dec 2025 16:00:47 +0000
+Message-ID: <474588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474583#issuecomment-3694060974
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #471239.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 474583`
-Commit: [`52661f08b97ed2792a1afa56f583c2bef5295cfd`](https://github.com/NixOS/nixpkgs/commit/52661f08b97ed2792a1afa56f583c2bef5295cfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52661f08b97ed2792a1afa56f583c2bef5295cfd..pull/474583/head))
-Merge: [`1149cbef907950c82abd5fa16d87aca9959ee8b8`](https://github.com/NixOS/nixpkgs/commit/1149cbef907950c82abd5fa16d87aca9959ee8b8)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20541114035
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- _9base
-- _9base.man
-- _9base.troff
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/474588
+base-commit: 6405a0a6b7835d8efd2445a7d9234be7083decd0
