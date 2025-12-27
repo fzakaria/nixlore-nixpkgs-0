@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.mypy-boto3-*: updates
-Date: Sat, 27 Dec 2025 15:56:36 +0000
-Message-ID: <474575.merged.1766850996@nixpkgs.nixlore.dev>
-In-Reply-To: <474575@nixpkgs.nixlore.dev>
-References: <474575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: 0.22.2 -> 0.22.4
+Date: Sat, 27 Dec 2025 15:58:28 +0000
+Message-ID: <474579.c3694060004@nixpkgs.nixlore.dev>
+In-Reply-To: <474579@nixpkgs.nixlore.dev>
+References: <474579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474575
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474579#issuecomment-3694060004
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34542e3ec5153d0e1dae5a7a3c84d9bc11570504.
+Diff: https://github.com/google-gemini/gemini-cli/compare/v0.22.2...v0.22.4
+nothing notable
