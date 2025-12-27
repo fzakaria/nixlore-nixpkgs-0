@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stretchly: 1.19.0 -> 1.22.1
-Date: Sat, 27 Dec 2025 22:50:59 +0000
-Message-ID: <474659.patch.cce5311ab416@nixpkgs.nixlore.dev>
-In-Reply-To: <474659@nixpkgs.nixlore.dev>
-References: <474659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] zscaler-cacert: init at 2025-02-02
+Date: Sat, 27 Dec 2025 22:51:48 +0000
+Message-ID: <474641.c3694276803@nixpkgs.nixlore.dev>
+In-Reply-To: <474641@nixpkgs.nixlore.dev>
+References: <474641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474659/commits/cce5311ab4169d9da3c4b328ca73f9bc984d4e2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474641#issuecomment-3694276803
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stretchly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stretchly/package.nix b/pkgs/by-name/st/stretchly/package.nix
-index f30de9d30191..4e47d0631d25 100644
---- a/pkgs/by-name/st/stretchly/package.nix
-+++ b/pkgs/by-name/st/stretchly/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stretchly";
--  version = "1.19.0";
-+  version = "1.22.1";
- 
-   src = fetchurl {
-     url = "https://github.com/hovancik/stretchly/releases/download/v${finalAttrs.version}/stretchly-${finalAttrs.version}.tar.xz";
--    hash = "sha256-llcKbzlqGMxwrqH1qvQo4fHxO0C1itVZ5wlkwL1IOOU=";
-+    hash = "sha256-Q5Z6os50E5D5aqBK/k5GBlgo3i1HmpOl3atrhvvPGnI=";
-   };
- 
-   icon = fetchurl {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474641`
+Commit: `64fee66fbda57ea6c196be2423ccec3c43f58d6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zscaler-cacert
