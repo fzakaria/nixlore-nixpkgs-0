@@ -1,33 +1,25 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: use systemd's LoadCredential for secrets
-Date: Sat, 27 Dec 2025 14:21:26 +0000
-Message-ID: <445260.rc2649160537@nixpkgs.nixlore.dev>
-In-Reply-To: <445260.rc2370293125@nixpkgs.nixlore.dev>
-References: <445260@nixpkgs.nixlore.dev> <445260.rc2370293125@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: Use sensible defaults so that the module does not fail when simply enabling it
+Date: Sat, 27 Dec 2025 18:37:51 +0000
+Message-ID: <445342.c3694149391@nixpkgs.nixlore.dev>
+In-Reply-To: <445342@nixpkgs.nixlore.dev>
+References: <445342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445260#discussion_r2649160537
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445342#issuecomment-3694149391
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/lldap.nix b/nixos/modules/services/databases/lldap.nix
-> @@ -8,23 +8,59 @@
-> [...]
-> +      type = with types; attrsOf path;
->        default = { };
->        example = {
-> -        LLDAP_JWT_SECRET_FILE = "/run/lldap/jwt_secret";
-> -        LLDAP_LDAP_USER_PASS_FILE = "/run/lldap/user_password";
-> +        LLDAP_JWT_SECRET_FILE = "/run/secrets/lldap-jwt-secret";
-> +        LLDAP_LDAP_USER_PASS_FILE = "/run/secrets/lldap-admin-password";
-> +        LLDAP_SMTP_OPTIONS__PASSWORD_FILE = "/run/secrets/smtp-password";
+> Unless the crowdsec process has to write to the /var/lib/crowdsec, I would keep the permissions as 0750 and root:crowdsec. If crowdsec user has to write the directory, then the crowdsec:crowdsec is correct.
 
-> What about handling it in a graceful way like I suggest for n8n here: https://github.com/NixOS/nixpkgs/pull/460626/changes
-> 
-> If the env variable finishes with "_FILE", it is automatically loaded through systemd's credentials ?
+I changed it to `crowdsec:crowdsec 0750` 👍
 
-In the end I opened another PR with this way of doing it: https://github.com/NixOS/nixpkgs/pull/474559
+> It should not register automatically, but maybe a warning/info message to the stdout/stderr during nixos-rebuild would be good to guide the user?
 
-I think it's better, hiding the complexity.
+Fair enough, that's doable. I'll do that.
+
+> This disappeared once I added a single acquisition. So maybe there should be a safe default acquisition so a user does not end up with this kind of odd error?
+
+There should be already a warning https://tornaxo7.de/emojis/monkaHmm.png
