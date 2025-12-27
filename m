@@ -1,15 +1,29 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediathekview: 14.2.0 -> 14.4.2
-Date: Sat, 27 Dec 2025 15:01:43 +0000
-Message-ID: <473952.merged.1766847703@nixpkgs.nixlore.dev>
-In-Reply-To: <473952@nixpkgs.nixlore.dev>
-References: <473952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] srt-xtransmit: init at 0.2.0
+Date: Sat, 27 Dec 2025 15:14:40 +0000
+Message-ID: <473609.rc2649183855@nixpkgs.nixlore.dev>
+In-Reply-To: <473609.patch.ca83eeea5f27@nixpkgs.nixlore.dev>
+References: <473609@nixpkgs.nixlore.dev> <473609.patch.ca83eeea5f27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473952
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473609#discussion_r2649183855
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f14d9e8ade2290c68a981ba7c9dc9179b4c2778.
+> diff --git a/pkgs/by-name/sr/srt-xtransmit/package.nix b/pkgs/by-name/sr/srt-xtransmit/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "srt-xtransmit";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "maxsharabayko";
+> +    repo = "srt-xtransmit";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
