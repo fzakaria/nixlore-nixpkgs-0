@@ -1,53 +1,63 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "kruziikrel13" <dev@michaelpetersen.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grayjay: 12 -> 13
-Date: Sat, 27 Dec 2025 12:12:23 +0000
-Message-ID: <474547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grayjay: 12 -> 13
+Date: Sat, 27 Dec 2025 12:12:24 +0000
+Message-ID: <474547.patch.fe1ea534d93a@nixpkgs.nixlore.dev>
+In-Reply-To: <474547@nixpkgs.nixlore.dev>
+References: <474547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474547/commits/fe1ea534d93a1e14bfa7ba977131886cb306871f
 X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grayjay/deps.json   | 4 ++--
+ pkgs/by-name/gr/grayjay/package.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474547
-base-commit: 474cad8434103f88947c4295b6461753c6b69395
+diff --git a/pkgs/by-name/gr/grayjay/deps.json b/pkgs/by-name/gr/grayjay/deps.json
+index 5777b554270e..51247df06851 100644
+--- a/pkgs/by-name/gr/grayjay/deps.json
++++ b/pkgs/by-name/gr/grayjay/deps.json
+@@ -16,8 +16,8 @@
+   },
+   {
+     "pname": "FCastSenderSDKDotnet",
+-    "version": "0.0.3",
+-    "hash": "sha256-5pca9ywSOTVbNsuHKT980hz5sfWe8QQ0HzXwedqfF7M="
++    "version": "0.0.5",
++    "hash": "sha256-UTCgJ1M0n7PcVoU/7slh5sFitJ+t7ZdgkdUDZ5CVvGk="
+   },
+   {
+     "pname": "Fizzler",
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index e0f247491023..18d0fe18b2a7 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -35,13 +35,13 @@
+   _experimental-update-script-combinators,
+ }:
+ let
+-  version = "12";
++  version = "13";
+   src = fetchFromGitLab {
+     domain = "gitlab.futo.org";
+     owner = "videostreaming";
+     repo = "Grayjay.Desktop";
+     tag = version;
+-    hash = "sha256-KVmik/YaJAr76QwXYRajXj7EVTJBs2NdbkDvIpLxlFc=";
++    hash = "sha256-AKFPPfz5Cbk6fI0H6E3Q+KUvPW4YbVSKcQZUrJCyHeE=";
+     fetchSubmodules = true;
+     fetchLFS = true;
+   };
+@@ -184,7 +184,7 @@ buildDotnetModule (finalAttrs: {
+         "https://gitlab.futo.org/api/v4/projects/videostreaming%2FGrayjay%2EDesktop/repository/archive.tar.gz?sha=refs%2Ftags%2F10"
+       ];
+     })
+-    (finalAttrs.passthru.fetch-deps)
++    finalAttrs.passthru.fetch-deps
+   ];
+ 
+   meta = {
