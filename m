@@ -1,51 +1,30 @@
-From: "Defelo" <mail@defelo.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] age: 1.2.1 -> 1.3.1
-Date: Sat, 27 Dec 2025 23:25:25 +0000
-Message-ID: <474666.patch.d3d6406638ba@nixpkgs.nixlore.dev>
-In-Reply-To: <474666@nixpkgs.nixlore.dev>
-References: <474666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpx: init at 1.2.0
+Date: Sat, 27 Dec 2025 23:30:14 +0000
+Message-ID: <474653.rc2649378997@nixpkgs.nixlore.dev>
+In-Reply-To: <474653.patch.b6eca048248e@nixpkgs.nixlore.dev>
+References: <474653@nixpkgs.nixlore.dev> <474653.patch.b6eca048248e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474666/commits/d3d6406638bab53bf5d1f4c3a432798365a44b64
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474653#discussion_r2649378997
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FiloSottile/age/releases/tag/v1.3.0
-Changelog: https://github.com/FiloSottile/age/releases/tag/v1.3.1
-Diff: https://github.com/FiloSottile/age/compare/v1.2.1...v1.3.1
----
- pkgs/by-name/ag/age/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/cp/cpx/package.nix b/pkgs/by-name/cp/cpx/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "cpx";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ozacod";
+> +    repo = "cpx";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/by-name/ag/age/package.nix b/pkgs/by-name/ag/age/package.nix
-index 1b7fb1058aa1..9ac09fee82be 100644
---- a/pkgs/by-name/ag/age/package.nix
-+++ b/pkgs/by-name/ag/age/package.nix
-@@ -18,21 +18,21 @@
- 
- buildGoModule (final: {
-   pname = "age";
--  version = "1.2.1";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "FiloSottile";
-     repo = "age";
-     tag = "v${final.version}";
--    hash = "sha256-9ZJdrmqBj43zSvStt0r25wjSfnvitdx3GYtM3urHcaA=";
-+    hash = "sha256-Qs/q3zQYV0PukABBPf/aU5V1oOhw95NG6K301VYJk8A=";
-   };
- 
--  vendorHash = "sha256-ilRLEV7qOBZbqzg2XQi4kt0JAb/1ftT4JmahYT0zSRU=";
-+  vendorHash = "sha256-iVDkYXXR2pXlUVywPgVRNMORxOOEhAmzpSM0xqSQMSQ=";
- 
-   ldflags = [
-     "-s"
-     "-w"
--    "-X main.Version=${final.version}"
-+    "-X main.Version=v${final.version}"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
+one small change. we prefer to use tag over rev nowadays
