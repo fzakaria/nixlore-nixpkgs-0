@@ -1,37 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] ace-of-penguins: fix build with gcc 15
-Date: Sat, 27 Dec 2025 14:46:14 +0000
-Message-ID: <474565.c3694020970@nixpkgs.nixlore.dev>
-In-Reply-To: <474565@nixpkgs.nixlore.dev>
-References: <474565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mongodb-ce: 8.0.15 -> 8.2.3
+Date: Sat, 27 Dec 2025 14:47:39 +0000
+Message-ID: <474569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474565#issuecomment-3694020970
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #474536.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 474565`
-Commit: [`d24efca2330a41c8bf34a7c77a186f52e10aadb8`](https://github.com/NixOS/nixpkgs/commit/d24efca2330a41c8bf34a7c77a186f52e10aadb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d24efca2330a41c8bf34a7c77a186f52e10aadb8..pull/474565/head))
-Merge: [`c7f1a37d38ff4037b147de944abc86c7c9de5651`](https://github.com/NixOS/nixpkgs/commit/c7f1a37d38ff4037b147de944abc86c7c9de5651)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20540412345
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ace-of-penguins
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ace-of-penguins
+GitHub: https://github.com/NixOS/nixpkgs/pull/474569
+base-commit: 060179c2209c392a2b898c95b2826b3bb8bb432d
