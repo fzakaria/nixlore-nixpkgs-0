@@ -1,135 +1,142 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.mistralai: init at 1.10.0
-Date: Sat, 27 Dec 2025 17:58:08 +0000
-Message-ID: <474607.patch.64b4da6cc378@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.outlines: 1.2.3 -> 1.2.9
+Date: Sat, 27 Dec 2025 17:58:09 +0000
+Message-ID: <474607.patch.1a748ec92a0f@nixpkgs.nixlore.dev>
 In-Reply-To: <474607@nixpkgs.nixlore.dev>
 References: <474607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474607/commits/64b4da6cc378adbb5cbb2d16883cc2a4d974c0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474607/commits/1a748ec92a0f39fad3f6be0e842f8bcb48235b34
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mistralai/default.nix      | 96 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/development/python-modules/mistralai/default.nix
+Diff: https://github.com/outlines-dev/outlines/compare/1.2.3...1.2.9
 
-diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
-new file mode 100644
-index 000000000000..d6def4e2bc9c
---- /dev/null
-+++ b/pkgs/development/python-modules/mistralai/default.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
-+  eval-type-backport,
-+  httpx,
-+  invoke,
-+  opentelemetry-api,
-+  opentelemetry-exporter-otlp-proto-http,
-+  opentelemetry-sdk,
-+  opentelemetry-semantic-conventions,
-+  pydantic,
-+  python-dateutil,
-+  pyyaml,
-+  typing-inspection,
-+
-+  # optional-dependencies
-+  authlib,
-+  griffe,
-+  mcp,
-+  google-auth,
-+  requests,
-+
-+  # tests
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mistralai";
-+  version = "1.10.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mistralai";
-+    repo = "client-python";
-+    tag = "v${version}";
-+    hash = "sha256-B7ZJTwykFnOibTJL5AP3eKT15rLgAJ1hc53BL9TR0CM=";
-+  };
-+
-+  preBuild = ''
-+    python scripts/prepare_readme.py
-+  '';
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "opentelemetry-exporter-otlp-proto-http"
-+    "opentelemetry-semantic-conventions"
-+  ];
-+  dependencies = [
-+    eval-type-backport
-+    httpx
-+    invoke
-+    opentelemetry-api
-+    opentelemetry-exporter-otlp-proto-http
-+    opentelemetry-sdk
-+    opentelemetry-semantic-conventions
-+    pydantic
-+    python-dateutil
-+    pyyaml
-+    typing-inspection
-+  ];
-+
-+  optional-dependencies = {
-+    agents = [
-+      authlib
-+      griffe
-+      mcp
-+    ];
-+    gcp = [
-+      google-auth
-+      requests
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "mistralai" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Python client library for Mistral AI platform";
-+    homepage = "https://github.com/mistralai/client-python";
-+    changelog = "https://github.com/mistralai/client-python/blob/${src.tag}/RELEASES.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b0a196a037f..eaf0c9d72d73 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9676,6 +9676,8 @@ self: super: with self; {
+Changelog: https://github.com/dottxt-ai/outlines/releases/tag/1.2.9
+---
+ .../python-modules/outlines/default.nix       | 40 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
+index dc5721df96f6..59c56755ce5c 100644
+--- a/pkgs/development/python-modules/outlines/default.nix
++++ b/pkgs/development/python-modules/outlines/default.nix
+@@ -8,13 +8,11 @@
+   setuptools-scm,
  
-   mistral-common = callPackage ../development/python-modules/mistral-common { };
+   # dependencies
+-  airportsdata,
+   cloudpickle,
+   datasets,
+   diskcache,
+   genson,
+   interegular,
+-  iso3166,
+   jinja2,
+   jsonschema,
+   lark,
+@@ -23,16 +21,17 @@
+   outlines-core,
+   pycountry,
+   pydantic,
+-  referencing,
+-  requests,
+   torch,
+   transformers,
  
-+  mistralai = callPackage ../development/python-modules/mistralai { };
+   # tests
++  airportsdata,
+   anthropic,
+   google-genai,
++  iso3166,
+   jax,
+   llama-cpp-python,
++  mistralai,
+   ollama,
+   openai,
+   pytest-asyncio,
+@@ -43,14 +42,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "outlines";
+-  version = "1.2.3";
++  version = "1.2.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "outlines-dev";
+     repo = "outlines";
+     tag = version;
+-    hash = "sha256-t1YSkFC56De9HkdDJN9WIpKDdHxZRfGRbFOtAiJxKUI=";
++    hash = "sha256-QuS8IokiOPJeh59+W4FLoE9dvBCChf2li70+Ex3aIwg=";
+   };
+ 
+   build-system = [
+@@ -59,13 +58,11 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    airportsdata
+     cloudpickle
+     datasets
+     diskcache
+     genson
+     interegular
+-    iso3166
+     jinja2
+     jsonschema
+     lark
+@@ -74,8 +71,6 @@ buildPythonPackage rec {
+     outlines-core
+     pycountry
+     pydantic
+-    referencing
+-    requests
+     torch
+     transformers
+   ];
+@@ -83,10 +78,13 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "outlines" ];
+ 
+   nativeCheckInputs = [
++    airportsdata
+     anthropic
+     google-genai
++    iso3166
+     jax
+     llama-cpp-python
++    mistralai
+     ollama
+     openai
+     pytest-asyncio
+@@ -171,6 +169,28 @@ buildPythonPackage rec {
+     "test_openai_simple_vision"
+     "test_openai_simple_vision_pydantic"
+     "test_openai_streaming"
 +
-   mistune = callPackage ../development/python-modules/mistune { };
++    # RuntimeError: Mistral API error: [Errno -3] Temporary failure in name resolution
++    "test_mistral_async_call"
++    "test_mistral_async_call_model_name"
++    "test_mistral_async_chat"
++    "test_mistral_async_json_schema"
++    "test_mistral_async_multiple_samples"
++    "test_mistral_async_pydantic"
++    "test_mistral_async_pydantic_refusal"
++    "test_mistral_async_streaming"
++    "test_mistral_async_vision"
++    "test_mistral_async_vision_pydantic"
++    "test_mistral_call"
++    "test_mistral_call_model_name"
++    "test_mistral_chat"
++    "test_mistral_json_schema"
++    "test_mistral_multiple_samples"
++    "test_mistral_pydantic"
++    "test_mistral_pydantic_refusal"
++    "test_mistral_streaming"
++    "test_mistral_vision"
++    "test_mistral_vision_pydantic"
+   ];
  
-   mitmproxy = callPackage ../development/python-modules/mitmproxy { };
+   disabledTestPaths = [
