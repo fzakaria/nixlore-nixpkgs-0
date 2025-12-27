@@ -1,31 +1,34 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xreader: Add fixme for mathjax-directory
-Date: Sat, 27 Dec 2025 15:40:06 +0000
-Message-ID: <474584.patch.8ec58fd618ea@nixpkgs.nixlore.dev>
-In-Reply-To: <474584@nixpkgs.nixlore.dev>
-References: <474584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlauncher: 0.1.3 -> 0.1.4
+Date: Sat, 27 Dec 2025 15:42:15 +0000
+Message-ID: <474567.c3694051428@nixpkgs.nixlore.dev>
+In-Reply-To: <474567@nixpkgs.nixlore.dev>
+References: <474567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474584/commits/8ec58fd618ea4e6728fe1294d8d7eda21ac99633
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474567#issuecomment-3694051428
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.archlinux.org/archlinux/packaging/packages/xreader/-/blob/4.6.0-1/PKGBUILD?ref_type=tags#L28
----
- pkgs/by-name/xr/xreader/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
-index 78d0c4d09588..6cbe4aa32ac7 100644
---- a/pkgs/by-name/xr/xreader/package.nix
-+++ b/pkgs/by-name/xr/xreader/package.nix
-@@ -57,6 +57,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
-+    # FIXME: `MathJax.js` is only available in MathJax 2.7.x.
-     "-Dmathjax-directory=${mathjax}"
-     "-Dintrospection=true"
-   ]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474567`
+Commit: `f336ef6d42fbfb2d5ba08f7be043da728cbe2b08`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlauncher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlauncher
