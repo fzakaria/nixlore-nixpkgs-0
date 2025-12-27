@@ -1,15 +1,15 @@
-From: "zkourouma" <zkourouma@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ivpn-service: Add v2ray support
-Date: Sat, 27 Dec 2025 19:37:50 +0000
-Message-ID: <474377.c3694179909@nixpkgs.nixlore.dev>
-In-Reply-To: <474377@nixpkgs.nixlore.dev>
-References: <474377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.43 -> 3.16.44
+Date: Sat, 27 Dec 2025 19:40:16 +0000
+Message-ID: <474470.merged.1766864416@nixpkgs.nixlore.dev>
+In-Reply-To: <474470@nixpkgs.nixlore.dev>
+References: <474470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474377#issuecomment-3694179909
-X-GitHub-Login: zkourouma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blenderfreaky i was able to run the vpn successfully after stopping and running a local version of the ivpn-service. i'm still not 100% sure why the v2ray tags list is required, but it allowed the ivpn pkg to find the binary without looking in the top level store (i think)
+Merged into master as 31fc54ae410b9b924b3a01be638c8d0a976b785f.
