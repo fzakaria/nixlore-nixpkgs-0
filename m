@@ -1,30 +1,30 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bolt-launcher: add maintainer iedame
-Date: Sat, 27 Dec 2025 22:38:17 +0000
-Message-ID: <474655.patch.2559403bfe8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] microsoft-edge: add maintainer iedame
+Date: Sat, 27 Dec 2025 22:38:18 +0000
+Message-ID: <474655.patch.feb35fd1f88d@nixpkgs.nixlore.dev>
 In-Reply-To: <474655@nixpkgs.nixlore.dev>
 References: <474655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474655/commits/2559403bfe8a847aa962ecf0d71dc60b103fb61f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474655/commits/feb35fd1f88d6241d98fa59bb7dbdc2688330b14
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bolt-launcher/package.nix | 1 +
+ pkgs/by-name/mi/microsoft-edge/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
-index ddf07bb60edc..04678bd953db 100644
---- a/pkgs/by-name/bo/bolt-launcher/package.nix
-+++ b/pkgs/by-name/bo/bolt-launcher/package.nix
-@@ -156,6 +156,7 @@ buildFHSEnv {
-     maintainers = with lib.maintainers; [
-       nezia
-       jaspersurmont
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index 5fd306230a8f..784535d2717a 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -274,6 +274,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       leleuvilela
+       bricklou
+       jonhermansen
 +      iedame
      ];
-     platforms = lib.platforms.linux;
-     mainProgram = "${bolt.name}";
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
