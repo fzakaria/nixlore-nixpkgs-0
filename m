@@ -1,10 +1,12 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "J. Neto" <jnetod@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash: add restricted shell command (rbash)
-Date: Sat, 27 Dec 2025 16:25:34 +0000
-Message-ID: <474591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash: add restricted shell command (rbash)
+Date: Sat, 27 Dec 2025 16:25:35 +0000
+Message-ID: <474591.patch.5758a94de73c@nixpkgs.nixlore.dev>
+In-Reply-To: <474591@nixpkgs.nixlore.dev>
+References: <474591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474591/commits/5758a94de73cc69cecdd565106a861c4404c5afc
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 from the manual:
 
-> If Bash is started with the name rbash, or the --restricted or -r option is supplied at invocation, the shell becomes restricted. A restricted shell is used to set up an environment more controlled than the standard shell.
+"If Bash is started with the name rbash, or the --restricted or -r option is
+supplied at invocation, the shell becomes restricted. A restricted shell is
+used to set up an environment more controlled than the standard shell."
 
 https://www.gnu.org/software/bash/manual/html_node/The-Restricted-Shell.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/shells/bash/5.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474591
-base-commit: cf17ead1547ce054e5a71dd62ca27f222e248c34
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 015872e3b2f7..fe5425a8bec5 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -145,6 +145,7 @@ lib.warnIf (withDocs != null)
+ 
+     postInstall = ''
+       ln -s bash "$out/bin/sh"
++      ln -s bash "$out/bin/rbash"
+       rm -f $out/lib/bash/Makefile.inc
+     '';
+ 
