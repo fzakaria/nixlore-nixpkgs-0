@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.groq: 0.37.1 -> 1.0.0
-Date: Sat, 27 Dec 2025 23:41:34 +0000
-Message-ID: <474663.closed.1766878894@nixpkgs.nixlore.dev>
-In-Reply-To: <474663@nixpkgs.nixlore.dev>
-References: <474663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] zscaler-cacert: init at 2025-02-02
+Date: Sat, 27 Dec 2025 23:41:40 +0000
+Message-ID: <474641.merged.1766878900@nixpkgs.nixlore.dev>
+In-Reply-To: <474641@nixpkgs.nixlore.dev>
+References: <474641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474663
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474641
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 0f49ed2ce8c4c95f4a5463484c7472b9e02042b3.
