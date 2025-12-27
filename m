@@ -1,48 +1,53 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mate.atril: 1.28.2 -> 1.28.3
-Date: Sat, 27 Dec 2025 15:40:04 +0000
-Message-ID: <474584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mate.atril: 1.28.2 -> 1.28.3
+Date: Sat, 27 Dec 2025 15:40:05 +0000
+Message-ID: <474584.patch.15a8c4c05905@nixpkgs.nixlore.dev>
+In-Reply-To: <474584@nixpkgs.nixlore.dev>
+References: <474584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474584/commits/15a8c4c05905805189a1d40829a4ccbb0222d4ec
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mate-desktop/atril/compare/v1.28.2...v1.28.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474584
-base-commit: b2927e622d9b36a084e6cad90e55ae16796dbfb9
+ pkgs/desktops/mate/atril/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
+index 408eafaa96e1..a49be99b9381 100644
+--- a/pkgs/desktops/mate/atril/default.nix
++++ b/pkgs/desktops/mate/atril/default.nix
+@@ -33,14 +33,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "atril";
+-  version = "1.28.2";
++  version = "1.28.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mate-desktop";
+     repo = "atril";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-NnWD3Gcxn8ZZKdHzg6iclLiSwj3sBvF+BwpNtcU+dSY=";
++    hash = "sha256-y+J/goOl5ol3j0ySLkyQSndS8zc+dOKhyrPv0FmVkZg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -73,7 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
+   configureFlags =
+     [ ]
+     ++ lib.optionals enableDjvu [ "--enable-djvu" ]
+-    ++ lib.optionals enableEpub [ "--enable-epub" ]
++    ++ lib.optionals enableEpub [
++      # FIXME: We ship this with non-existent fallback mathjax-directory
++      # because `MathJax.js` is only available in MathJax 2.7.x.
++      "--enable-epub"
++    ]
+     ++ lib.optionals enablePostScript [ "--enable-ps" ]
+     ++ lib.optionals enableXps [ "--enable-xps" ]
+     ++ lib.optionals enableImages [ "--enable-pixbuf" ];
