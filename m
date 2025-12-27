@@ -1,27 +1,20 @@
-From: "awa2333" <awa2333@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] rime-flypy: init at 20240827
-Date: Sat, 27 Dec 2025 14:24:24 +0000
-Message-ID: <474482.rc2649161853@nixpkgs.nixlore.dev>
-In-Reply-To: <474482.rc2649122629@nixpkgs.nixlore.dev>
-References: <474482@nixpkgs.nixlore.dev> <474482.rc2649122629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbouncer: 1.24.1 -> 1.25.1
+Date: Sat, 27 Dec 2025 14:28:44 +0000
+Message-ID: <474285.r3614336346@nixpkgs.nixlore.dev>
+In-Reply-To: <474285@nixpkgs.nixlore.dev>
+References: <474285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474482#discussion_r2649161853
-X-GitHub-Login: awa2333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474285#pullrequestreview-3614336346
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-flypy/package.nix b/pkgs/by-name/ri/rime-flypy/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    "PREFIX=$(out)"
-> +  ];
-> +  nativeBuildInputs = [
-> +    librime
-> +  ];
-> +  meta = {
-> +    description = "flypy schema for rime";
-> +    longDescription = "小鹤音形 rime 挂接文件";
+Approved.
 
-Thanks, is it still has some problems? I will try my best to fix it.
+built & tested
+LGTM
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
