@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.17.13 -> 6.18.2
+Subject: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_lqx: 6.17.13 -> 6.18.2
 Date: Sat, 27 Dec 2025 23:54:32 +0000
-Message-ID: <474657.c3694305298@nixpkgs.nixlore.dev>
-In-Reply-To: <474657@nixpkgs.nixlore.dev>
-References: <474657@nixpkgs.nixlore.dev>
+Message-ID: <474671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474657#issuecomment-3694305298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474671
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #474671
+Bot-based backport to `release-25.11`, triggered by a label in #474657.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474671
+base-commit: b260fc3c4249396f1ccfd9392958feb11745c080
