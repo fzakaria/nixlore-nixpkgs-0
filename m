@@ -1,37 +1,42 @@
-From: =?utf-8?q?Magnus_Fr=C3=BChling?= <skorpy@frankfurt.ccc.de>
+From: "stubbedev" <stubbedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexoptix-app: 5.54.0-latest -> 5.57.0-latest
-Date: Sat, 27 Dec 2025 11:08:10 +0000
-Message-ID: <474539.patch.eda6d05b7789@nixpkgs.nixlore.dev>
-In-Reply-To: <474539@nixpkgs.nixlore.dev>
-References: <474539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srv: init at 0.1.0
+Date: Sat, 27 Dec 2025 11:09:38 +0000
+Message-ID: <474540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474539/commits/eda6d05b778961c98b3ea7315dc9fee9f6ba82bd
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474540
+X-GitHub-Login: stubbedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flexoptix-app/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
-index 9c400dde9797..d59ee205e14a 100644
---- a/pkgs/by-name/fl/flexoptix-app/package.nix
-+++ b/pkgs/by-name/fl/flexoptix-app/package.nix
-@@ -7,12 +7,12 @@
- }:
- let
-   pname = "flexoptix-app";
--  version = "5.54.0-latest";
-+  version = "5.57.0-latest";
- 
-   src = fetchurl {
-     name = "${pname}-${version}.AppImage";
-     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
--    hash = "sha256-RTzVtAd134cKIlHWgP9Yyhu3FgdDSe1fKDGMsctO3x8=";
-+    hash = "sha256-wTrvteIXiCMk4y2JnXodn5o89XJrLGHxOpHmma4SQXY=";
-   };
- 
-   udevRules = fetchurl {
+Add `srv`, a CLI tool for managing sites with Traefik reverse proxy.
+
+### Features
+- Supports both production domains (automatic Let's Encrypt SSL) and local development (trusted *.test domains via mkcert)
+- Docker-based deployment with Traefik reverse proxy
+- Local DNS server integration for development domains
+- Static site hosting with nginx
+- Docker Compose site management
+
+### Package Details
+- **Homepage:** https://github.com/stubbedev/srv
+- **License:** MIT
+- **Platforms:** Unix-like systems
+
+### Testing
+Built successfully with `nix-build -A srv` on x86_64-linux.
+
+### Checklist
+- [x] Builds successfully
+- [x] Tests pass (go tests included in build)
+- [x] Package placed in correct location (`pkgs/by-name/sr/srv/`)
+- [x] Proper meta attributes set
+- [x] Used fetchFromGitHub with tagged release
+- [x] vendorHash verified
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474540
+base-commit: e9059f71f7a9efe7b3d447a997c049e1befa4824
