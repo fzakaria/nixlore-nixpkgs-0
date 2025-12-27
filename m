@@ -1,31 +1,53 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangojuice: fix hash
-Date: Sat, 27 Dec 2025 21:53:48 +0000
-Message-ID: <474640.patch.daa2fd5123a9@nixpkgs.nixlore.dev>
-In-Reply-To: <474640@nixpkgs.nixlore.dev>
-References: <474640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] unftp: 0.15.1 -> 0.15.2
+Date: Sat, 27 Dec 2025 21:54:10 +0000
+Message-ID: <474631.c3694248686@nixpkgs.nixlore.dev>
+In-Reply-To: <474631@nixpkgs.nixlore.dev>
+References: <474631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474640/commits/daa2fd5123a98fcf539aa53f6182811f2d475a64
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474631#issuecomment-3694248686
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangojuice/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mangojuice/package.nix b/pkgs/by-name/ma/mangojuice/package.nix
-index a36a964f86e3..2c664aa2506c 100644
---- a/pkgs/by-name/ma/mangojuice/package.nix
-+++ b/pkgs/by-name/ma/mangojuice/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "radiolamp";
-     repo = "mangojuice";
-     tag = finalAttrs.version;
--    hash = "sha256-+qcYtUAszfL54vsKkwHfhMamPvWUJkpgK1CktVgsoLA=";
-+    hash = "sha256-jlSEPUo2Y84xyIRmUdsIBYzZo7a8wQFOnRbb7oOPeok=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474631`
+Commit: `f1dd13e7c40c5c98de92be9d440415f42387bc2b`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- unftp
+
+---
+
+Error logs: `x86_64-linux`
+
+unftp
+<pre>   --> /build/unftp-0.15.2-vendor/libunftp-0.21.1/src/server/controlchan/control_loop.rs:227:28
+    |
+227 |                         && let Err(err) = tx.send(ProxyLoopMsg::CloseDataPortCommand(shared_session.clone())).await
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+error[E0658]: `let` expressions in this position are unstable
+   --> /build/unftp-0.15.2-vendor/libunftp-0.21.1/src/server/proxy_protocol.rs:284:28
+    |
+284 |                         if let Some(active_datachan_hash) = &session.proxy_active_datachan
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: see issue #53667 <https://github.com/rust-lang/rust/issues/53667> for more information
+
+   Compiling opendal v0.53.3
+   Compiling slog-google v0.1.0 (/build/source/crates/googlelog)
+For more information about this error, try `rustc --explain E0658`.
+error: could not compile `libunftp` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...</pre>
