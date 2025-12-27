@@ -1,39 +1,48 @@
-From: "aleksana" <me@aleksana.moe>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_latest.rtl8821cu: unstable-2025-10-09 -> unstable-2025-12-15
-Date: Sat, 27 Dec 2025 05:53:23 +0000
-Message-ID: <474506.patch.073f90de25d7@nixpkgs.nixlore.dev>
-In-Reply-To: <474506@nixpkgs.nixlore.dev>
-References: <474506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uchmviewer: 8.4 -> 8.5
+Date: Sat, 27 Dec 2025 05:57:17 +0000
+Message-ID: <474505.c3693732222@nixpkgs.nixlore.dev>
+In-Reply-To: <474505@nixpkgs.nixlore.dev>
+References: <474505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474506/commits/073f90de25d7995f00534d3044ae2471bd89beaa
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474505#issuecomment-3693732222
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8821cu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
-index de0d76316dc0..13968e41d98c 100644
---- a/pkgs/os-specific/linux/rtl8821cu/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl8821cu";
--  version = "${kernel.version}-unstable-2025-10-09";
-+  version = "${kernel.version}-unstable-2025-12-15";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "8821cu-20210916";
--    rev = "3d1fcf4bc838542ceb03b0b4e9e40600720cf6ae";
--    hash = "sha256-N22f4TOPyGIROcmkiUtPgOASVEbbSqsyOKMZTQpqjLs=";
-+    rev = "7f63a9da2e8ed83403f6f920e9b1628a37b38ef4";
-+    hash = "sha256-RgGO6r2mx6MiDOWpPJIC0MvX7rejWu+TdHWtsW1PNOY=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474505`
+Commit: `d113e1bc81076a8dcf4da457c5fafa7f89e5cdd6`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uchmviewer
