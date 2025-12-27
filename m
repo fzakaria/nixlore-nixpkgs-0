@@ -1,84 +1,55 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] adms: fix build with c23
-Date: Sat, 27 Dec 2025 16:07:31 +0000
-Message-ID: <474585.c3694065554@nixpkgs.nixlore.dev>
-In-Reply-To: <474585@nixpkgs.nixlore.dev>
-References: <474585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adriconf: fix build with c23
+Date: Sat, 27 Dec 2025 16:10:32 +0000
+Message-ID: <474589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474585#issuecomment-3694065554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474589
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://hydra.nixos.org/build/316803103
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 474585`
-Commit: [`d3daad7615e8941ff585173c99259afd856d342b`](https://github.com/NixOS/nixpkgs/commit/d3daad7615e8941ff585173c99259afd856d342b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3daad7615e8941ff585173c99259afd856d342b..pull/474585/head))
-Merge: [`f6cce1cf67bfce7ce9f27ea0490568d6dba73a6e`](https://github.com/NixOS/nixpkgs/commit/f6cce1cf67bfce7ce9f27ea0490568d6dba73a6e)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20541126410
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- adms
-- qucs-s
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- adms
-- qucs-s
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- qucs-s
-
-  :white_check_mark: 1 package built:
-
-- adms
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-Error logs: `x86_64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-qucs-s
-<pre>make[2]: *** [translations/CMakeFiles/translations.dir/build.make:161: translations/qucs_sv.qm] Segmentation fault: 11
-make[1]: *** [CMakeFiles/Makefile2:1974: translations/CMakeFiles/translations.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 15%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/codeeditor.cpp.o
-[ 15%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/smithchartwidget.cpp.o
-[ 15%] Built target magnetics_autogen
-[ 15%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/rectangularplotwidget.cpp.o
-[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/polarplotwidget.cpp.o
-[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/matrixcombopopup.cpp.o
-[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_qucs-s-spar-viewer.cpp.o
-[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_codeeditor.cpp.o
-[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_smithchartwidget.cpp.o
-[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_rectangularplotwidget.cpp.o
-[ 17%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_polarplotwidget.cpp.o
-[ 17%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_matrixcombopopup.cpp.o
-[ 17%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/qrc_qucs-s-spar-viewer.cpp.o
-Copying OS X content qucs-s-spar-viewer/qucs-sspar-viewer.app/Contents/Resources/qucs-s-spar-viewer.icns
-[ 17%] Linking CXX executable qucs-sspar-viewer.app/Contents/MacOS/qucs-sspar-viewer
-[ 17%] Built target qucs-sspar-viewer
-make: *** [Makefile:146: all] Error 2</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- adms
-- qucs-s
+GitHub: https://github.com/NixOS/nixpkgs/pull/474589
+base-commit: cfa9573644ee699aa35d294b7ff5f307bd67bcec
