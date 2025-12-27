@@ -1,53 +1,27 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "YongDo-Hyun" <YongDo-Hyun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fh: add iamanaws as maintainer
-Date: Sat, 27 Dec 2025 22:18:55 +0000
-Message-ID: <474646.patch.de8a35f04698@nixpkgs.nixlore.dev>
-In-Reply-To: <474646@nixpkgs.nixlore.dev>
-References: <474646@nixpkgs.nixlore.dev>
+Subject: Clarification request: use of project maturity/popularity as package rejection criteria
+Date: Sat, 27 Dec 2025 22:19:43 +0000
+Message-ID: <474647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474646/commits/de8a35f04698f186f140a38a73ae8a28240f5e3e
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474647
+X-GitHub-Login: YongDo-Hyun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Angel J <78835633+Iamanaws@users.noreply.github.com>
----
- pkgs/by-name/fh/fh/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+While submitting a new package, the PR was closed with the justification that the project’s maturity and popularity were considered insufficient.
 
-diff --git a/pkgs/by-name/fh/fh/package.nix b/pkgs/by-name/fh/fh/package.nix
-index 08febb55be53..9a5a993b6dd5 100644
---- a/pkgs/by-name/fh/fh/package.nix
-+++ b/pkgs/by-name/fh/fh/package.nix
-@@ -8,14 +8,14 @@
-   cacert,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fh";
-   version = "0.1.26";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "fh";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-cHXpTe5tAXrAwVu5+ZTb3pzHIqAk353GnNFPvComIfQ=";
-   };
- 
-@@ -48,9 +48,9 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Official FlakeHub CLI";
-     homepage = "https://github.com/DeterminateSystems/fh";
--    changelog = "https://github.com/DeterminateSystems/fh/releases/tag/${src.rev}";
-+    changelog = "https://github.com/DeterminateSystems/fh/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iamanaws ];
-     mainProgram = "fh";
-   };
--}
-+})
+The Nixpkgs documentation describes maturity and popularity as considerations rather than hard requirements, using non-normative language (“consider”, “probably”).
+
+Could the maintainers clarify:
+- Whether project popularity or perceived maturity alone is a sufficient reason to reject a package
+- Whether such criteria are considered normative requirements or reviewer discretion
+- How contributors should demonstrate “sufficient maturity” in a policy-compliant way
+
+This issue is intended to clarify policy interpretation, not to discuss any specific reviewer or PR.
+
+https://github.com/NixOS/nixpkgs/issues/472712#issuecomment-3677910315_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474647
