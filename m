@@ -1,81 +1,34 @@
-From: "pinage404" <pinage404@gmail.com>
+From: "hukasu" <hukasu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gparted-full: init
-Date: Sat, 27 Dec 2025 00:13:00 +0000
-Message-ID: <474460.patch.3ded57d0ce10@nixpkgs.nixlore.dev>
-In-Reply-To: <474460@nixpkgs.nixlore.dev>
-References: <474460@nixpkgs.nixlore.dev>
+Subject: Re: Have `services.ratbagd` create a folder on `.local` for custom devices and add path to `XDG_DATA_DIRS`
+Date: Sat, 27 Dec 2025 00:16:28 +0000
+Message-ID: <474338.c3693506926@nixpkgs.nixlore.dev>
+In-Reply-To: <474338@nixpkgs.nixlore.dev>
+References: <474338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474460/commits/3ded57d0ce10117f4661e1d7c520f8a0f664bdee
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474338#issuecomment-3693506926
+X-GitHub-Login: hukasu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gparted/package.nix | 31 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 33 insertions(+)
+fair
 
-diff --git a/pkgs/by-name/gp/gparted/package.nix b/pkgs/by-name/gp/gparted/package.nix
-index 14e5c51f4eee..9b492e9f9b69 100644
---- a/pkgs/by-name/gp/gparted/package.nix
-+++ b/pkgs/by-name/gp/gparted/package.nix
-@@ -24,6 +24,21 @@
-   dosfstools,
-   e2fsprogs,
-   util-linuxMinimal,
-+  withAllTools ? false,
-+  bcachefs-tools,
-+  btrfs-progs,
-+  exfatprogs,
-+  f2fs-tools,
-+  hfsprogs,
-+  jfsutils,
-+  cryptsetup,
-+  lvm2,
-+  nilfs-utils,
-+  ntfs3g,
-+  reiserfsprogs,
-+  udftools,
-+  xfsprogs,
-+  xfsdump,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -70,6 +85,22 @@ stdenv.mkDerivation (finalAttrs: {
-     dosfstools
-     e2fsprogs
-     util-linuxMinimal
-+  ]
-+  ++ lib.optionals withAllTools [
-+    bcachefs-tools
-+    btrfs-progs
-+    exfatprogs
-+    f2fs-tools
-+    hfsprogs
-+    jfsutils
-+    cryptsetup
-+    lvm2
-+    nilfs-utils
-+    ntfs3g
-+    reiserfsprogs
-+    udftools
-+    xfsprogs
-+    xfsdump
-   ];
- 
-   preConfigure = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a81eb492ecac..c4364c490023 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2751,6 +2751,8 @@ with pkgs;
- 
-   google-compute-engine = with python3.pkgs; toPythonApplication google-compute-engine;
- 
-+  gparted-full = gparted.override { withAllTools = true; };
-+
-   gdown = with python3Packages; toPythonApplication gdown;
- 
-   gpt4all-cuda = gpt4all.override {
+OP:
+```
+I'm trying to use piper on my Steelseries Aerox 3 mouse but I need to put a .device file into libratbag for it to work. I've made the .device file and I know where the file needs to go (/nix/store/libratbag/share/libratbag/) but I don't know how to actually put the file in there. I have libratbag enabled through the setting
+`services.ratbagd.enable`
+```
+
+NobbZ:
+```
+As I already said earlier, it should be totally fine to have it in a XDG_DATA_DIRS it sees and has access to.
+And if it doesn't work, overriding and copying it during postInstall is about the only option I see
+```
+
+Max:
+```
+you're not supposed to write to an existing directory, rather make your own and then add it to the XDG_DATA_DIRS env var visible to ratbagd
+```
+
+i did not copy the full conversation, just the messages i feel are relevant
