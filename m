@@ -1,12 +1,12 @@
 From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop-rocm: 1.4.5 -> 1.4.6
-Date: Sat, 27 Dec 2025 00:35:21 +0000
-Message-ID: <474431.closed.1766795721@nixpkgs.nixlore.dev>
-In-Reply-To: <474431@nixpkgs.nixlore.dev>
-References: <474431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop-cuda: 1.4.5 -> 1.4.6
+Date: Sat, 27 Dec 2025 00:35:25 +0000
+Message-ID: <474432.closed.1766795725@nixpkgs.nixlore.dev>
+In-Reply-To: <474432@nixpkgs.nixlore.dev>
+References: <474432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474432
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
