@@ -1,17 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/knot-resolver: skip config validation when cross-compiling
-Date: Sat, 27 Dec 2025 12:25:25 +0000
-Message-ID: <474509.r3614306086@nixpkgs.nixlore.dev>
-In-Reply-To: <474509@nixpkgs.nixlore.dev>
-References: <474509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] rime-flypy: init at 20240827
+Date: Sat, 27 Dec 2025 12:46:21 +0000
+Message-ID: <474482.rc2649122629@nixpkgs.nixlore.dev>
+In-Reply-To: <474482@nixpkgs.nixlore.dev>
+References: <474482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474509#pullrequestreview-3614306086
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474482#discussion_r2649122629
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ri/rime-flypy/package.nix b/pkgs/by-name/ri/rime-flypy/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    "PREFIX=$(out)"
+> +  ];
+> +  nativeBuildInputs = [
+> +    librime
+> +  ];
+> +  meta = {
+> +    description = "flypy schema for rime";
+> +    longDescription = "小鹤音形 rime 挂接文件";
 
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+```suggestion
+```
+too short
