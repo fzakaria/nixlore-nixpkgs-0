@@ -1,58 +1,32 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "Hannes" <github@h-h.win>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscad-unstable: add bin for cli usage on darwin
-Date: Sat, 27 Dec 2025 17:43:32 +0000
-Message-ID: <474605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscad-unstable: add bin for cli usage on darwin
+Date: Sat, 27 Dec 2025 17:43:33 +0000
+Message-ID: <474605.patch.3eb5f4dbbda5@nixpkgs.nixlore.dev>
+In-Reply-To: <474605@nixpkgs.nixlore.dev>
+References: <474605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474605/commits/3eb5f4dbbda5579d787ee9961c4e14a9f120f7db
 X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-make openscad-unstable available to `makeBinPath` etc by adding its binary to the `bin` folder, same as in `openscad` (not unstable).
-
-Only applies to darwin.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/openscad-unstable/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474605
-base-commit: 3aebc5e7ae7ca5e3aac2fc33b2d7f5d6e601cfa6
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index aaa656e9f1d4..b4e57ca17e3f 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -156,7 +156,8 @@ clangStdenv.mkDerivation rec {
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir $out/Applications
+     mv $out/bin/*.app $out/Applications
+-    rmdir $out/bin
++    rm $out/bin/* || true
++    ln -s $out/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD $out/bin/openscad-unstable
+   '';
+ 
+   nativeCheckInputs = [
