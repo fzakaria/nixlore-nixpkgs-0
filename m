@@ -1,189 +1,191 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/40] xfce.mousepad: move to top-level
-Date: Sat, 27 Dec 2025 02:31:24 +0000
-Message-ID: <474484.patch.5c68b66f0ecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/40] xfce.orage: move to top-level
+Date: Sat, 27 Dec 2025 02:31:25 +0000
+Message-ID: <474484.patch.c3d13b69a0f5@nixpkgs.nixlore.dev>
 In-Reply-To: <474484@nixpkgs.nixlore.dev>
 References: <474484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474484/commits/5c68b66f0ecb5c8d93588bf16cfe56d4a8870359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474484/commits/c3d13b69a0f50c81cab85dbb6054972321ac3d53
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mousepad/package.nix          | 67 +++++++++++++++++++
- .../xfce/applications/mousepad/default.nix    | 67 -------------------
+ pkgs/by-name/or/orage/package.nix             | 68 +++++++++++++++++++
+ .../xfce/applications/orage/default.nix       | 68 -------------------
  pkgs/desktops/xfce/default.nix                |  3 +-
- 3 files changed, 68 insertions(+), 69 deletions(-)
- create mode 100644 pkgs/by-name/mo/mousepad/package.nix
- delete mode 100644 pkgs/desktops/xfce/applications/mousepad/default.nix
+ 3 files changed, 69 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/or/orage/package.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/orage/default.nix
 
-diff --git a/pkgs/by-name/mo/mousepad/package.nix b/pkgs/by-name/mo/mousepad/package.nix
+diff --git a/pkgs/by-name/or/orage/package.nix b/pkgs/by-name/or/orage/package.nix
 new file mode 100644
-index 000000000000..f9e7c5f6edb9
+index 000000000000..1088da9c4116
 --- /dev/null
-+++ b/pkgs/by-name/mo/mousepad/package.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/by-name/or/orage/package.nix
+@@ -0,0 +1,68 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitLab,
-+  glib,
-+  meson,
-+  ninja,
++  gettext,
 +  pkg-config,
++  xfce4-dev-tools,
 +  wrapGAppsHook3,
-+  gspell,
++  glib,
 +  gtk3,
-+  gtksourceview4,
++  libical,
++  libnotify,
 +  libxfce4ui,
-+  xfconf,
-+  enablePolkit ? true,
-+  polkit,
++  libxfce4util,
++  tzdata,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mousepad";
-+  version = "0.6.5";
++  pname = "orage";
++  version = "4.20.2";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "mousepad";
-+    tag = "mousepad-${finalAttrs.version}";
-+    hash = "sha256-5ywpQY4KUnjFCLSAXQo3huzZf94YHK9SLmkkNtfx4Ho=";
++    repo = "orage";
++    tag = "orage-${finalAttrs.version}";
++    hash = "sha256-iV4eVYmOXfEpq5cnHeCXRvx0Ms0Dis3EIwbcSakGLXs=";
 +  };
 +
-+  strictDeps = true;
-+
 +  nativeBuildInputs = [
-+    glib # glib-compile-schemas
-+    meson
-+    ninja
++    gettext
 +    pkg-config
++    xfce4-dev-tools
 +    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
 +    glib
-+    gspell
 +    gtk3
-+    gtksourceview4
-+    libxfce4ui # for shortcut plugin
-+    xfconf # required by libxfce4kbd-private-3
-+  ]
-+  ++ lib.optionals enablePolkit [
-+    polkit
++    libical
++    libnotify
++    libxfce4ui
++    libxfce4util
 +  ];
 +
-+  # Use the GSettings keyfile backend rather than the default
-+  mesonFlags = [ "-Dkeyfile-settings=true" ];
++  postPatch = ''
++    substituteInPlace src/parameters.c        --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
++    substituteInPlace src/tz_zoneinfo_read.c  --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
++  '';
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "mousepad-"; };
++  configureFlags = [ "--enable-maintainer-mode" ];
++  enableParallelBuilding = true;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "orage-";
++    odd-unstable = true;
++  };
 +
 +  meta = {
-+    description = "Simple text editor for Xfce";
-+    homepage = "https://gitlab.xfce.org/apps/mousepad";
++    description = "Simple calendar application for Xfce";
++    homepage = "https://gitlab.xfce.org/apps/orage";
 +    license = lib.licenses.gpl2Plus;
-+    mainProgram = "mousepad";
-+    teams = [ lib.teams.xfce ];
++    mainProgram = "orage";
 +    platforms = lib.platforms.linux;
++    teams = [ lib.teams.xfce ];
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/applications/mousepad/default.nix b/pkgs/desktops/xfce/applications/mousepad/default.nix
+diff --git a/pkgs/desktops/xfce/applications/orage/default.nix b/pkgs/desktops/xfce/applications/orage/default.nix
 deleted file mode 100644
-index f9e7c5f6edb9..000000000000
---- a/pkgs/desktops/xfce/applications/mousepad/default.nix
+index 1088da9c4116..000000000000
+--- a/pkgs/desktops/xfce/applications/orage/default.nix
 +++ /dev/null
-@@ -1,67 +0,0 @@
+@@ -1,68 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitLab,
--  glib,
--  meson,
--  ninja,
+-  gettext,
 -  pkg-config,
+-  xfce4-dev-tools,
 -  wrapGAppsHook3,
--  gspell,
+-  glib,
 -  gtk3,
--  gtksourceview4,
+-  libical,
+-  libnotify,
 -  libxfce4ui,
--  xfconf,
--  enablePolkit ? true,
--  polkit,
+-  libxfce4util,
+-  tzdata,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "mousepad";
--  version = "0.6.5";
+-  pname = "orage";
+-  version = "4.20.2";
 -
 -  src = fetchFromGitLab {
 -    domain = "gitlab.xfce.org";
 -    owner = "apps";
--    repo = "mousepad";
--    tag = "mousepad-${finalAttrs.version}";
--    hash = "sha256-5ywpQY4KUnjFCLSAXQo3huzZf94YHK9SLmkkNtfx4Ho=";
+-    repo = "orage";
+-    tag = "orage-${finalAttrs.version}";
+-    hash = "sha256-iV4eVYmOXfEpq5cnHeCXRvx0Ms0Dis3EIwbcSakGLXs=";
 -  };
 -
--  strictDeps = true;
--
 -  nativeBuildInputs = [
--    glib # glib-compile-schemas
--    meson
--    ninja
+-    gettext
 -    pkg-config
+-    xfce4-dev-tools
 -    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
 -    glib
--    gspell
 -    gtk3
--    gtksourceview4
--    libxfce4ui # for shortcut plugin
--    xfconf # required by libxfce4kbd-private-3
--  ]
--  ++ lib.optionals enablePolkit [
--    polkit
+-    libical
+-    libnotify
+-    libxfce4ui
+-    libxfce4util
 -  ];
 -
--  # Use the GSettings keyfile backend rather than the default
--  mesonFlags = [ "-Dkeyfile-settings=true" ];
+-  postPatch = ''
+-    substituteInPlace src/parameters.c        --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+-    substituteInPlace src/tz_zoneinfo_read.c  --replace-fail "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+-  '';
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "mousepad-"; };
+-  configureFlags = [ "--enable-maintainer-mode" ];
+-  enableParallelBuilding = true;
+-
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "orage-";
+-    odd-unstable = true;
+-  };
 -
 -  meta = {
--    description = "Simple text editor for Xfce";
--    homepage = "https://gitlab.xfce.org/apps/mousepad";
+-    description = "Simple calendar application for Xfce";
+-    homepage = "https://gitlab.xfce.org/apps/orage";
 -    license = lib.licenses.gpl2Plus;
--    mainProgram = "mousepad";
--    teams = [ lib.teams.xfce ];
+-    mainProgram = "orage";
 -    platforms = lib.platforms.linux;
+-    teams = [ lib.teams.xfce ];
 -  };
 -})
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index cc29da55ce1b..5db890fe4cd9 100644
+index 5db890fe4cd9..81f1b239a112 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
 @@ -18,8 +18,6 @@ makeScopeWithSplicing' {
  
        #### APPLICATIONS
  
--      mousepad = callPackage ./applications/mousepad { };
+-      orage = callPackage ./applications/orage { };
 -
-       orage = callPackage ./applications/orage { };
- 
        parole = callPackage ./applications/parole { };
-@@ -95,6 +93,7 @@ makeScopeWithSplicing' {
-   xfce4-appfinder = lib.warnOnInstantiate "‘xfce.xfce4-appfinder’ was moved to top-level. Please use ‘pkgs.xfce4-appfinder’ directly" pkgs.xfce4-appfinder; # Added on 2025-12-26
+ 
+       ristretto = callPackage ./applications/ristretto { };
+@@ -94,6 +92,7 @@ makeScopeWithSplicing' {
    catfish = lib.warnOnInstantiate "‘xfce.catfish’ was moved to top-level. Please use ‘pkgs.catfish’ directly" pkgs.catfish; # Added on 2025-12-26
    gigolo = lib.warnOnInstantiate "‘xfce.gigolo’ was moved to top-level. Please use ‘pkgs.gigolo’ directly" pkgs.gigolo; # Added on 2025-12-26
-+  mousepad = lib.warnOnInstantiate "‘xfce.mousepad’ was moved to top-level. Please use ‘pkgs.mousepad’ directly" pkgs.mousepad; # Added on 2025-12-26
+   mousepad = lib.warnOnInstantiate "‘xfce.mousepad’ was moved to top-level. Please use ‘pkgs.mousepad’ directly" pkgs.mousepad; # Added on 2025-12-26
++  orage = lib.warnOnInstantiate "‘xfce.orage’ was moved to top-level. Please use ‘pkgs.orage’ directly" pkgs.orage; # Added on 2025-12-26
  
    thunar-archive-plugin = lib.warnOnInstantiate "‘xfce.thunar-archive-plugin’ was moved to top-level. Please use ‘pkgs.thunar-archive-plugin’ directly" pkgs.thunar-archive-plugin; # Added on 2025-12-26
    thunar-dropbox-plugin = lib.warnOnInstantiate "‘xfce.thunar-dropbox-plugin’ was moved to top-level. Please use ‘pkgs.thunar-dropbox-plugin’ directly" pkgs.thunar-dropbox-plugin; # Added on 2025-12-26
