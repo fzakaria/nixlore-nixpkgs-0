@@ -1,35 +1,84 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mongodb-7_0: 7.0.26 -> 7.0.28
-Date: Sat, 27 Dec 2025 16:00:49 +0000
-Message-ID: <474588.patch.556578ba0704@nixpkgs.nixlore.dev>
-In-Reply-To: <474588@nixpkgs.nixlore.dev>
-References: <474588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] adms: fix build with c23
+Date: Sat, 27 Dec 2025 16:07:31 +0000
+Message-ID: <474585.c3694065554@nixpkgs.nixlore.dev>
+In-Reply-To: <474585@nixpkgs.nixlore.dev>
+References: <474585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474588/commits/556578ba07048d3932336c2de98a307b66b5646d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474585#issuecomment-3694065554
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2025-14847
-(cherry picked from commit da9d56b6abf186309fa2644ec17f0e10820e9288)
----
- pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index fc2d3be3fa97..5cdd476155a5 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,8 +21,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.26";
--  hash = "sha256-731rmMz5C2cmOVKRWmT439uiRUW3kWQCz2/l/Ffk9zI=";
-+  version = "7.0.28";
-+  hash = "sha256-28IouDQ+uzRoUm+PvESFkX1oz0dbFURd7JMsI7orYsc=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474585`
+Commit: [`d3daad7615e8941ff585173c99259afd856d342b`](https://github.com/NixOS/nixpkgs/commit/d3daad7615e8941ff585173c99259afd856d342b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3daad7615e8941ff585173c99259afd856d342b..pull/474585/head))
+Merge: [`f6cce1cf67bfce7ce9f27ea0490568d6dba73a6e`](https://github.com/NixOS/nixpkgs/commit/f6cce1cf67bfce7ce9f27ea0490568d6dba73a6e)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20541126410
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- adms
+- qucs-s
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- adms
+- qucs-s
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- qucs-s
+
+  :white_check_mark: 1 package built:
+
+- adms
+
+---
+
+Error logs: `x86_64-darwin`
+
+qucs-s
+<pre>make[2]: *** [translations/CMakeFiles/translations.dir/build.make:161: translations/qucs_sv.qm] Segmentation fault: 11
+make[1]: *** [CMakeFiles/Makefile2:1974: translations/CMakeFiles/translations.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 15%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/codeeditor.cpp.o
+[ 15%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/smithchartwidget.cpp.o
+[ 15%] Built target magnetics_autogen
+[ 15%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/rectangularplotwidget.cpp.o
+[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/polarplotwidget.cpp.o
+[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/matrixcombopopup.cpp.o
+[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_qucs-s-spar-viewer.cpp.o
+[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_codeeditor.cpp.o
+[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_smithchartwidget.cpp.o
+[ 16%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_rectangularplotwidget.cpp.o
+[ 17%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_polarplotwidget.cpp.o
+[ 17%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/moc_matrixcombopopup.cpp.o
+[ 17%] Building CXX object qucs-s-spar-viewer/CMakeFiles/qucs-sspar-viewer.dir/qrc_qucs-s-spar-viewer.cpp.o
+Copying OS X content qucs-s-spar-viewer/qucs-sspar-viewer.app/Contents/Resources/qucs-s-spar-viewer.icns
+[ 17%] Linking CXX executable qucs-sspar-viewer.app/Contents/MacOS/qucs-sspar-viewer
+[ 17%] Built target qucs-sspar-viewer
+make: *** [Makefile:146: all] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- adms
+- qucs-s
