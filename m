@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.dwd: 2025.5.0 -> 2025.12.1
-Date: Sat, 27 Dec 2025 17:20:11 +0000
-Message-ID: <474573.merged.1766856011@nixpkgs.nixlore.dev>
-In-Reply-To: <474573@nixpkgs.nixlore.dev>
-References: <474573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/freshrss: improve + nixosTests.freshrss: improve
+Date: Sat, 27 Dec 2025 17:27:29 +0000
+Message-ID: <474594.c3694110686@nixpkgs.nixlore.dev>
+In-Reply-To: <474594@nixpkgs.nixlore.dev>
+References: <474594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474594#issuecomment-3694110686
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 177fade1ee0702eca39c0892e0f4019cb729bf76.
+There's a nixos/tests/freshrss/none-auth.nix test, that should be removed.
+
+edit: or updated to use the extension perhaps?
