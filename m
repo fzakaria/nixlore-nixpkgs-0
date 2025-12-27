@@ -1,55 +1,57 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] versionCheckHook: use coreutils env; gzip: add passthru test
-Date: Sat, 27 Dec 2025 20:13:47 +0000
-Message-ID: <474625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gzip: add passthru test
+Date: Sat, 27 Dec 2025 20:13:48 +0000
+Message-ID: <474625.patch.dfb450e67446@nixpkgs.nixlore.dev>
+In-Reply-To: <474625@nixpkgs.nixlore.dev>
+References: <474625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474625/commits/dfb450e67446b0974ab15d5ae3ecdf87837c2d46
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running `nix-build -A gzip.passthru.test` without the second commit, the first commit fails, because it pulls in `less` during the bootstrap, and `less` uses `versionCheckHook`, which needs `coreutils` 9.5+, but (due to the outdated bootstrap tools) only has `coreutils` 9.4 for the in-bootstrap compilation.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/compression/gzip/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474625
-base-commit: 3da4a6ca5259ef39a25918d7bc2975b207e57ae8
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index 2f3ce88b99e3..0bf992054847 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -5,6 +5,10 @@
+   makeShellWrapper,
+   updateAutotoolsGnuConfigScriptsHook,
+   runtimeShellPackage,
++  # Tests
++  gzip,
++  less,
++  perl,
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -44,6 +48,12 @@ stdenv.mkDerivation rec {
+     "ZLESS_PROG=zless"
+   ];
+ 
++  nativeCheckInputs = [
++    less
++    perl
++  ];
++  doCheck = false;
++
+   # Many gzip executables are shell scripts that depend upon other gzip
+   # executables being in $PATH.  Rather than try to re-write all the
+   # internal cross-references, just add $out/bin to PATH at the top of
+@@ -60,6 +70,10 @@ stdenv.mkDerivation rec {
+       --add-flags "\''${GZIP_NO_TIMESTAMPS:+-n}"
+   '';
+ 
++  passthru = {
++    tests.makecheck = gzip.overrideAttrs { doCheck = true; };
++  };
++
+   meta = {
+     homepage = "https://www.gnu.org/software/gzip/";
+     description = "GNU zip compression program";
