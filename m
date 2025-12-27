@@ -1,53 +1,179 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] opcua-gui-client, playonlinux: migrate to by-name, modernize
-Date: Sat, 27 Dec 2025 04:25:58 +0000
-Message-ID: <474497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] opcua-client-gui: move to by-name
+Date: Sat, 27 Dec 2025 04:25:59 +0000
+Message-ID: <474497.patch.769f5a084cf9@nixpkgs.nixlore.dev>
+In-Reply-To: <474497@nixpkgs.nixlore.dev>
+References: <474497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474497/commits/769f5a084cf9eaf992071a9633d6855f3f4c05bf
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/op/opcua-client-gui/package.nix | 66 ++++++++++++++++++++
+ pkgs/misc/opcua-client-gui/default.nix       | 66 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 66 insertions(+), 68 deletions(-)
+ create mode 100644 pkgs/by-name/op/opcua-client-gui/package.nix
+ delete mode 100644 pkgs/misc/opcua-client-gui/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474497
-base-commit: f2bd99d285e6ce39dd0abeb5698c2762247e8c67
+diff --git a/pkgs/by-name/op/opcua-client-gui/package.nix b/pkgs/by-name/op/opcua-client-gui/package.nix
+new file mode 100644
+index 000000000000..3010ac64128b
+--- /dev/null
++++ b/pkgs/by-name/op/opcua-client-gui/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  python3Packages,
++  fetchFromGitHub,
++  makeDesktopItem,
++  copyDesktopItems,
++  desktopToDarwinBundle,
++  qt5,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "opcua-client-gui";
++  version = "0.8.4";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "FreeOpcUa";
++    repo = "opcua-client-gui";
++    rev = version;
++    hash = "sha256-0BH1Txr3z4a7iFcsfnovmBUreXMvIX2zpZa8QivQVx8=";
++  };
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    qt5.wrapQtAppsHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
++
++  makeWrapperArgs = [
++    "\${qtWrapperArgs[@]}"
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pyqt5
++    asyncua
++    opcua-widgets
++    numpy
++    pyqtgraph
++  ];
++
++  #This test uses a deprecated libarby, when updating the package check if the test was updated as well
++  doCheck = false;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "opcua-client";
++      exec = "opcua-client";
++      comment = "OPC UA Client";
++      type = "Application";
++      #no icon because the app dosn't have one
++      desktopName = "opcua-client";
++      terminal = false;
++      categories = [ "Utility" ];
++    })
++  ];
++
++  meta = {
++    description = "OPC UA GUI Client";
++    homepage = "https://github.com/FreeOpcUa/opcua-client-gui";
++    platforms = lib.platforms.unix;
++    license = lib.licenses.gpl3Only;
++    maintainers = [ ];
++    mainProgram = "opcua-client";
++  };
++}
+diff --git a/pkgs/misc/opcua-client-gui/default.nix b/pkgs/misc/opcua-client-gui/default.nix
+deleted file mode 100644
+index 3e94817640d9..000000000000
+--- a/pkgs/misc/opcua-client-gui/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  python3Packages,
+-  fetchFromGitHub,
+-  makeDesktopItem,
+-  copyDesktopItems,
+-  desktopToDarwinBundle,
+-  wrapQtAppsHook,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "opcua-client-gui";
+-  version = "0.8.4";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "FreeOpcUa";
+-    repo = "opcua-client-gui";
+-    rev = version;
+-    hash = "sha256-0BH1Txr3z4a7iFcsfnovmBUreXMvIX2zpZa8QivQVx8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    wrapQtAppsHook
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+-
+-  makeWrapperArgs = [
+-    "\${qtWrapperArgs[@]}"
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pyqt5
+-    asyncua
+-    opcua-widgets
+-    numpy
+-    pyqtgraph
+-  ];
+-
+-  #This test uses a deprecated libarby, when updating the package check if the test was updated as well
+-  doCheck = false;
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "opcua-client";
+-      exec = "opcua-client";
+-      comment = "OPC UA Client";
+-      type = "Application";
+-      #no icon because the app dosn't have one
+-      desktopName = "opcua-client";
+-      terminal = false;
+-      categories = [ "Utility" ];
+-    })
+-  ];
+-
+-  meta = {
+-    description = "OPC UA GUI Client";
+-    homepage = "https://github.com/FreeOpcUa/opcua-client-gui";
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl3Only;
+-    maintainers = [ ];
+-    mainProgram = "opcua-client";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a81eb492ecac..f4a0071e59ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11466,8 +11466,6 @@ with pkgs;
+ 
+   ninja_1_11 = callPackage ../by-name/ni/ninja/package.nix { ninjaRelease = "1.11"; };
+ 
+-  opcua-client-gui = libsForQt5.callPackage ../misc/opcua-client-gui { };
+-
+   ostinato = libsForQt5.callPackage ../applications/networking/ostinato {
+     protobuf = protobuf_21;
+   };
