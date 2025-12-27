@@ -1,61 +1,135 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.outlines: 1.2.3 -> 1.2.9
-Date: Sat, 27 Dec 2025 17:58:07 +0000
-Message-ID: <474607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mistralai: init at 1.10.0
+Date: Sat, 27 Dec 2025 17:58:08 +0000
+Message-ID: <474607.patch.64b4da6cc378@nixpkgs.nixlore.dev>
+In-Reply-To: <474607@nixpkgs.nixlore.dev>
+References: <474607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474607/commits/64b4da6cc378adbb5cbb2d16883cc2a4d974c0bd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/outlines-dev/outlines/compare/1.2.3...1.2.9
-Changelog: https://github.com/dottxt-ai/outlines/releases/tag/1.2.9
-
-Fixes #471697
-
-cc @CertainLach
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/mistralai/default.nix      | 96 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mistralai/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474607
-base-commit: 3aebc5e7ae7ca5e3aac2fc33b2d7f5d6e601cfa6
+diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
+new file mode 100644
+index 000000000000..d6def4e2bc9c
+--- /dev/null
++++ b/pkgs/development/python-modules/mistralai/default.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  eval-type-backport,
++  httpx,
++  invoke,
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-sdk,
++  opentelemetry-semantic-conventions,
++  pydantic,
++  python-dateutil,
++  pyyaml,
++  typing-inspection,
++
++  # optional-dependencies
++  authlib,
++  griffe,
++  mcp,
++  google-auth,
++  requests,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "mistralai";
++  version = "1.10.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mistralai";
++    repo = "client-python";
++    tag = "v${version}";
++    hash = "sha256-B7ZJTwykFnOibTJL5AP3eKT15rLgAJ1hc53BL9TR0CM=";
++  };
++
++  preBuild = ''
++    python scripts/prepare_readme.py
++  '';
++
++  build-system = [
++    poetry-core
++  ];
++
++  pythonRelaxDeps = [
++    "opentelemetry-exporter-otlp-proto-http"
++    "opentelemetry-semantic-conventions"
++  ];
++  dependencies = [
++    eval-type-backport
++    httpx
++    invoke
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-sdk
++    opentelemetry-semantic-conventions
++    pydantic
++    python-dateutil
++    pyyaml
++    typing-inspection
++  ];
++
++  optional-dependencies = {
++    agents = [
++      authlib
++      griffe
++      mcp
++    ];
++    gcp = [
++      google-auth
++      requests
++    ];
++  };
++
++  pythonImportsCheck = [ "mistralai" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Python client library for Mistral AI platform";
++    homepage = "https://github.com/mistralai/client-python";
++    changelog = "https://github.com/mistralai/client-python/blob/${src.tag}/RELEASES.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b0a196a037f..eaf0c9d72d73 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9676,6 +9676,8 @@ self: super: with self; {
+ 
+   mistral-common = callPackage ../development/python-modules/mistral-common { };
+ 
++  mistralai = callPackage ../development/python-modules/mistralai { };
++
+   mistune = callPackage ../development/python-modules/mistune { };
+ 
+   mitmproxy = callPackage ../development/python-modules/mitmproxy { };
