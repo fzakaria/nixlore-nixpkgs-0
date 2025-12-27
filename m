@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port-wayland: init at 0-unstable-2025-11-26
-Date: Sat, 27 Dec 2025 15:12:46 +0000
-Message-ID: <474132.r3614349405@nixpkgs.nixlore.dev>
-In-Reply-To: <474132@nixpkgs.nixlore.dev>
-References: <474132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot-resolver: skip config validation when cross-compiling
+Date: Sat, 27 Dec 2025 15:13:26 +0000
+Message-ID: <474509.merged.1766848406@nixpkgs.nixlore.dev>
+In-Reply-To: <474509@nixpkgs.nixlore.dev>
+References: <474509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474132#pullrequestreview-3614349405
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474509
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Merged into master as 5704f5a44e6f540aead8b033ca860174a1377df7.
