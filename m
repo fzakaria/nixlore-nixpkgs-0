@@ -1,60 +1,66 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/40] xfce.gigolo: move to top-level
-Date: Sat, 27 Dec 2025 02:31:23 +0000
-Message-ID: <474484.patch.48ee6728651a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/40] xfce.mousepad: move to top-level
+Date: Sat, 27 Dec 2025 02:31:24 +0000
+Message-ID: <474484.patch.5c68b66f0ecb@nixpkgs.nixlore.dev>
 In-Reply-To: <474484@nixpkgs.nixlore.dev>
 References: <474484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474484/commits/48ee6728651aaec0290e327661a6a2c3b4af615e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474484/commits/5c68b66f0ecb5c8d93588bf16cfe56d4a8870359
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gigolo/package.nix            | 51 +++++++++++++++++++
- .../xfce/applications/gigolo/default.nix      | 51 -------------------
+ pkgs/by-name/mo/mousepad/package.nix          | 67 +++++++++++++++++++
+ .../xfce/applications/mousepad/default.nix    | 67 -------------------
  pkgs/desktops/xfce/default.nix                |  3 +-
- 3 files changed, 52 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/gi/gigolo/package.nix
- delete mode 100644 pkgs/desktops/xfce/applications/gigolo/default.nix
+ 3 files changed, 68 insertions(+), 69 deletions(-)
+ create mode 100644 pkgs/by-name/mo/mousepad/package.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/mousepad/default.nix
 
-diff --git a/pkgs/by-name/gi/gigolo/package.nix b/pkgs/by-name/gi/gigolo/package.nix
+diff --git a/pkgs/by-name/mo/mousepad/package.nix b/pkgs/by-name/mo/mousepad/package.nix
 new file mode 100644
-index 000000000000..18ea497cbfb7
+index 000000000000..f9e7c5f6edb9
 --- /dev/null
-+++ b/pkgs/by-name/gi/gigolo/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/mo/mousepad/package.nix
+@@ -0,0 +1,67 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitLab,
++  glib,
 +  meson,
 +  ninja,
 +  pkg-config,
 +  wrapGAppsHook3,
++  gspell,
 +  gtk3,
-+  glib,
++  gtksourceview4,
++  libxfce4ui,
++  xfconf,
++  enablePolkit ? true,
++  polkit,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gigolo";
-+  version = "0.6.0";
++  pname = "mousepad";
++  version = "0.6.5";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.xfce.org";
 +    owner = "apps";
-+    repo = "gigolo";
-+    tag = "gigolo-${finalAttrs.version}";
-+    hash = "sha256-tyFjVvtDE25y6rnmlESdl8s/GdyHGqbn2Dn/ymIIgWs=";
++    repo = "mousepad";
++    tag = "mousepad-${finalAttrs.version}";
++    hash = "sha256-5ywpQY4KUnjFCLSAXQo3huzZf94YHK9SLmkkNtfx4Ho=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
-+    glib # glib-compile-resources
++    glib # glib-compile-schemas
 +    meson
 +    ninja
 +    pkg-config
@@ -62,56 +68,72 @@ index 000000000000..18ea497cbfb7
 +  ];
 +
 +  buildInputs = [
-+    gtk3
 +    glib
++    gspell
++    gtk3
++    gtksourceview4
++    libxfce4ui # for shortcut plugin
++    xfconf # required by libxfce4kbd-private-3
++  ]
++  ++ lib.optionals enablePolkit [
++    polkit
 +  ];
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "gigolo-"; };
++  # Use the GSettings keyfile backend rather than the default
++  mesonFlags = [ "-Dkeyfile-settings=true" ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "mousepad-"; };
 +
 +  meta = {
-+    description = "Frontend to easily manage connections to remote filesystems";
-+    homepage = "https://gitlab.xfce.org/apps/gigolo";
++    description = "Simple text editor for Xfce";
++    homepage = "https://gitlab.xfce.org/apps/mousepad";
 +    license = lib.licenses.gpl2Plus;
-+    mainProgram = "gigolo";
++    mainProgram = "mousepad";
 +    teams = [ lib.teams.xfce ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/desktops/xfce/applications/gigolo/default.nix b/pkgs/desktops/xfce/applications/gigolo/default.nix
+diff --git a/pkgs/desktops/xfce/applications/mousepad/default.nix b/pkgs/desktops/xfce/applications/mousepad/default.nix
 deleted file mode 100644
-index 18ea497cbfb7..000000000000
---- a/pkgs/desktops/xfce/applications/gigolo/default.nix
+index f9e7c5f6edb9..000000000000
+--- a/pkgs/desktops/xfce/applications/mousepad/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitLab,
+-  glib,
 -  meson,
 -  ninja,
 -  pkg-config,
 -  wrapGAppsHook3,
+-  gspell,
 -  gtk3,
--  glib,
+-  gtksourceview4,
+-  libxfce4ui,
+-  xfconf,
+-  enablePolkit ? true,
+-  polkit,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "gigolo";
--  version = "0.6.0";
+-  pname = "mousepad";
+-  version = "0.6.5";
 -
 -  src = fetchFromGitLab {
 -    domain = "gitlab.xfce.org";
 -    owner = "apps";
--    repo = "gigolo";
--    tag = "gigolo-${finalAttrs.version}";
--    hash = "sha256-tyFjVvtDE25y6rnmlESdl8s/GdyHGqbn2Dn/ymIIgWs=";
+-    repo = "mousepad";
+-    tag = "mousepad-${finalAttrs.version}";
+-    hash = "sha256-5ywpQY4KUnjFCLSAXQo3huzZf94YHK9SLmkkNtfx4Ho=";
 -  };
 -
 -  strictDeps = true;
 -
 -  nativeBuildInputs = [
--    glib # glib-compile-resources
+-    glib # glib-compile-schemas
 -    meson
 -    ninja
 -    pkg-config
@@ -119,39 +141,49 @@ index 18ea497cbfb7..000000000000
 -  ];
 -
 -  buildInputs = [
--    gtk3
 -    glib
+-    gspell
+-    gtk3
+-    gtksourceview4
+-    libxfce4ui # for shortcut plugin
+-    xfconf # required by libxfce4kbd-private-3
+-  ]
+-  ++ lib.optionals enablePolkit [
+-    polkit
 -  ];
 -
--  passthru.updateScript = gitUpdater { rev-prefix = "gigolo-"; };
+-  # Use the GSettings keyfile backend rather than the default
+-  mesonFlags = [ "-Dkeyfile-settings=true" ];
+-
+-  passthru.updateScript = gitUpdater { rev-prefix = "mousepad-"; };
 -
 -  meta = {
--    description = "Frontend to easily manage connections to remote filesystems";
--    homepage = "https://gitlab.xfce.org/apps/gigolo";
+-    description = "Simple text editor for Xfce";
+-    homepage = "https://gitlab.xfce.org/apps/mousepad";
 -    license = lib.licenses.gpl2Plus;
--    mainProgram = "gigolo";
+-    mainProgram = "mousepad";
 -    teams = [ lib.teams.xfce ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index cd9f94d1db51..cc29da55ce1b 100644
+index cc29da55ce1b..5db890fe4cd9 100644
 --- a/pkgs/desktops/xfce/default.nix
 +++ b/pkgs/desktops/xfce/default.nix
 @@ -18,8 +18,6 @@ makeScopeWithSplicing' {
  
        #### APPLICATIONS
  
--      gigolo = callPackage ./applications/gigolo { };
+-      mousepad = callPackage ./applications/mousepad { };
 -
-       mousepad = callPackage ./applications/mousepad { };
- 
        orage = callPackage ./applications/orage { };
-@@ -96,6 +94,7 @@ makeScopeWithSplicing' {
-   xfwm4 = lib.warnOnInstantiate "‘xfce.xfwm4’ was moved to top-level. Please use ‘pkgs.xfwm4’ directly" pkgs.xfwm4; # Added on 2025-12-26
+ 
+       parole = callPackage ./applications/parole { };
+@@ -95,6 +93,7 @@ makeScopeWithSplicing' {
    xfce4-appfinder = lib.warnOnInstantiate "‘xfce.xfce4-appfinder’ was moved to top-level. Please use ‘pkgs.xfce4-appfinder’ directly" pkgs.xfce4-appfinder; # Added on 2025-12-26
    catfish = lib.warnOnInstantiate "‘xfce.catfish’ was moved to top-level. Please use ‘pkgs.catfish’ directly" pkgs.catfish; # Added on 2025-12-26
-+  gigolo = lib.warnOnInstantiate "‘xfce.gigolo’ was moved to top-level. Please use ‘pkgs.gigolo’ directly" pkgs.gigolo; # Added on 2025-12-26
+   gigolo = lib.warnOnInstantiate "‘xfce.gigolo’ was moved to top-level. Please use ‘pkgs.gigolo’ directly" pkgs.gigolo; # Added on 2025-12-26
++  mousepad = lib.warnOnInstantiate "‘xfce.mousepad’ was moved to top-level. Please use ‘pkgs.mousepad’ directly" pkgs.mousepad; # Added on 2025-12-26
  
    thunar-archive-plugin = lib.warnOnInstantiate "‘xfce.thunar-archive-plugin’ was moved to top-level. Please use ‘pkgs.thunar-archive-plugin’ directly" pkgs.thunar-archive-plugin; # Added on 2025-12-26
    thunar-dropbox-plugin = lib.warnOnInstantiate "‘xfce.thunar-dropbox-plugin’ was moved to top-level. Please use ‘pkgs.thunar-dropbox-plugin’ directly" pkgs.thunar-dropbox-plugin; # Added on 2025-12-26
