@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-net-utils: 2.6.0 -> 2.7.1
-Date: Fri, 26 Dec 2025 22:34:07 +0000
-Message-ID: <469926.merged.1766788447@nixpkgs.nixlore.dev>
-In-Reply-To: <469926@nixpkgs.nixlore.dev>
-References: <469926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: remove all-packages.nix overrides of packages defined in by-name (A-C)
+Date: Sat, 27 Dec 2025 00:44:17 +0000
+Message-ID: <469771.c3693525914@nixpkgs.nixlore.dev>
+In-Reply-To: <469771@nixpkgs.nixlore.dev>
+References: <469771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469926
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469771#issuecomment-3693525914
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd44ff3491a4937eb38d37e17b2381ed63dde85e.
+Rebased (although there were no conflicts, at least locally...).
+
+@Aleksanaa given that it's been 2 weeks without objections (and with multiple approvals), do you think this can be merged/would you be willing to dismiss your review?
