@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zkourouma" <zkourouma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.43 -> 3.16.44
-Date: Sat, 27 Dec 2025 19:35:16 +0000
-Message-ID: <474470.c3694178477@nixpkgs.nixlore.dev>
-In-Reply-To: <474470@nixpkgs.nixlore.dev>
-References: <474470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ivpn-service: Add v2ray support
+Date: Sat, 27 Dec 2025 19:37:50 +0000
+Message-ID: <474377.c3694179909@nixpkgs.nixlore.dev>
+In-Reply-To: <474377@nixpkgs.nixlore.dev>
+References: <474377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474470#issuecomment-3694178477
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474377#issuecomment-3694179909
+X-GitHub-Login: zkourouma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Frontear wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Frontear is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Frontear is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@blenderfreaky i was able to run the vpn successfully after stopping and running a local version of the ivpn-service. i'm still not 100% sure why the v2ray tags list is required, but it allowed the ivpn pkg to find the binary without looking in the top level store (i think)
