@@ -1,15 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 25.11.2-0 -> 25.12.0-0
-Date: Sat, 27 Dec 2025 15:27:23 +0000
-Message-ID: <474193.c3694043180@nixpkgs.nixlore.dev>
-In-Reply-To: <474193@nixpkgs.nixlore.dev>
-References: <474193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.44.0 -> 0.45.0
+Date: Sat, 27 Dec 2025 15:27:50 +0000
+Message-ID: <474448.merged.1766849270@nixpkgs.nixlore.dev>
+In-Reply-To: <474448@nixpkgs.nixlore.dev>
+References: <474448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474193#issuecomment-3694043180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474448
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so close!
+Merged into master as fc21e60170581da6aa4b630e773a033601593dc9.
