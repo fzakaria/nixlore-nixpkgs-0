@@ -1,55 +1,38 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "nanoyaki" <hanakretzer@nanoyaki.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] shokofin: init at 5.0.6; nixos/shoko: fix linkFarm
-Date: Sat, 27 Dec 2025 18:11:28 +0000
-Message-ID: <474610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: update nanoyaki
+Date: Sat, 27 Dec 2025 18:11:29 +0000
+Message-ID: <474610.patch.f41df22165ec@nixpkgs.nixlore.dev>
+In-Reply-To: <474610@nixpkgs.nixlore.dev>
+References: <474610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474610/commits/f41df22165ecdfe1b86b5990ed5c9089ddf3b62d
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added shoko plugin shokofin for shoko integration with jellyfin. Shoko does not support .NET 9 yet, therefore this is just a draft. This PR also includes a fix for the installation of plugins themselves.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474610
-base-commit: 3aebc5e7ae7ca5e3aac2fc33b2d7f5d6e601cfa6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a4fc9ec0d952..63358905fea0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18276,10 +18276,13 @@
+   };
+   nanoyaki = {
+     name = "Hana Kretzer";
+-    email = "hanakretzer@gmail.com";
++    email = "hanakretzer@nanoyaki.space";
+     github = "nanoyaki";
+     githubId = 144328493;
+-    keys = [ { fingerprint = "D89F 440C 6CD7 4753 090F  EC7A 4682 C5CB 4D9D EA3C"; } ];
++    keys = [
++      { fingerprint = "D89F 440C 6CD7 4753 090F  EC7A 4682 C5CB 4D9D EA3C"; }
++      { fingerprint = "5A1D C7CE 51DC 0A85 6DEA  41F7 31A8 CE0D 2E7D 30C3"; }
++    ];
+   };
+   naora = {
+     name = "Joris Gundermann";
