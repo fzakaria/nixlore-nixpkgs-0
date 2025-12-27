@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gf: 0-unstable-2025-11-09 -> 0-unstable-2025-12-25
-Date: Sat, 27 Dec 2025 10:27:46 +0000
-Message-ID: <474533.patch.eddd62c3c91f@nixpkgs.nixlore.dev>
-In-Reply-To: <474533@nixpkgs.nixlore.dev>
-References: <474533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] mongodb*: mark vulnerable to CVE-2025-14847
+Date: Sat, 27 Dec 2025 10:29:18 +0000
+Message-ID: <474530.r3614282354@nixpkgs.nixlore.dev>
+In-Reply-To: <474530@nixpkgs.nixlore.dev>
+References: <474530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474533/commits/eddd62c3c91f7e8889178f2311301b548daa6750
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474530#pullrequestreview-3614282354
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
-index c342c5c9498a..78f7413b4148 100644
---- a/pkgs/by-name/gf/gf/package.nix
-+++ b/pkgs/by-name/gf/gf/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation {
-   pname = "gf";
--  version = "0-unstable-2025-11-09";
-+  version = "0-unstable-2025-12-25";
- 
-   src = fetchFromGitHub {
-     repo = "gf";
-     owner = "nakst";
--    rev = "64e7ece68a61d90db0dcc11a6d6eecab04af8561";
--    hash = "sha256-BvPgBJ/2pEoe4hIgqYi5JXI0ihOJkc/pXAJK/Kf9lVg=";
-+    rev = "a8c0fb67756c043d63832c008e3ad12132b121cb";
-+    hash = "sha256-OJE51lVkHWAgo7u/SX46s3pzQBeMW3zViiXJnB86bpo=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: drupol <drupol@users.noreply.github.com>
