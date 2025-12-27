@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.15.900 -> 2.15.901
-Date: Sat, 27 Dec 2025 20:54:00 +0000
-Message-ID: <474628.patch.bd4b5d6a9904@nixpkgs.nixlore.dev>
-In-Reply-To: <474628@nixpkgs.nixlore.dev>
-References: <474628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: enable sandbox feature on Linux
+Date: Sat, 27 Dec 2025 20:55:20 +0000
+Message-ID: <474608.rc2649321369@nixpkgs.nixlore.dev>
+In-Reply-To: <474608.patch.d198c904b973@nixpkgs.nixlore.dev>
+References: <474608@nixpkgs.nixlore.dev> <474608.patch.d198c904b973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474628/commits/bd4b5d6a9904f769bc7da97863f0cae4ef6096a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474608#discussion_r2649321369
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/da/dash-mpd-cli/package.nix b/pkgs/by-name/da/dash-mpd-cli/package.nix
+> @@ -24,16 +24,16 @@ let
+> [...]
+>      repo = "dash-mpd-cli";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-Q8+HTDdeaqDroBZ1AS+jDxf0yq20jZ+raRCh7gEJYn8=";
+> +    hash = "sha256-6MyDKi0M5perS8NmTSKXIkY31876QSH3amUxp9ApshQ=";
+>    };
+>  
+> -  cargoHash = "sha256-YnA/LTw9xCLSnNuFDXlsGzAiTdsst2uIDewuohkkgDU=";
+> +  cargoHash = "sha256-aXKSO9fz4111FIiPndmEjqwogF1/NSQ9eZfFCb3rsb0=";
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 155c9ccf5a26..3280da44e498 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.15.900";
-+  version = "2.15.901";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-YSV9Wjwq98VbYeCuTvjP4uxhxtyZtD/Hgh84i6vgFoo=";
-+    hash = "sha256-RffHaGJmbfI56QKgIIgSdGSaKZ/WGSNTZce8kck8neY=";
-   };
- 
-   postPatch = ''
+Make the new sandboxing feature available:
+
+```
+cargoBuildFlags = lib.optional stdenv.hostPlatform.isLinux "--features=sandbox";
+```
+
+I tested and it accepts the new CLI flag, as well as showing it in --help:
+
+```
+--sandbox
+    Enable experimental security sandboxing for our code and helper applications.
+```
