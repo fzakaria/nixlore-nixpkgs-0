@@ -1,27 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {skalib, nsss}: support pkg-config
-Date: Fri, 26 Dec 2025 15:04:48 +0000
-Message-ID: <465064.rc2648351162@nixpkgs.nixlore.dev>
-In-Reply-To: <465064.patch.2a385b07b394@nixpkgs.nixlore.dev>
-References: <465064@nixpkgs.nixlore.dev> <465064.patch.2a385b07b394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] trickest-cli: 2.1.7 -> 2.1.8
+Date: Sat, 27 Dec 2025 13:25:21 +0000
+Message-ID: <465263.r3614319825@nixpkgs.nixlore.dev>
+In-Reply-To: <465263@nixpkgs.nixlore.dev>
+References: <465263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465064#discussion_r2648351162
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465263#pullrequestreview-3614319825
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/skaware-packages/nsss/default.nix b/pkgs/development/skaware-packages/nsss/default.nix
-> @@ -7,16 +12,29 @@ skawarePackages.buildPackage {
-> [...]
->    description = "Implementation of a subset of the pwd.h, group.h and shadow.h family of functions";
->  
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    skalibs
+Approved.
 
-Bit surprising.  Why propagated?
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
