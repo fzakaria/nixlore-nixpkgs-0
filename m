@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: add --use-host-network option
-Date: Sat, 27 Dec 2025 14:26:22 +0000
-Message-ID: <447155.c3694010646@nixpkgs.nixlore.dev>
-In-Reply-To: <447155@nixpkgs.nixlore.dev>
-References: <447155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lldap: wait for the database to be up
+Date: Sat, 27 Dec 2025 14:53:48 +0000
+Message-ID: <447164.c3694024794@nixpkgs.nixlore.dev>
+In-Reply-To: <447164@nixpkgs.nixlore.dev>
+References: <447164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447155#issuecomment-3694010646
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447164#issuecomment-3694024794
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2710
+Closed in favor of: https://github.com/NixOS/nixpkgs/pull/474570
