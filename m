@@ -1,51 +1,44 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Oxy8" <Oxy8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] nom: fix build on darwin
-Date: Sat, 27 Dec 2025 04:56:17 +0000
-Message-ID: <474494.c3693676868@nixpkgs.nixlore.dev>
-In-Reply-To: <474494@nixpkgs.nixlore.dev>
-References: <474494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] protege-distribution: 5.6.3 -> 5.6.8
+Date: Sat, 27 Dec 2025 04:58:32 +0000
+Message-ID: <474502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474494#issuecomment-3693676868
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474502
+X-GitHub-Login: Oxy8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates protege-distribution to version 5.6.8 and refactors the build process.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+### Changes
+* **Source Build:** Switched from using the pre-packaged upstream binary to building Protege from source.
+* **Plugin Management:** Converted plugin handling to a fully declarative approach. The build no longer relies on external declarations or upstream bundles to determine the plugin set; instead, plugins are explicitly defined and injected into the `plugins/` directory during the install phase.
+* **Maintenance:** Added myself (@Oxy8) to the maintainers list.
 
-Command: `nixpkgs-review pr 474494`
-Commit: [`03e6763301ae51bef05a24d794250e5a758590a3`](https://github.com/NixOS/nixpkgs/commit/03e6763301ae51bef05a24d794250e5a758590a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03e6763301ae51bef05a24d794250e5a758590a3..pull/474494/head))
-Merge: [`66348fa6147f5a12ee4a34812b8a6c1dd483e3f0`](https://github.com/NixOS/nixpkgs/commit/66348fa6147f5a12ee4a34812b8a6c1dd483e3f0)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20534415341
+Changelog: https://github.com/protegeproject/protege-distribution/releases/tag/protege-5.6.8
 
----
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- nom
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nom
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nom
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nom
+GitHub: https://github.com/NixOS/nixpkgs/pull/474502
+base-commit: 4eec65df50d796a8fd9c146a09b5007916ce376b
