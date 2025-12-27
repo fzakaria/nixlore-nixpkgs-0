@@ -1,28 +1,37 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] performous: Pin to ffmpeg 7
-Date: Sat, 27 Dec 2025 14:45:06 +0000
-Message-ID: <474563.c3694020447@nixpkgs.nixlore.dev>
-In-Reply-To: <474563@nixpkgs.nixlore.dev>
-References: <474563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] ace-of-penguins: fix build with gcc 15
+Date: Sat, 27 Dec 2025 14:46:14 +0000
+Message-ID: <474565.c3694020970@nixpkgs.nixlore.dev>
+In-Reply-To: <474565@nixpkgs.nixlore.dev>
+References: <474565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474563#issuecomment-3694020447
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474565#issuecomment-3694020970
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 474563 --checkout commit`
-Commit: `9c4df57016a4fd7f0fc9ff8e3bf3f806b5a78529`
+Command: `nixpkgs-review pr 474565`
+Commit: [`d24efca2330a41c8bf34a7c77a186f52e10aadb8`](https://github.com/NixOS/nixpkgs/commit/d24efca2330a41c8bf34a7c77a186f52e10aadb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d24efca2330a41c8bf34a7c77a186f52e10aadb8..pull/474565/head))
+Merge: [`c7f1a37d38ff4037b147de944abc86c7c9de5651`](https://github.com/NixOS/nixpkgs/commit/c7f1a37d38ff4037b147de944abc86c7c9de5651)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20540412345
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- nixpkgs-manual
-- performous
+- ace-of-penguins
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ace-of-penguins
