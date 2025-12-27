@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snitch: 0.2.0 -> 0.2.1
-Date: Sat, 27 Dec 2025 15:35:11 +0000
-Message-ID: <474187.merged.1766849711@nixpkgs.nixlore.dev>
-In-Reply-To: <474187@nixpkgs.nixlore.dev>
-References: <474187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: init darwin at 1.12.4; refactor
+Date: Sat, 27 Dec 2025 15:37:32 +0000
+Message-ID: <474329.c3694048910@nixpkgs.nixlore.dev>
+In-Reply-To: <474329@nixpkgs.nixlore.dev>
+References: <474329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474187
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474329#issuecomment-3694048910
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a220094b41545b1670063c5b73b2b816111d14d.
+Referring to the packaging of AUR, I do more restructuring on the Linux part, removed the FHS environment, tested some basic functions (export in different formats, image drag-in, etc.), and it works well so far.
