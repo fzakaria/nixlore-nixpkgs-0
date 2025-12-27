@@ -1,32 +1,31 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qui: init service
-Date: Sat, 27 Dec 2025 16:03:04 +0000
-Message-ID: <472934.rc2649203698@nixpkgs.nixlore.dev>
-In-Reply-To: <472934.patch.f0f48f018dc4@nixpkgs.nixlore.dev>
-References: <472934@nixpkgs.nixlore.dev> <472934.patch.f0f48f018dc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] draupnir: remove usage of mkYarnPackage, modernize, 2.8.0 -> 2.9.0
+Date: Sat, 27 Dec 2025 16:13:39 +0000
+Message-ID: <472990.c3694069082@nixpkgs.nixlore.dev>
+In-Reply-To: <472990@nixpkgs.nixlore.dev>
+References: <472990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#discussion_r2649203698
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472990#issuecomment-3694069082
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/qui.nix b/nixos/modules/services/torrent/qui.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +      openFirewall = mkOption {
-> +        type = bool;
-> +        default = false;
-> +        description = "Open ports in the firewall for qui.";
-> +      };
-> +
-> +      secretFile = mkOption {
-> +        type = path;
+## `nixpkgs-review` result
 
-```suggestion
-        type = path;
-        example = "/etc/secrets/qui.txt";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Example would be nice
+Command: `nixpkgs-review pr 472990 --package draupnir --package nixosTests.draupnir`
+Commit: `d0aedd72757dc7eb244d2b92bfb14287fb7675cc`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.draupnir
+
+  :white_check_mark: 1 package built:
+
+- draupnir
