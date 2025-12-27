@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-float: 8.1.0 -> 8.2.2
-Date: Sat, 27 Dec 2025 20:22:16 +0000
-Message-ID: <474626.patch.63195b0d18a0@nixpkgs.nixlore.dev>
-In-Reply-To: <474626@nixpkgs.nixlore.dev>
-References: <474626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unftp: 0.15.1 -> 0.15.2
+Date: Sat, 27 Dec 2025 20:37:22 +0000
+Message-ID: <474593.c3694210214@nixpkgs.nixlore.dev>
+In-Reply-To: <474593@nixpkgs.nixlore.dev>
+References: <474593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474626/commits/63195b0d18a00ae68ca77e5e9a922b38db1418fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474593#issuecomment-3694210214
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fast-float/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fast-float/package.nix b/pkgs/by-name/fa/fast-float/package.nix
-index e9a5948fbdc4..6558a2dae15a 100644
---- a/pkgs/by-name/fa/fast-float/package.nix
-+++ b/pkgs/by-name/fa/fast-float/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fast-float";
--  version = "8.1.0";
-+  version = "8.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "fastfloat";
-     repo = "fast_float";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kTLmk+mxfdN/+vKdyohcaNSeoAkhJf3uesaBOz123ag=";
-+    hash = "sha256-IZCZZayK3INU5P8HwZvWfOJuRfBrbPYuMQCjgCjHCWE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474593`
+Commit: `b0a2c0c43175cd41ab956fd15c9c57a93f080c09`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unftp
