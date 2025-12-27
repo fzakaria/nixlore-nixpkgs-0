@@ -1,17 +1,15 @@
-From: "vyrwu" <vyrwu@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valkey: 8.1.4 -> 9.0.1
-Date: Sat, 27 Dec 2025 08:27:24 +0000
-Message-ID: <457386.c3693830013@nixpkgs.nixlore.dev>
-In-Reply-To: <457386@nixpkgs.nixlore.dev>
-References: <457386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mockoon: 9.3.0 -> 9.4.0
+Date: Sat, 27 Dec 2025 12:59:03 +0000
+Message-ID: <457381.merged.1766840343@nixpkgs.nixlore.dev>
+In-Reply-To: <457381@nixpkgs.nixlore.dev>
+References: <457381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457386#issuecomment-3693830013
-X-GitHub-Login: vyrwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457381
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the CI runners are stuck, could someone restart them? cc: @mweinelt
-
-We are waiting for this package to enable [Presence support in AnyCable](https://docs.anycable.io/anycable-go/presence).
+Merged into master as 78f0b744e54835e80bf787e164f2e7d471c340fe.
