@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ariang: 1.3.11 -> 1.3.12
-Date: Sat, 27 Dec 2025 20:45:18 +0000
-Message-ID: <472453.merged.1766868318@nixpkgs.nixlore.dev>
-In-Reply-To: <472453@nixpkgs.nixlore.dev>
-References: <472453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.keras: 3.12.0 -> 3.13.0
+Date: Sat, 27 Dec 2025 22:03:12 +0000
+Message-ID: <472153.r3614445339@nixpkgs.nixlore.dev>
+In-Reply-To: <472153@nixpkgs.nixlore.dev>
+References: <472153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472453
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472153#pullrequestreview-3614445339
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b017bd2eca7f7d4e62d825da33ec38d951339e.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
