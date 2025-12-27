@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] unftp: 0.15.1 -> 0.15.2
-Date: Sat, 27 Dec 2025 21:15:43 +0000
-Message-ID: <474632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] mongodb-7_0: modernize, 7.0.26 -> 7.0.28
+Date: Sat, 27 Dec 2025 21:15:44 +0000
+Message-ID: <474588.c3694229948@nixpkgs.nixlore.dev>
+In-Reply-To: <474588@nixpkgs.nixlore.dev>
+References: <474588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474632
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474588#issuecomment-3694229948
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474593.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 474588 --additional-package nixosTests.mongodb`
+Commit: `556578ba07048d3932336c2de98a307b66b5646d`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474632
-base-commit: f41b9b14ab5d4c4968666556c684f9a0b793e8cf
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mongodb
+
+  :white_check_mark: 1 package built:
+
+- mongodb (mongodb-7_0)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mongodb
+
+  :white_check_mark: 1 package built:
+
+- mongodb (mongodb-7_0)
