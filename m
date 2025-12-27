@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.3.2 -> 4.4.0
-Date: Sat, 27 Dec 2025 22:18:23 +0000
-Message-ID: <472702.merged.1766873903@nixpkgs.nixlore.dev>
-In-Reply-To: <472702@nixpkgs.nixlore.dev>
-References: <472702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fonttools: 4.60.1 -> 4.61.1
+Date: Sat, 27 Dec 2025 23:29:21 +0000
+Message-ID: <472584.r3614462464@nixpkgs.nixlore.dev>
+In-Reply-To: <472584@nixpkgs.nixlore.dev>
+References: <472584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472702
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472584#pullrequestreview-3614462464
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 797c360506cf4b0fe216f0b67e3e2f8a2162b57d.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
