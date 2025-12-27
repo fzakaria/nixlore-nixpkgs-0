@@ -1,47 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ua-parser-rs: 0.1.3 -> 0.1.4
-Date: Sat, 27 Dec 2025 22:43:36 +0000
-Message-ID: <474656.patch.b396525042f9@nixpkgs.nixlore.dev>
-In-Reply-To: <474656@nixpkgs.nixlore.dev>
-References: <474656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animeko: fix build with gcc15
+Date: Sat, 27 Dec 2025 22:44:43 +0000
+Message-ID: <474649.c3694273481@nixpkgs.nixlore.dev>
+In-Reply-To: <474649@nixpkgs.nixlore.dev>
+References: <474649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474656/commits/b396525042f96584a10a805422b633538bebda0f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474649#issuecomment-3694273481
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ua-parser/uap-rust/compare/ua-parser-rs-0.1.3...ua-parser-rs-0.1.4
----
- pkgs/development/python-modules/ua-parser-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ua-parser-rs/default.nix b/pkgs/development/python-modules/ua-parser-rs/default.nix
-index a79e9c8c58f0..9f1d8b4ba7d9 100644
---- a/pkgs/development/python-modules/ua-parser-rs/default.nix
-+++ b/pkgs/development/python-modules/ua-parser-rs/default.nix
-@@ -10,20 +10,20 @@
- 
- buildPythonPackage rec {
-   pname = "ua-parser-rs";
--  version = "0.1.3";
-+  version = "0.1.4";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "ua-parser";
-     repo = "uap-rust";
-     tag = "ua-parser-rs-${version}";
--    hash = "sha256-Tro3aPjqDN/9c3wBUDDafDpdYXhHEAHeP8NwoU9a4u0=";
-+    hash = "sha256-8IU4NNW0v2zl6COtL6o7FALxqYNVKBGhERugxpXIN5g=";
-     fetchSubmodules = true;
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-NZpMW8cFXXpkSP8jMcXMiDyfyIuhR5C0TUzBsJVkOEE=";
-+    hash = "sha256-PNkyd9/0DdIqEmXbnw3dZs5ajWSo0rLhjJwRu3H06Cc=";
-   };
- 
-   buildAndTestSubdir = "ua-parser-py";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474649`
+Commit: [`24a904e79eb369aa73cb7bd10bfccd4dfff2ec4d`](https://github.com/NixOS/nixpkgs/commit/24a904e79eb369aa73cb7bd10bfccd4dfff2ec4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24a904e79eb369aa73cb7bd10bfccd4dfff2ec4d..pull/474649/head))
+Merge: [`3c91018eeb188fb0d140069816919fc78ac7edba`](https://github.com/NixOS/nixpkgs/commit/3c91018eeb188fb0d140069816919fc78ac7edba)
+
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/20545170198
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- animeko
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
