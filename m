@@ -1,33 +1,32 @@
 From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] oxlint: add iamanaws as maintainer
-Date: Sat, 27 Dec 2025 23:43:33 +0000
-Message-ID: <474668.patch.28c0293ddefc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixpkgs-hammering: add iamanaws as maintainer
+Date: Sat, 27 Dec 2025 23:43:34 +0000
+Message-ID: <474668.patch.1259f9fc357d@nixpkgs.nixlore.dev>
 In-Reply-To: <474668@nixpkgs.nixlore.dev>
 References: <474668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474668/commits/28c0293ddefca6f36dd5b2f82aa1e2e3f338377e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474668/commits/1259f9fc357d325db55ad0dd286a8e59706e5e20
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Angel J <78835633+Iamanaws@users.noreply.github.com>
-(cherry picked from commit 1a99ca5f243703781452de93e84d8a54457bb74b)
+(cherry picked from commit 2baf62e070b8a4bc2853bc0625015bbe91b6212d)
 ---
- pkgs/by-name/ox/oxlint/package.nix | 2 +-
+ pkgs/by-name/ni/nixpkgs-hammering/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index f604e36a4aec..22215b1749b2 100644
---- a/pkgs/by-name/ox/oxlint/package.nix
-+++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/oxc-project/oxc";
-     changelog = "https://github.com/oxc-project/oxc/releases/tag/${finalAttrs.src.tag}";
+diff --git a/pkgs/by-name/ni/nixpkgs-hammering/package.nix b/pkgs/by-name/ni/nixpkgs-hammering/package.nix
+index efd990d4e0ca..fc69ae546621 100644
+--- a/pkgs/by-name/ni/nixpkgs-hammering/package.nix
++++ b/pkgs/by-name/ni/nixpkgs-hammering/package.nix
+@@ -41,6 +41,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/jtojnar/nixpkgs-hammering";
      license = lib.licenses.mit;
+     mainProgram = "nixpkgs-hammer";
 -    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ iamanaws ];
-     mainProgram = "oxlint";
    };
  })
