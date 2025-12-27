@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routinator: 0.14.2 -> 0.15.1
-Date: Sat, 27 Dec 2025 13:23:56 +0000
-Message-ID: <447481.merged.1766841836@nixpkgs.nixlore.dev>
-In-Reply-To: <447481@nixpkgs.nixlore.dev>
-References: <447481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: add --use-host-network option
+Date: Sat, 27 Dec 2025 14:26:22 +0000
+Message-ID: <447155.c3694010646@nixpkgs.nixlore.dev>
+In-Reply-To: <447155@nixpkgs.nixlore.dev>
+References: <447155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447481
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447155#issuecomment-3694010646
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 290425de52b856f600fcce63346640437fc4559f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2710
