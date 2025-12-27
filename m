@@ -1,15 +1,17 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.46.0 -> 0.46.1
-Date: Sat, 27 Dec 2025 07:02:34 +0000
-Message-ID: <474503.c3693774020@nixpkgs.nixlore.dev>
-In-Reply-To: <474503@nixpkgs.nixlore.dev>
-References: <474503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] winboat: 0.8.7 -> 0.9.0
+Date: Sat, 27 Dec 2025 07:02:44 +0000
+Message-ID: <474471.r3614151645@nixpkgs.nixlore.dev>
+In-Reply-To: <474471@nixpkgs.nixlore.dev>
+References: <474471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474503#issuecomment-3693774020
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474471#pullrequestreview-3614151645
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
