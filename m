@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zkourouma" <zkourouma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versionCheckHook: use current coreutils env
-Date: Sat, 27 Dec 2025 20:14:27 +0000
-Message-ID: <474203.c3694198869@nixpkgs.nixlore.dev>
-In-Reply-To: <474203@nixpkgs.nixlore.dev>
-References: <474203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ivpn-service: Add v2ray support
+Date: Sat, 27 Dec 2025 20:25:20 +0000
+Message-ID: <474377.c3694204125@nixpkgs.nixlore.dev>
+In-Reply-To: <474377@nixpkgs.nixlore.dev>
+References: <474377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474203#issuecomment-3694198869
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474377#issuecomment-3694204125
+X-GitHub-Login: zkourouma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #474625
+it worked locally `[netinf] Shell exec: /nix/store/...-iproute2-6.17.0/bin/ip route` but it was a bit slow. and i may have had `ip` installed anyway for something else. i split the changes into two commits. should i also add the ip binary like we did for the v2ray binary?
