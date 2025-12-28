@@ -1,15 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix broken-string-escape
-Date: Sun, 28 Dec 2025 18:26:22 +0000
-Message-ID: <473065.c3694941225@nixpkgs.nixlore.dev>
-In-Reply-To: <473065@nixpkgs.nixlore.dev>
-References: <473065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove remaining 'with [a-zA-Z]*lib;' from pkgs
+Date: Sun, 28 Dec 2025 19:59:02 +0000
+Message-ID: <473062.rc2649898591@nixpkgs.nixlore.dev>
+In-Reply-To: <473062.rc2638069477@nixpkgs.nixlore.dev>
+References: <473062@nixpkgs.nixlore.dev> <473062.rc2638069477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473065#issuecomment-3694941225
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473062#discussion_r2649898591
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We want the deprecation fix backported to 25.11 and ideally also to 25.05, however for those branches would be to redo the fixes from scratch instead of backporting, and especially to not fix any semantic errors in the derivations (i.e. only do a syntactic transformation) to guarantee there won't be any accidental regressions on stable. The respective maintainers may choose to backport the proper semantic fixes as appropriate, but that needs to be up to their judgement
+> diff --git a/pkgs/by-name/fl/flow-control/build.zig.zon.nix b/pkgs/by-name/fl/flow-control/build.zig.zon.nix
+
+Good point. Posted https://github.com/Cloudef/zig2nix/pull/48
