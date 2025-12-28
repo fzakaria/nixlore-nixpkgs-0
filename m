@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.js-debug-companion: init at 1.1.3
-Date: Sun, 28 Dec 2025 16:56:18 +0000
-Message-ID: <472737.merged.1766940978@nixpkgs.nixlore.dev>
-In-Reply-To: <472737@nixpkgs.nixlore.dev>
-References: <472737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mop: 1.0.0 -> 0-unstable-2025-12-20
+Date: Sun, 28 Dec 2025 17:03:47 +0000
+Message-ID: <472797.rc2649816321@nixpkgs.nixlore.dev>
+In-Reply-To: <472797.rc2649568294@nixpkgs.nixlore.dev>
+References: <472797@nixpkgs.nixlore.dev> <472797.rc2649568294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472737
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472797#discussion_r2649816321
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf875dd072d47b792426165f2f5a46fe1a1b990b.
+> diff --git a/pkgs/by-name/mo/mop/package.nix b/pkgs/by-name/mo/mop/package.nix
+> @@ -4,25 +4,25 @@
+> [...]
+> -    for i in *.go **/*.go; do
+> -        substituteInPlace $i --replace michaeldv/termbox-go nsf/termbox-go
+> -    done
+> -    substituteInPlace Makefile --replace mop/cmd mop/mop
+> -    mv cmd mop
+> +  postPatch = ''
+> +    # unsafe.Slice requires go1.17 or later
+> +    substituteInPlace go.mod --replace-fail 'go 1.15' 'go 1.17'
+
+I can't reproduce it either and get the same error as you, sorry I probably messed something up.
