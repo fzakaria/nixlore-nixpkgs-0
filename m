@@ -1,55 +1,54 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzip: add passthru test
-Date: Sun, 28 Dec 2025 15:10:06 +0000
-Message-ID: <474819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzip: add passthru test
+Date: Sun, 28 Dec 2025 15:10:07 +0000
+Message-ID: <474819.patch.2c8543c3f311@nixpkgs.nixlore.dev>
+In-Reply-To: <474819@nixpkgs.nixlore.dev>
+References: <474819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474819/commits/2c8543c3f311750ea569fdf16bdc629718960ce6
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR needs to go to staging because it depends on #474203.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/tools/compression/gzip/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474819
-base-commit: ca205899185aa819f0f3f9526aec70ceb9f3af01
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index e424c911dfff..11c1ad453ec2 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -6,6 +6,10 @@
+   updateAutotoolsGnuConfigScriptsHook,
+   runtimeShellPackage,
+   directoryListingUpdater,
++  # Tests
++  gzip,
++  less,
++  perl,
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -45,6 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "ZLESS_PROG=zless"
+   ];
+ 
++  nativeCheckInputs = [
++    less
++    perl
++  ];
++  doCheck = false;
++
+   # Many gzip executables are shell scripts that depend upon other gzip
+   # executables being in $PATH.  Rather than try to re-write all the
+   # internal cross-references, just add $out/bin to PATH at the top of
+@@ -62,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
++    tests.makecheck = gzip.overrideAttrs { doCheck = true; };
+     updateScript = directoryListingUpdater {
+       inherit (finalAttrs) pname version;
+       url = "https://ftp.gnu.org/gnu/gzip/";
