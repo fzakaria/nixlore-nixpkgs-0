@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Modular services: no `pkgs`
-Date: Sun, 28 Dec 2025 19:03:28 +0000
-Message-ID: <435092.rc2649873529@nixpkgs.nixlore.dev>
-In-Reply-To: <435092.patch.d88b9464b060@nixpkgs.nixlore.dev>
-References: <435092@nixpkgs.nixlore.dev> <435092.patch.d88b9464b060@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 23:11:19 +0000
+Message-ID: <435092.rc2649983525@nixpkgs.nixlore.dev>
+In-Reply-To: <435092.rc2649873529@nixpkgs.nixlore.dev>
+References: <435092@nixpkgs.nixlore.dev> <435092.rc2649873529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435092#discussion_r2649873529
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435092#discussion_r2649983525
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,15 @@ Content-Transfer-Encoding: 8bit
 > +        # Normally the package services.default attribute combines this, but we
 > +        # don't have that, because this is not a production service. Should it be?
 
-I have strong doubts that gluing services to packages is a good idea. For context and additional detail see [my argument](https://discourse.nixos.org/t/nix-ngi-report-for-2025q1-2025-01-13-2025-04-15/63859) on establishing a notion of "application" that would *have* a "package as defined by Nix (i.e. files with metadata)" and a service module, and whatever else. From that point of view, it's hard to go along with this change, as it complicates invocation for what I consider to be the default scenario -- as a user, I don't want to set `package` explicitly every time I construct a modular service. The argument that one can mix Nixpkgs instances is of questionable value, because you can always do that by overriding a `package` from some calling context that has that alternative Nixpkgs around.
+> because you can always do that by overriding a package from some calling context that has that alternative Nixpkgs around.
+
+Not _always_!
+We'd have to accept conditional on version in some modules, but that's not how any of the codebases are typically set up, whether that's Nixpkgs, or third party repos/flakes. Almost all of those assume that they only have to deal with the `package` version that's in tree or pinned in tree.
+
+> as a user, I don't want to set `package` explicitly every time I construct a modular service.
+
+What is the friction?
+For the user (configuration), they have to identify the service somehow, and `pkgs.foo.services.default` looks fine to me. We could even make that `pkgs.foo.service` if we don't care about "schema" uniformity as much.
+
+Is it friction for the module author? We could reduce indirections and define modules with `finalPackage` and omit the `package` option.
+Since we can't guarantee version interoperability for all services, perhaps we should just get rid of this `package` indirection?
