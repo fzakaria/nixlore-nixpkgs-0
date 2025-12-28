@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] systemd: 258.3 -> 259
-Date: Sun, 28 Dec 2025 14:15:22 +0000
-Message-ID: <472008.c3694778920@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 15:16:03 +0000
+Message-ID: <472008.c3694819266@nixpkgs.nixlore.dev>
 In-Reply-To: <472008@nixpkgs.nixlore.dev>
 References: <472008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472008#issuecomment-3694778920
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472008#issuecomment-3694819266
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais care to look at the musl stuff? It seems musl is now supported in 259 so I feel we can drop a lot off these patches?
+My musl VM does not currently compile as bootstrap tools are broken until https://github.com/NixOS/nixpkgs/pull/473403 gets resolved. Iirc that one is waiting for infra team. Building my own bootstrap tools, i got slightly further, but not super far with gcc 15. I'll need to revisit this, and there is significant work to do.
 
-Can try to have a look but @LordGrimmauld might be a better ask at this point since they actually use musl systemd on NixOS with all its features.
+That said: We *should* be able to just blanket-drop all musl specific patches here.
