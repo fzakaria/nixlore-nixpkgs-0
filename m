@@ -1,20 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipse: v1.1.0 -> v1.2.0
-Date: Sun, 28 Dec 2025 15:47:52 +0000
-Message-ID: <474401.r3614735898@nixpkgs.nixlore.dev>
-In-Reply-To: <474401@nixpkgs.nixlore.dev>
-References: <474401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hol_light: fix broken bash interpreter
+Date: Sun, 28 Dec 2025 16:05:40 +0000
+Message-ID: <474464.rc2649786252@nixpkgs.nixlore.dev>
+In-Reply-To: <474464.rc2649446955@nixpkgs.nixlore.dev>
+References: <474464@nixpkgs.nixlore.dev> <474464.rc2649446955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474401#pullrequestreview-3614735898
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474464#discussion_r2649786252
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/logic/hol_light/default.nix b/pkgs/applications/science/logic/hol_light/default.nix
+> @@ -52,6 +53,11 @@ stdenv.mkDerivation {
+>  
+>    patches = [ ./0004-Fix-compilation-with-camlp5-7.11.patch ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace hol_4.sh hol_4.14.sh holtest holtest_parallel \
+> +      --replace-fail "/bin/bash" "${bash}/bin/bash"
+> +  '';
+> +
 
-This change looks very messy.
-
-1. Options can be placed in inputs, such as enableWayland, enableX11, and add appropriate asserts. This way it is exposed and overridable. After the change you can add overrides to all-packages.nix to let them build like different packages.
-2. The commit message doesn't meet convention in https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions.
+This accomplishes the exact same result in a much cleaner way. Thank you, @Aleksanaa!
