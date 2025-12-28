@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] necesse-server: 1.0.3-20875636 -> 1.1.1-21292486
-Date: Sun, 28 Dec 2025 17:50:26 +0000
-Message-ID: <474679.c3694919065@nixpkgs.nixlore.dev>
-In-Reply-To: <474679@nixpkgs.nixlore.dev>
-References: <474679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmd-server: init at 0.13.0
+Date: Sun, 28 Dec 2025 17:51:30 +0000
+Message-ID: <474652.r3614772822@nixpkgs.nixlore.dev>
+In-Reply-To: <474652@nixpkgs.nixlore.dev>
+References: <474652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474679#issuecomment-3694919065
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474652#pullrequestreview-3614772822
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n0rc wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: n0rc is a maintainer of all touched packages.
+few small additions but looks good to me otherwise. thank you for your contribution! nice work!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+(side note: having pname and src in the let block is a bit unorthodox but since its purely stylistic its just a personal nitpick. my preference is to put them inside `buildGoModule` and just have the version in the let block, but this isn't a blocking request and you can leave it how it is if you prefer)
