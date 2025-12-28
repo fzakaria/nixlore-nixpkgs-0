@@ -1,42 +1,51 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
-Date: Sun, 28 Dec 2025 23:49:41 +0000
-Message-ID: <474601.rc2650000269@nixpkgs.nixlore.dev>
-In-Reply-To: <474601.patch.58c1eb6eae88@nixpkgs.nixlore.dev>
-References: <474601@nixpkgs.nixlore.dev> <474601.patch.58c1eb6eae88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varunastra: init at 1.1
+Date: Sun, 28 Dec 2025 23:51:00 +0000
+Message-ID: <474779.c3695147734@nixpkgs.nixlore.dev>
+In-Reply-To: <474779@nixpkgs.nixlore.dev>
+References: <474779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#discussion_r2650000269
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474779#issuecomment-3695147734
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
+## `nixpkgs-review` result
 
-```suggestion
-  } // (lib.optionalAttrs config.allowAliases {
-    wrapper =
-      let
-        mpv' = mpv;
-      in
-      {
-        mpv,
-        extraMakeWrapperArgs ? [ ],
-        youtubeSupport ? true,
-        scripts ? [ ],
-        extraUmpvWrapperArgs ? [ ],
-      }:
-      lib.warn "mpv-unwrapped.wrapper has been replaced with mpv.override" mpv'.override {
-        mpv-unwrapped = mpv;
-        inherit
-          extraMakeWrapperArgs
-          youtubeSupport
-          scripts
-          extraUmpvWrapperArgs
-          ;
-      }; # added 2025-12-28
-  });
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-and add `mpv` to the call args at the top of this file. i can take care of removing this alias after the next release cut. there's precedent for passthru aliases in e.g. pkgs/by-name/gr/greetd/package.nix, although this one _is_ unique in being a function.
+Command: `nixpkgs-review pr 474779`
+Commit: [`66e60c84853d65a94993263785d3914945111a24`](https://github.com/NixOS/nixpkgs/commit/66e60c84853d65a94993263785d3914945111a24) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66e60c84853d65a94993263785d3914945111a24..pull/474779/head))
+Merge: [`725f429033a312d320850e6b2a9857e6889d304c`](https://github.com/NixOS/nixpkgs/commit/725f429033a312d320850e6b2a9857e6889d304c)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/20561188123
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- varunastra
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- varunastra
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- varunastra
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- varunastra
