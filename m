@@ -1,53 +1,15 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.reason-react: 0.16.0 -> {0.16.0,0.17.0} depending on ppxlib version
-Date: Sun, 28 Dec 2025 01:41:52 +0000
-Message-ID: <474694.patch.d73a7751495c@nixpkgs.nixlore.dev>
-In-Reply-To: <474694@nixpkgs.nixlore.dev>
-References: <474694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] moodle: 5.0 -> 5.0.4
+Date: Sun, 28 Dec 2025 01:42:04 +0000
+Message-ID: <474687.merged.1766886124@nixpkgs.nixlore.dev>
+In-Reply-To: <474687@nixpkgs.nixlore.dev>
+References: <474687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474694/commits/d73a7751495cb0c6769fa7ffcaa704ba068431cb
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474687
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/reason-react/ppx.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/reason-react/ppx.nix b/pkgs/development/ocaml-modules/reason-react/ppx.nix
-index 1df0a25207b4..578a35604678 100644
---- a/pkgs/development/ocaml-modules/reason-react/ppx.nix
-+++ b/pkgs/development/ocaml-modules/reason-react/ppx.nix
-@@ -3,15 +3,21 @@
-   fetchurl,
-   lib,
-   ppxlib,
-+  version ? if lib.versionAtLeast ppxlib.version "0.36" then "0.17.0" else "0.16.0",
- }:
- 
- buildDunePackage (finalAttrs: {
-   pname = "reason-react-ppx";
--  version = "0.16.0";
-+  inherit version;
-   minimalOCamlVersion = "4.14";
-   src = fetchurl {
-     url = "https://github.com/reasonml/reason-react/releases/download/${finalAttrs.version}/reason-react-${finalAttrs.version}.tbz";
--    hash = "sha256-esPB+mvHHTQ3mUYILrkOjMELJxRDIsWleFcxIwOPQ1w=";
-+    hash =
-+      {
-+        "0.16.0" = "sha256-esPB+mvHHTQ3mUYILrkOjMELJxRDIsWleFcxIwOPQ1w=";
-+        "0.17.0" = "sha256-ArZ6CL1UjcGYPBvGnvQX7Qa16+mQT3T8mETHprT/MYw=";
-+      }
-+      ."${finalAttrs.version}";
-   };
-   buildInputs = [ ppxlib ];
-   doCheck = false; # Needs to run in reason-react, see default.nix
-@@ -20,6 +26,5 @@ buildDunePackage (finalAttrs: {
-     homepage = "https://github.com/reasonml/reason-react";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vog ];
--    broken = lib.versionAtLeast ppxlib.version "0.36";
-   };
- })
+Merged into release-25.05 as 917ae4bbc5534eaa443c22b25ef35364b333bdcd.
