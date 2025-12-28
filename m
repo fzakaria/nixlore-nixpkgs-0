@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shuvashish76" <shuvashish76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slade-unstable: 3.2.9-unstable-2025-12-01 -> 3.2.9-unstable-2025-12-26
-Date: Sun, 28 Dec 2025 07:45:02 +0000
-Message-ID: <474740.patch.22adb78c5354@nixpkgs.nixlore.dev>
-In-Reply-To: <474740@nixpkgs.nixlore.dev>
-References: <474740@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pyglossary_5.1.1_=E2=86=92_5.2.1?=
+Date: Sun, 28 Dec 2025 07:47:15 +0000
+Message-ID: <474741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474740/commits/22adb78c5354e3f5f0b6cc7b6ec494da5bd7dab3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474741
+X-GitHub-Login: shuvashish76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slade-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sl/slade-unstable/package.nix b/pkgs/by-name/sl/slade-unstable/package.nix
-index 2193cca056ca..3de4868c10a0 100644
---- a/pkgs/by-name/sl/slade-unstable/package.nix
-+++ b/pkgs/by-name/sl/slade-unstable/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation {
-   pname = "slade";
--  version = "3.2.9-unstable-2025-12-01";
-+  version = "3.2.9-unstable-2025-12-26";
- 
-   src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
--    rev = "e76a6921b3295d34066f5ceedad9d3604b0354c3";
--    hash = "sha256-BwxooUtblNa9fdZ62hgxh6RU0g1reCJrEMV77A8Y9dQ=";
-+    rev = "23c0c881780316304e4441e3f910f9db2b1ea2f9";
-+    hash = "sha256-egzcc1rqlZdUAjyumHXqmL6XP3G6YzkS2iaX48ZBJiA=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.05)
+
+### Package name
+
+pyglossary
+
+### Upstream version
+
+5.2.1
+
+### Nixpkgs version
+
+5.1.1
+
+### Changelog
+
+https://github.com/ilius/pyglossary/releases/tag/5.2.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@doronbehar
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474741
