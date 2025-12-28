@@ -1,15 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: 1.3.0 -> 1.3.1
-Date: Sun, 28 Dec 2025 11:21:03 +0000
-Message-ID: <474491.c3694668318@nixpkgs.nixlore.dev>
-In-Reply-To: <474491@nixpkgs.nixlore.dev>
-References: <474491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 2.20.0 -> 3.0.0
+Date: Sun, 28 Dec 2025 11:28:01 +0000
+Message-ID: <474143.c3694672504@nixpkgs.nixlore.dev>
+In-Reply-To: <474143@nixpkgs.nixlore.dev>
+References: <474143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474491#issuecomment-3694668318
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474143#issuecomment-3694672504
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Yeah I think they have been filed concurrently and the bot does not automatically close stuff that is a duplicate when that duplicate is merged... I don't think that it is a major problem, actually. Just a bit annoying, but not harmful at all.
