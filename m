@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro: 0.7.21 -> 0.8.0
-Date: Sun, 28 Dec 2025 00:54:00 +0000
-Message-ID: <474545.merged.1766883240@nixpkgs.nixlore.dev>
-In-Reply-To: <474545@nixpkgs.nixlore.dev>
-References: <474545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.fcitx5-qt: 5.1.11 -> 5.1.12
+Date: Sun, 28 Dec 2025 03:41:57 +0000
+Message-ID: <474550.c3694422651@nixpkgs.nixlore.dev>
+In-Reply-To: <474550@nixpkgs.nixlore.dev>
+References: <474550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474550#issuecomment-3694422651
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62819fe39158e7b7207a05b09ade923eef245d44.
+Done in: https://github.com/NixOS/nixpkgs/pull/474549
