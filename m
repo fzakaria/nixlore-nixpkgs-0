@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protege-distribution: 5.6.3 -> 5.6.8
-Date: Sun, 28 Dec 2025 05:35:00 +0000
-Message-ID: <474502.c3694473062@nixpkgs.nixlore.dev>
-In-Reply-To: <474502@nixpkgs.nixlore.dev>
-References: <474502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bsol-grub2-theme: init at 1.0
+Date: Sun, 28 Dec 2025 05:35:33 +0000
+Message-ID: <474472.rc2649491056@nixpkgs.nixlore.dev>
+In-Reply-To: <474472.patch.bcb384982a95@nixpkgs.nixlore.dev>
+References: <474472@nixpkgs.nixlore.dev> <474472.patch.bcb384982a95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474502#issuecomment-3694473062
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474472#discussion_r2649491056
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bs/bsol-grub2-theme/package.nix b/pkgs/by-name/bs/bsol-grub2-theme/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    cp -r bsol/ $out/
+> +  '';
+> +
+> +  # Allow auto-update using `nixpkgs-update` ran by the update bot
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "grub2 blue-screen-of-life theme";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6211
+This description should be improved to fit our [requirements](https://nixos.org/manual/nixpkgs/unstable/#var-meta-description).
