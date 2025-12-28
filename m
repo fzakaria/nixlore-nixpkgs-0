@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] speechd: refactor and small improvements
-Date: Sun, 28 Dec 2025 14:49:48 +0000
-Message-ID: <470797.closed.1766933388@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 14:49:49 +0000
+Message-ID: <470797.reopened.1766933389@nixpkgs.nixlore.dev>
 In-Reply-To: <470797@nixpkgs.nixlore.dev>
 References: <470797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
