@@ -1,18 +1,31 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] footage: don't build on darwin
-Date: Sat, 27 Dec 2025 19:57:03 +0000
-Message-ID: <471127.c3694189515@nixpkgs.nixlore.dev>
-In-Reply-To: <471127@nixpkgs.nixlore.dev>
-References: <471127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshutdown: init at 0-unstable-2026-01-11
+Date: Sun, 28 Dec 2025 00:05:33 +0000
+Message-ID: <471442.rc2649390338@nixpkgs.nixlore.dev>
+In-Reply-To: <471442.patch.daf2f4b9b885@nixpkgs.nixlore.dev>
+References: <471442@nixpkgs.nixlore.dev> <471442.patch.daf2f4b9b885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471127#issuecomment-3694189515
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471442#discussion_r2649390338
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just saw this in the Nixpkgs manual:
-> The difference between a package being unsupported on some system and being broken is admittedly a bit fuzzy. If a program ought to work on a certain platform, but doesn’t, the platform should be included in meta.platforms, but marked as broken with e.g. meta.broken = !hostPlatform.isWindows. Of course, this begs the question of what “ought” means exactly. That is left to the package maintainer.
+> diff --git a/pkgs/by-name/hy/hyprshutdown/package.nix b/pkgs/by-name/hy/hyprshutdown/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  hyprgraphics,
+> +  cairo,
+> +  nix-update-script,
+> +}:
+> +
+> +gcc15Stdenv.mkDerivation (finalAttrs: {
+> +  pname = "hyprshutdown";
+> +  version = "0.1.0";
 
-I don't think I have a preference between using `meta.broken` or `meta.badPlatforms`.
+```suggestion
+  version = "0-unstable-2025-12-07";
+```
+
+This is the correct syntax for the version (`latest version`-unstable-`YYYY`-`MM`-`DD`)
