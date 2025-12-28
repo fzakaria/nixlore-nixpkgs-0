@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqls: 0.2.28 -> 0.2.30
-Date: Sun, 28 Dec 2025 19:01:29 +0000
-Message-ID: <474866.patch.40e8129be494@nixpkgs.nixlore.dev>
-In-Reply-To: <474866@nixpkgs.nixlore.dev>
-References: <474866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helium: init at 5.1.2
+Date: Sun, 28 Dec 2025 19:02:07 +0000
+Message-ID: <474865.c3694965920@nixpkgs.nixlore.dev>
+In-Reply-To: <474865@nixpkgs.nixlore.dev>
+References: <474865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474866/commits/40e8129be494ea3bcceff31595d7804b642c6b9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474865#issuecomment-3694965920
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Replaces: https://github.com/NixOS/nixpkgs/pull/382605
 
-diff --git a/pkgs/by-name/sq/sqls/package.nix b/pkgs/by-name/sq/sqls/package.nix
-index 13d3e55ad6cc..44af7f46ceab 100644
---- a/pkgs/by-name/sq/sqls/package.nix
-+++ b/pkgs/by-name/sq/sqls/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "sqls";
--  version = "0.2.28";
-+  version = "0.2.30";
- 
-   src = fetchFromGitHub {
-     owner = "sqls-server";
-     repo = "sqls";
-     rev = "v${version}";
--    hash = "sha256-b3zLyj2n+eKOPBRooS68GfM0bsiTVXDblYKyBYKiYug=";
-+    hash = "sha256-vsU0EZZ7Wwo2esv7StmSB4DbQXCwp4Mi+KsylCL0WcM=";
-   };
- 
--  vendorHash = "sha256-6IFJvdT7YLnWsg7Icd3nKXXHM6TZKZ+IG9nEBosRCwA=";
-+  vendorHash = "sha256-BSGKFSw/ReeADnB3FuEJoxstkCcJx434vNaFf5A+Gbw=";
- 
-   ldflags = [
-     "-s"
+@Jo-Blade if you would like to be added as a maintainer, let me know
