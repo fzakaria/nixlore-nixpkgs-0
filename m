@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] projectm-sdl-cpp: 0-unstable-2025-10-17 -> 0-unstable-2025-12-27
-Date: Sun, 28 Dec 2025 23:48:53 +0000
-Message-ID: <474913.patch.e245221d9e90@nixpkgs.nixlore.dev>
-In-Reply-To: <474913@nixpkgs.nixlore.dev>
-References: <474913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gpac-unstable: 2.4-unstable-2025-10-26 -> 2.4.0-unstable-2025-12-23
+Date: Sun, 28 Dec 2025 23:51:47 +0000
+Message-ID: <474902.c3695148168@nixpkgs.nixlore.dev>
+In-Reply-To: <474902@nixpkgs.nixlore.dev>
+References: <474902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474913/commits/e245221d9e9060fbcb37ecd648a36bb3498788e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474902#issuecomment-3695148168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/projectm-sdl-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thesn10 wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-index f5b99b1af790..be208bacb07d 100644
---- a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-+++ b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "projectm-sdl-cpp";
--  version = "0-unstable-2025-10-17";
-+  version = "0-unstable-2025-12-27";
- 
-   src = fetchFromGitHub {
-     owner = "projectM-visualizer";
-     repo = "frontend-sdl-cpp";
--    rev = "72e5632897c9d9bef452c679d3cbe8c7b4bb4157";
--    hash = "sha256-uO2+CX2DqVn6NdcZhBlKFIPuUQpz6N8LazG3ALJTSx0=";
-+    rev = "0231108c9574c7ba04490fe0036b314f7f37ca6e";
-+    hash = "sha256-NSwy0pJeJpqRxQI451J2kdevNt5EWUF4REhsmF0HS3w=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: thesn10 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thesn10 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
