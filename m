@@ -1,16 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlauncher: 0.1.3 -> 0.1.4
-Date: Sun, 28 Dec 2025 17:54:07 +0000
-Message-ID: <474638.c3694921421@nixpkgs.nixlore.dev>
-In-Reply-To: <474638@nixpkgs.nixlore.dev>
-References: <474638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] necesse-server: 1.0.3-20875636 -> 1.1.1-21292486
+Date: Sun, 28 Dec 2025 17:55:35 +0000
+Message-ID: <474679.merged.1766944535@nixpkgs.nixlore.dev>
+In-Reply-To: <474679@nixpkgs.nixlore.dev>
+References: <474679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474638#issuecomment-3694921421
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why, but this wasn't shown for me, when I searched for duplicates. My bad.
-Have a great day!
+Merged into master as 6ab9745ee4fca794de7ee5c79300de02d19b4390.
