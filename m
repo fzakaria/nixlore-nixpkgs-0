@@ -1,19 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] ceph: fix build with gcc 15
-Date: Sun, 28 Dec 2025 16:06:51 +0000
-Message-ID: <474511.r3614742277@nixpkgs.nixlore.dev>
-In-Reply-To: <474511@nixpkgs.nixlore.dev>
-References: <474511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipse: v1.1.0 -> v1.2.0
+Date: Sun, 28 Dec 2025 16:10:47 +0000
+Message-ID: <474401.c3694856321@nixpkgs.nixlore.dev>
+In-Reply-To: <474401@nixpkgs.nixlore.dev>
+References: <474401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474511#pullrequestreview-3614742277
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474401#issuecomment-3694856321
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-OfBorg results look good to me.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+It should be `clipse: 1.1.0 -> 1.2.0`
