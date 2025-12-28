@@ -1,27 +1,15 @@
 From: "lenianiva" <lenianiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] concourse: init at 7.14.2
-Date: Thu, 25 Dec 2025 18:20:31 +0000
-Message-ID: <440052.rc2647202683@nixpkgs.nixlore.dev>
-In-Reply-To: <440052.rc2646943081@nixpkgs.nixlore.dev>
-References: <440052@nixpkgs.nixlore.dev> <440052.rc2646943081@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 07:45:34 +0000
+Message-ID: <440052.closed.1766907934@nixpkgs.nixlore.dev>
+In-Reply-To: <440052@nixpkgs.nixlore.dev>
+References: <440052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052#discussion_r2647202683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440052
 X-GitHub-Login: lenianiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/concourse/worker.nix b/nixos/modules/services/continuous-integration/concourse/worker.nix
-> @@ -0,0 +1,220 @@
-> [...]
-> +          CONCOURSE_CONTAINERD_CNI_PLUGINS_DIR = "${pkgs.cni-plugins}/bin";
-> +        }
-> +        // lib.optionalAttrs useGuardian {
-> +          CONCOURSE_GARDEN_BIN = cfg.runtime.bin;
-> +          CONCOURSE_GARDEN_CONFIG = cfg.runtime.configFile;
-> +          CONCOURSE_GARDEN_DNS_SERVER = cfg.runtime.dnsServer;
-> +        }
-> +        // cfg.environment;
-
-see above. I don't think it is a better idea that what we have now.
+Closed without merging.
