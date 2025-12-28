@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.uvloop: skip flakey test_cancel_post_init
-Date: Sun, 28 Dec 2025 09:32:59 +0000
-Message-ID: <473859.c3694604085@nixpkgs.nixlore.dev>
-In-Reply-To: <473859@nixpkgs.nixlore.dev>
-References: <473859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.11.6 -> 1.12.0
+Date: Sun, 28 Dec 2025 10:10:09 +0000
+Message-ID: <473711.merged.1766916609@nixpkgs.nixlore.dev>
+In-Reply-To: <473711@nixpkgs.nixlore.dev>
+References: <473711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473859#issuecomment-3694604085
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473711
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that uvloop still appears broken on darwin and py314 I think we should guard the rebuilds around that and merge.
-
-Thanks for reporting this upstream.
-
-Edit: Prepared in https://github.com/NixOS/nixpkgs/pull/474758
+Merged into master as 7ec2fe22c9c1dd83c60bdd465db35f89cacbd111.
