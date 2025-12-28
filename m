@@ -1,55 +1,72 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.iswap-nvim: init at 0-unstable-2024-05-23
-Date: Sun, 28 Dec 2025 21:31:28 +0000
-Message-ID: <474887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.iswap-nvim: init at 0-unstable-2024-05-23
+Date: Sun, 28 Dec 2025 21:31:29 +0000
+Message-ID: <474887.patch.19ae2996bfe3@nixpkgs.nixlore.dev>
+In-Reply-To: <474887@nixpkgs.nixlore.dev>
+References: <474887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474887/commits/19ae2996bfe3a8401ba04fbcf05a455bfa701506
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [iswap.nvim](https://github.com/mizlan/iswap.nvim), a Neovim plugin to interactively select and swap function arguments, list elements, function parameters, and more.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/mizlan/iswap.nvim
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474887
-base-commit: 4c99109129bbb197a1b62e41da8705763c3669e3
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 3628d4089aad..e6269dcfa0d1 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6974,6 +6974,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  iswap-nvim = buildVimPlugin {
++    pname = "iswap.nvim";
++    version = "0-unstable-2024-05-23";
++    src = fetchFromGitHub {
++      owner = "mizlan";
++      repo = "iswap.nvim";
++      rev = "e02cc91f2a8feb5c5a595767d208c54b6e3258ec";
++      hash = "sha256-lAYHvz23f9nJ6rb0NIm+1aq0Vr0SwjPVitPuROtUS2A=";
++    };
++    meta.homepage = "https://github.com/mizlan/iswap.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   jdaddy-vim = buildVimPlugin {
+     pname = "jdaddy.vim";
+     version = "1.0-unstable-2014-02-22";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 42f57650808f..a3d48814510a 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1530,6 +1530,10 @@ assertNoAdditions {
+     dependencies = [ self.nvim-treesitter ];
+   };
+ 
++  iswap-nvim = super.iswap-nvim.overrideAttrs {
++    dependencies = [ self.nvim-treesitter ];
++  };
++
+   jdd-nvim = super.jdd-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 783a6c916d7f..ba79c4cdc707 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -534,6 +534,7 @@ https://github.com/neutaaaaan/iosvkem/,,
+ https://github.com/twerth/ir_black/,,
+ https://github.com/Vigemus/iron.nvim/,HEAD,
+ https://github.com/haya14busa/is.vim/,,
++https://github.com/mizlan/iswap.nvim/,HEAD,
+ https://github.com/vim-scripts/jdaddy.vim/,,
+ https://github.com/mahyarmirrashed/jdd.nvim/,HEAD,
+ https://github.com/davidhalter/jedi-vim/,,
