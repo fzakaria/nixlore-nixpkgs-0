@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chillcicada" <2210227279@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] reqable: 2.33.12 -> 3.0.30; fix settings schema; adopted
-Date: Sun, 28 Dec 2025 11:26:20 +0000
-Message-ID: <474778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reqable: 2.33.12 -> 3.0.30; fix settings schema; adopted
+Date: Sun, 28 Dec 2025 11:26:21 +0000
+Message-ID: <474778.patch.ca2492703cdd@nixpkgs.nixlore.dev>
+In-Reply-To: <474778@nixpkgs.nixlore.dev>
+References: <474778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474778/commits/ca2492703cdddd9fc3ce4cb3b71796d63f991e59
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469638.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a8d11dbf6a34306f19ce3b68393c1eaef7991d96)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474778
-base-commit: eba435cd076bfb15cd0a5a2e77fd015292c17d50
+ pkgs/by-name/re/reqable/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/re/reqable/package.nix b/pkgs/by-name/re/reqable/package.nix
+index 4c201ef4673b..80d88007cb64 100644
+--- a/pkgs/by-name/re/reqable/package.nix
++++ b/pkgs/by-name/re/reqable/package.nix
+@@ -28,11 +28,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "reqable";
+-  version = "2.33.12";
++  version = "3.0.30";
+ 
+   src = fetchurl {
+     url = "https://github.com/reqable/reqable-app/releases/download/${finalAttrs.version}/reqable-app-linux-x86_64.deb";
+-    hash = "sha256-LCHeJUzTRjl/lh3PWygZV0Rd3AxJEGlTkVrI/5l+Go4=";
++    hash = "sha256-tqeTcM0+RClOgWY72NJAFJAe62zbqAtdsIe//nZ3Kjs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -75,7 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
+   preFixup = ''
+     mkdir $out/bin
+     makeWrapper $out/share/reqable/reqable $out/bin/reqable \
+-      --prefix LD_LIBRARY_PATH : $out/share/reqable/lib
++      --prefix LD_LIBRARY_PATH : $out/share/reqable/lib \
++      --set GIO_MODULE_DIR "${glib.out}/lib/gio/modules"
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -83,10 +84,12 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Generation API debugging and testing one-stop solution";
+     homepage = "https://reqable.com";
++    downloadPage = "https://github.com/reqable/reqable-app/releases";
++    changelog = "https://github.com/reqable/reqable-app/releases/tag/${finalAttrs.version}";
+     mainProgram = "reqable";
+     license = lib.licenses.unfree;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ chillcicada ];
+     platforms = [ "x86_64-linux" ];
+   };
+ })
