@@ -1,45 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gus" <58223632+thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/69] vscode-extensions.rooveterinaryinc.roo-cline: 3.36.6 -> 3.38.0
-Date: Sun, 28 Dec 2025 20:27:23 +0000
-Message-ID: <474878.patch.cf594640fb5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/69] witr: init at 0.1.0
+Date: Sun, 28 Dec 2025 20:27:24 +0000
+Message-ID: <474878.patch.31bea2379f97@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/cf594640fb5cd823eb466b45851b2cd1a006b096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/31bea2379f97a12017e27629234aa23febc613eb
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extensions/rooveterinaryinc.roo-cline/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wi/witr/package.nix | 56 ++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/wi/witr/package.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-index 6dc1150dcb77..cb81e627a1bc 100644
---- a/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rooveterinaryinc.roo-cline/default.nix
-@@ -14,19 +14,19 @@ let
-   vsix = stdenvNoCC.mkDerivation (finalAttrs: {
-     name = "roo-code-${finalAttrs.version}.vsix";
-     pname = "roo-code-vsix";
--    version = "3.36.6";
-+    version = "3.38.0";
- 
-     src = fetchFromGitHub {
-       owner = "RooCodeInc";
-       repo = "Roo-Code";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-bb6IXi88TPqXnC5eCXj7G0y7xO4yOJWSp1frHkLRwH0=";
-+      hash = "sha256-ppgttz+kmhbQMcjO41mRRxEWcVt/xd5pb5XSolK5IpA=";
-     };
- 
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
-       fetcherVersion = 2;
--      hash = "sha256-YfDWspdDBiEWiGuitqZLChntVHFly4O2HE/eKVL/ZGY=";
-+      hash = "sha256-92jZZg632IUh88SsnAbEZqczQZ7ytT5NKrv7tJySzyE=";
-     };
- 
-     nativeBuildInputs = [
+diff --git a/pkgs/by-name/wi/witr/package.nix b/pkgs/by-name/wi/witr/package.nix
+new file mode 100644
+index 000000000000..d418d3fd4144
+--- /dev/null
++++ b/pkgs/by-name/wi/witr/package.nix
+@@ -0,0 +1,56 @@
++{
++  fetchFromGitHub,
++  buildGoModule,
++  installShellFiles,
++  lib,
++}:
++buildGoModule (finalAttrs: {
++  pname = "witr";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "pranshuparmar";
++    repo = "witr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RA3dTTprYL6kmSiADqm2uR2QbFebpKPoOE3oyfGiNuI=";
++    # populate values that require us to use git. By doing this in postFetch we
++    # can delete .git afterwards and maintain better reproducibility of the src.
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse HEAD > $out/COMMIT
++      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  vendorHash = null;
++
++  # temporary, until go 1.25.5 is merged from staging-next to master
++  postPatch = ''
++    substituteInPlace go.mod --replace-fail 'go 1.25.5' 'go 1.25.4'
++  '';
++
++  ldflags = [
++    "-X main.version=v${finalAttrs.version}"
++  ];
++
++  preBuild = ''
++    ldflags+=" -X=main.commit=$(cat COMMIT)"
++    ldflags+=" -X=main.buildDate=$(cat SOURCE_DATE_EPOCH)"
++  '';
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage docs/witr.1
++  '';
++
++  meta = {
++    description = "Command-line tool to find out why processes are running";
++    homepage = "https://github.com/pranshuparmar/witr";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ thegu5 ];
++    mainProgram = "witr";
++  };
++})
