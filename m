@@ -1,19 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] footage: don't build on darwin
-Date: Sun, 28 Dec 2025 14:57:14 +0000
-Message-ID: <471127.c3694805984@nixpkgs.nixlore.dev>
-In-Reply-To: <471127@nixpkgs.nixlore.dev>
-References: <471127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Imapsync: 2.290 -> 2.314
+Date: Sun, 28 Dec 2025 16:45:51 +0000
+Message-ID: <471264.c3694878699@nixpkgs.nixlore.dev>
+In-Reply-To: <471264@nixpkgs.nixlore.dev>
+References: <471264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471127#issuecomment-3694805984
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471264#issuecomment-3694878699
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You still didn't answer my question: Have you tested on darwin to ensure it didn't work, or have you found any notice from upstream that support for darwin was unintended?
+## `nixpkgs-review` result
 
-> [This line](https://gitlab.com/adhami3310/Footage/-/blob/v1.3.2/Cargo.toml?ref_type=tags#L20) pulls in the `gdk4-x11` crate which from what I understand does not work on macOS. I am a bit out of my depth...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Cargo.lock is universal and it gets the same result on every platform. That also means it will pull in all dependencies.
+Command: `nixpkgs-review pr 471264`
+Commit: `624d38ed07fd97d87a6250bbf72b57256d55e65c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- imapsync
+- perl538Packages.HTTPDaemonSSL
+- perl538Packages.HTTPDaemonSSL.devdoc
+- perlPackages.HTTPDaemonSSL (perl540Packages.HTTPDaemonSSL)
+- perlPackages.HTTPDaemonSSL.devdoc (perl540Packages.HTTPDaemonSSL.devdoc)
