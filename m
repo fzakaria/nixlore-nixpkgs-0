@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnd: 0.65 -> 0.66
-Date: Sun, 28 Dec 2025 09:13:02 +0000
-Message-ID: <474753.patch.2ae96b9c78ff@nixpkgs.nixlore.dev>
-In-Reply-To: <474753@nixpkgs.nixlore.dev>
-References: <474753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.inspection-testing: mark broken in pkgsStatic
+Date: Sun, 28 Dec 2025 09:13:18 +0000
+Message-ID: <474609.c3694592653@nixpkgs.nixlore.dev>
+In-Reply-To: <474609@nixpkgs.nixlore.dev>
+References: <474609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474753/commits/2ae96b9c78ff0fdec539ecd3178eca7c65a681b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474609#issuecomment-3694592653
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nn/nnd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Since we have `enableExternalInterpreter` for the generic builder we _could_ use this in an override where we disable that, right?
 
-diff --git a/pkgs/by-name/nn/nnd/package.nix b/pkgs/by-name/nn/nnd/package.nix
-index f8e871dd752a..2c028872621c 100644
---- a/pkgs/by-name/nn/nnd/package.nix
-+++ b/pkgs/by-name/nn/nnd/package.nix
-@@ -8,16 +8,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nnd";
--  version = "0.65";
-+  version = "0.66";
- 
-   src = fetchFromGitHub {
-     owner = "al13n321";
-     repo = "nnd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fOCPxNkQKHVfaumds4G4+0GL8CtBa5UyuG2IzllUS3Q=";
-+    hash = "sha256-92M5HSkXxlup+4vuQlf2AYIhYfIpRc5yGFgRcpLnHQY=";
-   };
- 
--  cargoHash = "sha256-bNlC8yHiA6EBX2TK4QBvSp01+FjxRFr1/pSm1T/SFNU=";
-+  cargoHash = "sha256-lS/nfRuf5u6+0ZBbuBfeQNU6G4jDWj02OBie7LxpYsc=";
- 
-   meta = {
-     description = "Debugger for Linux";
+No, it is only possible to inspect arguments insofar they have been given explicitly via the overriding interface. It is a shortcoming of `haskellPackages.mkDerivation` that the effective arguments aren't properly inspectable.
+
+In any case what I wanted to avoid for now was another mechanism for disabling inspection-testing given we already have one, but I agree that this could probably be refactored to be cleaner.
