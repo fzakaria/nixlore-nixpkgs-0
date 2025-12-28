@@ -1,24 +1,21 @@
 From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gparted: add full variant
-Date: Sun, 28 Dec 2025 14:46:51 +0000
-Message-ID: <474460.rc2649743859@nixpkgs.nixlore.dev>
-In-Reply-To: <474460.rc2649484021@nixpkgs.nixlore.dev>
-References: <474460@nixpkgs.nixlore.dev> <474460.rc2649484021@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 14:48:38 +0000
+Message-ID: <474460.c3694800342@nixpkgs.nixlore.dev>
+In-Reply-To: <474460@nixpkgs.nixlore.dev>
+References: <474460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474460#discussion_r2649743859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474460#issuecomment-3694800342
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gparted/package.nix b/pkgs/by-name/gp/gparted/package.nix
-> @@ -83,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
->             gnugrep
->             mtools
->             dosfstools
-> +           f2fs-tools
->             xhost
->           ]
+I also added every dependencies listed in `View` > `File System Support`
 
-Good idea, i didn't known that we can override any key given to `mkDerivation`
+Except `reiser4progs` with is marked as broken
+
+|Before|After|
+|:--:|:--:|
+|https://github.com/user-attachments/assets/340803e4-1d62-4c31-b76a-dbfdcf85f599|https://github.com/user-attachments/assets/c4a0bef4-bf6b-4747-b339-2f85b6b6f868|
