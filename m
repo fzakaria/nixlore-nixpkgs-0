@@ -1,55 +1,50 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stalwart-mail: 0.14.1 -> 0.15.2; stalwart-mail.webadmin: 0.1.32 -> 0.1.35
-Date: Sun, 28 Dec 2025 14:11:09 +0000
-Message-ID: <474810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stalwart-mail: 0.14.1 -> 0.15.2
+Date: Sun, 28 Dec 2025 14:11:10 +0000
+Message-ID: <474810.patch.082ebd2cd078@nixpkgs.nixlore.dev>
+In-Reply-To: <474810@nixpkgs.nixlore.dev>
+References: <474810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474810/commits/082ebd2cd078196b04384eb1103f15a54cf5ba9f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/473375
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/stalwart-mail/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474810
-base-commit: bfb9c9917b5f87933db228bd9a1dcc36fc8fdda2
+diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+index 89f81f4a97cf..a86d8bc79d01 100644
+--- a/pkgs/by-name/st/stalwart-mail/package.nix
++++ b/pkgs/by-name/st/stalwart-mail/package.nix
+@@ -21,16 +21,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
+-  version = "0.14.1";
++  version = "0.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "stalwartlabs";
+     repo = "stalwart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Wsk4n6jLOAFhxYb5Hw8XvQem0xccGGoD729nRz3bRF0=";
++    hash = "sha256-+DAm+P5c8xe1EGinqjOj9AmmkIYyrzTPE0ZXxkddUiQ=";
+   };
+ 
+-  cargoHash = "sha256-LFXpv8/rHQwzdKEyS4VplQSwFUnZrgv0qDIhZUOGfpo=";
++  cargoHash = "sha256-5c9OicFB5RhnsgsM3+sVNf+1+DJafpK1mT9ywj7SP4A=";
+ 
+   depsBuildBuild = [
+     pkg-config
+@@ -61,7 +61,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "postgres"
+     "mysql"
+     "rocks"
+-    "elastic"
+     "s3"
+     "redis"
+   ]
