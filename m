@@ -1,586 +1,93 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.jax: 0.8.1 -> 0.8.2
-Date: Sun, 28 Dec 2025 19:29:41 +0000
-Message-ID: <472927.c3694981728@nixpkgs.nixlore.dev>
-In-Reply-To: <472927@nixpkgs.nixlore.dev>
-References: <472927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.js-debug: init at 1.105.0
+Date: Sun, 28 Dec 2025 19:40:58 +0000
+Message-ID: <472736.c3694992640@nixpkgs.nixlore.dev>
+In-Reply-To: <472736@nixpkgs.nixlore.dev>
+References: <472736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472927#issuecomment-3694981728
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472736#issuecomment-3694992640
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 472927`
-Commit: `6b23f6dd9ef6a2780d730b14c4c1757c4f50a38c`
+Command: `nixpkgs-review pr 472736`
+Commit: [`28b6037b96ac11a3334c610204f6338c8f57a200`](https://github.com/NixOS/nixpkgs/commit/28b6037b96ac11a3334c610204f6338c8f57a200) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28b6037b96ac11a3334c610204f6338c8f57a200..pull/472736/head))
+Merge: [`dd48c2306c4d39c19b3ded706a6425c2ac4d2c4c`](https://github.com/NixOS/nixpkgs/commit/dd48c2306c4d39c19b3ded706a6425c2ac4d2c4c)
 
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20558574944
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-472736-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/nlm5r6acnjsvxxmv7l34cpkphq6v2qsf-vscode-extension-vscode-js-debug-1.105.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-472736-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/rg5wdf85yr9fj8wgykmz6dgvr8v9ix1n-vscode-extension-vscode-js-debug-1.105.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-472736-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/1ngr67r3za3vila1hij6gz7hxajplnz1-vscode-extension-vscode-js-debug-1.105.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-472736-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/68yy0i3ws1zsjp5vdgkkihr1daxwk03c-vscode-extension-vscode-js-debug-1.105.0
+```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 240 packages built:
+  :white_check_mark: 1 package built:
 
-- exo
-- exo.dist
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.anndata
-- python312Packages.anndata.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.clu
-- python312Packages.clu.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.dm-haiku
-- python312Packages.dm-haiku.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.jax
-- python312Packages.jax-cuda12-pjrt
-- python312Packages.jax-cuda12-plugin
-- python312Packages.jax.dist
-- python312Packages.jaxlib (python312Packages.jaxlib-bin)
-- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.jmp
-- python312Packages.jmp.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.mujoco-mjx
-- python312Packages.mujoco-mjx.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.paramax
-- python312Packages.paramax.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymanopt
-- python312Packages.pymanopt.dist
-- python312Packages.pyvers
-- python312Packages.pyvers.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.scanpy
-- python312Packages.scanpy.dist
-- python312Packages.scikit-bio
-- python312Packages.scikit-bio.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.tensorflow-datasets
-- python312Packages.tensorflow-datasets.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treescope
-- python312Packages.treescope.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python312Packages.vmas
-- python312Packages.vmas.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.anndata
-- python313Packages.anndata.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.augmax
-- python313Packages.augmax.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.chex
-- python313Packages.chex.dist
-- python313Packages.clu
-- python313Packages.clu.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
-- python313Packages.dm-haiku
-- python313Packages.dm-haiku.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.edward
-- python313Packages.edward.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.flowmc
-- python313Packages.flowmc.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.jax
-- python313Packages.jax-cuda12-pjrt
-- python313Packages.jax-cuda12-plugin
-- python313Packages.jax.dist
-- python313Packages.jaxlib (python313Packages.jaxlib-bin)
-- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.jmp
-- python313Packages.jmp.dist
-- python313Packages.keras
-- python313Packages.keras.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python313Packages.mtcnn
-- python313Packages.mtcnn.dist
-- python313Packages.mujoco-mjx
-- python313Packages.mujoco-mjx.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python313Packages.optax
-- python313Packages.optax.dist
-- python313Packages.optax.testsout
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.paramax
-- python313Packages.paramax.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pymanopt
-- python313Packages.pymanopt.dist
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.retinaface
-- python313Packages.retinaface.dist
-- python313Packages.scanpy
-- python313Packages.scanpy.dist
-- python313Packages.scikit-bio
-- python313Packages.scikit-bio.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python313Packages.tensorflow-datasets
-- python313Packages.tensorflow-datasets.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.treescope
-- python313Packages.treescope.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+- vscode-extensions.ms-vscode.js-debug
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 206 packages built:
+  :white_check_mark: 1 package built:
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.anndata
-- python312Packages.anndata.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.dm-haiku
-- python312Packages.dm-haiku.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.jax
-- python312Packages.jax-cuda12-pjrt
-- python312Packages.jax-cuda12-plugin
-- python312Packages.jax.dist
-- python312Packages.jaxlib (python312Packages.jaxlib-bin)
-- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.jmp
-- python312Packages.jmp.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.lerobot
-- python312Packages.lerobot.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.mujoco-mjx
-- python312Packages.mujoco-mjx.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.paramax
-- python312Packages.paramax.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymanopt
-- python312Packages.pymanopt.dist
-- python312Packages.pyvers
-- python312Packages.pyvers.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.scikit-bio
-- python312Packages.scikit-bio.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.treescope
-- python312Packages.treescope.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.vmas
-- python312Packages.vmas.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.anndata
-- python313Packages.anndata.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.augmax
-- python313Packages.augmax.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.chex
-- python313Packages.chex.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
-- python313Packages.dm-haiku
-- python313Packages.dm-haiku.dist
-- python313Packages.edward
-- python313Packages.edward.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.flowmc
-- python313Packages.flowmc.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.jax
-- python313Packages.jax-cuda12-pjrt
-- python313Packages.jax-cuda12-plugin
-- python313Packages.jax.dist
-- python313Packages.jaxlib (python313Packages.jaxlib-bin)
-- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.jmp
-- python313Packages.jmp.dist
-- python313Packages.keras
-- python313Packages.keras.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python313Packages.mtcnn
-- python313Packages.mtcnn.dist
-- python313Packages.mujoco-mjx
-- python313Packages.mujoco-mjx.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python313Packages.optax
-- python313Packages.optax.dist
-- python313Packages.optax.testsout
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.paramax
-- python313Packages.paramax.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pymanopt
-- python313Packages.pymanopt.dist
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.retinaface
-- python313Packages.retinaface.dist
-- python313Packages.scikit-bio
-- python313Packages.scikit-bio.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.treescope
-- python313Packages.treescope.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+- vscode-extensions.ms-vscode.js-debug
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 102 packages built:
+  :white_check_mark: 1 package built:
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python312Packages.anndata
-- python312Packages.anndata.dist
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.augmax
-- python312Packages.augmax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.dm-haiku
-- python312Packages.dm-haiku.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.flowmc
-- python312Packages.flowmc.dist
-- python312Packages.jax
-- python312Packages.jax.dist
-- python312Packages.jaxlib (python312Packages.jaxlib-bin)
-- python312Packages.jaxlib.dist (python312Packages.jaxlib-bin.dist)
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.jmp
-- python312Packages.jmp.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.nifty8
-- python312Packages.nifty8.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.paramax
-- python312Packages.paramax.dist
-- python312Packages.pymanopt
-- python312Packages.pymanopt.dist
-- python312Packages.pyvers
-- python312Packages.pyvers.dist
-- python312Packages.scikit-bio
-- python312Packages.scikit-bio.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.treescope
-- python312Packages.treescope.dist
-- python313Packages.anndata
-- python313Packages.anndata.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.augmax
-- python313Packages.augmax.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.chex
-- python313Packages.chex.dist
-- python313Packages.dm-haiku
-- python313Packages.dm-haiku.dist
-- python313Packages.equinox
-- python313Packages.equinox.dist
-- python313Packages.flowmc
-- python313Packages.flowmc.dist
-- python313Packages.jax
-- python313Packages.jax.dist
-- python313Packages.jaxlib (python313Packages.jaxlib-bin)
-- python313Packages.jaxlib.dist (python313Packages.jaxlib-bin.dist)
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.jmp
-- python313Packages.jmp.dist
-- python313Packages.lineax
-- python313Packages.lineax.dist
-- python313Packages.nifty8
-- python313Packages.nifty8.dist
-- python313Packages.optax
-- python313Packages.optax.dist
-- python313Packages.optax.testsout
-- python313Packages.optimistix
-- python313Packages.optimistix.dist
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-checkpoint.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.paramax
-- python313Packages.paramax.dist
-- python313Packages.pymanopt
-- python313Packages.pymanopt.dist
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.scikit-bio
-- python313Packages.scikit-bio.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python313Packages.treescope
-- python313Packages.treescope.dist
+- vscode-extensions.ms-vscode.js-debug
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.ms-vscode.js-debug
