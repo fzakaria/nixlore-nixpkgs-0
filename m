@@ -1,81 +1,55 @@
-From: "Gus" <58223632+thegu5@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] witr: init at 0.1.0
-Date: Sun, 28 Dec 2025 07:26:22 +0000
-Message-ID: <474735.patch.31bea2379f97@nixpkgs.nixlore.dev>
-In-Reply-To: <474735@nixpkgs.nixlore.dev>
-References: <474735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add matrix for thegu5
+Date: Sun, 28 Dec 2025 07:31:29 +0000
+Message-ID: <474736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474735/commits/31bea2379f97a12017e27629234aa23febc613eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474736
 X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/witr/package.nix | 56 ++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/wi/witr/package.nix
+Added my matrix ID
 
-diff --git a/pkgs/by-name/wi/witr/package.nix b/pkgs/by-name/wi/witr/package.nix
-new file mode 100644
-index 000000000000..d418d3fd4144
---- /dev/null
-+++ b/pkgs/by-name/wi/witr/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  fetchFromGitHub,
-+  buildGoModule,
-+  installShellFiles,
-+  lib,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "witr";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "pranshuparmar";
-+    repo = "witr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RA3dTTprYL6kmSiADqm2uR2QbFebpKPoOE3oyfGiNuI=";
-+    # populate values that require us to use git. By doing this in postFetch we
-+    # can delete .git afterwards and maintain better reproducibility of the src.
-+    leaveDotGit = true;
-+    postFetch = ''
-+      cd "$out"
-+      git rev-parse HEAD > $out/COMMIT
-+      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
-+      find "$out" -name .git -print0 | xargs -0 rm -rf
-+    '';
-+  };
-+
-+  vendorHash = null;
-+
-+  # temporary, until go 1.25.5 is merged from staging-next to master
-+  postPatch = ''
-+    substituteInPlace go.mod --replace-fail 'go 1.25.5' 'go 1.25.4'
-+  '';
-+
-+  ldflags = [
-+    "-X main.version=v${finalAttrs.version}"
-+  ];
-+
-+  preBuild = ''
-+    ldflags+=" -X=main.commit=$(cat COMMIT)"
-+    ldflags+=" -X=main.buildDate=$(cat SOURCE_DATE_EPOCH)"
-+  '';
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage docs/witr.1
-+  '';
-+
-+  meta = {
-+    description = "Command-line tool to find out why processes are running";
-+    homepage = "https://github.com/pranshuparmar/witr";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ thegu5 ];
-+    mainProgram = "witr";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474736
+base-commit: ee1d62686170c8b3fc0ab6bae0e107e4a47acfa3
