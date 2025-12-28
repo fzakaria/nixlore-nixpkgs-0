@@ -1,33 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Justin Restivo" <justin@restivo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/69] vscode-extensions.pkief.material-icon-theme: 5.29.0 -> 5.30.0
-Date: Sun, 28 Dec 2025 20:27:15 +0000
-Message-ID: <474878.patch.1f57c293a1af@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/69] mop: 1.0.0 -> 0-unstable-2025-12-20
+Date: Sun, 28 Dec 2025 20:27:16 +0000
+Message-ID: <474878.patch.b4c8350fb327@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/1f57c293a1af9cc107bb837980fc2f2122b8f529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/b4c8350fb327f76ded8e84970119d79acdc2fdbc
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/pkief.material-icon-theme/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/mop/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix b/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-index 970df2da34bd..93a7f273c438 100644
---- a/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-@@ -6,8 +6,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "material-icon-theme";
-     publisher = "PKief";
--    version = "5.29.0";
--    hash = "sha256-cM2yZT/GMHtqPJFlEQZaDWl7YY456mLnw8hNUwgyQ0M=";
-+    version = "5.30.0";
-+    hash = "sha256-KddqajZBKz6RL4TcO12fLRdCWkd7NONPf2vs4vao3Ng=";
+diff --git a/pkgs/by-name/mo/mop/package.nix b/pkgs/by-name/mo/mop/package.nix
+index 25b353d5f3ad..b755479797d8 100644
+--- a/pkgs/by-name/mo/mop/package.nix
++++ b/pkgs/by-name/mo/mop/package.nix
+@@ -4,25 +4,25 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule {
+   pname = "mop";
+-  version = "1.0.0";
++  version = "0-unstable-2025-12-20";
+ 
+   src = fetchFromGitHub {
+     owner = "mop-tracker";
+     repo = "mop";
+-    rev = "v${version}";
+-    sha256 = "sha256-oe8RG8E7xcp3ZqdDXYvpOVF3AfeSBFMherHD1YYFE/M=";
++    rev = "64f37500a195d9c4e01eb3a97199b00515e9fd7a";
++    hash = "sha256-j6+bzWfYTBMjgJbyd6JQno2eFTUGHYAv8c4x1Ocp878=";
    };
+ 
+-  vendorHash = "sha256-kLQH7mMmBSsS9av+KnnEuBwiH6hzBOSozrn+1X+8774=";
++  vendorHash = "sha256-Jq6SMnCUvuccEP85x1EEYnafUEeBT+AmqeikFvesMYY=";
+ 
+-  preConfigure = ''
+-    for i in *.go **/*.go; do
+-        substituteInPlace $i --replace michaeldv/termbox-go nsf/termbox-go
+-    done
+-    substituteInPlace Makefile --replace mop/cmd mop/mop
+-    mv cmd mop
++  postPatch = ''
++    # unsafe.Slice requires go1.17 or later
++    substituteInPlace go.mod --replace-fail 'go 1.15' 'go 1.17'
++    # go says: github.com/rivo/uniseg@v0.2.0: is marked as explicit in vendor/modules.txt, but not explicitly required in go.mod
++    # so need to explicitly require it
++    echo 'require github.com/rivo/uniseg v0.2.0' >> go.mod
+   '';
+ 
    meta = {
-     description = "Material Design Icons for Visual Studio Code";
