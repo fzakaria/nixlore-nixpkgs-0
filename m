@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.8.2 -> 5.8.4
-Date: Sun, 28 Dec 2025 03:07:55 +0000
-Message-ID: <470478.c3694405830@nixpkgs.nixlore.dev>
-In-Reply-To: <470478@nixpkgs.nixlore.dev>
-References: <470478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.23.12 -> 0.23.12-unstable-2025-12-13
+Date: Sun, 28 Dec 2025 13:11:52 +0000
+Message-ID: <470386.c3694737451@nixpkgs.nixlore.dev>
+In-Reply-To: <470386@nixpkgs.nixlore.dev>
+References: <470386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470478#issuecomment-3694405830
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470386#issuecomment-3694737451
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #474708
+~~I can maybe test this with my x86_64 Darwin machine~~
+
+Actually, Darwin is currently marked as a bad platform so won't even work on macOS
+This should be good to go right now, not sure how to get Darwin working however.
