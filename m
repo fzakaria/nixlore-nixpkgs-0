@@ -1,27 +1,40 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphite: init at 0-unstable-2025-01-06
-Date: Tue, 16 Dec 2025 16:00:30 +0000
-Message-ID: <428206.rc2623869598@nixpkgs.nixlore.dev>
-In-Reply-To: <428206.rc2623792781@nixpkgs.nixlore.dev>
-References: <428206@nixpkgs.nixlore.dev> <428206.rc2623792781@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 20:39:16 +0000
+Message-ID: <428206.c3695031953@nixpkgs.nixlore.dev>
+In-Reply-To: <428206@nixpkgs.nixlore.dev>
+References: <428206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#discussion_r2623869598
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#issuecomment-3695031953
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphite/package.nix b/pkgs/by-name/gr/graphite/package.nix
-> @@ -0,0 +1,243 @@
-> [...]
-> +
-> +  srcHash = "sha256-7VnU378mDTWI9v+rypfXDAsobphGZf3+bP4tItKEGmY=";
-> +  shaderHash = "sha256-uc6FU0df5Xqp6YXEwODULhgUjSQvjRFGvdk+uFB7II0=";
-> +  cargoHash = "sha256-S8nwyUw+ehcHPSbu6dY2+4IVKSB7Tp0K/+2aeiQKNBA=";
-> +  npmHash = "sha256-D8VCNK+Ca3gxO+5wriBn8FszG8/x8n/zM6/MPo9E2j4=";
-> +
-> +  brandingRev = "f8b02e68c92f5bbd27626bdd7a51102303b70a40";
-> +  brandingHash = "sha256-Q/p04xtYjt8nEKEPcWRGjTvP54fAr3cLlEpZn61IGyQ=";
+Does not run for me:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-428206]$ ./results/graphite-x86_64-linux/bin/graphite
 
-Then I wold like to keep it that way.
+Available WGPU adapters:
+[0] Vulkan IntegratedGpu (Name: Intel(R) Iris(R) Xe Graphics (ADL GT2), Driver: Intel open-source Mesa driver, Device: 18086)
+[1] Vulkan Cpu (Name: llvmpipe (LLVM 21.1.2, 256 bits), Driver: llvmpipe, Device: 0)
+[2] Gl IntegratedGpu (Name: Mesa Intel(R) Iris(R) Xe Graphics (ADL GT2), Driver: , Device: 0)
+
+Using WGPU adapter: AdapterInfo { name: "Intel(R) Iris(R) Xe Graphics (ADL GT2)", vendor: 32902, device: 18086, device_type: IntegratedGpu, driver: "Intel open-source Mesa driver", driver_info: "Mesa 25.3.2", backend: Vulkan }
+
+thread 'main' (2271610) panicked at /build/graphite-binary-0-unstable-2025-12-15-vendor/xkbcommon-dl-0.4.2/src/x11.rs:59:28:
+Library libxkbcommon-x11.so could not be loaded.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::option::expect_failed
+   3: xkbcommon_dl::x11::xkbcommon_x11_handle
+   4: std::sync::poison::once::Once::call_once_force::{{closure}}
+   5: std::sys::sync::once::futex::Once::call
+   6: winit_common::xkb::Context::from_x11_xkb
+   7: winit_x11::event_loop::EventLoop::new
+   8: winit::platform_impl::linux::EventLoop::new
+   9: graphite_desktop::start
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+```
