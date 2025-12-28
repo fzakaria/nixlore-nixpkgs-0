@@ -1,55 +1,57 @@
-From: "ash" <x-hv2j5m@keysmash.solutions>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-buffet: init at 2.0.1-unstable-2021-09-03
-Date: Sun, 28 Dec 2025 16:48:15 +0000
-Message-ID: <474838.patch.4f02cc7a8ebf@nixpkgs.nixlore.dev>
-In-Reply-To: <474838@nixpkgs.nixlore.dev>
-References: <474838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.conjure-nvim: init at 2.1-unstable-2025-11-08
+Date: Sun, 28 Dec 2025 16:49:29 +0000
+Message-ID: <474839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474838/commits/4f02cc7a8ebff1af8d954cc09033d183fff899e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474839
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+vim plugin: filetypes for Essence and Essence' ("Essence Prime")
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index feb4900b11d8..28f560d5646f 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -17186,6 +17186,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  vim-buffet = buildVimPlugin {
-+    pname = "vim-buffet";
-+    version = "2.0.1-unstable-2021-09-03";
-+    src = fetchFromGitHub {
-+      owner = "bagrat";
-+      repo = "vim-buffet";
-+      rev = "3ee5c836cd7ded3526902122e06110cd3f8549cb";
-+      hash = "sha256-cyZN06Dn+qaL5AjbZfBZIj9Est7b+Q8BYemmWpCt7Gs=";
-+    };
-+    meta.homepage = "https://github.com/bagrat/vim-buffet/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   vim-bufkill = buildVimPlugin {
-     pname = "vim-bufkill";
-     version = "0-unstable-2022-04-19";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 7c8b0c172dd7..9e15bff3534b 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1319,6 +1319,7 @@ https://github.com/ConradIrwin/vim-bracketed-paste/,,
- https://github.com/mtikekar/vim-bsv/,,
- https://github.com/jeetsukumaran/vim-buffergator/,,
- https://github.com/bling/vim-bufferline/,,
-+https://github.com/bagrat/vim-buffet/,HEAD,
- https://github.com/qpkorr/vim-bufkill/,,
- https://github.com/ap/vim-buftabline/,HEAD,
- https://github.com/isobit/vim-caddyfile/,HEAD,
+note that this is https://github.com/niklasdewally/conjure.nvim, which is not the first search result for "conjure-nvim"
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474839
+base-commit: 50d678f890810a9b8c983f17153b8a0de216bca5
