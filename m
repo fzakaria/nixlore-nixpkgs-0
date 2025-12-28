@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpac-unstable: 2.4-unstable-2025-10-26 -> 2.4.0-unstable-2025-12-23
-Date: Sun, 28 Dec 2025 22:43:46 +0000
-Message-ID: <474902.patch.37a22a0b7429@nixpkgs.nixlore.dev>
-In-Reply-To: <474902@nixpkgs.nixlore.dev>
-References: <474902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.advanced-browser: init at 4.4
+Date: Sun, 28 Dec 2025 22:45:05 +0000
+Message-ID: <474888.rc2649973166@nixpkgs.nixlore.dev>
+In-Reply-To: <474888.patch.e11d2dec4b89@nixpkgs.nixlore.dev>
+References: <474888@nixpkgs.nixlore.dev> <474888.patch.e11d2dec4b89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474902/commits/37a22a0b7429df1f67e7fbd636f45809ec4ffd57
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474888#discussion_r2649973166
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 43001edf5405e1dd406958c65bbc98c333041b77)
----
- pkgs/by-name/gp/gpac/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/an/anki/addons/advanced-browser/default.nix b/pkgs/by-name/an/anki/addons/advanced-browser/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  meta = {
+> +    description = "Advanced Browser is an Anki add-on that adds more features to the browser. It allows you to add a variety of new, sortable columns to the card browser.";
+> +    longDescription = ''
+> +      A general overview of the functionality can be found [here](https://ankiweb.net/shared/info/874215009).
+> +      The options to configure this add-on can be found [here](https://github.com/AnKing-VIP/advanced-browser/blob/v${finalAttrs.version}/advancedbrowser/config.md).
+> +    '';
+> +    homepage = "https://ankiweb.net/shared/info/874215009";
+> +    license = lib.licenses.gpl3;
 
-diff --git a/pkgs/by-name/gp/gpac/package.nix b/pkgs/by-name/gp/gpac/package.nix
-index 5603ae754edf..44901b00999f 100644
---- a/pkgs/by-name/gp/gpac/package.nix
-+++ b/pkgs/by-name/gp/gpac/package.nix
-@@ -62,12 +62,12 @@ let
-     };
-   };
-   unstable = {
--    version = "2.4-unstable-2025-10-26";
-+    version = "2.4.0-unstable-2025-12-23";
-     src = fetchFromGitHub {
-       owner = "gpac";
-       repo = "gpac";
--      rev = "e1a54e81b3befba2b0bffd1d4c1cf50da516c5f3";
--      hash = "sha256-jSMBPuWPmTDCebImdmAcCZl0hEQpJK4QMNGcEXgs3A4=";
-+      rev = "035540740e7a9901cd5f5b08ff5df4f31ac28ec2";
-+      hash = "sha256-CAP6NYSU+ctjl9BMD22rybNcWVm3eAVDAiZKfp8/xDc=";
-     };
-     updateScript = unstableGitUpdater {
-       tagFormat = "v*";
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
+`gpl3` only is discouraged nowadays. use `gpl3Plus` or `gpl3Only`. I couldn't find any info in the repo about only or later, so I think its safer/better to assume `gpl3Only`.
