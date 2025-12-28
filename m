@@ -1,19 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.js-debug-companion: init at 1.1.3
-Date: Sun, 28 Dec 2025 16:51:17 +0000
-Message-ID: <472737.r3614755909@nixpkgs.nixlore.dev>
-In-Reply-To: <472737@nixpkgs.nixlore.dev>
-References: <472737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicode-paracode: 2.9 -> 3.2-unstable-2025-01-31
+Date: Sun, 28 Dec 2025 16:52:01 +0000
+Message-ID: <472734.rc2649810065@nixpkgs.nixlore.dev>
+In-Reply-To: <472734.rc2646743759@nixpkgs.nixlore.dev>
+References: <472734@nixpkgs.nixlore.dev> <472734.rc2646743759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472737#pullrequestreview-3614755909
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472734#discussion_r2649810065
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/un/unicode-paracode/package.nix b/pkgs/by-name/un/unicode-paracode/package.nix
+> @@ -8,46 +8,51 @@
+> [...]
+>  }:
+>  
+> -python3Packages.buildPythonApplication rec {
+> -  pname = "unicode";
+> -  version = "2.9";
+> +python3Packages.buildPythonApplication {
+> +  pname = "unicode-paracode";
+> +  version = "0-unstable-2025-01-31";
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Used `3.2-unstable-2025-01-31`, since the `unicode` script reports itself as 3.2.
