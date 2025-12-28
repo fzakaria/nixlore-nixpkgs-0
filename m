@@ -1,58 +1,31 @@
 From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.mustache: 3.1.0 -> 3.3.0
-Date: Sun, 28 Dec 2025 01:51:15 +0000
-Message-ID: <474697.patch.947d37030294@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.mustache: remove redundant duneVersion attribute
+Date: Sun, 28 Dec 2025 01:51:16 +0000
+Message-ID: <474697.patch.11a30544ee43@nixpkgs.nixlore.dev>
 In-Reply-To: <474697@nixpkgs.nixlore.dev>
 References: <474697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474697/commits/947d370302945a913034ccb4a112e47759864bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474697/commits/11a30544ee430d1765c9844166864b8d768d9a91
 X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Vincent Laporte <vbgl@users.noreply.github.com>
 ---
- .../ocaml-modules/mustache/default.nix           | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/mustache/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/ocaml-modules/mustache/default.nix b/pkgs/development/ocaml-modules/mustache/default.nix
-index cefb4d3c1b77..c012ee45af13 100644
+index c012ee45af13..d2f6da48542c 100644
 --- a/pkgs/development/ocaml-modules/mustache/default.nix
 +++ b/pkgs/development/ocaml-modules/mustache/default.nix
-@@ -5,26 +5,28 @@
-   ezjsonm,
-   menhir,
-   menhirLib,
--  ounit,
-+  ounit2,
- }:
- 
+@@ -11,7 +11,6 @@
  buildDunePackage rec {
    pname = "mustache";
--  version = "3.1.0";
-+  version = "3.3.0";
-   duneVersion = "3";
+   version = "3.3.0";
+-  duneVersion = "3";
    src = fetchFromGitHub {
      owner = "rgrinberg";
      repo = "ocaml-mustache";
--    rev = "v${version}";
--    sha256 = "19v8rk8d8lkfm2rmhdawfgadji6wa267ir5dprh4w9l1sfj8a1py";
-+    tag = "v${version}";
-+    hash = "sha256-7rdp7nrjc25/Nuj/cf78qxS3Qy4ufaNcKjSnYh4Ri8U=";
-   };
- 
-   nativeBuildInputs = [ menhir ];
--  buildInputs = [ ezjsonm ];
-   propagatedBuildInputs = [ menhirLib ];
- 
--  doCheck = true;
--  checkInputs = [ ounit ];
-+  doCheck = false; # Disabled because of "Error: Program mustache-ocaml not found in the tree or in PATH"
-+  checkInputs = [
-+    ezjsonm
-+    ounit2
-+  ];
- 
-   meta = {
-     description = "Mustache logic-less templates in OCaml";
