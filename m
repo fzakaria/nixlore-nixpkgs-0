@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {findutils,gnumake,gzip,less}: adopt, cleanup
-Date: Sun, 28 Dec 2025 15:04:14 +0000
-Message-ID: <474210.merged.1766934254@nixpkgs.nixlore.dev>
-In-Reply-To: <474210@nixpkgs.nixlore.dev>
-References: <474210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] ceph: fix build with gcc 15
+Date: Sun, 28 Dec 2025 15:08:16 +0000
+Message-ID: <474511.c3694813748@nixpkgs.nixlore.dev>
+In-Reply-To: <474511@nixpkgs.nixlore.dev>
+References: <474511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474210
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474511#issuecomment-3694813748
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82367db1960027cb9dc30c435aa578d96572a29d.
+It passes nixos test in ofborg. aarch64-linux ofborg usually cannot finish nixos test, that's expected
