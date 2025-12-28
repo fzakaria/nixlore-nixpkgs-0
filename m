@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskhound: init at 1.0.0
-Date: Sun, 28 Dec 2025 21:55:50 +0000
-Message-ID: <474894.c3695077875@nixpkgs.nixlore.dev>
-In-Reply-To: <474894@nixpkgs.nixlore.dev>
-References: <474894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] necesse-server: 1.0.3-20875636 -> 1.1.1-21292486
+Date: Sun, 28 Dec 2025 22:10:26 +0000
+Message-ID: <474849.c3695089347@nixpkgs.nixlore.dev>
+In-Reply-To: <474849@nixpkgs.nixlore.dev>
+References: <474849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474894#issuecomment-3695077875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474849#issuecomment-3695089347
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474894`
-Commit: `fc9a272de3a8cf146319913af861851ae811ef8b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.bhopengraph
-- python312Packages.bhopengraph.dist
-- python313Packages.bhopengraph
-- python313Packages.bhopengraph.dist
-- taskhound
-- taskhound.dist
+@NixOS/nixpkgs-merge-bot merge
