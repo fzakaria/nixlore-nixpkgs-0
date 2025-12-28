@@ -1,77 +1,55 @@
-From: "Robin Marchart" <robin.marchart@gmail.com>
+From: "ndarilek" <ndarilek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyhaj: init at version 0.2.0
-Date: Sun, 28 Dec 2025 15:25:33 +0000
-Message-ID: <474820.patch.870448a6adb7@nixpkgs.nixlore.dev>
-In-Reply-To: <474820@nixpkgs.nixlore.dev>
-References: <474820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] accesskit-c: init at 0.18.0
+Date: Sun, 28 Dec 2025 15:28:26 +0000
+Message-ID: <474821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474820/commits/870448a6adb7026e68b790dba07f1762a661ef0e
-X-GitHub-Login: RobinMarchart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474821
+X-GitHub-Login: ndarilek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyhaj/package.nix | 52 ++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyhaj/package.nix
+Packaged [accesskit-c](https://github.com/AccessKit/accesskit-c/), C bindings for the [AccessKit](https://github.com/accesskit/accesskit) cross-platform accessibility toolkit.
 
-diff --git a/pkgs/by-name/je/jellyhaj/package.nix b/pkgs/by-name/je/jellyhaj/package.nix
-new file mode 100644
-index 000000000000..432915e5104d
---- /dev/null
-+++ b/pkgs/by-name/je/jellyhaj/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  mpv-unwrapped,
-+  sqlite,
-+  versionCheckHook,
-+  mpris ? stdenv.isLinux,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "jellyhaj";
-+  version = "0.2.0";
-+  src = fetchFromGitHub {
-+    owner = "owo-uwu-nyaa";
-+    repo = "jellyhaj";
-+    tag = "v0.2.0";
-+    hash = "sha256-eZrCw0237tnYu9s/5s0QyX2CaIqW6rnMeYrLH2Wch9w=";
-+  };
-+  cargoHash = "sha256-ehzgNaDg3dNZzb5Qe8vk/ZDVglynm+wjVpafFS53iGk=";
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    sqlite
-+    mpv-unwrapped
-+  ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+  checkFlags = [
-+    #some tests need internet access
-+    "--skip=tests::properties"
-+    "--skip=tests::node_map"
-+    "--skip=tests::events"
-+  ];
-+  cargoTestFlags = [ "--workspace" ];
-+  buildFeatures = lib.optional mpris "mpris";
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Terminal client for Jellyfin trying to reimplement parts of the web ui";
-+    license = lib.licenses.mit;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    mainProgram = "jellyhaj";
-+    homepage = "https://github.com/owo-uwu-nyaa/jellyhaj";
-+    maintainers = with lib.maintainers; [ RobinMarchart ];
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474821
+base-commit: fbe3ece68d9126ef1fedd60c15c361d27ce7b312
