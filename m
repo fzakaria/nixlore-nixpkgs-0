@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 0.9.17 -> 0.9.18
-Date: Sun, 28 Dec 2025 14:00:53 +0000
-Message-ID: <474250.c3694768638@nixpkgs.nixlore.dev>
-In-Reply-To: <474250@nixpkgs.nixlore.dev>
-References: <474250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] linux/hardened/patches/6.12: v6.12.56-hardened1 -> v6.12.61-hardened1
+Date: Sun, 28 Dec 2025 14:05:23 +0000
+Message-ID: <474339.c3694771880@nixpkgs.nixlore.dev>
+In-Reply-To: <474339@nixpkgs.nixlore.dev>
+References: <474339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474250#issuecomment-3694768638
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474339#issuecomment-3694771880
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@L-Trump wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: L-Trump is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+That sounds like a good idea, but my intention here is just to backport a PR I merged.
