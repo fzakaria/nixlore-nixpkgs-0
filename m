@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rcu: 4.0.31 -> 4.0.32
-Date: Sun, 28 Dec 2025 11:58:29 +0000
-Message-ID: <474781.merged.1766923109@nixpkgs.nixlore.dev>
-In-Reply-To: <474781@nixpkgs.nixlore.dev>
-References: <474781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-borgmatic-exporter: 0.3.0 -> 0.4.0
+Date: Sun, 28 Dec 2025 11:58:54 +0000
+Message-ID: <474691.c3694691324@nixpkgs.nixlore.dev>
+In-Reply-To: <474691@nixpkgs.nixlore.dev>
+References: <474691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474781
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474691#issuecomment-3694691324
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 6e4c3a413422db1dd5967f9170050f917b9d9a3b.
+@NixOS/nixpkgs-merge-bot merge
