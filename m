@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.2.3 -> 2.2.4
-Date: Sun, 28 Dec 2025 04:52:34 +0000
-Message-ID: <471921.c3694454327@nixpkgs.nixlore.dev>
-In-Reply-To: <471921@nixpkgs.nixlore.dev>
-References: <471921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 258.3 -> 259
+Date: Sun, 28 Dec 2025 14:15:22 +0000
+Message-ID: <472008.c3694778920@nixpkgs.nixlore.dev>
+In-Reply-To: <472008@nixpkgs.nixlore.dev>
+References: <472008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471921#issuecomment-3694454327
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472008#issuecomment-3694778920
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@haylinmoore wants to merge this PR.
+> @alyssais care to look at the musl stuff? It seems musl is now supported in 259 so I feel we can drop a lot off these patches?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: haylinmoore is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Can try to have a look but @LordGrimmauld might be a better ask at this point since they actually use musl systemd on NixOS with all its features.
