@@ -1,15 +1,17 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: fix build process
-Date: Sun, 28 Dec 2025 22:15:24 +0000
-Message-ID: <474692.c3695092390@nixpkgs.nixlore.dev>
-In-Reply-To: <474692@nixpkgs.nixlore.dev>
-References: <474692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aseprite: 1.3.13 -> 1.3.16.1
+Date: Sun, 28 Dec 2025 22:24:23 +0000
+Message-ID: <474744.r3614851027@nixpkgs.nixlore.dev>
+In-Reply-To: <474744@nixpkgs.nixlore.dev>
+References: <474744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474692#issuecomment-3695092390
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474744#pullrequestreview-3614851027
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wrbbz can you also take a quick look? This PR is based on yours
+Changes requested.
+
+Builds and runs on x86_64-linux. Just two minor comments, other than that LGTM.
