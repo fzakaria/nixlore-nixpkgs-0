@@ -1,59 +1,62 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/69] mop: 1.0.0 -> 0-unstable-2025-12-20
-Date: Sun, 28 Dec 2025 20:27:16 +0000
-Message-ID: <474878.patch.b4c8350fb327@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/69] ytdl-sub: 2025.11.28.post1 -> 2025.12.26
+Date: Sun, 28 Dec 2025 20:27:17 +0000
+Message-ID: <474878.patch.c149379dd1a5@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/b4c8350fb327f76ded8e84970119d79acdc2fdbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/c149379dd1a5a31cbbc7c09c80c3ef29403fe658
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jmbannon/ytdl-sub/releases/tag/2025.12.26
+Diff: https://github.com/jmbannon/ytdl-sub/compare/2025.11.28.post1...2025.12.26
 ---
- pkgs/by-name/mo/mop/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/yt/ytdl-sub/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mop/package.nix b/pkgs/by-name/mo/mop/package.nix
-index 25b353d5f3ad..b755479797d8 100644
---- a/pkgs/by-name/mo/mop/package.nix
-+++ b/pkgs/by-name/mo/mop/package.nix
-@@ -4,25 +4,25 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
+index 2c76dcdeaa13..69da8b25b3e1 100644
+--- a/pkgs/by-name/yt/ytdl-sub/package.nix
++++ b/pkgs/by-name/yt/ytdl-sub/package.nix
+@@ -4,18 +4,19 @@
+   ffmpeg_7,
+   lib,
+   versionCheckHook,
++  writableTmpDirAsHomeHook,
  }:
  
--buildGoModule rec {
-+buildGoModule {
-   pname = "mop";
--  version = "1.0.0";
-+  version = "0-unstable-2025-12-20";
+ python3Packages.buildPythonApplication rec {
+   pname = "ytdl-sub";
+-  version = "2025.11.28.post1";
++  version = "2025.12.26";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "mop-tracker";
-     repo = "mop";
--    rev = "v${version}";
--    sha256 = "sha256-oe8RG8E7xcp3ZqdDXYvpOVF3AfeSBFMherHD1YYFE/M=";
-+    rev = "64f37500a195d9c4e01eb3a97199b00515e9fd7a";
-+    hash = "sha256-j6+bzWfYTBMjgJbyd6JQno2eFTUGHYAv8c4x1Ocp878=";
+     owner = "jmbannon";
+     repo = "ytdl-sub";
+     tag = version;
+-    hash = "sha256-DKlo8Cs7MVfkY8qrVT6NDPTQm6DhGtOHQ1pm3587Hj8=";
++    hash = "sha256-NRIA8vbkRCkL43p5YkhQtPk58iW1rH0LqBbYAyfyv0I=";
    };
  
--  vendorHash = "sha256-kLQH7mMmBSsS9av+KnnEuBwiH6hzBOSozrn+1X+8774=";
-+  vendorHash = "sha256-Jq6SMnCUvuccEP85x1EEYnafUEeBT+AmqeikFvesMYY=";
+   postPatch = ''
+@@ -45,6 +46,7 @@ python3Packages.buildPythonApplication rec {
+   nativeCheckInputs = [
+     versionCheckHook
+     python3Packages.pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
+   versionCheckProgramArg = "--version";
  
--  preConfigure = ''
--    for i in *.go **/*.go; do
--        substituteInPlace $i --replace michaeldv/termbox-go nsf/termbox-go
--    done
--    substituteInPlace Makefile --replace mop/cmd mop/mop
--    mv cmd mop
-+  postPatch = ''
-+    # unsafe.Slice requires go1.17 or later
-+    substituteInPlace go.mod --replace-fail 'go 1.15' 'go 1.17'
-+    # go says: github.com/rivo/uniseg@v0.2.0: is marked as explicit in vendor/modules.txt, but not explicitly required in go.mod
-+    # so need to explicitly require it
-+    echo 'require github.com/rivo/uniseg v0.2.0' >> go.mod
-   '';
+@@ -55,6 +57,7 @@ python3Packages.buildPythonApplication rec {
  
-   meta = {
+   disabledTests = [
+     "test_logger_can_be_cleaned_during_execution"
++    "test_no_config_works"
+     "test_presets_run"
+     "test_thumbnail"
+   ];
