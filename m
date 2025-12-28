@@ -1,50 +1,28 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn2nix-moretea: update dependencies for yarn2nix
-Date: Sun, 28 Dec 2025 22:14:56 +0000
-Message-ID: <474898.patch.0a15e878eb78@nixpkgs.nixlore.dev>
-In-Reply-To: <474898@nixpkgs.nixlore.dev>
-References: <474898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] necesse-server: 1.0.3-20875636 -> 1.1.1-21292486
+Date: Sun, 28 Dec 2025 22:16:36 +0000
+Message-ID: <474849.c3695093039@nixpkgs.nixlore.dev>
+In-Reply-To: <474849@nixpkgs.nixlore.dev>
+References: <474849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474898/commits/0a15e878eb7859a6068922c2b76aa292a48cef50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474849#issuecomment-3695093039
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a lot of major version updates here, but I've tested this on itself,
-and the updated version produces identical output to 25.05's version.
+@n0rc wants to merge this PR.
 
-I also ran eslint and the formatter in this commit due to the bumps to both of those packages.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: n0rc is a maintainer of all touched packages.
 
-This fixes all security issues with dependencies, including CVE-2022-25860,
-CVE-2020-7707, CVE-2022-25912, and about 10 others.
-
-(cherry picked from commit 840639e826c82150ddde94cc8f6235550ea3b39b)
----
- .../tools/yarn2nix-moretea/yarn.nix           | 3676 +++++-----------
- .../yarn2nix-moretea/yarn2nix/.gitignore      |    1 +
- .../yarn2nix-moretea/yarn2nix/bin/yarn2nix.js |    6 +-
- .../yarn2nix/eslint.config.mjs                |   24 +
- .../yarn2nix/lib/fixPkgAddMissingSha1.js      |    8 +-
- .../yarn2nix/lib/generateNix.js               |   22 +-
- .../yarn2nix/lib/mapObjIndexedReturnArray.js  |    2 +-
- .../yarn2nix-moretea/yarn2nix/package.json    |   29 +-
- .../tools/yarn2nix-moretea/yarn2nix/yarn.lock | 3875 ++++++-----------
- 9 files changed, 2617 insertions(+), 5026 deletions(-)
- create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/.gitignore
- create mode 100644 pkgs/development/tools/yarn2nix-moretea/yarn2nix/eslint.config.mjs
-
-[nixlore: this patch is 481288 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn.nix
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/.gitignore b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/.gitignore
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/bin/yarn2nix.js
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/eslint.config.mjs b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/eslint.config.mjs
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/fixPkgAddMissingSha1.js
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/mapObjIndexedReturnArray.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/mapObjIndexedReturnArray.js
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/package.json b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/package.json
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0a15e878eb7859a6068922c2b76aa292a48cef50.patch
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
