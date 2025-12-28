@@ -1,64 +1,24 @@
-From: "eyjhb" <eyjhbb@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vaultwarden.webvault: 2025.7.0.0 -> 2025.12.0
-Date: Sun, 28 Dec 2025 16:37:40 +0000
-Message-ID: <474836.patch.80284cfef03f@nixpkgs.nixlore.dev>
-In-Reply-To: <474836@nixpkgs.nixlore.dev>
-References: <474836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] xivlauncher: 1.3.0 -> 1.3.1
+Date: Sun, 28 Dec 2025 16:38:22 +0000
+Message-ID: <474837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474836/commits/80284cfef03fe616188e267da9cfc675385fc260
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a patch to use our own dart-sass, instad of the one provided by sass-embedded
----
- pkgs/by-name/va/vaultwarden/webvault.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #474491.
 
-diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
-index 9735a0c06ee6..214915182c8b 100644
---- a/pkgs/by-name/va/vaultwarden/webvault.nix
-+++ b/pkgs/by-name/va/vaultwarden/webvault.nix
-@@ -4,24 +4,26 @@
-   fetchFromGitHub,
-   nixosTests,
-   python3,
-+  dart-sass,
-   vaultwarden,
- }:
- 
- buildNpmPackage rec {
-   pname = "vaultwarden-webvault";
--  version = "2025.7.0.0";
-+  version = "2025.12.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "vaultwarden";
-     repo = "vw_web_builds";
-     tag = "v${version}";
--    hash = "sha256-CnVOi4xE0+VFTm0yI4++MBv8w0vgtsRE5E2RwsLojMI=";
-+    hash = "sha256-j31wroJKBa6pQFDTGtZBBljXVvpt8233G2oTj8oz3fo=";
-   };
- 
--  npmDepsHash = "sha256-QoZtiZpS8jVIaGKHcfKbtBrrn+RcMRvm1/oF23nPPQw=";
-+  npmDepsHash = "sha256-OT9Ll+F4e/yOJVpay/zwfEHcBqRvSFOM2mtlrJ8E6fs=";
- 
-   nativeBuildInputs = [
-     python3
-+    dart-sass
-   ];
- 
-   makeCacheWritable = true;
-@@ -31,6 +33,10 @@ buildNpmPackage rec {
-     npm_config_build_from_source = "true";
-   };
- 
-+  preBuild = ''
-+    echo "export const compilerCommand = ['dart-sass'];" > node_modules/sass-embedded/dist/lib/src/compiler-path.js
-+  '';
-+
-   npmRebuildFlags = [
-     # FIXME one of the esbuild versions fails to download @esbuild/linux-x64
-     "--ignore-scripts"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474837
+base-commit: f3806050c10548c8b6b7de32e854c0b257bb3bd7
