@@ -1,45 +1,53 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] gzip: set passthru.updateScript
-Date: Sun, 28 Dec 2025 15:08:30 +0000
-Message-ID: <474817.patch.023cd4794ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] gzip: use finalAttrs
+Date: Sun, 28 Dec 2025 15:08:31 +0000
+Message-ID: <474817.patch.0ef627abc9b2@nixpkgs.nixlore.dev>
 In-Reply-To: <474817@nixpkgs.nixlore.dev>
 References: <474817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474817/commits/023cd4794ea0d1bef569c03867223a37838faf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474817/commits/0ef627abc9b2f7f1a13b4c7fab8a07a0d92b52a4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63a72682ee627c972810d0b81fb48e85f15a193d)
+(cherry picked from commit 43983f9f0e380aa4b74315d69ae30e696236cb09)
 ---
- pkgs/tools/compression/gzip/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/compression/gzip/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index 2f3ce88b99e3..b887294348c3 100644
+index b887294348c3..a9661f71339f 100644
 --- a/pkgs/tools/compression/gzip/default.nix
 +++ b/pkgs/tools/compression/gzip/default.nix
-@@ -5,6 +5,7 @@
-   makeShellWrapper,
-   updateAutotoolsGnuConfigScriptsHook,
-   runtimeShellPackage,
-+  directoryListingUpdater,
- }:
+@@ -13,12 +13,12 @@
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -60,6 +61,13 @@ stdenv.mkDerivation rec {
-       --add-flags "\''${GZIP_NO_TIMESTAMPS:+-n}"
-   '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gzip";
+   version = "1.14";
  
-+  passthru = {
-+    updateScript = directoryListingUpdater {
-+      inherit pname version;
-+      url = "https://ftp.gnu.org/gnu/gzip/";
-+    };
-+  };
-+
-   meta = {
-     homepage = "https://www.gnu.org/software/gzip/";
-     description = "GNU zip compression program";
+   src = fetchurl {
+-    url = "mirror://gnu/gzip/${pname}-${version}.tar.xz";
++    url = "mirror://gnu/gzip/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+     hash = "sha256-Aae4gb0iC/32Ffl7hxj4C9/T9q3ThbmT3Pbv0U6MCsY=";
+   };
+ 
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = directoryListingUpdater {
+-      inherit pname version;
++      inherit (finalAttrs) pname version;
+       url = "https://ftp.gnu.org/gnu/gzip/";
+     };
+   };
+@@ -90,4 +90,4 @@ stdenv.mkDerivation rec {
+ 
+     mainProgram = "gzip";
+   };
+-}
++})
