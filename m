@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hol_light: fix broken bash interpreter
-Date: Sun, 28 Dec 2025 16:17:53 +0000
-Message-ID: <474464.c3694861159@nixpkgs.nixlore.dev>
-In-Reply-To: <474464@nixpkgs.nixlore.dev>
-References: <474464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] ceph: fix build with gcc 15
+Date: Sun, 28 Dec 2025 16:20:21 +0000
+Message-ID: <474511.merged.1766938821@nixpkgs.nixlore.dev>
+In-Reply-To: <474511@nixpkgs.nixlore.dev>
+References: <474511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474464#issuecomment-3694861159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474511
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash commits into one commit `hol_light: fix broken bash intepreter`
+Merged into staging-next as f04c05f06ff35af927aa4b0e249e6389f182a4b7.
