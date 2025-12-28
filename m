@@ -1,31 +1,24 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.mustache: remove redundant duneVersion attribute
-Date: Sun, 28 Dec 2025 01:51:16 +0000
-Message-ID: <474697.patch.11a30544ee43@nixpkgs.nixlore.dev>
-In-Reply-To: <474697@nixpkgs.nixlore.dev>
-References: <474697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uriparser: 0.9.9 -> 1.0.0
+Date: Sun, 28 Dec 2025 01:53:49 +0000
+Message-ID: <474698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474697/commits/11a30544ee430d1765c9844166864b8d768d9a91
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474698
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Vincent Laporte <vbgl@users.noreply.github.com>
----
- pkgs/development/ocaml-modules/mustache/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #471157.
 
-diff --git a/pkgs/development/ocaml-modules/mustache/default.nix b/pkgs/development/ocaml-modules/mustache/default.nix
-index c012ee45af13..d2f6da48542c 100644
---- a/pkgs/development/ocaml-modules/mustache/default.nix
-+++ b/pkgs/development/ocaml-modules/mustache/default.nix
-@@ -11,7 +11,6 @@
- buildDunePackage rec {
-   pname = "mustache";
-   version = "3.3.0";
--  duneVersion = "3";
-   src = fetchFromGitHub {
-     owner = "rgrinberg";
-     repo = "ocaml-mustache";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474698
+base-commit: 9ef261221d1e72399f2036786498d78c38185c46
