@@ -1,34 +1,24 @@
-From: "roconnor" <roconnor@r6.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitcoin: Remove zlib transistive dependency from bitcoin
-Date: Sun, 28 Dec 2025 15:58:49 +0000
-Message-ID: <474827.patch.57b26dec73a9@nixpkgs.nixlore.dev>
-In-Reply-To: <474827@nixpkgs.nixlore.dev>
-References: <474827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] code-cursor: 2.1.42 -> 2.2.44
+Date: Sun, 28 Dec 2025 16:20:11 +0000
+Message-ID: <474830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474827/commits/57b26dec73a9f26c301322e4ceec0618a51994aa
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The official binaries for bitcoin-core explicitly configure their dependencies to minimize them.
-In this commit we remove zlib from the sqlite dependency to stop it propogating to bitcoin.
----
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #468900.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 276783503a35..6ea6a0e2be14 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12546,6 +12546,9 @@ with pkgs;
- 
-   bitcoin = qt6Packages.callPackage ../applications/blockchains/bitcoin {
-     withGui = true;
-+    sqlite = sqlite.override {
-+      zlib = null;
-+    };
-     zeromq = zeromq.override {
-       enableCurve = false;
-       enableDrafts = false;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474830
+base-commit: c23a280deaf85358246dd7bb4118b1e17919ab87
