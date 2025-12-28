@@ -1,39 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2025-12-11 -> 0-unstable-2025-12-26
-Date: Sun, 28 Dec 2025 12:26:23 +0000
-Message-ID: <474786.patch.7b22579ee2a9@nixpkgs.nixlore.dev>
-In-Reply-To: <474786@nixpkgs.nixlore.dev>
-References: <474786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vacuum-tube: 1.4.2 -> 1.5.3
+Date: Sun, 28 Dec 2025 12:28:44 +0000
+Message-ID: <474787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474786/commits/7b22579ee2a9bf02466a97b985717f5fb0c15963
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474787
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Automatic update was failing: https://nixpkgs-update-logs.nix-community.org/vacuum-tube/2025-12-26.log
+```
+[1mnpm[22m [31merror[39m
+[1mnpm[22m [31merror[39m Your cache folder contains root-owned files, due to a bug in
+[1mnpm[22m [31merror[39m previous versions of npm which has since been addressed.
+[1mnpm[22m [31merror[39m
+[1mnpm[22m [31merror[39m To permanently fix this problem, please run:
+[1mnpm[22m [31merror[39m   sudo chown -R 1000:100 "/nix/store/ai65f4ydca6zhgpwjv9f51q5hsz6yw1a-vacuum-tube-1.5.2-npm-deps"
+[1mnpm[22m [31merror[39m Log files were not written due to an error writing to the directory: /nix/store/ai65f4ydca6zhgpwjv9f51q5hsz6yw1a-vacuum-tube-1.5.2-npm-deps/_logs
+[1mnpm[22m [31merror[39m You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index 22ecc834e3da..7df4f9173bcf 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2025-12-11";
-+  version = "0-unstable-2025-12-26";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "16ac3e553e23068e26819971f2cc6cd088a7f2f6";
--    hash = "sha256-yXmgvkkIGcXUAnllUFb3AoKvyEbUN9YG05/VaPuFqCs=";
-+    rev = "547fb8019f8cf7c443244b918c5be05c9e5a53f3";
-+    hash = "sha256-mPVnxDuivh+jBf25jPo3wA/CHAgGkzAb2ybbRLmdE/o=";
-   };
- 
-   dontBuild = true;
+ERROR: npm failed to install dependencies
+
+Here are a few things you can try, depending on the error:
+1. Set `makeCacheWritable = true`
+  Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
+2. Set `npmFlags = [ "--legacy-peer-deps" ]`
+```
+I had to set `makeCacheWritable = true`, I don't know why. Anybody familiar with npm nix builds, please tell me why!
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474787
+base-commit: 2ddc88e48b1696768de34e9ff7a4f31061d97934
