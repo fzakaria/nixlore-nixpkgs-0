@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
-Date: Sun, 28 Dec 2025 14:18:52 +0000
-Message-ID: <458935.r3614702827@nixpkgs.nixlore.dev>
-In-Reply-To: <458935@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deye-dummycloud: init at c36009e
+Date: Sun, 28 Dec 2025 14:32:24 +0000
+Message-ID: <458603.merged.1766932344@nixpkgs.nixlore.dev>
+In-Reply-To: <458603@nixpkgs.nixlore.dev>
+References: <458603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#pullrequestreview-3614702827
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458603
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good!  Merge conflict needs fixing, and it would be nice to see more reasoning for each change in the commit messages.
+Merged into master as 7dac4f9630711eb7cae65842034b007eca5438c4.
