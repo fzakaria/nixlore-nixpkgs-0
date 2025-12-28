@@ -1,40 +1,48 @@
-From: "Henrique Oliveira" <ho.henrique@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: 4.0.31 -> 4.0.32
-Date: Sun, 28 Dec 2025 10:30:46 +0000
-Message-ID: <474767.patch.7a3857697c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <474767@nixpkgs.nixlore.dev>
-References: <474767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: 0.4.0 -> 0.4.1
+Date: Sun, 28 Dec 2025 10:32:19 +0000
+Message-ID: <474766.c3694638803@nixpkgs.nixlore.dev>
+In-Reply-To: <474766@nixpkgs.nixlore.dev>
+References: <474766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474767/commits/7a3857697c5a809274c4d8d02eecd2e66cae3260
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474766#issuecomment-3694638803
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 4ec0d3ddc11d..6f58990b4e10 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -24,7 +24,7 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "rcu";
--  version = "4.0.31";
-+  version = "4.0.32";
- 
-   format = "other";
- 
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
-     let
-       src-tarball = requireFile {
-         name = "rcu-${version}-source.tar.gz";
--        hash = "sha256-gOf6CaLqoGqJuTcyARdLnKiovPDFRtsABJgEEF7fx+A=";
-+        hash = "sha256-0sJyCRDV76HUy78RBO27AgkXGroL217GNwHp8HMSKx8=";
-         url = "https://www.davisr.me/projects/rcu/";
-       };
-     in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474766`
+Commit: `b75e56359a731f7a35e950d6e318cb36a59fa43e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
