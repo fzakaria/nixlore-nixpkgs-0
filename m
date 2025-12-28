@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alvr" <alvr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kool: 3.5.2 -> 3.5.3
-Date: Sun, 28 Dec 2025 19:53:04 +0000
-Message-ID: <474871.patch.1908c63b2b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <474871@nixpkgs.nixlore.dev>
-References: <474871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: 1.34.3 -> 1.35.0; vaultwarden.webvault: 2025.7.0.0 -> 2025.12.0
+Date: Sun, 28 Dec 2025 20:05:58 +0000
+Message-ID: <474836.c3695010273@nixpkgs.nixlore.dev>
+In-Reply-To: <474836@nixpkgs.nixlore.dev>
+References: <474836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474871/commits/1908c63b2b9f86e08ed4bb677749081c64c02e9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474836#issuecomment-3695010273
+X-GitHub-Login: alvr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/kool/package.nix b/pkgs/by-name/ko/kool/package.nix
-index e0163bc22896..a0d8ceefeb91 100644
---- a/pkgs/by-name/ko/kool/package.nix
-+++ b/pkgs/by-name/ko/kool/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "kool";
--  version = "3.5.2";
-+  version = "3.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "kool-dev";
-     repo = "kool";
-     rev = version;
--    hash = "sha256-yUJbuMOLEa9LVRltskSwD0XBdmwwLcEaLYUHsSQOiCk=";
-+    hash = "sha256-pZ667bDyRWIrImBNHyhkOGl/22gjHKX6KsVSTckS1U4=";
-   };
- 
-   vendorHash = "sha256-IqUkIf0uk4iUTedTO5xRzjmJwHS+p6apo4E0WEEU6cc=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474836`
+Commit: `e6f53f76b15abcdbae2481a0f94de69bce1f716d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- vaultwarden (vaultwarden-sqlite)
+- vaultwarden-mysql
+- vaultwarden-postgresql
