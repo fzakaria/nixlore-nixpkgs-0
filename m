@@ -1,17 +1,18 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aseprite: 1.3.13 -> 1.3.16.1
-Date: Sun, 28 Dec 2025 22:24:23 +0000
-Message-ID: <474744.r3614851027@nixpkgs.nixlore.dev>
-In-Reply-To: <474744@nixpkgs.nixlore.dev>
-References: <474744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
+Date: Sun, 28 Dec 2025 22:38:12 +0000
+Message-ID: <474601.c3695104424@nixpkgs.nixlore.dev>
+In-Reply-To: <474601@nixpkgs.nixlore.dev>
+References: <474601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474744#pullrequestreview-3614851027
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#issuecomment-3695104424
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I've implemented the changes now.
 
-Builds and runs on x86_64-linux. Just two minor comments, other than that LGTM.
+mpv-unwrapped.wrapper got deprecated, but I can't add it to aliases.nix because of "Alias mpv-wrapper is still in all-packages.nix". I didn't find more packages that use this except of svp.
+I'm still not sure about darwin.
