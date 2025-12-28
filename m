@@ -1,105 +1,82 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.agent-client-protocol: init at 0.7.1
-Date: Sun, 28 Dec 2025 18:13:59 +0000
-Message-ID: <474854.patch.cc6333cd2342@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.textual-speedups: init at 0.2.1
+Date: Sun, 28 Dec 2025 18:14:00 +0000
+Message-ID: <474854.patch.1ca9a2595cec@nixpkgs.nixlore.dev>
 In-Reply-To: <474854@nixpkgs.nixlore.dev>
 References: <474854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854/commits/cc6333cd2342605bb562e119f037e3d49ef885c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854/commits/1ca9a2595cec854a40ebf7f36ecb45786503c699
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../agent-client-protocol/default.nix         | 66 +++++++++++++++++++
+ .../textual-speedups/default.nix              | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/agent-client-protocol/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/textual-speedups/default.nix
 
-diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+diff --git a/pkgs/development/python-modules/textual-speedups/default.nix b/pkgs/development/python-modules/textual-speedups/default.nix
 new file mode 100644
-index 000000000000..647eed219ba2
+index 000000000000..83ace2e8fe7a
 --- /dev/null
-+++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/textual-speedups/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  pdm-backend,
-+
-+  # dependencies
-+  pydantic,
-+
-+  # optional-dependencies
-+  opentelemetry-sdk,
-+
-+  # tests
-+  pytest-asyncio,
-+  pytestCheckHook,
++  rustPlatform,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "agent-client-protocol";
-+  version = "0.7.1";
++  pname = "textual-speedups";
++  version = "0.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "agentclientprotocol";
-+    repo = "python-sdk";
-+    tag = version;
-+    hash = "sha256-pUOs6TUc0qmY+/AWTtm5kKouHKL8cLMhJ+nZT4r+6sI=";
++    owner = "willmcgugan";
++    repo = "textual-speedups";
++    tag = "v${version}";
++    hash = "sha256-zsDA8qPpeiOlmL18p4pItEgXQjgrQEBVRJazrGJT9Bw=";
 +  };
 +
-+  build-system = [
-+    pdm-backend
-+  ];
-+
-+  dependencies = [
-+    pydantic
-+  ];
-+
-+  optional-dependencies = {
-+    logfire = [
-+      # logfire (unpackaged)
-+      opentelemetry-sdk
-+    ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-Bz4ocEziOlOX4z5F9EDry99YofeGyxL/6OTIf/WEgK4=";
 +  };
 +
-+  pythonImportsCheck = [ "acp" ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
 +  ];
 +
-+  disabledTests = [
-+    # Hangs forever
-+    "test_spawn_agent_process_roundtrip"
-+  ];
++  pythonImportsCheck = [ "textual_speedups" ];
++
++  # No tests
++  doCheck = false;
 +
 +  meta = {
-+    description = "Python SDK for ACP clients and agents";
-+    homepage = "https://github.com/agentclientprotocol/python-sdk";
-+    changelog = "https://github.com/agentclientprotocol/python-sdk/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
++    description = "Optional Rust speedups for Textual";
++    homepage = "https://github.com/willmcgugan/textual-speedups";
++    # No license (yet?)
++    # https://github.com/willmcgugan/textual-speedups/issues/2
++    license = lib.licenses.unfree;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eaf0c9d72d73..b2b4a45098af 100644
+index b2b4a45098af..556697f2a3b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -138,6 +138,8 @@ self: super: with self; {
+@@ -18784,6 +18784,8 @@ self: super: with self; {
  
-   agate-sql = callPackage ../development/python-modules/agate-sql { };
+   textual-slider = callPackage ../development/python-modules/textual-slider { };
  
-+  agent-client-protocol = callPackage ../development/python-modules/agent-client-protocol { };
++  textual-speedups = callPackage ../development/python-modules/textual-speedups { };
 +
-   agent-py = callPackage ../development/python-modules/agent-py { };
+   textual-textarea = callPackage ../development/python-modules/textual-textarea { };
  
-   aggdraw = callPackage ../development/python-modules/aggdraw { };
+   textual-universal-directorytree =
