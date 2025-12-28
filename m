@@ -1,17 +1,28 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.17.1 -> 0.17.3
-Date: Sun, 28 Dec 2025 16:53:29 +0000
-Message-ID: <474832.r3614756554@nixpkgs.nixlore.dev>
-In-Reply-To: <474832@nixpkgs.nixlore.dev>
-References: <474832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] xivlauncher: 1.3.0 -> 1.3.1
+Date: Sun, 28 Dec 2025 16:55:35 +0000
+Message-ID: <474837.c3694884993@nixpkgs.nixlore.dev>
+In-Reply-To: <474837@nixpkgs.nixlore.dev>
+References: <474837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474832#pullrequestreview-3614756554
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474837#issuecomment-3694884993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@keysmashes wants to merge this PR.
 
-Reviewed-by: zstg <zstg@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keysmashes is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
