@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arping: 2.26 -> 2.27
-Date: Sun, 28 Dec 2025 21:30:11 +0000
-Message-ID: <474682.merged.1766957411@nixpkgs.nixlore.dev>
-In-Reply-To: <474682@nixpkgs.nixlore.dev>
-References: <474682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aseprite: 1.3.13 -> 1.3.16.1
+Date: Sun, 28 Dec 2025 21:50:39 +0000
+Message-ID: <474744.r3614847662@nixpkgs.nixlore.dev>
+In-Reply-To: <474744@nixpkgs.nixlore.dev>
+References: <474744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474682
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474744#pullrequestreview-3614847662
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e954c8086ddab554f5c7d85962c3861455c3a9a0.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
