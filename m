@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dataclass-wizard: 0.37.0 -> 0.38.2
-Date: Sun, 28 Dec 2025 13:19:09 +0000
-Message-ID: <474798.patch.740cdc9f39ed@nixpkgs.nixlore.dev>
-In-Reply-To: <474798@nixpkgs.nixlore.dev>
-References: <474798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw3: add window position minecraft patch
+Date: Sun, 28 Dec 2025 13:19:29 +0000
+Message-ID: <474612.merged.1766927969@nixpkgs.nixlore.dev>
+In-Reply-To: <474612@nixpkgs.nixlore.dev>
+References: <474612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474798/commits/740cdc9f39ed0978f8de64fd74c109e1f5b8878b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474612
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dataclass-wizard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dataclass-wizard/default.nix b/pkgs/development/python-modules/dataclass-wizard/default.nix
-index 8b3ac4b2419a..1a55c38d4044 100644
---- a/pkgs/development/python-modules/dataclass-wizard/default.nix
-+++ b/pkgs/development/python-modules/dataclass-wizard/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "dataclass-wizard";
--  version = "0.37.0";
-+  version = "0.38.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rnag";
-     repo = "dataclass-wizard";
-     tag = "v${version}";
--    hash = "sha256-BXZyzdFBOG8ZTlZQLV0+Xi/wCGlg9AzlSbcJKwUz6rg=";
-+    hash = "sha256-/Afw7O7BNKUyg7lGP5CgkkOijaLfQsEqhDkBU7z8l+o=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 1d8065ed12a3693fb5b0963376d15d3c35ecd775.
