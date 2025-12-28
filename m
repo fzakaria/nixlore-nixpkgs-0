@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] yarn2nix-moretea: update dependencies for yarn2nix
-Date: Sun, 28 Dec 2025 23:09:15 +0000
-Message-ID: <474897.merged.1766963355@nixpkgs.nixlore.dev>
-In-Reply-To: <474897@nixpkgs.nixlore.dev>
-References: <474897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix broken-string-escape
+Date: Sun, 28 Dec 2025 23:09:17 +0000
+Message-ID: <474906.closed.1766963357@nixpkgs.nixlore.dev>
+In-Reply-To: <474906@nixpkgs.nixlore.dev>
+References: <474906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474897
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2126b5b4845e8ee1e5045373df27387856eaedfd.
+Closed without merging.
