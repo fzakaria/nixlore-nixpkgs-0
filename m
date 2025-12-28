@@ -1,32 +1,41 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fasm: add iamanaws as maintainer
-Date: Sun, 28 Dec 2025 16:15:14 +0000
-Message-ID: <474829.patch.dc6d5243d41a@nixpkgs.nixlore.dev>
-In-Reply-To: <474829@nixpkgs.nixlore.dev>
-References: <474829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-textobj-quote: init at 1.0-unstable-2023-10-13
+Date: Sun, 28 Dec 2025 16:16:42 +0000
+Message-ID: <474824.c3694860370@nixpkgs.nixlore.dev>
+In-Reply-To: <474824@nixpkgs.nixlore.dev>
+References: <474824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474829/commits/dc6d5243d41a145b2ddc1f832995e9cd74e74a6b
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474824#issuecomment-3694860370
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Angel J <78835633+iamanaws@users.noreply.github.com>
----
- pkgs/development/compilers/fasm/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/fasm/bin.nix b/pkgs/development/compilers/fasm/bin.nix
-index 2b496cfb1fa4..2d33d126edad 100644
---- a/pkgs/development/compilers/fasm/bin.nix
-+++ b/pkgs/development/compilers/fasm/bin.nix
-@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://flatassembler.net/download.php";
-     license = lib.licenses.bsd2;
-     mainProgram = "fasm";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.iamanaws ];
-     platforms = [
-       "i686-linux"
-       "x86_64-linux"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474824 --package vimPlugins.vim-textobj-quote`
+Commit: `43fda3e05ddb86e1693bcae8799984481a7c86ca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-textobj-quote
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-textobj-quote
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-textobj-quote
