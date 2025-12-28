@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypck: 0.9.8 -> 0.9.9
-Date: Sun, 28 Dec 2025 18:39:32 +0000
-Message-ID: <474862.patch.dc9807d250f5@nixpkgs.nixlore.dev>
-In-Reply-To: <474862@nixpkgs.nixlore.dev>
-References: <474862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
+Date: Sun, 28 Dec 2025 18:40:12 +0000
+Message-ID: <474847.c3694951885@nixpkgs.nixlore.dev>
+In-Reply-To: <474847@nixpkgs.nixlore.dev>
+References: <474847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474862/commits/dc9807d250f5fa3207f768c17adc139ea0904063
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847#issuecomment-3694951885
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Double checking my aarch64-linux failures (ofborg succeeded in building it), but the `test-web-config` test appears to be reliably broken so will need to be fixed.
 
-diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
-index af60257c19b0..443945c7d3d6 100644
---- a/pkgs/development/python-modules/pypck/default.nix
-+++ b/pkgs/development/python-modules/pypck/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pypck";
--  version = "0.9.8";
-+  version = "0.9.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alengwenus";
-     repo = "pypck";
-     tag = version;
--    hash = "sha256-UQL56CUeHhW9aPOv0stAfvW4ZbFZaylsPgdI++EuSCY=";
-+    hash = "sha256-EsPfPRYp75GML9JMoFPf5U8obh51LjIkg/FFRNkrEOY=";
-   };
- 
-   postPatch = ''
+edit: Dropped my aarch64-linux review since it does build for me.
