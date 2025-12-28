@@ -1,35 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 10.5.1 -> 10.6.0
-Date: Sun, 28 Dec 2025 16:58:17 +0000
-Message-ID: <474845.c3694886673@nixpkgs.nixlore.dev>
-In-Reply-To: <474845@nixpkgs.nixlore.dev>
-References: <474845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] xivlauncher: 1.3.0 -> 1.3.1
+Date: Sun, 28 Dec 2025 17:00:32 +0000
+Message-ID: <474837.merged.1766941232@nixpkgs.nixlore.dev>
+In-Reply-To: <474837@nixpkgs.nixlore.dev>
+References: <474837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474845#issuecomment-3694886673
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package limine --package limine.passthru.tests`
-Commit: `e0ec2f2b509c746d03a338f8ac379a70b72b070f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- limine
-- limine.dev (limine.dev.dev, limine.dev.doc, limine.dev.man)
-- limine.doc (limine.doc.dev, limine.doc.doc, limine.doc.man)
-- limine.man (limine.man.dev, limine.man.doc, limine.man.man)
-- limine.passthru.tests.bios
-- limine.passthru.tests.checksum
-- limine.passthru.tests.secureBoot
-- limine.passthru.tests.specialisations
-- limine.passthru.tests.uefi
+Merged into release-25.11 as e78a8c7c212d4ba63a7cb3930653a262abde997e.
