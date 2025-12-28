@@ -1,27 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numbat: 1.16.0 -> 1.17.0
-Date: Sun, 28 Dec 2025 10:53:24 +0000
-Message-ID: <474771.c3694651552@nixpkgs.nixlore.dev>
-In-Reply-To: <474771@nixpkgs.nixlore.dev>
-References: <474771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.plugwise: 1.11.0 -> 1.11.2
+Date: Sun, 28 Dec 2025 10:55:43 +0000
+Message-ID: <474761.merged.1766919343@nixpkgs.nixlore.dev>
+In-Reply-To: <474761@nixpkgs.nixlore.dev>
+References: <474761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474771#issuecomment-3694651552
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474771`
-Commit: `78111aef93df737c553002d5f625f0ee5193bfe1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- numbat
+Merged into master as b2045194c76c12ac38fc72ce33e06a7e7115fb39.
