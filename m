@@ -1,30 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/69] slob: init at ${python3Packages.slob.version}
-Date: Sun, 28 Dec 2025 20:28:17 +0000
-Message-ID: <474878.patch.74c564e9a579@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/69] python3.pkgs.slob: 0-unstable-20{20-06-26 -> 24-04-19} (#454973)
+Date: Sun, 28 Dec 2025 20:28:18 +0000
+Message-ID: <474878.patch.68543e026a58@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/74c564e9a57923a0c708900c6414bfcf36df3d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/68543e026a582f36eb137cbc0a347b9324ac2764
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slob/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
- create mode 100644 pkgs/by-name/sl/slob/package.nix
-
-diff --git a/pkgs/by-name/sl/slob/package.nix b/pkgs/by-name/sl/slob/package.nix
-new file mode 100644
-index 000000000000..338e7bff9b1e
---- /dev/null
-+++ b/pkgs/by-name/sl/slob/package.nix
-@@ -0,0 +1,5 @@
-+{
-+  python3Packages,
-+}:
-+
-+python3Packages.toPythonApplication python3Packages.slob
+[nixlore: commit 68543e026a582f36eb137cbc0a347b9324ac2764 is a merge and has no patch of its own.]
