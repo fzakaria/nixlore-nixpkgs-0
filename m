@@ -1,101 +1,93 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "[Backport staging-25.11] c-ares: fix IPv6 link-local DNS server support"
-Date: Sun, 28 Dec 2025 03:40:46 +0000
-Message-ID: <474713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "[Backport staging-25.11] c-ares: fix IPv6 link-local DNS server support"
+Date: Sun, 28 Dec 2025 03:40:47 +0000
+Message-ID: <474713.patch.fc4b78cb0803@nixpkgs.nixlore.dev>
+In-Reply-To: <474713@nixpkgs.nixlore.dev>
+References: <474713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474713/commits/fc4b78cb080332b46acb2e53c401d30484524808
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#462883
-
-This change broke c-ares, because it was updated to version 1.34.6 in #472260. The patch that the PR that this is reverting (https://github.com/c-ares/c-ares/commit/0fbeb87f65ad9e9e6cead10d778291db71489f34) is included in version 1.34.6.
-
-Log of `nix-build -A c-ares` on staging-25.11 at e39fe061db7facf88959a2192b89249882d2b654:
-```
-these 5 derivations will be built:
-  /nix/store/4qsrp0wl6v8h6y772d8qz95f35ci0615-c-ares-1.34.6.drv
-  /nix/store/y13fv4fzbj49x43a3fqzljdxn9dgh354-nghttp2-1.67.1.drv
-  /nix/store/lfmsvfwal2am8j0zds5zjhgj1hdp7bja-curl-8.17.0.drv
-  /nix/store/959s4sy1hmb7pj37ml92xbi0xv359aqz-cmake-4.1.2.drv
-  /nix/store/98rd1jf012yc8smyshn8i5zvzc9hvq22-c-ares-1.34.6.drv
-building '/nix/store/4qsrp0wl6v8h6y772d8qz95f35ci0615-c-ares-1.34.6.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/p8k4d8a43zbyls37b568x9zzd84z3hq9-c-ares-1.34.6.tar.gz
-source root is c-ares-1.34.6
-setting SOURCE_DATE_EPOCH to timestamp 1765210914 of file "c-ares-1.34.6/include/ares_build.h"
-Running phase: patchPhase
-applying patch /nix/store/2wsz0v0v1cqyyz6rzya8lg8cqz6gkbwl-fix-link-local-dns-servers.patch
-patching file src/lib/ares_init.c
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-2 out of 2 hunks ignored -- saving rejects to file src/lib/ares_init.c.rej
-patching file src/lib/ares_set_socket_functions.c
-patch unexpectedly ends in middle of line
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file src/lib/ares_set_socket_functions.c.rej
-error: Cannot build '/nix/store/4qsrp0wl6v8h6y772d8qz95f35ci0615-c-ares-1.34.6.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/fqvmch37hps31bv5yx1cj5k8fkqp13kx-c-ares-1.34.6-man
-         /nix/store/g2npabk27mrqfghrgni8ljql9qys4d5n-c-ares-1.34.6
-         /nix/store/ghsyrii1z17bdypkry3y5c6y7i5i1r4k-c-ares-1.34.6-dev
-       Last 17 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/p8k4d8a43zbyls37b568x9zzd84z3hq9-c-ares-1.34.6.tar.gz
-       > source root is c-ares-1.34.6
-       > setting SOURCE_DATE_EPOCH to timestamp 1765210914 of file "c-ares-1.34.6/include/ares_build.h"
-       > Running phase: patchPhase
-       > applying patch /nix/store/2wsz0v0v1cqyyz6rzya8lg8cqz6gkbwl-fix-link-local-dns-servers.patch
-       > patching file src/lib/ares_init.c
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 2 out of 2 hunks ignored -- saving rejects to file src/lib/ares_init.c.rej
-       > patching file src/lib/ares_set_socket_functions.c
-       > patch unexpectedly ends in middle of line
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored -- saving rejects to file src/lib/ares_set_socket_functions.c.rej
-       For full logs, run:
-         nix log /nix/store/4qsrp0wl6v8h6y772d8qz95f35ci0615-c-ares-1.34.6.drv
-error: Cannot build '/nix/store/y13fv4fzbj49x43a3fqzljdxn9dgh354-nghttp2-1.67.1.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/64y0iqz8kvbwxf6cnv6xikbrk30gm828-nghttp2-1.67.1-man
-         /nix/store/b8sk13nbpxsa6pjn5szjccayyrjxmbld-nghttp2-1.67.1-dev
-         /nix/store/fq10b8zbiha35zp9rbja7xl6b7djmnfd-nghttp2-1.67.1-lib
-         /nix/store/jvhi9hj27pr4p97k3snjhmhm4yhvsfw8-nghttp2-1.67.1
-         /nix/store/s39x36k7qpflxgblc6r59z5r7r2w5yhy-nghttp2-1.67.1-doc
-error: Cannot build '/nix/store/lfmsvfwal2am8j0zds5zjhgj1hdp7bja-curl-8.17.0.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/1xl6d7hpxwsxxgil2p0cw4i3svvcv6gd-curl-8.17.0-man
-         /nix/store/43ywc71sc8x7lj9m4hnx6yrc2dyrlz94-curl-8.17.0
-         /nix/store/4pfyhqkhs7lgpdxdbn7yslj4jmxjphax-curl-8.17.0-debug
-         /nix/store/laa0rdv82irfyxw3dy1shhjyzv0xj2r5-curl-8.17.0-bin
-         /nix/store/qpy6vy5sjkslhcxplay4mxjk7fw9rxds-curl-8.17.0-devdoc
-         /nix/store/vslyfrb33r7crrcmqcfd57l8q9jghzks-curl-8.17.0-dev
-error: Cannot build '/nix/store/959s4sy1hmb7pj37ml92xbi0xv359aqz-cmake-4.1.2.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/40k9xg64443ipgbaiwfpvz1lqzxyc26n-cmake-4.1.2
-         /nix/store/5q9pblg9wk9l4b0d86gmfzax5j6zvdd0-cmake-4.1.2-debug
-error: Cannot build '/nix/store/98rd1jf012yc8smyshn8i5zvzc9hvq22-c-ares-1.34.6.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/7lhxz6kbb1ydandd587bf4hfi0697m4x-c-ares-1.34.6
-         /nix/store/9bjmmdf2gx4ja7s0fdkvhkl038mralwz-c-ares-1.34.6-man
-         /nix/store/mz4i7jqcfx5f8xkl558d1z174kz04mrw-c-ares-1.34.6-dev
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474713
-base-commit: e39fe061db7facf88959a2192b89249882d2b654
+ pkgs/development/libraries/c-ares/default.nix |  5 --
+ .../c-ares/fix-link-local-dns-servers.patch   | 50 -------------------
+ 2 files changed, 55 deletions(-)
+ delete mode 100644 pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch
+
+diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+index 2d9cf349b94e..4e7a3b2e97ba 100644
+--- a/pkgs/development/libraries/c-ares/default.nix
++++ b/pkgs/development/libraries/c-ares/default.nix
+@@ -26,11 +26,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-kS3XzDs+innFL9f7nA9Ozwqqc+Re/aiAJmotbia4TvU=";
+   };
+ 
+-  patches = [
+-    # Fix being unable to use Ipv6 link-local DNS servers. See: https://github.com/c-ares/c-ares/pull/997.
+-    ./fix-link-local-dns-servers.patch
+-  ];
+-
+   outputs = [
+     "out"
+     "dev"
+diff --git a/pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch b/pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch
+deleted file mode 100644
+index 07a5b5f2084c..000000000000
+--- a/pkgs/development/libraries/c-ares/fix-link-local-dns-servers.patch
++++ /dev/null
+@@ -1,50 +0,0 @@
+-From 0fbeb87f65ad9e9e6cead10d778291db71489f34 Mon Sep 17 00:00:00 2001
+-From: iucoen <68678186+iucoen@users.noreply.github.com>
+-Date: Thu, 5 Jun 2025 20:08:43 -0700
+-Subject: [PATCH] Fix IPv6 link-local nameservers in /etc/resolv.conf (#997)
+-
+-There are two issues that broke link-local nameservers in resolv.conf
+-1. channel->sock_funcs needs to be initialized before
+-ares_init_by_sysconfig()
+-2. The aif_nametoindex and aif_indextoname function pointers were not
+-initlized at all.
+----
+- src/lib/ares_init.c                 | 4 ++--
+- src/lib/ares_set_socket_functions.c | 2 ++
+- 2 files changed, 4 insertions(+), 2 deletions(-)
+-
+-diff --git a/src/lib/ares_init.c b/src/lib/ares_init.c
+-index ae78262a11..ce6181833c 100644
+---- a/src/lib/ares_init.c
+-+++ b/src/lib/ares_init.c
+-@@ -271,6 +271,8 @@ int ares_init_options(ares_channel_t           **channelptr,
+-     goto done;
+-   }
+- 
+-+  ares_set_socket_functions_def(channel);
+-+
+-   /* Initialize Server List */
+-   channel->servers =
+-     ares_slist_create(channel->rand_state, server_sort_cb, server_destroy_cb);
+-@@ -346,8 +348,6 @@ int ares_init_options(ares_channel_t           **channelptr,
+-     goto done;
+-   }
+- 
+--  ares_set_socket_functions_def(channel);
+--
+-   /* Initialize the event thread */
+-   if (channel->optmask & ARES_OPT_EVENT_THREAD) {
+-     ares_event_thread_t *e = NULL;
+-diff --git a/src/lib/ares_set_socket_functions.c b/src/lib/ares_set_socket_functions.c
+-index cfe434327d..9994e81df5 100644
+---- a/src/lib/ares_set_socket_functions.c
+-+++ b/src/lib/ares_set_socket_functions.c
+-@@ -127,6 +127,8 @@ ares_status_t
+-     channel->sock_funcs.asendto      = funcs->asendto;
+-     channel->sock_funcs.agetsockname = funcs->agetsockname;
+-     channel->sock_funcs.abind        = funcs->abind;
+-+    channel->sock_funcs.aif_nametoindex = funcs->aif_nametoindex;
+-+    channel->sock_funcs.aif_indextoname = funcs->aif_indextoname;
+-   }
+- 
+-   /* Implement newer versions here ...*/
+\ No newline at end of file
