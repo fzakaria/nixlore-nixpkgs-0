@@ -1,52 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fastcore: 1.9.5 -> 1.9.8
-Date: Sun, 28 Dec 2025 10:57:24 +0000
-Message-ID: <474760.c3694653637@nixpkgs.nixlore.dev>
-In-Reply-To: <474760@nixpkgs.nixlore.dev>
-References: <474760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vscode: add hicolor icon
+Date: Sun, 28 Dec 2025 10:57:56 +0000
+Message-ID: <474772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474760#issuecomment-3694653637
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #473423.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 474760`
-Commit: `4f4e6b542170dad2634c11b058157952206c1626`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-- python313Packages.execnb
-- python313Packages.execnb.dist
-- python313Packages.fastai
-- python313Packages.fastai.dist
-- python313Packages.fastcore
-- python313Packages.fastcore.dist
-- python313Packages.fastdownload
-- python313Packages.fastdownload.dist
-- python313Packages.ghapi
-- python313Packages.ghapi.dist
-- python313Packages.nbdev
-- python313Packages.nbdev.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/474772
+base-commit: eba435cd076bfb15cd0a5a2e77fd015292c17d50
