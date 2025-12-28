@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-26 -> GE-Proton10-27
-Date: Sun, 28 Dec 2025 20:13:38 +0000
-Message-ID: <473252.c3695017339@nixpkgs.nixlore.dev>
-In-Reply-To: <473252@nixpkgs.nixlore.dev>
-References: <473252@nixpkgs.nixlore.dev>
+Subject: Re: nixos/matrix-conduit: should default to rocksdb
+Date: Sun, 28 Dec 2025 22:47:15 +0000
+Message-ID: <473214.c3695109514@nixpkgs.nixlore.dev>
+In-Reply-To: <473214@nixpkgs.nixlore.dev>
+References: <473214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473252#issuecomment-3695017339
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473214#issuecomment-3695109514
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a binary package, and no one has indicated that they have tested this pull request, so I've decided to leave it here for a while
+I'm still not sure, how I could implement it the correct way. Could someone else do it for me or give me an example?
