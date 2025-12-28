@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] mpg123: 1.33.3 -> 1.33.4
-Date: Sun, 28 Dec 2025 13:32:29 +0000
-Message-ID: <474803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpg123: 1.33.3 -> 1.33.4
+Date: Sun, 28 Dec 2025 13:32:30 +0000
+Message-ID: <474803.patch.27dcf5b41623@nixpkgs.nixlore.dev>
+In-Reply-To: <474803@nixpkgs.nixlore.dev>
+References: <474803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474803/commits/27dcf5b416231dae7ab7abc5872b23ff06771ceb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #472897.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://www.mpg123.de/#2025-12-20
+(cherry picked from commit e70fb322aa2663fba12452f5841ce52447602952)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474803
-base-commit: 9d051ea05d1e0ef816b7ef1fbf82ce43078f984f
+ pkgs/applications/audio/mpg123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+index fb95111cbfe5..e526288734e1 100644
+--- a/pkgs/applications/audio/mpg123/default.nix
++++ b/pkgs/applications/audio/mpg123/default.nix
+@@ -21,11 +21,11 @@ assert withConplay -> !libOnly;
+ 
+ stdenv.mkDerivation rec {
+   pname = "${lib.optionalString libOnly "lib"}mpg123";
+-  version = "1.33.3";
++  version = "1.33.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
+-    hash = "sha256-agxkct0VbiE8IGj0ARXru3OXjC2HPma64qJQ4tIZjSY=";
++    hash = "sha256-OujJ/4Cpe/wOIuifvNdGh+yk/B2zFbEmB/J/ActaR9k=";
+   };
+ 
+   outputs = [
