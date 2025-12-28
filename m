@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pyglossary_5.1.1_=E2=86=92_5.2.1?=
-Date: Sun, 28 Dec 2025 08:31:56 +0000
-Message-ID: <474741.c3694568481@nixpkgs.nixlore.dev>
-In-Reply-To: <474741@nixpkgs.nixlore.dev>
-References: <474741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.25.4 -> 7.26.0
+Date: Sun, 28 Dec 2025 08:35:47 +0000
+Message-ID: <474689.merged.1766910947@nixpkgs.nixlore.dev>
+In-Reply-To: <474689@nixpkgs.nixlore.dev>
+References: <474689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474741#issuecomment-3694568481
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the request. See:
-
-- https://github.com/NixOS/nixpkgs/pull/474745
+Merged into master as b8f5fd83294c8b8e53c15134bf5995179ed9d0c4.
