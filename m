@@ -1,23 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
-Date: Sun, 28 Dec 2025 09:37:59 +0000
-Message-ID: <474601.rc2649589478@nixpkgs.nixlore.dev>
-In-Reply-To: <474601.patch.58c1eb6eae88@nixpkgs.nixlore.dev>
-References: <474601@nixpkgs.nixlore.dev> <474601.patch.58c1eb6eae88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.9.6 -> 5.9.7
+Date: Sun, 28 Dec 2025 09:38:42 +0000
+Message-ID: <474648.c3694607304@nixpkgs.nixlore.dev>
+In-Reply-To: <474648@nixpkgs.nixlore.dev>
+References: <474648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#discussion_r2649589478
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474648#issuecomment-3694607304
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-> @@ -326,7 +322,7 @@ stdenv.mkDerivation (finalAttrs: {
->        lib.licenses.gpl2Plus
->        lib.licenses.lgpl21Plus
->      ];
-> -    mainProgram = "mpv";
-> +    mainProgram = finalAttrs.pname;
-
-this change seems backward to me: what's the motivation?
+@NixOS/nixpkgs-merge-bot merge
