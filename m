@@ -1,34 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modrinth-app,modrinth-app-unwrapped: add hythera as maintainer
-Date: Sun, 28 Dec 2025 14:02:08 +0000
-Message-ID: <474808.patch.bac90faa257f@nixpkgs.nixlore.dev>
-In-Reply-To: <474808@nixpkgs.nixlore.dev>
-References: <474808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] concurrently: 8.2.2 -> 9.2.1
+Date: Sun, 28 Dec 2025 14:02:23 +0000
+Message-ID: <474809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474808/commits/bac90faa257fad11911392daf898580c5618e96c
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474809
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472846.
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index 256493498143..fba5a015fd8e 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -160,7 +160,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       gpl3Plus
-       unfreeRedistributable
-     ];
--    maintainers = with lib.maintainers; [ getchoo ];
-+    maintainers = with lib.maintainers; [
-+      getchoo
-+      hythera
-+    ];
-     mainProgram = "ModrinthApp";
-     platforms = with lib; platforms.linux ++ platforms.darwin;
-     # This builds on architectures like aarch64, but the launcher itself does not support them yet.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474809
+base-commit: 5631fe087a48a12e818f069709f4335807956042
