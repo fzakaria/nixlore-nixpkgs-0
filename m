@@ -1,36 +1,28 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyglossary: remove versionCheckProgramArg
-Date: Sun, 28 Dec 2025 08:31:10 +0000
-Message-ID: <474745.patch.6769aa7af8bf@nixpkgs.nixlore.dev>
-In-Reply-To: <474745@nixpkgs.nixlore.dev>
-References: <474745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-kvantum: 0-unstable-2025-11-15 -> 0-unstable-2025-12-27
+Date: Sun, 28 Dec 2025 08:31:56 +0000
+Message-ID: <474733.c3694568480@nixpkgs.nixlore.dev>
+In-Reply-To: <474733@nixpkgs.nixlore.dev>
+References: <474733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474745/commits/6769aa7af8bfe778566d88fee6b90288d73bdfb3
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474733#issuecomment-3694568480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per
-https://github.com/NixOS/nixpkgs/commit/58fec82686298f1313ea598effd310507855b84f
----
- pkgs/development/python-modules/pyglossary/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+@bastaynav wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyglossary/default.nix b/pkgs/development/python-modules/pyglossary/default.nix
-index 933196e8bf24..876507482fc7 100644
---- a/pkgs/development/python-modules/pyglossary/default.nix
-+++ b/pkgs/development/python-modules/pyglossary/default.nix
-@@ -69,11 +69,6 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     versionCheckHook
-   ];
--  env = {
--    # The default --help creates permission errors that may be confusing when
--    # observed in the build log.
--    versionCheckProgramArg = "--version";
--  };
- 
-   pythonImportsCheck = [
-     "pyglossary"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: bastaynav is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bastaynav is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
