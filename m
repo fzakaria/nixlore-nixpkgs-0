@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spearspray: init at 2.0.0-unstable-2025-08-25
-Date: Sun, 28 Dec 2025 21:13:17 +0000
-Message-ID: <474881.c3695053606@nixpkgs.nixlore.dev>
-In-Reply-To: <474881@nixpkgs.nixlore.dev>
-References: <474881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spraycharles: init at 2.0.2
+Date: Sun, 28 Dec 2025 21:17:11 +0000
+Message-ID: <474884.c3695056036@nixpkgs.nixlore.dev>
+In-Reply-To: <474884@nixpkgs.nixlore.dev>
+References: <474884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474881#issuecomment-3695053606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474884#issuecomment-3695056036
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 474881`
-Commit: `c58c918462ed71b7d645f3c5198c1da2bfca0773`
+Command: `nixpkgs-review pr 474884`
+Commit: `46982c66a5e8ae5ed2be68e054fc6171e2c10bcd`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- spearspray
-- spearspray.dist
+- python312Packages.typer-config
+- python312Packages.typer-config.dist
+- python313Packages.typer-config
+- python313Packages.typer-config.dist
+- spraycharles
+- spraycharles.dist
