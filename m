@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-25.11] {findutils,gnumake,gzip,less}: adopt, cleanup
-Date: Sun, 28 Dec 2025 15:08:27 +0000
-Message-ID: <474817@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] less: remove unused argument
+Date: Sun, 28 Dec 2025 15:08:28 +0000
+Message-ID: <474817.patch.97be2f671508@nixpkgs.nixlore.dev>
+In-Reply-To: <474817@nixpkgs.nixlore.dev>
+References: <474817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474817/commits/97be2f671508f128c2ae983c7e8076b091a27ed6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474210.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit def384cbfb9c7546ee8f811407f5dd619878f2bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474817
-base-commit: e3187fe2d0f689e6988706d0288a1a7c4b5724a0
+ pkgs/by-name/le/less/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+index 7ce41595e4ac..9a9dac3e02b2 100644
+--- a/pkgs/by-name/le/less/package.nix
++++ b/pkgs/by-name/le/less/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchurl,
+-  fetchpatch,
+   ncurses,
+   pcre2,
+   stdenv,
