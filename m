@@ -1,13 +1,13 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Sun, 28 Dec 2025 21:39:38 +0000
-Message-ID: <453557.rc2649944766@nixpkgs.nixlore.dev>
-In-Reply-To: <453557.patch.ad462fc106b0@nixpkgs.nixlore.dev>
-References: <453557@nixpkgs.nixlore.dev> <453557.patch.ad462fc106b0@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 21:52:20 +0000
+Message-ID: <453557.rc2649950105@nixpkgs.nixlore.dev>
+In-Reply-To: <453557.rc2649944766@nixpkgs.nixlore.dev>
+References: <453557@nixpkgs.nixlore.dev> <453557.rc2649944766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r2649944766
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r2649950105
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "The pam_unix module to use in all the default pam services.";
 > +    };
 
-What do you think about making this option `internal`? That way, we only have to work around in-tree usages as we refactor the rule stack.
+That is a valid point. I briefly poked the whole pam mess, but it needs a lot of rework. Cleaning this up is definitely something we should do, and making that as little pain as possible is a good idea. Will do.
