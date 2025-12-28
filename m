@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Sun, 28 Dec 2025 17:48:23 +0000
-Message-ID: <453557.rc2649837249@nixpkgs.nixlore.dev>
-In-Reply-To: <453557.patch.ebc1d390ed9e@nixpkgs.nixlore.dev>
-References: <453557@nixpkgs.nixlore.dev> <453557.patch.ebc1d390ed9e@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 17:51:41 +0000
+Message-ID: <453557.rc2649838814@nixpkgs.nixlore.dev>
+In-Reply-To: <453557.rc2649837249@nixpkgs.nixlore.dev>
+References: <453557@nixpkgs.nixlore.dev> <453557.rc2649837249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r2649837249
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r2649838814
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  env.NIX_CFLAGS_COMPILE = "-ffat-lto-objects";
 
-Alternately, you can use `"-Dc_args=-ffat-lto-objects"` in `mesonFlags`. Also, should probably be reported upstream.
+Upstream has passing CI, i am not sure why the nix build fails to link without this. But the meson flag is nicer.
