@@ -1,234 +1,127 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginx: add -S flag for testing only the syntax
-Date: Sun, 28 Dec 2025 18:25:36 +0000
-Message-ID: <474858.patch.e68e5a9707ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nginx: add build time syntax checking
+Date: Sun, 28 Dec 2025 18:25:37 +0000
+Message-ID: <474858.patch.45efb0f0e1cb@nixpkgs.nixlore.dev>
 In-Reply-To: <474858@nixpkgs.nixlore.dev>
 References: <474858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474858/commits/e68e5a9707ca8bd0f53676a1c7df83f142d9ad8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474858/commits/45efb0f0e1cb5d91caa10c301cc3cdc478b9e72b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a lightweight version of `-T` that only validates the syntax,
-skips testing modules, avoids creating a pidfile, etc.
-Impurities like inet host resolution (requires internet) and
-SSL certificate lookups (usually requires accessing /var/lib/acme/)
-are disabled with `-S`.
 ---
- ...d-S-flag-for-testing-only-the-syntax.patch | 190 ++++++++++++++++++
- pkgs/servers/http/nginx/generic.nix           |   2 +
- 2 files changed, 192 insertions(+)
- create mode 100644 pkgs/servers/http/nginx/0001-Add-S-flag-for-testing-only-the-syntax.patch
+ .../services/web-servers/nginx/default.nix    | 20 +++++++++++-
+ nixos/tests/nginx/basic.nix                   |  1 +
+ pkgs/build-support/writers/scripts.nix        | 31 +++++++++++++++----
+ 3 files changed, 45 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/0001-Add-S-flag-for-testing-only-the-syntax.patch b/pkgs/servers/http/nginx/0001-Add-S-flag-for-testing-only-the-syntax.patch
-new file mode 100644
-index 000000000000..0de4408cd016
---- /dev/null
-+++ b/pkgs/servers/http/nginx/0001-Add-S-flag-for-testing-only-the-syntax.patch
-@@ -0,0 +1,190 @@
-+From babea5a09fb4faa9ea124f84254d158e227458b5 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Gutyina=20Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
-+Date: Sun, 28 Dec 2025 14:01:03 +0100
-+Subject: [PATCH] Add -S flag for testing only the syntax
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 9bef1b87b5bb..342f751dd96a 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -187,7 +187,13 @@ let
+   '';
+ 
+   configFile =
+-    (if cfg.validateConfigFile then pkgs.writers.writeNginxConfig else pkgs.writeText) "nginx.conf"
++    let
++      writeNginxConfig = pkgs.writers.writeNginxConfig {
++        nginxPackage = cfg.package;
++        inherit (cfg) validateSyntax;
++      };
++    in
++    (if cfg.validateConfigFile then writeNginxConfig else pkgs.writeText) "nginx.conf"
+       ''
+         ${cfg.prependConfig}
+ 
+@@ -1418,6 +1424,11 @@ in
+       validateConfigFile = lib.mkEnableOption "validating configuration with pkgs.writeNginxConfig" // {
+         default = true;
+       };
 +
-+It is a lightweight version of `-T` that only validates the syntax,
-+skips testing modules, avoids creating a pidfile, etc.
-+Impurities like inet host resolution (requires internet) and
-+SSL certificate lookups (usually requires accessing /var/lib/acme/)
-+are disabled with `-S`.
-+---
-+ src/core/nginx.c              |  9 ++++++++-
-+ src/core/ngx_cycle.c          |  6 ++++++
-+ src/core/ngx_cycle.h          |  1 +
-+ src/core/ngx_inet.c           | 29 +++++++++++++++++++++++++++++
-+ src/event/ngx_event_openssl.c | 20 ++++++++++++++++++++
-+ 5 files changed, 64 insertions(+), 1 deletion(-)
++      validateSyntax = mkEnableOption "validating the syntax of the configuration" // {
++        default = cfg.validateConfigFile;
++        defaultText = lib.literalExpression "config.services.nginx.validateConfigFile";
++      };
+     };
+   };
+ 
+@@ -1562,6 +1573,13 @@ in
+             At least one of services.nginx.resolver.ipv4 and services.nginx.resolver.ipv6 must be true.
+           '';
+         }
 +
-+diff --git a/src/core/nginx.c b/src/core/nginx.c
-+index 0deb27b7f..41748f6dc 100644
-+--- a/src/core/nginx.c
-++++ b/src/core/nginx.c
-+@@ -395,7 +395,7 @@ ngx_show_version_info(void)
-+ 
-+     if (ngx_show_help) {
-+         ngx_write_stderr(
-+-            "Usage: nginx [-?hvVtTq] [-s signal] [-p prefix]" NGX_LINEFEED
-++            "Usage: nginx [-?hvVtTSq] [-s signal] [-p prefix]" NGX_LINEFEED
-+             "             [-e filename] [-c filename] [-g directives]"
-+                           NGX_LINEFEED NGX_LINEFEED
-+             "Options:" NGX_LINEFEED
-+@@ -406,6 +406,7 @@ ngx_show_version_info(void)
-+             "  -t            : test configuration and exit" NGX_LINEFEED
-+             "  -T            : test configuration, dump it and exit"
-+                                NGX_LINEFEED
-++            "  -S            : test configuration syntax, dump it and exit" NGX_LINEFEED
-+             "  -q            : suppress non-error messages "
-+                                "during configuration testing" NGX_LINEFEED
-+             "  -s signal     : send signal to a master process: "
-+@@ -841,6 +842,12 @@ ngx_get_options(int argc, char *const *argv)
-+                 ngx_dump_config = 1;
-+                 break;
-+ 
-++            case 'S':
-++                ngx_test_config = 1;
-++                ngx_dump_config = 1;
-++                ngx_test_syntax = 1;
-++                break;
-++
-+             case 'q':
-+                 ngx_quiet_mode = 1;
-+                 break;
-+diff --git a/src/core/ngx_cycle.c b/src/core/ngx_cycle.c
-+index a75bdf878..1c291c140 100644
-+--- a/src/core/ngx_cycle.c
-++++ b/src/core/ngx_cycle.c
-+@@ -26,6 +26,7 @@ static ngx_event_t     ngx_cleaner_event;
-+ static ngx_event_t     ngx_shutdown_event;
-+ 
-+ ngx_uint_t             ngx_test_config;
-++ngx_uint_t             ngx_test_syntax;
-+ ngx_uint_t             ngx_dump_config;
-+ ngx_uint_t             ngx_quiet_mode;
-+ 
-+@@ -292,6 +293,11 @@ ngx_init_cycle(ngx_cycle_t *old_cycle)
-+                        cycle->conf_file.data);
-+     }
-+ 
-++    // we are done with syntax checking, return
-++    if (ngx_test_syntax) {
-++        return cycle;
-++    }
-++
-+     for (i = 0; cycle->modules[i]; i++) {
-+         if (cycle->modules[i]->type != NGX_CORE_MODULE) {
-+             continue;
-+diff --git a/src/core/ngx_cycle.h b/src/core/ngx_cycle.h
-+index 0c47f25fe..edd90bc2e 100644
-+--- a/src/core/ngx_cycle.h
-++++ b/src/core/ngx_cycle.h
-+@@ -142,6 +142,7 @@ extern volatile ngx_cycle_t  *ngx_cycle;
-+ extern ngx_array_t            ngx_old_cycles;
-+ extern ngx_module_t           ngx_core_module;
-+ extern ngx_uint_t             ngx_test_config;
-++extern ngx_uint_t             ngx_test_syntax;
-+ extern ngx_uint_t             ngx_dump_config;
-+ extern ngx_uint_t             ngx_quiet_mode;
-+ 
-+diff --git a/src/core/ngx_inet.c b/src/core/ngx_inet.c
-+index 2233e617b..e1bef1f3c 100644
-+--- a/src/core/ngx_inet.c
-++++ b/src/core/ngx_inet.c
-+@@ -1120,6 +1120,20 @@ ngx_parse_inet6_url(ngx_pool_t *pool, ngx_url_t *u)
-+ ngx_int_t
-+ ngx_inet_resolve_host(ngx_pool_t *pool, ngx_url_t *u)
-+ {
-++    // skip resolving original host as it requires internet, resolve localhost instead
-++    // we can't just return NGX_OK because side effects of ngx_inet_add_addr may be needed
-++    if (ngx_test_syntax) {
-++        struct sockaddr_in   sin;
-++
-++        ngx_memzero(&sin, sizeof(struct sockaddr_in));
-++        sin.sin_family = AF_INET;
-++        sin.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-++        sin.sin_port = htons(u->port);
-++
-++        return ngx_inet_add_addr(pool, u, (struct sockaddr *) &sin,
-++                                 sizeof(struct sockaddr_in), 1);
-++    }
-++
-+     u_char           *host;
-+     ngx_uint_t        n;
-+     struct addrinfo   hints, *res, *rp;
-+@@ -1201,6 +1215,21 @@ failed:
-+ ngx_int_t
-+ ngx_inet_resolve_host(ngx_pool_t *pool, ngx_url_t *u)
-+ {
-++    // skip resolving original host as it requires internet, resolve localhost instead
-++    // we can't just return NGX_OK because side effects of ngx_inet_add_addr may be needed
-++    if (ngx_test_syntax) {
-++        struct sockaddr_in   sin;
-++
-++        ngx_memzero(&sin, sizeof(struct sockaddr_in));
-++
-++        sin.sin_family = AF_INET;
-++        sin.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-++        sin.sin_port = htons(u->port);
-++
-++        return ngx_inet_add_addr(pool, u, (struct sockaddr *) &sin,
-++                                 sizeof(struct sockaddr_in), 1);
-++    }
-++
-+     u_char              *host;
-+     ngx_uint_t           i, n;
-+     struct hostent      *h;
-+diff --git a/src/event/ngx_event_openssl.c b/src/event/ngx_event_openssl.c
-+index d1386d3a6..94b727829 100644
-+--- a/src/event/ngx_event_openssl.c
-++++ b/src/event/ngx_event_openssl.c
-+@@ -475,6 +475,11 @@ ngx_int_t
-+ ngx_ssl_certificate(ngx_conf_t *cf, ngx_ssl_t *ssl, ngx_str_t *cert,
-+     ngx_str_t *key, ngx_array_t *passwords)
-+ {
-++    // requires loading certificate from disk, skip it
-++    if (ngx_test_syntax) {
-++        return NGX_OK;
-++    }
-++
-+     char            *err;
-+     X509            *x509, **elm;
-+     u_long           n;
-+@@ -944,6 +949,11 @@ ngx_int_t
-+ ngx_ssl_client_certificate(ngx_conf_t *cf, ngx_ssl_t *ssl, ngx_str_t *cert,
-+     ngx_int_t depth)
-+ {
-++    // requires loading certificate from disk, skip it
-++    if (ngx_test_syntax) {
-++        return NGX_OK;
-++    }
-++
-+     int                   n, i;
-+     char                 *err;
-+     X509                 *x509;
-+@@ -1048,6 +1058,11 @@ ngx_int_t
-+ ngx_ssl_trusted_certificate(ngx_conf_t *cf, ngx_ssl_t *ssl, ngx_str_t *cert,
-+     ngx_int_t depth)
-+ {
-++    // requires loading certificate from disk, skip it
-++    if (ngx_test_syntax) {
-++        return NGX_OK;
-++    }
-++
-+     int              i, n;
-+     char            *err;
-+     X509            *x509;
-+@@ -1109,6 +1124,11 @@ ngx_ssl_trusted_certificate(ngx_conf_t *cf, ngx_ssl_t *ssl, ngx_str_t *cert,
-+ ngx_int_t
-+ ngx_ssl_crl(ngx_conf_t *cf, ngx_ssl_t *ssl, ngx_str_t *crl)
-+ {
-++    // requires loading certificate from disk, skip it
-++    if (ngx_test_syntax) {
-++        return NGX_OK;
-++    }
-++
-+     int                  n, i;
-+     char                *err;
-+     X509_CRL            *x509;
-+-- 
-+2.51.2
-+
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 058380dddb4e..7c415cc2a52b 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -250,6 +250,8 @@ mkDerivation {
-         ./nix-etag-1.15.4.patch
-         ./nix-skip-check-logs-path.patch
++        {
++          assertion = cfg.validateSyntax -> cfg.validateConfigFile;
++          message = ''
++            Validating syntax depends on validating the config file.
++          '';
++        }
        ]
-+      # incompatible with forks like angie
-+      ++ lib.optional (pname == "nginx") ./0001-Add-S-flag-for-testing-only-the-syntax.patch
-       # Upstream may be against cross-compilation patches.
-       # https://trac.nginx.org/nginx/ticket/2240 https://trac.nginx.org/nginx/ticket/1928#comment:6
-       # That dev quit the project in 2024 so the stance could be different now.
+       ++ map (
+         name:
+diff --git a/nixos/tests/nginx/basic.nix b/nixos/tests/nginx/basic.nix
+index 65d9ea872e04..18b571350a1a 100644
+--- a/nixos/tests/nginx/basic.nix
++++ b/nixos/tests/nginx/basic.nix
+@@ -85,6 +85,7 @@
+             reloadWithErrorsSystem.configuration = {
+               services.nginx.package = lib.mkForce pkgs.nginxMainline;
+               services.nginx.virtualHosts."!@$$(#*%".locations."~@#*$*!)".proxyPass = ";;;";
++              services.nginx.validateSyntax = false;
+             };
+           })
+         ];
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 091f4ebe38e8..4bb6674addf9 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -1127,6 +1127,10 @@ rec {
+   writeJSBin = name: writeJS "/bin/${name}";
+ 
+   writeNginxConfig =
++    {
++      nginxPackage,
++      validateSyntax,
++    }:
+     name: text:
+     pkgs.runCommandLocal name
+       {
+@@ -1135,13 +1139,28 @@ rec {
+         nativeBuildInputs = [
+           gixy
+           nginx-config-formatter
+-        ];
++        ]
++        ++ lib.optional validateSyntax nginxPackage;
+       } # sh
+-      ''
+-        printf "%s" "$text" | nginxfmt --max-empty-lines 0 - > $out
+-        sed -i 's/ ;/;/g' $out
+-        gixy $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
+-      '';
++      (
++        ''
++          printf "%s" "$text" | nginxfmt --max-empty-lines 0 - > $out
++          sed -i 's/ ;/;/g' $out
++          gixy $out || (echo "\n\nThis can be caused by combining multiple incompatible services on the same hostname.\n\nFull merged config:\n\n"; cat $out; exit 1)
++        ''
++        + lib.optionalString validateSyntax ''
++          if nginx -h 2>&1 | grep -- -S; then
++            if ! nginx -S -c $out; then
++              echo "Nginx syntax validation failed. If it's a false positive, you can set \`services.nginx.validateSyntax = false\` to disable this check."
++              exit 1
++            fi
++          else
++            echo "Nginx package doesn't support syntax checking."
++            echo "Either disable syntax checking with \`services.nginx.validateSyntax = false\` or use a patched version of nginx that supports it."
++            exit 1
++          fi
++        ''
++      );
+ 
+   /**
+     writePerl takes a name an attributeset with libraries and some perl sourcecode and
