@@ -1,59 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taskhound: init at 1.0.0
-Date: Sun, 28 Dec 2025 21:48:06 +0000
-Message-ID: <474894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.bhopengraph: init at 1.3.0
+Date: Sun, 28 Dec 2025 21:48:07 +0000
+Message-ID: <474894.patch.987f9f9a019e@nixpkgs.nixlore.dev>
+In-Reply-To: <474894@nixpkgs.nixlore.dev>
+References: <474894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474894/commits/987f9f9a019ed6deb2954bd0b4b4c6f7d501f038
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to enumerate privileged Scheduled Tasks on Remote Systems
+Library to create BloodHound OpenGraphs
 
-https://github.com/1r0BIT/TaskHound
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/p0dalirius/bhopengraph
 ---
+ .../python-modules/bhopengraph/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bhopengraph/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474894
-base-commit: 4c99109129bbb197a1b62e41da8705763c3669e3
+diff --git a/pkgs/development/python-modules/bhopengraph/default.nix b/pkgs/development/python-modules/bhopengraph/default.nix
+new file mode 100644
+index 000000000000..1a35ed31cd92
+--- /dev/null
++++ b/pkgs/development/python-modules/bhopengraph/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++}:
++
++buildPythonPackage rec {
++  pname = "bhopengraph";
++  version = "1.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "p0dalirius";
++    repo = "bhopengraph";
++    tag = "v${version}";
++    hash = "sha256-rpJZhABYsiv3uZdb6zLEYGYMOv8Gyd6kZ9k0d9Ob1FQ=";
++  };
++
++  build-system = [ poetry-core ];
++
++  pythonImportsCheck = [ "bhopengraph" ];
++
++  # Module has no tests
++  doCheck = false;
++
++  meta = {
++    description = "Library to create BloodHound OpenGraphs";
++    homepage = "https://github.com/p0dalirius/bhopengraph";
++    changelog = "https://github.com/p0dalirius/bhopengraph/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e45622952ab8..cfd3e53adef7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1954,6 +1954,8 @@ self: super: with self; {
+ 
+   bgutil-ytdlp-pot-provider = callPackage ../development/python-modules/bgutil-ytdlp-pot-provider { };
+ 
++  bhopengraph = callPackage ../development/python-modules/bhopengraph { };
++
+   bibtexparser = callPackage ../development/python-modules/bibtexparser { };
+ 
+   bibtexparser_2 = callPackage ../development/python-modules/bibtexparser/2.nix { };
