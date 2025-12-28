@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.50.2 -> 0.51.0
-Date: Sun, 28 Dec 2025 12:45:21 +0000
-Message-ID: <474791.patch.92874d0313ab@nixpkgs.nixlore.dev>
-In-Reply-To: <474791@nixpkgs.nixlore.dev>
-References: <474791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] splayer: add x-scheme-handler/orpheus to desktop file
+Date: Sun, 28 Dec 2025 12:46:27 +0000
+Message-ID: <474792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474791/commits/92874d0313ab4e27b0e4b679db21bb02ba3d4fd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474792
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+imsyy/SPlayer/pull/602
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 713aac13f0bf..0c44ccf9039d 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.50.2";
-+  version = "0.51.0";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-pBiMJ+S23J5W+nldW6WpqnvkODcQsEwM2IzDhe6TUlM=";
-+    hash = "sha256-ulOIlRuajUbnow8KelnSeHUTxR7A9HC2LWj3aQZsn4A=";
-   };
- 
--  cargoHash = "sha256-doaZlr5B9XhOaEawLGgM3yWJjgJ5f6TLUiqb+Ze+v0I=";
-+  cargoHash = "sha256-/rQoVXrULwgGAEkMROqwASKRcNKwljS7nC35Ve3yk3U=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474792
+base-commit: 9ed2a1061512bafbd89cec9b4ba65a7e838308f9
