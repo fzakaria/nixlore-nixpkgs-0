@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] peertubePlugins: init
-Date: Sun, 28 Dec 2025 20:16:46 +0000
-Message-ID: <474874.patch.0ccedd173ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] peertubePlugins.akismet: init at 0-unstable-2025-11-20
+Date: Sun, 28 Dec 2025 20:16:47 +0000
+Message-ID: <474874.patch.492c3bc9fd9a@nixpkgs.nixlore.dev>
 In-Reply-To: <474874@nixpkgs.nixlore.dev>
 References: <474874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874/commits/0ccedd173ced8917a79e3384a2e2c5a45060ea5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874/commits/492c3bc9fd9af3cd49d21ac5ac29aa7942d8901b
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,77 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/pe/peertube/plugins/default.nix | 22 ++++++++++++++++++++
- pkgs/by-name/pe/peertube/plugins/update.sh   | 20 ++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/pe/peertube/plugins/default.nix
- create mode 100644 pkgs/by-name/pe/peertube/plugins/update.sh
+ .../pe/peertube/plugins/akismet/default.nix   | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/pe/peertube/plugins/akismet/default.nix
 
-diff --git a/pkgs/by-name/pe/peertube/plugins/default.nix b/pkgs/by-name/pe/peertube/plugins/default.nix
+diff --git a/pkgs/by-name/pe/peertube/plugins/akismet/default.nix b/pkgs/by-name/pe/peertube/plugins/akismet/default.nix
 new file mode 100644
-index 000000000000..3b9811dc031b
+index 000000000000..edd9a41f34dd
 --- /dev/null
-+++ b/pkgs/by-name/pe/peertube/plugins/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/by-name/pe/peertube/plugins/akismet/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  callPackage,
-+  unstableGitUpdater,
++  buildNpmPackage,
++  fetchFromGitLab,
 +}:
-+let
-+  root = ./.;
-+  call =
-+    name:
-+    (callPackage (root + "/${name}") { })
-+    // {
-+      passthru.updateScript = [
-+        ./update.sh
-+        (unstableGitUpdater { })
-+      ];
-+    };
-+in
-+lib.pipe root [
-+  builtins.readDir
-+  (lib.filterAttrs (_: type: type == "directory"))
-+  (builtins.mapAttrs (name: _: call name))
-+]
-diff --git a/pkgs/by-name/pe/peertube/plugins/update.sh b/pkgs/by-name/pe/peertube/plugins/update.sh
-new file mode 100644
-index 000000000000..41227b203736
---- /dev/null
-+++ b/pkgs/by-name/pe/peertube/plugins/update.sh
-@@ -0,0 +1,20 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash -p nix-update
-+# Once  https://github.com/Mic92/nix-update/issues/281 is resolved, the usage of
-+# this script can be replaced with:
-+#
-+# ```nix
-+# passthru.updateScript = nix-update-script {
-+#   extraArgs = [ "--version=branch" ];
-+# };
-+# ```
-+#
++buildNpmPackage (finalAttrs: {
++  pname = "akismet";
++  version = "0-unstable-2025-11-20";
 +
-+set -euo pipefail
++  src = fetchFromGitLab {
++    domain = "framagit.org";
++    owner = "framasoft";
++    repo = "peertube/official-plugins";
++    rev = "b0f4f4ba5c6708ebade66dc1b17000ca640ad9e9";
++    sparseCheckout = [ "peertube-plugin-akismet" ];
++    hash = "sha256-lz9qzSpz0z7R9bwWnYKVnZHvGJhMQLHS17jP/QzXIN8=";
++  };
 +
-+# Run `unstableGitUpdater`. the script and arguments for running it
-+# should be passed to this script.
-+eval $@
++  sourceRoot = "${finalAttrs.src.name}/peertube-plugin-akismet";
 +
-+# Handle `npmDepsHash`
-+nix-update --version=skip $UPDATE_NIX_ATTR_PATH
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a81eb492ecac..0c8cbbabfe97 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9186,6 +9186,8 @@ with pkgs;
-     modules = [ ];
-   };
- 
-+  peertubePlugins = recurseIntoAttrs (callPackage ../by-name/pe/peertube/plugins { });
++  npmDepsHash = "sha256-cd/vCw2oP8lOEeg9LFj1Zh2Mmj+KKArFhtjd5G7hhTo=";
 +
-   system-sendmail = lowPrio (callPackage ../servers/mail/system-sendmail { });
- 
-   # PulseAudio daemons
++  meta = {
++    description = "Reject local comments, remote comments and registrations based on Akismet service";
++    homepage = "https://framagit.org/framasoft/peertube/official-plugins/tree/master/peertube-plugin-akismet";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    teams = [ lib.teams.ngi ];
++    platforms = lib.platforms.unix;
++  };
++})
