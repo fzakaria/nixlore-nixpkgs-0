@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxglove-cli: 1.0.28 -> 1.0.29
-Date: Sun, 28 Dec 2025 04:28:10 +0000
-Message-ID: <474720.patch.7607ba682748@nixpkgs.nixlore.dev>
-In-Reply-To: <474720@nixpkgs.nixlore.dev>
-References: <474720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anvil-editor: 0.6.3 -> 0.7
+Date: Sun, 28 Dec 2025 04:30:12 +0000
+Message-ID: <474705.c3694444719@nixpkgs.nixlore.dev>
+In-Reply-To: <474705@nixpkgs.nixlore.dev>
+References: <474705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474720/commits/7607ba682748345a673e70f078beb7a1c7cdc0a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474705#issuecomment-3694444719
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/foxglove-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/foxglove-cli/package.nix b/pkgs/by-name/fo/foxglove-cli/package.nix
-index f07940be3f6d..a042203b94db 100644
---- a/pkgs/by-name/fo/foxglove-cli/package.nix
-+++ b/pkgs/by-name/fo/foxglove-cli/package.nix
-@@ -11,16 +11,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "foxglove-cli";
--  version = "1.0.28";
-+  version = "1.0.29";
- 
-   src = fetchFromGitHub {
-     owner = "foxglove";
-     repo = "foxglove-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LfBcbScb+LxWr3+WJ5Y7Gbup+l3me9PHB/QdFu5tB60=";
-+    hash = "sha256-VPL6WdolcdymPWgsyBaISGDT8tkAJa6lH073D5dZI3Y=";
-   };
- 
--  vendorHash = "sha256-GjgDRFzW4zqVooHx9WEgWkcnZ+zQsr09OuZxtc9rZD4=";
-+  vendorHash = "sha256-nRd9d3LJIrWoO+CQdbWLs249rOYmzfIf4u6x5dBDA2Y=";
- 
-   env.CGO_ENABLED = 0;
-   tags = [ "netgo" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474705`
+Commit: [`45ac22fcaf1e3cb14af6279bbbf599d35f6c2a3d`](https://github.com/NixOS/nixpkgs/commit/45ac22fcaf1e3cb14af6279bbbf599d35f6c2a3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45ac22fcaf1e3cb14af6279bbbf599d35f6c2a3d..pull/474705/head))
+Merge: [`09d39230701422d299e96149bb66b4edf66e8ad1`](https://github.com/NixOS/nixpkgs/commit/09d39230701422d299e96149bb66b4edf66e8ad1)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20548672515
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anvil-editor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anvil-editor
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- anvil-editor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- anvil-editor
