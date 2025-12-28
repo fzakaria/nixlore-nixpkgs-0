@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.consolekit: 1.9.0 -> 1.11.0
-Date: Sun, 28 Dec 2025 00:32:38 +0000
-Message-ID: <474680.patch.d9aafb717d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.consolekit: add changelog to meta
+Date: Sun, 28 Dec 2025 00:32:39 +0000
+Message-ID: <474680.patch.f3b30d54364a@nixpkgs.nixlore.dev>
 In-Reply-To: <474680@nixpkgs.nixlore.dev>
 References: <474680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474680/commits/d9aafb717d4722162dca3e6b667f69d654334625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474680/commits/f3b30d54364a6ffccbc0f395d2b4eff2229f8afb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/consolekit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/consolekit/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/consolekit/default.nix b/pkgs/development/python-modules/consolekit/default.nix
-index bc2fb0d14572..58a66d780c69 100644
+index 58a66d780c69..069603dc5fac 100644
 --- a/pkgs/development/python-modules/consolekit/default.nix
 +++ b/pkgs/development/python-modules/consolekit/default.nix
-@@ -12,12 +12,12 @@
+@@ -10,6 +10,7 @@
+   mistletoe,
+   typing-extensions,
  }:
++
  buildPythonPackage rec {
    pname = "consolekit";
--  version = "1.9.0";
-+  version = "1.11.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gePFFOq6jQF0QA0gls1+cjdNMRutZfM2Og6/FpP0w3Q=";
-+    hash = "sha256-PZGrN5GJVtDruZkW3bJJpOfTi1nT3lN6XoBaaMLJE8E=";
+   version = "1.11.0";
+@@ -34,6 +35,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Additional utilities for click";
+     homepage = "https://github.com/domdfcoding/consolekit";
++    changelog = "https://github.com/domdfcoding/consolekit/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tyberius-prime ];
    };
- 
-   build-system = [ flit-core ];
