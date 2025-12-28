@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: 25.11.1 -> 25.12
-Date: Sun, 28 Dec 2025 11:30:35 +0000
-Message-ID: <472686.c3694673972@nixpkgs.nixlore.dev>
-In-Reply-To: <472686@nixpkgs.nixlore.dev>
-References: <472686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcelog: 207 -> 208
+Date: Sun, 28 Dec 2025 13:19:11 +0000
+Message-ID: <472950.r3614681403@nixpkgs.nixlore.dev>
+In-Reply-To: <472950@nixpkgs.nixlore.dev>
+References: <472950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472686#issuecomment-3694673972
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472950#pullrequestreview-3614681403
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #474780
+Approved.
+
+Upstream changes are very insignificant. Probably safe to merge
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
