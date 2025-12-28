@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/69] dprint: 0.50.2 -> 0.51.0
-Date: Sun, 28 Dec 2025 20:27:29 +0000
-Message-ID: <474878.patch.92874d0313ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/69] splayer: add x-scheme-handler/orpheus to desktop file
+Date: Sun, 28 Dec 2025 20:27:30 +0000
+Message-ID: <474878.patch.79c2294f1420@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/92874d0313ab4e27b0e4b679db21bb02ba3d4fd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/79c2294f14203a86307c1f25dd90cc5683b873a9
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sp/splayer/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 713aac13f0bf..0c44ccf9039d 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.50.2";
-+  version = "0.51.0";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-pBiMJ+S23J5W+nldW6WpqnvkODcQsEwM2IzDhe6TUlM=";
-+    hash = "sha256-ulOIlRuajUbnow8KelnSeHUTxR7A9HC2LWj3aQZsn4A=";
-   };
- 
--  cargoHash = "sha256-doaZlr5B9XhOaEawLGgM3yWJjgJ5f6TLUiqb+Ze+v0I=";
-+  cargoHash = "sha256-/rQoVXrULwgGAEkMROqwASKRcNKwljS7nC35Ve3yk3U=";
- 
-   nativeBuildInputs = [ installShellFiles ];
+diff --git a/pkgs/by-name/sp/splayer/package.nix b/pkgs/by-name/sp/splayer/package.nix
+index 298ac71f86d6..6add11f7cd82 100644
+--- a/pkgs/by-name/sp/splayer/package.nix
++++ b/pkgs/by-name/sp/splayer/package.nix
+@@ -99,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
+         "Audio"
+         "Music"
+       ];
++      mimeTypes = [ "x-scheme-handler/orpheus" ];
++      extraConfig.X-KDE-Protocols = "orpheus";
+     })
+   ];
  
