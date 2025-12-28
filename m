@@ -1,20 +1,16 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cup-docker,cup-docker-noserver: hardcode pname, migrate .override to by-name
-Date: Sun, 21 Dec 2025 00:47:01 +0000
-Message-ID: <426967.r3601394391@nixpkgs.nixlore.dev>
-In-Reply-To: <426967@nixpkgs.nixlore.dev>
-References: <426967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solidtime-desktop: init at 0.0.42
+Date: Sun, 28 Dec 2025 15:09:25 +0000
+Message-ID: <426985.c3694814570@nixpkgs.nixlore.dev>
+In-Reply-To: <426985@nixpkgs.nixlore.dev>
+References: <426985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426967#pullrequestreview-3601394391
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426985#issuecomment-3694814570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, will need to be rebased though,
-on another note, could we find a way to make the update bot ignore this but not the main package?
-
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+Successfully created backport PR for `release-25.11`:
+- #474818
