@@ -1,45 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpauth: 2.5.0 -> 2.5.1
-Date: Sun, 28 Dec 2025 18:01:19 +0000
-Message-ID: <474851.patch.602b6941d87e@nixpkgs.nixlore.dev>
-In-Reply-To: <474851@nixpkgs.nixlore.dev>
-References: <474851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-buffet: init at 2.0.1-unstable-2021-09-03
+Date: Sun, 28 Dec 2025 18:04:21 +0000
+Message-ID: <474838.c3694927642@nixpkgs.nixlore.dev>
+In-Reply-To: <474838@nixpkgs.nixlore.dev>
+References: <474838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474851/commits/602b6941d87e2fe530424ddda94e944eabed1777
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474838#issuecomment-3694927642
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpauth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
-index 8a50d6736bfc..745cb929ecd3 100644
---- a/pkgs/by-name/gp/gpauth/package.nix
-+++ b/pkgs/by-name/gp/gpauth/package.nix
-@@ -12,19 +12,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gpauth";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "yuezk";
-     repo = "GlobalProtect-openconnect";
-     tag = "v${version}";
--    hash = "sha256-dxRqf5iOlgJegeAqtTwoVqNHXU3eOse5eMYFknhAh2M=";
-+    hash = "sha256-rux2rToqs5GZEDTryPAkm62yGdhWfEqapTMQOGyqCRI=";
-     fetchSubmodules = true;
-   };
- 
-   buildAndTestSubdir = "apps/gpauth";
- 
--  cargoHash = "sha256-VkDq98Y6uBSal7m4V9vjW1XermOPOWulo3Jo34QFRsA=";
-+  cargoHash = "sha256-xza7AfuOcSUkDyliGHUx9bEd+M94d23xVrVVvZo2nas=";
- 
-   nativeBuildInputs = [
-     perl
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474838 --package vimPlugins.vim-buffet`
+Commit: `4f02cc7a8ebff1af8d954cc09033d183fff899e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buffet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buffet
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buffet
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-buffet
