@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] performous: Pin to ffmpeg 7
-Date: Sun, 28 Dec 2025 03:46:03 +0000
-Message-ID: <474563.merged.1766893563@nixpkgs.nixlore.dev>
-In-Reply-To: <474563@nixpkgs.nixlore.dev>
-References: <474563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] performous: Pin to ffmpeg 7
+Date: Sun, 28 Dec 2025 03:46:36 +0000
+Message-ID: <474715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474563
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47513f3d85418847738f3e7e89d1759f00964c33.
+Bot-based backport to `release-25.11`, triggered by a label in #474563.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474715
+base-commit: 9ef261221d1e72399f2036786498d78c38185c46
