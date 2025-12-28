@@ -1,15 +1,41 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.50.2 -> 0.51.0
-Date: Sun, 28 Dec 2025 16:17:24 +0000
-Message-ID: <474791.c3694860867@nixpkgs.nixlore.dev>
-In-Reply-To: <474791@nixpkgs.nixlore.dev>
-References: <474791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-gml: init at 0-unstable-2022-10-04
+Date: Sun, 28 Dec 2025 16:17:33 +0000
+Message-ID: <474823.c3694860949@nixpkgs.nixlore.dev>
+In-Reply-To: <474823@nixpkgs.nixlore.dev>
+References: <474823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474791#issuecomment-3694860867
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474823#issuecomment-3694860949
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474823 --package vimPlugins.vim-gml`
+Commit: `47204fbad8fded224627d314ac2c311df42986cf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-gml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-gml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.vim-gml
