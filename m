@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/n8n: handle _FILE env variables with systemd's LoadCredential
-Date: Sat, 27 Dec 2025 13:53:58 +0000
-Message-ID: <460626.r3614327469@nixpkgs.nixlore.dev>
-In-Reply-To: <460626@nixpkgs.nixlore.dev>
-References: <460626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] various: modernize derivations, remove unnecessary recursiveness
+Date: Sun, 28 Dec 2025 23:39:42 +0000
+Message-ID: <460756.c3695140170@nixpkgs.nixlore.dev>
+In-Reply-To: <460756@nixpkgs.nixlore.dev>
+References: <460756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460626#pullrequestreview-3614327469
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756#issuecomment-3695140170
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good.
-
-Just to be sure it works as expected, did you do a manual test where you set some secrets and observed that n8n correctly used them?
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Needs rebase and if nixpkgs-review show no errors this is lgtm
