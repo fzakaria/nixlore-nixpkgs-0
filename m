@@ -1,30 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "gabevenberg" <gabevenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agevault: init at 1.1.1
-Date: Sun, 28 Dec 2025 08:38:47 +0000
-Message-ID: <459756.rc2649561414@nixpkgs.nixlore.dev>
-In-Reply-To: <459756.patch.8ef90395ab64@nixpkgs.nixlore.dev>
-References: <459756@nixpkgs.nixlore.dev> <459756.patch.8ef90395ab64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: add option to disable STEP compression.
+Date: Sun, 28 Dec 2025 08:41:31 +0000
+Message-ID: <460055.c3694573657@nixpkgs.nixlore.dev>
+In-Reply-To: <460055@nixpkgs.nixlore.dev>
+References: <460055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756#discussion_r2649561414
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460055#issuecomment-3694573657
+X-GitHub-Login: gabevenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/agevault/package.nix b/pkgs/by-name/ag/agevault/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  meta = {
-> +    homepage = "https://github.com/ndavd/agevault";
-> +    changelog = "https://github.com/ndavd/agevault/releases/tag/v${finalAttrs.version}";
-> +    maintainers = with lib.maintainers; [ srghma ];
-> +    mainProgram = "agevault";
-> +    description = "Directory encryption tool using age file encryption";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.linux;
+> Hmm that's odd, I tried an update this morning with compression disabled and it pulled it from cache and non compressed 3D models were there. How does your installation with the override look?
 
-Builds fine on darwin—upstream offers darwin binaries for the [release](https://github.com/ndavd/agevault/releases/tag/v1.1.1)—and should build on other unix platforms as well.
-```suggestion
-    platforms = lib.platforms.unix;
-```
+My bad, I was still loading my fork for the override, which caused the rebuilds. On nixpkgs proper it loads everything but the 3d packages from cache.
