@@ -1,55 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovimUtils.buildNeovimPluginFrom2Nix: converted to throw
-Date: Sun, 28 Dec 2025 22:16:55 +0000
-Message-ID: <474899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovimUtils.buildNeovimPluginFrom2Nix: converted to throw
+Date: Sun, 28 Dec 2025 22:16:56 +0000
+Message-ID: <474899.patch.bd11c3c1edd2@nixpkgs.nixlore.dev>
+In-Reply-To: <474899@nixpkgs.nixlore.dev>
+References: <474899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474899/commits/bd11c3c1edd20835c087335ca6e550b5783c9d3d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's probably safe to remove but let's follow the guidelines and remove in ~2027
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+it's probably safe to remove but let's follow the guidelines and remove
+in ~2027
 ---
+ pkgs/applications/editors/neovim/utils.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474899
-base-commit: 552455755fcdde508e3d4ee84ba2180bf8636a7b
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 8669a4849aba..4897134ef811 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -312,5 +312,5 @@ in
+   inherit buildNeovimPlugin;
+ }
+ // lib.optionalAttrs config.allowAliases {
+-  buildNeovimPluginFrom2Nix = lib.warn "buildNeovimPluginFrom2Nix was renamed to buildNeovimPlugin" buildNeovimPlugin;
++  buildNeovimPluginFrom2Nix = throw "buildNeovimPluginFrom2Nix was renamed to buildNeovimPlugin" buildNeovimPlugin; # converted to throw on 2025-12-30
+ }
