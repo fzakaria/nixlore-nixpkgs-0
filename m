@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wolfssl: 5.8.2 -> 5.8.4
-Date: Sun, 28 Dec 2025 01:05:23 +0000
-Message-ID: <470478.closed.1766883923@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 01:05:25 +0000
+Message-ID: <470478.reopened.1766883925@nixpkgs.nixlore.dev>
 In-Reply-To: <470478@nixpkgs.nixlore.dev>
 References: <470478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
