@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-crfsuite: 0.9.11 -> 0.9.12
-Date: Sun, 28 Dec 2025 20:18:48 +0000
-Message-ID: <474876.patch.d25160aeedbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.python-crfsuite: add changelog to meta
+Date: Sun, 28 Dec 2025 20:18:49 +0000
+Message-ID: <474876.patch.d162ee61ec7d@nixpkgs.nixlore.dev>
 In-Reply-To: <474876@nixpkgs.nixlore.dev>
 References: <474876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474876/commits/d25160aeedbd3a59226747450c729e85ba08df91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474876/commits/d162ee61ec7d1a39ad318076cd162917f8b14c52
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-crfsuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-crfsuite/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/python-crfsuite/default.nix b/pkgs/development/python-modules/python-crfsuite/default.nix
-index 5c062e50f607..e3531cf8d979 100644
+index e3531cf8d979..6a7624d74835 100644
 --- a/pkgs/development/python-modules/python-crfsuite/default.nix
 +++ b/pkgs/development/python-modules/python-crfsuite/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "python-crfsuite";
--  version = "0.9.11";
-+  version = "0.9.12";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "python_crfsuite";
--    hash = "sha256-bv+WXKcFZzltgiyaNep0sPftsn2UcVJJl72r56baX1o=";
-+    hash = "sha256-2zf8zDvY8MScKKdpfKecidZ7P9W/EZEihmFpJArExIA=";
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python binding for CRFsuite";
+     homepage = "https://github.com/scrapinghub/python-crfsuite";
++    changelog = "https://github.com/scrapinghub/python-crfsuite/blob/${version}/CHANGES.rst";
+     license = lib.licenses.mit;
+     teams = [ lib.teams.tts ];
    };
- 
-   preCheck = ''
