@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] uriparser: 0.9.9 -> 1.0.0
-Date: Sun, 28 Dec 2025 01:53:49 +0000
-Message-ID: <474698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uriparser: 0.9.9 -> 1.0.0
+Date: Sun, 28 Dec 2025 01:53:50 +0000
+Message-ID: <474698.patch.fbb10abb1958@nixpkgs.nixlore.dev>
+In-Reply-To: <474698@nixpkgs.nixlore.dev>
+References: <474698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474698/commits/fbb10abb1958bbd2a5c0462501c7783e94e5aa24
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471157.
+https://github.com/uriparser/uriparser/blob/uriparser-1.0.0/ChangeLog
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2025-67899
+(cherry picked from commit e9da914af2cded2c14724d79c21e32f41c83ddf9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474698
-base-commit: 9ef261221d1e72399f2036786498d78c38185c46
+ pkgs/by-name/ur/uriparser/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ur/uriparser/package.nix b/pkgs/by-name/ur/uriparser/package.nix
+index fcc368f0a788..040a551f1b5f 100644
+--- a/pkgs/by-name/ur/uriparser/package.nix
++++ b/pkgs/by-name/ur/uriparser/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uriparser";
+-  version = "0.9.9";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "uriparser";
+     repo = "uriparser";
+     tag = "uriparser-${finalAttrs.version}";
+-    hash = "sha256-fICEX/Hf6Shzwt1mY0SOwaYceXWf203yjUWXq874p7E=";
++    hash = "sha256-k4hRy4kfsaxUNIITPNxzqVgl+AwiR1NpKcE9DtAbwxc=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "URIPARSER_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
+ 
++  doCheck = true;
++
+   nativeCheckInputs = [ gtest ];
+ 
+   meta = {
