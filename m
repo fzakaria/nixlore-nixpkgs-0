@@ -1,27 +1,28 @@
-From: "feathecutie" <feathecutie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alistral: Add shell completions
-Date: Sun, 28 Dec 2025 13:57:34 +0000
-Message-ID: <474218.rc2649718174@nixpkgs.nixlore.dev>
-In-Reply-To: <474218.rc2649617931@nixpkgs.nixlore.dev>
-References: <474218@nixpkgs.nixlore.dev> <474218.rc2649617931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 0.9.17 -> 0.9.18
+Date: Sun, 28 Dec 2025 14:00:53 +0000
+Message-ID: <474250.c3694768638@nixpkgs.nixlore.dev>
+In-Reply-To: <474250@nixpkgs.nixlore.dev>
+References: <474250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474218#discussion_r2649718174
-X-GitHub-Login: feathecutie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474250#issuecomment-3694768638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alistral/package.nix b/pkgs/by-name/al/alistral/package.nix
-> @@ -27,7 +29,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->    nativeBuildInputs = [
->      pkg-config
-> -  ];
-> +    installShellFiles
-> +  ]
-> +  # When invoked in postInstall, alistral tries to write logfiles to its config dir on invocation, and fails if it can't find a writable one.
-> +  # The config dir falls back to a directory relative to $HOME on both Darwin and Linux, so setting a writable $HOME is enough.
-> +  ++ lib.optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) writableTmpDirAsHomeHook;
+@L-Trump wants to merge this PR.
 
-Forgot to do this earlier, done now
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
