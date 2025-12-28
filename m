@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-outdated: 4.6.4 -> 4.6.9
-Date: Sun, 28 Dec 2025 08:14:14 +0000
-Message-ID: <473291.c3694559049@nixpkgs.nixlore.dev>
-In-Reply-To: <473291@nixpkgs.nixlore.dev>
-References: <473291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-exporters-deluge: replace activation script by LoadCredential
+Date: Sun, 28 Dec 2025 09:48:46 +0000
+Message-ID: <473379.merged.1766915326@nixpkgs.nixlore.dev>
+In-Reply-To: <473379@nixpkgs.nixlore.dev>
+References: <473379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473291#issuecomment-3694559049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473379
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilioziniades wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: emilioziniades is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: emilioziniades is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 97feed386b75a207ad56d67744c6ddbe8ac6191c.
