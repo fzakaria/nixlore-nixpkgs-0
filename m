@@ -1,38 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peering-manager: 1.10.1 -> 1.10.3
-Date: Sun, 28 Dec 2025 18:25:57 +0000
-Message-ID: <474859.patch.8e95ab6a0437@nixpkgs.nixlore.dev>
-In-Reply-To: <474859@nixpkgs.nixlore.dev>
-References: <474859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
+Date: Sun, 28 Dec 2025 18:28:42 +0000
+Message-ID: <474847.c3694944041@nixpkgs.nixlore.dev>
+In-Reply-To: <474847@nixpkgs.nixlore.dev>
+References: <474847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474859/commits/8e95ab6a04371f43b049fd43bc826169c84b24c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847#issuecomment-3694944041
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peering-manager/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/peering-manager/package.nix b/pkgs/by-name/pe/peering-manager/package.nix
-index f967c6389869..62b303c1c1a0 100644
---- a/pkgs/by-name/pe/peering-manager/package.nix
-+++ b/pkgs/by-name/pe/peering-manager/package.nix
-@@ -16,13 +16,13 @@ let
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "peering-manager";
--  version = "1.10.1";
-+  version = "1.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "peering-manager";
-     repo = "peering-manager";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-ByECaQ6NW1Su+k/j/bcKJqFf7bStdWZxOZn95GJEqBg=";
-+    sha256 = "sha256-SRXQIbSCnIH1JUJTpF754Jx/B+xzgKhXfNGbhaMyCYQ=";
-   };
- 
-   pyproject = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474847 --additional-package fish.tests`
+Commit: `4319b3eb23f62e9326478464b7870f0ccb6aa006`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- fish.tests.fishConfig
+
+  :white_check_mark: 31 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- direnv
+- fish
+- fish-lsp
+- fish.doc
+- fish.tests.nixos
+- fishMinimal
+- fishMinimal.doc
+- fishPlugins.bass
+- fishPlugins.done
+- fishPlugins.fishtape
+- fishPlugins.fishtape_3
+- fishPlugins.fzf-fish
+- fishPlugins.humantime-fish
+- fishPlugins.pure
+- fzf-git-sh
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+- mise
+- oh-my-fish
+- swaynotificationcenter
+- tests.writers.bin.fish
+- tests.writers.simple.fish
+
+---
+
+Error logs: `x86_64-linux`
+
+fish.tests.fishConfig
+<pre>/nix/store/9syg68f6s7k318bnmd4bdryhb4lqpny9-fish-4.3.1/bin
+Traceback (most recent call last):
+  File &quot;/build/./webconfig.py&quot;, line 45, in &lt;module&gt;
+    TERMINAL_COLOR_THEME = os.environ[&quot;__fish_terminal_color_theme&quot;]
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&lt;frozen os&gt;&quot;, line 717, in __getitem__
+KeyError: &#x27;__fish_terminal_color_theme&#x27;</pre>
