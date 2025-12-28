@@ -1,26 +1,51 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: add missing runtime dependencies
-Date: Sun, 28 Dec 2025 20:07:02 +0000
-Message-ID: <474676.rc2649902857@nixpkgs.nixlore.dev>
-In-Reply-To: <474676.rc2649809966@nixpkgs.nixlore.dev>
-References: <474676@nixpkgs.nixlore.dev> <474676.rc2649809966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: fix build process
+Date: Sun, 28 Dec 2025 20:57:40 +0000
+Message-ID: <474692.c3695042038@nixpkgs.nixlore.dev>
+In-Reply-To: <474692@nixpkgs.nixlore.dev>
+References: <474692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474676#discussion_r2649902857
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474692#issuecomment-3695042038
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-> @@ -12,6 +12,7 @@
->    fixDarwinDylibNames,
->  
->    cudaSupport ? config.cudaSupport,
-> +  cudaPackages_13,
+## `nixpkgs-review` result
 
-It's because the binary being downloaded from torch's website is the cuda 13 version. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-see https://github.com/collinarnett/nixpkgs/blob/bd8c806f7fb8d89256729c3d058915af715bf3db/pkgs/development/libraries/science/math/libtorch/prefetch.sh#L9
+Command: `nixpkgs-review pr 474692`
+Commit: [`051b24d852c038f17c5cde8709e159c835fb2ddc`](https://github.com/NixOS/nixpkgs/commit/051b24d852c038f17c5cde8709e159c835fb2ddc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/051b24d852c038f17c5cde8709e159c835fb2ddc..pull/474692/head))
+Merge: [`23fb7e26b16aa9ae55ff287b404f51d26e35542a`](https://github.com/NixOS/nixpkgs/commit/23fb7e26b16aa9ae55ff287b404f51d26e35542a)
 
-If there is a good pattern having mulitple cuda versions in the prefetch script, I'd be happy to implement it.
+Logs: https://github.com/thesn10/nixpkgs-review-gha/actions/runs/20559263082
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telepresence2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telepresence2
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- telepresence2
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- telepresence2
