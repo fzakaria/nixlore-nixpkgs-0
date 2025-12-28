@@ -1,23 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: fix database leak when serving media
-Date: Sat, 27 Dec 2025 17:38:27 +0000
-Message-ID: <427845.rc2649246308@nixpkgs.nixlore.dev>
-In-Reply-To: <427845.rc2649112147@nixpkgs.nixlore.dev>
-References: <427845@nixpkgs.nixlore.dev> <427845.rc2649112147@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 09:40:49 +0000
+Message-ID: <427845.c3694608656@nixpkgs.nixlore.dev>
+In-Reply-To: <427845@nixpkgs.nixlore.dev>
+References: <427845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#discussion_r2649246308
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427845#issuecomment-3694608656
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
-> @@ -101,6 +106,10 @@ in
->    };
-> 
->    config = lib.mkIf cfg.enable {
-> +    warnings = lib.mkIf (!useNewMediaRoot && !(cfg.extraConfig ? MEDIA_ROOT)) [
-> +      "`services.tandoor-recipes.extraConfig.MEDIA_ROOT` is unset. This is considered insecure for `system.stateVersion` < 26.05. See https://nixos.org/manual/nixos/stable/#module-services-tandoor-recipes-migrating-media for migration instructions."
+## `nixpkgs-review` result
 
-I think unstable docs are okay for now. Let's hope they won't significantly change in the future.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 427845 --package tandoor-recipes.tests`
+Commit: `a77e2c167239726fb7c7944c245e720b058d760c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tandoor-recipes.tests.tandoor-recipes
+- tandoor-recipes.tests.tandoor-recipes-media
+- tandoor-recipes.tests.tandoor-recipes-script-name
