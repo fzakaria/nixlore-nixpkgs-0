@@ -1,40 +1,60 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/69] necesse-server: 1.0.3-20875636 -> 1.1.1-21292486
-Date: Sun, 28 Dec 2025 20:27:21 +0000
-Message-ID: <474878.patch.4199f161d7f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/69] code-cursor: 2.1.42 -> 2.2.44
+Date: Sun, 28 Dec 2025 20:27:22 +0000
+Message-ID: <474878.patch.1002d875a5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/4199f161d7f27ff3e356df19a6b45b46f46d1d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/1002d875a5a51a2c2581d0c17969b9d3bc9c50ff
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/necesse-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/code-cursor/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ne/necesse-server/package.nix b/pkgs/by-name/ne/necesse-server/package.nix
-index 67fc6827b8b2..e0800c4b5fbe 100644
---- a/pkgs/by-name/ne/necesse-server/package.nix
-+++ b/pkgs/by-name/ne/necesse-server/package.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+index e017fdf77042..dc250d153678 100644
+--- a/pkgs/by-name/co/code-cursor/package.nix
++++ b/pkgs/by-name/co/code-cursor/package.nix
+@@ -16,20 +16,20 @@ let
  
- let
--  version = "1.0.3-20875636";
-+  version = "1.1.1-21292486";
-   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
- 
- in
-@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://necessegame.com/content/server/${urlVersion}/necesse-server-linux64-${urlVersion}.zip";
--    hash = "sha256-CB8i/0Yr948kCkzQX6xmzt4NKbTPCzi5uYe5O2s5B2o=";
-+    hash = "sha256-KPm11k4wLRraB0u3BwOUofC6dQO2yRra+Rk6M0UKG7U=";
+   sources = {
+     x86_64-linux = fetchurl {
+-      url = "https://downloads.cursor.com/production/2e353c5f5b30150ff7b874dee5a87660693d9de6/linux/x64/Cursor-2.1.42-x86_64.AppImage";
+-      hash = "sha256-UqHi9QlQSaOJZWW6bmElDrK5GaEGT3kU5LsXg2LUeHg=";
++      url = "https://downloads.cursor.com/production/20adc1003928b0f1b99305dbaf845656ff81f5d4/linux/x64/Cursor-2.2.44-x86_64.AppImage";
++      hash = "sha256-hit0L6vE893jPq4QQqteT6T08hghX5hE/NZLUWTqqvY=";
+     };
+     aarch64-linux = fetchurl {
+-      url = "https://downloads.cursor.com/production/2e353c5f5b30150ff7b874dee5a87660693d9de6/linux/arm64/Cursor-2.1.42-aarch64.AppImage";
+-      hash = "sha256-v7m9puw9xQKt36U8+m0n7sGmkoNkVjiDI+Wo6qaN64g=";
++      url = "https://downloads.cursor.com/production/20adc1003928b0f1b99305dbaf845656ff81f5d4/linux/arm64/Cursor-2.2.44-aarch64.AppImage";
++      hash = "sha256-D2pcfwzRED/TYGABCo83YI4g77tu3xgvqjOo8XsteSA=";
+     };
+     x86_64-darwin = fetchurl {
+-      url = "https://downloads.cursor.com/production/2e353c5f5b30150ff7b874dee5a87660693d9de6/darwin/x64/Cursor-darwin-x64.dmg";
+-      hash = "sha256-rQNuGGaONl4BUxrrrI2RVq4iRlDvVxY6TtFq67MLHUA=";
++      url = "https://downloads.cursor.com/production/20adc1003928b0f1b99305dbaf845656ff81f5d4/darwin/x64/Cursor-darwin-x64.dmg";
++      hash = "sha256-/BD2PMcP20/SDGPCsnkv3PQW7u0FEXuORfDeG/KV0MQ=";
+     };
+     aarch64-darwin = fetchurl {
+-      url = "https://downloads.cursor.com/production/2e353c5f5b30150ff7b874dee5a87660693d9de6/darwin/arm64/Cursor-darwin-arm64.dmg";
+-      hash = "sha256-mwKwOAhwihQTs4gF002BMt4EMF/AvZBV+QSp/UM5D/4=";
++      url = "https://downloads.cursor.com/production/20adc1003928b0f1b99305dbaf845656ff81f5d4/darwin/arm64/Cursor-darwin-arm64.dmg";
++      hash = "sha256-qehVIZipBbWOYbf6Zo3GBStS8dp+c4EtgDTGAQz1mzE=";
+     };
    };
  
-   # removing packaged jre since we use our own
+@@ -39,7 +39,7 @@ in
+   inherit useVSCodeRipgrep;
+   commandLineArgs = finalCommandLineArgs;
+ 
+-  version = "2.1.42";
++  version = "2.2.44";
+   pname = "cursor";
+ 
+   # You can find the current VSCode version in the About dialog:
