@@ -1,19 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxlint: correct updateScript and 1.12.0 -> 1.35.0
-Date: Sun, 28 Dec 2025 00:09:11 +0000
-Message-ID: <474006.r3614469719@nixpkgs.nixlore.dev>
-In-Reply-To: <474006@nixpkgs.nixlore.dev>
-References: <474006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.29.0 -> 1.29.1
+Date: Sun, 28 Dec 2025 02:15:04 +0000
+Message-ID: <474027.r3614491572@nixpkgs.nixlore.dev>
+In-Reply-To: <474027@nixpkgs.nixlore.dev>
+References: <474027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474006#pullrequestreview-3614469719
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474027#pullrequestreview-3614491572
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
