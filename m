@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.86 -> 1.0.89
-Date: Sat, 27 Dec 2025 13:12:13 +0000
-Message-ID: <456610.merged.1766841133@nixpkgs.nixlore.dev>
-In-Reply-To: <456610@nixpkgs.nixlore.dev>
-References: <456610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dfir-ntfs: init at 1.1.19
+Date: Sun, 28 Dec 2025 16:49:07 +0000
+Message-ID: <456982.c3694880841@nixpkgs.nixlore.dev>
+In-Reply-To: <456982@nixpkgs.nixlore.dev>
+References: <456982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456610
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#issuecomment-3694880841
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e378f1749a92697f84ec06cd4736022af5a7da2b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6212
