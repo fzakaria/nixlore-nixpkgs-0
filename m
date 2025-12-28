@@ -1,22 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshutdown: init at 0-unstable-2026-01-11
-Date: Sun, 28 Dec 2025 00:21:18 +0000
-Message-ID: <471442.r3614468943@nixpkgs.nixlore.dev>
-In-Reply-To: <471442@nixpkgs.nixlore.dev>
-References: <471442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: 0.9.9 -> 1.0.0
+Date: Sun, 28 Dec 2025 01:53:19 +0000
+Message-ID: <471157.merged.1766886799@nixpkgs.nixlore.dev>
+In-Reply-To: <471157@nixpkgs.nixlore.dev>
+References: <471157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471442#pullrequestreview-3614468943
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471157
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-hyprtoolkit 0.4.1 just got merged into master.
-
-I've got a few suggestions for you.
-
-Thank you for your contribution!
-Have a great day!
+Merged into master as da6be6f06af1b587c6e07c0a19b29fb6918c8728.
