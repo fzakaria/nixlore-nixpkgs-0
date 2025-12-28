@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.scummvm: 0-unstable-2025-07-03 -> 0-unstable-2025-12-24
-Date: Sun, 28 Dec 2025 23:25:14 +0000
-Message-ID: <474909.patch.7e412ec99e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <474909@nixpkgs.nixlore.dev>
-References: <474909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alice-tools: move to by-name, modernize
+Date: Sun, 28 Dec 2025 23:32:03 +0000
+Message-ID: <474910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474909/commits/7e412ec99e7b153518baad4d23f73e1a0ee292a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474910
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/scummvm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/emulators/libretro/cores/scummvm.nix b/pkgs/applications/emulators/libretro/cores/scummvm.nix
-index 195eb80bacf9..acd4315d0ed5 100644
---- a/pkgs/applications/emulators/libretro/cores/scummvm.nix
-+++ b/pkgs/applications/emulators/libretro/cores/scummvm.nix
-@@ -25,13 +25,13 @@ let
- in
- mkLibretroCore {
-   core = "scummvm";
--  version = "0-unstable-2025-07-03";
-+  version = "0-unstable-2025-12-24";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "scummvm";
--    rev = "686cdd13719b92554fa46b264c512ca7deec7a96";
--    hash = "sha256-3w1rYVPX7ENGUgKdrFRQShWoEXfagxdtzd98m1hKeYU=";
-+    rev = "b56c0d796ebcb4a3a8ea966cc3b8ec3e02b452be";
-+    hash = "sha256-CPYKOqyEDRdA2D1+eomrsb7w8pDWyxtqmGZF8j15OJU=";
-   };
- 
-   extraBuildInputs = [
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474910
+base-commit: 4097cf1ac40f2fdf30d82410f430f2cca0d43e3a
