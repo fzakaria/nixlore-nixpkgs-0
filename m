@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix broken-string-escape
-Date: Sun, 28 Dec 2025 23:09:17 +0000
-Message-ID: <474906.closed.1766963357@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 23:09:18 +0000
+Message-ID: <474906.reopened.1766963358@nixpkgs.nixlore.dev>
 In-Reply-To: <474906@nixpkgs.nixlore.dev>
 References: <474906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
