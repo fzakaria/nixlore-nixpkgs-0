@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "slamphear" <slamphear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tesseract: 5.5.1 -> 5.5.2
-Date: Sun, 28 Dec 2025 06:30:05 +0000
-Message-ID: <474729.patch.eafb25322552@nixpkgs.nixlore.dev>
-In-Reply-To: <474729@nixpkgs.nixlore.dev>
-References: <474729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuxguitar: 1.6.6 -> 2.0.1
+Date: Sun, 28 Dec 2025 06:30:38 +0000
+Message-ID: <474730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474729/commits/eafb253225522d772798b18704620ff366a93148
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474730
+X-GitHub-Login: slamphear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/tesseract/tesseract5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update `tuxguitar` from 1.6.6 (which is almost a year old at this point) to 2.0.1. SWT fails to build with recent `gdk-pixbuf` due to deprecated GTK APIs being treated as errors, so I also had to relax `-Werror` for deprecated declarations.
 
-diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
-index 6050f7ba94e2..8727c590a755 100644
---- a/pkgs/applications/graphics/tesseract/tesseract5.nix
-+++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tesseract";
--  version = "5.5.1";
-+  version = "5.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "tesseract-ocr";
-     repo = "tesseract";
-     rev = version;
--    sha256 = "sha256-bLTYdT9CNfgrmmjP6m0rRqJDHiSOkcuGVCFwPqT12jk=";
-+    sha256 = "sha256-VLmKwycJK66fFkdWOSYO5OJkJC8MTWKTQWIVb243ekc=";
-   };
- 
-   enableParallelBuilding = true;
+After making these changes, I was able to successfully build `swt` and then `tuxguitar` for x86_64-linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474730
+base-commit: c9cdb7e2a60e50bb1753db1ca54ba40d48db69e0
