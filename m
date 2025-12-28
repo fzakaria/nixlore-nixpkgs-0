@@ -1,15 +1,17 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-musicfox: 4.7.1 -> 4.7.2
-Date: Sun, 28 Dec 2025 02:13:31 +0000
-Message-ID: <474204.c3694376946@nixpkgs.nixlore.dev>
-In-Reply-To: <474204@nixpkgs.nixlore.dev>
-References: <474204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.3.0 -> 1.3.1
+Date: Sun, 28 Dec 2025 02:14:42 +0000
+Message-ID: <474491.r3614491524@nixpkgs.nixlore.dev>
+In-Reply-To: <474491@nixpkgs.nixlore.dev>
+References: <474491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474204#issuecomment-3694376946
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474491#pullrequestreview-3614491524
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: witchof0x20 <witchof0x20@users.noreply.github.com>
