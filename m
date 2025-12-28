@@ -1,16 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.50.2 -> 0.51.0
-Date: Sun, 28 Dec 2025 18:45:22 +0000
-Message-ID: <474791.c3694954916@nixpkgs.nixlore.dev>
-In-Reply-To: <474791@nixpkgs.nixlore.dev>
-References: <474791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: Separate new_feature_branch from latest tag
+Date: Sun, 28 Dec 2025 18:45:23 +0000
+Message-ID: <474802.c3694954935@nixpkgs.nixlore.dev>
+In-Reply-To: <474802@nixpkgs.nixlore.dev>
+References: <474802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474791#issuecomment-3694954916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474802#issuecomment-3694954935
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #474864
+These overrides are based on this image from nvidia:
+https://docs.nvidia.com/datacenter/tesla/drivers/_images/driver-branches-overview.png
+
+The problem is that without this override it will quite often be the case that the `latest` driver will not build on newer kernels, since the current 'production' driver is newer and supercedes it.
+
+I personally prefer the current setup since it minimizes the number of unsupported driver/kernel versions if you don't specifically pin a driver version. But I'm personally not affected by the choice.
