@@ -1,26 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
-Date: Sun, 28 Dec 2025 14:18:12 +0000
-Message-ID: <458935.rc2649728426@nixpkgs.nixlore.dev>
-In-Reply-To: <458935.patch.e8b384078f32@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev> <458935.patch.e8b384078f32@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 14:18:52 +0000
+Message-ID: <458935.r3614702827@nixpkgs.nixlore.dev>
+In-Reply-To: <458935@nixpkgs.nixlore.dev>
+References: <458935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#discussion_r2649728426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#pullrequestreview-3614702827
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
-> @@ -51,8 +51,10 @@ let
->    + lib.optionalString (stdenv.hostPlatform.gcc.float or "" == "soft") ''
->      UCLIBC_HAS_FPU n
->    ''
-> -  + lib.optionalString stdenv.hostPlatform.isAarch32 ''
-> +  + lib.optionalString stdenv.hostPlatform.isEabi ''
->      CONFIG_ARM_EABI y
-> +  ''
-> +  + lib.optionalString (stdenv.hostPlatform.isAarch32) ''
-
-No need for the parens here.
+Looking good!  Merge conflict needs fixing, and it would be nice to see more reasoning for each change in the commit messages.
