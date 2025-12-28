@@ -1,43 +1,27 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.4.2 -> 1.5.3
-Date: Sun, 28 Dec 2025 12:28:45 +0000
-Message-ID: <474787.patch.331682d719d7@nixpkgs.nixlore.dev>
-In-Reply-To: <474787@nixpkgs.nixlore.dev>
-References: <474787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] age: 1.2.1 -> 1.3.1, modernize
+Date: Sun, 28 Dec 2025 12:30:05 +0000
+Message-ID: <474666.rc2649673180@nixpkgs.nixlore.dev>
+In-Reply-To: <474666.rc2649518980@nixpkgs.nixlore.dev>
+References: <474666@nixpkgs.nixlore.dev> <474666.rc2649518980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474787/commits/331682d719d7e236dee9052768baeb856346a6d9
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474666#discussion_r2649673180
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ag/age/package.nix b/pkgs/by-name/ag/age/package.nix
+> @@ -12,44 +13,42 @@
+> [...]
+> +    hash = "sha256-ToKLdLVi4tqWa3iXLLTYbjyYJv/QUun5ysEeVuiEni4=";
+>    };
+>  
+> -  vendorHash = "sha256-ilRLEV7qOBZbqzg2XQi4kt0JAb/1ftT4JmahYT0zSRU=";
+> +  vendorHash = "sha256-iVDkYXXR2pXlUVywPgVRNMORxOOEhAmzpSM0xqSQMSQ=";
+> +
+> +  patches = [
+> +    # patch out debug.ReadBuidlInfo since version information is not available with buildGoModule
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index 6457b79eb00f..3f13265bb8bd 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,17 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.4.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-F1F1p+jQnCiVTZZez30JmykgC8oQLdZ8GEZTkdf3qRs=";
-+    hash = "sha256-OHjTccQNrZZoXf26ABn9sIOVzTsVmBKdcRLsXUvnS6k=";
-   };
- 
--  npmDepsHash = "sha256-BzoKKDllytCByjou48KzyLU1wtAzJoJwRNJb9OwRT9o=";
-+  npmDepsHash = "sha256-1RfCyV0GSaI8UAnlPvepBU4LN2CkbvYt+JCtQy4B8LY=";
-+  makeCacheWritable = true;
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+Thanks for the quick fix! Updated to 1.3.1 and removed the patch
