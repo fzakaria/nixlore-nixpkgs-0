@@ -1,15 +1,22 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] wolfssl: 5.8.2 -> 5.8.4
-Date: Sun, 28 Dec 2025 21:57:12 +0000
-Message-ID: <474708.merged.1766959032@nixpkgs.nixlore.dev>
-In-Reply-To: <474708@nixpkgs.nixlore.dev>
-References: <474708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aseprite: 1.3.13 -> 1.3.16.1
+Date: Sun, 28 Dec 2025 22:02:57 +0000
+Message-ID: <474744.rc2649954895@nixpkgs.nixlore.dev>
+In-Reply-To: <474744.patch.a586917cd143@nixpkgs.nixlore.dev>
+References: <474744@nixpkgs.nixlore.dev> <474744.patch.a586917cd143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474708
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474744#discussion_r2649954895
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as e58b5e2b934a3722c591ebb77ade4774dafcaa98.
+> diff --git a/pkgs/by-name/sk/skia-aseprite/update.sh b/pkgs/by-name/sk/skia-aseprite/update.sh
+> @@ -1,6 +1,6 @@
+>  #!/usr/bin/env nix-shell
+>  #!nix-shell --pure -i bash
+> -#!nix-shell -p cacert curl git jq nix-prefetch-git
+> +#!nix-shell -p cacert curl git jq nix-prefetch-git nix
+
+Why is this needed?
