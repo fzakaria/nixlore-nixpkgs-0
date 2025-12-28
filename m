@@ -1,43 +1,60 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fh: 0.1.26 -> 0.1.27
-Date: Sun, 28 Dec 2025 00:07:38 +0000
-Message-ID: <474673.patch.9706187f4ccf@nixpkgs.nixlore.dev>
-In-Reply-To: <474673@nixpkgs.nixlore.dev>
-References: <474673@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_age_1.2.1_=E2=86=92_1.3.0?=
+Date: Sun, 28 Dec 2025 00:18:31 +0000
+Message-ID: <474674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474673/commits/9706187f4ccfdeabbb3d428c5b6bb6945d8c879a
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474674
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Angel J <78835633+Iamanaws@users.noreply.github.com>
----
- pkgs/by-name/fh/fh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fh/fh/package.nix b/pkgs/by-name/fh/fh/package.nix
-index 9a5a993b6dd5..8483bcf437fb 100644
---- a/pkgs/by-name/fh/fh/package.nix
-+++ b/pkgs/by-name/fh/fh/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fh";
--  version = "0.1.26";
-+  version = "0.1.27";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "fh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cHXpTe5tAXrAwVu5+ZTb3pzHIqAk353GnNFPvComIfQ=";
-+    hash = "sha256-EUCV7/J9wJRroCGW5JqonFJIqcvJEBAwB7l3eWYxiSk=";
-   };
- 
--  cargoHash = "sha256-HwFehxL01pwT93jjVvCU9BXhaHhCDbox50ecXpod3Mo=";
-+  cargoHash = "sha256-HOQqUNd0I85lAD6YVWT9baEj31JpjIgq9Ujfn4ys/3o=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+- Unstable (26.05)
+
+### Package name
+
+age
+
+### Upstream version
+
+1.3.0
+
+### Nixpkgs version
+
+1.2.1
+
+### Changelog
+
+https://github.com/FiloSottile/age/releases/tag/v1.3.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@tazjin 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/474674
