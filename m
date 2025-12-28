@@ -1,27 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] afterstep: fix build with c23
-Date: Sun, 28 Dec 2025 23:25:45 +0000
-Message-ID: <474596.rc2649989805@nixpkgs.nixlore.dev>
-In-Reply-To: <474596.rc2649972893@nixpkgs.nixlore.dev>
-References: <474596@nixpkgs.nixlore.dev> <474596.rc2649972893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
+Date: Sun, 28 Dec 2025 23:27:09 +0000
+Message-ID: <474601.rc2649990588@nixpkgs.nixlore.dev>
+In-Reply-To: <474601.patch.58c1eb6eae88@nixpkgs.nixlore.dev>
+References: <474601@nixpkgs.nixlore.dev> <474601.patch.58c1eb6eae88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474596#discussion_r2649989805
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#discussion_r2649990588
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/af/afterstep/package.nix b/pkgs/by-name/af/afterstep/package.nix
-> @@ -36,6 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        hash = "sha256-aGMTyojzXEHGjO9lMT6dwLl01Fd333BUuCIX0FU9ac4=";
->      })
-> +
-> +    # fix build with c23
-> +    #   fs.c:821:66: error: passing argument 4 of 'qsort' from incompatible pointer type [-Wincompatible-pointer-types]
-> +    #   Ident.c:326:1: error: conflicting types for 'make_ident_window'; have 'Window(int,  int)' {aka 'long unsigned int(int,  int)'}
-> +    #   menuitem.c:85:11: error: conflicting types for 'CreateMenuData'; have 'MenuData *(char *)'
-> +    ./fix-build-with-c23.patch
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+> @@ -93,7 +93,7 @@
+>  
+>  ### Deprecations {#sec-nixpkgs-release-26.05-lib-deprecations}
+>  
+> -- Create the first release note entry in this section!
+> +- `mpv-unwrapped.scripts` and `mpv-unwrapped.wrapper` have been removed. Please use `mpv` and `mpvScripts` accordingly.
 
-sorry I forgot to add the prefix to the title. This pr is targeting staging-next.
+```suggestion
+- `mpv-unwrapped.scripts` and `mpv-unwrapped.wrapper` have been removed. Please use `mpvScripts` and `mpv.override` accordingly.
+```
+
+i.e. use the same ordering within each sentence so it's clear that `mpv-unwrapped.scripts` matches with `mpvScripts` and `mpv-unwrapped.wrapper` matches with `mpv`.
