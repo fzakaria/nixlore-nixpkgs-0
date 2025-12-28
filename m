@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agneyastra: init at 0-unstable-2025-11-06
-Date: Sun, 28 Dec 2025 10:50:28 +0000
-Message-ID: <474639.c3694649621@nixpkgs.nixlore.dev>
-In-Reply-To: <474639@nixpkgs.nixlore.dev>
-References: <474639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.pyglossary: 5.1.1 -> 5.2.1
+Date: Sun, 28 Dec 2025 10:50:50 +0000
+Message-ID: <474745.merged.1766919050@nixpkgs.nixlore.dev>
+In-Reply-To: <474745@nixpkgs.nixlore.dev>
+References: <474745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474639#issuecomment-3694649621
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474745
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474639`
-Commit: `5b518cb9fe6de6893e74fd9db2b6b13b7f19a3cc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- agneyastra
+Merged into master as 32ba9b5278a401b6b428d8444509355ce6cf364e.
