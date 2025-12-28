@@ -1,20 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rtkit: 0.13 -> 0.14, refactor; nixos/rtkit: refactor
-Date: Sun, 28 Dec 2025 12:46:31 +0000
-Message-ID: <470633.rc2649681545@nixpkgs.nixlore.dev>
-In-Reply-To: <470633.patch.00a0f7b73955@nixpkgs.nixlore.dev>
-References: <470633@nixpkgs.nixlore.dev> <470633.patch.00a0f7b73955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh-fzf-history-search: 0-unstable-2024-05-15 -> 0-unstable-2025-11-08
+Date: Sun, 28 Dec 2025 13:14:57 +0000
+Message-ID: <470843.r3614679865@nixpkgs.nixlore.dev>
+In-Reply-To: <470843@nixpkgs.nixlore.dev>
+References: <470843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470633#discussion_r2649681545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470843#pullrequestreview-3614679865
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtkit/package.nix b/pkgs/by-name/rt/rtkit/package.nix
-> @@ -52,14 +49,23 @@ stdenv.mkDerivation {
->      "-Dsystemd_systemunitdir=${placeholder "out"}/etc/systemd/system"
->    ];
+Approved.
 
-Perhaps convert these to `lib.mesonOption`
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
