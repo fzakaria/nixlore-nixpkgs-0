@@ -1,15 +1,135 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/69] treewide: fix broken-string-escape (#473065)
-Date: Sun, 28 Dec 2025 20:28:10 +0000
-Message-ID: <474878.patch.6d49d6c89073@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/69] vscode-extensions.ms-vscode.js-debug: init at 1.105.0
+Date: Sun, 28 Dec 2025 20:28:11 +0000
+Message-ID: <474878.patch.28b6037b96ac@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/6d49d6c89073e30d3f95f2af5febdb1181bc8c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/28b6037b96ac11a3334c610204f6338c8f57a200
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6d49d6c89073e30d3f95f2af5febdb1181bc8c5b is a merge and has no patch of its own.]
+---
+ .../editors/vscode/extensions/default.nix     |  2 +
+ .../extensions/ms-vscode.js-debug/default.nix | 96 +++++++++++++++++++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 34d386b9ad52..6f9d8d28ecf3 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3327,6 +3327,8 @@ let
+         };
+       };
+ 
++      ms-vscode.js-debug = callPackage ./ms-vscode.js-debug { };
++
+       ms-vscode.js-debug-companion = callPackage ./ms-vscode.js-debug-companion { };
+ 
+       ms-vscode.hexeditor = buildVscodeMarketplaceExtension {
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
+new file mode 100644
+index 000000000000..6b516d577745
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  nodejs,
++  npmHooks,
++  pkg-config,
++  libsecret,
++  cctools,
++  clang_20,
++  vscode-utils,
++  nix-update-script,
++}:
++
++let
++  vsix = stdenv.mkDerivation (finalAttrs: {
++    name = "vscode-js-debug-${finalAttrs.version}.vsix";
++    pname = "vscode-js-debug-vsix";
++    version = "1.105.0";
++
++    src = fetchFromGitHub {
++      owner = "microsoft";
++      repo = "vscode-js-debug";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-dYEINhJGrJFEq5422BEp3ups6vK0lpVW34GaYPMdfXk=";
++    };
++
++    npmDeps = fetchNpmDeps {
++      name = "${finalAttrs.pname}-npm-deps";
++      inherit (finalAttrs) src;
++      hash = "sha256-bBy0u6NaOAkX6vRJrRYYWUxCG6HM3h0PrzN6tZj5pVY=";
++    };
++    makeCacheWritable = true;
++
++    buildInputs = lib.optionals stdenv.isLinux [
++      libsecret
++    ];
++    nativeBuildInputs = [
++      nodejs
++      nodejs.python
++      npmHooks.npmConfigHook
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      pkg-config
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      cctools.libtool
++      clang_20 # clang_21 breaks @vscode/vsce's optional dependency keytar
++    ];
++
++    strictDeps = true;
++
++    postPatch = ''
++      substituteInPlace package.json \
++        --replace-fail "playwright install chromium --with-deps --only-shell" "echo playwright install chromium --with-deps --only-shell"
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++      node --run compile -- package:hoist
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      cp ./js-debug.vsix $out
++      runHook postInstall
++    '';
++  });
++in
++vscode-utils.buildVscodeExtension (finalAttrs: {
++  pname = "vscode-js-debug";
++  inherit (finalAttrs.src) version;
++
++  vscodeExtPublisher = "ms-vscode";
++  vscodeExtName = "js-debug";
++  vscodeExtUniqueId = "${finalAttrs.vscodeExtPublisher}.${finalAttrs.vscodeExtName}";
++
++  src = vsix;
++
++  passthru = {
++    vsix = finalAttrs.src;
++    updateScript = nix-update-script {
++      attrPath = "vscode-extensions.ms-vscode.js-debug.vsix";
++    };
++  };
++
++  meta = {
++    description = "An extension for debugging Node.js programs and Chrome";
++    homepage = "https://github.com/microsoft/vscode-js-debug";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-vscode.js-debug";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
++  };
++})
