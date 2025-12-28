@@ -1,31 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipse: v1.1.0 -> v1.2.0
-Date: Sun, 28 Dec 2025 16:27:25 +0000
-Message-ID: <474401.rc2649797220@nixpkgs.nixlore.dev>
-In-Reply-To: <474401.patch.fb180a50b387@nixpkgs.nixlore.dev>
-References: <474401@nixpkgs.nixlore.dev> <474401.patch.fb180a50b387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gparted: add full variant
+Date: Sun, 28 Dec 2025 16:34:34 +0000
+Message-ID: <474460.c3694871799@nixpkgs.nixlore.dev>
+In-Reply-To: <474460@nixpkgs.nixlore.dev>
+References: <474460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474401#discussion_r2649797220
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474460#issuecomment-3694871799
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
-> @@ -2,26 +2,77 @@
-> [...]
-> +    else if enableDarwin then
-> +      "${pname}-darwin"
-> +    else
-> +      pname;
-> +in
-> +
-> +lib.trivial.throwIfNot (lib.all (x: x.assertion) assertions)
-> +  (lib.concatMapStringsSep "\n" (x: x.message) (lib.filter (x: !x.assertion) assertions))
+I don't know how to do a `*-full` package with `pkgs/by-name/*`
 
-You can use `assert` with `lib.assertMsg` to avoid this:
+I tried, maybe it's the wrong way, i don't know
 
-```
-assert lib.assertMsg (stdenv.hostPlatform.isLinux -> (lib.xor enableX11 enableWayland)) "Exactly one of enableWayland, enableX11 must be true";
-```
+|`gparted`|`gparted-full`|
+|:--:|:--:|
+|https://github.com/user-attachments/assets/18059a84-3740-4956-90f5-64f458f892f6|https://github.com/user-attachments/assets/a53cfc12-85b4-4409-bf26-62b2d7d36d0e|
