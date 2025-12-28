@@ -1,19 +1,84 @@
-From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.helium: init at 5.1.2
-Date: Sun, 28 Dec 2025 20:53:09 +0000
-Message-ID: <474865.c3695039557@nixpkgs.nixlore.dev>
-In-Reply-To: <474865@nixpkgs.nixlore.dev>
-References: <474865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mistral-vibe: init at 1.3.3
+Date: Sun, 28 Dec 2025 20:57:25 +0000
+Message-ID: <474854.c3695041893@nixpkgs.nixlore.dev>
+In-Reply-To: <474854@nixpkgs.nixlore.dev>
+References: <474854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474865#issuecomment-3695039557
-X-GitHub-Login: Jo-Blade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854#issuecomment-3695041893
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Replaces: #382605
-> 
-> @Jo-Blade if you would like to be added as a maintainer, let me know
+## `nixpkgs-review` result
 
-To be honest, it was a package I needed to run a project once. I don't usually work with python, so I'm not so interested in being a maintainer for this. Do as you want. Thank you for your work !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474854`
+Commit: `287c77f534dc600457960fcf3db6c699ee46e3d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python312Packages.agent-client-protocol
+- python312Packages.agent-client-protocol.dist
+- python312Packages.textual-speedups
+- python312Packages.textual-speedups.dist
+- python313Packages.agent-client-protocol
+- python313Packages.agent-client-protocol.dist
+- python313Packages.textual-speedups
+- python313Packages.textual-speedups.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python312Packages.agent-client-protocol
+- python312Packages.agent-client-protocol.dist
+- python312Packages.textual-speedups
+- python312Packages.textual-speedups.dist
+- python313Packages.agent-client-protocol
+- python313Packages.agent-client-protocol.dist
+- python313Packages.textual-speedups
+- python313Packages.textual-speedups.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python312Packages.agent-client-protocol
+- python312Packages.agent-client-protocol.dist
+- python312Packages.textual-speedups
+- python312Packages.textual-speedups.dist
+- python313Packages.agent-client-protocol
+- python313Packages.agent-client-protocol.dist
+- python313Packages.textual-speedups
+- python313Packages.textual-speedups.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- mistral-vibe
+- mistral-vibe.dist
+- python312Packages.agent-client-protocol
+- python312Packages.agent-client-protocol.dist
+- python312Packages.textual-speedups
+- python312Packages.textual-speedups.dist
+- python313Packages.agent-client-protocol
+- python313Packages.agent-client-protocol.dist
+- python313Packages.textual-speedups
+- python313Packages.textual-speedups.dist
