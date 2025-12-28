@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] varunastra: init at 1.1
-Date: Sun, 28 Dec 2025 11:27:59 +0000
-Message-ID: <474779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] varunastra: init at 1.1
+Date: Sun, 28 Dec 2025 11:28:00 +0000
+Message-ID: <474779.patch.66e60c84853d@nixpkgs.nixlore.dev>
+In-Reply-To: <474779@nixpkgs.nixlore.dev>
+References: <474779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474779/commits/66e60c84853d65a94993263785d3914945111a24
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,47 +15,47 @@ Content-Transfer-Encoding: 8bit
 Tool to enhance the security of Docker environments
 
 https://github.com/redhuntlabs/Varunastra
-
-Related https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/va/varunastra/package.nix | 33 ++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/va/varunastra/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474779
-base-commit: 4b17aa33f58ce293e86088f59ea64ddcfc758463
+diff --git a/pkgs/by-name/va/varunastra/package.nix b/pkgs/by-name/va/varunastra/package.nix
+new file mode 100644
+index 000000000000..7b2d9f1046e6
+--- /dev/null
++++ b/pkgs/by-name/va/varunastra/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "varunastra";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "redhuntlabs";
++    repo = "Varunastra";
++    tag = "v${version}";
++    hash = "sha256-nyvTbfKEwUwHwuKSRaABigM6eG6LFGd9HwGpATUg/5E=";
++  };
++
++  vendorHash = "sha256-gt33THFCJWTqnhX1+O0WZJH2sbskM/NEZru7QUDFgQs=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = {
++    description = "Tool to enhance the security of Docker environments";
++    homepage = "https://github.com/redhuntlabs/Varunastra";
++    changelog = "https://github.com/redhuntlabs/Varunastra/releases/tag/${src.tag}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "varunastra";
++  };
++}
