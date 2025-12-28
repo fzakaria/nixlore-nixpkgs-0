@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.pyglossary: 5.1.1 -> 5.2.1
-Date: Sun, 28 Dec 2025 10:50:50 +0000
-Message-ID: <474745.merged.1766919050@nixpkgs.nixlore.dev>
-In-Reply-To: <474745@nixpkgs.nixlore.dev>
-References: <474745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numbat: 1.16.0 -> 1.17.0
+Date: Sun, 28 Dec 2025 10:53:24 +0000
+Message-ID: <474771.c3694651552@nixpkgs.nixlore.dev>
+In-Reply-To: <474771@nixpkgs.nixlore.dev>
+References: <474771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474745
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474771#issuecomment-3694651552
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32ba9b5278a401b6b428d8444509355ce6cf364e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474771`
+Commit: `78111aef93df737c553002d5f625f0ee5193bfe1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- numbat
