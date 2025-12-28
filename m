@@ -1,47 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.8.2 -> 5.8.4
-Date: Sun, 28 Dec 2025 03:07:39 +0000
-Message-ID: <474707.patch.7846d04ebf65@nixpkgs.nixlore.dev>
-In-Reply-To: <474707@nixpkgs.nixlore.dev>
-References: <474707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] wolfssl: 5.8.2 -> 5.8.4
+Date: Sun, 28 Dec 2025 03:07:53 +0000
+Message-ID: <474708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474707/commits/7846d04ebf65bf763a5b40109db4c309a963faf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474708
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-12888, CVE-2025-11936, CVE-2025-11935, CVE-2025-11934,
-CVE-2025-11933, CVE-2025-11931, CVE-2025-11932 and CVE-2025-12889.
+Bot-based backport to `staging-25.11`, triggered by a label in #470478.
 
-Fixes #470470
-Fixes #470471
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Changes:
-https://github.com/wolfSSL/wolfssl/releases/tag/v5.8.4-stable
-(cherry picked from commit b4bdc1b3773e487a577b57b4daaf91157fa47026)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
-index 1d698b10f604..fb4cfecb8a51 100644
---- a/pkgs/by-name/wo/wolfssl/package.nix
-+++ b/pkgs/by-name/wo/wolfssl/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.8.2";
-+  version = "5.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     tag = "v${finalAttrs.version}-stable";
--    hash = "sha256-rWBfpI6tdpKvQA/XdazBvU5hzyai5PtKRBpM4iplZDU=";
-+    hash = "sha256-vfJKmDdM0r591t5GnuSS7NyiUYXCQOTKbWLVydB3N9s=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/474708
+base-commit: e39fe061db7facf88959a2192b89249882d2b654
