@@ -1,55 +1,90 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] peertubePlugins, peertubePlugins.akismet: init
-Date: Sun, 28 Dec 2025 20:16:45 +0000
-Message-ID: <474874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] peertubePlugins: init
+Date: Sun, 28 Dec 2025 20:16:46 +0000
+Message-ID: <474874.patch.0ccedd173ced@nixpkgs.nixlore.dev>
+In-Reply-To: <474874@nixpkgs.nixlore.dev>
+References: <474874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874/commits/0ccedd173ced8917a79e3384a2e2c5a45060ea5a
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Create peertubePlugins as well
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/pe/peertube/plugins/default.nix | 22 ++++++++++++++++++++
+ pkgs/by-name/pe/peertube/plugins/update.sh   | 20 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/pe/peertube/plugins/default.nix
+ create mode 100644 pkgs/by-name/pe/peertube/plugins/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474874
-base-commit: 4b2481ff88d8ecd8a801bfafacde0555f1a66970
+diff --git a/pkgs/by-name/pe/peertube/plugins/default.nix b/pkgs/by-name/pe/peertube/plugins/default.nix
+new file mode 100644
+index 000000000000..3b9811dc031b
+--- /dev/null
++++ b/pkgs/by-name/pe/peertube/plugins/default.nix
+@@ -0,0 +1,22 @@
++{
++  lib,
++  callPackage,
++  unstableGitUpdater,
++}:
++let
++  root = ./.;
++  call =
++    name:
++    (callPackage (root + "/${name}") { })
++    // {
++      passthru.updateScript = [
++        ./update.sh
++        (unstableGitUpdater { })
++      ];
++    };
++in
++lib.pipe root [
++  builtins.readDir
++  (lib.filterAttrs (_: type: type == "directory"))
++  (builtins.mapAttrs (name: _: call name))
++]
+diff --git a/pkgs/by-name/pe/peertube/plugins/update.sh b/pkgs/by-name/pe/peertube/plugins/update.sh
+new file mode 100644
+index 000000000000..41227b203736
+--- /dev/null
++++ b/pkgs/by-name/pe/peertube/plugins/update.sh
+@@ -0,0 +1,20 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p nix-update
++# Once  https://github.com/Mic92/nix-update/issues/281 is resolved, the usage of
++# this script can be replaced with:
++#
++# ```nix
++# passthru.updateScript = nix-update-script {
++#   extraArgs = [ "--version=branch" ];
++# };
++# ```
++#
++
++set -euo pipefail
++
++# Run `unstableGitUpdater`. the script and arguments for running it
++# should be passed to this script.
++eval $@
++
++# Handle `npmDepsHash`
++nix-update --version=skip $UPDATE_NIX_ATTR_PATH
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a81eb492ecac..0c8cbbabfe97 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9186,6 +9186,8 @@ with pkgs;
+     modules = [ ];
+   };
+ 
++  peertubePlugins = recurseIntoAttrs (callPackage ../by-name/pe/peertube/plugins { });
++
+   system-sendmail = lowPrio (callPackage ../servers/mail/system-sendmail { });
+ 
+   # PulseAudio daemons
