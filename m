@@ -1,15 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: fix missing rakudo path in wrapper
-Date: Sun, 28 Dec 2025 11:26:10 +0000
-Message-ID: <474773.c3694671479@nixpkgs.nixlore.dev>
-In-Reply-To: <474773@nixpkgs.nixlore.dev>
-References: <474773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] reqable: 2.33.12 -> 3.0.30; fix settings schema; adopted
+Date: Sun, 28 Dec 2025 11:26:20 +0000
+Message-ID: <474778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474773#issuecomment-3694671479
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we can patch Rakudo.  I'll open a PR.
+Bot-based backport to `release-25.11`, triggered by a label in #469638.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474778
+base-commit: eba435cd076bfb15cd0a5a2e77fd015292c17d50
