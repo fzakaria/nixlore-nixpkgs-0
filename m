@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] versionCheckHook: use coreutils env; gzip: add passthru test
-Date: Sun, 28 Dec 2025 14:53:36 +0000
-Message-ID: <474625.closed.1766933616@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 14:53:37 +0000
+Message-ID: <474625.reopened.1766933617@nixpkgs.nixlore.dev>
 In-Reply-To: <474625@nixpkgs.nixlore.dev>
 References: <474625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
