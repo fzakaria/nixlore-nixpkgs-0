@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix-tlspol: 1.8.23 -> 1.8.24
+Subject: [PATCH 0/1] [Backport release-25.11] postfix-tlspol: 1.8.23 -> 1.8.24
 Date: Sun, 28 Dec 2025 21:38:42 +0000
-Message-ID: <474886.c3695068289@nixpkgs.nixlore.dev>
-In-Reply-To: <474886@nixpkgs.nixlore.dev>
-References: <474886@nixpkgs.nixlore.dev>
+Message-ID: <474891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474886#issuecomment-3695068289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474891
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #474891
+Bot-based backport to `release-25.11`, triggered by a label in #474886.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474891
+base-commit: 8ea4dbcc03f480ef57954b451da00bb650135367
