@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/69] spglib: 2.6.0 -> 2.7.0
-Date: Sun, 28 Dec 2025 20:27:28 +0000
-Message-ID: <474878.patch.8f6d5c95e73c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/69] dprint: 0.50.2 -> 0.51.0
+Date: Sun, 28 Dec 2025 20:27:29 +0000
+Message-ID: <474878.patch.92874d0313ab@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/8f6d5c95e73c9421907125e5aa1492e298f55e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/92874d0313ab4e27b0e4b679db21bb02ba3d4fd7
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spglib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/dp/dprint/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/spglib/default.nix b/pkgs/development/libraries/spglib/default.nix
-index 529e493ce82a..83ec38c364ce 100644
---- a/pkgs/development/libraries/spglib/default.nix
-+++ b/pkgs/development/libraries/spglib/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
+index 713aac13f0bf..0c44ccf9039d 100644
+--- a/pkgs/by-name/dp/dprint/package.nix
++++ b/pkgs/by-name/dp/dprint/package.nix
+@@ -12,7 +12,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "spglib";
--  version = "2.6.0"; # N.B: if you change this, please update: pythonPackages.spglib
-+  version = "2.7.0"; # N.B: if you change this, please update: pythonPackages.spglib
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dprint";
+-  version = "0.50.2";
++  version = "0.51.0";
  
-   src = fetchFromGitHub {
-     owner = "spglib";
-     repo = "spglib";
-     rev = "v${version}";
--    hash = "sha256-rmQYFFfpyUhT9pfQZk1fN5tZWTg40wwtszhPhiZpXs4=";
-+    hash = "sha256-RFvd/j/14YRIcQTpnYPx5edeF3zbHbi90jb32i3ZU/c=";
+   # Prefer repository rather than crate here
+   #   - They have Cargo.lock in the repository
+@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "dprint";
+     repo = "dprint";
+     tag = finalAttrs.version;
+-    hash = "sha256-pBiMJ+S23J5W+nldW6WpqnvkODcQsEwM2IzDhe6TUlM=";
++    hash = "sha256-ulOIlRuajUbnow8KelnSeHUTxR7A9HC2LWj3aQZsn4A=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-doaZlr5B9XhOaEawLGgM3yWJjgJ5f6TLUiqb+Ze+v0I=";
++  cargoHash = "sha256-/rQoVXrULwgGAEkMROqwASKRcNKwljS7nC35Ve3yk3U=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
