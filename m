@@ -1,61 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varunastra: init at 1.1
-Date: Sun, 28 Dec 2025 11:28:00 +0000
-Message-ID: <474779.patch.66e60c84853d@nixpkgs.nixlore.dev>
-In-Reply-To: <474779@nixpkgs.nixlore.dev>
-References: <474779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wivrn: 25.11.1 -> 25.12
+Date: Sun, 28 Dec 2025 11:30:34 +0000
+Message-ID: <474780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474779/commits/66e60c84853d65a94993263785d3914945111a24
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to enhance the security of Docker environments
+Bot-based backport to `release-25.11`, triggered by a label in #472686.
 
-https://github.com/redhuntlabs/Varunastra
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/va/varunastra/package.nix | 33 ++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/va/varunastra/package.nix
-
-diff --git a/pkgs/by-name/va/varunastra/package.nix b/pkgs/by-name/va/varunastra/package.nix
-new file mode 100644
-index 000000000000..7b2d9f1046e6
---- /dev/null
-+++ b/pkgs/by-name/va/varunastra/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "varunastra";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "redhuntlabs";
-+    repo = "Varunastra";
-+    tag = "v${version}";
-+    hash = "sha256-nyvTbfKEwUwHwuKSRaABigM6eG6LFGd9HwGpATUg/5E=";
-+  };
-+
-+  vendorHash = "sha256-gt33THFCJWTqnhX1+O0WZJH2sbskM/NEZru7QUDFgQs=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "Tool to enhance the security of Docker environments";
-+    homepage = "https://github.com/redhuntlabs/Varunastra";
-+    changelog = "https://github.com/redhuntlabs/Varunastra/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "varunastra";
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/474780
+base-commit: eba435cd076bfb15cd0a5a2e77fd015292c17d50
