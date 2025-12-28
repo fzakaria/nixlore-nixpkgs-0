@@ -1,44 +1,108 @@
-From: "Defelo" <mail@defelo.de>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/69] toml-test: 2.0.0 -> 2.1.0
-Date: Sun, 28 Dec 2025 20:27:18 +0000
-Message-ID: <474878.patch.f5355591efc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/69] slidev-cli: init at 52.11.1
+Date: Sun, 28 Dec 2025 20:27:19 +0000
+Message-ID: <474878.patch.69252b73b2ff@nixpkgs.nixlore.dev>
 In-Reply-To: <474878@nixpkgs.nixlore.dev>
 References: <474878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/f5355591efc08ebe2af2c02df5a8fee00504f804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474878/commits/69252b73b2fffe4bd58ab1d08d29f964c18fff9f
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/toml-lang/toml-test/releases/tag/v2.1.0
-Diff: https://github.com/toml-lang/toml-test/compare/v2.0.0...v2.1.0
 ---
- pkgs/by-name/to/toml-test/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sl/slidev-cli/package.nix | 83 ++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/sl/slidev-cli/package.nix
 
-diff --git a/pkgs/by-name/to/toml-test/package.nix b/pkgs/by-name/to/toml-test/package.nix
-index 4bda2ee23bc8..68e4b6380fcc 100644
---- a/pkgs/by-name/to/toml-test/package.nix
-+++ b/pkgs/by-name/to/toml-test/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "toml-test";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "toml-lang";
-     repo = "toml-test";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QJ7rK4zdPN8c728fR9r4vXnSk4Y9T/XQJulO7kQaYFE=";
-+    hash = "sha256-J5+JO+BrHzje3YmEC9WWA7U6fn+Eye4DQj/knVR+QhE=";
-   };
- 
--  vendorHash = "sha256-aIGcv6qAQC3URQ/WIvg/+nRyrw1N2q5uBVpRH4fwgXk=";
-+  vendorHash = "sha256-JcTW21Zva/7Uvc5AvW9H1IxAcaw3AU0FAdtI3IOtZAc=";
- 
-   ldflags = [
-     "-s"
+diff --git a/pkgs/by-name/sl/slidev-cli/package.nix b/pkgs/by-name/sl/slidev-cli/package.nix
+new file mode 100644
+index 000000000000..1d187ab3e4d4
+--- /dev/null
++++ b/pkgs/by-name/sl/slidev-cli/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  pnpm,
++  nodejs,
++  pnpmConfigHook,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "slidev-cli";
++  version = "52.11.1";
++
++  src = fetchFromGitHub {
++    owner = "slidevjs";
++    repo = "slidev";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AYU36NsALC4CCZVr+1PmspX6RKZkxI2xpLNUSccEPwY=";
++  };
++
++  pnpmWorkspaces = [ "@slidev/cli..." ];
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
++    fetcherVersion = 3;
++    hash = "sha256-nZPyqP4NruVIzONHIT6hx1Px9p8mHTK9Xt5wHEcpwBM=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpmConfigHook
++    pnpm
++  ];
++
++  buildInputs = [
++    nodejs
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm -r --filter=@slidev/cli... --parallel run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf node_modules packages/slidev/node_modules
++    pnpm install --force --offline --production --ignore-scripts --filter=@slidev/cli...
++
++    mkdir -p $out/lib/node_modules/slidev-cli/
++    mkdir $out/bin
++    mv ./packages ./node_modules ./package.json $out/lib/node_modules/slidev-cli
++
++    ln -s $out/lib/node_modules/slidev-cli/packages/slidev/bin/slidev.mjs $out/bin/slidev
++    chmod +x $out/bin/slidev
++    patchShebangs $out/bin/slidev
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/slidevjs/slidev/releases/tag/v${finalAttrs.version}";
++    description = "Presentation slides for developers";
++    homepage = "https://sli.dev";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      pyrox0
++      pluiedev
++    ];
++    mainProgram = "slidev";
++  };
++})
