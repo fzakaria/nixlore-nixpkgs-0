@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.16.5 -> 1.16.6
-Date: Sun, 28 Dec 2025 23:06:40 +0000
-Message-ID: <474903.c3695120950@nixpkgs.nixlore.dev>
-In-Reply-To: <474903@nixpkgs.nixlore.dev>
-References: <474903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix broken-string-escape
+Date: Sun, 28 Dec 2025 23:08:51 +0000
+Message-ID: <474906.reopened.1766963331@nixpkgs.nixlore.dev>
+In-Reply-To: <474906@nixpkgs.nixlore.dev>
+References: <474906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474903#issuecomment-3695120950
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474906
+X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86_64-linux.
+Reopened.
