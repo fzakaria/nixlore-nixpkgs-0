@@ -1,26 +1,23 @@
-From: "prateekrajgautam" <prateekrajgautam@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: We cannot find and use old version of softwares if these are updated in nixpkgs, if there is no pacakge available with old version number
-Date: Sun, 28 Dec 2025 11:00:57 +0000
-Message-ID: <474751.c3694655855@nixpkgs.nixlore.dev>
-In-Reply-To: <474751@nixpkgs.nixlore.dev>
-References: <474751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
+Date: Sun, 28 Dec 2025 11:01:20 +0000
+Message-ID: <474601.rc2649629530@nixpkgs.nixlore.dev>
+In-Reply-To: <474601.rc2649510034@nixpkgs.nixlore.dev>
+References: <474601@nixpkgs.nixlore.dev> <474601.rc2649510034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474751#issuecomment-3694655855
-X-GitHub-Login: prateekrajgautam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#discussion_r2649629530
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Work around to find previous versions:
+> diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
 
-Search Package version at
-1. [https://www.nixhub.io/](https://www.nixhub.io/)
-2. [https://lazamar.co.uk/nix-versions/](https://lazamar.co.uk/nix-versions/)
+I only stumbled across svp, but will look at it again.
+I'll add it to the changelog.
 
+The other review also noted that custom overrides are affected.
+So an alias that throws an error would be good to.
 
-
-
-
-### Source:
-* https://discourse.nixos.org/t/why-is-there-only-one-version-in-nixpkgs/47773/2
+Or I'll add the wrapper and scripts passthru back?
