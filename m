@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] redis: 8.2.2 -> 8.2.3
-Date: Sun, 28 Dec 2025 03:52:27 +0000
-Message-ID: <474717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 8.2.2 -> 8.2.3
+Date: Sun, 28 Dec 2025 03:52:28 +0000
+Message-ID: <474717.patch.fe97faac3034@nixpkgs.nixlore.dev>
+In-Reply-To: <474717@nixpkgs.nixlore.dev>
+References: <474717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474717/commits/fe97faac303475907bfb2f8d8dcc56ede46e0cc2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #452782.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e064c9530e5e9c86b261026ad06990ce89bc908b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/474717
-base-commit: 9ef261221d1e72399f2036786498d78c38185c46
+ pkgs/by-name/re/redis/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index b445c08bb5aa..0da02f4de8a4 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+-  version = "8.2.2";
++  version = "8.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "redis";
+     repo = "redis";
+     tag = finalAttrs.version;
+-    hash = "sha256-0TMUSNCrDEtOkojcmFFhmLQ0ghyLAn+OS4xl4Sbr76c=";
++    hash = "sha256-PsTAo92Vz+LNxOsbI9VVnx+rHFm67a3bBMeDcLdhXFA=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc (fetchpatch2 {
