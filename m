@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 8.2.2 -> 8.2.3
-Date: Sun, 28 Dec 2025 03:52:28 +0000
-Message-ID: <474717.patch.fe97faac3034@nixpkgs.nixlore.dev>
-In-Reply-To: <474717@nixpkgs.nixlore.dev>
-References: <474717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ecapture: 1.5.1 -> 1.5.2
+Date: Sun, 28 Dec 2025 03:57:19 +0000
+Message-ID: <474624.c3694429354@nixpkgs.nixlore.dev>
+In-Reply-To: <474624@nixpkgs.nixlore.dev>
+References: <474624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474717/commits/fe97faac303475907bfb2f8d8dcc56ede46e0cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474624#issuecomment-3694429354
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e064c9530e5e9c86b261026ad06990ce89bc908b)
----
- pkgs/by-name/re/redis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Bot-wxt1221 wants to merge this PR.
 
-diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
-index b445c08bb5aa..0da02f4de8a4 100644
---- a/pkgs/by-name/re/redis/package.nix
-+++ b/pkgs/by-name/re/redis/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "redis";
--  version = "8.2.2";
-+  version = "8.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis";
-     tag = finalAttrs.version;
--    hash = "sha256-0TMUSNCrDEtOkojcmFFhmLQ0ghyLAn+OS4xl4Sbr76c=";
-+    hash = "sha256-PsTAo92Vz+LNxOsbI9VVnx+rHFm67a3bBMeDcLdhXFA=";
-   };
- 
-   patches = lib.optional useSystemJemalloc (fetchpatch2 {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Bot-wxt1221 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Bot-wxt1221 is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
