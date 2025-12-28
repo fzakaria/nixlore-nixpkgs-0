@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastprogress: 1.0.3 -> 1.0.5
-Date: Sun, 28 Dec 2025 20:13:40 +0000
-Message-ID: <474873.patch.c86aa5aba50a@nixpkgs.nixlore.dev>
-In-Reply-To: <474873@nixpkgs.nixlore.dev>
-References: <474873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpclient: 2.5.0 -> 2.5.1
+Date: Sun, 28 Dec 2025 20:16:10 +0000
+Message-ID: <474853.c3695018867@nixpkgs.nixlore.dev>
+In-Reply-To: <474853@nixpkgs.nixlore.dev>
+References: <474853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474873/commits/c86aa5aba50ade3fc8c8165a55a50800e83ec42b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474853#issuecomment-3695018867
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastprogress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This will need some adjustment to install the new hipreport.sh script and testing to make sure the new functionality works. (The script is hardcoding `/opt/homebrew/bin/gpclient` so it may also need some patching.)
 
-diff --git a/pkgs/development/python-modules/fastprogress/default.nix b/pkgs/development/python-modules/fastprogress/default.nix
-index 374b62262c29..b8c12fabd7ba 100644
---- a/pkgs/development/python-modules/fastprogress/default.nix
-+++ b/pkgs/development/python-modules/fastprogress/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "fastprogress";
--  version = "1.0.3";
-+  version = "1.0.5";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ehfStDiJD4OMBI7vzjLE3tRxl+zI6gQs7MM9PeuAIvU=";
-+    hash = "sha256-WMoWqYHwKSgE2QXy4AQq1gjXiL9svmq5a3HsSyBFOu8=";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+https://github.com/yuezk/GlobalProtect-openconnect/commit/7d87442f73fdc0b252cffd8234a8328d29299c75
