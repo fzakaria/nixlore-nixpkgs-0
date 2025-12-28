@@ -1,82 +1,129 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.textual-speedups: init at 0.2.1
-Date: Sun, 28 Dec 2025 18:14:00 +0000
-Message-ID: <474854.patch.1ca9a2595cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mistral-vibe: init at 1.3.3
+Date: Sun, 28 Dec 2025 18:14:01 +0000
+Message-ID: <474854.patch.bc9412bf82b3@nixpkgs.nixlore.dev>
 In-Reply-To: <474854@nixpkgs.nixlore.dev>
 References: <474854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854/commits/1ca9a2595cec854a40ebf7f36ecb45786503c699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854/commits/bc9412bf82b380431e9db60d22dfa40da9434d23
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../textual-speedups/default.nix              | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/textual-speedups/default.nix
+ pkgs/by-name/mi/mistral-vibe/package.nix | 104 +++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/mi/mistral-vibe/package.nix
 
-diff --git a/pkgs/development/python-modules/textual-speedups/default.nix b/pkgs/development/python-modules/textual-speedups/default.nix
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
 new file mode 100644
-index 000000000000..83ace2e8fe7a
+index 000000000000..45f59d5955e1
 --- /dev/null
-+++ b/pkgs/development/python-modules/textual-speedups/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -0,0 +1,104 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  stdenv,
++  python3Packages,
 +  fetchFromGitHub,
-+  rustPlatform,
++
++  # tests
++  uv,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "textual-speedups";
-+  version = "0.2.1";
++python3Packages.buildPythonApplication rec {
++  pname = "mistral-vibe";
++  version = "1.3.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "willmcgugan";
-+    repo = "textual-speedups";
++    owner = "mistralai";
++    repo = "mistral-vibe";
 +    tag = "v${version}";
-+    hash = "sha256-zsDA8qPpeiOlmL18p4pItEgXQjgrQEBVRJazrGJT9Bw=";
++    hash = "sha256-nW7pRSyv+t/7yatx84PMgxsHRTfRqqpy6rz+dQfLluU=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-Bz4ocEziOlOX4z5F9EDry99YofeGyxL/6OTIf/WEgK4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
++  build-system = with python3Packages; [
++    editables
++    hatch-vcs
++    hatchling
 +  ];
 +
-+  pythonImportsCheck = [ "textual_speedups" ];
++  pythonRelaxDeps = [
++    "agent-client-protocol"
++    "mistralai"
++    "pydantic"
++    "pydantic-settings"
++    "watchfiles"
++  ];
++  dependencies = with python3Packages; [
++    agent-client-protocol
++    aiofiles
++    httpx
++    mcp
++    mistralai
++    packaging
++    pexpect
++    pydantic
++    pydantic-settings
++    pyperclip
++    python-dotenv
++    pyyaml
++    rich
++    textual
++    textual-speedups
++    tomli-w
++    watchfiles
++  ];
 +
-+  # No tests
-+  doCheck = false;
++  pythonImportsCheck = [ "vibe" ];
++
++  nativeCheckInputs = [
++    python3Packages.pytest-asyncio
++    python3Packages.pytest-textual-snapshot
++    python3Packages.pytest-xdist
++    python3Packages.pytestCheckHook
++    python3Packages.respx
++    uv
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++  versionCheckProgramArg = "--version";
++  versionCheckKeepEnvironment = [ "HOME" ];
++  pytestFlags = [ "tests/cli/test_clipboard.py" ];
++
++  disabledTests = [
++    # AssertionError: assert '/nix/store/rlq03x4cwf8zn73hxaxnx0zn5q9kifls-bash-5.3p3/bin/sh:
++    # warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory\n' == ''
++    "test_decodes_non_utf8_bytes"
++    "test_runs_echo_successfully"
++    "test_truncates_output_to_max_bytes"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # AssertionError: assert 3 == 4
++    "test_get_copy_fns_with_wl_copy"
++    "test_get_copy_fns_with_both_system_tools"
++    "test_get_copy_fns_with_xclip"
++  ];
++
++  disabledTestPaths = [
++    # All snapshot tests fail with AssertionError
++    "tests/snapshots/"
++
++    # ACP tests require network access
++    "tests/acp/test_acp.py"
++  ];
 +
 +  meta = {
-+    description = "Optional Rust speedups for Textual";
-+    homepage = "https://github.com/willmcgugan/textual-speedups";
-+    # No license (yet?)
-+    # https://github.com/willmcgugan/textual-speedups/issues/2
-+    license = lib.licenses.unfree;
++    description = "Minimal CLI coding agent by Mistral";
++    homepage = "https://github.com/mistralai/mistral-vibe";
++    changelog = "https://github.com/mistralai/mistral-vibe/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "vibe";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b2b4a45098af..556697f2a3b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18784,6 +18784,8 @@ self: super: with self; {
- 
-   textual-slider = callPackage ../development/python-modules/textual-slider { };
- 
-+  textual-speedups = callPackage ../development/python-modules/textual-speedups { };
-+
-   textual-textarea = callPackage ../development/python-modules/textual-textarea { };
- 
-   textual-universal-directorytree =
