@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.36.1 -> 1.37.0
-Date: Sun, 28 Dec 2025 14:19:26 +0000
-Message-ID: <469979.merged.1766931566@nixpkgs.nixlore.dev>
-In-Reply-To: <469979@nixpkgs.nixlore.dev>
-References: <469979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.debugpy: 1.8.17 -> 1.8.19
+Date: Sun, 28 Dec 2025 22:21:57 +0000
+Message-ID: <470040.merged.1766960517@nixpkgs.nixlore.dev>
+In-Reply-To: <470040@nixpkgs.nixlore.dev>
+References: <470040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469979
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470040
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 27251f908f8dad21188667c2985831a6bc579b12.
+Merged into master as ca43e9a637f31ef1acb643e7eee36debc078efd1.
