@@ -1,24 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aseprite: 1.3.13 -> 1.3.16.1
-Date: Sun, 28 Dec 2025 11:17:33 +0000
-Message-ID: <474744.rc2649637516@nixpkgs.nixlore.dev>
-In-Reply-To: <474744.patch.c7a48a250932@nixpkgs.nixlore.dev>
-References: <474744@nixpkgs.nixlore.dev> <474744.patch.c7a48a250932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starlark: 0-unstable-2025-11-09 -> 0-unstable-2025-12-22
+Date: Sun, 28 Dec 2025 11:17:55 +0000
+Message-ID: <474770.c3694666501@nixpkgs.nixlore.dev>
+In-Reply-To: <474770@nixpkgs.nixlore.dev>
+References: <474770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474744#discussion_r2649637516
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474770#issuecomment-3694666501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/aseprite/package.nix b/pkgs/by-name/as/aseprite/package.nix
-> @@ -167,7 +166,8 @@ clangStdenv.mkDerivation (finalAttrs: {
->                  - Pixel-art specific tools like filled Contour, Polygon, Shading mode, etc.
->                  - Onion skinning.
->      '';
-> -    maintainers = [
-> +    maintainers = with lib.maintainers; [
-> +      iamanaws
+@aaronjheng wants to merge this PR.
 
-Please, move this in a separate commit (`aseprite: add iamanaws to maintainers`).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
