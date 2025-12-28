@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shadps4: 0.13.0 -> 0.15.0, shadps4-qtlauncher: init at 224
-Date: Sun, 28 Dec 2025 01:48:24 +0000
-Message-ID: <474696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadps4: 0.13.0 -> 0.15.0
+Date: Sun, 28 Dec 2025 01:48:25 +0000
+Message-ID: <474696.patch.9e945edf7f10@nixpkgs.nixlore.dev>
+In-Reply-To: <474696@nixpkgs.nixlore.dev>
+References: <474696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474696/commits/9e945edf7f107d1e4fa6d46458c78674557fc9b4
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,207 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.15.0
 Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.13.0...v.0.15.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sh/shadps4/package.nix | 89 ++++++++++++++++-------------
+ 1 file changed, 49 insertions(+), 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474696
-base-commit: 2c77fdb046582c33f66c2b50ef88ec4621331af9
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index 3ff4dd9e4d3e..a5820c0f0314 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -1,28 +1,27 @@
+ {
+   lib,
+-  gcc14Stdenv,
++  stdenv,
+   fetchFromGitHub,
++  makeWrapper,
+ 
+   nixosTests,
+   alsa-lib,
+   boost,
++  cli11,
+   cmake,
+   cryptopp,
+-  game-music-emu,
+-  glslang,
+   ffmpeg,
+-  flac,
+-  fluidsynth,
+   fmt,
+   half,
+   jack2,
+   libdecor,
+-  libGL,
++  libpng,
+   libpulseaudio,
+   libunwind,
+   libusb1,
+-  libvorbis,
+-  libxmp,
++  magic-enum,
++  miniz,
++  nlohmann_json,
+   libgbm,
+   libx11,
+   libxcb,
+@@ -32,14 +31,14 @@
+   libxrandr,
+   libxscrnsaver,
+   libxtst,
+-  magic-enum,
+-  mpg123,
+   pipewire,
+   pkg-config,
+   pugixml,
+   rapidjson,
+   renderdoc,
+   robin-map,
++  sdl3,
++  sdl3-mixer,
+   sndio,
+   stb,
+   toml11,
+@@ -49,29 +48,38 @@
+   vulkan-memory-allocator,
+   xbyak,
+   xxhash,
+-  zlib-ng,
+-  zydis,
++  zlib,
+   nix-update-script,
+ }:
+ 
+-# relies on std::sinf & co, which was broken in GCC until GCC 14: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79700
+-gcc14Stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+-  version = "0.13.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shadps4-emu";
+     repo = "shadPS4";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-zc3zhFTphty/vwioFEOfhgXttpD9MG2F7+YJYcW0H2w=";
+-    fetchSubmodules = true;
++    hash = "sha256-76rbxOf4grDWPVILy8nF35wQ6/NcxHQkmiQOB0u4oJo=";
+ 
+-    leaveDotGit = true;
+-    postFetch = ''
++    postCheckout = ''
+       cd "$out"
++
+       git rev-parse --short=8 HEAD > $out/COMMIT
+       date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+-      find "$out" -name .git -print0 | xargs -0 rm -rf
++
++      git -C externals submodule update --init --recursive \
++        glslang \
++        zydis \
++        sirit \
++        tracy \
++        ext-libusb \
++        discord-rpc \
++        hwinfo \
++        openal-soft \
++        dear_imgui \
++        LibAtrac9 \
++        aacdec/fdk-aac
+     '';
+   };
+ 
+@@ -82,27 +90,26 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
+       --replace-fail @GIT_BRANCH@ ${finalAttrs.version} \
+       --replace-fail @GIT_DESC@ nixpkgs \
+       --replace-fail @BUILD_DATE@ $(cat SOURCE_DATE_EPOCH)
++
++    substituteInPlace src/core/libraries/np/trophy_ui.cpp \
++      --replace-fail "MIX_SetMasterGain" "MIX_SetMixerGain" \
++      --replace-fail "MIX_GetMasterGain" "MIX_GetMixerGain"
+   '';
+ 
+   buildInputs = [
+     alsa-lib
+     boost
++    cli11
+     cryptopp
+-    game-music-emu
+-    glslang
+     ffmpeg
+-    flac
+-    fluidsynth
+     fmt
+     half
+     jack2
+     libdecor
+-    libGL
++    libpng
+     libpulseaudio
+     libunwind
+     libusb1
+-    libvorbis
+-    libxmp
+     libx11
+     libxcb
+     libxcursor
+@@ -111,14 +118,17 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
+     libxrandr
+     libxscrnsaver
+     libxtst
+-    libgbm
+     magic-enum
+-    mpg123
++    miniz
++    libgbm
++    nlohmann_json
+     pipewire
+     pugixml
+     rapidjson
+     renderdoc
+     robin-map
++    sdl3
++    sdl3-mixer
+     sndio
+     stb
+     toml11
+@@ -128,13 +138,13 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
+     vulkan-memory-allocator
+     xbyak
+     xxhash
+-    zlib-ng
+-    zydis
++    zlib
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    makeWrapper
+   ];
+ 
+   cmakeFlags = [
+@@ -145,15 +155,14 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
+   cmakeBuildType = "RelWithDebugInfo";
+   dontStrip = true;
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D -t $out/bin shadps4
+-    install -Dm644 $src/.github/shadps4.png $out/share/icons/hicolor/512x512/apps/net.shadps4.shadPS4.png
+-    install -Dm644 -t $out/share/applications $src/dist/net.shadps4.shadPS4.desktop
+-    install -Dm644 -t $out/share/metainfo $src/dist/net.shadps4.shadPS4.metainfo.xml
+-
+-    runHook postInstall
++  postInstall = ''
++    wrapProgram $out/bin/shadps4 \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          libpulseaudio
++          pipewire
++        ]
++      }
+   '';
+ 
+   runtimeDependencies = [
