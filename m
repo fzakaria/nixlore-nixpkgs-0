@@ -1,31 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "feathecutie" <feathecutie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.50.2 -> 0.51.0
-Date: Sun, 28 Dec 2025 16:27:05 +0000
-Message-ID: <474791.c3694867188@nixpkgs.nixlore.dev>
-In-Reply-To: <474791@nixpkgs.nixlore.dev>
-References: <474791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bevy_cli: init at 0.1.0-alpha.2
+Date: Sun, 28 Dec 2025 16:28:41 +0000
+Message-ID: <474806.c3694868105@nixpkgs.nixlore.dev>
+In-Reply-To: <474806@nixpkgs.nixlore.dev>
+References: <474806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474791#issuecomment-3694867188
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474806#issuecomment-3694868105
+X-GitHub-Login: feathecutie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+Regarding `bevy_lint`, i do have a local package lying around that sort-of works (I think, haven't had time to properly test it), but it depends on https://github.com/oxalica/rust-overlay/ for nightly support and afaik there's no good way to use it in nixpkgs, so I agree that it probably doesn't make sense to package `bevy_lint` here yet.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+I'll still post my attempt at packaging it, in case anyone wants to package it locally themselves: https://gist.github.com/feathecutie/96240537335704a1dbefe36e1056715f
