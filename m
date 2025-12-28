@@ -1,27 +1,24 @@
-From: "FiloSottile" <FiloSottile@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] age: 1.2.1 -> 1.3.1, modernize
-Date: Sun, 28 Dec 2025 12:32:17 +0000
-Message-ID: <474666.rc2649674288@nixpkgs.nixlore.dev>
-In-Reply-To: <474666.rc2649518980@nixpkgs.nixlore.dev>
-References: <474666@nixpkgs.nixlore.dev> <474666.rc2649518980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-25.11] systemd: 258.2 -> 258.3
+Date: Sun, 28 Dec 2025 12:32:41 +0000
+Message-ID: <474788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474666#discussion_r2649674288
-X-GitHub-Login: FiloSottile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/age/package.nix b/pkgs/by-name/ag/age/package.nix
-> @@ -12,44 +13,42 @@
-> [...]
-> +    hash = "sha256-ToKLdLVi4tqWa3iXLLTYbjyYJv/QUun5ysEeVuiEni4=";
->    };
->  
-> -  vendorHash = "sha256-ilRLEV7qOBZbqzg2XQi4kt0JAb/1ftT4JmahYT0zSRU=";
-> +  vendorHash = "sha256-iVDkYXXR2pXlUVywPgVRNMORxOOEhAmzpSM0xqSQMSQ=";
-> +
-> +  patches = [
-> +    # patch out debug.ReadBuidlInfo since version information is not available with buildGoModule
+Bot-based backport to `staging-25.11`, triggered by a label in #472183.
 
-Y'all might also be interested in / have opinions about https://github.com/golang/go/issues/77020.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474788
+base-commit: 9d051ea05d1e0ef816b7ef1fbf82ce43078f984f
