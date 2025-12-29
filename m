@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ocamlPackages.ezgzip: init at 0.2.3 #474699
-Date: Mon, 29 Dec 2025 18:25:37 +0000
-Message-ID: <475101.merged.1767032737@nixpkgs.nixlore.dev>
-In-Reply-To: <475101@nixpkgs.nixlore.dev>
-References: <475101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] impala: 0.4.1 -> 0.6.0
+Date: Mon, 29 Dec 2025 18:27:00 +0000
+Message-ID: <475114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475101
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0e02fbd95e70dbe56bfc9a0cafd1ddbce7139438.
+Bot-based backport to `release-25.11`, triggered by a label in #463904.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475114
+base-commit: 0e02fbd95e70dbe56bfc9a0cafd1ddbce7139438
