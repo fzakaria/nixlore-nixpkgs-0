@@ -1,61 +1,69 @@
-From: "GOKORURI007" <GOKORURI007@users.noreply.github.com>
+From: "GOUKOURURI007" <yjc.goukou@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bspwm: add updateSessionEnvironment option
-Date: Mon, 29 Dec 2025 07:08:16 +0000
-Message-ID: <474982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bspwm: add updateSessionEnvironment option
+Date: Mon, 29 Dec 2025 07:08:17 +0000
+Message-ID: <474982.patch.e536437379dd@nixpkgs.nixlore.dev>
+In-Reply-To: <474982@nixpkgs.nixlore.dev>
+References: <474982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474982/commits/e536437379dd8aa0f4e37629cc4a6a2fe1bdd9ea
 X-GitHub-Login: GOKORURI007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an option to synchronize the graphical session environment with the systemd and DBus user instances upon bspwm startup.
+Add an option to synchronize the graphical session environment with the
+systemd and DBus user instances upon bspwm startup.
 
-This implementation follows the pattern used in the i3 module, ensuring that essential variables such as PATH, DISPLAY, XAUTHORITY, and various XDG_* directories are correctly propagated.
+This implementation follows the pattern used in the i3 module, ensuring
+that essential variables such as PATH, DISPLAY, XAUTHORITY, and various
+XDG_* directories are correctly propagated.
 
-This fixes issues where systemd user services (e.g., notification daemons, clipboard syncers, or status bars) fail to start or function correctly due to missing environment context.
+This fixes issues where systemd user services (e.g., notification daemons,
+clipboard syncers, or status bars) fail to start or function correctly
+due to missing environment context.
 
-The option is enabled by default to ensure a consistent out-of-the-box experience across NixOS window managers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The option is enabled by default to ensure a consistent out-of-the-box
+experience across NixOS window managers.
 ---
+ .../modules/services/x11/window-managers/bspwm.nix  | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474982
-base-commit: fcee4e410c3a14db5789eae71ecd9d73bc06caaa
+diff --git a/nixos/modules/services/x11/window-managers/bspwm.nix b/nixos/modules/services/x11/window-managers/bspwm.nix
+index 364b4335dbfa..30462227c1ae 100644
+--- a/nixos/modules/services/x11/window-managers/bspwm.nix
++++ b/nixos/modules/services/x11/window-managers/bspwm.nix
+@@ -9,6 +9,10 @@ with lib;
+ 
+ let
+   cfg = config.services.xserver.windowManager.bspwm;
++  updateSessionEnvironmentScript = ''
++    systemctl --user import-environment PATH DISPLAY XAUTHORITY DESKTOP_SESSION XDG_CONFIG_DIRS XDG_DATA_DIRS XDG_RUNTIME_DIR XDG_SESSION_ID DBUS_SESSION_BUS_ADDRESS || true
++    dbus-update-activation-environment --systemd --all || true
++  '';
+ in
+ 
+ {
+@@ -26,6 +30,14 @@ in
+           If null, $HOME/.config/bspwm/bspwmrc will be used.
+         '';
+       };
++      updateSessionEnvironment = mkOption {
++        default = true;
++        type = types.bool;
++        description = ''
++          Whether to run dbus-update-activation-environment and systemctl import-environment before session start.
++          Required for xdg portals to function properly.
++        '';
++      };
+ 
+       sxhkd = {
+         package = mkPackageOption pkgs "sxhkd" { };
+@@ -47,6 +59,7 @@ in
+       name = "bspwm";
+       start = ''
+         export _JAVA_AWT_WM_NONREPARENTING=1
++        ${lib.optionalString cfg.updateSessionEnvironment updateSessionEnvironmentScript}
+         SXHKD_SHELL=/bin/sh ${cfg.sxhkd.package}/bin/sxhkd ${
+           optionalString (cfg.sxhkd.configFile != null) "-c ${escapeShellArg cfg.sxhkd.configFile}"
+         } &
