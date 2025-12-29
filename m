@@ -1,31 +1,55 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.2.2 -> 3.2.9
-Date: Mon, 29 Dec 2025 21:00:20 +0000
-Message-ID: <475131.rc2651767732@nixpkgs.nixlore.dev>
-In-Reply-To: <475131.patch.41cd6a394408@nixpkgs.nixlore.dev>
-References: <475131@nixpkgs.nixlore.dev> <475131.patch.41cd6a394408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.css-inline: 0.18.0 -> 0.19.0
+Date: Mon, 29 Dec 2025 21:07:43 +0000
+Message-ID: <475153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475131#discussion_r2651767732
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475153
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-> @@ -8,13 +8,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "aliyun";
->      repo = "aliyun-cli";
->      tag = "v${version}";
-> -    hash = "sha256-MIVhESm/5UJxUyN4ZnFLmVKX+2VCBjT33dIbsae3yVA=";
-> +    hash = "sha256-PZhMPz+rMviLE4lNCmyEQe53/BJtjsX2DTRDDPpWZls=";
->      fetchSubmodules = true;
+https://github.com/Stranger6667/css-inline/blob/python-v0.19.0/CHANGELOG.md
 
-Does `fetchSubmodules` require escaping the sandbox on darwin? If that's the case `__darwinAllowLocalNetworking = true;` maybe used.
+## Things done
 
-But I don't see many uses of those two together in the repo. So I guess it's not the reason for failure in the sandbox..
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Aren't fods supposed to have network access anyway? Ignore what I wrote above.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475153
+base-commit: 7bed44f9473ec45de7c799efaea3948409a1ff22
