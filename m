@@ -1,38 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] libdrm: 2.4.128 -> 2.4.129
-Date: Mon, 29 Dec 2025 15:52:39 +0000
-Message-ID: <475079.patch.6820e2319732@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] eb-garamond: disable ttfautohint's GUI
+Date: Mon, 29 Dec 2025 15:52:40 +0000
+Message-ID: <475079.patch.99a697368892@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/6820e2319732ea933d6fb3876925c6a1585b41f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/99a697368892e5e48a39c2e0a1e2b9c7ac7a411c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2025-November/003642.html
-(cherry picked from commit 92e4e51585225bf7d48d066d31b78cc4b54cfbd9)
+(cherry picked from commit 68b124821aa9272e7c4f28f8909b26710eae593d)
 ---
- pkgs/by-name/li/libdrm/package.nix | 4 ++--
+ pkgs/by-name/eb/eb-garamond/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdrm/package.nix b/pkgs/by-name/li/libdrm/package.nix
-index f78ff46011f2..c6a4d9e11eb3 100644
---- a/pkgs/by-name/li/libdrm/package.nix
-+++ b/pkgs/by-name/li/libdrm/package.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/by-name/eb/eb-garamond/package.nix b/pkgs/by-name/eb/eb-garamond/package.nix
+index e2417fd380b7..e839dbea17c5 100644
+--- a/pkgs/by-name/eb/eb-garamond/package.nix
++++ b/pkgs/by-name/eb/eb-garamond/package.nix
+@@ -3,7 +3,7 @@
+   stdenvNoCC,
+   fetchFromGitHub,
+   python3,
+-  ttfautohint,
++  ttfautohint-nox,
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "eb-garamond";
+@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.128";
-+  version = "2.4.129";
+   nativeBuildInputs = [
+     (python3.withPackages (p: [ p.fontforge ]))
+-    ttfautohint
++    ttfautohint-nox
+   ];
  
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-O7NduHAMKgtWnyxnKaU/VJV4aFazEIVMjeV3gqIr3aw=";
-+    hash = "sha256-WXgYP5eNaX4mpQugZhdJZO+wq5fKoeyqG4Yfvl3fd9w=";
-   };
- 
-   outputs = [
+   postPatch = ''
