@@ -1,15 +1,29 @@
-From: "romeoahmed" <romeoahmed@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into v2rayn
-Date: Mon, 29 Dec 2025 11:12:00 +0000
-Message-ID: <475010.patch.0a9cd0823fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <475010@nixpkgs.nixlore.dev>
-References: <475010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mistral-vibe: init at 1.3.3
+Date: Mon, 29 Dec 2025 11:15:16 +0000
+Message-ID: <474854.rc2650747440@nixpkgs.nixlore.dev>
+In-Reply-To: <474854.patch.083c5d20011a@nixpkgs.nixlore.dev>
+References: <474854@nixpkgs.nixlore.dev> <474854.patch.083c5d20011a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475010/commits/0a9cd0823fbc548c7a31918d8cc021a40d8862bf
-X-GitHub-Login: romeoahmed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854#discussion_r2650747440
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0a9cd0823fbc548c7a31918d8cc021a40d8862bf is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  ];
+> +  versionCheckProgramArg = "--version";
+> +  versionCheckKeepEnvironment = [ "HOME" ];
+> +  pytestFlags = [ "tests/cli/test_clipboard.py" ];
+> +
+> +  disabledTests = [
+> +    # AssertionError: assert '/nix/store/rlq03x4cwf8zn73hxaxnx0zn5q9kifls-bash-5.3p3/bin/sh:
+> +    # warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8): No such file or directory\n' == ''
+
+
+
+Is the warning the cause of the failure?
