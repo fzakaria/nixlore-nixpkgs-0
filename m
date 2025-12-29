@@ -1,13 +1,13 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
-Date: Mon, 29 Dec 2025 13:03:02 +0000
-Message-ID: <474847.c3696466052@nixpkgs.nixlore.dev>
-In-Reply-To: <474847@nixpkgs.nixlore.dev>
-References: <474847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_18: 18.3.2 -> 18.6.1; teleport_17: 17.7.9 -> 17.7.12
+Date: Mon, 29 Dec 2025 13:05:54 +0000
+Message-ID: <475023.c3696472392@nixpkgs.nixlore.dev>
+In-Reply-To: <475023@nixpkgs.nixlore.dev>
+References: <475023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847#issuecomment-3696466052
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475023#issuecomment-3696472392
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,206 +16,236 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 474847`
-Commit: [`533eccdff9330a151b7d6c8dae2a0ad672fe4e78`](https://github.com/NixOS/nixpkgs/commit/533eccdff9330a151b7d6c8dae2a0ad672fe4e78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/533eccdff9330a151b7d6c8dae2a0ad672fe4e78..pull/474847/head))
-Merge: [`763c3cf3a0d8a9f469301455bc1e094f31f74fb1`](https://github.com/NixOS/nixpkgs/commit/763c3cf3a0d8a9f469301455bc1e094f31f74fb1)
+Command: `nixpkgs-review pr 475023`
+Commit: [`d499944a86d8a98ea097c1c4331a911a78b6ca70`](https://github.com/NixOS/nixpkgs/commit/d499944a86d8a98ea097c1c4331a911a78b6ca70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d499944a86d8a98ea097c1c4331a911a78b6ca70..pull/475023/head))
+Merge: [`66402c20357afe97febc2822b163d7113fe2673f`](https://github.com/NixOS/nixpkgs/commit/66402c20357afe97febc2822b163d7113fe2673f)
 
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/20571812150
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/20572832552
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 30 packages built:
+  :x: 4 packages failed to build:
 
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-- direnv
-- fish
-- fish-lsp
-- fish.doc
-- fishMinimal
-- fishMinimal.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- fzf-git-sh
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- mise
-- oh-my-fish
-- swaynotificationcenter
-- tests.writers.bin.fish
-- tests.writers.simple.fish
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_18
+- teleport_18.client
+
+---
+
+Error logs: `x86_64-linux`
+
+teleport
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/s8qgwqwqzkrpr293ifvqg37yf3iiv6a1-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 47 (offset 6 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 58 (offset 6 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
+
+teleport_18
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/xgsz6pmma5vavgypc5m1bdab2zbps11f-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 45 (offset 4 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 57 (offset 5 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 30 packages built:
+  :x: 4 packages failed to build:
 
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-- direnv
-- fish
-- fish-lsp
-- fish.doc
-- fishMinimal
-- fishMinimal.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- fzf-git-sh
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- mise
-- oh-my-fish
-- swaynotificationcenter
-- tests.writers.bin.fish
-- tests.writers.simple.fish
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_18
+- teleport_18.client
+
+---
+
+Error logs: `aarch64-linux`
+
+teleport
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/s8qgwqwqzkrpr293ifvqg37yf3iiv6a1-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 47 (offset 6 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 58 (offset 6 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
+
+teleport_18
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/xgsz6pmma5vavgypc5m1bdab2zbps11f-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 45 (offset 4 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 57 (offset 5 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :x: 4 packages failed to build:
 
-- mise
-
-  :white_check_mark: 27 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-- direnv
-- fish
-- fish-lsp
-- fish.doc
-- fishMinimal
-- fishMinimal.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- fzf-git-sh
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- tests.writers.bin.fish
-- tests.writers.simple.fish
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_18
+- teleport_18.client
 
 ---
 
 Error logs: `x86_64-darwin`
 
-mise
-<pre>    task::task_script_parser::tests::test_task_parse_arg
-    task::task_script_parser::tests::test_task_parse_arg_var
-    task::task_script_parser::tests::test_task_parse_empty_help
-    task::task_script_parser::tests::test_task_parse_flag
-    task::task_script_parser::tests::test_task_parse_multi_use_arg
-    task::task_script_parser::tests::test_task_parse_option
-    task::task_script_parser::tests::test_task_parse_option_env
-    task::task_script_parser::tests::test_task_parse_task_source_files
-    task::task_script_parser::tests::test_task_usage_hashmap
-    task::task_script_parser::tests::test_task_usage_multistring
-    task::tests::test_file_path_absolute
-    task::tests::test_file_path_relative
-    task::tests::test_file_path_with_templating
-    task::tests::test_from_path
-    task::tests::test_from_path_toml_headers
-    toolset::tool_version_list::tests::test_tool_version_list
+teleport
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/s8qgwqwqzkrpr293ifvqg37yf3iiv6a1-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 47 (offset 6 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 58 (offset 6 lines).
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
 
-test result: FAILED. 362 passed; 17 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.33s
-
-error: test failed, to rerun pass `--bin mise`</pre>
+teleport_18
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/xgsz6pmma5vavgypc5m1bdab2zbps11f-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 45 (offset 4 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 57 (offset 5 lines).
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :x: 4 packages failed to build:
 
-- mise
-
-  :white_check_mark: 27 packages built:
-
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-- direnv
-- fish
-- fish-lsp
-- fish.doc
-- fishMinimal
-- fishMinimal.doc
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- fzf-git-sh
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- oh-my-fish
-- tests.writers.bin.fish
-- tests.writers.simple.fish
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_18
+- teleport_18.client
 
 ---
 
 Error logs: `aarch64-darwin`
 
-mise
-<pre>    task::task_script_parser::tests::test_task_parse_arg
-    task::task_script_parser::tests::test_task_parse_arg_var
-    task::task_script_parser::tests::test_task_parse_empty_help
-    task::task_script_parser::tests::test_task_parse_flag
-    task::task_script_parser::tests::test_task_parse_multi_use_arg
-    task::task_script_parser::tests::test_task_parse_option
-    task::task_script_parser::tests::test_task_parse_option_env
-    task::task_script_parser::tests::test_task_parse_task_source_files
-    task::task_script_parser::tests::test_task_usage_hashmap
-    task::task_script_parser::tests::test_task_usage_multistring
-    task::tests::test_file_path_absolute
-    task::tests::test_file_path_relative
-    task::tests::test_file_path_with_templating
-    task::tests::test_from_path
-    task::tests::test_from_path_toml_headers
-    toolset::tool_version_list::tests::test_tool_version_list
+teleport
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/s8qgwqwqzkrpr293ifvqg37yf3iiv6a1-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 47 (offset 6 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 58 (offset 6 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
 
-test result: FAILED. 362 passed; 19 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.39s
-
-error: test failed, to rerun pass `--bin mise`</pre>
+teleport_18
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/xgsz6pmma5vavgypc5m1bdab2zbps11f-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/zkmpw8narljg04gy8hf3nbwb57sbp0dw-0001-fix-add-nix-path-to-exec-env.patch
+patching file lib/srv/exec.go
+Hunk #1 succeeded at 45 (offset 4 lines).
+applying patch /nix/store/mvnrpyz9l9b2vcvymkwspgg4awyqlzdh-rdpclient.patch
+patching file lib/srv/desktop/rdp/rdpclient/client.go
+Hunk #1 succeeded at 57 (offset 5 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Building subPackage ./tool/tbot
+go: go.mod requires go &gt;= 1.24.11 (running go 1.24.10; GOTOOLCHAIN=local)</pre>
