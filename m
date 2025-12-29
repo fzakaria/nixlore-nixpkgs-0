@@ -1,15 +1,15 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/scanservjs: settings (host/port) ignored in v3.0.4
-Date: Mon, 29 Dec 2025 13:29:47 +0000
-Message-ID: <475043.c3696525238@nixpkgs.nixlore.dev>
-In-Reply-To: <475043@nixpkgs.nixlore.dev>
-References: <475043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.artio-nvim: init at 2025-12-28
+Date: Mon, 29 Dec 2025 13:33:58 +0000
+Message-ID: <474917.merged.1767015238@nixpkgs.nixlore.dev>
+In-Reply-To: <474917@nixpkgs.nixlore.dev>
+References: <474917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475043#issuecomment-3696525238
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474917
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like #448697 removed [the patch](https://github.com/NixOS/nixpkgs/blob/659f0adbf0d169c298b4c97a3d9bedaef0fe1cb0/pkgs/by-name/sc/scanservjs/decouple-from-source-tree.patch) that makes `scanservjs` use Nix's configuration (the file still exists but is no longer applied).
+Merged into master as b103220c1aabc21529a02a8b52106d451d10cef6.
