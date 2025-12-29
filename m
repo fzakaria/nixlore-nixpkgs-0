@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yggdrasil: fix missing meta.mainProgram
-Date: Mon, 29 Dec 2025 17:47:24 +0000
-Message-ID: <475099.c3697131560@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 17:49:02 +0000
+Message-ID: <475099.r3616418613@nixpkgs.nixlore.dev>
 In-Reply-To: <475099@nixpkgs.nixlore.dev>
 References: <475099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475099#issuecomment-3697131560
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475099#pullrequestreview-3616418613
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6217
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
