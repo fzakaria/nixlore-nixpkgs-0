@@ -1,21 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bob: drop
-Date: Mon, 29 Dec 2025 15:12:28 +0000
-Message-ID: <474983.r3616106583@nixpkgs.nixlore.dev>
-In-Reply-To: <474983@nixpkgs.nixlore.dev>
-References: <474983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gpgme: remove -unknown suffix from pkgconfig version, add meta.pkgConfigModules
+Date: Mon, 29 Dec 2025 15:19:04 +0000
+Message-ID: <475048.r3616120502@nixpkgs.nixlore.dev>
+In-Reply-To: <475048@nixpkgs.nixlore.dev>
+References: <475048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474983#pullrequestreview-3616106583
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475048#pullrequestreview-3616120502
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The latest release was on April 20, 2023.
+Tests pass on x86_64-linux and diff LGTM.
 
-While I noticed that previous vulnerabilities were patched and backported, I agree with dropping this package. Upstream has not issued a new release containing these security fixes for over a year, and now additional vulnerabilities require patching. At this point, the maintenance burden and security risk outweigh the benefit of keeping it in Nixpkgs.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
