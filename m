@@ -1,27 +1,24 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.7.0 -> 1.8.1
-Date: Mon, 29 Dec 2025 02:16:52 +0000
-Message-ID: <474930.c3695273022@nixpkgs.nixlore.dev>
-In-Reply-To: <474930@nixpkgs.nixlore.dev>
-References: <474930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 10.5.1 -> 10.6.0
+Date: Mon, 29 Dec 2025 02:17:14 +0000
+Message-ID: <474845.c3695273507@nixpkgs.nixlore.dev>
+In-Reply-To: <474845@nixpkgs.nixlore.dev>
+References: <474845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474930#issuecomment-3695273022
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474845#issuecomment-3695273507
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474930`
-Commit: `87395828986fb57a0edab39d23e32a274120b5cc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fosrl-newt
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-474845-to-release-25.11 origin/release-25.11
+cd .worktree/backport-474845-to-release-25.11
+git switch --create backport-474845-to-release-25.11
+git cherry-pick -x e0ec2f2b509c746d03a338f8ac379a70b72b070f
+```
