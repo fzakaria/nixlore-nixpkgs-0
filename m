@@ -1,31 +1,28 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash-mpd-cli: enable sandbox feature on Linux
-Date: Mon, 29 Dec 2025 22:29:17 +0000
-Message-ID: <474608.rc2651878039@nixpkgs.nixlore.dev>
-In-Reply-To: <474608.rc2649321369@nixpkgs.nixlore.dev>
-References: <474608@nixpkgs.nixlore.dev> <474608.rc2649321369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wivrn: 25.11.1 -> 25.12
+Date: Mon, 29 Dec 2025 22:29:18 +0000
+Message-ID: <474780.c3697672834@nixpkgs.nixlore.dev>
+In-Reply-To: <474780@nixpkgs.nixlore.dev>
+References: <474780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474608#discussion_r2651878039
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474780#issuecomment-3697672834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dash-mpd-cli/package.nix b/pkgs/by-name/da/dash-mpd-cli/package.nix
-> @@ -24,16 +24,16 @@ let
-> [...]
->      repo = "dash-mpd-cli";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-Q8+HTDdeaqDroBZ1AS+jDxf0yq20jZ+raRCh7gEJYn8=";
-> +    hash = "sha256-6MyDKi0M5perS8NmTSKXIkY31876QSH3amUxp9ApshQ=";
->    };
->  
-> -  cargoHash = "sha256-YnA/LTw9xCLSnNuFDXlsGzAiTdsst2uIDewuohkkgDU=";
-> +  cargoHash = "sha256-aXKSO9fz4111FIiPndmEjqwogF1/NSQ9eZfFCb3rsb0=";
+@ImSapphire wants to merge this PR.
 
-Thanks for the suggestions! I got the sandbox feature to work, though it was a bit tricky: all of the libraries used by the various runtime binaries (e.g., ffmpeg and mp4decrypt) had to be included in the sandbox. [dash-mpd-cli includes `/usr` and `/lib` (as well as any paths specified in `$LD_LIBRARY_PATH`) by default][1], but this doesn't work on Nix. I ended up using `closureInfo` to get the closure for the runtime binaries and filtered the store paths to those which had a `/lib` directory and updated the `makeWrapper` call to set `$LD_LIBRARY_PATH`. I tried some downloads with `--sandbox` and confirmed that they worked.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ImSapphire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ImSapphire is a maintainer of all touched packages.
 
-Edit: Ah... using `readFile` on `closureInfo` here counts as an IFD, so I guess this approach is out.
-
-[1]: https://github.com/emarsden/dash-mpd-rs/blob/7d0ee20f5686a409e1c263c55fdd7832aca0c141/src/sandbox.rs#L44-L51
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
