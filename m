@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puae2021: init at 0-unstable-2025-11-02
-Date: Mon, 29 Dec 2025 18:44:00 +0000
-Message-ID: <474997.c3697236801@nixpkgs.nixlore.dev>
-In-Reply-To: <474997@nixpkgs.nixlore.dev>
-References: <474997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morse_cli: init at 1.16.4
+Date: Mon, 29 Dec 2025 18:51:27 +0000
+Message-ID: <475017.rc2651558018@nixpkgs.nixlore.dev>
+In-Reply-To: <475017.patch.715e1b2e1aa8@nixpkgs.nixlore.dev>
+References: <475017@nixpkgs.nixlore.dev> <475017.patch.715e1b2e1aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474997#issuecomment-3697236801
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475017#discussion_r2651558018
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libretro.puae2021
+> diff --git a/pkgs/by-name/mo/morse_cli/package.nix b/pkgs/by-name/mo/morse_cli/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "morse-cli";
+> +  version = "1.16.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "MorseMicro";
+> +    repo = "morse_cli";
+> +    tag = "${version}";
+
+It's advised not to use string interpolation when it isn't needed
