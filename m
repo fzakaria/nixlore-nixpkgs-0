@@ -1,17 +1,15 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedcrunch: migrate to `qt6`
-Date: Sun, 28 Dec 2025 09:17:33 +0000
-Message-ID: <454065.r3614593094@nixpkgs.nixlore.dev>
-In-Reply-To: <454065@nixpkgs.nixlore.dev>
-References: <454065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3{10,11,12,13}Packages.pytest-rerunfailures: 16.0.1 -> 16.1
+Date: Mon, 29 Dec 2025 03:02:51 +0000
+Message-ID: <454110.c3695317829@nixpkgs.nixlore.dev>
+In-Reply-To: <454110@nixpkgs.nixlore.dev>
+References: <454110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454065#pullrequestreview-3614593094
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454110#issuecomment-3695317829
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: j0hax <j0hax@users.noreply.github.com>
+cc @NixOS/nixpkgs-ci something strange happens with labels in this pr
