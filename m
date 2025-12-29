@@ -1,44 +1,44 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lichess-bot: init at 2025.12.23.1
-Date: Mon, 29 Dec 2025 11:31:13 +0000
-Message-ID: <475008.rc2650774741@nixpkgs.nixlore.dev>
-In-Reply-To: <475008.patch.c5601ea0ef45@nixpkgs.nixlore.dev>
-References: <475008@nixpkgs.nixlore.dev> <475008.patch.c5601ea0ef45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] ocaml: fix build with gcc15 for version < 4.14
+Date: Mon, 29 Dec 2025 11:31:14 +0000
+Message-ID: <474970.c3696268599@nixpkgs.nixlore.dev>
+In-Reply-To: <474970@nixpkgs.nixlore.dev>
+References: <474970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475008#discussion_r2650774741
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474970#issuecomment-3696268599
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lichess-bot/package.nix b/pkgs/by-name/li/lichess-bot/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +    mkdir -p "$out"/{bin,share/lichess-bot}
-> +    cp -R . $out/share/lichess-bot
-> +
-> +    makeWrapper ${python3Packages.python.interpreter} $out/bin/lichess-bot \
-> +      --set PYTHONPATH "$PYTHONPATH:$out/share/lichess-bot" \
-> +      --add-flags "$out/share/lichess-bot/lichess-bot.py"
-> +    echo $out > $out/my_dir.txt
+## `nixpkgs-review` result
 
-```suggestion
-    runHook preInstall
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-    substituteInPlace "lib/lichess_bot.py" \
-      --replace 'open("lib/versioning.yml")' \
-                'open("'$out'/share/lichess-bot/lib/versioning.yml")'
+Command: `nixpkgs-review pr 474970`
+Commit: `c7ad16d99a568fdf4df9688ba08da67963c71300`
 
+---
+### `x86_64-linux`
 
-    mkdir -p "$out"/{bin,share/lichess-bot}
-    cp -R . $out/share/lichess-bot
+  :fast_forward: 1 package marked as broken and skipped:
 
-    makeWrapper ${python3Packages.python.interpreter} $out/bin/lichess-bot \
-      --set PYTHONPATH "$PYTHONPATH:$out/share/lichess-bot" \
-      --add-flags "$out/share/lichess-bot/lichess-bot.py"
-    echo $out > $out/my_dir.txt
-    
-    runHook postInstall
-```
+- haxe_4_1
+
+  :white_check_mark: 14 packages built:
+
+- abella
+- coq_8_10
+- coq_8_11
+- coq_8_12
+- coq_8_13
+- coq_8_14
+- coq_8_15
+- coq_8_7
+- coq_8_8
+- coq_8_9
+- haxe_4_0
+- prooftree
+- sks
+- sks.webSamples
