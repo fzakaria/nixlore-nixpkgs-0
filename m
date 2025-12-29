@@ -1,51 +1,28 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kew: 3.7.2 -> 3.7.3
-Date: Mon, 29 Dec 2025 17:19:05 +0000
-Message-ID: <475095.c3697078104@nixpkgs.nixlore.dev>
-In-Reply-To: <475095@nixpkgs.nixlore.dev>
-References: <475095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] json-tui: init at 1.4.1
+Date: Mon, 29 Dec 2025 17:20:59 +0000
+Message-ID: <475088.rc2651419719@nixpkgs.nixlore.dev>
+In-Reply-To: <475088.patch.5ab97caa36ec@nixpkgs.nixlore.dev>
+References: <475088@nixpkgs.nixlore.dev> <475088.patch.5ab97caa36ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475095#issuecomment-3697078104
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475088#discussion_r2651419719
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/js/json-tui/package.nix b/pkgs/by-name/js/json-tui/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    owner = "ArthurSonzogni";
+> +    repo = "json-tui";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-qS2EbCxH8sUUJMu5hwm1+Nu6SsJRfLReX56YSd1RZU4=";
+> +  };
+> +
+> +  patches = [
+> +    # https://github.com/ArthurSonzogni/json-tui/pull/37
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 475095`
-Commit: [`2573a479301109e8c6f4cc9a8604ab860343d586`](https://github.com/NixOS/nixpkgs/commit/2573a479301109e8c6f4cc9a8604ab860343d586) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2573a479301109e8c6f4cc9a8604ab860343d586..pull/475095/head))
-Merge: [`483027c5c09e5584a1d8fd1eb4face75064e954f`](https://github.com/NixOS/nixpkgs/commit/483027c5c09e5584a1d8fd1eb4face75064e954f)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20578408470
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kew
+Please, add an additional comment explaining what this patch does and/or why we need it.
+It's better if we don't have to click on the link to know why it's there.
