@@ -1,71 +1,86 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Diego" <diego@strebel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] w3m: inline patch due to errors fetching from AUR
-Date: Mon, 29 Dec 2025 15:53:28 +0000
-Message-ID: <475079.patch.3233564c896c@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] prmers: init at 4.15.35-alpha
+Date: Mon, 29 Dec 2025 15:53:29 +0000
+Message-ID: <475079.patch.b7cdbc9b7628@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/3233564c896cd4f4d261900fffd231b01f64ff2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/b7cdbc9b7628f4a429fd5ee58c577cc6727b5be9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 38b7d078e6c742994d1d67fa1ff772140cf4b612)
+(cherry picked from commit 41f8e4e78d3d82a29f43d9d5f4b4b8ac68387238)
 ---
- pkgs/by-name/w3/w3m/https.patch | 19 +++++++++++++++++++
- pkgs/by-name/w3/w3m/package.nix |  7 +------
- 2 files changed, 20 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/w3/w3m/https.patch
+ pkgs/by-name/pr/prmers/package.nix | 60 ++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prmers/package.nix
 
-diff --git a/pkgs/by-name/w3/w3m/https.patch b/pkgs/by-name/w3/w3m/https.patch
+diff --git a/pkgs/by-name/pr/prmers/package.nix b/pkgs/by-name/pr/prmers/package.nix
 new file mode 100644
-index 000000000000..31286a70d5ae
+index 000000000000..d412b811d699
 --- /dev/null
-+++ b/pkgs/by-name/w3/w3m/https.patch
-@@ -0,0 +1,19 @@
-+Fedora patch; see https://bugzilla.redhat.com/show_bug.cgi?id=707994
++++ b/pkgs/by-name/pr/prmers/package.nix
+@@ -0,0 +1,60 @@
++{
++  curl,
++  fetchFromGitHub,
++  gmp,
++  lib,
++  ocl-icd,
++  opencl-headers,
++  stdenv,
++  versionCheckHook,
++}:
 +
-+--- old/url.c	2011-01-04 14:52:24.000000000 +0530
-++++ new/url.c	2011-09-02 18:25:43.305652690 +0530
-+@@ -82,11 +82,11 @@
-+     {"ftp", SCM_FTP},
-+     {"local", SCM_LOCAL},
-+     {"file", SCM_LOCAL},
-+-    /*  {"exec", SCM_EXEC}, */
-++    {"exec", SCM_EXEC}, 
-+     {"nntp", SCM_NNTP},
-+-    /*  {"nntp", SCM_NNTP_GROUP}, */
-++    {"nntp", SCM_NNTP_GROUP}, 
-+     {"news", SCM_NEWS},
-+-    /*  {"news", SCM_NEWS_GROUP}, */
-++    {"news", SCM_NEWS_GROUP}, 
-+     {"data", SCM_DATA},
-+ #ifndef USE_W3MMAILER
-+     {"mailto", SCM_MAILTO},
-diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
-index c9d00588502a..73e82859bf63 100644
---- a/pkgs/by-name/w3/w3m/package.nix
-+++ b/pkgs/by-name/w3/w3m/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromSourcehut,
--  fetchpatch,
-   ncurses,
-   boehmgc,
-   gettext,
-@@ -66,11 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./RAND_egd.libressl.patch
--    (fetchpatch {
--      name = "https.patch";
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/https.patch?h=w3m-mouse&id=5b5f0fbb59f674575e87dd368fed834641c35f03";
--      sha256 = "08skvaha1hjyapsh8zw5dgfy433mw2hk7qy9yy9avn8rjqj7kjxk";
--    })
-+    ./https.patch
-   ];
- 
-   postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++stdenv.mkDerivation (finalAttrs: {
++  pname = "prmers";
++  version = "4.15.35-alpha";
++
++  src = fetchFromGitHub {
++    owner = "cherubrock-seb";
++    repo = "PrMers";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LAbWyz1FT9Zza4gewgKeMvQt8rwkfBhHRWBGpN+DIXE=";
++  };
++
++  enableParallelBuilding = true;
++
++  buildInputs = [
++    curl
++    gmp
++    ocl-icd
++    opencl-headers
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    make install PREFIX=$out KERNEL_PATH=$out/bin/kernels
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = "-v";
++
++  meta = {
++    description = "GPU-accelerated Mersenne primality testing";
++    longDescription = ''
++      PrMers is a high-performance GPU application for Lucas–Lehmer (LL), PRP, and P-1 testing of Mersenne numbers.
++         It uses OpenCL and integer NTT/IBDWT kernels and is built for long, reliable runs with checkpointing and PrimeNet submission.
++    '';
++    homepage = "https://github.com/cherubrock-seb/PrMers";
++    downloadPage = "https://github.com/cherubrock-seb/PrMers/releases/tag/v${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ dstremur ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "prmers";
++  };
++})
