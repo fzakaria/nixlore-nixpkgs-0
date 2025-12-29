@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_18: 18.3.2 -> 18.6.1; teleport_17: 17.7.9 -> 17.7.12
-Date: Mon, 29 Dec 2025 12:24:31 +0000
-Message-ID: <463304.c3696386162@nixpkgs.nixlore.dev>
-In-Reply-To: <463304@nixpkgs.nixlore.dev>
-References: <463304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] git-latexdiff: 1.6.0 -> 1.7.1
+Date: Mon, 29 Dec 2025 12:46:50 +0000
+Message-ID: <463389.rc2650899154@nixpkgs.nixlore.dev>
+In-Reply-To: <463389.rc2572946724@nixpkgs.nixlore.dev>
+References: <463389@nixpkgs.nixlore.dev> <463389.rc2572946724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463304#issuecomment-3696386162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463389#discussion_r2650899154
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475024
+> diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+> @@ -545,6 +546,12 @@ lib.recursiveUpdate orig rec {
+>      fi
+>    '';
+>  
+> +  # Use top-level git-latexdiff's version and src. NOTE that this derivation is
+> +  # still different from top-level's `git-latexdiff`, due to __structuredAttrs
+> +  # enabled unconditionally. Still though this derivation produces a funcitonal
+> +  # binary.
+> +  inherit git-latexdiff;
+
+friendly ping @xworld21 .
