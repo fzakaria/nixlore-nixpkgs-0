@@ -1,19 +1,15 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] qtcreator: 18.0.0 -> 18.0.1
-Date: Mon, 29 Dec 2025 12:00:06 +0000
-Message-ID: <474996.r3615719658@nixpkgs.nixlore.dev>
-In-Reply-To: <474996@nixpkgs.nixlore.dev>
-References: <474996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.357 -> 1.4.364
+Date: Mon, 29 Dec 2025 12:02:08 +0000
+Message-ID: <475007.c3696341807@nixpkgs.nixlore.dev>
+In-Reply-To: <475007@nixpkgs.nixlore.dev>
+References: <475007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474996#pullrequestreview-3615719658
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475007#issuecomment-3696341807
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mourogurt <mourogurt@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
