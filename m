@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.0-preview3 -> 4.0.0
-Date: Mon, 29 Dec 2025 21:09:40 +0000
-Message-ID: <474214.c3697549759@nixpkgs.nixlore.dev>
-In-Reply-To: <474214@nixpkgs.nixlore.dev>
-References: <474214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-square: 25.12.15 -> 25.12.27
+Date: Mon, 29 Dec 2025 21:11:32 +0000
+Message-ID: <474504.r3616758766@nixpkgs.nixlore.dev>
+In-Reply-To: <474504@nixpkgs.nixlore.dev>
+References: <474504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474214#issuecomment-3697549759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474504#pullrequestreview-3616758766
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475155
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
