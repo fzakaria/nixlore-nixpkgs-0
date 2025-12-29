@@ -1,59 +1,47 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcitx5-chinese-addons: patch CLOUDPINYIN build flag
-Date: Mon, 29 Dec 2025 16:06:33 +0000
-Message-ID: <475084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcitx5-chinese-addons: patch CLOUDPINYIN build flag
+Date: Mon, 29 Dec 2025 16:06:34 +0000
+Message-ID: <475084.patch.b63937c09ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <475084@nixpkgs.nixlore.dev>
+References: <475084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475084/commits/b63937c09ba18830aae822adf34cec7610eb40f0
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to https://github.com/fcitx/fcitx5-chinese-addons/issues/233
-Without this patch, setting the flag ENABLE_CLOUDPINYIN to off will fail to build.
-This is not yet contained in a tag or a release, so I added just the patch.
-
-I also fixed the test.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Without this patch, setting ENABLE_CLOUDPINYIN to off would fail to build
 ---
+ .../inputmethods/fcitx5/fcitx5-chinese-addons.nix      | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475084
-base-commit: 1884f539e5e331e121d261b37c79c108d5d3e91b
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+index 774771e95100..07be73d31bfc 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   fetchFromGitHub,
+   cmake,
+   extra-cmake-modules,
+@@ -50,6 +51,15 @@ stdenv.mkDerivation rec {
+     fcitx5-lua
+   ];
+ 
++  patches = [
++    # Without this patch, setting ENABLE_CLOUDPINYIN to off would fail to build
++    (fetchpatch {
++      name = "cloudpinyin-disable-build";
++      url = "https://github.com/fcitx/fcitx5-chinese-addons/commit/024fff9c8587ca2fb01905e9a25df838e7d99da2.patch";
++      hash = "sha256-Mo5l8tsn1JQxTFHxOZfQRmbCeWZHLyxfn2Qwv/gQXGA=";
++    })
++  ];
++
+   prePatch = ''
+     ln -s ${pyStroke} modules/pinyinhelper/$(stripHash ${pyStroke})
+     ln -s ${pyTable} modules/pinyinhelper/$(stripHash ${pyTable})
