@@ -1,27 +1,24 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.prettier.prettier-vscode: init at 12.0.7
-Date: Sun, 28 Dec 2025 18:13:37 +0000
-Message-ID: <468193.rc2649848630@nixpkgs.nixlore.dev>
-In-Reply-To: <468193.rc2617204701@nixpkgs.nixlore.dev>
-References: <468193@nixpkgs.nixlore.dev> <468193.rc2617204701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 142.0.3595.94 -> 143.0.3650.66
+Date: Mon, 29 Dec 2025 14:16:16 +0000
+Message-ID: <468354.c3696651242@nixpkgs.nixlore.dev>
+In-Reply-To: <468354@nixpkgs.nixlore.dev>
+References: <468354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468193#discussion_r2649848630
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468354#issuecomment-3696651242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/prettier.prettier-vscode/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    nativeBuildInputs = [
-> +      nodejs
-> +      nodejs.python
-> +      npmHooks.npmConfigHook
-> +    ]
-> +    ++ lib.optionals (!stdenv.isDarwin) [
-> +      pkg-config
-> +      libsecret
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-libsecret is required by project's devDependencies -> @vscode/vsce -> keytar, and vsce is used to build vsix, not runtime dependencies.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-468354-to-release-25.05 origin/release-25.05
+cd .worktree/backport-468354-to-release-25.05
+git switch --create backport-468354-to-release-25.05
+git cherry-pick -x 77bca87567ad141883d0f2570c8761fff946afe5
+```
