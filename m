@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] wivrn: 25.11.1 -> 25.12
-Date: Mon, 29 Dec 2025 22:34:17 +0000
-Message-ID: <474780.merged.1767047657@nixpkgs.nixlore.dev>
-In-Reply-To: <474780@nixpkgs.nixlore.dev>
-References: <474780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux/hardening: miscellaneous config updates
+Date: Mon, 29 Dec 2025 22:50:03 +0000
+Message-ID: <474719.rc2651899575@nixpkgs.nixlore.dev>
+In-Reply-To: <474719.rc2650910156@nixpkgs.nixlore.dev>
+References: <474719@nixpkgs.nixlore.dev> <474719.rc2650910156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474780
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474719#discussion_r2651899575
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 95e2fcfbbfab5b06df220db1371b812bb8c40d19.
+> diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+> @@ -67,8 +70,8 @@ assert (lib.versionAtLeast version "4.9");
+>  
+>    GCC_PLUGINS = yes; # Enable gcc plugin options
+>  
+> -  GCC_PLUGIN_STRUCTLEAK = option yes; # A port of the PaX structleak plugin
+> -  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = option yes; # Also cover structs passed by address
+> +  GCC_PLUGIN_STRUCTLEAK = whenOlder "5.9" yes; # A port of the PaX structleak plugin
+> +  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = whenOlder "5.9" yes; # Also cover structs passed by address
+
+Oh, yes, I read them the wrong way around. That's correct.
