@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 6.0.0 -> 6.1.0
-Date: Mon, 29 Dec 2025 16:05:40 +0000
-Message-ID: <475053.merged.1767024340@nixpkgs.nixlore.dev>
-In-Reply-To: <475053@nixpkgs.nixlore.dev>
-References: <475053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix broken-string-escape
+Date: Mon, 29 Dec 2025 16:13:00 +0000
+Message-ID: <474906.merged.1767024780@nixpkgs.nixlore.dev>
+In-Reply-To: <474906@nixpkgs.nixlore.dev>
+References: <474906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475053
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474906
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b6dc6689ab2fac8b375b771f7ed80ce28439372.
+Merged into release-25.05 as 1345d7a06f44a4d732527e2e1531adb6c67303fb.
