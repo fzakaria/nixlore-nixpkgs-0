@@ -1,17 +1,15 @@
-From: "kalvinarts" <kalvinarts@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.torchWithRocm: Memory access fault on Strix Halo AMD RYZEN AI MAX+ 395 w/ Radeon 8060S (GFX1151)
-Date: Mon, 29 Dec 2025 15:10:19 +0000
-Message-ID: <472876.c3696779571@nixpkgs.nixlore.dev>
-In-Reply-To: <472876@nixpkgs.nixlore.dev>
-References: <472876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg-server: switch to meson, significantly uncurse
+Date: Mon, 29 Dec 2025 15:18:45 +0000
+Message-ID: <472679.merged.1767021525@nixpkgs.nixlore.dev>
+In-Reply-To: <472679@nixpkgs.nixlore.dev>
+References: <472679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472876#issuecomment-3696779571
-X-GitHub-Login: kalvinarts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472679
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I didn't follow up before (and for the missing `.to(device)`). I just tested it and can confirm that it works!
-
-Thank you very much for your time @LunNova
+Merged into staging-next as 85e3423d4d08dd30ef9c1d8eba861836e52e9126.
