@@ -1,20 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: 258.3 -> 259
-Date: Mon, 29 Dec 2025 16:25:10 +0000
-Message-ID: <472008.c3696961448@nixpkgs.nixlore.dev>
-In-Reply-To: <472008@nixpkgs.nixlore.dev>
-References: <472008@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: override.config.php still garbage collected
+Date: Mon, 29 Dec 2025 16:49:40 +0000
+Message-ID: <471903.c3697020086@nixpkgs.nixlore.dev>
+In-Reply-To: <471903@nixpkgs.nixlore.dev>
+References: <471903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472008#issuecomment-3696961448
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471903#issuecomment-3697020086
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On musl:
-- all musl-specific patches can/should be dropped (most fail to apply, all are unnecessary)
-- `doCheck` needs to be disabled on musl, as tests fail to link
-- the musl-specific `"-D__UAPI_DEF_ETHHDR=0"` can be removed
+> I just updated my server, and the override file seemed to be updated correctly. I have no clue when it ISN'T updated correctly however. It's kind of hard to spot/debug :/
 
-I'll push the relevant updates to my musl VM shortly.
+Is it the same symlink after a reboot though?
