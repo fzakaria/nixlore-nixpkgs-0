@@ -1,31 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman: add rootless tests to passthru.tests
-Date: Mon, 29 Dec 2025 16:42:30 +0000
-Message-ID: <475089.patch.53448422726f@nixpkgs.nixlore.dev>
-In-Reply-To: <475089@nixpkgs.nixlore.dev>
-References: <475089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] json-tui: init at 1.4.1
+Date: Mon, 29 Dec 2025 16:47:49 +0000
+Message-ID: <475088.c3697016588@nixpkgs.nixlore.dev>
+In-Reply-To: <475088@nixpkgs.nixlore.dev>
+References: <475088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475089/commits/53448422726f8efb3087d335094eab0e260f6c79
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475088#issuecomment-3697016588
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 5090d9dd84ac..fed9635c312f 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -158,6 +158,8 @@ buildGoModule (finalAttrs: {
-         podman-tls-ghostunnel
-         ;
-       oci-containers-podman = nixosTests.oci-containers.podman;
-+      oci-containers-podman-rootless-conmon = nixosTests.oci-containers.podman-rootless-conmon;
-+      oci-containers-podman-rootless-healthy = nixosTests.oci-containers.podman-rootless-healthy;
-     };
-     # do not add qemu to this wrapper, store paths get written to the podman vm config and break when GCed
-     binPath = lib.makeBinPath (
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475088`
+Commit: [`d8af3ca040f11af2f4a028d04aa15db4d2f8312b`](https://github.com/NixOS/nixpkgs/commit/d8af3ca040f11af2f4a028d04aa15db4d2f8312b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8af3ca040f11af2f4a028d04aa15db4d2f8312b..pull/475088/head))
+Merge: [`927dba411cb00ff2592721f5af80c8ad40c44b98`](https://github.com/NixOS/nixpkgs/commit/927dba411cb00ff2592721f5af80c8ad40c44b98)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20577806066
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- json-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- json-tui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- json-tui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- json-tui
