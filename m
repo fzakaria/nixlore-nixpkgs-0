@@ -1,18 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
-Date: Mon, 29 Dec 2025 00:46:25 +0000
-Message-ID: <474601.rc2650024611@nixpkgs.nixlore.dev>
-In-Reply-To: <474601.rc2650000269@nixpkgs.nixlore.dev>
-References: <474601@nixpkgs.nixlore.dev> <474601.rc2650000269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.178.0 -> 3.179.0
+Date: Mon, 29 Dec 2025 00:53:21 +0000
+Message-ID: <474789.c3695198777@nixpkgs.nixlore.dev>
+In-Reply-To: <474789@nixpkgs.nixlore.dev>
+References: <474789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#discussion_r2650024611
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474789#issuecomment-3695198777
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-
-It's kinda weird to import mpv into mpv-unwrapped, but I guess it's fine if it's just temporary.
-I'm kinda confused with all the wrappers and scripts ti be honest.
+@NixOS/nixpkgs-merge-bot merge
