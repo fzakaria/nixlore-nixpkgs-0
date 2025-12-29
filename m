@@ -1,15 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] linux/hardened/patches/6.12: v6.12.56-hardened1 -> v6.12.61-hardened1
-Date: Mon, 29 Dec 2025 12:12:18 +0000
-Message-ID: <474339.merged.1767010338@nixpkgs.nixlore.dev>
-In-Reply-To: <474339@nixpkgs.nixlore.dev>
-References: <474339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0.3.0 -> 0.3.2
+Date: Mon, 29 Dec 2025 12:18:16 +0000
+Message-ID: <474273.c3696373612@nixpkgs.nixlore.dev>
+In-Reply-To: <474273@nixpkgs.nixlore.dev>
+References: <474273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474339
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474273#issuecomment-3696373612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4e3a8ff01e4200e668b207f2531282edf8ab38a1.
+@eljamm wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
