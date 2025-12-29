@@ -1,53 +1,39 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "Mk Safavi" <50653293+mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wprs: 0-unstable-2025-09-05 -> 0-unstable-2025-10-04
-Date: Mon, 29 Dec 2025 02:53:49 +0000
-Message-ID: <474946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wprs: 0-unstable-2025-09-05 -> 0-unstable-2025-10-04
+Date: Mon, 29 Dec 2025 02:53:50 +0000
+Message-ID: <474946.patch.a9c4353372a7@nixpkgs.nixlore.dev>
+In-Reply-To: <474946@nixpkgs.nixlore.dev>
+References: <474946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474946/commits/a9c4353372a7e50a796272a9d93956448a694b40
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wp/wprs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474946
-base-commit: 18cf551cd77fb9026e5ae663ddb0a32c5de8846d
+diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
+index 9643140ca8d5..959c9ab63e39 100644
+--- a/pkgs/by-name/wp/wprs/package.nix
++++ b/pkgs/by-name/wp/wprs/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "wprs";
+-  version = "0-unstable-2025-09-05";
++  version = "0-unstable-2025-10-04";
+ 
+   src = fetchFromGitHub {
+     owner = "wayland-transpositor";
+     repo = "wprs";
+-    rev = "1eb482e0f80cc84a3ee55f7cda99df9bea6573af";
+-    hash = "sha256-+m0gXQQa2NkUFNXfGPCwHTlyTFOw1nfjrUBgSD5iGMo=";
++    rev = "e8bce459839ab0c3cab256d700ca62a19327839f";
++    hash = "sha256-6ykqj28UC29AwvWkK9/G+YNhtdL7kgjJq1F1uDIFAXs=";
+   };
+ 
+   nativeBuildInputs = [
