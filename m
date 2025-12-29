@@ -1,40 +1,41 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] teleport_18: 18.3.2 -> 18.6.1
-Date: Mon, 29 Dec 2025 12:24:31 +0000
-Message-ID: <475024.patch.e37e442d54e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] teleport_17: 17.7.9 -> 17.7.12
+Date: Mon, 29 Dec 2025 12:24:32 +0000
+Message-ID: <475024.patch.307bc26cf073@nixpkgs.nixlore.dev>
 In-Reply-To: <475024@nixpkgs.nixlore.dev>
 References: <475024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475024/commits/e37e442d54e97bc82ef8fe577ac049cff722e4e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475024/commits/307bc26cf0739050b2daaf7a2d4a81ec6c23303f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/gravitational/teleport/releases/tag/v18.4.0 https://github.com/gravitational/teleport/releases/tag/v18.4.1 https://github.com/gravitational/teleport/releases/tag/v18.4.2 https://github.com/gravitational/teleport/releases/tag/v18.5.0 https://github.com/gravitational/teleport/releases/tag/v18.6.0 https://github.com/gravitational/teleport/releases/tag/v18.6.1
-Diff: https://github.com/gravitational/teleport/compare/v18.3.2...v18.6.1
-(cherry picked from commit 9c2247c10ebf06108046ab3e587debec5f3a9586)
+Changelogs: https://github.com/gravitational/teleport/releases/tag/v17.7.10 https://github.com/gravitational/teleport/releases/tag/v17.7.11 https://github.com/gravitational/teleport/releases/tag/v17.7.12
+Diff: https://github.com/gravitational/teleport/compare/v17.7.9...v17.7.12
+(cherry picked from commit 213754cda6f36f64c87deab46041ffa2bfd4b733)
 ---
- pkgs/by-name/te/teleport_18/package.nix | 8 ++++----
+ pkgs/by-name/te/teleport_17/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
-index ba1ce777de3c..e778fbda34df 100644
---- a/pkgs/by-name/te/teleport_18/package.nix
-+++ b/pkgs/by-name/te/teleport_18/package.nix
-@@ -7,10 +7,10 @@
+diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
+index 319353958544..6bc5efd1add4 100644
+--- a/pkgs/by-name/te/teleport_17/package.nix
++++ b/pkgs/by-name/te/teleport_17/package.nix
+@@ -7,11 +7,11 @@
  }:
  
  buildTeleport {
--  version = "18.3.2";
--  hash = "sha256-BeYn/uq81t9aL3xfxc7TJlNhvqJ2MDzN2Cue2XeG7g8=";
--  vendorHash = "sha256-FSG/54vVFVWiJmlUYqS+3l2EoqxM9tUH91/Nap1p8nk=";
--  pnpmHash = "sha256-6sThtwACNEdV0fleaQf3iMmFxPsd0AshYeYZUatFMcg=";
-+  version = "18.6.1";
-+  hash = "sha256-Jtjy2qmlm7zsl0a8o4/4jWdnse1yFR++oq3FcDuQOJo=";
-+  vendorHash = "sha256-PW8UP1YuUssw//1qb3oUN/FrbLUwt6D+c4q6jrm09Xk=";
-+  pnpmHash = "sha256-xjAqyReWRdty67LWaNX1jG4/uCeQtUMH/BKLIHUx6+0=";
-   cargoHash = "sha256-ia4We4IfIkqz82aFMVvXdzjDXw0w+OJSPVdutfau6PA=";
+-  version = "17.7.9";
+-  hash = "sha256-qS0QWSbhyhBEJTEcJGEbomhsH4hkcLYJlvsaQeBIH7A=";
+-  vendorHash = "sha256-ZxJPzqvSGjc4AS5CPuSKCLWVvqcpqlMUUMtSqWn37o0=";
++  version = "17.7.12";
++  hash = "sha256-o4bepzHmPx9TfDBz0QsqQ9nd8o/WV1UTRDBnT1wM2yE=";
++  vendorHash = "sha256-m4oeFuH+60UFBkK6BHil4X8BSHwCVrCJ0i0b5eNJLYE=";
+   cargoHash = "sha256-qz8gkooQTuBlPWC4lHtvBQpKkd+nEZ0Hl7AVg9JkPqs=";
+-  pnpmHash = "sha256-+240TF1+wHw2HIt4GrhnknL3yxLqQbO+atNUkf/vh6Q=";
++  pnpmHash = "sha256-I+uNfC9aAuFuCqRFdp442pW25F1G7rZwl+1s00i/wq0=";
  
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
+   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
+   inherit buildGoModule withRdpClient extPatches;
