@@ -1,15 +1,15 @@
-From: "Sander-Mirck" <Sander-Mirck@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: 0.0.10 -> 0.1.2
-Date: Sun, 28 Dec 2025 11:23:56 +0000
-Message-ID: <453548.closed.1766921036@nixpkgs.nixlore.dev>
-In-Reply-To: <453548@nixpkgs.nixlore.dev>
-References: <453548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: 0.2.1 -> 0.2.2
+Date: Mon, 29 Dec 2025 16:25:22 +0000
+Message-ID: <453208.c3696961828@nixpkgs.nixlore.dev>
+In-Reply-To: <453208@nixpkgs.nixlore.dev>
+References: <453208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453548
-X-GitHub-Login: Sander-Mirck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453208#issuecomment-3696961828
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think the hash also needs to be updated.
