@@ -1,24 +1,51 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gparted: add full variant
-Date: Mon, 29 Dec 2025 04:29:25 +0000
-Message-ID: <474460.c3695401120@nixpkgs.nixlore.dev>
-In-Reply-To: <474460@nixpkgs.nixlore.dev>
-References: <474460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcoredbg: 3.1.2-1054 -> 3.1.3-1062
+Date: Mon, 29 Dec 2025 08:38:36 +0000
+Message-ID: <474422.c3695855752@nixpkgs.nixlore.dev>
+In-Reply-To: <474422@nixpkgs.nixlore.dev>
+References: <474422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474460#issuecomment-3695401120
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474422#issuecomment-3695855752
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash into one commit like:
+## `nixpkgs-review` result
 
-`gparted: make runtime tools overridable and add full variant`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Or two commits:
+Command: `nixpkgs-review pr 474422`
+Commit: [`33c39e378cb448330b01b298fdee5ca212fa866a`](https://github.com/NixOS/nixpkgs/commit/33c39e378cb448330b01b298fdee5ca212fa866a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33c39e378cb448330b01b298fdee5ca212fa866a..pull/474422/head))
+Merge: [`a0c1a1b5a8cd025e5b6544bdcc47bd70a077cf2e`](https://github.com/NixOS/nixpkgs/commit/a0c1a1b5a8cd025e5b6544bdcc47bd70a077cf2e)
 
-`gparted: make runtime tools overridable`
-`gparted-full: init`
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/20568267100
 
-The latter will let ofborg build `gparted-full` so it would be preferable.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netcoredbg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netcoredbg
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- netcoredbg
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- netcoredbg
