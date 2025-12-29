@@ -1,17 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] c-ares: fix IPv6 link-local DNS server support
-Date: Sun, 28 Dec 2025 03:41:48 +0000
-Message-ID: <462883.c3694422590@nixpkgs.nixlore.dev>
-In-Reply-To: <462883@nixpkgs.nixlore.dev>
-References: <462883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: continue deployment when the connection breaks during the switch
+Date: Mon, 29 Dec 2025 11:55:11 +0000
+Message-ID: <463029.c3696328857@nixpkgs.nixlore.dev>
+In-Reply-To: <463029@nixpkgs.nixlore.dev>
+References: <463029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462883#issuecomment-3694422590
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463029#issuecomment-3696328857
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change broke c-ares, because it was updated to version 1.34.6 in #472260. The patch that this PR adds (https://github.com/c-ares/c-ares/commit/0fbeb87f65ad9e9e6cead10d778291db71489f34) is included in version 1.34.6.
+Hey folks, just a heads-up: I am out until Jan 4th, I did not forget about those nixos-rebuild PRs.
 
-Revert PR at #474713
+Please remind me after that date to review/merge them.
