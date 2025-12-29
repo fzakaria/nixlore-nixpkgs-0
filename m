@@ -1,52 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] various: modernize derivations, remove unnecessary recursiveness
-Date: Mon, 29 Dec 2025 03:52:47 +0000
-Message-ID: <460756.c3695364386@nixpkgs.nixlore.dev>
-In-Reply-To: <460756@nixpkgs.nixlore.dev>
-References: <460756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reth: 1.8.3 -> 1.9.3
+Date: Mon, 29 Dec 2025 14:13:32 +0000
+Message-ID: <460559.c3696645194@nixpkgs.nixlore.dev>
+In-Reply-To: <460559@nixpkgs.nixlore.dev>
+References: <460559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460756#issuecomment-3695364386
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460559#issuecomment-3696645194
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Branch off has happened, and the OP stack node regression was fixed in https://github.com/paradigmxyz/reth/releases/tag/v1.9.2.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 460756`
-Commit: `dbac9c13a278b2eef762de8078caf150953bb045`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- whatstyle
-- whatstyle.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- whatstyle
-- whatstyle.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- whatstyle
-- whatstyle.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- whatstyle
-- whatstyle.dist
+> This patch release on top of [v1.9.1](https://github.com/paradigmxyz/reth/releases/tag/v1.9.1) that contains an opstack fix for RPC calls pre canyon (https://github.com/paradigmxyz/reth/issues/19587)
