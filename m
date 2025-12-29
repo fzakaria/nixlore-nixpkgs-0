@@ -1,41 +1,33 @@
-From: =?utf-8?q?Laurent_Sava=C3=ABte?= <laurent@where.tf>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixosTestRunner: cache store path length to avoid useless calls
-Date: Mon, 29 Dec 2025 15:52:36 +0000
-Message-ID: <475079.patch.a7bdafec10ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] gst_all_1.gst-plugins-bad: Fix build on ppc64
+Date: Mon, 29 Dec 2025 15:52:37 +0000
+Message-ID: <475079.patch.8a0fa8fdab09@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/a7bdafec10eeaeed19e0ee130a90726ef639ffc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/8a0fa8fdab09b0d18e131ee21518db4eef1eef17
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eca6071a74d8ae6805f38c47065157c8ee017829)
+(cherry picked from commit 6c3170c73501a1bbf52175ead6770951f77f84bc)
 ---
- pkgs/applications/virtualization/qemu/force-uid0-on-9p.patch | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/qemu/force-uid0-on-9p.patch b/pkgs/applications/virtualization/qemu/force-uid0-on-9p.patch
-index 33c4ffff6fe5..9ece10973758 100644
---- a/pkgs/applications/virtualization/qemu/force-uid0-on-9p.patch
-+++ b/pkgs/applications/virtualization/qemu/force-uid0-on-9p.patch
-@@ -9,7 +9,7 @@ index 45e9a1f9b0..494ee00c66 100644
- +static int is_in_store_path(const char *path)
- +{
- +    static char *store_path = NULL;
--+    int store_path_len = -1;
-++    static ssize_t store_path_len = -1;
- +
- +    if (store_path_len == -1) {
- +        if ((store_path = getenv("NIX_STORE")) != NULL)
-@@ -19,7 +19,7 @@ index 45e9a1f9b0..494ee00c66 100644
- +    }
- +
- +    if (store_path_len > 0)
--+        return strncmp(path, store_path, strlen(store_path)) == 0;
-++        return strncmp(path, store_path, store_path_len) == 0;
- +    return 0;
- +}
- +
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 5bee93cb5124..7e67bce24440 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -322,6 +322,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "doc" enableDocumentation)
+     (lib.mesonEnable "directfb" false)
+     (lib.mesonEnable "lcevcdecoder" lcevcdecSupport)
++    (lib.mesonEnable "ldac" ldacbtSupport)
++    (lib.mesonEnable "webrtcdsp" webrtcAudioProcessingSupport)
++    (lib.mesonEnable "isac" webrtcAudioProcessingSupport)
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+     "-Ddoc=disabled" # needs gstcuda to be enabled which is Linux-only
