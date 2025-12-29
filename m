@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.superqt: 0.7.6 -> 0.7.7
-Date: Mon, 29 Dec 2025 17:21:32 +0000
-Message-ID: <475098.patch.2114a26325f6@nixpkgs.nixlore.dev>
-In-Reply-To: <475098@nixpkgs.nixlore.dev>
-References: <475098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.40.0 -> 1.40.1
+Date: Mon, 29 Dec 2025 17:31:15 +0000
+Message-ID: <475091.c3697102367@nixpkgs.nixlore.dev>
+In-Reply-To: <475091@nixpkgs.nixlore.dev>
+References: <475091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475098/commits/2114a26325f68feb83ac272ece39e967daab5bf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475091#issuecomment-3697102367
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/superqt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/superqt/default.nix b/pkgs/development/python-modules/superqt/default.nix
-index aa0109a6b3b2..84132e697372 100644
---- a/pkgs/development/python-modules/superqt/default.nix
-+++ b/pkgs/development/python-modules/superqt/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "superqt";
--  version = "0.7.6";
-+  version = "0.7.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "pyapp-kit";
-     repo = "superqt";
-     tag = "v${version}";
--    hash = "sha256-Hdi1aTMZeQqaqeK7B4yynTOBc6Cy1QcX5BHsr6g1xwM=";
-+    hash = "sha256-l6O3qI1mkaqiQAVL2jIf/ylRntsqa5p2x+ojV1ZdAtE=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475091`
+Commit: [`7c81484c67787eb9083db8c349370aea65dd89e4`](https://github.com/NixOS/nixpkgs/commit/7c81484c67787eb9083db8c349370aea65dd89e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c81484c67787eb9083db8c349370aea65dd89e4..pull/475091/head))
+Merge: [`05bb3fcc764133fa7cb6b6c8936e40ffc305c322`](https://github.com/NixOS/nixpkgs/commit/05bb3fcc764133fa7cb6b6c8936e40ffc305c322)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20578288291
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typos
