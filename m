@@ -1,118 +1,105 @@
 From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] bun.fetchDeps: remove randomness from mktemp, rewrite symlinks, update hashes for helix-gpt, cup-docker
-Date: Mon, 29 Dec 2025 05:08:19 +0000
-Message-ID: <474966.patch.e745748ab276@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] bun.fetchDeps: make reproducable with os-cpu settings
+Date: Mon, 29 Dec 2025 05:08:20 +0000
+Message-ID: <474966.patch.c77211d746be@nixpkgs.nixlore.dev>
 In-Reply-To: <474966@nixpkgs.nixlore.dev>
 References: <474966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474966/commits/e745748ab276c0edd81c8f48bfb9e88cd13ae2d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474966/commits/c77211d746be21acdafb3955f68a727edad2b5c4
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- reproducability fixes:
-  - all symlinks are rewritten to make them relative, this removes the random portions
-  - the tar command only packs the contents of the tmp-dir, not the dir itself. This removes a random element from the path
-- updated hashes for:
-  - cup-docker
-  - helix-gpt
+makes the os and cpu settings platform independent by making them build flags
 ---
- pkgs/by-name/bu/bun/hooks/bun-config-hook.sh | 10 ++++------
- pkgs/by-name/bu/bun/hooks/default.nix        |  6 +++++-
- pkgs/by-name/cu/cup-docker/package.nix       |  2 +-
- pkgs/by-name/he/helix-gpt/package.nix        |  2 +-
- 4 files changed, 11 insertions(+), 9 deletions(-)
+ .../javascript.section.md                     | 19 +++++++++++++++++++
+ doc/redirects.json                            |  3 +++
+ pkgs/by-name/bu/bun/hooks/default.nix         |  8 ++++++++
+ pkgs/by-name/cu/cup-docker/package.nix        |  2 +-
+ 4 files changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh b/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
-index 21320fe65b80..435a042e99a7 100644
---- a/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
-+++ b/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
-@@ -13,18 +13,16 @@ bunConfigHook() {
-       exit 1
-     fi
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 1f9c506a26a8..ca76df04461f 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -592,6 +592,25 @@ stdenv.mkDerivation (finalAttrs: {
+ })
+ ```
  
--    # `bunDeps` should be a tarball
--    unpackFile "$bunDeps"
--    bunDepsCopy="$(stripHash "./nix" | xargs realpath)"
--
-     echo "Configuring bun store"
++#### Dealing with CPU/OS specific dependencies {#javascript-bun-oscpu}
++
++Some bun dependencies may require OS or CPU architecture specific dependency variations. With the `os` and `cpu` attributes in `fetchDeps`, you can specify which to fetch. By default the fetcher will get all CPU architectures for linux, darwin and freebsd.
++
++For example: if your package is linux x86-64 and aarch64 only, you could do the following:
++
++```nix
++{
++  #...
++  bunDeps = bun.fetchDeps {
++    #...
++    os = [ "linux" ];
++    cpu = [
++      "x64"
++      "arm64"
++    ];
++  };
++}
++```
  
-     HOME=$(mktemp -d)
-     BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-     export HOME BUN_INSTALL_CACHE_DIR
+ #### Dealing with `sourceRoot` {#javascript-bun-sourceRoot}
  
--    cp -Tr "$bunDepsCopy" "$BUN_INSTALL_CACHE_DIR"
--    chmod -R +w "$BUN_INSTALL_CACHE_DIR"
-+    pushd "$BUN_INSTALL_CACHE_DIR"
-+    # `bunDeps` should be a tarball
-+    unpackFile "$bunDeps"
-+    popd
- 
-     echo "Installing dependencies"
-     if [[ -n "$bunWorkspaces" ]]; then
+diff --git a/doc/redirects.json b/doc/redirects.json
+index e49e211f173b..7d3bceec111a 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -3491,6 +3491,9 @@
+   "javascript-bun": [
+     "index.html#javascript-bun"
+   ],
++  "javascript-bun-oscpu": [
++    "index.html#javascript-bun-oscpu"
++  ],
+   "javascript-bun-sourceRoot": [
+     "index.html#javascript-bun-sourceRoot"
+   ],
 diff --git a/pkgs/by-name/bu/bun/hooks/default.nix b/pkgs/by-name/bu/bun/hooks/default.nix
-index 608aad78655f..b0473b6c288a 100644
+index b0473b6c288a..1f4f17ac6ce5 100644
 --- a/pkgs/by-name/bu/bun/hooks/default.nix
 +++ b/pkgs/by-name/bu/bun/hooks/default.nix
-@@ -6,6 +6,7 @@
-   cacert,
-   makeSetupHook,
-   bun,
-+  symlinks,
- }:
- 
- {
-@@ -41,6 +42,7 @@
-             jq
-             moreutils
-             bun
-+            symlinks
-           ]
-           ++ args'.nativeBuildInputs or [ ];
- 
-@@ -60,6 +62,8 @@
+@@ -19,6 +19,12 @@
+         workspaces ? [ ],
+         preInstall ? "",
+         installFlags ? [ ],
++        os ? [
++          "linux"
++          "darwin"
++          "freebsd"
++        ],
++        cpu ? [ "*" ],
+         outputHash,
+         outputHashAlgo,
+         ...
+@@ -58,6 +64,8 @@
+               bun install \
+                   --force \
+                   ${lib.escapeShellArgs (lib.map (package: "--filter=${package}") workspaces)} \
++                  ${lib.escapeShellArgs (lib.map (os: "--os=${os}") os)} \
++                  ${lib.escapeShellArgs (lib.map (cpu: "--cpu=${cpu}") cpu)} \
+                   ${lib.escapeShellArgs installFlags} \
                    --frozen-lockfile
  
-               runHook postInstall
-+              # rewrite all symlinks to be relative
-+              symlinks -cr $BUN_INSTALL_CACHE_DIR
-             '';
- 
-           # Build a reproducible tarball, per instructions at https://reproducible-builds.org/docs/archives/
-@@ -71,7 +75,7 @@
-                 --mtime="@$SOURCE_DATE_EPOCH" \
-                 --owner=0 --group=0 --numeric-owner \
-                 --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime \
--                -czf $out $BUN_INSTALL_CACHE_DIR
-+                -czf $out -C $BUN_INSTALL_CACHE_DIR .
- 
-                 runHook postFixup
-             '';
 diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
-index 0fd448e77c31..d15b0160b44a 100644
+index d15b0160b44a..1224babba17a 100644
 --- a/pkgs/by-name/cu/cup-docker/package.nix
 +++ b/pkgs/by-name/cu/cup-docker/package.nix
 @@ -27,7 +27,7 @@ let
          src
          sourceRoot
          ;
--      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
-+      hash = "sha256-wxkF4JCN6+5dyMTPkH3b/TQbdguiCIyx7OBIRE+k0YE=";
+-      hash = "sha256-wxkF4JCN6+5dyMTPkH3b/TQbdguiCIyx7OBIRE+k0YE=";
++      hash = "sha256-7s4jr+39evDk7SsUlTWTNUMAezm5qi0k5xkTlkpWcbc=";
      };
  
      sourceRoot = "${finalAttrs.src.name}/web";
-diff --git a/pkgs/by-name/he/helix-gpt/package.nix b/pkgs/by-name/he/helix-gpt/package.nix
-index fc67baf4b89c..d3a8fd8f5eb2 100644
---- a/pkgs/by-name/he/helix-gpt/package.nix
-+++ b/pkgs/by-name/he/helix-gpt/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   bunDeps = bun.fetchDeps {
-     inherit src version pname;
--    hash = "sha256-h/fEGJNdh3HlFOIg6wVekBFJY+JSv+lMAKA1oB7HV54=";
-+    hash = "sha256-rnbQDZdql418bDJZ3le4KGedtywE2M1ZIv0ZFnLObZU=";
-   };
- 
-   dontBuild = true;
