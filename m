@@ -1,55 +1,33 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] adms: fix build with c23
-Date: Mon, 29 Dec 2025 10:34:22 +0000
-Message-ID: <474585.c3696117719@nixpkgs.nixlore.dev>
-In-Reply-To: <474585@nixpkgs.nixlore.dev>
-References: <474585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: Use pytest assertion rewriting
+Date: Mon, 29 Dec 2025 12:00:14 +0000
+Message-ID: <474613.c3696338120@nixpkgs.nixlore.dev>
+In-Reply-To: <474613@nixpkgs.nixlore.dev>
+References: <474613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474585#issuecomment-3696117719
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474613#issuecomment-3696338120
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+So, I wanted to do this a few months ago and just revisited my reasoning (the plus-side is quite obvious -- pytest-style assertions are pretty nice):
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+* the one codebase at my then-employer that also used pytest assertion-rewrites did far more ast magic before, but given your patch I do wonder if that was relevant to pytest or something else on top.
+* as you mentioned, we'd have to rely on an undocumented, internal API. While your patch is quite minimal, I'd feel a little uneasy to recommend `assert` as the preferred style of writing assertions since we'd have nothing if the API ever changes in a way that we cannot keep it in the codebase.
 
-Command: `nixpkgs-review pr 474585`
-Commit: [`ce3a119360d91a5c4561936dc2032291e7071f4c`](https://github.com/NixOS/nixpkgs/commit/ce3a119360d91a5c4561936dc2032291e7071f4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce3a119360d91a5c4561936dc2032291e7071f4c..pull/474585/head))
-Merge: [`67fb2ea47136c09afb850e40834c61e1aebfdd53`](https://github.com/NixOS/nixpkgs/commit/67fb2ea47136c09afb850e40834c61e1aebfdd53)
+Because of point two, I'd still be soft :-1: because of the above: if we recommend `assert` again, this should be sufficiently stable which IMHO contradicts using internal/undocumented APIs.
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20569899562
+CCing @k900 @bew @roberth who were also involved discussing and/or implementing this for further opinions.
 
----
-### `x86_64-linux`
+----
 
-  :white_check_mark: 2 packages built:
+That being said, if the rest prefers this approach, the following things need fixing in this PR:
 
-- adms
-- qucs-s
+* re-target against `staging-nixos` as this rebuilds all tests (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-rebuilding-all-nixos-tests)
+* we skip traces for `RequestedAssertionFailed` (the exception used by `machine.succeed()` and `t.assert*`) to not include traces from the framework as this is an exception that represents errors in the test-framework. This is seemingly broken by this patch (I think you have to filter for traces containing `testScript` instead of `<string>` now). Also, make sure to filter out traces for pytest-assert: IMHO there's no reason to include any traces from the framework for the same reason.
 
----
-### `aarch64-linux`
+https://github.com/user-attachments/assets/aa81c292-9064-436d-8ef6-7a4037498a2c
 
-  :white_check_mark: 2 packages built:
-
-- adms
-- qucs-s
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- adms
-- qucs-s
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- adms
-- qucs-s
+* I wonder if we can get nicer colors than what we currently get? Optional as this is also not the case for the current implementation.
