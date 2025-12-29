@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.8.3 -> 12.9.2
-Date: Mon, 29 Dec 2025 21:08:20 +0000
-Message-ID: <474531.c3697547544@nixpkgs.nixlore.dev>
-In-Reply-To: <474531@nixpkgs.nixlore.dev>
-References: <474531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.0-preview3 -> 4.0.0
+Date: Mon, 29 Dec 2025 21:09:05 +0000
+Message-ID: <474214.merged.1767042545@nixpkgs.nixlore.dev>
+In-Reply-To: <474214@nixpkgs.nixlore.dev>
+References: <474214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474531#issuecomment-3697547544
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474214
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475154
+Merged into master as f67ec44269d72f1f85810b9ea259766ae8f3fd03.
