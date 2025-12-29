@@ -1,31 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bolt-launcher: add maintainer iedame
-Date: Mon, 29 Dec 2025 22:23:25 +0000
-Message-ID: <475166.patch.5439271fb15b@nixpkgs.nixlore.dev>
-In-Reply-To: <475166@nixpkgs.nixlore.dev>
-References: <475166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xarray.optional-dependencies.complete: fix the eval
+Date: Mon, 29 Dec 2025 22:23:26 +0000
+Message-ID: <475144.merged.1767047006@nixpkgs.nixlore.dev>
+In-Reply-To: <475144@nixpkgs.nixlore.dev>
+References: <475144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475166/commits/5439271fb15b196b8358f93c17ce9922ecf700c5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475144
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2559403bfe8a847aa962ecf0d71dc60b103fb61f)
----
- pkgs/by-name/bo/bolt-launcher/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
-index 81f60521132d..e9a0f451b99d 100644
---- a/pkgs/by-name/bo/bolt-launcher/package.nix
-+++ b/pkgs/by-name/bo/bolt-launcher/package.nix
-@@ -155,6 +155,7 @@ buildFHSEnv {
-     maintainers = with lib.maintainers; [
-       nezia
-       jaspersurmont
-+      iedame
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "${bolt.name}";
+Merged into staging-next as 9b373ff4a456447366b0c0a304a7b595b9fae13f.
