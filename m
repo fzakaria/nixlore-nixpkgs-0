@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "zoriya" <zoriya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bsol-grub2-theme: init at 1.0
-Date: Mon, 29 Dec 2025 09:28:20 +0000
-Message-ID: <474472.c3695963919@nixpkgs.nixlore.dev>
-In-Reply-To: <474472@nixpkgs.nixlore.dev>
-References: <474472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharpier: 1.2.3 -> 1.2.4
+Date: Mon, 29 Dec 2025 09:35:36 +0000
+Message-ID: <474381.c3695983938@nixpkgs.nixlore.dev>
+In-Reply-To: <474381@nixpkgs.nixlore.dev>
+References: <474381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474472#issuecomment-3695963919
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474381#issuecomment-3695983938
+X-GitHub-Login: zoriya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's true, the repo does have a lot of activity and engagement. I'll remove my blocking review.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474381`
+Commit: `382c2a0bc395a7359def30f9c92ebd973f95ca00`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- csharpier
