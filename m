@@ -1,23 +1,26 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Mon, 29 Dec 2025 15:08:37 +0000
-Message-ID: <470883.c3696775788@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 15:26:05 +0000
+Message-ID: <470883.c3696816882@nixpkgs.nixlore.dev>
 In-Reply-To: <470883@nixpkgs.nixlore.dev>
 References: <470883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3696775788
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3696816882
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Editing large Nix files like the generated vim plugins and Lua package sets has always been slow and painful for me - and I'm still using nvim-treesitter on nixpkgs-unstable.
+Found the problematic query and opened a PR with a fix: 
 
-Are you talking about syntax highlighting or LSP/auto-formatting/etc? The latter is expected to be slow
+- https://github.com/nvim-treesitter/nvim-treesitter/pull/8378
 
-> Just check the file size and don't enable syntax highlighting for large files:
+> Are you talking about syntax highlighting or LSP/auto-formatting/etc? The latter is expected to be slow
 
-My colorscheme (catppuccin) doesn't even bother setting colors for non-treesitter highlighting :( (or sets it incorrectly)
+Tree-sitter related features in general.
+For example, the `vim-matchup` plugin is really slow in large Nix files. But I have a noticeable performance degradation in large files without any plugins and tree-sitter based syntax highlighting enabled.
 
-Anyway, thanks for the work on those queries!
+> My colorscheme (catppuccin) doesn't even bother setting colors for non-treesitter highlighting :( (or sets it incorrectly)
+
+I use catppuccin too. I just disable all syntax highlighting and tree-sitter related things in large files.
