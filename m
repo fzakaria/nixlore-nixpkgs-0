@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dfir-ntfs: init at 1.1.19
-Date: Sun, 28 Dec 2025 16:49:07 +0000
-Message-ID: <456982.c3694880841@nixpkgs.nixlore.dev>
-In-Reply-To: <456982@nixpkgs.nixlore.dev>
-References: <456982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: deprecate legacy runtime directory
+Date: Mon, 29 Dec 2025 20:51:05 +0000
+Message-ID: <457055.rc2651755279@nixpkgs.nixlore.dev>
+In-Reply-To: <457055.rc2617569191@nixpkgs.nixlore.dev>
+References: <457055@nixpkgs.nixlore.dev> <457055.rc2617569191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#issuecomment-3694880841
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457055#discussion_r2651755279
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6212
+That would be indeed cleaner as there are 3 anubis-es in both `/run/anubis/anubis-<name>/anubis.sock` and `/run/anubis/anubis-<name>/anubis-metrics.sock`.
+I'm not sure why empty names were allowed in the first place, but that would need a special case. (Technically it has a special case right now where it doesn't have a `-`.)
+It would also break previous configs where people hard-coded the path instead of referencing it from nix.
