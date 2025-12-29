@@ -1,56 +1,47 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ausaxs: 1.1.2 -> 1.1.7
-Date: Mon, 29 Dec 2025 06:16:14 +0000
-Message-ID: <474977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ausaxs: 1.1.2 -> 1.1.7
+Date: Mon, 29 Dec 2025 06:16:15 +0000
+Message-ID: <474977.patch.826ae9b2af28@nixpkgs.nixlore.dev>
+In-Reply-To: <474977@nixpkgs.nixlore.dev>
+References: <474977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474977/commits/826ae9b2af280c5b3aa3f95a3ccf671e821eb6ce
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AUSAXS/AUSAXS/releases/tag/v1.1.7
 Diff: https://github.com/AUSAXS/AUSAXS/compare/v1.1.2...v1.1.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/ausaxs/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474977
-base-commit: a2b312ad033cf66d949b35bf42e80d43db174c23
+diff --git a/pkgs/by-name/au/ausaxs/package.nix b/pkgs/by-name/au/ausaxs/package.nix
+index f3a9fe107bce..6b6cd5e0ec75 100644
+--- a/pkgs/by-name/au/ausaxs/package.nix
++++ b/pkgs/by-name/au/ausaxs/package.nix
+@@ -80,13 +80,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ausaxs";
+-  version = "1.1.2";
++  version = "1.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "AUSAXS";
+     repo = "AUSAXS";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-83ZgplSZmY/2DZXG1t+/4+gzlv/YusRFeDRqNuie0JA=";
++    hash = "sha256-/d6EXDn60ap7dluJZtVP5vGiJTn4ggF7XYZ6ONGipDs=";
+   };
+ 
+   patches = [ ./cmake-no-fetchcontent.patch ];
+@@ -134,7 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     cp --recursive lib/* $out/lib/
+     cp --recursive bin $out/bin
+-    rm $out/bin/scripts
+     cp --recursive ../scripts $out/bin/scripts
+   '';
+ 
