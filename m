@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwup: 1.13.2 -> 1.15.0
-Date: Mon, 29 Dec 2025 17:33:27 +0000
-Message-ID: <458533.merged.1767029607@nixpkgs.nixlore.dev>
-In-Reply-To: <458533@nixpkgs.nixlore.dev>
-References: <458533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: move remaining builtins to appropriate places
+Date: Mon, 29 Dec 2025 20:58:53 +0000
+Message-ID: <458280.r3616742559@nixpkgs.nixlore.dev>
+In-Reply-To: <458280@nixpkgs.nixlore.dev>
+References: <458280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458533
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458280#pullrequestreview-3616742559
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f7af21cb6e4630786f212e3c18cff14a6cf9db.
+Approved.
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
