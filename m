@@ -1,28 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2025-12-10 -> 0-unstable-2025-12-26
-Date: Mon, 29 Dec 2025 08:51:00 +0000
-Message-ID: <474986.c3695876386@nixpkgs.nixlore.dev>
-In-Reply-To: <474986@nixpkgs.nixlore.dev>
-References: <474986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512281 -> 0.1.202512291
+Date: Mon, 29 Dec 2025 08:51:03 +0000
+Message-ID: <474988.c3695876478@nixpkgs.nixlore.dev>
+In-Reply-To: <474988@nixpkgs.nixlore.dev>
+References: <474988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474986#issuecomment-3695876386
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474988#issuecomment-3695876478
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 474988`
+Commit: `3e9c47e74d86b99a3ba9cfc9efb5a909c9a0e798`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python312Packages.iamdata
+- python312Packages.iamdata.dist
+- python312Packages.py-iam-expand
+- python312Packages.py-iam-expand.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
