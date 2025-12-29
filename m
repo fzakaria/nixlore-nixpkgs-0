@@ -1,17 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-cert-exporter: 1.1.7-unstable-2024-12-26 -> 1.1.7-unstable-2025-03-10
-Date: Mon, 29 Dec 2025 22:37:35 +0000
-Message-ID: <475158.r3616860525@nixpkgs.nixlore.dev>
-In-Reply-To: <475158@nixpkgs.nixlore.dev>
-References: <475158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kustomize-lint: init at 1.0.0
+Date: Mon, 29 Dec 2025 22:38:38 +0000
+Message-ID: <475092.r3616855595@nixpkgs.nixlore.dev>
+In-Reply-To: <475092@nixpkgs.nixlore.dev>
+References: <475092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475158#pullrequestreview-3616860525
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475092#pullrequestreview-3616855595
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Welcome!
+
+- Please fix the small change below
+- And then squash the last commits into `kustomize-lint: init at 1.0.0`
+
+So we end only with
+
+- `maintainers: add matanyall`
+- `kustomize-lint: init at 1.0.0`
