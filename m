@@ -1,17 +1,33 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvapich: 2.3.7 -> 4.1
-Date: Mon, 29 Dec 2025 16:09:17 +0000
-Message-ID: <474418.c3696926259@nixpkgs.nixlore.dev>
-In-Reply-To: <474418@nixpkgs.nixlore.dev>
-References: <474418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai: 0.203.1 -> 1.7.2
+Date: Mon, 29 Dec 2025 17:32:21 +0000
+Message-ID: <474280.rc2651438469@nixpkgs.nixlore.dev>
+In-Reply-To: <474280.rc2648012609@nixpkgs.nixlore.dev>
+References: <474280@nixpkgs.nixlore.dev> <474280.rc2648012609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474418#issuecomment-3696926259
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474280#discussion_r2651438469
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With UCX or libfabric backend?
+> diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
+> @@ -86,14 +106,17 @@ buildPythonPackage rec {
+> [...]
+>      tomli-w
+>      uv
+>    ];
+>  
+> +  preInstallCheck = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
 
-Hm, haven't changed the backend explicitly, so actually UCX.
+Hi,
+
+It's not strictly necessary; I had some tests that needed this export despite writableTmpDirAsHomeHook.
+
+I'm removing it; it was for debugging purposes.
+
+Best Regards
