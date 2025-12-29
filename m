@@ -1,16 +1,24 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] maintainers: add iedame, various: add maintainer iedame
-Date: Mon, 29 Dec 2025 22:29:37 +0000
-Message-ID: <475166.c3697673221@nixpkgs.nixlore.dev>
-In-Reply-To: <475166@nixpkgs.nixlore.dev>
-References: <475166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] perlPackages.YAMLSyck: 1.34 -> 1.36
+Date: Mon, 29 Dec 2025 22:29:54 +0000
+Message-ID: <475167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475166#issuecomment-3697673221
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please wait with this backport until we brought the edge packages up to speed
-otherwise there might be merge conflicts
+Bot-based backport to `release-25.05`, triggered by a label in #475119.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475167
+base-commit: 1345d7a06f44a4d732527e2e1531adb6c67303fb
