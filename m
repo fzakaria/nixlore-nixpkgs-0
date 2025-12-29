@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: add iedame, various: add maintainer iedame
-Date: Mon, 29 Dec 2025 14:16:16 +0000
-Message-ID: <474655.merged.1767017776@nixpkgs.nixlore.dev>
-In-Reply-To: <474655@nixpkgs.nixlore.dev>
-References: <474655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: fix build process
+Date: Mon, 29 Dec 2025 14:26:09 +0000
+Message-ID: <474692.r3616008092@nixpkgs.nixlore.dev>
+In-Reply-To: <474692@nixpkgs.nixlore.dev>
+References: <474692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474655
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474692#pullrequestreview-3616008092
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2ab6b65f7ca75b64bdfb57fdeeaf74a9b140f41.
+Approved.
+
+Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>
