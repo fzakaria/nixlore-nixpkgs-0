@@ -1,27 +1,24 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aseprite: 1.3.13 -> 1.3.16.1
-Date: Mon, 29 Dec 2025 17:19:12 +0000
-Message-ID: <474744.rc2651416650@nixpkgs.nixlore.dev>
-In-Reply-To: <474744.rc2649955517@nixpkgs.nixlore.dev>
-References: <474744@nixpkgs.nixlore.dev> <474744.rc2649955517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ezgzip: init at 0.2.3
+Date: Mon, 29 Dec 2025 17:19:42 +0000
+Message-ID: <474699.c3697079302@nixpkgs.nixlore.dev>
+In-Reply-To: <474699@nixpkgs.nixlore.dev>
+References: <474699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474744#discussion_r2651416650
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474699#issuecomment-3697079302
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/skia-aseprite/update.sh b/pkgs/by-name/sk/skia-aseprite/update.sh
-> @@ -32,16 +32,22 @@ update_deps() {
-> [...]
-> +EOF
-> +    # Avoid accidentally pulling in submodules during fetch.
-> +    if [[ $name == angle2 ]]; then
-> +      printf '    fetchSubmodules = false;\n'
-> +    fi
-> +    cat <<'EOF'
->    };
->  EOF
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-done
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-474699-to-release-25.11 origin/release-25.11
+cd .worktree/backport-474699-to-release-25.11
+git switch --create backport-474699-to-release-25.11
+git cherry-pick -x 647c096395e1db9a11c34eaf75977e883cd14bba
+```
