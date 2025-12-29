@@ -1,15 +1,27 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.1.0 -> 5.2.0
-Date: Mon, 29 Dec 2025 22:51:33 +0000
-Message-ID: <470615.merged.1767048693@nixpkgs.nixlore.dev>
-In-Reply-To: <470615@nixpkgs.nixlore.dev>
-References: <470615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpnote: 1.25.16 -> 1.25.17
+Date: Mon, 29 Dec 2025 22:54:26 +0000
+Message-ID: <470587.c3697711512@nixpkgs.nixlore.dev>
+In-Reply-To: <470587@nixpkgs.nixlore.dev>
+References: <470587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470587#issuecomment-3697711512
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7267b84c21dbf72ab05356b75d64c1899aca6cd4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 470587`
+Commit: `9608eb345f212bb2098e4eb32fe50e1072aa66cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tpnote
