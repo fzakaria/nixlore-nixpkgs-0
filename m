@@ -1,18 +1,27 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] gnupg: 2.4.8 -> 2.4.9, update freepg patches
-Date: Mon, 29 Dec 2025 17:30:10 +0000
-Message-ID: <475065.c3697100016@nixpkgs.nixlore.dev>
-In-Reply-To: <475065@nixpkgs.nixlore.dev>
-References: <475065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 142.0.3595.65 -> 143.0.3650.66
+Date: Mon, 29 Dec 2025 17:57:31 +0000
+Message-ID: <475058.c3697148932@nixpkgs.nixlore.dev>
+In-Reply-To: <475058@nixpkgs.nixlore.dev>
+References: <475058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475065#issuecomment-3697100016
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475058#issuecomment-3697148932
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also:
+## `nixpkgs-review` result
 
-- https://gpg.fail
-- https://mastodon.catgirl.cloud/@49016/115804027966623251
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475058`
+Commit: `b0a9c4730b4856f80beb1d83f00caf50c5ddf15a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge
