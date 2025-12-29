@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] libopenmpt: 0.8.3 -> 0.8.4
-Date: Mon, 29 Dec 2025 15:54:02 +0000
-Message-ID: <475079.patch.01e9ec9df0bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] [Backport staging-25.11] libopenmpt: 0.8.3 -> 0.8.4 (#473193)
+Date: Mon, 29 Dec 2025 15:54:03 +0000
+Message-ID: <475079.patch.7f0e8edef518@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/01e9ec9df0bb0d29a8f7918b981e60561b382055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/7f0e8edef5187e211cb4eda0b9e6fa5e8a062d95
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c57c24adef0bc733b363b11280f5a411124ab27)
----
- pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
-index 23a5ea99f42e..59c06637b483 100644
---- a/pkgs/by-name/li/libopenmpt/package.nix
-+++ b/pkgs/by-name/li/libopenmpt/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    hash = "sha256-JdSGpNqXKIGSdO0JWf15ocY1iVRxDVTBQEfGRXyMqKw=";
-+    hash = "sha256-Yn+b8RqsrmFaHyyYLH6IyyHxGy1vAmeUb3yCxerklDs=";
-   };
- 
-   enableParallelBuilding = true;
+[nixlore: commit 7f0e8edef5187e211cb4eda0b9e6fa5e8a062d95 is a merge and has no patch of its own.]
