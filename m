@@ -1,41 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] libxslt: 1.1.43 -> 1.1.45
-Date: Mon, 29 Dec 2025 15:52:57 +0000
-Message-ID: <475079.patch.7dd8be5146b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] sdl3: 3.2.26 -> 3.2.28
+Date: Mon, 29 Dec 2025 15:52:58 +0000
+Message-ID: <475079.patch.65445a8abc68@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/7dd8be5146b429ab2009c684e7e25df426c8be92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/65445a8abc68d60483160551e9d099ad5022a8fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42e60769abd8968950c000638c851229f40ba04a)
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit 95c583a64d975e9911f73c6b86810f547ee52974)
 ---
- pkgs/by-name/li/libxslt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sd/sdl3/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-index d31337777f26..e2a2e90656a0 100644
---- a/pkgs/by-name/li/libxslt/package.nix
-+++ b/pkgs/by-name/li/libxslt/package.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 0e5feb85776a..48ef594995ad 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -61,7 +61,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libxslt";
--  version = "1.1.43";
-+  version = "1.1.45";
+   pname = "sdl3";
+-  version = "3.2.26";
++  version = "3.2.28";
  
    outputs = [
-     "bin"
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libxslt/${lib.versions.majorMinor finalAttrs.version}/libxslt-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Wj1rODylr8I1sXERjpD1/2qifp/qMwMGUjGm1APwGDo=";
-+    hash = "sha256-ms/mhBnE0GpFxVAyGzISdi2S9BRlBiyk6hnmMu5dIW4=";
+     "lib"
+@@ -74,18 +74,14 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-edcub/zeho4mB3tItp+PSD5l+H6jUPm3seiBP6ppT0k=";
++    hash = "sha256-nfnvzog1bON2IaBOeWociV82lmRY+qXgdeXBe6GYlww=";
    };
  
-   patches = [
+   postPatch =
+     # Tests timeout on Darwin
+-    # `testtray` loads assets from a relative path, which we are patching to be absolute
+     lib.optionalString (finalAttrs.finalPackage.doCheck) ''
+       substituteInPlace test/CMakeLists.txt \
+         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
+-
+-      substituteInPlace test/testtray.c \
+-        --replace-warn '../test/' '${placeholder "installedTests"}/share/assets/'
+     ''
+     + lib.optionalString waylandSupport ''
+       substituteInPlace src/video/wayland/SDL_waylandmessagebox.c \
