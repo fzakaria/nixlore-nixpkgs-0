@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.emporia_vue: 0.11.2 -> 0.11.3
-Date: Mon, 29 Dec 2025 07:20:24 +0000
-Message-ID: <474984.patch.7bd4bbad641f@nixpkgs.nixlore.dev>
-In-Reply-To: <474984@nixpkgs.nixlore.dev>
-References: <474984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.5.0 -> 3.5.1
+Date: Mon, 29 Dec 2025 07:20:48 +0000
+Message-ID: <474907.c3695697022@nixpkgs.nixlore.dev>
+In-Reply-To: <474907@nixpkgs.nixlore.dev>
+References: <474907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474984/commits/7bd4bbad641f15da72df67178c5bb48d0b523cbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474907#issuecomment-3695697022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/emporia_vue/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@L-Trump wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
-index ac1e54eb8ba3..67a8fcfd161c 100644
---- a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "magico13";
-   domain = "emporia_vue";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "magico13";
-     repo = "ha-emporia-vue";
-     rev = "v${version}";
--    hash = "sha256-p8rBO+Z64n87NE7BXNSsTT5IA7ba5RzCZjqX05LqD0A=";
-+    hash = "sha256-IONV3jmCyVW2lXjenIicNRaJTsAyzRZ5OVmampqFD7A=";
-   };
- 
-   dependencies = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: L-Trump is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: L-Trump is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
