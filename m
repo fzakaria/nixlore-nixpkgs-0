@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove remaining 'with [a-zA-Z]*lib;' from pkgs
-Date: Mon, 29 Dec 2025 00:18:46 +0000
-Message-ID: <473062.r3614888270@nixpkgs.nixlore.dev>
-In-Reply-To: <473062@nixpkgs.nixlore.dev>
-References: <473062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: bump dotnet version to 10
+Date: Mon, 29 Dec 2025 10:20:25 +0000
+Message-ID: <473119.r3615534842@nixpkgs.nixlore.dev>
+In-Reply-To: <473119@nixpkgs.nixlore.dev>
+References: <473119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473062#pullrequestreview-3614888270
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473119#pullrequestreview-3615534842
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
