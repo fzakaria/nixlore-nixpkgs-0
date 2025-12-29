@@ -1,55 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.numpyro skip failing tests
-Date: Mon, 29 Dec 2025 23:44:58 +0000
-Message-ID: <475178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numpyro: skip failing tests
+Date: Mon, 29 Dec 2025 23:44:59 +0000
+Message-ID: <475178.patch.21641cd006c8@nixpkgs.nixlore.dev>
+In-Reply-To: <475178@nixpkgs.nixlore.dev>
+References: <475178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475178/commits/21641cd006c8bfee47e4b8863ac7ca58f738d0e4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @fabaff
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/numpyro/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475178
-base-commit: 76e4a5dd157fb346ce2a2d6a5aef74615ca43347
+diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
+index 58d5604d0005..e4a9c508b8ee 100644
+--- a/pkgs/development/python-modules/numpyro/default.nix
++++ b/pkgs/development/python-modules/numpyro/default.nix
+@@ -75,9 +75,17 @@ buildPythonPackage rec {
+     # Chains will be drawn sequentially. If you are running MCMC in CPU, consider using `numpyro.set_host_device_count(2)` at the beginning of your program.
+     # You can double-check how many devices are available in your system using `jax.local_device_count()`.
+     "-Wignore::UserWarning"
++
++    # FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
++    "-Wignore::FutureWarning"
+   ];
+ 
+   disabledTests = [
++    # ValueError: Found unexpected Arrays on value of type <class 'list'> in static attribute 'layers'
++    # of Pytree type '<class 'test_module.test_random_nnx_module_mcmc_sequence_params.<locals>.MLP'>'.
++    # This is an error starting from Flax version 0.12.0.
++    "test_random_nnx_module_mcmc_sequence_param"
++
+     # AssertionError, assert GLOBAL["count"] == 4 (assert 5 == 4)
+     "test_mcmc_parallel_chain"
+ 
