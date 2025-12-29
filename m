@@ -1,15 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.labgrid: disabled flaky tests
-Date: Mon, 29 Dec 2025 01:05:30 +0000
-Message-ID: <473625.c3695207293@nixpkgs.nixlore.dev>
-In-Reply-To: <473625@nixpkgs.nixlore.dev>
-References: <473625@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_hunspell.th=5FTH:_experimental-2024-04-15_?= =?utf-8?q?=E2=86=92_0-unstable-2025-12-23?=
+Date: Mon, 29 Dec 2025 08:32:40 +0000
+Message-ID: <473605.merged.1766997160@nixpkgs.nixlore.dev>
+In-Reply-To: <473605@nixpkgs.nixlore.dev>
+References: <473605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473625#issuecomment-3695207293
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473605
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just spent three hours digging into nix build and `disabledTests` just to find this to be a mere week old :laughing:. I'd appreciate a backport :D
+Merged into master as ec60e00626cb042e76ce21165aebd3d7ea33d9e4.
