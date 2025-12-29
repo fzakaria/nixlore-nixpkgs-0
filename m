@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.184 -> 1.0.204
-Date: Mon, 29 Dec 2025 21:31:11 +0000
-Message-ID: <474710.c3697585678@nixpkgs.nixlore.dev>
-In-Reply-To: <474710@nixpkgs.nixlore.dev>
-References: <474710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.16.6 -> 1.16.7
+Date: Mon, 29 Dec 2025 21:32:17 +0000
+Message-ID: <474776.merged.1767043937@nixpkgs.nixlore.dev>
+In-Reply-To: <474776@nixpkgs.nixlore.dev>
+References: <474776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474710#issuecomment-3697585678
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474776
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 57ff1473c21f1d8e568a3e843e92ec813b629d62.
