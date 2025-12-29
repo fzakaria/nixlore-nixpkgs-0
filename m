@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deltachat2: 0.8.0 -> 0.9.0
-Date: Mon, 29 Dec 2025 12:53:39 +0000
-Message-ID: <474690.merged.1767012819@nixpkgs.nixlore.dev>
-In-Reply-To: <474690@nixpkgs.nixlore.dev>
-References: <474690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: add iedame, various: add maintainer iedame
+Date: Mon, 29 Dec 2025 13:41:33 +0000
+Message-ID: <474655.r3615909713@nixpkgs.nixlore.dev>
+In-Reply-To: <474655@nixpkgs.nixlore.dev>
+References: <474655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474690
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474655#pullrequestreview-3615909713
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ced569a0a24151f1259a82b30845839d342db58b.
+Approved.
+
+Welcome back
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
