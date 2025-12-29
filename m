@@ -1,35 +1,71 @@
 From: "sinavir" <sinavir@sinavir.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add sinavir
-Date: Mon, 29 Dec 2025 06:15:04 +0000
-Message-ID: <474975.patch.f195d00ec7b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lappverk: init at 0.1.0
+Date: Mon, 29 Dec 2025 06:15:05 +0000
+Message-ID: <474975.patch.46aab3675091@nixpkgs.nixlore.dev>
 In-Reply-To: <474975@nixpkgs.nixlore.dev>
 References: <474975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975/commits/f195d00ec7b0c500ce55c8c109a550167aa68f35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975/commits/46aab3675091853987d67d3b2f102949d5e6161b
 X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/la/lappverk/package.nix | 46 ++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/la/lappverk/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b84c7abe12fd..34361fe2b5f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -26924,6 +26924,12 @@
-     github = "sinanmohd";
-     githubId = 69694713;
-   };
-+  sinavir = {
-+    name = "Sinavir";
-+    email = "sinavir@sinavir.fr";
-+    github = "sinavir";
-+    githubId = 36380103;
+diff --git a/pkgs/by-name/la/lappverk/package.nix b/pkgs/by-name/la/lappverk/package.nix
+new file mode 100644
+index 000000000000..a7f9ad16df8f
+--- /dev/null
++++ b/pkgs/by-name/la/lappverk/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitea,
++  pkg-config,
++  libgit2,
++  openssl,
++  zlib,
++  stdenv,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "lappverk";
++  version = "0.1.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "natkr";
++    repo = "lappverk";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-nn0t8PWHAsG631KFWIcgzZBlGiFQmpEqHwLDhfRCNHk=";
 +  };
-   sinics = {
-     name = "Zhifan";
-     email = "nonno.felice69uwu@gmail.com";
++
++  cargoHash = "sha256-4sD8uTJvX9xaxi/Ert+o/3z+L2bkAqiF4aACWDillnI=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libgit2
++    openssl
++    zlib
++  ];
++
++  meta = {
++    description = "Tool for modifying other people's software";
++    homepage = "https://codeberg.org/natkr/lappverk";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ sinavir ];
++    mainProgram = "lappverk";
++  };
++})
