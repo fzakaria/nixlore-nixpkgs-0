@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thea Heinen" <theinen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] irtt: init at 0.9.1
-Date: Mon, 29 Dec 2025 11:50:14 +0000
-Message-ID: <475015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tsheinen
+Date: Mon, 29 Dec 2025 11:50:15 +0000
+Message-ID: <475015.patch.7d6c2be4c495@nixpkgs.nixlore.dev>
+In-Reply-To: <475015@nixpkgs.nixlore.dev>
+References: <475015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475015/commits/7d6c2be4c495380b109d282e213e674ee24abbfc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #440150.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7f87eb9297ec654c5599852ed5024bb4a562a4e4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475015
-base-commit: 07d224fb9efbf075e672b06323d4f724f32f297f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3dfebd2371de..19fef52a0173 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26941,6 +26941,12 @@
+     githubId = 15064765;
+     name = "tshaynik";
+   };
++  tsheinen = {
++    email = "theinen@protonmail.com";
++    github = "tsheinen";
++    githubId = 1759360;
++    name = "Thea Heinen";
++  };
+   tsowell = {
+     email = "tom@ldtlb.com";
+     github = "tsowell";
