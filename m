@@ -1,15 +1,17 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
-Date: Mon, 29 Dec 2025 09:04:23 +0000
-Message-ID: <474950.closed.1766999063@nixpkgs.nixlore.dev>
-In-Reply-To: <474950@nixpkgs.nixlore.dev>
-References: <474950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix broken-string-escape
+Date: Mon, 29 Dec 2025 09:05:14 +0000
+Message-ID: <474906.r3615372021@nixpkgs.nixlore.dev>
+In-Reply-To: <474906@nixpkgs.nixlore.dev>
+References: <474906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474950
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474906#pullrequestreview-3615372021
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
