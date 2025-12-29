@@ -1,17 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/etc-overlay with hardened profile: failed to mount /run/nixos-etc-metadata
-Date: Mon, 29 Dec 2025 02:54:18 +0000
-Message-ID: <474942.c3695310014@nixpkgs.nixlore.dev>
-In-Reply-To: <474942@nixpkgs.nixlore.dev>
-References: <474942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add da157 key fingerprint
+Date: Mon, 29 Dec 2025 02:58:56 +0000
+Message-ID: <474926.r3614958867@nixpkgs.nixlore.dev>
+In-Reply-To: <474926@nixpkgs.nixlore.dev>
+References: <474926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474942#issuecomment-3695310014
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474926#pullrequestreview-3614958867
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ask people
+Approved.
 
-@r-vdp
+Reviewed-by: qweered <qweered@users.noreply.github.com>
