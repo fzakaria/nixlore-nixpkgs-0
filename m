@@ -1,63 +1,37 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] eb-garamond: modernise
-Date: Mon, 29 Dec 2025 15:52:41 +0000
-Message-ID: <475079.patch.a0b56d1c084d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python313: 3.13.9 -> 3.13.10
+Date: Mon, 29 Dec 2025 15:52:42 +0000
+Message-ID: <475079.patch.a696d052b972@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/a0b56d1c084d9c8b8470140de9d19f0a9fc1ed46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/a696d052b972313df90ff67fef01fe5964648b37
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rec` -> `finalAttrs`, inlining `with lib`
-
-(cherry picked from commit 8151f333a612bf530849a42a2997893790657ed3)
+https://docs.python.org/release/3.13.10/whatsnew/changelog.html
+(cherry picked from commit 367dac5dcf1d92186be6a3d4d430be5a29194224)
 ---
- pkgs/by-name/eb/eb-garamond/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/eb/eb-garamond/package.nix b/pkgs/by-name/eb/eb-garamond/package.nix
-index e839dbea17c5..c4e589d66aca 100644
---- a/pkgs/by-name/eb/eb-garamond/package.nix
-+++ b/pkgs/by-name/eb/eb-garamond/package.nix
-@@ -5,14 +5,14 @@
-   python3,
-   ttfautohint-nox,
- }:
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "eb-garamond";
-   version = "0.016";
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 2bc80e5df118..d347f2011bd7 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -20,10 +20,10 @@
+         sourceVersion = {
+           major = "3";
+           minor = "13";
+-          patch = "9";
++          patch = "10";
+           suffix = "";
+         };
+-        hash = "sha256-7V7zTNo2z6Lzo0DwfKx+eBT5HH88QR9tNWIyOoZsXGY=";
++        hash = "sha256-vGc8BDdaGj8ICMJ7qPBBGrgRrTkKh0AxjMucYPrY/Xc=";
+       };
+     };
  
-   src = fetchFromGitHub {
-     owner = "georgd";
-     repo = "EB-Garamond";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ajieKhTeH6yv2qiE2xqnHFoMS65//4ZKiccAlC2PXGQ=";
-   };
- 
-@@ -42,15 +42,15 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "http://www.georgduffner.at/ebgaramond/";
-     description = "Digitization of the Garamond shown on the Egenolff-Berner specimen";
--    maintainers = with maintainers; [
-+    maintainers = with lib.maintainers; [
-       bengsparks
-       relrod
-       rycee
-     ];
--    license = licenses.ofl;
--    platforms = platforms.all;
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-   };
--}
-+})
