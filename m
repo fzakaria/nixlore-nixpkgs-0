@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] duckmarines: build from source, add love 11 support, move to by-name, fix license
-Date: Mon, 29 Dec 2025 20:17:37 +0000
-Message-ID: <447796.c3697419065@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 22:09:06 +0000
+Message-ID: <447796.merged.1767046146@nixpkgs.nixlore.dev>
 In-Reply-To: <447796@nixpkgs.nixlore.dev>
 References: <447796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796#issuecomment-3697419065
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6218
+Merged into master as 56a5a89b7eec00b77e3c4ab0bbaaf5ec872addf2.
