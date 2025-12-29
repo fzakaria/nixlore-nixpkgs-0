@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kool: 3.5.2 -> 3.5.3
-Date: Mon, 29 Dec 2025 21:40:29 +0000
-Message-ID: <474871.r3616795880@nixpkgs.nixlore.dev>
-In-Reply-To: <474871@nixpkgs.nixlore.dev>
-References: <474871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fingerprintx: 1.1.15 -> 1.1.16
+Date: Mon, 29 Dec 2025 21:41:13 +0000
+Message-ID: <474872.r3616796675@nixpkgs.nixlore.dev>
+In-Reply-To: <474872@nixpkgs.nixlore.dev>
+References: <474872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474871#pullrequestreview-3616795880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474872#pullrequestreview-3616796675
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
