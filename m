@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] pkgs/desktops/xfce: move panel plugins to top-level
-Date: Mon, 29 Dec 2025 16:15:36 +0000
-Message-ID: <472595.c3696940846@nixpkgs.nixlore.dev>
-In-Reply-To: <472595@nixpkgs.nixlore.dev>
-References: <472595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reflex-hosting-cli: 0.1.59 -> 0.1.61
+Date: Mon, 29 Dec 2025 18:27:40 +0000
+Message-ID: <472674.merged.1767032860@nixpkgs.nixlore.dev>
+In-Reply-To: <472674@nixpkgs.nixlore.dev>
+References: <472674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472595#issuecomment-3696940846
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472674
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is missing informative error messages for the old attributes that are now missing.
+Merged into master as ce45708be190bd16503fcc93debcf8aa808d9f55.
