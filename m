@@ -1,20 +1,31 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "maximumstock" <maximumstock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: fix build process
-Date: Mon, 29 Dec 2025 16:09:16 +0000
-Message-ID: <474692.c3696926222@nixpkgs.nixlore.dev>
-In-Reply-To: <474692@nixpkgs.nixlore.dev>
-References: <474692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add hoymiles-wifi & ha-hoymiles-wifi packages
+Date: Mon, 29 Dec 2025 16:29:43 +0000
+Message-ID: <474630.rc2651329404@nixpkgs.nixlore.dev>
+In-Reply-To: <474630.rc2649338401@nixpkgs.nixlore.dev>
+References: <474630@nixpkgs.nixlore.dev> <474630.rc2649338401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474692#issuecomment-3696926222
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474630#discussion_r2651329404
+X-GitHub-Login: maximumstock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My PR was failing by some checks in pipelines
+> diff --git a/pkgs/development/python-modules/hoymiles-wifi/default.nix b/pkgs/development/python-modules/hoymiles-wifi/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    pkgs.python3Packages.cryptography
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "hoymiles_wifi" ];
+> +
+> +  meta = {
 
-Yeah, it was because you were using `builtins.readFile`, which can't be computed at evaluation time. 
-It's called an [IFD](https://nix.dev/manual/nix/2.26/language/import-from-derivation) and sadly they are not permitted in nixpkgs yet
+Thank you for your help! It should be cleaned up now.
 
-It would not make a difference anyway to automatically read the k8sVersion from the go.mod, since you would need to manually edit the hash anyway. So i just removed the IFD and hardcoded it
+One issue I ran into with the Python package but not the HA package is that constructing the changelog URI results in an error, like [in this pipeline](https://github.com/NixOS/nixpkgs/actions/runs/20574499487/job/59088434586).
+
+I ended up using `changelog = "https://github.com/suaveolent/hoymiles-wifi/releases/tag/${src.rev}";` which seems to work.
