@@ -1,28 +1,25 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
-Date: Mon, 29 Dec 2025 22:23:46 +0000
-Message-ID: <475163.r3616834168@nixpkgs.nixlore.dev>
-In-Reply-To: <475163@nixpkgs.nixlore.dev>
-References: <475163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.funsor: fix build with recent torch
+Date: Mon, 29 Dec 2025 22:24:21 +0000
+Message-ID: <475165.rc2651872805@nixpkgs.nixlore.dev>
+In-Reply-To: <475165.patch.98ccf946dd46@nixpkgs.nixlore.dev>
+References: <475165@nixpkgs.nixlore.dev> <475165.patch.98ccf946dd46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475163#pullrequestreview-3616834168
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165#discussion_r2651872805
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/funsor/default.nix b/pkgs/development/python-modules/funsor/default.nix
+> @@ -43,6 +44,14 @@ buildPythonPackage rec {
+>      hash = "sha256-Prj1saT0yoPAP8rDE0ipBEpR3QMk4PS12VSJlxc22p8=";
+>    };
+>  
+> +  patches = [
+> +    # Compatibility with torch >= 2.5 (arg_constraints is now a property)
+> +    (fetchpatch {
+> +      url = "https://github.com/pyro-ppl/funsor/pull/610.patch";
 
-Welcome!
-
-- Please rebase, maintainer commit should go first, then the package contribution.
-- Clean/remove the third merge commit.
-- Run `nix fmt`
-
----
-
-see [how-to-create-pull-requests](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests)
-
-> 2. Create a new Git branch, ideally such that:
->    - The name of the branch hints at your change, e.g. `update-hello`.
+is it worse to use patch from unmerged PR, or commit patch to nixpkgs ?
