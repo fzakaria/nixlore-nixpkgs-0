@@ -1,25 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux/hardening: miscellaneous config updates
-Date: Mon, 29 Dec 2025 16:03:30 +0000
-Message-ID: <474719.rc2651279443@nixpkgs.nixlore.dev>
-In-Reply-To: <474719.rc2650910156@nixpkgs.nixlore.dev>
-References: <474719@nixpkgs.nixlore.dev> <474719.rc2650910156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.reason-react 0.17.0
+Date: Mon, 29 Dec 2025 16:06:46 +0000
+Message-ID: <474694.merged.1767024406@nixpkgs.nixlore.dev>
+In-Reply-To: <474694@nixpkgs.nixlore.dev>
+References: <474694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474719#discussion_r2651279443
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474694
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
-> @@ -67,8 +70,8 @@ assert (lib.versionAtLeast version "4.9");
->  
->    GCC_PLUGINS = yes; # Enable gcc plugin options
->  
-> -  GCC_PLUGIN_STRUCTLEAK = option yes; # A port of the PaX structleak plugin
-> -  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = option yes; # Also cover structs passed by address
-> +  GCC_PLUGIN_STRUCTLEAK = whenOlder "5.9" yes; # A port of the PaX structleak plugin
-> +  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = whenOlder "5.9" yes; # Also cover structs passed by address
-
-Moving away from `option` is welcome though!  These could just be made to always be `yes`.
+Merged into master as 1884f539e5e331e121d261b37c79c108d5d3e91b.
