@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.dulwich: rationalize test exclusions, adopt
-Date: Mon, 29 Dec 2025 19:54:47 +0000
-Message-ID: <474901.c3697371813@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 20:08:42 +0000
+Message-ID: <474901.c3697397327@nixpkgs.nixlore.dev>
 In-Reply-To: <474901@nixpkgs.nixlore.dev>
 References: <474901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474901#issuecomment-3697371813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474901#issuecomment-3697397327
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,14 @@ Command: `nixpkgs-review pr 474901`
 Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :fast_forward: 2 packages marked as broken and skipped:
 
 - netbox_4_2
 - netbox_4_3
 
-  :white_check_mark: 327 packages built:
+  :white_check_mark: 400 packages built:
 
 - barbicanclient (python313Packages.python-barbicanclient)
 - barbicanclient.dist (python313Packages.python-barbicanclient.dist)
@@ -44,14 +44,27 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - dvc-with-remotes
 - dvc-with-remotes.dist
 - dvc.dist (python313Packages.dvc.dist)
+- errands
+- errbot
+- errbot.dist
+- flatpak-builder
+- flatpak-builder.doc
+- flatpak-builder.installedTests
+- flatpak-builder.man
+- gaphor
+- gaphor.dist
 - git-dumper
 - git-dumper.dist
 - glanceclient (python313Packages.python-glanceclient)
 - glanceclient.dist (python313Packages.python-glanceclient.dist)
+- gtg
 - heatclient (python313Packages.python-heatclient)
 - heatclient.dist (python313Packages.python-heatclient.dist)
+- home-assistant-component-tests.caldav
 - html5validator
 - html5validator.dist
+- hydra
+- hydra.doc
 - ironicclient (python313Packages.python-ironicclient)
 - ironicclient.dist (python313Packages.python-ironicclient.dist)
 - jenkins-job-builder (python313Packages.jenkins-job-builder)
@@ -75,10 +88,13 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - nix-prefetch-scripts
 - nix-update-source
 - nix-update-source.dist
+- open-web-calendar
+- open-web-calendar.dist
 - openstackclient (python313Packages.python-openstackclient)
 - openstackclient-full
 - openstackclient-full.dist
 - openstackclient.dist (python313Packages.python-openstackclient.dist)
+- peering-manager
 - poetry
 - poetry.dist
 - poetryPlugins.poetry-audit-plugin
@@ -115,6 +131,8 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - python312Packages.dvc.dist
 - python312Packages.dvclive
 - python312Packages.dvclive.dist
+- python312Packages.executorch
+- python312Packages.executorch.dist
 - python312Packages.gto
 - python312Packages.gto.dist
 - python312Packages.hacking
@@ -135,8 +153,12 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - python312Packages.netbox-bgp.dist
 - python312Packages.netbox-documents
 - python312Packages.netbox-documents.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
 - python312Packages.netbox-plugin-prometheus-sd
 - python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
 - python312Packages.netbox-reorder-rack
 - python312Packages.netbox-reorder-rack.dist
 - python312Packages.netbox-routing
@@ -224,8 +246,26 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - python312Packages.simplekv.dist
 - python312Packages.stestr
 - python312Packages.stestr.dist
+- python312Packages.swh-auth
+- python312Packages.swh-auth.dist
+- python312Packages.swh-core
+- python312Packages.swh-core.dist
+- python312Packages.swh-export
+- python312Packages.swh-export.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
 - python312Packages.swh-model
 - python312Packages.swh-model.dist
+- python312Packages.swh-objstorage
+- python312Packages.swh-objstorage.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python312Packages.swh-web-client
+- python312Packages.swh-web-client.dist
 - python312Packages.tempest
 - python312Packages.tempest.dist
 - python312Packages.torchtune
@@ -250,6 +290,8 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - python313Packages.dvc-studio-client.dist
 - python313Packages.dvclive
 - python313Packages.dvclive.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python313Packages.gto
 - python313Packages.gto.dist
 - python313Packages.hacking
@@ -262,18 +304,30 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - python313Packages.mmcv.dist
 - python313Packages.mmengine
 - python313Packages.mmengine.dist
+- python313Packages.netbox-attachments
+- python313Packages.netbox-attachments.dist
 - python313Packages.netbox-bgp
 - python313Packages.netbox-bgp.dist
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
 - python313Packages.netbox-documents
 - python313Packages.netbox-documents.dist
 - python313Packages.netbox-floorplan-plugin
 - python313Packages.netbox-floorplan-plugin.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-napalm-plugin
+- python313Packages.netbox-napalm-plugin.dist
 - python313Packages.netbox-plugin-prometheus-sd
 - python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
 - python313Packages.netbox-reorder-rack
 - python313Packages.netbox-reorder-rack.dist
 - python313Packages.netbox-routing
 - python313Packages.netbox-routing.dist
+- python313Packages.netbox-topology-views
+- python313Packages.netbox-topology-views.dist
 - python313Packages.openstackdocstheme
 - python313Packages.openstackdocstheme.dist
 - python313Packages.openstacksdk
@@ -339,8 +393,26 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - python313Packages.simplekv.dist
 - python313Packages.stestr
 - python313Packages.stestr.dist
+- python313Packages.swh-auth
+- python313Packages.swh-auth.dist
+- python313Packages.swh-core
+- python313Packages.swh-core.dist
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
 - python313Packages.swh-model
 - python313Packages.swh-model.dist
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+- python313Packages.swh-web-client
+- python313Packages.swh-web-client.dist
 - python313Packages.tempest
 - python313Packages.tempest.dist
 - python313Packages.torchtune
@@ -350,6 +422,7 @@ Commit: `aa87eb1f08448b86a356a20ee95f1484d2d9312a`
 - sigil
 - silver-platter
 - silver-platter.dist
+- swh
 - vcstool
 - vcstool.dist
 - watchgha
