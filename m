@@ -1,29 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lappverk: init at 0.1.0
-Date: Mon, 29 Dec 2025 09:49:51 +0000
-Message-ID: <474975.rc2650592253@nixpkgs.nixlore.dev>
-In-Reply-To: <474975.patch.46aab3675091@nixpkgs.nixlore.dev>
-References: <474975@nixpkgs.nixlore.dev> <474975.patch.46aab3675091@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc-overlay with hardened profile: failed to mount /run/nixos-etc-metadata
+Date: Mon, 29 Dec 2025 09:51:24 +0000
+Message-ID: <474942.c3696021632@nixpkgs.nixlore.dev>
+In-Reply-To: <474942@nixpkgs.nixlore.dev>
+References: <474942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975#discussion_r2650592253
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474942#issuecomment-3696021632
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lappverk/package.nix b/pkgs/by-name/la/lappverk/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    libgit2
-> +    openssl
-> +    zlib
-> +  ] ++ lib.optionals stdenv.isDarwin [
+Ask hardened profile maintainers
 
-```suggestion
-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-```
+@joachifm @emilazy 
+
+edited: sorry for wrong ping
