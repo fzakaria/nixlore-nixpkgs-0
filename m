@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gfsubsets: 2024.9.25 -> 2025.11.4
-Date: Mon, 29 Dec 2025 16:47:00 +0000
-Message-ID: <459246.rc2651363640@nixpkgs.nixlore.dev>
-In-Reply-To: <459246.patch.cd1b8df07343@nixpkgs.nixlore.dev>
-References: <459246@nixpkgs.nixlore.dev> <459246.patch.cd1b8df07343@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 16:49:23 +0000
+Message-ID: <459246.rc2651367742@nixpkgs.nixlore.dev>
+In-Reply-To: <459246.rc2651363640@nixpkgs.nixlore.dev>
+References: <459246@nixpkgs.nixlore.dev> <459246.rc2651363640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459246#discussion_r2651363640
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459246#discussion_r2651367742
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  # days and months have leading zeros for GitHub releases, but not on PyPI
 
-Why not use `fetchFromGitHub` and avoid the issue?
+Good point, it would be much simpler. I thought `fetchPypi` was preferred for python.
