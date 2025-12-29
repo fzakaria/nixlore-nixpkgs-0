@@ -1,88 +1,75 @@
 From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] helix-gpt: switch to bun.fetchDeps and bun.configHook
-Date: Mon, 29 Dec 2025 05:08:17 +0000
-Message-ID: <474966.patch.51916c61a569@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] cups-docker.passthru.web: switch to bun.fetchDeps and bun.configHook
+Date: Mon, 29 Dec 2025 05:08:18 +0000
+Message-ID: <474966.patch.795a57409b09@nixpkgs.nixlore.dev>
 In-Reply-To: <474966@nixpkgs.nixlore.dev>
 References: <474966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474966/commits/51916c61a5698aca4e21b5813449034d05fa7939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474966/commits/795a57409b0915427924d8ac6534e0006e9e519a
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helix-gpt/package.nix | 46 ++++++++-------------------
- 1 file changed, 13 insertions(+), 33 deletions(-)
+ pkgs/by-name/cu/cup-docker/package.nix | 31 +++++++++++++-------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/he/helix-gpt/package.nix b/pkgs/by-name/he/helix-gpt/package.nix
-index f6c3f3eeb8da..fc67baf4b89c 100644
---- a/pkgs/by-name/he/helix-gpt/package.nix
-+++ b/pkgs/by-name/he/helix-gpt/package.nix
-@@ -5,44 +5,25 @@
-   bun,
-   makeBinaryWrapper,
- }:
--let
--  pin = lib.importJSON ./pin.json;
-+stdenv.mkDerivation rec {
-+  pname = "helix-gpt";
-+  version = "0.34";
-   src = fetchFromGitHub {
-     owner = "leona";
-     repo = "helix-gpt";
--    rev = pin.version;
--    hash = pin.srcHash;
-+    rev = version;
-+    hash = "sha256-F2E+B4kKLpX4g/iCv0i71hSx4xdV6fdkwksslELdZUQ=";
-   };
--  node_modules = stdenv.mkDerivation {
--    pname = "helix-gpt-node_modules";
--    inherit src;
--    version = pin.version;
+diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
+index 02645e5b6bd2..0fd448e77c31 100644
+--- a/pkgs/by-name/cu/cup-docker/package.nix
++++ b/pkgs/by-name/cu/cup-docker/package.nix
+@@ -20,36 +20,37 @@ let
+   web = stdenvNoCC.mkDerivation (finalAttrs: {
+     pname = "${pname}-web";
+     inherit version src;
 -    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
 -      "GIT_PROXY_COMMAND"
 -      "SOCKS_SERVER"
 -    ];
--    nativeBuildInputs = [ bun ];
--    dontConfigure = true;
--    buildPhase = ''
++    bunDeps = bun.fetchDeps {
++      inherit (finalAttrs)
++        pname
++        version
++        src
++        sourceRoot
++        ;
++      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
++    };
++
+     sourceRoot = "${finalAttrs.src.name}/web";
+     nativeBuildInputs = [
+-      bun
++      bun.configHook
+       nodejs-slim_latest
+     ];
+-    configurePhase = ''
+-      runHook preConfigure
 -      bun install --no-progress --frozen-lockfile
+-      substituteInPlace node_modules/.bin/{vite,tsc} \
+-        --replace-fail "/usr/bin/env node" "${nodejs-slim_latest}/bin/node"
+-      runHook postConfigure
 -    '';
--    installPhase = ''
--      mkdir -p $out/node_modules
--
--      cp -R ./node_modules $out
--    '';
--    outputHash = pin."${stdenv.system}";
++
+     buildPhase = ''
+       runHook preBuild
++
+       bun run build
++
+       runHook postBuild
+     '';
+     installPhase = ''
+       runHook preInstall
++
+       mkdir -p $out/dist
+       cp -R ./dist $out
++
+       runHook postInstall
+     '';
+-    outputHash = "sha256-Ac1PJYmTQv9XrmhmF1p77vdXh8252hz0CUKxJA+VQR4=";
 -    outputHashAlgo = "sha256";
 -    outputHashMode = "recursive";
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    bun.configHook
-+  ];
-+
-+  bunDeps = bun.fetchDeps {
-+    inherit src version pname;
-+    hash = "sha256-h/fEGJNdh3HlFOIg6wVekBFJY+JSv+lMAKA1oB7HV54=";
-   };
--in
--stdenv.mkDerivation {
--  pname = "helix-gpt";
--  version = pin.version;
--  inherit src;
--  nativeBuildInputs = [ makeBinaryWrapper ];
- 
--  dontConfigure = true;
-   dontBuild = true;
- 
-   installPhase = ''
-@@ -50,7 +31,6 @@ stdenv.mkDerivation {
- 
-     mkdir -p $out/bin
- 
--    ln -s ${node_modules}/node_modules $out
-     cp -R ./* $out
- 
-     # bun is referenced naked in the package.json generated script
+   });
+ in
+ rustPlatform.buildRustPackage {
