@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Saad Nadeem" <saad29nadeem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] maintainers: add BridgeSenseDev
-Date: Mon, 29 Dec 2025 20:12:13 +0000
-Message-ID: <475143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bridgesense
+Date: Mon, 29 Dec 2025 20:12:14 +0000
+Message-ID: <475143.patch.922f15ba8590@nixpkgs.nixlore.dev>
+In-Reply-To: <475143@nixpkgs.nixlore.dev>
+References: <475143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475143/commits/922f15ba85908f396e8c0b72146a991614391527
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474957.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2f17a39e8c53ef0f324e5bd7e9ae49e14a100711)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475143
-base-commit: 0e02fbd95e70dbe56bfc9a0cafd1ddbce7139438
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 19fef52a0173..f4f1083021bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3877,6 +3877,12 @@
+     githubId = 15181236;
+     keys = [ { fingerprint = "AE1E 3B80 7727 C974 B972  AB3C C324 01C3 BF52 1179"; } ];
+   };
++  bridgesense = {
++    name = "Saad Nadeem";
++    email = "saad29nadeem@gmail.com";
++    github = "BridgeSenseDev";
++    githubId = 88615188;
++  };
+   britter = {
+     name = "Benedikt Ritter";
+     email = "beneritter@gmail.com";
