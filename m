@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emmy-lua-code-style: 1.5.7 -> 1.6.0
-Date: Mon, 29 Dec 2025 21:22:09 +0000
-Message-ID: <474429.merged.1767043329@nixpkgs.nixlore.dev>
-In-Reply-To: <474429@nixpkgs.nixlore.dev>
-References: <474429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-common: 1.36.0-unstable-2025-11-10 -> 1.37.2-unstable-2025-12-15
+Date: Mon, 29 Dec 2025 21:22:45 +0000
+Message-ID: <474455.merged.1767043365@nixpkgs.nixlore.dev>
+In-Reply-To: <474455@nixpkgs.nixlore.dev>
+References: <474455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474455
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6e45a22dce61072c5817e879bd9df4e4d29f723.
+Merged into master as 8d5457bdc1a0496556d38c8996439a1631a6c037.
