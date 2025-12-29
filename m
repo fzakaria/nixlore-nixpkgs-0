@@ -1,31 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 29 Dec 2025 21:56:26 +0000
-Message-ID: <475161.patch.acc69cb6b289@nixpkgs.nixlore.dev>
-In-Reply-To: <475161@nixpkgs.nixlore.dev>
-References: <475161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Mon, 29 Dec 2025 21:56:43 +0000
+Message-ID: <475162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475161/commits/acc69cb6b28908d52f73459d39abc15533cf2c4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475162
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1b683a399b0e631ff17d74c01cf141b16d399ab)
----
- maintainers/github-teams.json | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #475137.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 3daa9200dc09..f36cfab9d2d3 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -586,6 +586,7 @@
-     },
-     "members": {
-       "Cryolitia": 23723294,
-+      "Moraxyc": 69713071,
-       "darkyzhou": 7220778,
-       "dramforever": 2818072,
-       "wegank": 9713184
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475162
+base-commit: 0b43a6ee07997a6e319e92dcbf276c2736506944
