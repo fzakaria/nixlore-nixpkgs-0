@@ -1,65 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.model-nvim: init at 0-unstable-2025-07-15
-Date: Mon, 29 Dec 2025 18:15:30 +0000
-Message-ID: <475108.patch.787efe56ffbd@nixpkgs.nixlore.dev>
-In-Reply-To: <475108@nixpkgs.nixlore.dev>
-References: <475108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] warzone2100: 4.6.1 -> 4.6.2
+Date: Mon, 29 Dec 2025 18:16:06 +0000
+Message-ID: <475109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475108/commits/787efe56ffbdb8363b0e83039490f9349feda291
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475109
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gsuuon/model.nvim
----
- .../editors/vim/plugins/generated.nix             | 15 ++++++++++++++-
- .../editors/vim/plugins/vim-plugin-names          |  1 +
- 2 files changed, 15 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #473880.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 7a366a6f796a..b9dc25a9b3fd 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -947,7 +947,7 @@ final: prev: {
- 
-   artio-nvim = buildVimPlugin {
-     pname = "artio.nvim";
--    version = "2025-12-28";
-+    version = "0-unstable-2025-12-28";
-     src = fetchFromGitHub {
-       owner = "comfysage";
-       repo = "artio.nvim";
-@@ -9174,6 +9174,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  model-nvim = buildVimPlugin {
-+    pname = "model.nvim";
-+    version = "0-unstable-2025-07-15";
-+    src = fetchFromGitHub {
-+      owner = "gsuuon";
-+      repo = "model.nvim";
-+      rev = "c4653e9a9431c2629725b919e37eac83d0dbb6aa";
-+      hash = "sha256-gz97C8/tlU4SDKLaQ5Lv2NbQP8zQRsNxiIQWHoHHDJY=";
-+    };
-+    meta.homepage = "https://github.com/gsuuon/model.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   modicator-nvim = buildVimPlugin {
-     pname = "modicator.nvim";
-     version = "0-unstable-2025-10-24";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index fb3f9ae61c8f..95693f04c679 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -704,6 +704,7 @@ https://github.com/milanglacier/minuet-ai.nvim/,HEAD,
- https://github.com/jghauser/mkdir.nvim/,main,
- https://github.com/jakewvincent/mkdnflow.nvim/,HEAD,
- https://github.com/SidOfc/mkdx/,,
-+https://github.com/gsuuon/model.nvim/,HEAD,
- https://github.com/mawkler/modicator.nvim/,HEAD,
- https://github.com/miikanissi/modus-themes.nvim/,HEAD,
- https://github.com/tomasr/molokai/,,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475109
+base-commit: 7beb628bad537028267159ba80bdb8fd46710e53
