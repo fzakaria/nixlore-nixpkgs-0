@@ -1,17 +1,17 @@
-From: "Undefined01" <Undefined01@users.noreply.github.com>
+From: "lveneris" <lveneris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gitui (aarch64-darwin)
-Date: Mon, 29 Dec 2025 02:59:24 +0000
-Message-ID: <450861.c3695314493@nixpkgs.nixlore.dev>
-In-Reply-To: <450861@nixpkgs.nixlore.dev>
-References: <450861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] helium: init at 0.5.7
+Date: Mon, 29 Dec 2025 17:35:17 +0000
+Message-ID: <450560.c3697109908@nixpkgs.nixlore.dev>
+In-Reply-To: <450560@nixpkgs.nixlore.dev>
+References: <450560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450861#issuecomment-3695314493
-X-GitHub-Login: Undefined01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450560#issuecomment-3697109908
+X-GitHub-Login: lveneris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It also appears that if gitui releases a new version that the new version is likely to work.
+It would be worth an update, since 0.5.7 is quite far behind now. ~~Ideally, it would also be nice to have a native build rather than an AppImage wrapper. I have been maintaining [one in my system flake](https://github.com/Nytelife26/sysconf/blob/flakes/pkgs/helium.nix) if some reference on that would be useful.~~
 
-This build failure has been fixed by #471083. See also https://hydra.nixos.org/build/316401742.
+In any case, having helium in nixpkgs will be an exciting development.
