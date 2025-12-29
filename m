@@ -1,17 +1,17 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: 0.14.1 -> 0.15.2; stalwart-mail.webadmin: 0.1.32 -> 0.1.35
-Date: Mon, 29 Dec 2025 15:22:05 +0000
-Message-ID: <474810.c3696807664@nixpkgs.nixlore.dev>
-In-Reply-To: <474810@nixpkgs.nixlore.dev>
-References: <474810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchio: 0.21.0 -> 0.21.1
+Date: Mon, 29 Dec 2025 15:26:40 +0000
+Message-ID: <474828.r3616136048@nixpkgs.nixlore.dev>
+In-Reply-To: <474828@nixpkgs.nixlore.dev>
+References: <474828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474810#issuecomment-3696807664
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474828#pullrequestreview-3616136048
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny fyi: upstream pushed a patch recently (0.15.3) - https://github.com/stalwartlabs/stalwart/releases/tag/v0.15.3
+Approved.
 
-Can this be taken care of as part of this PR? Or do you want to handle this separately?
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
