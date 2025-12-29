@@ -1,32 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alice-tools: move to by-name, modernize
-Date: Mon, 29 Dec 2025 14:34:51 +0000
-Message-ID: <474910.rc2651107255@nixpkgs.nixlore.dev>
-In-Reply-To: <474910.r3616015308@nixpkgs.nixlore.dev>
-References: <474910@nixpkgs.nixlore.dev> <474910.r3616015308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ykush: 1.2.5 -> 1.4.0
+Date: Mon, 29 Dec 2025 14:36:22 +0000
+Message-ID: <475049.merged.1767018982@nixpkgs.nixlore.dev>
+In-Reply-To: <475049@nixpkgs.nixlore.dev>
+References: <475049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474910#discussion_r2651107255
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alice-tools-gui/package.nix b/pkgs/by-name/al/alice-tools-gui/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  passthru.tests.version = testers.testVersion {
-> +    package = finalAttrs.finalPackage;
-> +    command = "env QT_QPA_PLATFORM=minimal " + "${lib.getExe finalAttrs.finalPackage} --version";
-> +  };
-> +
-> +  meta = meta // {
-> +    mainProgram = "galice";
-> +  };
-
-Breaks position data.
-
-```
-nix-repl> alice-tools-gui.meta.position
-"/home/puna/Development/nixpkgs/pkgs/by-name/al/alice-tools/package.nix:64"
-```
+Merged into release-25.11 as b6a5d3ffb6023a1ca19b90f02188ee3f5acf09e2.
