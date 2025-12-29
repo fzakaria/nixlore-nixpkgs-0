@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] maintainers: add iedame, various: add maintainer iedame
-Date: Mon, 29 Dec 2025 22:23:23 +0000
-Message-ID: <475166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add iedame
+Date: Mon, 29 Dec 2025 22:23:24 +0000
+Message-ID: <475166.patch.17f1a3284639@nixpkgs.nixlore.dev>
+In-Reply-To: <475166@nixpkgs.nixlore.dev>
+References: <475166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475166/commits/17f1a32846399b8077b9aff92226b28e4f92d42b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474655.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d437c9247635ed08e65e337fdba7263f92f082fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475166
-base-commit: 0b43a6ee07997a6e319e92dcbf276c2736506944
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f4f1083021bf..30927af17850 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10954,6 +10954,13 @@
+     githubId = 1550265;
+     name = "Dominic Steinitz";
+   };
++  iedame = {
++    name = "Rafael Ieda";
++    github = "iedame";
++    githubId = 60272;
++    email = "git@ieda.me";
++    matrix = "@ieda:matrix.org";
++  };
+   if-loop69420 = {
+     github = "if-loop69420";
+     githubId = 81078181;
