@@ -1,37 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/7]_gnome-remote-desktop:_49.1_=E2=86=92_49.2?=
-Date: Mon, 29 Dec 2025 16:03:28 +0000
-Message-ID: <475083.patch.a36964ecc9f2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/7]_gspell:_1.14.0_=E2=86=92_1.14.2?=
+Date: Mon, 29 Dec 2025 16:03:29 +0000
+Message-ID: <475083.patch.c5976397858c@nixpkgs.nixlore.dev>
 In-Reply-To: <475083@nixpkgs.nixlore.dev>
 References: <475083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475083/commits/a36964ecc9f2c3084acf67d6dbd4a1cb5ade48aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475083/commits/c5976397858cc79dfb759875b18136bf015dcd31
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/49.1...49.2
+https://gitlab.gnome.org/GNOME/gspell/-/compare/1.14.0...1.14.2
 ---
- pkgs/by-name/gn/gnome-remote-desktop/package.nix | 4 ++--
+ pkgs/by-name/gs/gspell/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-remote-desktop/package.nix b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-index ba5b3f8d9703..9602d1427a3a 100644
---- a/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-+++ b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-@@ -34,11 +34,11 @@
+diff --git a/pkgs/by-name/gs/gspell/package.nix b/pkgs/by-name/gs/gspell/package.nix
+index 636f1f8eee3a..e71f3692fc6c 100644
+--- a/pkgs/by-name/gs/gspell/package.nix
++++ b/pkgs/by-name/gs/gspell/package.nix
+@@ -19,7 +19,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-remote-desktop";
--  version = "49.1";
-+  version = "49.2";
+   pname = "gspell";
+-  version = "1.14.0";
++  version = "1.14.2";
+ 
+   outputs = [
+     "out"
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-remote-desktop/${lib.versions.major version}/gnome-remote-desktop-${version}.tar.xz";
--    hash = "sha256-eADziDAe64FHsL5V6Pp8vXUhBmpIoGEVzA6tnwzqGIo=";
-+    hash = "sha256-c9ROHnR04WIVgP9WEs3+HZxIr8+rRUjOkh1cpuLZFq0=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "ZOodjp7cHCW0WpIOgNr2dVnRhm/81/hDL+z+ptD+iJc=";
++    sha256 = "TsflrMyQEygbrNa7wAAGvnM4GLgbo/4zLB6HbH4eFHc=";
    };
  
    nativeBuildInputs = [
