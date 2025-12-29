@@ -1,54 +1,43 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/etc-overlay: we can run the etc overlay tests with the default kernel now
-Date: Mon, 29 Dec 2025 19:13:09 +0000
-Message-ID: <475127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/etc-overlay: we can run the etc overlay tests with the default kernel now
+Date: Mon, 29 Dec 2025 19:13:10 +0000
+Message-ID: <475127.patch.6c5c3d85c7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <475127@nixpkgs.nixlore.dev>
+References: <475127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475127/commits/6c5c3d85c7f93541509cea9e83bae28d28219843
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/tests/activation/etc-overlay-immutable.nix | 1 -
+ nixos/tests/activation/etc-overlay-mutable.nix   | 1 -
+ 2 files changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475127
-base-commit: 8a5613be5c32e5ca0b8a20afdf644c69c6080fc0
+diff --git a/nixos/tests/activation/etc-overlay-immutable.nix b/nixos/tests/activation/etc-overlay-immutable.nix
+index 539010c4ad66..a76c1ad297da 100644
+--- a/nixos/tests/activation/etc-overlay-immutable.nix
++++ b/nixos/tests/activation/etc-overlay-immutable.nix
+@@ -26,7 +26,6 @@
+       systemd.sysusers.enable = true;
+       users.mutableUsers = false;
+       boot.initrd.systemd.enable = true;
+-      boot.kernelPackages = pkgs.linuxPackages_latest;
+       time.timeZone = "Utc";
+ 
+       # The standard resolvconf service tries to write to /etc and crashes,
+diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
+index be0c80da861a..21d7b7fa6f89 100644
+--- a/nixos/tests/activation/etc-overlay-mutable.nix
++++ b/nixos/tests/activation/etc-overlay-mutable.nix
+@@ -24,7 +24,6 @@
+ 
+       # Prerequisites
+       boot.initrd.systemd.enable = true;
+-      boot.kernelPackages = pkgs.linuxPackages_latest;
+ 
+       specialisation.new-generation.configuration = {
+         environment.etc."newgen".text = "newgen";
