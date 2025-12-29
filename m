@@ -1,27 +1,30 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyhaj: init at version 0.2.0
-Date: Mon, 29 Dec 2025 19:29:34 +0000
-Message-ID: <474820.rc2651625477@nixpkgs.nixlore.dev>
-In-Reply-To: <474820@nixpkgs.nixlore.dev>
-References: <474820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.mustache: 3.1.0 -> 3.3.0
+Date: Mon, 29 Dec 2025 20:10:46 +0000
+Message-ID: <474697.rc2651690902@nixpkgs.nixlore.dev>
+In-Reply-To: <474697.patch.11a30544ee43@nixpkgs.nixlore.dev>
+References: <474697@nixpkgs.nixlore.dev> <474697.patch.11a30544ee43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474820#discussion_r2651625477
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474697#discussion_r2651690902
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-tui-rs/package.nix b/pkgs/by-name/je/jellyfin-tui-rs/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/ocaml-modules/mustache/default.nix b/pkgs/development/ocaml-modules/mustache/default.nix
+> @@ -5,26 +5,28 @@
 > [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  pkg-config,
-> +  mpv-unwrapped,
-> +  sqlite,
-> +  versionCheckHook,
-> +  mpris ? stdenv.isLinux,
+> +  ounit2,
+>  }:
+>  
+>  buildDunePackage rec {
+>    pname = "mustache";
+> -  version = "3.1.0";
+> +  version = "3.3.0";
+>    duneVersion = "3";
 
-I think consistency-wise the naming here should be `useMpris` or `withMpris`.
+```suggestion
+```
+
+This redundant line can be removed.
