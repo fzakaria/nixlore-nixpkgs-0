@@ -1,15 +1,25 @@
-From: "RobinMarchart" <RobinMarchart@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyhaj: init at version 0.2.0
-Date: Mon, 29 Dec 2025 16:03:27 +0000
-Message-ID: <474820.c3696909741@nixpkgs.nixlore.dev>
-In-Reply-To: <474820@nixpkgs.nixlore.dev>
-References: <474820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux/hardening: miscellaneous config updates
+Date: Mon, 29 Dec 2025 16:03:30 +0000
+Message-ID: <474719.rc2651279443@nixpkgs.nixlore.dev>
+In-Reply-To: <474719.rc2650910156@nixpkgs.nixlore.dev>
+References: <474719@nixpkgs.nixlore.dev> <474719.rc2650910156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474820#issuecomment-3696909741
-X-GitHub-Login: RobinMarchart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474719#discussion_r2651279443
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.1.2 fixed another issue where non video media on the jellyfin server prevented the client from working
+> diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+> @@ -67,8 +70,8 @@ assert (lib.versionAtLeast version "4.9");
+>  
+>    GCC_PLUGINS = yes; # Enable gcc plugin options
+>  
+> -  GCC_PLUGIN_STRUCTLEAK = option yes; # A port of the PaX structleak plugin
+> -  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = option yes; # Also cover structs passed by address
+> +  GCC_PLUGIN_STRUCTLEAK = whenOlder "5.9" yes; # A port of the PaX structleak plugin
+> +  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = whenOlder "5.9" yes; # Also cover structs passed by address
+
+Moving away from `option` is welcome though!  These could just be made to always be `yes`.
