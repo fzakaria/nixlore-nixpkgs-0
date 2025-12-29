@@ -1,22 +1,44 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.RBioFormats: fix build and revdeps properly
-Date: Mon, 29 Dec 2025 22:27:28 +0000
-Message-ID: <472944.rc2651875900@nixpkgs.nixlore.dev>
-In-Reply-To: <472944.rc2651829035@nixpkgs.nixlore.dev>
-References: <472944@nixpkgs.nixlore.dev> <472944.rc2651829035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 7.0.10 -> 8.0.2
+Date: Mon, 29 Dec 2025 23:07:30 +0000
+Message-ID: <472650.rc2651916414@nixpkgs.nixlore.dev>
+In-Reply-To: <472650.rc2637049896@nixpkgs.nixlore.dev>
+References: <472650@nixpkgs.nixlore.dev> <472650.rc2637049896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472944#discussion_r2651875900
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472650#discussion_r2651916414
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1100,6 +1100,7 @@ let
->      blosc = [ pkgs.c-blosc ];
->      EHRmuse = [ pkgs.gsl.dev ];
->      island = [ pkgs.gsl.dev ];
-> +    islify = [ pkgs.bftools ];
+> diff --git a/pkgs/by-name/su/suricata/suricatasc-socket-path.patch b/pkgs/by-name/su/suricata/suricatasc-socket-path.patch
+> @@ -0,0 +1,18 @@
+> +diff --git a/rust/suricatasc/src/unix/main.rs b/rust/suricatasc/src/unix/main.rs
+> +--- a/rust/suricatasc/src/unix/main.rs
+> ++++ b/rust/suricatasc/src/unix/main.rs
+> +@@ -25,14 +25,10 @@ struct Args {
+> + }
+> +
+> + pub fn main() -> Result<(), Box<dyn std::error::Error>> {
+> +-    let localstatedir = option_env!("LOCALSTATEDIR");
 
-Good question. I thought it should be propagated, but it isn't. It must have something to do with the weird .onLoad function on RBioFormats, but I couldn't figure it out. If it's not added explicitly to the revdeps of RBioFormats, then they don't see the jar file during installation and they fail ( [1](https://hydra.vk3.wtf/log/q6gykg4hzi45p0dn7vamaxch3fbh8xl5-r-islify-1.2.0.drv), [2](https://hydra.vk3.wtf/log/amgy7mk68amkb4cxsdrk3b7j2rrm9zqp-r-SpatialOmicsOverlay-1.10.0.drv) ). When I added them, everything works as expected. For more details, see also my monolog on matrix channel Nov 12, 3:37 PM.
+Hi, @kirillrdy
+
+Is build that not the issue.
+Try `nix-build -A nixosTests.suricata`
+
+Without patch :
+```
+ids: must succeed: suricatasc -c 'iface-list' | /nix/store/qvbwz06cqra3cmlra40v0adw75j6j7wm-jq-1.8.1-bin/bin/jq .message.count
+ids # Unable to connect socket to /build/suricata-command.socket: ioerror: `No such file or directory (os error 2)`
+ids: output: 
+!!! Test "suricata configuration test" failed with error: "command `suricatasc -c 'iface-list' | /nix/store/qvbwz06cqra3cmlra40v0adw75j6j7wm-jq-1.8.1-bin/bin/jq .message.count` failed (exit code 1)"
+!!! Traceback (most recent call last):
+!!!   File "<string>", line 6, in <module>
+!!!     assert '1' in ids.succeed("suricatasc -c 'iface-list' | /nix/store/qvbwz06cqra3cmlra40v0adw75j6j7wm-jq-1.8.1-bin/bin/jq .message.count")
+!!! 
+!!! RequestedAssertionFailed: command `suricatasc -c 'iface-list' | /nix/store/qvbwz06cqra3cmlra40v0adw75j6j7wm-jq-1.8.1-bin/bin/jq .message.count` failed (exit code 1)
+
+```
+Best Regards
