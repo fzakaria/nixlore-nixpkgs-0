@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.funsor: fix build with recent torch
-Date: Mon, 29 Dec 2025 22:24:21 +0000
-Message-ID: <475165.rc2651872805@nixpkgs.nixlore.dev>
-In-Reply-To: <475165.patch.98ccf946dd46@nixpkgs.nixlore.dev>
-References: <475165@nixpkgs.nixlore.dev> <475165.patch.98ccf946dd46@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 22:28:42 +0000
+Message-ID: <475165.rc2651877404@nixpkgs.nixlore.dev>
+In-Reply-To: <475165.rc2651872805@nixpkgs.nixlore.dev>
+References: <475165@nixpkgs.nixlore.dev> <475165.rc2651872805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165#discussion_r2651872805
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165#discussion_r2651877404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/pyro-ppl/funsor/pull/610.patch";
 
-is it worse to use patch from unmerged PR, or commit patch to nixpkgs ?
+It's fine to pick from an unmerged PR, but you should avoid the PR (non-static) link at all cost.
+Use `https://github.com/pyro-ppl/funsor/pull/610/changes/c5e2a48d73cad4e98058147af4090171272a44e5.patch` instead.
