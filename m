@@ -1,17 +1,28 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] treewide: fix broken-string-escape
-Date: Mon, 29 Dec 2025 15:39:33 +0000
-Message-ID: <474906.c3696846989@nixpkgs.nixlore.dev>
-In-Reply-To: <474906@nixpkgs.nixlore.dev>
-References: <474906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sillytavern: 1.14.0 -> 1.15.0
+Date: Mon, 29 Dec 2025 15:43:34 +0000
+Message-ID: <474867.c3696858616@nixpkgs.nixlore.dev>
+In-Reply-To: <474867@nixpkgs.nixlore.dev>
+References: <474867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474906#issuecomment-3696846989
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474867#issuecomment-3696858616
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-ci the CI keeps requesting a person for review that just removed their review request, could it please not?
+@wrvsrx wants to merge this PR.
 
-https://github.com/user-attachments/assets/ae04ee03-f369-40b3-b209-f40cb8d91e66
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wrvsrx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrvsrx is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
