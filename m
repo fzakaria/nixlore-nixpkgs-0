@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.spacelift-io_spacelift: 1.40.0 -> 1.42.0
-Date: Mon, 29 Dec 2025 04:40:14 +0000
-Message-ID: <474959.merged.1766983214@nixpkgs.nixlore.dev>
-In-Reply-To: <474959@nixpkgs.nixlore.dev>
-References: <474959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] btop: Security wrapper add cap perfmon+ep
+Date: Mon, 29 Dec 2025 04:40:32 +0000
+Message-ID: <474935.rc2650169920@nixpkgs.nixlore.dev>
+In-Reply-To: <474935.patch.5397fa992814@nixpkgs.nixlore.dev>
+References: <474935@nixpkgs.nixlore.dev> <474935.patch.5397fa992814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474959
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474935#discussion_r2650169920
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72e58c0d997a368f113a826998d0479ed4826432.
+> diff --git a/nixos/modules/programs/btop.nix b/nixos/modules/programs/btop.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +let
+> +  cfg = config.programs.btop;
+> +in
+> +{
+> +  options = {
+> +    programs.btop = {
+> +      enable = lib.mkEnableOption "a setcap wrapper for btop";
+
+You also need a `mkPackageOption` as variants like `btop-cuda` and `btop-rocm` exist
