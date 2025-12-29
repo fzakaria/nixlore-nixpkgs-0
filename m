@@ -1,15 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] teleport_18: 18.3.2 -> 18.6.1; teleport_17: 17.7.9 -> 17.7.12
-Date: Mon, 29 Dec 2025 14:05:53 +0000
-Message-ID: <475024.c3696625073@nixpkgs.nixlore.dev>
-In-Reply-To: <475024@nixpkgs.nixlore.dev>
-References: <475024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin: Remove libsodium and libz transistive dependencies from bitcoin
+Date: Mon, 29 Dec 2025 14:07:58 +0000
+Message-ID: <474827.c3696630067@nixpkgs.nixlore.dev>
+In-Reply-To: <474827@nixpkgs.nixlore.dev>
+References: <474827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475024#issuecomment-3696625073
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474827#issuecomment-3696630067
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I am not entirely sure I am happy about the changes.
+
+@erikarvstedt @jonasnick what do you think?
+
+@roconnor i think we need to keep the signing hook for darwin for binaries to work there. Or did you test this is no longer necessary?
