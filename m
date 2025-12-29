@@ -1,15 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.funsor: fix build with recent torch
-Date: Mon, 29 Dec 2025 23:23:20 +0000
-Message-ID: <475165.merged.1767050600@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 23:23:28 +0000
+Message-ID: <475165.c3697789525@nixpkgs.nixlore.dev>
 In-Reply-To: <475165@nixpkgs.nixlore.dev>
 References: <475165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165#issuecomment-3697789525
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99cd4ffaef6ce7d02008789509be82b9fc1375f7.
+> not sure why hash would change, content is same, does fetchpatch write url into FOD ?
+
+Could be...
