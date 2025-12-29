@@ -1,17 +1,15 @@
-From: "kilisei" <kilisei@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v-analyzer: init at 0.0.6-unstable-2025-12-26
-Date: Mon, 29 Dec 2025 03:08:51 +0000
-Message-ID: <425973.r3614964332@nixpkgs.nixlore.dev>
-In-Reply-To: <425973@nixpkgs.nixlore.dev>
-References: <425973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: completes build with definitions.json file
+Date: Mon, 29 Dec 2025 14:27:27 +0000
+Message-ID: <425925.c3696676205@nixpkgs.nixlore.dev>
+In-Reply-To: <425925@nixpkgs.nixlore.dev>
+References: <425925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425973#pullrequestreview-3614964332
-X-GitHub-Login: kilisei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425925#issuecomment-3696676205
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kilisei <kilisei@users.noreply.github.com>
+Closes in favor of #474692
