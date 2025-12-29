@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.20 -> 3.1.21
-Date: Mon, 29 Dec 2025 08:35:14 +0000
-Message-ID: <474989.c3695850127@nixpkgs.nixlore.dev>
-In-Reply-To: <474989@nixpkgs.nixlore.dev>
-References: <474989@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc-overlay with hardened profile: failed to mount /run/nixos-etc-metadata
+Date: Mon, 29 Dec 2025 08:36:00 +0000
+Message-ID: <474942.c3695851491@nixpkgs.nixlore.dev>
+In-Reply-To: <474942@nixpkgs.nixlore.dev>
+References: <474942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474989#issuecomment-3695850127
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474942#issuecomment-3695851491
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It seems that somehow you don't have the erofs kernel module in your initrd. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 474989`
-Commit: `98641057f910e6dc1fc118482e1dc009e3f45d1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Do you have your nixos config publicly accessible online somewhere?
