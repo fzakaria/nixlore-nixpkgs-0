@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_015/100]_[Backport_staging-25.11]_python313:_3.13.9_->_3?= =?utf-8?q?.13.10;_python314:_3.1=E2=80=A6?=
-Date: Mon, 29 Dec 2025 15:52:49 +0000
-Message-ID: <475079.patch.874aeb48015f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python313: 3.13.10 -> 3.13.11
+Date: Mon, 29 Dec 2025 15:52:50 +0000
+Message-ID: <475079.patch.88f82adb5b06@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/874aeb48015f666c7f43785636df373158d6b7c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/88f82adb5b06d9e6fc3d5d77bfb196b2beb30b91
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 874aeb48015f666c7f43785636df373158d6b7c5 is a merge and has no patch of its own.]
+https://docs.python.org/release/3.13.11/whatsnew/changelog.html
+(cherry picked from commit c83a2227bb4c0f768595eaf43b08b848457fe2d0)
+---
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index d8fdc04a097f..e46ce4212f89 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -20,10 +20,10 @@
+         sourceVersion = {
+           major = "3";
+           minor = "13";
+-          patch = "10";
++          patch = "11";
+           suffix = "";
+         };
+-        hash = "sha256-vGc8BDdaGj8ICMJ7qPBBGrgRrTkKh0AxjMucYPrY/Xc=";
++        hash = "sha256-Fu3nu3zb+oldEbBkL6DlI/KR5khxlNU89tOzOMOhfqI=";
+       };
+     };
+ 
