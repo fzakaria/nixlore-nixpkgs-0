@@ -1,33 +1,47 @@
-From: "comonad" <hjsdbb1@gmail.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coq: disable parallel build for version < 8.14
-Date: Mon, 29 Dec 2025 05:35:00 +0000
-Message-ID: <474970.patch.c7ad16d99a56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] ocaml: fix build with gcc15 for version < 4.14
+Date: Mon, 29 Dec 2025 05:46:50 +0000
+Message-ID: <474970.c3695484690@nixpkgs.nixlore.dev>
 In-Reply-To: <474970@nixpkgs.nixlore.dev>
 References: <474970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474970/commits/c7ad16d99a568fdf4df9688ba08da67963c71300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474970#issuecomment-3695484690
 X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix irreproducible build issues at https://github.com/NixOS/nixpkgs/pull/474970
----
- pkgs/applications/science/logic/coq/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index e3f5f7619fd6..590c2d6a2d12 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -264,7 +264,8 @@ let
-     ]
-     ++ lib.optional buildIde "coqide"
-     ++ lib.optional (!coqAtLeast "8.14") "bin/votour";
--    enableParallelBuilding = true;
-+    # workaround for irreproducible build error in https://github.com/NixOS/nixpkgs/pull/474970
-+    enableParallelBuilding = coqAtLeast "8.14";
- 
-     createFindlibDestdir = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474970`
+Commit: `2d364a1f0a57b3dcc7bc736b8c4303ad5f562cac`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- haxe_4_1
+
+  :x: 8 packages failed to build:
+
+- coq_8_10
+- coq_8_11
+- coq_8_12
+- coq_8_13
+- coq_8_7
+- coq_8_8
+- coq_8_9
+- haxe_4_0
+
+  :white_check_mark: 6 packages built:
+
+- abella
+- coq_8_14
+- coq_8_15
+- prooftree
+- sks
+- sks.webSamples
