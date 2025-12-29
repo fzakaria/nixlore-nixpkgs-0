@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] perlPackages.YAMLSyck: 1.34 -> 1.36
-Date: Mon, 29 Dec 2025 22:29:54 +0000
-Message-ID: <475167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.YAMLSyck: 1.34 -> 1.36
+Date: Mon, 29 Dec 2025 22:29:55 +0000
+Message-ID: <475167.patch.25d4a74c9302@nixpkgs.nixlore.dev>
+In-Reply-To: <475167@nixpkgs.nixlore.dev>
+References: <475167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475167/commits/25d4a74c93028f53e540e413f753984a7f555301
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #475119.
+Fixes CVE-2025-11683.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+```
+1.36 Oct 10 2025
+- Address memory corruption leading to 'str' value being set on empty keys
+  Thanks @timlegge
+1.35 Oct 9 2025
+- Address parsing error related to string detection on read for empty strings.
+```
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Fixes #475110
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 68535984e661cd041de91066b3118768fbb4d69f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475167
-base-commit: 1345d7a06f44a4d732527e2e1531adb6c67303fb
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 47ea221973a6..c5ad2ad104f5 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -39045,10 +39045,10 @@ with self;
+ 
+   YAMLSyck = buildPerlPackage {
+     pname = "YAML-Syck";
+-    version = "1.34";
++    version = "1.36";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.34.tar.gz";
+-      hash = "sha256-zJFWzK69p5jr/i8xthnoBld/hg7RcEJi8X/608bjQVk=";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/YAML-Syck-1.36.tar.gz";
++      hash = "sha256-Tc2dmzsM48ZaL/K5tMb/+LZJ/fJDv9fhiJVDvs25GlI=";
+     };
+     meta = {
+       description = "Fast, lightweight YAML loader and dumper";
