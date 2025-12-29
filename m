@@ -1,38 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hideyosh1" <hideyosh1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: 0-unstable-2025-12-23 -> 0-unstable-2025-12-29
-Date: Mon, 29 Dec 2025 23:31:05 +0000
-Message-ID: <475174.patch.c2c70fc7b655@nixpkgs.nixlore.dev>
-In-Reply-To: <475174@nixpkgs.nixlore.dev>
-References: <475174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.impatience: 0.5.2 -> 0.5.3
+Date: Mon, 29 Dec 2025 23:31:32 +0000
+Message-ID: <475175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475174/commits/c2c70fc7b6555fc0cfa7b40e98149090ad59489b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475175
+X-GitHub-Login: hideyosh1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+adds gnome 49 support
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index 8ed8fee1bdbe..4a582a1a6055 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -9,12 +9,12 @@
- }:
- let
-   pname = "models-dev";
--  version = "0-unstable-2025-12-23";
-+  version = "0-unstable-2025-12-29";
-   src = fetchFromGitHub {
-     owner = "sst";
-     repo = "models.dev";
--    rev = "d54bc052ebe97f8fc494e9fbb47a5d6266d20066";
--    hash = "sha256-HiIHiiP2AzMkUtshFBgZJ+wheOO0L+eOn44+C7xzYxA=";
-+    rev = "53afc6aefb7b7f777c7b708098e7dbf83bd3797a";
-+    hash = "sha256-I79MLfT9rCJK7LOfJNN23wM9/lJsVL+fw3hBUPykIxM=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+think this extension should be moved to extensions.json, tbh...
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475175
+base-commit: 99cd4ffaef6ce7d02008789509be82b9fc1375f7
