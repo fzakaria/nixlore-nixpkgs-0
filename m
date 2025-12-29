@@ -1,57 +1,40 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_hunspellDicts.th=5FTH:_0-unstable-2025-23_=E2=86=92?= =?utf-8?q?_0-unstable-2025-12-29?=
-Date: Mon, 29 Dec 2025 08:38:49 +0000
-Message-ID: <474992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_hunspellDicts.th=5FTH:_0-unstable-2025-12-23_?= =?utf-8?q?=E2=86=92_0-unstable-2025-12-29?=
+Date: Mon, 29 Dec 2025 08:38:50 +0000
+Message-ID: <474992.patch.1c33a9c6f0ef@nixpkgs.nixlore.dev>
+In-Reply-To: <474992@nixpkgs.nixlore.dev>
+References: <474992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474992/commits/1c33a9c6f0ef378424faf067c67748b1c23a6728
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hu/hunspell/dictionaries.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/474992
-base-commit: 05c7105b8feb2a27968bb3120e3b07cba0b859bb
+diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
+index effde844fecf..56b04d1ead2b 100644
+--- a/pkgs/by-name/hu/hunspell/dictionaries.nix
++++ b/pkgs/by-name/hu/hunspell/dictionaries.nix
+@@ -969,14 +969,14 @@ rec {
+   th_TH = th-th;
+   th-th = mkDict {
+     pname = "hunspell-dict-th-th";
+-    version = "0-unstable-2025-12-23";
++    version = "0-unstable-2025-12-29";
+     dictFileName = "th_TH";
+     readmeFile = "README.md";
+     src = fetchFromGitHub {
+       owner = "SyafiqHadzir";
+       repo = "Hunspell-TH";
+-      rev = "2c85c67288df6c5c161086eb5314cb7ba360c961";
+-      sha256 = "sha256-2+tfLJGPHopfwOp2FufZYVHiWSo2z4LjvCozqr6TyGU=";
++      rev = "a23b0521438f2735dc73efaee61391c6106ae196";
++      sha256 = "sha256-fRHtglTVoUgeQ8v/+pBWxfk+EgZv/uAt9Ka6tK1GJgA=";
+     };
+     meta = {
+       description = "Hunspell dictionary for Central Thai (Thailand)";
