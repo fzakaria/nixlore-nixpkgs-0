@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-discord-presence: 0.9.1 -> 0.9.2
-Date: Mon, 29 Dec 2025 11:31:22 +0000
-Message-ID: <475012.patch.81f144111617@nixpkgs.nixlore.dev>
-In-Reply-To: <475012@nixpkgs.nixlore.dev>
-References: <475012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lichess-bot: init at 2025.12.23.1
+Date: Mon, 29 Dec 2025 11:32:20 +0000
+Message-ID: <475008.r3615671773@nixpkgs.nixlore.dev>
+In-Reply-To: <475008@nixpkgs.nixlore.dev>
+References: <475008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475012/commits/81f14411161793a9c43e462ca4803ea0284f0091
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475008#pullrequestreview-3615671773
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-discord-presence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
-index ad301d2e0dd6..b35a35688760 100644
---- a/pkgs/by-name/ze/zed-discord-presence/package.nix
-+++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-discord-presence";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "xhyrom";
-     repo = "zed-discord-presence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tbtccnG81YrDVk4vY1yImjiezIQrBAhVWdZs7MmUAog=";
-+    hash = "sha256-BvhAt4tA3efu2XHQLEA0eTNInol0fWRiCtzBplLDzMo=";
-   };
- 
-   cargoBuildFlags = [ "--package discord-presence-lsp" ];
--  cargoHash = "sha256-HNyxaiX+nHnWqu3TZmNbmazT9GkQTukbHTz+7kJXEDo=";
-+  cargoHash = "sha256-/25WO/zTgQPuctXowRtVF1GxXdmJzsL5HjhLaxcj0Ao=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Otherwise looks fine to me
