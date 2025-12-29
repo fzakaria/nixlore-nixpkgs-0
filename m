@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "not-my-profile" <not-my-profile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nu_scripts: 0-unstable-2025-12-17 -> 0-unstable-2025-12-28
-Date: Mon, 29 Dec 2025 18:21:27 +0000
-Message-ID: <475111.patch.536775673ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <475111@nixpkgs.nixlore.dev>
-References: <475111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cgit: add gitHttpBackend options
+Date: Mon, 29 Dec 2025 18:22:32 +0000
+Message-ID: <475112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475111/commits/536775673ca3df2c341da5402bf7e2917423c87d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475112
+X-GitHub-Login: not-my-profile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nu_scripts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`services.cgit` before always had the git-http-backend and its "export all" setting enabled, which sidestepped any access control configured in cgit's settings (such as the `ignore` repository setting). Now you have to make a decision and either enable or disable `services.cgit.gitHttpBackend.checkExportOkFiles` (or disable the backend).
 
-diff --git a/pkgs/by-name/nu/nu_scripts/package.nix b/pkgs/by-name/nu/nu_scripts/package.nix
-index d4302fe99b4c..4e037875e9f1 100644
---- a/pkgs/by-name/nu/nu_scripts/package.nix
-+++ b/pkgs/by-name/nu/nu_scripts/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "nu_scripts";
--  version = "0-unstable-2025-12-17";
-+  version = "0-unstable-2025-12-28";
- 
-   src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nu_scripts";
--    rev = "4af008a317185b4e247bdb13002dbc074e98b60c";
--    hash = "sha256-KsS3Brtt9tXKpogXdGQJK6QfJq3tbGnyU/ydVaYggE4=";
-+    rev = "1cb6d6c460949b989b7fb1a6d02456a560521366";
-+    hash = "sha256-Cq814VegRIWRR0UfRz3xV3pHm4C1701I5BoPRsEi+ZQ=";
-   };
- 
-   installPhase = ''
+## Things done
+
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested manually.
+- NixOS Release Notes
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475112
+base-commit: 308f82252459d32a68cfbbec3af672e5867ff994
