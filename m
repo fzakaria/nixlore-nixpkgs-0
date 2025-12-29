@@ -1,56 +1,15 @@
-From: "Soup of the tomato kind" <43444191+Soup-64@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] add shell patch
-Date: Mon, 29 Dec 2025 23:44:49 +0000
-Message-ID: <475177.patch.fcdfaa35f74c@nixpkgs.nixlore.dev>
-In-Reply-To: <475177@nixpkgs.nixlore.dev>
-References: <475177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
+Date: Mon, 29 Dec 2025 23:44:50 +0000
+Message-ID: <475161.merged.1767051890@nixpkgs.nixlore.dev>
+In-Reply-To: <475161@nixpkgs.nixlore.dev>
+References: <475161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475177/commits/fcdfaa35f74c56bbea9797f9bdf9361b5b87ebba
-X-GitHub-Login: Soup-64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475161
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patches /bin/bash issue with upstream file
----
- pkgs/by-name/sp/speechd/fix-shell.patch | 17 +++++++++++++++++
- pkgs/by-name/sp/speechd/package.nix     |  1 +
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/by-name/sp/speechd/fix-shell.patch
-
-diff --git a/pkgs/by-name/sp/speechd/fix-shell.patch b/pkgs/by-name/sp/speechd/fix-shell.patch
-new file mode 100644
-index 000000000000..4c73f80e8db0
---- /dev/null
-+++ b/pkgs/by-name/sp/speechd/fix-shell.patch
-@@ -0,0 +1,17 @@
-+diff --git a/src/modules/generic.c b/src/modules/generic.c
-+index 8f1672c..9ab8c94 100644
-+--- a/src/modules/generic.c
-++++ b/src/modules/generic.c
-+@@ -648,9 +650,9 @@ void _generic_child(TModuleDoublePipe dpipe, const size_t maxlen)
-+ 					exit(EXIT_FAILURE);
-+ 				} else if (pid == 0) {
-+ 					// child, execute command
-+-					ret = execl("/bin/bash", "bash", "-c", command, (char *) NULL);
-+-					// catch missing bash
-+-					DBG("Missing /bin/bash? (ret=%d error=%d) %s", ret, errno, strerror(errno));
-++					ret = execl("/bin/sh", "sh", "-c", command, (char *) NULL);
-++					// catch missing sh
-++					DBG("Missing /bin/sh? (ret=%d error=%d) %s", ret, errno, strerror(errno));
-+ 					exit(EXIT_FAILURE);
-+ 				} else {
-+ 					int status;
-diff --git a/pkgs/by-name/sp/speechd/package.nix b/pkgs/by-name/sp/speechd/package.nix
-index 1768b139638d..7c6bcf4f4107 100644
---- a/pkgs/by-name/sp/speechd/package.nix
-+++ b/pkgs/by-name/sp/speechd/package.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # patch context
-       bindir = null;
-     })
-+    ./fix-shell.patch
-   ]
-   ++ lib.optionals (withEspeak && espeak.mbrolaSupport) [
-     # Replace FHS paths.
+Merged into release-25.05 as 40ee5e1944bebdd128f9fbada44faefddfde29bd.
