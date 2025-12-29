@@ -1,45 +1,27 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kew: 3.7.2 -> 3.7.3
-Date: Mon, 29 Dec 2025 17:09:06 +0000
-Message-ID: <475095.patch.2573a4793011@nixpkgs.nixlore.dev>
-In-Reply-To: <475095@nixpkgs.nixlore.dev>
-References: <475095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] json-tui: init at 1.4.1
+Date: Mon, 29 Dec 2025 17:12:17 +0000
+Message-ID: <475088.rc2651405850@nixpkgs.nixlore.dev>
+In-Reply-To: <475088.patch.5ab97caa36ec@nixpkgs.nixlore.dev>
+References: <475088@nixpkgs.nixlore.dev> <475088.patch.5ab97caa36ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475095/commits/2573a479301109e8c6f4cc9a8604ab860343d586
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475088#discussion_r2651405850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/kew/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/js/json-tui/package.nix b/pkgs/by-name/js/json-tui/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    (lib.cmakeBool "JSON_TUI_BUILD_TESTS" finalAttrs.doCheck)
+> +    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/ArthurSonzogni/json-tui";
+> +    changelog = "https://github.com/ArthurSonzogni/json-tui/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    description = "JSON terminal UI made in C++";
 
-diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
-index aca9a620cf03..236eb2b1fb58 100644
---- a/pkgs/by-name/ke/kew/package.nix
-+++ b/pkgs/by-name/ke/kew/package.nix
-@@ -34,20 +34,19 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kew";
--  version = "3.7.2";
-+  version = "3.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "ravachol";
-     repo = "kew";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MCmOd8c2owIjtXkRUso3+4C0Hj/5HoOLa97E9+21FGA=";
-+    hash = "sha256-134SOyYnMPt7pIS8fb+lSA6ouubJQMGlIXPLyoRg6xA=";
-   };
- 
-   postPatch = ''
-     substituteInPlace Makefile \
-       --replace-fail '$(shell uname -s)' '${uppercaseFirst stdenv.hostPlatform.parsed.kernel.name}' \
-       --replace-fail '$(shell uname -m)' '${stdenv.hostPlatform.parsed.cpu.name}' \
--      --replace-fail 'LANGDIRPREFIX = /usr' 'LANGDIRPREFIX = ${placeholder "out"}'
-   '';
- 
-   nativeBuildInputs = [
+Is this an executable program? If so, add `mainProgram` (and, if possible, `versionCheckHook` to `nativeInstallCheckInputs`).
