@@ -1,17 +1,15 @@
 From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] impala: 0.4.1 -> 0.6.0
-Date: Mon, 29 Dec 2025 19:53:14 +0000
-Message-ID: <475114.r3616634294@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 19:54:34 +0000
+Message-ID: <475114.c3697371444@nixpkgs.nixlore.dev>
 In-Reply-To: <475114@nixpkgs.nixlore.dev>
 References: <475114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114#pullrequestreview-3616634294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114#issuecomment-3697371444
 X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saadndm <saadndm@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
