@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau-lsp: 1.58.0 -> 1.59.0
-Date: Mon, 29 Dec 2025 12:44:15 +0000
-Message-ID: <475032.patch.b23d236bd32e@nixpkgs.nixlore.dev>
-In-Reply-To: <475032@nixpkgs.nixlore.dev>
-References: <475032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: 1.34.3 -> 1.35.0; vaultwarden.webvault: 2025.7.0.0 -> 2025.12.0
+Date: Mon, 29 Dec 2025 12:44:48 +0000
+Message-ID: <474836.rc2650895986@nixpkgs.nixlore.dev>
+In-Reply-To: <474836.rc2650497343@nixpkgs.nixlore.dev>
+References: <474836@nixpkgs.nixlore.dev> <474836.rc2650497343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475032/commits/b23d236bd32ec5227c19200450943aa8fa373d84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474836#discussion_r2650895986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau-lsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
+> @@ -31,6 +31,11 @@ buildNpmPackage rec {
+>      npm_config_build_from_source = "true";
+>    };
+>  
+> +  preBuild = ''
+> +    # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
 
-diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-index 7ba34b401a10..0cf2ca404349 100644
---- a/pkgs/by-name/lu/luau-lsp/package.nix
-+++ b/pkgs/by-name/lu/luau-lsp/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau-lsp";
--  version = "1.58.0";
-+  version = "1.59.0";
- 
-   src = fetchFromGitHub {
-     owner = "JohnnyMorganz";
-     repo = "luau-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-6+GVyUSDsv9INoivIsiO+eoBZvueLeDGA/9Lc2l7xRk=";
-+    hash = "sha256-hd1yQ+VJenmBk2WIjO7tFdoyJ8jIq6248ljz9T6c4Vc=";
-     fetchSubmodules = true;
-   };
- 
+Add `dart-sass` to `nativeBuildInputs` and use
+```nix
+postPatch = ''
+  echo "export const compilerCommand = ['dart-sass'];" > node_modules/sass-embedded/dist/lib/src/compiler-path.js
+'';
+```
+mealie-frontend does something similar but more brittle
