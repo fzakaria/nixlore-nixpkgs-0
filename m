@@ -1,70 +1,71 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] folly: inline patch due errors fetching from AUR
-Date: Mon, 29 Dec 2025 15:53:27 +0000
-Message-ID: <475079.patch.280547f78bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] w3m: inline patch due to errors fetching from AUR
+Date: Mon, 29 Dec 2025 15:53:28 +0000
+Message-ID: <475079.patch.3233564c896c@nixpkgs.nixlore.dev>
 In-Reply-To: <475079@nixpkgs.nixlore.dev>
 References: <475079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/280547f78bf498241f517d85fb566914a5eb61ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079/commits/3233564c896cd4f4d261900fffd231b01f64ff2f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d968f1be326bac4374c0e553958ba6511731ea3e)
+(cherry picked from commit 38b7d078e6c742994d1d67fa1ff772140cf4b612)
 ---
- pkgs/by-name/fo/folly/folly-fix-glog-0.7.patch | 18 ++++++++++++++++++
- pkgs/by-name/fo/folly/package.nix              |  7 +------
- 2 files changed, 19 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/fo/folly/folly-fix-glog-0.7.patch
+ pkgs/by-name/w3/w3m/https.patch | 19 +++++++++++++++++++
+ pkgs/by-name/w3/w3m/package.nix |  7 +------
+ 2 files changed, 20 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/w3/w3m/https.patch
 
-diff --git a/pkgs/by-name/fo/folly/folly-fix-glog-0.7.patch b/pkgs/by-name/fo/folly/folly-fix-glog-0.7.patch
+diff --git a/pkgs/by-name/w3/w3m/https.patch b/pkgs/by-name/w3/w3m/https.patch
 new file mode 100644
-index 000000000000..4f03cf1541da
+index 000000000000..31286a70d5ae
 --- /dev/null
-+++ b/pkgs/by-name/fo/folly/folly-fix-glog-0.7.patch
-@@ -0,0 +1,18 @@
-+diff --git a/CMake/folly-deps.cmake b/CMake/folly-deps.cmake
-+index c72273a73..d0408f2b3 100644
-+--- a/CMake/folly-deps.cmake
-++++ b/CMake/folly-deps.cmake
-+@@ -61,10 +61,9 @@ if(LIBGFLAGS_FOUND)
-+   set(FOLLY_LIBGFLAGS_INCLUDE ${LIBGFLAGS_INCLUDE_DIR})
-+ endif()
-+ 
-+-find_package(Glog MODULE)
-+-set(FOLLY_HAVE_LIBGLOG ${GLOG_FOUND})
-+-list(APPEND FOLLY_LINK_LIBRARIES ${GLOG_LIBRARY})
-+-list(APPEND FOLLY_INCLUDE_DIRECTORIES ${GLOG_INCLUDE_DIR})
-++find_package(Glog CONFIG REQUIRED)
-++set(FOLLY_HAVE_LIBGLOG True)
-++list(APPEND FOLLY_LINK_LIBRARIES glog::glog)
-+ 
-+ find_package(LibEvent MODULE REQUIRED)
-+ list(APPEND FOLLY_LINK_LIBRARIES ${LIBEVENT_LIB})
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 2e6584d32482..eca0493cc2f0 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -3,7 +3,6 @@
++++ b/pkgs/by-name/w3/w3m/https.patch
+@@ -0,0 +1,19 @@
++Fedora patch; see https://bugzilla.redhat.com/show_bug.cgi?id=707994
++
++--- old/url.c	2011-01-04 14:52:24.000000000 +0530
+++++ new/url.c	2011-09-02 18:25:43.305652690 +0530
++@@ -82,11 +82,11 @@
++     {"ftp", SCM_FTP},
++     {"local", SCM_LOCAL},
++     {"file", SCM_LOCAL},
++-    /*  {"exec", SCM_EXEC}, */
+++    {"exec", SCM_EXEC}, 
++     {"nntp", SCM_NNTP},
++-    /*  {"nntp", SCM_NNTP_GROUP}, */
+++    {"nntp", SCM_NNTP_GROUP}, 
++     {"news", SCM_NEWS},
++-    /*  {"news", SCM_NEWS_GROUP}, */
+++    {"news", SCM_NEWS_GROUP}, 
++     {"data", SCM_DATA},
++ #ifndef USE_W3MMAILER
++     {"mailto", SCM_MAILTO},
+diff --git a/pkgs/by-name/w3/w3m/package.nix b/pkgs/by-name/w3/w3m/package.nix
+index c9d00588502a..73e82859bf63 100644
+--- a/pkgs/by-name/w3/w3m/package.nix
++++ b/pkgs/by-name/w3/w3m/package.nix
+@@ -2,7 +2,6 @@
+   lib,
    stdenv,
- 
-   fetchFromGitHub,
+   fetchFromSourcehut,
 -  fetchpatch,
+   ncurses,
+   boehmgc,
+   gettext,
+@@ -66,11 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   cmake,
-   ninja,
-@@ -139,11 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./char_traits.patch
- 
-     # <https://github.com/facebook/folly/issues/2171>
+   patches = [
+     ./RAND_egd.libressl.patch
 -    (fetchpatch {
--      name = "folly-fix-glog-0.7.patch";
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-cmake-find-glog.patch?h=folly&id=4b68f47338d4b20111e3ffa1291433120bb899f0";
--      hash = "sha256-QGNpS5UNEm+0PW9+agwUVILzpK9t020KXDGyP03OAwE=";
+-      name = "https.patch";
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/https.patch?h=w3m-mouse&id=5b5f0fbb59f674575e87dd368fed834641c35f03";
+-      sha256 = "08skvaha1hjyapsh8zw5dgfy433mw2hk7qy9yy9avn8rjqj7kjxk";
 -    })
-+    ./folly-fix-glog-0.7.patch
++    ./https.patch
+   ];
  
-     # Fix a GCC‐incompatible use of a private trait.
-     #
+   postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
