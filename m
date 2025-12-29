@@ -1,41 +1,24 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teleport_17: 17.7.9 -> 17.7.12
-Date: Mon, 29 Dec 2025 12:24:32 +0000
-Message-ID: <475024.patch.307bc26cf073@nixpkgs.nixlore.dev>
-In-Reply-To: <475024@nixpkgs.nixlore.dev>
-References: <475024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/roundcube: round max attachment size to next integer
+Date: Mon, 29 Dec 2025 12:25:28 +0000
+Message-ID: <475025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475024/commits/307bc26cf0739050b2daaf7a2d4a81ec6c23303f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475025
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/gravitational/teleport/releases/tag/v17.7.10 https://github.com/gravitational/teleport/releases/tag/v17.7.11 https://github.com/gravitational/teleport/releases/tag/v17.7.12
-Diff: https://github.com/gravitational/teleport/compare/v17.7.9...v17.7.12
-(cherry picked from commit 213754cda6f36f64c87deab46041ffa2bfd4b733)
----
- pkgs/by-name/te/teleport_17/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #473031.
 
-diff --git a/pkgs/by-name/te/teleport_17/package.nix b/pkgs/by-name/te/teleport_17/package.nix
-index 319353958544..6bc5efd1add4 100644
---- a/pkgs/by-name/te/teleport_17/package.nix
-+++ b/pkgs/by-name/te/teleport_17/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- buildTeleport {
--  version = "17.7.9";
--  hash = "sha256-qS0QWSbhyhBEJTEcJGEbomhsH4hkcLYJlvsaQeBIH7A=";
--  vendorHash = "sha256-ZxJPzqvSGjc4AS5CPuSKCLWVvqcpqlMUUMtSqWn37o0=";
-+  version = "17.7.12";
-+  hash = "sha256-o4bepzHmPx9TfDBz0QsqQ9nd8o/WV1UTRDBnT1wM2yE=";
-+  vendorHash = "sha256-m4oeFuH+60UFBkK6BHil4X8BSHwCVrCJ0i0b5eNJLYE=";
-   cargoHash = "sha256-qz8gkooQTuBlPWC4lHtvBQpKkd+nEZ0Hl7AVg9JkPqs=";
--  pnpmHash = "sha256-+240TF1+wHw2HIt4GrhnknL3yxLqQbO+atNUkf/vh6Q=";
-+  pnpmHash = "sha256-I+uNfC9aAuFuCqRFdp442pW25F1G7rZwl+1s00i/wq0=";
- 
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_95;
-   inherit buildGoModule withRdpClient extPatches;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475025
+base-commit: 2f08e4731baaceecac9d2c43a60c4c60901ee8b3
