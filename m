@@ -1,26 +1,25 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter: master -> main update
-Date: Mon, 29 Dec 2025 15:26:05 +0000
-Message-ID: <470883.c3696816882@nixpkgs.nixlore.dev>
-In-Reply-To: <470883@nixpkgs.nixlore.dev>
-References: <470883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rtkit: 0.13 -> 0.14, refactor; nixos/rtkit: refactor
+Date: Mon, 29 Dec 2025 15:41:00 +0000
+Message-ID: <470633.rc2651235869@nixpkgs.nixlore.dev>
+In-Reply-To: <470633.rc2649681353@nixpkgs.nixlore.dev>
+References: <470633@nixpkgs.nixlore.dev> <470633.rc2649681353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470883#issuecomment-3696816882
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470633#discussion_r2651235869
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the problematic query and opened a PR with a fix: 
+> diff --git a/pkgs/by-name/rt/rtkit/package.nix b/pkgs/by-name/rt/rtkit/package.nix
+> @@ -52,14 +49,23 @@ stdenv.mkDerivation {
+>      "-Dsystemd_systemunitdir=${placeholder "out"}/etc/systemd/system"
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace meson.build \
+> +      --replace-fail "sysusersdir = '''" \
+> +      "sysusersdir = '${placeholder "out"}/lib/sysusers.d'"
 
-- https://github.com/nvim-treesitter/nvim-treesitter/pull/8378
-
-> Are you talking about syntax highlighting or LSP/auto-formatting/etc? The latter is expected to be slow
-
-Tree-sitter related features in general.
-For example, the `vim-matchup` plugin is really slow in large Nix files. But I have a noticeable performance degradation in large files without any plugins and tree-sitter based syntax highlighting enabled.
-
-> My colorscheme (catppuccin) doesn't even bother setting colors for non-treesitter highlighting :( (or sets it incorrectly)
-
-I use catppuccin too. I just disable all syntax highlighting and tree-sitter related things in large files.
+Done.
