@@ -1,52 +1,28 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.7 -> 0.0.8
-Date: Mon, 29 Dec 2025 14:55:58 +0000
-Message-ID: <475061.c3696746210@nixpkgs.nixlore.dev>
-In-Reply-To: <475061@nixpkgs.nixlore.dev>
-References: <475061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-errorlint: 1.8.0 -> 1.9.0
+Date: Mon, 29 Dec 2025 14:56:20 +0000
+Message-ID: <475062.c3696746979@nixpkgs.nixlore.dev>
+In-Reply-To: <475062@nixpkgs.nixlore.dev>
+References: <475062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475061#issuecomment-3696746210
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475062#issuecomment-3696746979
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@polyfloyd wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: polyfloyd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: polyfloyd is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 475061`
-Commit: `9b99e40a9b6a51fd7caa6c44049babe4921adde3`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- ty
-
----
-
-Error logs: `x86_64-linux`
-
-ty
-<pre>test user_configuration ... ok
-test python_environment::check_venv_resolution_without_working_venv ... ok
-test test_quiet_output ... ok
-test python_environment::check_venv_resolution_with_working_venv ... ok
-
-failures:
-
----- python_environment::ty_environment_and_discovered_venv stdout ----
-
-thread &#x27;python_environment::ty_environment_and_discovered_venv&#x27; (15753) panicked at /build/ty-0.0.8-vendor/insta-cmd-0.6.0/src/spawn.rs:103:27:
-called `Result::unwrap()` on an `Err` value: Os { code: 26, kind: ExecutableFileBusy, message: &quot;Text file busy&quot; }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-failures:
-    python_environment::ty_environment_and_discovered_venv
-
-test result: FAILED. 94 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.66s
-
-error: test failed, to rerun pass `-p ty --test cli`</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
