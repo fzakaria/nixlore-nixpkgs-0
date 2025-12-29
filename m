@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.emporia_vue: 0.11.2 -> 0.11.3
-Date: Mon, 29 Dec 2025 21:35:55 +0000
-Message-ID: <474984.r3616789490@nixpkgs.nixlore.dev>
-In-Reply-To: <474984@nixpkgs.nixlore.dev>
-References: <474984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioacaia: 0.1.17 -> 0.1.18
+Date: Mon, 29 Dec 2025 21:36:33 +0000
+Message-ID: <474994.r3616790799@nixpkgs.nixlore.dev>
+In-Reply-To: <474994@nixpkgs.nixlore.dev>
+References: <474994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474984#pullrequestreview-3616789490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474994#pullrequestreview-3616790799
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Relicensed to AGPL-3.0-only
