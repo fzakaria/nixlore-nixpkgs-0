@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] impala: 0.4.1 -> 0.6.0
-Date: Mon, 29 Dec 2025 20:36:19 +0000
-Message-ID: <475114.c3697496643@nixpkgs.nixlore.dev>
-In-Reply-To: <475114@nixpkgs.nixlore.dev>
-References: <475114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop grburst
+Date: Mon, 29 Dec 2025 20:37:01 +0000
+Message-ID: <475145.r3616711376@nixpkgs.nixlore.dev>
+In-Reply-To: <475145@nixpkgs.nixlore.dev>
+References: <475145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114#issuecomment-3697496643
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475145#pullrequestreview-3616711376
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BridgeSenseDev wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: BridgeSenseDev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: BridgeSenseDev is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
