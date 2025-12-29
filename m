@@ -1,16 +1,29 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence2: fix build process
-Date: Mon, 29 Dec 2025 14:26:39 +0000
-Message-ID: <474692.c3696674324@nixpkgs.nixlore.dev>
-In-Reply-To: <474692@nixpkgs.nixlore.dev>
-References: <474692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ezgzip: init at 0.2.3
+Date: Mon, 29 Dec 2025 14:37:08 +0000
+Message-ID: <474699.rc2651111400@nixpkgs.nixlore.dev>
+In-Reply-To: <474699.rc2650472234@nixpkgs.nixlore.dev>
+References: <474699@nixpkgs.nixlore.dev> <474699.rc2650472234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474692#issuecomment-3696674324
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474699#discussion_r2651111400
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems legit. Thanks!
-My PR was failing by some checks in pipelines
+> diff --git a/pkgs/development/ocaml-modules/ezgzip/default.nix b/pkgs/development/ocaml-modules/ezgzip/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  minimalOCamlVersion = "4.03.0";
+> +  src = fetchFromGitHub {
+> +    owner = "hcarty";
+> +    repo = "ezgzip";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-OQ4JT1pYkeJbi8iMGpcFp8j0DawZCguFfWQmJCwgUXQ=";
+> +  };
+> +  propagatedBuildInputs = [
+
+Will change that.
+
+Just out of curiosity. What is the advantage to using that release artifact over fetchFromGitHub?
