@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kirsch: 0.7.1 -> 0.7.2
-Date: Mon, 29 Dec 2025 01:45:28 +0000
-Message-ID: <474936.patch.8c1ca8b3f760@nixpkgs.nixlore.dev>
-In-Reply-To: <474936@nixpkgs.nixlore.dev>
-References: <474936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.makeVimPackageInfo: to help deal with plugin dependencies
+Date: Mon, 29 Dec 2025 01:49:49 +0000
+Message-ID: <474920.rc2650057092@nixpkgs.nixlore.dev>
+In-Reply-To: <474920.patch.84c982d44783@nixpkgs.nixlore.dev>
+References: <474920@nixpkgs.nixlore.dev> <474920.patch.84c982d44783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474936/commits/8c1ca8b3f760e26cc316eedee717a7cbe6aea05d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474920#discussion_r2650057092
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kirsch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -93,49 +90,36 @@ let
+> [...]
+> -          acc: p: if p.config != null then acc ++ [ p.config ] else acc
+> -        ) [ ] pluginsNormalized;
+> -
+>          # a limited RC script used only to generate the manifest for remote plugins
+>          manifestRc = "";
+> +
+> +        # plugin-related information
+> +        ppInfo = neovimUtils.makePackpathInfo finalAttrs.plugins;
 
-diff --git a/pkgs/by-name/ki/kirsch/package.nix b/pkgs/by-name/ki/kirsch/package.nix
-index 7549cb972203..e4a70e92ff86 100644
---- a/pkgs/by-name/ki/kirsch/package.nix
-+++ b/pkgs/by-name/ki/kirsch/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kirsch";
--  version = "0.7.1";
-+  version = "0.7.2";
- 
-   src = fetchzip {
-     url = "https://github.com/molarmanful/kirsch/releases/download/v${finalAttrs.version}/kirsch-release_v${finalAttrs.version}.zip";
--    hash = "sha256-10GuvGeiJAdMRnvBdyRojQwJ36CnlJ6cdj2jxcIQbZw=";
-+    hash = "sha256-olm6Q6xcfSEeWXToAs/kse9QNH8k87i8vaPblU6ICnk=";
-   };
- 
-   nativeBuildInputs = [ xorg.mkfontscale ];
+rename ppInfo to vimPackageInfo
