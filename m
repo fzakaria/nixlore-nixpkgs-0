@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.45.0 -> 1.45.1
-Date: Mon, 29 Dec 2025 09:03:42 +0000
-Message-ID: <474979.c3695900191@nixpkgs.nixlore.dev>
-In-Reply-To: <474979@nixpkgs.nixlore.dev>
-References: <474979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tmdbsimple: 2.9.2-unstable-2025-01-07 -> 2.9.1
+Date: Mon, 29 Dec 2025 09:04:23 +0000
+Message-ID: <474950.closed.1766999063@nixpkgs.nixlore.dev>
+In-Reply-To: <474950@nixpkgs.nixlore.dev>
+References: <474950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474979#issuecomment-3695900191
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474950
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
