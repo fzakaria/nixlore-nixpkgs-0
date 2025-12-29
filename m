@@ -1,43 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pycomm3: 1.2.14 -> 1.2.16
-Date: Mon, 29 Dec 2025 10:27:52 +0000
-Message-ID: <475005.patch.f3dbb4da2648@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pycomm3: modernize
+Date: Mon, 29 Dec 2025 10:27:53 +0000
+Message-ID: <475005.patch.b38447782668@nixpkgs.nixlore.dev>
 In-Reply-To: <475005@nixpkgs.nixlore.dev>
 References: <475005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475005/commits/f3dbb4da2648a58a20497e324d1cc3ba3cd74eaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475005/commits/b3844778266841d4721ddcd51d658f03367e9a5a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ottowayi/pycomm3/compare/v1.2.14...v1.2.16
-
-Changelog: https://github.com/ottowayi/pycomm3/releases/tag/v1.2.16
 ---
- pkgs/development/python-modules/pycomm3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pycomm3/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pycomm3/default.nix b/pkgs/development/python-modules/pycomm3/default.nix
-index 3b14843b68f3..23f6508e13e9 100644
+index 23f6508e13e9..7fac991ad082 100644
 --- a/pkgs/development/python-modules/pycomm3/default.nix
 +++ b/pkgs/development/python-modules/pycomm3/default.nix
-@@ -9,7 +9,7 @@
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "pycomm3";
--  version = "1.2.14";
-+  version = "1.2.16";
+@@ -12,8 +11,6 @@ buildPythonPackage rec {
+   version = "1.2.16";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
      owner = "ottowayi";
      repo = "pycomm3";
-     tag = "v${version}";
--    hash = "sha256-KdvmISMH2HHU8N665QevVw7q9Qs5CwjXxcWpLoziY/Y=";
-+    hash = "sha256-xcN0TKwWg23CDBmwMRZlPFuKYpeLg7KSXzhRtNuP6Ls=";
+@@ -37,7 +34,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python Ethernet/IP library for communicating with Allen-Bradley PLCs";
+     homepage = "https://github.com/ottowayi/pycomm3";
+-    changelog = "https://github.com/ottowayi/pycomm3/releases/tag/v${version}";
++    changelog = "https://github.com/ottowayi/pycomm3/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools ];
