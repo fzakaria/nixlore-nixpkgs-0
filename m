@@ -1,19 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "jakubrpawlowski" <jakubrpawlowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-26 -> GE-Proton10-27
-Date: Mon, 29 Dec 2025 16:36:08 +0000
-Message-ID: <473252.r3616288744@nixpkgs.nixlore.dev>
-In-Reply-To: <473252@nixpkgs.nixlore.dev>
-References: <473252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love: fix segfault on Darwin by using CMake build
+Date: Mon, 29 Dec 2025 16:48:12 +0000
+Message-ID: <473153.c3697017320@nixpkgs.nixlore.dev>
+In-Reply-To: <473153@nixpkgs.nixlore.dev>
+References: <473153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473252#pullrequestreview-3616288744
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473153#issuecomment-3697017320
+X-GitHub-Login: jakubrpawlowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested a few games, LGTM.
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Thank you for pointing that out! I restored those linux files (I made man page available on both linux and Darwin).
