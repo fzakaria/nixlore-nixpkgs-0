@@ -1,23 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zsnes, zsnes2: migrate to by-name
-Date: Sat, 13 Dec 2025 02:26:02 +0000
-Message-ID: <429088.rc2615998562@nixpkgs.nixlore.dev>
-In-Reply-To: <429088.patch.287ccef6844b@nixpkgs.nixlore.dev>
-References: <429088@nixpkgs.nixlore.dev> <429088.patch.287ccef6844b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitchat-tui: init at 0.1.0
+Date: Mon, 29 Dec 2025 23:42:54 +0000
+Message-ID: <429235.r3616932771@nixpkgs.nixlore.dev>
+In-Reply-To: <429235@nixpkgs.nixlore.dev>
+References: <429235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429088#discussion_r2615998562
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429235#pullrequestreview-3616932771
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsnes2/package.nix b/pkgs/by-name/zs/zsnes2/package.nix
-> @@ -64,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://github.com/xyproto/zsnes";
->      description = "Maintained fork of zsnes";
->      license = lib.licenses.gpl2Plus;
-> -    maintainers = [ ];
-> +    maintainers = with lib.maintainers; [ ];
+Approved.
 
-since this needs a rebase, maybe you can remove this unneeded change.
+lgtm
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
