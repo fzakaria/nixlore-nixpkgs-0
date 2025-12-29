@@ -1,51 +1,58 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ocamlPackages.ezgzip: init at 0.2.3 #474699
-Date: Mon, 29 Dec 2025 17:59:09 +0000
-Message-ID: <475101.c3697151626@nixpkgs.nixlore.dev>
-In-Reply-To: <475101@nixpkgs.nixlore.dev>
-References: <475101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vulkanscenegraph: init at 1.1.12
+Date: Mon, 29 Dec 2025 17:59:21 +0000
+Message-ID: <475105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475101#issuecomment-3697151626
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475105
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Vulkan & C++17 based Scene Graph Project:
+- http://www.vulkanscenegraph.org/
+- https://github.com/vsg-dev/VulkanSceneGraph
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+[![Packaging status](https://repology.org/badge/tiny-repos/vulkanscenegraph.svg)](https://repology.org/project/vulkanscenegraph/versions)
 
-Command: `nixpkgs-review pr 475101`
-Commit: [`187680bd0d524ff8dd5b738f2d981e330f0c38bf`](https://github.com/NixOS/nixpkgs/commit/187680bd0d524ff8dd5b738f2d981e330f0c38bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/187680bd0d524ff8dd5b738f2d981e330f0c38bf..pull/475101/head))
-Merge: [`55f275a8aec848b7601c499c6d7bac8a647d47e0`](https://github.com/NixOS/nixpkgs/commit/55f275a8aec848b7601c499c6d7bac8a647d47e0)
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20579193214
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- ocamlPackages.ezgzip
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ocamlPackages.ezgzip
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ocamlPackages.ezgzip
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ocamlPackages.ezgzip
+GitHub: https://github.com/NixOS/nixpkgs/pull/475105
+base-commit: c10e9960ea0dca71903502fc9c5c5535fec5e8ab
