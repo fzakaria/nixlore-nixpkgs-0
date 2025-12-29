@@ -1,35 +1,66 @@
 From: "Hawken Rives" <honk@eml.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hawkrives
-Date: Mon, 29 Dec 2025 06:15:21 +0000
-Message-ID: <474976.patch.a217ccc918c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] t2sz: init at 1.1.2
+Date: Mon, 29 Dec 2025 06:15:22 +0000
+Message-ID: <474976.patch.6e5343644c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <474976@nixpkgs.nixlore.dev>
 References: <474976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474976/commits/a217ccc918c91219cc134539d8188b4d89366edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474976/commits/6e5343644c3a239c14f3d737e9734362d4c50e94
 X-GitHub-Login: hawkrives
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/t2/t2sz/package.nix | 41 ++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/t2/t2sz/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 66f7345251c0..6b8f233f676f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10261,6 +10261,12 @@
-     githubId = 79340822;
-     keys = [ { fingerprint = "3582 5B85 66C8 4F36 45C7  EC42 809F 7938 9CB1 8650"; } ];
-   };
-+  hawkrives = {
-+    email = "honk@eml.cc";
-+    github = "hawkrives";
-+    githubId = 464441;
-+    name = "Hawken Rives";
+diff --git a/pkgs/by-name/t2/t2sz/package.nix b/pkgs/by-name/t2/t2sz/package.nix
+new file mode 100644
+index 000000000000..67c6002f8c27
+--- /dev/null
++++ b/pkgs/by-name/t2/t2sz/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  zstd,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "t2sz";
++  version = "1.1.2";
++
++  src = fetchFromGitHub {
++    owner = "martinellimarco";
++    repo = "t2sz";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-RX652UNmPJog2n8onkPDD/uXfNASur/dD2F1lPHj1vE=";
 +  };
-   hawkw = {
-     email = "eliza@elizas.website";
-     github = "hawkw";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    zstd
++  ];
++
++  meta = {
++    description = "Compress files into seekable zstd, with special handling for tar archives";
++    longDescription = ''
++      t2sz compresses files into seekable zstd format by splitting them into multiple frames.
++      For tar archives, it compresses each file in the archive into an independent frame,
++      enabling fast seeking and extraction of individual files without decompressing the entire archive.
++    '';
++    homepage = "https://github.com/martinellimarco/t2sz";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ hawkrives ];
++    mainProgram = "t2sz";
++    platforms = lib.platforms.unix;
++  };
++})
