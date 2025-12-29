@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lixPackageSets.git: 2.95.0-pre-20251121_b707403a3080 -> 2.95.0-pre-20251219_c1debca36b9e
-Date: Mon, 29 Dec 2025 18:33:13 +0000
-Message-ID: <466226.reopened.1767033193@nixpkgs.nixlore.dev>
-In-Reply-To: <466226@nixpkgs.nixlore.dev>
-References: <466226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pyspread: fix, adopt, modernize
+Date: Mon, 29 Dec 2025 23:39:55 +0000
+Message-ID: <466075.rc2651945492@nixpkgs.nixlore.dev>
+In-Reply-To: <466075.patch.dbeb746d5519@nixpkgs.nixlore.dev>
+References: <466075@nixpkgs.nixlore.dev> <466075.patch.dbeb746d5519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466226
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466075#discussion_r2651945492
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/py/pyspread/package.nix b/pkgs/by-name/py/pyspread/package.nix
+> @@ -65,6 +75,8 @@ python3.pkgs.buildPythonApplication {
+>      })
+>    ];
+>  
+> +  makeWrapperArgs = [ "--set R_HOME ${R}/lib/R" ];
+
+```suggestion
+  makeWrapperArgs = [ "--set R_HOME ${lib.getLib R}/lib/R" ];
+```
