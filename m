@@ -1,15 +1,15 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2025-11-18 -> 0-unstable-2025-12-12
-Date: Mon, 29 Dec 2025 22:49:56 +0000
-Message-ID: <470911.merged.1767048596@nixpkgs.nixlore.dev>
-In-Reply-To: <470911@nixpkgs.nixlore.dev>
-References: <470911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.1.0 -> 5.2.0
+Date: Mon, 29 Dec 2025 22:51:33 +0000
+Message-ID: <470615.merged.1767048693@nixpkgs.nixlore.dev>
+In-Reply-To: <470615@nixpkgs.nixlore.dev>
+References: <470615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470615
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 325132b98afe49f530c0a2c2c0741d3830d03da9.
+Merged into master as 7267b84c21dbf72ab05356b75d64c1899aca6cd4.
