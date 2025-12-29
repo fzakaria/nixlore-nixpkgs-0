@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ftxui: modernize
-Date: Mon, 29 Dec 2025 16:36:55 +0000
-Message-ID: <475088.patch.fdddffc6cd49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] json-tui: init at 1.4.1
+Date: Mon, 29 Dec 2025 16:36:56 +0000
+Message-ID: <475088.patch.5ab97caa36ec@nixpkgs.nixlore.dev>
 In-Reply-To: <475088@nixpkgs.nixlore.dev>
 References: <475088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475088/commits/fdddffc6cd496f2e2c2fbce3107355b3dc2da45a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475088/commits/5ab97caa36ec7d3fede895efdcd8574c6f674b1c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,82 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/ft/ftxui/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/by-name/js/json-tui/package.nix | 69 ++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/js/json-tui/package.nix
 
-diff --git a/pkgs/by-name/ft/ftxui/package.nix b/pkgs/by-name/ft/ftxui/package.nix
-index 01d2daab0689..70bfe592bc97 100644
---- a/pkgs/by-name/ft/ftxui/package.nix
-+++ b/pkgs/by-name/ft/ftxui/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/js/json-tui/package.nix b/pkgs/by-name/js/json-tui/package.nix
+new file mode 100644
+index 000000000000..852dba711ead
+--- /dev/null
++++ b/pkgs/by-name/js/json-tui/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  stdenv,
++  fetchpatch2,
++  fetchFromGitHub,
 +
-   cmake,
-   doxygen,
-   gbenchmark,
-@@ -9,14 +10,14 @@
-   gtest,
- }:
- 
--stdenv.mkDerivation rec {
++  cmake,
++  ftxui,
++  libargs,
++  nlohmann_json,
++  gtest,
++  gbenchmark,
++
++  versionCheckHook,
++}:
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "ftxui";
-   version = "6.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "ArthurSonzogni";
-     repo = "ftxui";
--    tag = "v${version}";
++  pname = "json-tui";
++  version = "1.4.1";
++
++  src = fetchFromGitHub {
++    owner = "ArthurSonzogni";
++    repo = "json-tui";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-plJxTLhOhUyuay5uYv4KLK9UTmM2vsoda+iDXVa4b+k=";
-   };
- 
-@@ -33,20 +34,20 @@ stdenv.mkDerivation rec {
-     gbenchmark
-   ];
- 
++    hash = "sha256-qS2EbCxH8sUUJMu5hwm1+Nu6SsJRfLReX56YSd1RZU4=";
++  };
++
++  patches = [
++    # fixes tests - https://github.com/ArthurSonzogni/json-tui/pull/37
++    (fetchpatch2 {
++      url = "https://github.com/ArthurSonzogni/json-tui/commit/645060a016c1e1ca84b9e1dc638a926415aaa5fe.patch?full_index=1";
++      hash = "sha256-8AZEZgU8HHyaasb/7LegSwRAMo1iyonv3XUY284nYKg=";
++    })
++  ];
++
++  strictDeps = true;
++
++  buildInputs = [
++    ftxui
++    libargs
++    nlohmann_json
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  checkInputs = [ gbenchmark ];
++
 +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 +
-   cmakeFlags = [
-     (lib.cmakeBool "FTXUI_BUILD_EXAMPLES" false)
-     (lib.cmakeBool "FTXUI_BUILD_DOCS" true)
--    (lib.cmakeBool "FTXUI_BUILD_TESTS" doCheck)
-+    (lib.cmakeBool "FTXUI_BUILD_TESTS" finalAttrs.doCheck)
-   ];
- 
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--
-   meta = {
-     homepage = "https://github.com/ArthurSonzogni/FTXUI";
--    changelog = "https://github.com/ArthurSonzogni/FTXUI/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ArthurSonzogni/FTXUI/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Functional Terminal User Interface library for C++";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ phanirithvij ];
-     platforms = lib.platforms.all;
-   };
--}
++  cmakeFlags = [
++    "-Wno-dev" # suppress cmake warning about deprecated usage
++    (lib.cmakeBool "JSON_TUI_BUILD_TESTS" finalAttrs.doCheck)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
++  ];
++
++  doInstallCheck = true;
++  versionCheckProgramArg = "--version";
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    homepage = "https://github.com/ArthurSonzogni/json-tui";
++    changelog = "https://github.com/ArthurSonzogni/json-tui/blob/v${finalAttrs.version}/CHANGELOG.md";
++    description = "JSON terminal UI made in C++";
++    license = lib.licenses.mit;
++    mainProgram = "json-tui";
++    maintainers = with lib.maintainers; [ phanirithvij ];
++    platforms = lib.platforms.all;
++  };
 +})
