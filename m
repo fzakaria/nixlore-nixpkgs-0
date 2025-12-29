@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tun2proxy: 0.7.18 -> 0.7.19
-Date: Mon, 29 Dec 2025 12:45:57 +0000
-Message-ID: <475033.patch.e163b364b7b3@nixpkgs.nixlore.dev>
-In-Reply-To: <475033@nixpkgs.nixlore.dev>
-References: <475033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: 1.34.3 -> 1.35.0; vaultwarden.webvault: 2025.7.0.0 -> 2025.12.0
+Date: Mon, 29 Dec 2025 12:46:07 +0000
+Message-ID: <474836.c3696432366@nixpkgs.nixlore.dev>
+In-Reply-To: <474836@nixpkgs.nixlore.dev>
+References: <474836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475033/commits/e163b364b7b30160a2ee091659c8e72a450005d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474836#issuecomment-3696432366
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tun2proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I've tested this and am currently running it on my own server without any noticeable issues
 
-diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
-index 3454f9bdedb0..40f205111f98 100644
---- a/pkgs/by-name/tu/tun2proxy/package.nix
-+++ b/pkgs/by-name/tu/tun2proxy/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tun2proxy";
--  version = "0.7.18";
-+  version = "0.7.19";
- 
-   src = fetchCrate {
-     pname = "tun2proxy";
-     inherit (finalAttrs) version;
--    hash = "sha256-abgknJuP0p5QS2iTyix0Uq6xiQkeTGK+M/weIHoZNgI=";
-+    hash = "sha256-mg1GGtWCjxSPhlb0pjFNPVTblZWfUXQa3643T9siD20=";
-   };
- 
--  cargoHash = "sha256-8DGlQCXXrq5s0TkqpWhgb2Gw1ve8LCxT0KNzZLvd0zY=";
-+  cargoHash = "sha256-ZoLy3iknPUq2OmXQUomVVWij+mexixB6eDvGhrlsWDk=";
- 
-   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
- 
+Have you tested the new OIDC functionality?
