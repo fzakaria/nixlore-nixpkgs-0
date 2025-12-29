@@ -1,65 +1,56 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.11.4 -> 0.12.2
-Date: Mon, 29 Dec 2025 17:03:52 +0000
-Message-ID: <475094.patch.aa9d04aed0b5@nixpkgs.nixlore.dev>
-In-Reply-To: <475094@nixpkgs.nixlore.dev>
-References: <475094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kew: 3.7.2 -> 3.7.3
+Date: Mon, 29 Dec 2025 17:09:05 +0000
+Message-ID: <475095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475094/commits/aa9d04aed0b5ef896ed8c4c758d65ced39515d17
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475095
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bottom/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+Diff: https://github.com/ravachol/kew/compare/v3.7.2...v3.7.3
+Changelog: https://github.com/ravachol/kew/releases/tag/v3.7.3
 
-diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index a524235e2078..18bc82b65b0c 100644
---- a/pkgs/by-name/bo/bottom/package.nix
-+++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-   autoAddDriverRunpath,
-@@ -11,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bottom";
--  version = "0.11.4";
-+  version = "0.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = "bottom";
-     tag = finalAttrs.version;
--    hash = "sha256-hyEYSkoV86BWVMjolU9IjU0rTABxE4ag26el0UydsFQ=";
-+    hash = "sha256-+VfXxLKIdrg+ytmx29TPm46t3yhAgqBSJ+ykiIjuNmA=";
-   };
- 
--  cargoHash = "sha256-VnpSgaBxSHJj+brMtNwmbrXUN9H3y0oinF8ya+vsl88=";
-+  cargoHash = "sha256-dvU/iAgLC0+l8FH1bnOdIvZrXHqltE1hMkf+IaLQZxE=";
- 
-   nativeBuildInputs = [
-     autoAddDriverRunpath
-@@ -38,9 +39,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --zsh target/tmp/bottom/completion/_btm
- 
-     install -Dm444 desktop/bottom.desktop -t $out/share/applications
--    install -Dm644 assets/icons/bottom.svg -t $out/share/icons/hicolor/scalable/apps
-+    install -Dm644 assets/icons/bottom-system-monitor.svg -t $out/share/icons/hicolor/scalable/apps
-   '';
- 
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # fails to get list of processes due to sandboxing, this functionality works at runtime
-+    "--skip=collection::tests::test_data_collection"
-+  ];
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [
-     versionCheckHook
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475095
+base-commit: 2d073454cb83b6030b623cad14cfa5485e5ff81b
