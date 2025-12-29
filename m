@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
-Date: Mon, 29 Dec 2025 22:16:39 +0000
-Message-ID: <475163.rc2651863015@nixpkgs.nixlore.dev>
-In-Reply-To: <475163.patch.2cb47c693133@nixpkgs.nixlore.dev>
-References: <475163@nixpkgs.nixlore.dev> <475163.patch.2cb47c693133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-tests: 1.1.1 -> 1.1.2
+Date: Mon, 29 Dec 2025 22:17:56 +0000
+Message-ID: <475133.c3697655581@nixpkgs.nixlore.dev>
+In-Reply-To: <475133@nixpkgs.nixlore.dev>
+References: <475133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475163#discussion_r2651863015
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475133#issuecomment-3697655581
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xray-tun/package.nix b/pkgs/by-name/xr/xray-tun/package.nix
-
-```suggestion
-})
-```
+Merged into #474189
