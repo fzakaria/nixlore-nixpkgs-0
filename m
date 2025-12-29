@@ -1,17 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: move toPythonApplications from by-name to avoid override weirdness
-Date: Mon, 29 Dec 2025 09:16:29 +0000
-Message-ID: <473624.c3695929599@nixpkgs.nixlore.dev>
-In-Reply-To: <473624@nixpkgs.nixlore.dev>
-References: <473624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix nolibc build
+Date: Mon, 29 Dec 2025 09:25:03 +0000
+Message-ID: <473755.rc2650541230@nixpkgs.nixlore.dev>
+In-Reply-To: <473755.rc2648433746@nixpkgs.nixlore.dev>
+References: <473755@nixpkgs.nixlore.dev> <473755.rc2648433746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473624#issuecomment-3695929599
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473755#discussion_r2650541230
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See reason for [8019b2d](https://github.com/NixOS/nixpkgs/commit/8019b2dfe50cc0df0e549cc33d09d6acc868bb3b) in #454559 discussion and specifically [#454559 (comment)](https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2479168948). This commit allows all arguments to be overriden again
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -61,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+>          ''
+>          + ''
+>            cp -r ${monorepoSrc}/compiler-rt "$out"
+> +          cp -r ${monorepoSrc}/llvm "$out"
 
-Just because a migration in one direction breaks the override interface we don't need to immediately migrate everything in the other direction. Since that override interface was not there to begin with, nobody is relying on it right now. Or in other words: The comment you referenced pointed out two problems: The *removal* of the existing override interface without replacement - and the fact that after the migration, there is no proper override interface for these packages. Both are problems, but only the latter is the case here, and I don't think it warrants this kind of migration right now.
+Unlikely; compiler-rt is for runtime things, rather than llvm infrastructure. My expectation is that this is needed for various cmake infrastructure or common definitions. You can see the warning in the OP's screenshot showing that the non-monorepo layout where the llvm directory is missing is not a supported layout in LLVM.
