@@ -1,44 +1,32 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tensorflow-probability: unbreak build with bazel 7
-Date: Mon, 29 Dec 2025 20:02:45 +0000
-Message-ID: <475141.patch.c4916f86c931@nixpkgs.nixlore.dev>
-In-Reply-To: <475141@nixpkgs.nixlore.dev>
-References: <475141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] impala: 0.4.1 -> 0.6.0
+Date: Mon, 29 Dec 2025 20:05:04 +0000
+Message-ID: <475114.c3697390880@nixpkgs.nixlore.dev>
+In-Reply-To: <475114@nixpkgs.nixlore.dev>
+References: <475114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475141/commits/c4916f86c9316c9db3f890ea8a327bab25dc28e5
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114#issuecomment-3697390880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tensorflow-probability/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@BridgeSenseDev wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
-index 9e23f1c0e5a2..755a7bee60c7 100644
---- a/pkgs/development/python-modules/tensorflow-probability/default.nix
-+++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
-@@ -78,10 +78,12 @@ let
-     bazel = bazel;
- 
-     bazelTargets = [ ":pip_pkg" ];
-+    bazelFlags = [ "--noenable_bzlmod" ];
-+    removeRulesCC = false;
-     LIBTOOL = lib.optionalString stdenv.hostPlatform.isDarwin "${cctools}/bin/libtool";
- 
-     fetchAttrs = {
--      sha256 = "sha256-TbWcWYidyXuAMgBnO2/k0NKCzc4wThf2uUeC3QxdBJY=";
-+      sha256 = "sha256-7sPdIHWNFn13eaUanFgN988hFAwGnlU6cxmHOJUDpiQ=";
-     };
- 
-     buildAttrs = {
-@@ -146,7 +148,5 @@ buildPythonPackage {
-     changelog = "https://github.com/tensorflow/probability/releases/tag/v${version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
--    # Needs update for Bazel 7.
--    broken = true;
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: BridgeSenseDev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: BridgeSenseDev is a maintainer of all touched packages.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - nydragon
+
+:x: Pull Request could not be merged (#305350)
