@@ -1,19 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.beets: allow to override passthru
-Date: Mon, 29 Dec 2025 15:36:01 +0000
-Message-ID: <467091.c3696838805@nixpkgs.nixlore.dev>
-In-Reply-To: <467091@nixpkgs.nixlore.dev>
-References: <467091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.vllm: 0.11.2 -> 0.13.0
+Date: Mon, 29 Dec 2025 17:42:51 +0000
+Message-ID: <467418.c3697123720@nixpkgs.nixlore.dev>
+In-Reply-To: <467418@nixpkgs.nixlore.dev>
+References: <467418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467091#issuecomment-3696838805
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467418#issuecomment-3697123720
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn you are right. I'm sorry about that and I wish Python packages had a `.overrideAttrs(final: prev:` style overriding possible...
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/issues/258246
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm open to implementing a workaround just for beets though.
+Command: `nixpkgs-review pr 467418`
+Commit: `2def1cef7a58344733a36b80198e68b194595d76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
