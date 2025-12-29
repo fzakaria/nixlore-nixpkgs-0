@@ -1,15 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] freetube: 0.23.12 -> 0.23.12-unstable-2025-12-13
-Date: Mon, 29 Dec 2025 09:59:16 +0000
-Message-ID: <474993.merged.1767002356@nixpkgs.nixlore.dev>
-In-Reply-To: <474993@nixpkgs.nixlore.dev>
-References: <474993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpanel: 0-unstable-2025-11-07 -> 0-unstable-2025-12-24
+Date: Mon, 29 Dec 2025 10:00:36 +0000
+Message-ID: <474964.c3696039826@nixpkgs.nixlore.dev>
+In-Reply-To: <474964@nixpkgs.nixlore.dev>
+References: <474964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474993
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474964#issuecomment-3696039826
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 07d224fb9efbf075e672b06323d4f724f32f297f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474964`
+Commit: `8895e033a95b2e787e8896e7b9e04adbce163034`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprpanel
