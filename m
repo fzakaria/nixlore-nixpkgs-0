@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "l4l4l4l4" <l4l4l4l4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.funsor: fix build with recent torch
-Date: Mon, 29 Dec 2025 22:39:30 +0000
-Message-ID: <475165.c3697686982@nixpkgs.nixlore.dev>
-In-Reply-To: <475165@nixpkgs.nixlore.dev>
-References: <475165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
+Date: Mon, 29 Dec 2025 22:41:26 +0000
+Message-ID: <475163.rc2651890814@nixpkgs.nixlore.dev>
+In-Reply-To: <475163.rc2651861166@nixpkgs.nixlore.dev>
+References: <475163@nixpkgs.nixlore.dev> <475163.rc2651861166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165#issuecomment-3697686982
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475163#discussion_r2651890814
+X-GitHub-Login: l4l4l4l4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-┃ error: hash mismatch in fixed-output derivation '/nix/store/6x7fpys0lkkjcxhbjj2z035pzwsf4hw2-c5e2a48d73cad4e98058147af4090171272a44e5.patch.drv':
-┃          specified: sha256-sB377diX+fIX9wWC9kvNU9MUaczTAi3+L5nlNL9Ml1Y=
-┃             got:    sha256-sTR+hbJtS0Th5sIqlvB2bReEC0wnEbnB7gAiZKiqjAQ=
-```
+> diff --git a/pkgs/by-name/xr/xray-tun/package.nix b/pkgs/by-name/xr/xray-tun/package.nix
+
+had to fix mock tests upstream first. there isn't a tag in which the fix is present
