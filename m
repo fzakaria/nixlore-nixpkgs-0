@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-errorlint: 1.8.0 -> 1.9.0
-Date: Mon, 29 Dec 2025 14:45:45 +0000
-Message-ID: <475062.patch.ac42a704a1c1@nixpkgs.nixlore.dev>
-In-Reply-To: <475062@nixpkgs.nixlore.dev>
-References: <475062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: use rev instead of tag
+Date: Mon, 29 Dec 2025 14:45:56 +0000
+Message-ID: <475060.c3696723548@nixpkgs.nixlore.dev>
+In-Reply-To: <475060@nixpkgs.nixlore.dev>
+References: <475060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475062/commits/ac42a704a1c1a71f3b4835ce4c353769820c3ec1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475060#issuecomment-3696723548
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-errorlint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I suspect that the intention is to download `https://github.com/postgres/postgres/archive/REL_18_1.tar.gz` rather than `https://github.com/postgres/postgres/archive/refs/tags/REL_18_1.tar.gz`.
 
-diff --git a/pkgs/by-name/go/go-errorlint/package.nix b/pkgs/by-name/go/go-errorlint/package.nix
-index 732ae6ea64c4..8353d8f6d9cb 100644
---- a/pkgs/by-name/go/go-errorlint/package.nix
-+++ b/pkgs/by-name/go/go-errorlint/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule rec {
-   pname = "go-errorlint";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "polyfloyd";
-     repo = "go-errorlint";
-     rev = "v${version}";
--    hash = "sha256-jczsgZAC90f2Kkrwpb9oeoK1HtlFDLOjqlexn9v5ojk=";
-+    hash = "sha256-79hbXvLnlry2j1mmeHoEx1PRIRd0iRbzN6BDnUyFV+4=";
-   };
- 
--  vendorHash = "sha256-smOu92BigepCH02qm2Im3T65nUoR/IYhWTjhnjRPppA=";
-+  vendorHash = "sha256-U/19X5iY7IHOHkbTADT4ueCJBPh/ryI4PCfg8ZbMLzU=";
- 
-   ldflags = [
-     "-s"
+Nope, that's not the intention. The code is exactly as intended.
+
+We want to use the tag - but for a few days before each new release, we pin a specific commit instead of the tag.
