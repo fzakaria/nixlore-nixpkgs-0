@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
-Date: Mon, 29 Dec 2025 13:15:04 +0000
-Message-ID: <474847.merged.1767014104@nixpkgs.nixlore.dev>
-In-Reply-To: <474847@nixpkgs.nixlore.dev>
-References: <474847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: support vfs config file
+Date: Mon, 29 Dec 2025 13:15:45 +0000
+Message-ID: <475027.r3615849992@nixpkgs.nixlore.dev>
+In-Reply-To: <475027@nixpkgs.nixlore.dev>
+References: <475027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475027#pullrequestreview-3615849992
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e52efebcbc5462a710d592c849b1633c4b7254.
+Approved.
+
+LGTM
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
