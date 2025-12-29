@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 142.0.3595.94 -> 143.0.3650.66
-Date: Mon, 29 Dec 2025 14:31:45 +0000
-Message-ID: <475055.c3696686763@nixpkgs.nixlore.dev>
-In-Reply-To: <475055@nixpkgs.nixlore.dev>
-References: <475055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alice-tools: move to by-name, modernize
+Date: Mon, 29 Dec 2025 14:32:48 +0000
+Message-ID: <474910.rc2651103538@nixpkgs.nixlore.dev>
+In-Reply-To: <474910.r3616015308@nixpkgs.nixlore.dev>
+References: <474910@nixpkgs.nixlore.dev> <474910.r3616015308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475055#issuecomment-3696686763
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474910#discussion_r2651103538
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Daholli wants to merge this PR.
+> diff --git a/pkgs/by-name/al/alice-tools-gui/package.nix b/pkgs/by-name/al/alice-tools-gui/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  qt = if stdenv.hostPlatform.isDarwin then qt5 else qt6;
+> +  inherit (alice-tools)
+> +    src
+> +    version
+> +    meta
+> +    nativeBuildInputs
+> +    buildInputs
+> +    ;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Daholli is a maintainer of all touched packages.
+Do we *really* have to do it this way? This is essentially the same package, just a different variant of it. Duplicating it across multiple files seems silly.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Can't we keep it all in one file and have `override`s in `pkgs/top-level/all-packages.nix`?
