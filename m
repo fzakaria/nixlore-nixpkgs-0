@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: fix nolibc build
-Date: Mon, 29 Dec 2025 12:36:41 +0000
-Message-ID: <473755.merged.1767011801@nixpkgs.nixlore.dev>
-In-Reply-To: <473755@nixpkgs.nixlore.dev>
-References: <473755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: use tags instead of rev, remove unnecessary string interpolation
+Date: Mon, 29 Dec 2025 13:53:51 +0000
+Message-ID: <473846.c3696598166@nixpkgs.nixlore.dev>
+In-Reply-To: <473846@nixpkgs.nixlore.dev>
+References: <473846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473755
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846#issuecomment-3696598166
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 89719dc42d659537418b0c9fc5a0fa404234ead2.
+Regarding the `postgre-sql` that I didn't touch, it seems that [the comment](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/sql/postgresql/generic.nix#L192) is misleading.
+
+Evaluating the URL gives the same result, whether using rev = "refs/tags/... or tag = "...
+```
+ nix eval --impure --expr 'with import ./. {}; postgresql_18.src.url'
+"https://github.com/postgres/postgres/archive/refs/tags/REL_18_1.tar.gz"
+ nix eval --impure --expr 'with import <nixpkgs> {}; postgresql_18.src.url'
+"https://github.com/postgres/postgres/archive/refs/tags/REL_18_1.tar.gz"
+```
+EDIT: I misunderstood the comment ! They want to be able to reference actual git commits from time to time.
