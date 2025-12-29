@@ -1,56 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "not-my-profile" <not-my-profile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php82: 8.2.29 -> 8.2.30, fixes CVE-2025-14177, CVE-2025-14178, CVE-2025-14180, GHSA-www2-q4fc-65wf
-Date: Mon, 29 Dec 2025 18:27:49 +0000
-Message-ID: <475115.patch.9960abcf8fa6@nixpkgs.nixlore.dev>
-In-Reply-To: <475115@nixpkgs.nixlore.dev>
-References: <475115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cgit: add gitHttpBackend options
+Date: Mon, 29 Dec 2025 18:30:52 +0000
+Message-ID: <475112.c3697210733@nixpkgs.nixlore.dev>
+In-Reply-To: <475112@nixpkgs.nixlore.dev>
+References: <475112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475115/commits/9960abcf8fa651a48a1d4f43fd2a5ea7a4dffa46
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475112#issuecomment-3697210733
+X-GitHub-Login: not-my-profile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://www.php.net/ChangeLog-8.php#8.2.30
----
- pkgs/development/interpreters/php/8.2.nix |  4 ++--
- pkgs/top-level/php-packages.nix           | 10 ----------
- 2 files changed, 2 insertions(+), 12 deletions(-)
+Should we backport this with `checkExportOkFiles` defaulting to `false` to match the current behavior, and then remove the default in master for unstable/the next release? Then the release note could be simplified to say that the default has been removed. What do you think?
 
-diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
-index 6e33b3ba3c60..ecf54354a8b7 100644
---- a/pkgs/development/interpreters/php/8.2.nix
-+++ b/pkgs/development/interpreters/php/8.2.nix
-@@ -4,8 +4,8 @@ let
-   base = callPackage ./generic.nix (
-     _args
-     // {
--      version = "8.2.29";
--      hash = "sha256-UZeejRmMut4qrU/+n1PdPwT5YC0wieWXmYXgWK3kJnw=";
-+      version = "8.2.30";
-+      hash = "sha256-EEggtsj8lZ3eSzNCE19CvavyRuhpGKFjgaF9hEfIZvo=";
-     }
-   );
- in
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 5a2781659262..bd805eef0f1b 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -447,16 +447,6 @@ lib.makeScope pkgs.newScope (
-               configureFlags = [
-                 "--enable-dom"
-               ];
--              patches = lib.optionals (lib.versionOlder php.version "8.3") [
--                # Fix gh10234 test with libxml 2.15.0
--                (fetchpatch {
--                  url = "https://github.com/php/php-src/commit/d6e70e705323a50b616ffee9402245ab97de3e4e.patch";
--                  hash = "sha256-Axu09l3uQ83qe30aDsR+Bt29cJiF4mLknwDyQf94vic=";
--                  includes = [
--                    "ext/dom/tests/gh10234.phpt"
--                  ];
--                })
--              ];
-             }
-             {
-               name = "enchant";
+I feel quite strongly about removing the default at least for unstable/the next release since this just bit me and people that have been using the module should really take a look if they're currently making their private repos cloneable by anybody without realizing it.
