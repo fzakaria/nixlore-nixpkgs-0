@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-discord-presence: 0.9.1 -> 0.9.2
-Date: Mon, 29 Dec 2025 19:02:44 +0000
-Message-ID: <475012.merged.1767034964@nixpkgs.nixlore.dev>
-In-Reply-To: <475012@nixpkgs.nixlore.dev>
-References: <475012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mistral-vibe: init at 1.3.3
+Date: Mon, 29 Dec 2025 19:22:00 +0000
+Message-ID: <474854.r3616577397@nixpkgs.nixlore.dev>
+In-Reply-To: <474854@nixpkgs.nixlore.dev>
+References: <474854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475012
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474854#pullrequestreview-3616577397
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a5613be5c32e5ca0b8a20afdf644c69c6080fc0.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
