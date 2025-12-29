@@ -2,14 +2,14 @@ From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shoko: 5.1.0 -> 5.1.0-dev.149
 Date: Mon, 29 Dec 2025 10:10:18 +0000
-Message-ID: <474969.c3696061021@nixpkgs.nixlore.dev>
+Message-ID: <474969.closed.1767003018@nixpkgs.nixlore.dev>
 In-Reply-To: <474969@nixpkgs.nixlore.dev>
 References: <474969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474969#issuecomment-3696061021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474969
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a development version. Closing this PR
+Closed without merging.
