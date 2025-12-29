@@ -1,42 +1,45 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] inkscape: Improve shell
-Date: Mon, 29 Dec 2025 09:11:37 +0000
-Message-ID: <474995.patch.c47e0f21c52b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] inkscape: Fix Raster extensions
+Date: Mon, 29 Dec 2025 09:11:38 +0000
+Message-ID: <474995.patch.bb636865266a@nixpkgs.nixlore.dev>
 In-Reply-To: <474995@nixpkgs.nixlore.dev>
 References: <474995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474995/commits/c47e0f21c52bf9eb75904f19badb1e8584571078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474995/commits/bb636865266a082713b73b59d90e4e6973f5c7ad
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables better keyboard interaction, including a command history for `inkscape --shell`.
+Inkscape currently requires ImageMagick < 7:
+https://gitlab.com/inkscape/inkscape/-/issues/1294
 
-Introduced in Inkscape 1.1 but missed during update:
-https://gitlab.com/inkscape/inkscape/-/merge_requests/1495
+Let’s switch to GraphicsMagic, which still ships the old API, for now.
+This is required for the Raster extensions.
 ---
- pkgs/applications/graphics/inkscape/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/graphics/inkscape/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index d03f7d3bcf36..f8c18f091a2d 100644
+index f8c18f091a2d..a54fc5d1685c 100644
 --- a/pkgs/applications/graphics/inkscape/default.nix
 +++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -35,6 +35,7 @@
-   libXft,
-   libxml2,
-   libxslt,
-+  readline,
-   ninja,
-   perlPackages,
-   pkg-config,
-@@ -162,6 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libXft
-     libxml2
-     libxslt
-+    readline
-     perlPackages.perl
-     poppler
-     popt
+@@ -21,7 +21,7 @@
+   gtkmm3,
+   gtksourceview4,
+   gdk-pixbuf,
+-  imagemagick,
++  graphicsmagick,
+   lcms,
+   lib2geom,
+   libcdr,
+@@ -149,7 +149,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gsl
+     gtkmm3
+     gtksourceview4
+-    imagemagick
++    graphicsmagick
+     lcms
+     lib2geom
+     libcdr
