@@ -1,24 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "eightballocto" <eightballocto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixVersions.stable: nix_2_28 -> nix_2_31
-Date: Thu, 25 Dec 2025 05:10:02 +0000
-Message-ID: <440681.c3690934309@nixpkgs.nixlore.dev>
-In-Reply-To: <440681@nixpkgs.nixlore.dev>
-References: <440681@nixpkgs.nixlore.dev>
+Subject: Re: canon-cups-ufr2: error when processing prints
+Date: Mon, 29 Dec 2025 17:59:58 +0000
+Message-ID: <440634.c3697152936@nixpkgs.nixlore.dev>
+In-Reply-To: <440634@nixpkgs.nixlore.dev>
+References: <440634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440681#issuecomment-3690934309
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3697152936
+X-GitHub-Login: eightballocto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first error occurs again: function 'anonymous lambda' called with unexpected argument 'withAWS'.
+Seeing as this issue is still open, I believe I've pinpointed what's actually going on here. I'm surprised nobody caught this sooner, honestly.
 
-Config:
-```nix
-  nixpkgs.overlays = [
-    (_: prevPkgs: {
-      nix = prevPkgs.nixVersions.stable.overrideScope (final: prev: { nix-store = prev.nix-store.override { withAWS = false; }; });
-    })
-  ];
-```
+In [line 23 of canon-cups-ufr2](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/ca/canon-cups-ufr2/package.nix#L23) the dependency is specified as `libxml2` when it should be `libxml2_13`. The two packages were "split" after breaking changes were implemented to address critical security issues in the main `libxml2` package. The only reason why I really know this is because I had encountered the exact same error on Arch Linux and they had addressed this issue in a similar manner.
+
+Unfortunately, I'm unable to really submit a PR since I currently lack a proper dev environment, but I believe this is the pain point here and it also explains why previous generations from other users in this thread work.
