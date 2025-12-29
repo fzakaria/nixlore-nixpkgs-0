@@ -1,63 +1,53 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-12-22 -> 2025-12-29
-Date: Mon, 29 Dec 2025 17:33:34 +0000
-Message-ID: <475093.c3697106861@nixpkgs.nixlore.dev>
-In-Reply-To: <475093@nixpkgs.nixlore.dev>
-References: <475093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/alsa: add bluetooth support
+Date: Mon, 29 Dec 2025 17:33:38 +0000
+Message-ID: <475100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475093#issuecomment-3697106861
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475100
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested
+  - [x] `nixosTests.firefox`
+  - [x] `aplay -D bluealsa` with a bluetooth speaker
+  - [x] adjusting volume using `alsamixer -D bluealsa`
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 475093`
-Commit: [`c16d11c966aff5faf0e469d24e27e67c6cbf89c0`](https://github.com/NixOS/nixpkgs/commit/c16d11c966aff5faf0e469d24e27e67c6cbf89c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c16d11c966aff5faf0e469d24e27e67c6cbf89c0..pull/475093/head))
-Merge: [`69e5673c5a849a47e0a66fecc31553ed19c38eb0`](https://github.com/NixOS/nixpkgs/commit/69e5673c5a849a47e0a66fecc31553ed19c38eb0)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20578302919
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475100
+base-commit: ed9dd4fae0213f7e18938a744538329d73b1778c
