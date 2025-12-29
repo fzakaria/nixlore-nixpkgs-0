@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: 1.41.2 -> 1.42.0
-Date: Mon, 29 Dec 2025 21:20:17 +0000
-Message-ID: <474392.r3616770296@nixpkgs.nixlore.dev>
-In-Reply-To: <474392@nixpkgs.nixlore.dev>
-References: <474392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf: 0-unstable-2025-11-09 -> 0-unstable-2025-12-25
+Date: Mon, 29 Dec 2025 21:21:03 +0000
+Message-ID: <474533.merged.1767043263@nixpkgs.nixlore.dev>
+In-Reply-To: <474533@nixpkgs.nixlore.dev>
+References: <474533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474392#pullrequestreview-3616770296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474533
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ba690a18c1ae40a1d5ca9c9ab5a2988e3e28218f.
