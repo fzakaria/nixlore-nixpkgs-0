@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoko: 5.1.0 -> 5.1.0-dev.149
-Date: Mon, 29 Dec 2025 16:52:27 +0000
-Message-ID: <474969.c3697025451@nixpkgs.nixlore.dev>
-In-Reply-To: <474969@nixpkgs.nixlore.dev>
-References: <474969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] ocaml: fix build with gcc15 for version < 4.14
+Date: Mon, 29 Dec 2025 17:02:04 +0000
+Message-ID: <474970.merged.1767027724@nixpkgs.nixlore.dev>
+In-Reply-To: <474970@nixpkgs.nixlore.dev>
+References: <474970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474969#issuecomment-3697025451
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474970
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we somehow prevent these in the future?
+Merged into staging-next as ec1620c7a8a20f6ac8c9c65ea72c521b4f624052.
