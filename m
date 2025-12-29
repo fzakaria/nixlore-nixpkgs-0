@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] python3Packages.langchain*: fixes and updates; python3Packages.groq: 0.37.1 -> 1.0.0
-Date: Mon, 29 Dec 2025 22:38:02 +0000
-Message-ID: <474189.c3697685276@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 22:46:30 +0000
+Message-ID: <474189.c3697695540@nixpkgs.nixlore.dev>
 In-Reply-To: <474189@nixpkgs.nixlore.dev>
 References: <474189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474189#issuecomment-3697685276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474189#issuecomment-3697695540
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,20 +20,27 @@ Command: `nixpkgs-review pr 474189`
 Commit: `9f0509ef5556bd8c4f73ea5030e859949898003b`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 190 packages built:
+  :white_check_mark: 199 packages built:
 
+- alpaca
+- home-assistant-component-tests.tami4
 - lacus
 - lacus.dist
 - langgraph-cli (python313Packages.langgraph-cli)
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
 - mlflow-server
 - mlflow-server.dist
+- newelle
+- open-webui
+- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python312Packages.databricks-sdk
 - python312Packages.databricks-sdk.dist
+- python312Packages.executorch
+- python312Packages.executorch.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
 - python312Packages.groq
@@ -126,6 +133,8 @@ Commit: `9f0509ef5556bd8c4f73ea5030e859949898003b`
 - python312Packages.torchtune.dist
 - python313Packages.databricks-sdk
 - python313Packages.databricks-sdk.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
 - python313Packages.groq
