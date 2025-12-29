@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corosync: 3.1.9 -> 3.1.10
-Date: Mon, 29 Dec 2025 17:46:34 +0000
-Message-ID: <475102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corosync: 3.1.9 -> 3.1.10
+Date: Mon, 29 Dec 2025 17:46:35 +0000
+Message-ID: <475102.patch.2d471e0cfd61@nixpkgs.nixlore.dev>
+In-Reply-To: <475102@nixpkgs.nixlore.dev>
+References: <475102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475102/commits/2d471e0cfd61ff1881188863261a3961214b2617
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/corosync/corosync/releases/tag/v3.1.10
 
-The derivation is now built directly from the source repository, the existing tarballs source was not mentioned in the recent changelogs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The derivation is now built directly from the source repository,
+the existing tarballs source was not mentioned in the recent
+changelogs.
 ---
+ pkgs/by-name/co/corosync/package.nix | 27 +++++++++++----------------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475102
-base-commit: 3017d2b27b532d627c396a5351bee1c9d0e8b259
+diff --git a/pkgs/by-name/co/corosync/package.nix b/pkgs/by-name/co/corosync/package.nix
+index a885dd1e5a4f..75f057a357b8 100644
+--- a/pkgs/by-name/co/corosync/package.nix
++++ b/pkgs/by-name/co/corosync/package.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  fetchpatch2,
++  fetchFromGitHub,
++  autoreconfHook,
+   makeWrapper,
+   pkg-config,
+   kronosnet,
+@@ -24,24 +24,19 @@
+ let
+   inherit (lib) optional;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "corosync";
+-  version = "3.1.9";
++  version = "3.1.10";
+ 
+-  src = fetchurl {
+-    url = "http://build.clusterlabs.org/corosync/releases/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-IDNUu93uGpezxQoHbq6JxjX0Bt1nTMrvyUu5CSrNlTU=";
++  src = fetchFromGitHub {
++    owner = "corosync";
++    repo = "corosync";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9x19et+SEH+6Ufwx2MunQxX9wGfZgHCabd1IABTB8rk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "CVE-2025-30472.patch";
+-      url = "https://github.com/corosync/corosync/commit/7839990f9cdf34e55435ed90109e82709032466a.patch??full_index=1";
+-      hash = "sha256-EgGTfOM9chjLnb1QWNGp6IQQKQGdetNkztdddXlN/uo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
++    autoreconfHook
+     makeWrapper
+     pkg-config
+   ];
+@@ -112,4 +107,4 @@ stdenv.mkDerivation rec {
+       ryantm
+     ];
+   };
+-}
++})
