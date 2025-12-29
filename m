@@ -1,31 +1,28 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] microsoft-edge: add maintainer iedame
-Date: Mon, 29 Dec 2025 22:23:26 +0000
-Message-ID: <475166.patch.59d255c63fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <475166@nixpkgs.nixlore.dev>
-References: <475166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xray-tun: init at 0.0.8
+Date: Mon, 29 Dec 2025 22:23:46 +0000
+Message-ID: <475163.r3616834168@nixpkgs.nixlore.dev>
+In-Reply-To: <475163@nixpkgs.nixlore.dev>
+References: <475163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475166/commits/59d255c63fddbcdfaa155911ce7bc51e272a2fb4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475163#pullrequestreview-3616834168
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit feb35fd1f88d6241d98fa59bb7dbdc2688330b14)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 8f73972ffd68..37333dfe89be 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -274,6 +274,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       leleuvilela
-       bricklou
-       jonhermansen
-+      iedame
-     ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Welcome!
+
+- Please rebase, maintainer commit should go first, then the package contribution.
+- Clean/remove the third merge commit.
+- Run `nix fmt`
+
+---
+
+see [how-to-create-pull-requests](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests)
+
+> 2. Create a new Git branch, ideally such that:
+>    - The name of the branch hints at your change, e.g. `update-hello`.
