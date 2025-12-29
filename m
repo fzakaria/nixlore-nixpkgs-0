@@ -1,30 +1,15 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] feishin: add BatteredBunny as maintainer
-Date: Mon, 29 Dec 2025 18:44:32 +0000
-Message-ID: <475120.patch.30aa0acc530e@nixpkgs.nixlore.dev>
-In-Reply-To: <475120@nixpkgs.nixlore.dev>
-References: <475120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2025-12-16 -> 0-unstable-2025-12-28
+Date: Mon, 29 Dec 2025 18:47:08 +0000
+Message-ID: <475086.merged.1767034028@nixpkgs.nixlore.dev>
+In-Reply-To: <475086@nixpkgs.nixlore.dev>
+References: <475086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475120/commits/30aa0acc530ebbe19d470df0f12638270a6059b5
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475086
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishin/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index 960e0cc39721..bd387db9a229 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -153,6 +153,7 @@ buildNpmPackage {
-     platforms = lib.platforms.unix;
-     mainProgram = "feishin";
-     maintainers = with lib.maintainers; [
-+      BatteredBunny
-       onny
-       jlbribeiro
-     ];
+Merged into master as 60788f9d0c9ab9abbbd282c803beb510507b601e.
