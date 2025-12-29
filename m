@@ -1,75 +1,55 @@
-From: "Youwes09" <yuvi.shen@outlook.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] packmol: init at 20.15.2
-Date: Mon, 29 Dec 2025 06:15:01 +0000
-Message-ID: <474974.patch.9c1fab2b2d16@nixpkgs.nixlore.dev>
-In-Reply-To: <474974@nixpkgs.nixlore.dev>
-References: <474974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lappverk: init at 0.1.0
+Date: Mon, 29 Dec 2025 06:15:03 +0000
+Message-ID: <474975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474974/commits/9c1fab2b2d167687e743370a1c6501dacad57909
-X-GitHub-Login: Youwes09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/packmol/package.nix | 50 +++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/pa/packmol/package.nix
+init lappverk, a patch management system, at unstable-2025-08-15 and add myself (sinavir) as maintainer.
 
-diff --git a/pkgs/by-name/pa/packmol/package.nix b/pkgs/by-name/pa/packmol/package.nix
-new file mode 100644
-index 000000000000..e3b66c14b26a
---- /dev/null
-+++ b/pkgs/by-name/pa/packmol/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gfortran,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "packmol";
-+  version = "20.15.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "m3g";
-+    repo = "packmol";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-insp8OOQCqyzTYAND0SxBSTA2rYWFgNHKHR+Ws5VStE=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ gfortran ];
-+
-+  dontConfigure = true;
-+
-+  makeFlags = [
-+    "FORTRAN=${stdenv.cc.targetPrefix}gfortran"
-+    "FLAGS=-O3 -ffast-math -funroll-loops"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 packmol -t $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Packing optimization for molecular dynamics simulations";
-+    longDescription = ''
-+      Packmol creates initial configurations for molecular dynamics simulations
-+      by packing molecules in defined regions of space. The packing guarantees
-+      that short range repulsive interactions do not disrupt the simulations.
-+    '';
-+    homepage = "https://m3g.github.io/packmol/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Youwes09 ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "packmol";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/474975
+base-commit: fe6242d67a937cb907fc0efdb23fcda9c6c1ac04
