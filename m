@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.schedula: 1.5.71 -> 1.5.72
-Date: Mon, 29 Dec 2025 12:21:12 +0000
-Message-ID: <475021.patch.b131fd1c0b66@nixpkgs.nixlore.dev>
-In-Reply-To: <475021@nixpkgs.nixlore.dev>
-References: <475021@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_22.0.0-unstable-2025-12-21_?= =?utf-8?q?->_22.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 29 Dec 2025 12:21:42 +0000
+Message-ID: <474960.c3696380449@nixpkgs.nixlore.dev>
+In-Reply-To: <474960@nixpkgs.nixlore.dev>
+References: <474960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475021/commits/b131fd1c0b66cd62f955ae5efbbf4a0fd5a8107f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474960#issuecomment-3696380449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/schedula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/schedula/default.nix b/pkgs/development/python-modules/schedula/default.nix
-index 13e3b496ea64..93b58d9606ea 100644
---- a/pkgs/development/python-modules/schedula/default.nix
-+++ b/pkgs/development/python-modules/schedula/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "schedula";
--  version = "1.5.71";
-+  version = "1.5.72";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vinci1it2000";
-     repo = "schedula";
-     tag = "v${version}";
--    hash = "sha256-Ru9GCdhfC8WU8YxVlpBqxGvoIPhfpl9Zd7cBrom4CL0=";
-+    hash = "sha256-UfUe9Uv4y61SOEvqW5bbK891F7ysZS+jxtp1zN5JAGM=";
-   };
- 
-   build-system = [ setuptools ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-474960-to-release-25.05 origin/release-25.05
+cd .worktree/backport-474960-to-release-25.05
+git switch --create backport-474960-to-release-25.05
+git cherry-pick -x 75cf7d1764fe59788325e68cbc862bbb1943b841
+```
