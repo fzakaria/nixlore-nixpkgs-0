@@ -1,51 +1,15 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.2.2 -> 3.2.9
-Date: Mon, 29 Dec 2025 20:05:15 +0000
-Message-ID: <475131.c3697391185@nixpkgs.nixlore.dev>
-In-Reply-To: <475131@nixpkgs.nixlore.dev>
-References: <475131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] impala: 0.4.1 -> 0.6.0
+Date: Mon, 29 Dec 2025 20:08:12 +0000
+Message-ID: <475114.c3697396477@nixpkgs.nixlore.dev>
+In-Reply-To: <475114@nixpkgs.nixlore.dev>
+References: <475114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475131#issuecomment-3697391185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114#issuecomment-3697396477
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 475131`
-Commit: [`9a738c3934d56d21f6edba061230e88ef2df7f25`](https://github.com/NixOS/nixpkgs/commit/9a738c3934d56d21f6edba061230e88ef2df7f25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a738c3934d56d21f6edba061230e88ef2df7f25..pull/475131/head))
-Merge: [`7604c1f329c2e4e919c002c160396417eb3a4dc5`](https://github.com/NixOS/nixpkgs/commit/7604c1f329c2e4e919c002c160396417eb3a4dc5)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20581434502
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aliyun-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aliyun-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- aliyun-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- aliyun-cli
+We should backport your PR adopting impala before this.
