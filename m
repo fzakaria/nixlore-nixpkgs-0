@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tun2proxy: 0.7.18 -> 0.7.19
-Date: Mon, 29 Dec 2025 23:08:06 +0000
-Message-ID: <475033.merged.1767049686@nixpkgs.nixlore.dev>
-In-Reply-To: <475033@nixpkgs.nixlore.dev>
-References: <475033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastprogress: 1.0.3 -> 1.0.5
+Date: Mon, 29 Dec 2025 23:27:01 +0000
+Message-ID: <474873.r3616920454@nixpkgs.nixlore.dev>
+In-Reply-To: <474873@nixpkgs.nixlore.dev>
+References: <474873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475033
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474873#pullrequestreview-3616920454
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90830e4f2977989601f96924374efbd31d70adbf.
+Approved.
+
+`nixpkgs-review` happy, macos 14 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
