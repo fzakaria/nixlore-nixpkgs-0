@@ -1,30 +1,48 @@
-From: "nukdokplex" <nukdokplex@nukdokplex.ru>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yggdrasil: fix missing meta.mainProgram
-Date: Mon, 29 Dec 2025 17:32:22 +0000
-Message-ID: <475099.patch.355831d2d041@nixpkgs.nixlore.dev>
-In-Reply-To: <475099@nixpkgs.nixlore.dev>
-References: <475099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] json-tui: init at 1.4.1
+Date: Mon, 29 Dec 2025 17:32:42 +0000
+Message-ID: <475088.c3697105269@nixpkgs.nixlore.dev>
+In-Reply-To: <475088@nixpkgs.nixlore.dev>
+References: <475088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475099/commits/355831d2d041a3bcc404b15d06a8a579508329f2
-X-GitHub-Login: nukdokplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475088#issuecomment-3697105269
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yg/yggdrasil/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index e0fd47e12134..d9cd97588864 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -38,6 +38,7 @@ buildGoModule rec {
-     description = "Experiment in scalable routing as an encrypted IPv6 overlay network";
-     homepage = "https://yggdrasil-network.github.io/";
-     license = lib.licenses.lgpl3;
-+    mainProgram = "yggdrasil";
-     maintainers = with lib.maintainers; [
-       gazally
-       lassulus
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475088`
+Commit: `5ab97caa36ec7d3fede895efdcd8574c6f674b1c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- json-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- json-tui
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- json-tui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- json-tui
