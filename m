@@ -1,51 +1,57 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 18.0.0 -> 18.0.1
-Date: Mon, 29 Dec 2025 08:10:03 +0000
-Message-ID: <474978.c3695794187@nixpkgs.nixlore.dev>
-In-Reply-To: <474978@nixpkgs.nixlore.dev>
-References: <474978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.iamdata: 0.1.202512281 -> 0.1.202512291
+Date: Mon, 29 Dec 2025 08:14:24 +0000
+Message-ID: <474988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474978#issuecomment-3695794187
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512281...v0.1.202512291
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512291
 
-Command: `nixpkgs-review pr 474978`
-Commit: [`bd9068cbba19e0cbd2d11cc4811f88425d240417`](https://github.com/NixOS/nixpkgs/commit/bd9068cbba19e0cbd2d11cc4811f88425d240417) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd9068cbba19e0cbd2d11cc4811f88425d240417..pull/474978/head))
-Merge: [`51bf2dfc887f07456a3d1cbc22de5041cc9c6177`](https://github.com/NixOS/nixpkgs/commit/51bf2dfc887f07456a3d1cbc22de5041cc9c6177)
+## Things done
 
-Logs: https://github.com/mourogurt/nixpkgs-review-gha/actions/runs/20566666258
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
-- qtcreator
-- qtcreator.dev
-- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
-- rocmPackages.mivisionx-cpu
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kdePackages.qodeassist-plugin (qt6Packages.qodeassist-plugin)
-- qtcreator
-- qtcreator.dev
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/474988
+base-commit: 6b8ea4acda1e2358d03ffb1a1f8a2b69660d8dce
