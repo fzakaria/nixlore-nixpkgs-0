@@ -1,53 +1,53 @@
-From: "Lukas Werling" <lukas@lwrl.de>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] canon-cups-ufr2: Link with libxml2_13
-Date: Mon, 29 Dec 2025 20:49:23 +0000
-Message-ID: <475147.patch.6b34ee405c68@nixpkgs.nixlore.dev>
-In-Reply-To: <475147@nixpkgs.nixlore.dev>
-References: <475147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nawk: 20250116 -> 20251225
+Date: Mon, 29 Dec 2025 20:49:38 +0000
+Message-ID: <475148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475147/commits/6b34ee405c683427884354710bcba08ed9872afe
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475148
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some pre-built binaries in the package might expect the old libxml2
-version.
+## Things done
 
-Fixes #440634
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ca/canon-cups-ufr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/canon-cups-ufr2/package.nix b/pkgs/by-name/ca/canon-cups-ufr2/package.nix
-index 5db657dbe64a..963a2040d134 100644
---- a/pkgs/by-name/ca/canon-cups-ufr2/package.nix
-+++ b/pkgs/by-name/ca/canon-cups-ufr2/package.nix
-@@ -20,7 +20,7 @@
-   cairo,
-   atk,
-   pkg-config,
--  libxml2,
-+  libxml2_13,
-   libredirect,
-   ghostscript,
-   pkgs,
-@@ -57,7 +57,7 @@ let
-     libgcrypt
-     glib
-     gtk3
--    libxml2
-+    libxml2_13
-     gdk-pixbuf
-     pango
-     cairo
-@@ -123,7 +123,7 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace $(find cnrdrvcups-lb-${version}/cngplp -name Makefile.am) \
--      --replace-quiet /usr/include/libxml2/ ${libxml2.dev}/include/libxml2/
-+      --replace-quiet /usr/include/libxml2/ ${libxml2_13.dev}/include/libxml2/
- 
-     substituteInPlace \
-       cnrdrvcups-common-${version}/{{backend,cngplp/src,rasterfilter}/Makefile.am,rasterfilter/cnrasterproc.h} \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475148
+base-commit: b3e63c463300afff27cf4a1c6c81d4a6d41eb9b3
