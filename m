@@ -1,42 +1,67 @@
 From: "Matanya" <matanya@loewenthal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add matanyall
-Date: Mon, 29 Dec 2025 16:57:28 +0000
-Message-ID: <475092.patch.7504ecbac5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kustomize-lint: init at 1.0.0
+Date: Mon, 29 Dec 2025 16:57:29 +0000
+Message-ID: <475092.patch.cd55958f8307@nixpkgs.nixlore.dev>
 In-Reply-To: <475092@nixpkgs.nixlore.dev>
 References: <475092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475092/commits/7504ecbac5b6d44d3e658d290f1bbae99af11762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475092/commits/cd55958f830734cd768ecde4d702808e698edcee
 X-GitHub-Login: matanyall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amp-Thread-ID: https://ampcode.com/threads/T-019b6af9-4824-7638-8c1b-81c26fec93b8
-Co-authored-by: Amp <amp@ampcode.com>
 ---
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/ku/kustomize-lint/package.nix | 42 ++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ku/kustomize-lint/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e97bbf07a1de..8420b1ff3ebf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16291,6 +16291,17 @@
-     githubId = 36074738;
-     name = "MasterEvarior";
-   };
-+  matanyall = {
-+    email = "matanya@loewenthal.net";
-+    github = "matanyall";
-+    githubId = 28307422;
-+    name = "Matanya Loewenthal";
-+    keys = [
-+      {
-+        fingerprint = "50E3 E2DF 756A 1C25 9AAF  C1B8 1B48 7B28 582B 9C51";
-+      }
-+    ];
+diff --git a/pkgs/by-name/ku/kustomize-lint/package.nix b/pkgs/by-name/ku/kustomize-lint/package.nix
+new file mode 100644
+index 000000000000..f08ad2aae437
+--- /dev/null
++++ b/pkgs/by-name/ku/kustomize-lint/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  kustomize-lint,
++  testers,
++}:
++
++buildGoModule rec {
++  pname = "kustomize-lint";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "groq";
++    repo = "kustomize-lint";
++    tag = "v${version}";
++    hash = "sha256-zVtF66A7w0RtEzZ9MNA4dqgxQUtpiUqcmnjslm4NxaE=";
 +  };
-   matdibu = {
-     email = "contact@mateidibu.dev";
-     github = "matdibu";
++
++  vendorHash = "sha256-hCj3fmtt2lyD9ieGVPI1UXY1eDwBXEywOumzGJ+trXE=";
++
++  subPackages = [ "cmd/kustomize-lint" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.tests.version = testers.testVersion {
++    package = kustomize-lint;
++    command = "kustomize-lint --version";
++  };
++
++  meta = {
++    description = "Linter for Kustomize configuration files";
++    homepage = "https://github.com/groq/kustomize-lint";
++    changelog = "https://github.com/groq/kustomize-lint/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ matanyall ];
++    mainProgram = "kustomize-lint";
++  };
++}
