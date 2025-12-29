@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/7]_localsearch:_3.10.1_=E2=86=92_3.10.2?=
-Date: Mon, 29 Dec 2025 16:03:30 +0000
-Message-ID: <475083.patch.bfba0f14649b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/7]_quadrapassel:_49.2.1_=E2=86=92_49.2.3?=
+Date: Mon, 29 Dec 2025 16:03:31 +0000
+Message-ID: <475083.patch.3d611d8c2aba@nixpkgs.nixlore.dev>
 In-Reply-To: <475083@nixpkgs.nixlore.dev>
 References: <475083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475083/commits/bfba0f14649ba12178f44318a8228b63c2efd816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475083/commits/3d611d8c2abaca2f47537b79da2e76e4c990e350
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/localsearch/-/compare/3.10.1...3.10.2
+https://gitlab.gnome.org/GNOME/quadrapassel/-/compare/49.2.1...49.2.3
 ---
- pkgs/by-name/lo/localsearch/package.nix | 4 ++--
+ pkgs/by-name/qu/quadrapassel/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
-index a234bedc5f7f..ce66abd31727 100644
---- a/pkgs/by-name/lo/localsearch/package.nix
-+++ b/pkgs/by-name/lo/localsearch/package.nix
-@@ -50,11 +50,11 @@
+diff --git a/pkgs/by-name/qu/quadrapassel/package.nix b/pkgs/by-name/qu/quadrapassel/package.nix
+index 5fc8d7db93be..d58330cf8ca7 100644
+--- a/pkgs/by-name/qu/quadrapassel/package.nix
++++ b/pkgs/by-name/qu/quadrapassel/package.nix
+@@ -22,11 +22,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "localsearch";
--  version = "3.10.1";
-+  version = "3.10.2";
+   pname = "quadrapassel";
+-  version = "49.2.1";
++  version = "49.2.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XK7zgWDgSV2tj9FVWmmZ9NTVNtnX66GP1J7BdzOMXcI=";
-+    hash = "sha256-tN2JyF12YXEButTsmjNnj2MexQMumIDrQj3OUuh4ooU=";
+     url = "mirror://gnome/sources/quadrapassel/${lib.versions.major finalAttrs.version}/quadrapassel-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-pTIKb47ghWKkNsq6TjT3rgQP7cjXL76iJ/cCXZPExrk=";
++    hash = "sha256-+ecxK/oPg1pOC/U181ax6VNxlIQ+Xe/1YR9z3C3b85k=";
    };
  
-   patches = [
+   nativeBuildInputs = [
