@@ -1,31 +1,30 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestral-gui: 1.9.5 -> 1.9.8
-Date: Mon, 29 Dec 2025 15:12:24 +0000
-Message-ID: <468895.r3616106449@nixpkgs.nixlore.dev>
-In-Reply-To: <468895@nixpkgs.nixlore.dev>
-References: <468895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-vlm: 0.3.3 -> 0.3.9
+Date: Mon, 29 Dec 2025 17:02:47 +0000
+Message-ID: <468778.c3697046055@nixpkgs.nixlore.dev>
+In-Reply-To: <468778@nixpkgs.nixlore.dev>
+References: <468778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468895#pullrequestreview-3616106449
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468778#issuecomment-3697046055
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Starting the GUI app fails for me, works on previous commit. Most likely this is why the test fails too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Looks like now it requires a config file.
-```console
-nixpkgs ❯ result/bin/maestral_qt
-Traceback (most recent call last):
-  File "/nix/store/w5n949f89as7yrs6vyf270l68whzsdcm-maestral-qt-1.9.8/bin/.maestral_qt-wrapped", line 9, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/nix/store/w5n949f89as7yrs6vyf270l68whzsdcm-maestral-qt-1.9.8/lib/python3.13/site-packages/maestral_qt/__main__.py", line 20, in main
-    run(parsed_args.config_name)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: run() missing 1 required positional argument: 'start_result'
-```
-`meta.changelog` is broken and points to a different repo than the src.
+Command: `nixpkgs-review pr 468778`
+Commit: `bd37ab3318899216d3681538b1ca88887c309d97`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.mlx-vlm
+- python312Packages.mlx-vlm.dist
+- python313Packages.mlx-vlm
+- python313Packages.mlx-vlm.dist
