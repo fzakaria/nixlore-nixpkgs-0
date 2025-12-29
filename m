@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] candy-icons: 0-unstable-2025-12-10 -> 0-unstable-2025-12-26
-Date: Mon, 29 Dec 2025 08:55:49 +0000
-Message-ID: <474986.merged.1766998549@nixpkgs.nixlore.dev>
-In-Reply-To: <474986@nixpkgs.nixlore.dev>
-References: <474986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.20 -> 3.1.21
+Date: Mon, 29 Dec 2025 08:56:21 +0000
+Message-ID: <474989.merged.1766998581@nixpkgs.nixlore.dev>
+In-Reply-To: <474989@nixpkgs.nixlore.dev>
+References: <474989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474986
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474989
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 529383c115e1ac6e4ac0d92b2c302da16c73a26a.
+Merged into master as 09265c6dc681ffc38522273d35c735a5d2b6450a.
