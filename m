@@ -1,56 +1,24 @@
-From: "Zoe Roux" <zoe.roux@zoriya.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.jj-nvim: init at 0.1.0-unstable-2025-12-25
-Date: Mon, 29 Dec 2025 11:46:54 +0000
-Message-ID: <475014.patch.26d1edd8dac2@nixpkgs.nixlore.dev>
-In-Reply-To: <475014@nixpkgs.nixlore.dev>
-References: <475014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] irtt: init at 0.9.1
+Date: Mon, 29 Dec 2025 11:50:14 +0000
+Message-ID: <475015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475014/commits/26d1edd8dac234a031ede193049342734900e1f8
-X-GitHub-Login: zoriya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NicolasGB/jj.nvim
----
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #440150.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 3628d4089aad..fc245d52389e 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -7053,6 +7053,19 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  jj-nvim = buildVimPlugin {
-+    pname = "jj.nvim";
-+    version = "0.1.0-unstable-2025-12-25";
-+    src = fetchFromGitHub {
-+      owner = "NicolasGB";
-+      repo = "jj.nvim";
-+      rev = "faf1a9f63c55d1d3649896de0d7cc18e4581d71e";
-+      hash = "sha256-OxBSxxPQRFq1EPmoUsICMTZFatkkb1mI/tPHCzeIW4Q=";
-+    };
-+    meta.homepage = "https://github.com/NicolasGB/jj.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   jq-vim = buildVimPlugin {
-     pname = "jq.vim";
-     version = "1.0.3-unstable-2024-11-19";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 783a6c916d7f..4a5d86ce6b4b 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -540,6 +540,7 @@ https://github.com/davidhalter/jedi-vim/,,
- https://github.com/metalelf0/jellybeans-nvim/,,
- https://github.com/nanotech/jellybeans.vim/,,
- https://github.com/HiPhish/jinja.vim/,HEAD,
-+https://github.com/NicolasGB/jj.nvim/,HEAD,
- https://github.com/vito-c/jq.vim/,,
- https://github.com/neoclide/jsonc.vim/,,
- https://github.com/julelang/jule.nvim/,HEAD,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475015
+base-commit: 07d224fb9efbf075e672b06323d4f724f32f297f
