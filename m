@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: 25.5.31 -> 25.12.29
-Date: Mon, 29 Dec 2025 09:18:24 +0000
-Message-ID: <474991.c3695933578@nixpkgs.nixlore.dev>
-In-Reply-To: <474991@nixpkgs.nixlore.dev>
-References: <474991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.45.0 -> 1.45.1
+Date: Mon, 29 Dec 2025 09:18:25 +0000
+Message-ID: <474979.c3695933606@nixpkgs.nixlore.dev>
+In-Reply-To: <474979@nixpkgs.nixlore.dev>
+References: <474979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474991#issuecomment-3695933578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474979#issuecomment-3695933606
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
+  - :white_check_mark: Opened by r-ryantm.
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
