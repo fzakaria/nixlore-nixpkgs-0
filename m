@@ -1,37 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 142.0.3595.94 -> 143.0.3650.66
-Date: Mon, 29 Dec 2025 14:16:32 +0000
-Message-ID: <475055.patch.71e8e8c418c5@nixpkgs.nixlore.dev>
-In-Reply-To: <475055@nixpkgs.nixlore.dev>
-References: <475055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.7.3 -> 0.7.4
+Date: Mon, 29 Dec 2025 14:17:12 +0000
+Message-ID: <474922.c3696653140@nixpkgs.nixlore.dev>
+In-Reply-To: <474922@nixpkgs.nixlore.dev>
+References: <474922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475055/commits/71e8e8c418c59a7beac589746241eccfde55053e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474922#issuecomment-3696653140
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77bca87567ad141883d0f2570c8761fff946afe5)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 322a04c13816..8f73972ffd68 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -162,11 +162,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "142.0.3595.94";
-+  version = "143.0.3650.66";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-P+mPXg0gVWqlJqBS2F/Tuf42BikntPO0R693wPASKQc=";
-+    hash = "sha256-Oak7r7ykODJsqzdb+cEmzkUrcezTUe+Xl9oo1lUrq6w=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474922`
+Commit: `07f173f50c71d2145712a10193f5753961142d73`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.moyopy
+- python312Packages.moyopy.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.moyopy
+- python313Packages.moyopy.dist
