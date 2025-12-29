@@ -1,109 +1,58 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.13-django-5.2.9
-Date: Mon, 29 Dec 2025 20:52:07 +0000
-Message-ID: <475149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprpaper: 0.7.6 -> 0.8.0
+Date: Mon, 29 Dec 2025 20:52:33 +0000
+Message-ID: <475150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475149
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475150
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+hyprpaper got rewritten into hyprtoolkit,
+this is why so many buildInputs have been changed
 
-- Unstable (26.05)
+https://github.com/hyprwm/hyprpaper/releases/tag/v0.8.0
 
-### Steps to reproduce
+## Things done
 
-`paperless-ngx` fails to build for aarch64-linux due to a test failure in `django`. The propagated failure on Hydra contains other errors than the one seen below, and the `test_crafted_xml_performance` seems to be flaky and only sometimes fails.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-~~For some reason, building only the django package directly did not fail, even though it produces an identical derivation hash.~~
-Nevermind, now it also fails with the same error (and has a different derivation hash)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/317525040
-
-### Relevant log output
-
-```console
-FAIL: test_run_formatters_handles_oserror_for_black_path (user_commands.tests.UtilsTests.test_run_formatters_handles_oserror_for_black_path) [PermissionError]
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/tests/user_commands/tests.py", line 584, in test_run_formatters_handles_oserror_for_black_path
-    self.assertIn(exception.__qualname__, parsed_error)
-    ^^^^^^^
-  File "/nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/lib/python3.13/unittest/case.py", line 1174, in assertIn
-    self.fail(self._formatMessage(msg, standardMsg))
-    ^^^^^^^^^^^
-  File "/nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/lib/python3.13/unittest/case.py", line 732, in fail
-    raise self.failureException(msg)
-    ^^^^^^^^^^^^^^^
-AssertionError: 'PermissionError' not found in ''
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/lib/python3.13/unittest/case.py", line 58, in testPartExecutor
-    yield
-  File "/nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/lib/python3.13/unittest/case.py", line 556, in subTest
-    yield
-  File "/build/source/tests/user_commands/tests.py", line 578, in test_run_formatters_handles_oserror_for_black_path
-    AssertFormatterFailureCaughtContext(
-    ^^^^^^^
-  File "/build/source/tests/user_commands/utils.py", line 23, in __exit__
-    self.test.assertIn("Formatters failed to launch", self.stderr.getvalue())
-    ^^^^^^^^^^^^^^^
-  File "/nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/lib/python3.13/unittest/case.py", line 1174, in assertIn
-    self.fail(self._formatMessage(msg, standardMsg))
-    ^^^^^^^^^^^
-  File "/nix/store/zc0vzc0vp0amc9iqm3cd542bmim6vh09-python3-3.13.9/lib/python3.13/unittest/case.py", line 732, in fail
-    raise self.failureException(msg)
-    ^^^^^^^^^^^^^^^
-AssertionError: 'Formatters failed to launch' not found in ''
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.62, NixOS, 26.05 (Yarara), 26.05.20251225.3e2499d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux
-Features: gc, signed-caches
-
-### Notify maintainers
-
-@mweinelt @leona-ya @erikarvstedt  @SuperSandro2000 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/475149
+GitHub: https://github.com/NixOS/nixpkgs/pull/475150
+base-commit: 94a01f0d6cab267ce24d662b77ba6b2a9933a3e9
