@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mlx-vlm: 0.3.3 -> 0.3.9
-Date: Mon, 29 Dec 2025 17:06:21 +0000
-Message-ID: <468778.rc2651396554@nixpkgs.nixlore.dev>
-In-Reply-To: <468778.patch.57b0d543a25d@nixpkgs.nixlore.dev>
-References: <468778@nixpkgs.nixlore.dev> <468778.patch.57b0d543a25d@nixpkgs.nixlore.dev>
+Date: Mon, 29 Dec 2025 17:36:34 +0000
+Message-ID: <468778.rc2651445213@nixpkgs.nixlore.dev>
+In-Reply-To: <468778.rc2651396554@nixpkgs.nixlore.dev>
+References: <468778@nixpkgs.nixlore.dev> <468778.rc2651396554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468778#discussion_r2651396554
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468778#discussion_r2651445213
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      license = lib.licenses.mit;
 >      maintainers = with lib.maintainers; [ GaetanLepage ];
 
-add meta.platforms?
+Done!
