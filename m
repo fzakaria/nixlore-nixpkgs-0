@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] impala: 0.4.1 -> 0.6.0
-Date: Mon, 29 Dec 2025 18:27:00 +0000
-Message-ID: <475114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] impala: 0.4.1 -> 0.6.0
+Date: Mon, 29 Dec 2025 18:27:01 +0000
+Message-ID: <475114.patch.fe02f3240ff1@nixpkgs.nixlore.dev>
+In-Reply-To: <475114@nixpkgs.nixlore.dev>
+References: <475114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475114/commits/fe02f3240ff113c9165cd964c00f063b2f7b36ff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #463904.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b1f4a317b50d937cdc246f32f0cdfc350fed042c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475114
-base-commit: 0e02fbd95e70dbe56bfc9a0cafd1ddbce7139438
+ pkgs/by-name/im/impala/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/im/impala/package.nix b/pkgs/by-name/im/impala/package.nix
+index d64655d707d2..8428b067ef9e 100644
+--- a/pkgs/by-name/im/impala/package.nix
++++ b/pkgs/by-name/im/impala/package.nix
+@@ -5,16 +5,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "impala";
+-  version = "0.4.1";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pythops";
+     repo = "impala";
+     rev = "v${version}";
+-    hash = "sha256-CRnGycN2juXXNI1LhAH5HQbmXYatBZ0GxYKYgb5SBSE=";
++    hash = "sha256-FU/8g2zTTHm3Sdbxt9761Z+a0zaJMdAMdHrJIwjUrYs=";
+   };
+ 
+-  cargoHash = "sha256-fBeSbJdFwT/ZwK2FTJQtZakKqMiAICMY2rkbNnYOGzU=";
++  cargoHash = "sha256-dpTLVlDxc9eK7GwbweODoJlrBZeYwVcv1fQ2UtYbg7k=";
+ 
+   meta = {
+     description = "TUI for managing wifi";
