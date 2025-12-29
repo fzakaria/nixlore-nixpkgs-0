@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.2.10 -> 1.2.11
-Date: Mon, 29 Dec 2025 13:50:55 +0000
-Message-ID: <474990.merged.1767016255@nixpkgs.nixlore.dev>
-In-Reply-To: <474990@nixpkgs.nixlore.dev>
-References: <474990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ykush: 1.2.5 -> 1.4.0
+Date: Mon, 29 Dec 2025 13:53:20 +0000
+Message-ID: <474848.c3696597082@nixpkgs.nixlore.dev>
+In-Reply-To: <474848@nixpkgs.nixlore.dev>
+References: <474848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474848#issuecomment-3696597082
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29073fb3fd64fc0872a92d27b11e3ed55f8b6ce7.
+@Aleksanaa thanks!
