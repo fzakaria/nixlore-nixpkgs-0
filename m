@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.quantiphy: 2.20 -> 2.21
-Date: Mon, 29 Dec 2025 00:07:36 +0000
-Message-ID: <474915.patch.a116eaf47659@nixpkgs.nixlore.dev>
-In-Reply-To: <474915@nixpkgs.nixlore.dev>
-References: <474915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scs: 3.2.9 -> 3.2.10
+Date: Mon, 29 Dec 2025 00:10:18 +0000
+Message-ID: <474842.r3614885625@nixpkgs.nixlore.dev>
+In-Reply-To: <474842@nixpkgs.nixlore.dev>
+References: <474842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474915/commits/a116eaf476598129e248b9f59081287293506fff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474842#pullrequestreview-3614885625
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quantiphy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/quantiphy/default.nix b/pkgs/development/python-modules/quantiphy/default.nix
-index a533c51fb42c..5ad337e4ba4a 100644
---- a/pkgs/development/python-modules/quantiphy/default.nix
-+++ b/pkgs/development/python-modules/quantiphy/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "quantiphy";
--  version = "2.20";
-+  version = "2.21";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "KenKundert";
-     repo = "quantiphy";
-     tag = "v${version}";
--    hash = "sha256-QXCs93plNSVNiCLEoXx2raH6EbH1rXyjvpBfl+8eXjc=";
-+    hash = "sha256-TQMSktRW0xjihrDxOqHa2AB0HgbNOn4debHV6/Z76bI=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
