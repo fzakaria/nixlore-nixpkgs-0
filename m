@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: disable removeStubsFromRunpathHook to fix import when cudaSupport is enabled
-Date: Mon, 29 Dec 2025 17:53:41 +0000
-Message-ID: <468659.closed.1767030821@nixpkgs.nixlore.dev>
-In-Reply-To: <468659@nixpkgs.nixlore.dev>
-References: <468659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: fix build with gcc15
+Date: Mon, 29 Dec 2025 21:06:54 +0000
+Message-ID: <468796.c3697545282@nixpkgs.nixlore.dev>
+In-Reply-To: <468796@nixpkgs.nixlore.dev>
+References: <468796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468659
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468796#issuecomment-3697545282
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This just includes a standard header in a few places.  Why still drafted?
