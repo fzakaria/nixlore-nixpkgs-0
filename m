@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flask-socketio: 5.5.1 -> 5.6.0
-Date: Mon, 29 Dec 2025 21:16:12 +0000
-Message-ID: <474622.merged.1767042972@nixpkgs.nixlore.dev>
-In-Reply-To: <474622@nixpkgs.nixlore.dev>
-References: <474622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.yoavbls.pretty-ts-errors: 0.6.1 -> 0.7.0
+Date: Mon, 29 Dec 2025 21:23:35 +0000
+Message-ID: <474752.r3616774358@nixpkgs.nixlore.dev>
+In-Reply-To: <474752@nixpkgs.nixlore.dev>
+References: <474752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474752#pullrequestreview-3616774358
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 954e3de1e3726db6c5dedae3487d691a6d395cdc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
