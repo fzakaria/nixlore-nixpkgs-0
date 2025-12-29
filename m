@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ua-parser-rs: 0.1.3 -> 0.1.4
-Date: Mon, 29 Dec 2025 22:55:56 +0000
-Message-ID: <474656.merged.1767048956@nixpkgs.nixlore.dev>
-In-Reply-To: <474656@nixpkgs.nixlore.dev>
-References: <474656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataclass-wizard: 0.37.0 -> 0.38.2
+Date: Mon, 29 Dec 2025 23:03:09 +0000
+Message-ID: <474798.merged.1767049389@nixpkgs.nixlore.dev>
+In-Reply-To: <474798@nixpkgs.nixlore.dev>
+References: <474798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474656
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474798
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bbb881197b940917e47979a9de80c266ceba78d.
+Merged into master as da300076909ee610d17bec265b82409c35dd3aac.
