@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-cli: 1.0.28 -> 1.0.29
-Date: Mon, 29 Dec 2025 21:28:42 +0000
-Message-ID: <474720.r3616780561@nixpkgs.nixlore.dev>
-In-Reply-To: <474720@nixpkgs.nixlore.dev>
-References: <474720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.google.colab: 0.1.4 -> 0.1.6
+Date: Mon, 29 Dec 2025 21:29:00 +0000
+Message-ID: <474727.r3616780924@nixpkgs.nixlore.dev>
+In-Reply-To: <474727@nixpkgs.nixlore.dev>
+References: <474727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474720#pullrequestreview-3616780561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474727#pullrequestreview-3616780924
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
