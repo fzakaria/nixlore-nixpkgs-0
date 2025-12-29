@@ -1,17 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diebahn: 2.9.3 -> 2.9.4
-Date: Mon, 29 Dec 2025 23:16:24 +0000
-Message-ID: <475106.r3616911066@nixpkgs.nixlore.dev>
-In-Reply-To: <475106@nixpkgs.nixlore.dev>
-References: <475106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.funsor: fix build with recent torch
+Date: Mon, 29 Dec 2025 23:18:01 +0000
+Message-ID: <475165.r3616912566@nixpkgs.nixlore.dev>
+In-Reply-To: <475165@nixpkgs.nixlore.dev>
+References: <475165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475106#pullrequestreview-3616911066
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475165#pullrequestreview-3616912566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
