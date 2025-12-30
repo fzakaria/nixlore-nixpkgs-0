@@ -1,48 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.20 -> 1.3.21
-Date: Tue, 30 Dec 2025 12:20:30 +0000
-Message-ID: <475282.c3699186332@nixpkgs.nixlore.dev>
-In-Reply-To: <475282@nixpkgs.nixlore.dev>
-References: <475282@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: certificate-ripper
+Date: Tue, 30 Dec 2025 12:24:46 +0000
+Message-ID: <475225.c3699197383@nixpkgs.nixlore.dev>
+In-Reply-To: <475225@nixpkgs.nixlore.dev>
+References: <475225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475282#issuecomment-3699186332
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475225#issuecomment-3699197383
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+My understanding is that hydra will pull the src attribute from the cache and won't rebuild it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+How are you reproducing it? Sorry I should have put more details in. I've been doing something like (given a local checkout of nixpkgs):
 
-Command: `nixpkgs-review pr 475282`
-Commit: `0caba48b4a2b53adf731f95ab832cb03eeed7de8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.sniprun
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.sniprun
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.sniprun
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.sniprun
+```
+> export NIXPKGS_CHECKOUT=/some/path/to/nixpkgs
+> nix-build --expr 'with import $NIXPKGS_CHECKOUT {config.allowUnfree = true;}; certificate-ripper.src' --substituters ""
+# if this is already in the local store it will just return a path
+/some/nix/store/source
+sudo nix-store --delete /some/nix/store/source
+> nix-build --expr 'with import $NIXPKGS_CHECKOUT {config.allowUnfree = true;}; certificate-ripper.src' --substituters "" # this fails
+```
