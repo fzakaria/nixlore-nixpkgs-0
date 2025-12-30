@@ -1,48 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python313Packages.pycomm3: modernize
-Date: Tue, 30 Dec 2025 00:33:07 +0000
-Message-ID: <475186.patch.b38447782668@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] zed-discord-presence: 0.9.1 -> 0.9.2
+Date: Tue, 30 Dec 2025 00:33:08 +0000
+Message-ID: <475186.patch.81f144111617@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/b3844778266841d4721ddcd51d658f03367e9a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/81f14411161793a9c43e462ca4803ea0284f0091
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycomm3/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/ze/zed-discord-presence/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycomm3/default.nix b/pkgs/development/python-modules/pycomm3/default.nix
-index 23f6508e13e9..7fac991ad082 100644
---- a/pkgs/development/python-modules/pycomm3/default.nix
-+++ b/pkgs/development/python-modules/pycomm3/default.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   setuptools,
-   pytestCheckHook,
--  pythonOlder,
- }:
+diff --git a/pkgs/by-name/ze/zed-discord-presence/package.nix b/pkgs/by-name/ze/zed-discord-presence/package.nix
+index ad301d2e0dd6..b35a35688760 100644
+--- a/pkgs/by-name/ze/zed-discord-presence/package.nix
++++ b/pkgs/by-name/ze/zed-discord-presence/package.nix
+@@ -7,17 +7,17 @@
  
- buildPythonPackage rec {
-@@ -12,8 +11,6 @@ buildPythonPackage rec {
-   version = "1.2.16";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-discord-presence";
+-  version = "0.9.1";
++  version = "0.9.2";
  
--  disabled = pythonOlder "3.7";
--
    src = fetchFromGitHub {
-     owner = "ottowayi";
-     repo = "pycomm3";
-@@ -37,7 +34,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python Ethernet/IP library for communicating with Allen-Bradley PLCs";
-     homepage = "https://github.com/ottowayi/pycomm3";
--    changelog = "https://github.com/ottowayi/pycomm3/releases/tag/v${version}";
-+    changelog = "https://github.com/ottowayi/pycomm3/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
+     owner = "xhyrom";
+     repo = "zed-discord-presence";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tbtccnG81YrDVk4vY1yImjiezIQrBAhVWdZs7MmUAog=";
++    hash = "sha256-BvhAt4tA3efu2XHQLEA0eTNInol0fWRiCtzBplLDzMo=";
    };
+ 
+   cargoBuildFlags = [ "--package discord-presence-lsp" ];
+-  cargoHash = "sha256-HNyxaiX+nHnWqu3TZmNbmazT9GkQTukbHTz+7kJXEDo=";
++  cargoHash = "sha256-/25WO/zTgQPuctXowRtVF1GxXdmJzsL5HjhLaxcj0Ao=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
