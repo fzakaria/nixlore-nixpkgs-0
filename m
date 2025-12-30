@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 142.0.3595.94 -> 143.0.3650.66
-Date: Mon, 29 Dec 2025 14:16:32 +0000
-Message-ID: <468354.c3696651765@nixpkgs.nixlore.dev>
-In-Reply-To: <468354@nixpkgs.nixlore.dev>
-References: <468354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_git-annex_10.20250929_=E2=86=92_10.20251114?=
+Date: Tue, 30 Dec 2025 11:16:48 +0000
+Message-ID: <468308.c3699051916@nixpkgs.nixlore.dev>
+In-Reply-To: <468308@nixpkgs.nixlore.dev>
+References: <468308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468354#issuecomment-3696651765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468308#issuecomment-3699051916
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475055
+Update is part of #471587.
