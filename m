@@ -1,15 +1,17 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failures: python3Packages `_version.py` on tag changes
-Date: Tue, 30 Dec 2025 23:09:34 +0000
-Message-ID: <475431.c3700782139@nixpkgs.nixlore.dev>
-In-Reply-To: <475431@nixpkgs.nixlore.dev>
-References: <475431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 143.0.3650.66 -> 143.0.3650.80
+Date: Tue, 30 Dec 2025 23:09:35 +0000
+Message-ID: <475435.r3619663972@nixpkgs.nixlore.dev>
+In-Reply-To: <475435@nixpkgs.nixlore.dev>
+References: <475435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475431#issuecomment-3700782139
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475435#pullrequestreview-3619663972
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to put porting the rest of the commits in #471221 on pause until this is figured out, since it seems like most of them are just this _version.py change.
+Approved.
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
