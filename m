@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libzint: 2.15.0 -> 2.16.0
-Date: Tue, 30 Dec 2025 08:59:02 +0000
-Message-ID: <475247.closed.1767085142@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 08:59:04 +0000
+Message-ID: <475247.reopened.1767085144@nixpkgs.nixlore.dev>
 In-Reply-To: <475247@nixpkgs.nixlore.dev>
 References: <475247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
