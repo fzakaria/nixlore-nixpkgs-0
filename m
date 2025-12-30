@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swift: fix build with gcc15
-Date: Tue, 30 Dec 2025 20:58:22 +0000
-Message-ID: <468796.closed.1767128302@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 20:58:23 +0000
+Message-ID: <468796.reopened.1767128303@nixpkgs.nixlore.dev>
 In-Reply-To: <468796@nixpkgs.nixlore.dev>
 References: <468796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
