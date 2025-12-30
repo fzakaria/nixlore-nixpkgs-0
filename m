@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] grpc-gateway: 2.27.3 -> 2.27.4
-Date: Tue, 30 Dec 2025 00:32:20 +0000
-Message-ID: <475186.patch.e3f1a5202f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.reflex-hosting-cli: 0.1.59 -> 0.1.61
+Date: Tue, 30 Dec 2025 00:32:21 +0000
+Message-ID: <475186.patch.92f16f06af79@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/e3f1a5202f8cf2d94e0b85b7b659dfe12c1953ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/92f16f06af7999a3c5425cacbbaaff49a8dff44f
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grpc-gateway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/reflex-hosting-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grpc-gateway/package.nix b/pkgs/by-name/gr/grpc-gateway/package.nix
-index 319d539eae78..482b1520591b 100644
---- a/pkgs/by-name/gr/grpc-gateway/package.nix
-+++ b/pkgs/by-name/gr/grpc-gateway/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/reflex-hosting-cli/default.nix b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
+index 7b50d2e066df..4dbda2be21c5 100644
+--- a/pkgs/development/python-modules/reflex-hosting-cli/default.nix
++++ b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
+@@ -18,14 +18,14 @@
  
- buildGoModule rec {
-   pname = "grpc-gateway";
--  version = "2.27.3";
-+  version = "2.27.4";
+ buildPythonPackage rec {
+   pname = "reflex-hosting-cli";
+-  version = "0.1.59";
++  version = "0.1.61";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-gateway";
-     tag = "v${version}";
--    sha256 = "sha256-NXcfr/+VZnYlK5A/RuTboB33WadoutG7GnACfrWBvwg=";
-+    sha256 = "sha256-4bhEQTVV04EyX/qJGNMIAQDcMWcDVr1tFkEjBHpc2CA=";
+   # source is not published https://github.com/reflex-dev/reflex/issues/3762
+   src = fetchPypi {
+     pname = "reflex_hosting_cli";
+     inherit version;
+-    hash = "sha256-CEnpKYcQBKWpEe4yVaHfirnLuE2QdyyzN0mqNZ/cOLM=";
++    hash = "sha256-BkUglRVZ5zgnd7sovAO5XgQY/ZfA9pdRovAJIEU7gtg=";
    };
  
--  vendorHash = "sha256-EgFB5ADytn9h8P2CrM9mr5siX5G4+8HGyWt/upp3yHg=";
-+  vendorHash = "sha256-ohZW/uPdt08Y2EpIQ2yeyGSjV9O58+QbQQqYrs6O8/g=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+   pythonRelaxDeps = [
