@@ -1,42 +1,105 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] gtree: 1.13.1 -> 1.13.2
-Date: Tue, 30 Dec 2025 00:32:52 +0000
-Message-ID: <475186.patch.f32dd5e8af84@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.agent-client-protocol: init at 0.7.1
+Date: Tue, 30 Dec 2025 00:32:53 +0000
+Message-ID: <475186.patch.cc6333cd2342@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/f32dd5e8af84b64fdee766b985fc578e536d023a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/cc6333cd2342605bb562e119f037e3d49ef885c5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gt/gtree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../agent-client-protocol/default.nix         | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/agent-client-protocol/default.nix
 
-diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-index 482317815d0e..f6f44d7b229b 100644
---- a/pkgs/by-name/gt/gtree/package.nix
-+++ b/pkgs/by-name/gt/gtree/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/agent-client-protocol/default.nix b/pkgs/development/python-modules/agent-client-protocol/default.nix
+new file mode 100644
+index 000000000000..647eed219ba2
+--- /dev/null
++++ b/pkgs/development/python-modules/agent-client-protocol/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  pdm-backend,
++
++  # dependencies
++  pydantic,
++
++  # optional-dependencies
++  opentelemetry-sdk,
++
++  # tests
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "agent-client-protocol";
++  version = "0.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "agentclientprotocol";
++    repo = "python-sdk";
++    tag = version;
++    hash = "sha256-pUOs6TUc0qmY+/AWTtm5kKouHKL8cLMhJ+nZT4r+6sI=";
++  };
++
++  build-system = [
++    pdm-backend
++  ];
++
++  dependencies = [
++    pydantic
++  ];
++
++  optional-dependencies = {
++    logfire = [
++      # logfire (unpackaged)
++      opentelemetry-sdk
++    ];
++  };
++
++  pythonImportsCheck = [ "acp" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Hangs forever
++    "test_spawn_agent_process_roundtrip"
++  ];
++
++  meta = {
++    description = "Python SDK for ACP clients and agents";
++    homepage = "https://github.com/agentclientprotocol/python-sdk";
++    changelog = "https://github.com/agentclientprotocol/python-sdk/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eaf0c9d72d73..b2b4a45098af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -138,6 +138,8 @@ self: super: with self; {
  
- buildGoModule rec {
-   pname = "gtree";
--  version = "1.13.1";
-+  version = "1.13.2";
+   agate-sql = callPackage ../development/python-modules/agate-sql { };
  
-   src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
-     rev = "v${version}";
--    hash = "sha256-+Prv0TtyqE02DHbYwooy8OWQn4C82Lyfikd+l0YEHZc=";
-+    hash = "sha256-CTAUyFkIKk2WnZWVtIG6tZfjNT445DBDgeh5gTb4q6k=";
-   };
++  agent-client-protocol = callPackage ../development/python-modules/agent-client-protocol { };
++
+   agent-py = callPackage ../development/python-modules/agent-py { };
  
--  vendorHash = "sha256-0St9T9xJ8lOZgBUtwfzrHqSpcv6SAoxy4PNBBuuNO+A=";
-+  vendorHash = "sha256-LWsJWh7LYkB5IWJaNJsy+K2xYNiw4mGy/YGT42at5C0=";
- 
-   subPackages = [
-     "cmd/gtree"
+   aggdraw = callPackage ../development/python-modules/aggdraw { };
