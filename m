@@ -1,17 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrotpm-tools: init at 1.1.0
-Date: Tue, 30 Dec 2025 19:34:01 +0000
-Message-ID: <474812.c3700280182@nixpkgs.nixlore.dev>
-In-Reply-To: <474812@nixpkgs.nixlore.dev>
-References: <474812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lubelogger: 1.5.5 -> 1.5.6
+Date: Tue, 30 Dec 2025 20:17:54 +0000
+Message-ID: <474711.r3619234147@nixpkgs.nixlore.dev>
+In-Reply-To: <474711@nixpkgs.nixlore.dev>
+References: <474711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474812#issuecomment-3700280182
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474711#pullrequestreview-3619234147
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but they're not in `maintainer-list.nix` yet. I suggest we review this as is and then Marius can open a new PR adding themselves to the list and as a maintainer of this package
+Approved.
 
-I think it's fine if you just add them in this PR ¯\_(ツ)_/¯
+Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
