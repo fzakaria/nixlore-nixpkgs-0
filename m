@@ -1,19 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dvc-data: 3.16.12 -> 3.17.0
-Date: Tue, 30 Dec 2025 21:24:12 +0000
-Message-ID: <475418.r3619334579@nixpkgs.nixlore.dev>
-In-Reply-To: <475418@nixpkgs.nixlore.dev>
-References: <475418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Tue, 30 Dec 2025 21:24:45 +0000
+Message-ID: <475201.rc2653924305@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475418#pullrequestreview-3619334579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2653924305
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -13,9 +13,9 @@ let
+>        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
+>        composerLock ? finalAttrs.composerLock or null,
+>        vendorHash ? finalAttrs.vendorHash or "",
+> -      composerNoDev ? finalAttrs.composerNoDev or true,
+> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> +      composerNoDev ? true,
+> +      composerNoPlugins ? true,
 
-Change looks good to me.
+I guess those changes could be done in this PR, don't you think ?
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+If yes, could you do it @liammcdermott ?
