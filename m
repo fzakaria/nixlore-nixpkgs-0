@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2025.12.0 -> 2025.12.1
-Date: Tue, 30 Dec 2025 20:19:12 +0000
-Message-ID: <475374.merged.1767125952@nixpkgs.nixlore.dev>
-In-Reply-To: <475374@nixpkgs.nixlore.dev>
-References: <475374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: add meta.mainProgram to withPlugins
+Date: Tue, 30 Dec 2025 20:22:09 +0000
+Message-ID: <475338.r3619244650@nixpkgs.nixlore.dev>
+In-Reply-To: <475338@nixpkgs.nixlore.dev>
+References: <475338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475374
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475338#pullrequestreview-3619244650
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0145e9ce111f49dec458f51f8844d68a335abafa.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
