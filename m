@@ -1,30 +1,30 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] cosmic-randr: 1.0.0-beta.8 -> 1.0.0-beta.9
-Date: Tue, 30 Dec 2025 19:47:11 +0000
-Message-ID: <475390.patch.c7bbc3c7bf6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] cosmic-screenshot: 1.0.0-beta.8 -> 1.0.0-beta.9
+Date: Tue, 30 Dec 2025 19:47:12 +0000
+Message-ID: <475390.patch.45144a588d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <475390@nixpkgs.nixlore.dev>
 References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/c7bbc3c7bf6b324e401cf91b5b46151bd2c441d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/45144a588d6b1dbac62ae037a701ddb8c5c3f482
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit efd9bd260d608c78ca1ebdf696780add80cff678)
+(cherry picked from commit 69dd3e8a3ef28441608deabc510ff43129da286e)
 ---
- pkgs/by-name/co/cosmic-randr/package.nix | 2 +-
+ pkgs/by-name/co/cosmic-screenshot/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-randr/package.nix b/pkgs/by-name/co/cosmic-randr/package.nix
-index 1101e31c9c92..bf8e511b24ea 100644
---- a/pkgs/by-name/co/cosmic-randr/package.nix
-+++ b/pkgs/by-name/co/cosmic-randr/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+index dde40f17d679..e8ab78b96982 100644
+--- a/pkgs/by-name/co/cosmic-screenshot/package.nix
++++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
+@@ -11,7 +11,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-randr";
+   pname = "cosmic-screenshot";
 -  version = "1.0.0-beta.8";
 +  version = "1.0.0-beta.9";
  
