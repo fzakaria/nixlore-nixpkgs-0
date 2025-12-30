@@ -1,53 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] floorp-bin-unwrapped: 12.8.3 -> 12.9.2
-Date: Tue, 30 Dec 2025 00:32:28 +0000
-Message-ID: <475186.patch.1ef8e7feb4ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] gf: 0-unstable-2025-11-09 -> 0-unstable-2025-12-25
+Date: Tue, 30 Dec 2025 00:32:29 +0000
+Message-ID: <475186.patch.eddd62c3c91f@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/1ef8e7feb4ff771741d9d3661424c6a380bef2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/eddd62c3c91f7e8889178f2311301b548daa6750
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fl/floorp-bin-unwrapped/sources.json       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/gf/gf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-index d0de637eee4c..2c97744e808f 100644
---- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-+++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "12.8.3",
-+  "version": "12.9.2",
-   "sources": {
-     "aarch64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.8.3/floorp-linux-aarch64.tar.xz",
--      "sha256": "853acf48337d439de99bc29f3a29f20299de948d58c85de6f99ced2b78a2a83d"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.9.2/floorp-linux-aarch64.tar.xz",
-+      "sha256": "6a9f3a23401045bdacfcee26ff5bdd95a5f2bbd21eb08601a98e18b09df04fb5"
-     },
-     "x86_64-linux": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.8.3/floorp-linux-x86_64.tar.xz",
--      "sha256": "0e6642c8584fdcde953d347739eb87cab2e6bdc7d46571de2ec9ff4d3bbe235d"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.9.2/floorp-linux-x86_64.tar.xz",
-+      "sha256": "c73cd19566b8c4d80cdd01ae8d76bbc8198b210027fbd590e250dc7ab1252032"
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.8.3/floorp-macOS-universal.dmg",
--      "sha256": "a4718b942d63a3355f31f25a59059a67b7f99b5041f3ea9d63243dd3600c0c77"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.9.2/floorp-macOS-universal.dmg",
-+      "sha256": "cc27a9cd3eff0679ab916666583e2aed1fb882f0f4ea66676a133532cc8d5611"
-     },
-     "x86_64-darwin": {
--      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.8.3/floorp-macOS-universal.dmg",
--      "sha256": "a4718b942d63a3355f31f25a59059a67b7f99b5041f3ea9d63243dd3600c0c77"
-+      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.9.2/floorp-macOS-universal.dmg",
-+      "sha256": "cc27a9cd3eff0679ab916666583e2aed1fb882f0f4ea66676a133532cc8d5611"
-     }
-   }
- }
+diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
+index c342c5c9498a..78f7413b4148 100644
+--- a/pkgs/by-name/gf/gf/package.nix
++++ b/pkgs/by-name/gf/gf/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "gf";
+-  version = "0-unstable-2025-11-09";
++  version = "0-unstable-2025-12-25";
+ 
+   src = fetchFromGitHub {
+     repo = "gf";
+     owner = "nakst";
+-    rev = "64e7ece68a61d90db0dcc11a6d6eecab04af8561";
+-    hash = "sha256-BvPgBJ/2pEoe4hIgqYi5JXI0ihOJkc/pXAJK/Kf9lVg=";
++    rev = "a8c0fb67756c043d63832c008e3ad12132b121cb";
++    hash = "sha256-OJE51lVkHWAgo7u/SX46s3pzQBeMW3zViiXJnB86bpo=";
+   };
+ 
+   nativeBuildInputs = [
