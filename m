@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastprogress: 1.0.3 -> 1.0.5
-Date: Mon, 29 Dec 2025 23:32:23 +0000
-Message-ID: <474873.merged.1767051143@nixpkgs.nixlore.dev>
-In-Reply-To: <474873@nixpkgs.nixlore.dev>
-References: <474873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
+Date: Tue, 30 Dec 2025 00:08:09 +0000
+Message-ID: <474847.c3697854803@nixpkgs.nixlore.dev>
+In-Reply-To: <474847@nixpkgs.nixlore.dev>
+References: <474847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474873
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847#issuecomment-3697854803
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbff2fd0c9de0667eb7e70114504f74c16dd67a7.
+If someone looks into this, please also look into adding this to a nixos test.
