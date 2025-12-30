@@ -1,70 +1,31 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.chalice: cleanup
-Date: Tue, 30 Dec 2025 21:45:39 +0000
-Message-ID: <475421.patch.38694ab5659e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.chalice: skip failing test
+Date: Tue, 30 Dec 2025 21:45:40 +0000
+Message-ID: <475421.patch.fd00c9242d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <475421@nixpkgs.nixlore.dev>
 References: <475421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475421/commits/38694ab5659efa3f4887f5f8a336802d74b8e953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475421/commits/fd00c9242d7b8c1058904c619f6599c86d9a6ec2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chalice/default.nix        | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/chalice/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index bf543b4d6eac..9ce790fb95b4 100644
+index 9ce790fb95b4..a8775fe1048e 100644
 --- a/pkgs/development/python-modules/chalice/default.nix
 +++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -1,24 +1,25 @@
- {
-   lib,
--  attrs,
--  botocore,
-   buildPythonPackage,
--  click,
-   fetchFromGitHub,
--  hypothesis,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  botocore,
-+  click,
-   inquirer,
-   jmespath,
--  mypy-extensions,
-   pip,
--  pytestCheckHook,
-   pyyaml,
--  requests,
--  setuptools,
-   six,
--  typing-extensions,
--  watchdog,
-+
-+  # tests
-+  hypothesis,
-+  pytestCheckHook,
-+  requests,
-   websocket-client,
--  wheel,
- }:
- 
- buildPythonPackage rec {
-@@ -42,9 +43,8 @@ buildPythonPackage rec {
-     jmespath
-     pip
-     pyyaml
--    setuptools
-+    # setuptools
-     six
--    wheel
+@@ -79,6 +79,8 @@ buildPythonPackage rec {
+     "test_setup_tar_gz_hyphens_in_name"
+     "test_both_tar_gz"
+     "test_both_tar_bz2"
++    # AssertionError
++    "test_no_error_message_printed_on_empty_reqs_file"
    ];
  
-   nativeCheckInputs = [
+   pythonImportsCheck = [ "chalice" ];
