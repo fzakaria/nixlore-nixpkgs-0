@@ -1,28 +1,31 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] cosmic-osd: update `updateScript`
-Date: Tue, 30 Dec 2025 19:47:58 +0000
-Message-ID: <475390.patch.ba0f5887f6f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] cosmic-panel: update `updateScript`
+Date: Tue, 30 Dec 2025 19:47:59 +0000
+Message-ID: <475390.patch.258a30a69183@nixpkgs.nixlore.dev>
 In-Reply-To: <475390@nixpkgs.nixlore.dev>
 References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/ba0f5887f6f8c51abaec847209f3036244a7b980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/258a30a691831979025d28f5e3e54d27e1b4ac29
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db2eed53ca6933ccf85cc29b57e279b3ae907ede)
+(cherry picked from commit 8e4c87e33ad6c0ea0eb22617ab51f924dbcf8316)
 ---
- pkgs/by-name/co/cosmic-osd/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/co/cosmic-panel/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
-index 0d7b1020f727..7accb4d0339a 100644
---- a/pkgs/by-name/co/cosmic-osd/package.nix
-+++ b/pkgs/by-name/co/cosmic-osd/package.nix
-@@ -66,8 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
+diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+index 186ed2055fd4..ed88ce8497fe 100644
+--- a/pkgs/by-name/co/cosmic-panel/package.nix
++++ b/pkgs/by-name/co/cosmic-panel/package.nix
+@@ -49,10 +49,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         cosmic-autologin-noxwayland
+         ;
+     };
++
      updateScript = nix-update-script {
        extraArgs = [
 -        "--version"
