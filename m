@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncps: 0.5.0 -> 0.5.1
-Date: Tue, 30 Dec 2025 00:06:34 +0000
-Message-ID: <475172.merged.1767053194@nixpkgs.nixlore.dev>
-In-Reply-To: <475172@nixpkgs.nixlore.dev>
-References: <475172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.22.0 -> 1.0.2
+Date: Tue, 30 Dec 2025 00:07:40 +0000
+Message-ID: <475120.c3697853546@nixpkgs.nixlore.dev>
+In-Reply-To: <475120@nixpkgs.nixlore.dev>
+References: <475120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475172
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475120#issuecomment-3697853546
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa165b72350729fb22fdcbeb942968ee79e51016.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475120`
+Commit: `30aa0acc530ebbe19d470df0f12638270a6059b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feishin
