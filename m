@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: evtest
-Date: Tue, 30 Dec 2025 09:33:51 +0000
-Message-ID: <475231.c3698810028@nixpkgs.nixlore.dev>
-In-Reply-To: <475231@nixpkgs.nixlore.dev>
-References: <475231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.6.0 -> 0.7.2
+Date: Tue, 30 Dec 2025 09:35:48 +0000
+Message-ID: <475157.c3698815974@nixpkgs.nixlore.dev>
+In-Reply-To: <475157@nixpkgs.nixlore.dev>
+References: <475157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475231#issuecomment-3698810028
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475157#issuecomment-3698815974
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! Please review https://github.com/NixOS/nixpkgs/pull/475261.
+Yes, https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
