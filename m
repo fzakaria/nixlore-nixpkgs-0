@@ -1,59 +1,53 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evtest: source from gitlab instead of anongit
-Date: Tue, 30 Dec 2025 13:16:59 +0000
-Message-ID: <475311.patch.1457973c52e4@nixpkgs.nixlore.dev>
-In-Reply-To: <475311@nixpkgs.nixlore.dev>
-References: <475311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uwsm: 0.25.3 -> 0.26.0
+Date: Tue, 30 Dec 2025 13:17:48 +0000
+Message-ID: <475312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475311/commits/1457973c52e43767a5daca2d743e89ba0301f863
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475312
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because the anongit URL doesn't work anymore:
+## Things done
 
-  exporting git://anongit.freedesktop.org/evtest (rev refs/tags/evtest-1.36) into /nix/store/nmhiz1cifr66q92xf6ccw964rdkl6qdj-evtest
-  Initialized empty Git repository in /nix/store/nmhiz1cifr66q92xf6ccw964rdkl6qdj-evtest/.git/
-  fatal: unable to connect to anongit.freedesktop.org:
-  anongit.freedesktop.org[0: 131.252.210.161]: errno=Connection refused
-  anongit.freedesktop.org[1: 2610:10:20:722:a800:0:83fc:d2a1]: errno=Network is unreachable
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Replace it with the gitlab URL that is mentioned in README.md.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Fixes https://github.com/NixOS/nixpkgs/issues/475231.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-(cherry picked from commit e33bd77f16b6e7b184183f3a9253cf8e380c4598)
 ---
- pkgs/by-name/ev/evtest/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evtest/package.nix b/pkgs/by-name/ev/evtest/package.nix
-index 7d6e4bf89f6a..1b9343aa7f84 100644
---- a/pkgs/by-name/ev/evtest/package.nix
-+++ b/pkgs/by-name/ev/evtest/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchgit,
-+  fetchFromGitLab,
-   autoreconfHook,
-   pkg-config,
-   libxml2,
-@@ -17,9 +17,11 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs = [ libxml2 ];
- 
--  src = fetchgit {
--    url = "git://anongit.freedesktop.org/${pname}";
--    rev = "refs/tags/${pname}-${version}";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "libevdev";
-+    repo = "evtest";
-+    tag = "evtest-${version}";
-     sha256 = "sha256-M7AGcHklErfRIOu64+OU397OFuqkAn4dqZxx7sDfklc=";
-   };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475312
+base-commit: 8298543c9ace2ef8aea71d463287b0aabfd84e68
