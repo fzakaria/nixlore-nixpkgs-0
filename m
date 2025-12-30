@@ -1,26 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: 2.2.5 -> 2.3.2
-Date: Tue, 30 Dec 2025 18:47:31 +0000
-Message-ID: <474202.rc2653624134@nixpkgs.nixlore.dev>
-In-Reply-To: <474202.rc2653573022@nixpkgs.nixlore.dev>
-References: <474202@nixpkgs.nixlore.dev> <474202.rc2653573022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/uwsm: set default for waylandCompositors
+Date: Tue, 30 Dec 2025 19:03:39 +0000
+Message-ID: <474174.c3700200381@nixpkgs.nixlore.dev>
+In-Reply-To: <474174@nixpkgs.nixlore.dev>
+References: <474174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474202#discussion_r2653624134
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474174#issuecomment-3700200381
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
-> @@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
->      "-DCMAKE_INSTALL_PREFIX=/"
->      "-DBUILD_SHARED_LIBS=ON"
->      "-DINSTALL_UTILS=ON"
-> +    # bin/ tools only get installed with enabled tests
-> +    "-DBUILD_TESTING=ON"
-
-Then maybe we should delete them?
-```
-  "-DINSTALL_UTILS=OFF"
-```
+From what I can tell I don't have to set that, as uwsm can find the sessions from `XDG_DATA_DIRS`' `/nix/store/...-desktops` entry. Do you not have that?
