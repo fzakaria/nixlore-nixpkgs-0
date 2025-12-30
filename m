@@ -1,47 +1,51 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] ostree: add pkgConfigModules metadata
-Date: Tue, 30 Dec 2025 11:12:54 +0000
-Message-ID: <475278.patch.d48538001e94@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libcap: add pkgConfigModules metadata
+Date: Tue, 30 Dec 2025 11:12:55 +0000
+Message-ID: <475278.patch.b8df6b223331@nixpkgs.nixlore.dev>
 In-Reply-To: <475278@nixpkgs.nixlore.dev>
 References: <475278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/d48538001e94ad98a1d5611383e28fcf5f0635ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/b8df6b2233314a13ba377e08ed2323c3d88d6e9c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/ostree/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libcap/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
-index a676e445b751..df78665df501 100644
---- a/pkgs/by-name/os/ostree/package.nix
-+++ b/pkgs/by-name/os/ostree/package.nix
-@@ -43,6 +43,7 @@
-   replaceVars,
-   openssl,
-   ostree-full,
+diff --git a/pkgs/by-name/li/libcap/package.nix b/pkgs/by-name/li/libcap/package.nix
+index 8e3efdd4d520..b7f5900d30c3 100644
+--- a/pkgs/by-name/li/libcap/package.nix
++++ b/pkgs/by-name/li/libcap/package.nix
+@@ -23,6 +23,8 @@
+   squid,
+   tor,
+   uwsgi,
 +  testers,
++  libcap,
  }:
  
- let
-@@ -170,6 +171,9 @@ stdenv.mkDerivation (finalAttrs: {
-       musl = pkgsCross.musl64.ostree;
-       installedTests = nixosTests.installed-tests.ostree;
-       inherit ostree-full;
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-     };
+ assert usePam -> pam != null;
+@@ -127,6 +129,9 @@ stdenv.mkDerivation rec {
+       tor
+       uwsgi
+       ;
++    pkg-config = testers.hasPkgConfigModules {
++      package = libcap;
++    };
    };
  
-@@ -179,5 +183,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl2Plus;
+   meta = {
+@@ -134,5 +139,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://sites.google.com/site/fullycapable";
      platforms = lib.platforms.linux;
-     maintainers = [ ];
-+    pkgConfigModules = [ "ostree-1" ];
+     license = lib.licenses.bsd3;
++    pkgConfigModules = [
++      "libcap"
++      "libpsx"
++    ];
    };
- })
+ }
