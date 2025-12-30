@@ -1,27 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] feishin: 0.22.0 -> 1.0.2
-Date: Tue, 30 Dec 2025 00:07:40 +0000
-Message-ID: <475120.c3697853546@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 00:08:18 +0000
+Message-ID: <475120.merged.1767053298@nixpkgs.nixlore.dev>
 In-Reply-To: <475120@nixpkgs.nixlore.dev>
 References: <475120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475120#issuecomment-3697853546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475120
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475120`
-Commit: `30aa0acc530ebbe19d470df0f12638270a6059b5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feishin
+Merged into master as 506ee7bdd3620dac64ed81708d58883cd103c281.
