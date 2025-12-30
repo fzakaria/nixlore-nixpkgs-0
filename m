@@ -1,27 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 143.0.3650.66 -> 143.0.3650.80
-Date: Tue, 30 Dec 2025 23:07:59 +0000
-Message-ID: <475435.c3700778078@nixpkgs.nixlore.dev>
-In-Reply-To: <475435@nixpkgs.nixlore.dev>
-References: <475435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] filezilla: 3.69.3 -> 3.69.5 ; libfilezilla: 0.51.1 -> 0.52.0 ; both: add iedame as maintainer
+Date: Tue, 30 Dec 2025 23:08:04 +0000
+Message-ID: <475426.c3700778320@nixpkgs.nixlore.dev>
+In-Reply-To: <475426@nixpkgs.nixlore.dev>
+References: <475426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475435#issuecomment-3700778078
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475426#issuecomment-3700778320
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475435`
-Commit: `43e4dcdf845635f7981c4c0a016162495c6671ce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-edge
+Oops, yes I'm behind a VPN. I'm not in a position where I can turn it off either. That's probably it!
