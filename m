@@ -1,71 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-dance: reduce dependencies
-Date: Tue, 30 Dec 2025 04:36:23 +0000
-Message-ID: <475059.c3698295024@nixpkgs.nixlore.dev>
-In-Reply-To: <475059@nixpkgs.nixlore.dev>
-References: <475059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: handle -cxx-isystem in wrapper
+Date: Tue, 30 Dec 2025 04:57:30 +0000
+Message-ID: <475078.c3698316232@nixpkgs.nixlore.dev>
+In-Reply-To: <475078@nixpkgs.nixlore.dev>
+References: <475078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475059#issuecomment-3698295024
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475078#issuecomment-3698316232
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> This is redundant to the already‐merged #462747 (see also #468130).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 475059`
-Commit: [`0d96cf4c7048ea8e085cdb02bccfd8cdfc8174b0`](https://github.com/NixOS/nixpkgs/commit/0d96cf4c7048ea8e085cdb02bccfd8cdfc8174b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d96cf4c7048ea8e085cdb02bccfd8cdfc8174b0..pull/475059/head))
-Merge: [`fd04be7592e52b3e06e18b6226ee8bb2c1ee5565`](https://github.com/NixOS/nixpkgs/commit/fd04be7592e52b3e06e18b6226ee8bb2c1ee5565)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20588851088
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- calibre-web
-- calibre-web.dist
-- python312Packages.flask-dance
-- python312Packages.flask-dance.dist
-- python313Packages.flask-dance
-- python313Packages.flask-dance.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- calibre-web
-- calibre-web.dist
-- python312Packages.flask-dance
-- python312Packages.flask-dance.dist
-- python313Packages.flask-dance
-- python313Packages.flask-dance.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- calibre-web
-- calibre-web.dist
-- python312Packages.flask-dance
-- python312Packages.flask-dance.dist
-- python313Packages.flask-dance
-- python313Packages.flask-dance.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- calibre-web
-- calibre-web.dist
-- python312Packages.flask-dance
-- python312Packages.flask-dance.dist
-- python313Packages.flask-dance
-- python313Packages.flask-dance.dist
+Shouldn't be a conflict with the fix in staging and very much needed on master as well. Looks like a backport to 25.11 is also needed looking at what people seem to link in the other pull request.
