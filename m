@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.vllm: 0.11.2 -> 0.13.0
-Date: Mon, 29 Dec 2025 18:42:53 +0000
-Message-ID: <467418.merged.1767033773@nixpkgs.nixlore.dev>
-In-Reply-To: <467418@nixpkgs.nixlore.dev>
-References: <467418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopeed: 1.8.2 -> 1.8.3
+Date: Tue, 30 Dec 2025 04:18:24 +0000
+Message-ID: <467072.merged.1767068304@nixpkgs.nixlore.dev>
+In-Reply-To: <467072@nixpkgs.nixlore.dev>
+References: <467072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467418
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467072
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e796118879d8ff35727a81c1229c3f9a74accc5.
+Merged into master as 7aca07cf5d1ff867cf0e1957b05b0f698cdc8568.
