@@ -1,47 +1,45 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "gzip: set passthru.updateScript"
-Date: Tue, 30 Dec 2025 13:44:20 +0000
-Message-ID: <475316.patch.04d1ee368bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Revert "findutils: set passthru.updateScript"
+Date: Tue, 30 Dec 2025 13:44:21 +0000
+Message-ID: <475316.patch.677996dccd66@nixpkgs.nixlore.dev>
 In-Reply-To: <475316@nixpkgs.nixlore.dev>
 References: <475316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475316/commits/04d1ee368bfa5e87d0962cd9a6b241046c8758f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475316/commits/677996dccd66627b5ed37a89dd0b4b1268134afa
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 63a72682ee627c972810d0b81fb48e85f15a193d.
+This reverts commit 5b3ef25fdc74603f08df8f48bfdbb777dfe308a6.
 
 Does not eval when run.
 ---
- pkgs/tools/compression/gzip/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/tools/misc/findutils/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index e424c911dfff..0bd5a47cd29b 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -5,7 +5,6 @@
-   makeShellWrapper,
+diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
+index a93cb12a5e16..083c38138fdc 100644
+--- a/pkgs/tools/misc/findutils/default.nix
++++ b/pkgs/tools/misc/findutils/default.nix
+@@ -4,7 +4,6 @@
+   fetchurl,
    updateAutotoolsGnuConfigScriptsHook,
-   runtimeShellPackage,
+   coreutils,
 -  directoryListingUpdater,
  }:
  
  # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -61,13 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --add-flags "\''${GZIP_NO_TIMESTAMPS:+-n}"
-   '';
+@@ -76,11 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # or you can check libc/include/sys/cdefs.h in bionic source code
+   hardeningDisable = lib.optional (stdenv.hostPlatform.libc == "bionic") "fortify";
  
--  passthru = {
--    updateScript = directoryListingUpdater {
--      inherit (finalAttrs) pname version;
--      url = "https://ftp.gnu.org/gnu/gzip/";
--    };
+-  passthru.updateScript = directoryListingUpdater {
+-    inherit (finalAttrs) pname version;
+-    url = "https://ftp.gnu.org/gnu/findutils/";
 -  };
 -
    meta = {
-     homepage = "https://www.gnu.org/software/gzip/";
-     description = "GNU zip compression program";
+     homepage = "https://www.gnu.org/software/findutils/";
+     description = "GNU Find Utilities, the basic directory searching utilities of the GNU operating system";
