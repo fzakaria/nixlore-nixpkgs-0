@@ -1,28 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 12.15.0 -> 12.16.0
-Date: Tue, 30 Dec 2025 20:54:22 +0000
-Message-ID: <475332.c3700548521@nixpkgs.nixlore.dev>
-In-Reply-To: <475332@nixpkgs.nixlore.dev>
-References: <475332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-artifacts-credprovider: add multi-platform support
+Date: Tue, 30 Dec 2025 20:55:19 +0000
+Message-ID: <475397.r3619297056@nixpkgs.nixlore.dev>
+In-Reply-To: <475397@nixpkgs.nixlore.dev>
+References: <475397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475332#issuecomment-3700548521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475397#pullrequestreview-3619297056
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mariuskimmina wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: mariuskimmina is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mariuskimmina is a maintainer of all touched packages.
+LGTM, thanks 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+
+The only reason Mac wasn't included was that I don't have one easily accessible for testing.
+
+Reviewed-by: anpin <anpin@users.noreply.github.com>
