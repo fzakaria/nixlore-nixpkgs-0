@@ -1,15 +1,26 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 12.15.0 -> 12.16.0
-Date: Tue, 30 Dec 2025 20:52:00 +0000
-Message-ID: <475332.c3700544881@nixpkgs.nixlore.dev>
-In-Reply-To: <475332@nixpkgs.nixlore.dev>
-References: <475332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Tue, 30 Dec 2025 20:52:23 +0000
+Message-ID: <475201.rc2653884409@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475332#issuecomment-3700544881
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2653884409
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -13,9 +13,9 @@ let
+>        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
+>        composerLock ? finalAttrs.composerLock or null,
+>        vendorHash ? finalAttrs.vendorHash or "",
+> -      composerNoDev ? finalAttrs.composerNoDev or true,
+> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> +      composerNoDev ? true,
+> +      composerNoPlugins ? true,
+
+What would you recommend to do here ?
