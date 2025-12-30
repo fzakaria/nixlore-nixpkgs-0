@@ -1,33 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] vscode-extensions.yoavbls.pretty-ts-errors: 0.6.1 -> 0.7.0
-Date: Tue, 30 Dec 2025 00:32:45 +0000
-Message-ID: <475186.patch.54b43a21a0c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nnd: 0.65 -> 0.66
+Date: Tue, 30 Dec 2025 00:32:46 +0000
+Message-ID: <475186.patch.2ae96b9c78ff@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/54b43a21a0c962ba4df3e08b016dcbb73d069b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/2ae96b9c78ff0fdec539ecd3178eca7c65a681b5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/nn/nnd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e559948f329a..0a5a187e8e11 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5359,8 +5359,8 @@ let
-         mktplcRef = {
-           name = "pretty-ts-errors";
-           publisher = "yoavbls";
--          version = "0.6.1";
--          hash = "sha256-LvX21nEjgayNd9q+uXkahmdYwzfWBZOhQaF+clFUUF4=";
-+          version = "0.7.0";
-+          hash = "sha256-+PKxy1YN8ZP0hstb7PXZH+5L4n2l/j5J9/ordS2cBYM=";
-         };
-         meta = {
-           description = "Make TypeScript errors prettier and human-readable in VSCode";
+diff --git a/pkgs/by-name/nn/nnd/package.nix b/pkgs/by-name/nn/nnd/package.nix
+index f8e871dd752a..2c028872621c 100644
+--- a/pkgs/by-name/nn/nnd/package.nix
++++ b/pkgs/by-name/nn/nnd/package.nix
+@@ -8,16 +8,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nnd";
+-  version = "0.65";
++  version = "0.66";
+ 
+   src = fetchFromGitHub {
+     owner = "al13n321";
+     repo = "nnd";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fOCPxNkQKHVfaumds4G4+0GL8CtBa5UyuG2IzllUS3Q=";
++    hash = "sha256-92M5HSkXxlup+4vuQlf2AYIhYfIpRc5yGFgRcpLnHQY=";
+   };
+ 
+-  cargoHash = "sha256-bNlC8yHiA6EBX2TK4QBvSp01+FjxRFr1/pSm1T/SFNU=";
++  cargoHash = "sha256-lS/nfRuf5u6+0ZBbuBfeQNU6G4jDWj02OBie7LxpYsc=";
+ 
+   meta = {
+     description = "Debugger for Linux";
