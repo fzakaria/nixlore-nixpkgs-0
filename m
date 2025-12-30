@@ -1,19 +1,15 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] weblate: 5.14.3 -> 5.15.1, python3Packages.translate-toolkit: 3.16.1 -> 3.17.5, python3Packages.(unicode-segmentation-rs|pyaskalono): init
-Date: Tue, 30 Dec 2025 12:34:04 +0000
-Message-ID: <474309.r3618099405@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 12:39:39 +0000
+Message-ID: <474309.merged.1767098379@nixpkgs.nixlore.dev>
 In-Reply-To: <474309@nixpkgs.nixlore.dev>
 References: <474309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474309#pullrequestreview-3618099405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474309
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: erictapen <erictapen@users.noreply.github.com>
+Merged into master as 90aa61a8d1775b0b13894e301e37625431978809.
