@@ -1,29 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add security.run0 module
-Date: Tue, 30 Dec 2025 14:07:52 +0000
-Message-ID: <468166.rc2653085588@nixpkgs.nixlore.dev>
-In-Reply-To: <468166.rc2595233072@nixpkgs.nixlore.dev>
-References: <468166@nixpkgs.nixlore.dev> <468166.rc2595233072@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 14:18:17 +0000
+Message-ID: <468166.c3699482542@nixpkgs.nixlore.dev>
+In-Reply-To: <468166@nixpkgs.nixlore.dev>
+References: <468166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468166#discussion_r2653085588
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468166#issuecomment-3699482542
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    enableSudoAlias = lib.mkEnableOption "make {command}`sudo` an alias to {command}`run0`.";
-> +  };
-> +
-> +  config = {
-> +    assertions = [
-> +      {
-> +        assertion =
-> +          cfg.enableSudoAlias -> (!config.security.sudo.enable && !config.security.sudo-rs.enable);
+I ran into this:
 
-> However, this doesn't have to be solved in this PR. `sudo-rs` module does the same thing (and also annoys me)
+```
+$ sudo nixos-rebuild switch --flake .
+error:
+       … while fetching the input 'git+file:///home/arian/Projects/nixos-stuff'
 
-ahhh sorry ... i did not see this text before i finished typing mine 😅
+       error: getting the HEAD of the Git tree '/home/arian/Projects/nixos-stuff' failed with exit code 1:
+       error: executing 'git': No such file or directory
+       
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '.#nixosConfigurations."framework".config.system.build.nixos-rebuild' --no-link' returned non-zero exit status 1.
+```
+
+ (I don't have `git` in `environment.systemPackages` only in my user's packages)
+
+Seems `run0` doesn't inherit `PATH` like sudo which seems to break `nixos-rebuild` (Which I assume is the most used reason for this alias).
+
+Do we need a `--setenv PATH=$PATH` ?
