@@ -1,43 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python313Packages.pydevccu: 0.1.19 -> 0.1.20
-Date: Tue, 30 Dec 2025 00:33:06 +0000
-Message-ID: <475186.patch.65fe6cb91043@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python313Packages.pycomm3: modernize
+Date: Tue, 30 Dec 2025 00:33:07 +0000
+Message-ID: <475186.patch.b38447782668@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/65fe6cb910430f6553232f77d289d70f6b59e68c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/b3844778266841d4721ddcd51d658f03367e9a5a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/pydevccu/compare/0.1.19...0.1.20
-
-Changelog: https://github.com/SukramJ/pydevccu/releases/tag/0.1.20
 ---
- pkgs/development/python-modules/pydevccu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pycomm3/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydevccu/default.nix b/pkgs/development/python-modules/pydevccu/default.nix
-index a04a1da50dbc..73bf92fd7646 100644
---- a/pkgs/development/python-modules/pydevccu/default.nix
-+++ b/pkgs/development/python-modules/pydevccu/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pycomm3/default.nix b/pkgs/development/python-modules/pycomm3/default.nix
+index 23f6508e13e9..7fac991ad082 100644
+--- a/pkgs/development/python-modules/pycomm3/default.nix
++++ b/pkgs/development/python-modules/pycomm3/default.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
+-  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "pydevccu";
--  version = "0.1.19";
-+  version = "0.1.20";
+@@ -12,8 +11,6 @@ buildPythonPackage rec {
+   version = "1.2.16";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "SukramJ";
-     repo = "pydevccu";
-     tag = version;
--    hash = "sha256-VWnujpPzlGcHGosqjtBLATR2+SFKRjXPqQMY3R5tRlc=";
-+    hash = "sha256-DqXekG5WyXuEwn4lmsTBzRxlGBHGWFXOh3Mg/u9O7X8=";
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "ottowayi";
+     repo = "pycomm3";
+@@ -37,7 +34,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python Ethernet/IP library for communicating with Allen-Bradley PLCs";
+     homepage = "https://github.com/ottowayi/pycomm3";
+-    changelog = "https://github.com/ottowayi/pycomm3/releases/tag/v${version}";
++    changelog = "https://github.com/ottowayi/pycomm3/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
    };
- 
-   postPatch = ''
