@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnamer: 2.5.5 -> 2.6.0
-Date: Tue, 30 Dec 2025 17:11:58 +0000
-Message-ID: <466725.merged.1767114718@nixpkgs.nixlore.dev>
-In-Reply-To: <466725@nixpkgs.nixlore.dev>
-References: <466725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ziafont: 0.10 -> 0.11
+Date: Tue, 30 Dec 2025 21:40:38 +0000
+Message-ID: <466686.c3700620796@nixpkgs.nixlore.dev>
+In-Reply-To: <466686@nixpkgs.nixlore.dev>
+References: <466686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466725
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466686#issuecomment-3700620796
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c2dc4ffd95bcea52b219c9c56e7ef25ed2fa586.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6221
