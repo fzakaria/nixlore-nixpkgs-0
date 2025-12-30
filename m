@@ -1,45 +1,52 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "findutils: set passthru.updateScript"
-Date: Tue, 30 Dec 2025 13:44:21 +0000
-Message-ID: <475316.patch.677996dccd66@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "gnumake: set passthru.updateScript"
+Date: Tue, 30 Dec 2025 13:44:22 +0000
+Message-ID: <475316.patch.ab68df498040@nixpkgs.nixlore.dev>
 In-Reply-To: <475316@nixpkgs.nixlore.dev>
 References: <475316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475316/commits/677996dccd66627b5ed37a89dd0b4b1268134afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475316/commits/ab68df4980407d3ccec8c4f7b3c054784c62d2e0
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5b3ef25fdc74603f08df8f48bfdbb777dfe308a6.
+This reverts commit 1c96fc458662d498158909e27ccbaadaa662fb41.
 
-Does not eval when run.
+Seems to take too long.
 ---
- pkgs/tools/misc/findutils/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ .../tools/build-managers/gnumake/default.nix        | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
-index a93cb12a5e16..083c38138fdc 100644
---- a/pkgs/tools/misc/findutils/default.nix
-+++ b/pkgs/tools/misc/findutils/default.nix
-@@ -4,7 +4,6 @@
-   fetchurl,
-   updateAutotoolsGnuConfigScriptsHook,
-   coreutils,
+diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
+index 277f9be89d16..8929ff08c0a9 100644
+--- a/pkgs/development/tools/build-managers/gnumake/default.nix
++++ b/pkgs/development/tools/build-managers/gnumake/default.nix
+@@ -9,7 +9,6 @@
+   inBootstrap ? false,
+   pkg-config,
+   gnumake,
 -  directoryListingUpdater,
  }:
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -76,11 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # or you can check libc/include/sys/cdefs.h in bionic source code
-   hardeningDisable = lib.optional (stdenv.hostPlatform.libc == "bionic") "fortify";
+ let
+@@ -53,15 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   separateDebugInfo = true;
  
--  passthru.updateScript = directoryListingUpdater {
--    inherit (finalAttrs) pname version;
--    url = "https://ftp.gnu.org/gnu/findutils/";
--  };
--
+-  passthru = {
+-    tests = {
+-      # make sure that the override doesn't break bootstrapping
+-      gnumakeWithGuile = gnumake.override { guileSupport = true; };
+-    };
+-    updateScript = directoryListingUpdater {
+-      inherit (finalAttrs) pname version;
+-      url = "https://ftp.gnu.org/gnu/make/";
+-    };
++  passthru.tests = {
++    # make sure that the override doesn't break bootstrapping
++    gnumakeWithGuile = gnumake.override { guileSupport = true; };
+   };
+ 
    meta = {
-     homepage = "https://www.gnu.org/software/findutils/";
-     description = "GNU Find Utilities, the basic directory searching utilities of the GNU operating system";
