@@ -1,47 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Xfce updates 2025-12-30
-Date: Tue, 30 Dec 2025 15:02:44 +0000
-Message-ID: <475333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libxfce4windowing: 4.20.4 -> 4.20.5
+Date: Tue, 30 Dec 2025 15:02:45 +0000
+Message-ID: <475333.patch.165afcd137f2@nixpkgs.nixlore.dev>
+In-Reply-To: <475333@nixpkgs.nixlore.dev>
+References: <475333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475333/commits/165afcd137f28d3673f80c675bddb01bf8b759b9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.xfce.org/xfce/libxfce4windowing/-/compare/libxfce4windowing-4.20.4...libxfce4windowing-4.20.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475333
-base-commit: c4cfc9ced33f81099f419fa59893df11dc3f9de9
+ pkgs/by-name/li/libxfce4windowing/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libxfce4windowing/package.nix b/pkgs/by-name/li/libxfce4windowing/package.nix
+index 8e82630e099f..6fe9f0e87a82 100644
+--- a/pkgs/by-name/li/libxfce4windowing/package.nix
++++ b/pkgs/by-name/li/libxfce4windowing/package.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxfce4windowing";
+-  version = "4.20.4";
++  version = "4.20.5";
+ 
+   outputs = [
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "xfce";
+     repo = "libxfce4windowing";
+     tag = "libxfce4windowing-${finalAttrs.version}";
+-    hash = "sha256-8iLkljuGyJ4giVN5yuOFuTZsrdr8U3avTS/1aRSpaxc=";
++    hash = "sha256-TVu6S/Cip9IqniAvrTU5uSs7Dgm0WZNxjgB4vjHvBNU=";
+   };
+ 
+   nativeBuildInputs = [
