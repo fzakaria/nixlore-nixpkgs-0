@@ -1,65 +1,35 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radare2: 6.0.4 -> 6.0.7
-Date: Tue, 30 Dec 2025 20:09:29 +0000
-Message-ID: <475394.patch.66a19f3c4590@nixpkgs.nixlore.dev>
-In-Reply-To: <475394@nixpkgs.nixlore.dev>
-References: <475394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2025.12.0 -> 2025.12.1
+Date: Tue, 30 Dec 2025 20:11:29 +0000
+Message-ID: <475374.r3619218119@nixpkgs.nixlore.dev>
+In-Reply-To: <475374@nixpkgs.nixlore.dev>
+References: <475374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475394/commits/66a19f3c45904f10e63b4a47dc7ed1c6af50debe
-X-GitHub-Login: c6rg0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475374#pullrequestreview-3619218119
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/radare2/default.nix         | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index c1385454c145..2c02ec2648ce 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -32,33 +32,33 @@ let
-   binaryninja = fetchFromGitHub {
-     owner = "Vector35";
-     repo = "binaryninja-api";
--    rev = "c40a5f04deec68d388b2072dc42b29141089f9ce"; # https://github.com/radareorg/radare2/blob/master/subprojects/binaryninja.wrap
--    hash = "sha256-IfuGgwVI51urQxhaYkYsE45NkScgxKmmEBV6Pllhwmo=";
-+    rev = "5accfca2dc53fe5685dbe9e74f519a7f2f657d48"; # https://github.com/radareorg/radare2/blob/master/subprojects/binaryninja.wrap
-+    hash = "sha256-ysTLRmD372mZNAxL+ua7tsPsYyFVPaiDctLUNKKIE4o=";
-   };
- 
-   sdb = fetchFromGitHub {
--    owner = "radare";
-+    owner = "radareorg";
-     repo = "sdb";
--    tag = "2.2.0"; # https://github.com/radareorg/radare2/blob/master/subprojects/sdb.wrap
--    hash = "sha256-S/aL3F6+Z/rqelfIJaZaBF1IxSmhA1qE9ahFvKARoaE=";
-+    tag = "2.3.0"; # https://github.com/radareorg/radare2/blob/master/subprojects/sdb.wrap
-+    hash = "sha256-u8sD278Gd5XZkxJZikojh44WketQImx+FtHBQEj8EO0=";
-   };
- 
-   qjs = fetchFromGitHub {
-     owner = "quickjs-ng";
-     repo = "quickjs";
--    rev = "7238ee64dbc2fbdea044555cda8cda78785a93ed"; # https://github.com/radareorg/radare2/blob/master/subprojects/qjs.wrap
--    hash = "sha256-1ZeLCTmbrlRrZB9El3L497gt3QUA5GIScrFVIBkxA88=";
-+    rev = "d405777f7eefa22c17c12970317ef3d6e7658f5a"; # https://github.com/radareorg/radare2/blob/master/subprojects/qjs.wrap
-+    hash = "sha256-6/9DmEU+CrZiykiKdLaQy7ds1TvNuyEbat7M6RNuTgs=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "radare2";
--  version = "6.0.4";
-+  version = "6.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "radare";
-     repo = "radare2";
-     tag = finalAttrs.version;
--    hash = "sha256-B0xCQPD27NcCDvRJK1/yyjtrlEJoSTD7e2cu5JIo95w=";
-+    hash = "sha256-/WVzqHaDwztvLskE9mSewPlfnVfFPRHQYKvuOitSeNo=";
-   };
- 
-   mesonFlags = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475374 --additional-package ultrastardx.tests`
+Commit: `52d01ecdecd5056fe29cda168d07d09b67e66e34`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- ultrastardx.tests
+
+  :white_check_mark: 1 package built:
+
+- ultrastardx
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
