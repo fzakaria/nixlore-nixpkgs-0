@@ -1,43 +1,41 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] yazi: support vfs config file
-Date: Tue, 30 Dec 2025 00:33:09 +0000
-Message-ID: <475186.patch.21c4219e2033@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] tun2proxy: 0.7.18 -> 0.7.19
+Date: Tue, 30 Dec 2025 00:33:10 +0000
+Message-ID: <475186.patch.e163b364b7b3@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/21c4219e2033730b26ca94293dd3f557af5d2e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/e163b364b7b30160a2ee091659c8e72a450005d6
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/yazi.nix  | 1 +
- pkgs/by-name/ya/yazi/package.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/by-name/tu/tun2proxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/yazi.nix b/nixos/modules/programs/yazi.nix
-index b6c7e3133bd7..b19b7abff758 100644
---- a/nixos/modules/programs/yazi.nix
-+++ b/nixos/modules/programs/yazi.nix
-@@ -14,6 +14,7 @@ let
-     "yazi"
-     "theme"
-     "keymap"
-+    "vfs"
-   ];
- in
- {
-diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
-index 7248aa46f9f3..2b08089ee729 100644
---- a/pkgs/by-name/ya/yazi/package.nix
-+++ b/pkgs/by-name/ya/yazi/package.nix
-@@ -51,6 +51,7 @@ let
-     "yazi"
-     "theme"
-     "keymap"
-+    "vfs"
-   ];
+diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
+index 3454f9bdedb0..40f205111f98 100644
+--- a/pkgs/by-name/tu/tun2proxy/package.nix
++++ b/pkgs/by-name/tu/tun2proxy/package.nix
+@@ -8,15 +8,15 @@
  
-   configHome =
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tun2proxy";
+-  version = "0.7.18";
++  version = "0.7.19";
+ 
+   src = fetchCrate {
+     pname = "tun2proxy";
+     inherit (finalAttrs) version;
+-    hash = "sha256-abgknJuP0p5QS2iTyix0Uq6xiQkeTGK+M/weIHoZNgI=";
++    hash = "sha256-mg1GGtWCjxSPhlb0pjFNPVTblZWfUXQa3643T9siD20=";
+   };
+ 
+-  cargoHash = "sha256-8DGlQCXXrq5s0TkqpWhgb2Gw1ve8LCxT0KNzZLvd0zY=";
++  cargoHash = "sha256-ZoLy3iknPUq2OmXQUomVVWij+mexixB6eDvGhrlsWDk=";
+ 
+   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
+ 
