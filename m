@@ -2,11 +2,11 @@ From: "Deathraymind" <Deathraymind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ALVR: Errors with 'Failed to create VAAPI encoder'
 Date: Tue, 30 Dec 2025 13:59:29 +0000
-Message-ID: <469740.c3699434269@nixpkgs.nixlore.dev>
+Message-ID: <469740.c3699434289@nixpkgs.nixlore.dev>
 In-Reply-To: <469740@nixpkgs.nixlore.dev>
 References: <469740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469740#issuecomment-3699434269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469740#issuecomment-3699434289
 X-GitHub-Login: Deathraymind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
