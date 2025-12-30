@@ -1,27 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "liammcdermott" <liammcdermott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPluginsUpdater: recommend using the script from master
-Date: Tue, 30 Dec 2025 18:08:32 +0000
-Message-ID: <475272.rc2653567144@nixpkgs.nixlore.dev>
-In-Reply-To: <475272.patch.bb3cbeeecdc8@nixpkgs.nixlore.dev>
-References: <475272@nixpkgs.nixlore.dev> <475272.patch.bb3cbeeecdc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Tue, 30 Dec 2025 18:09:37 +0000
+Message-ID: <475201.rc2653568636@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475272#discussion_r2653567144
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2653568636
+X-GitHub-Login: liammcdermott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -146,12 +146,27 @@ vim-full.customize {
-> [...]
-> +Use the updater using this command, while you are in nixpkgs repository:
-> +
-> +```sh
-> +nix-build -A vimPluginsUpdater
-> +./result/bin/vim-plugins-updater ...
-> +```
-> +
-> +You shouldn't use the updater script using `nix-shell`, as it may be an outdated version (and mostly it has). Keep reading for the usage instruction.
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -13,9 +13,9 @@ let
+>        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
+>        composerLock ? finalAttrs.composerLock or null,
+>        vendorHash ? finalAttrs.vendorHash or "",
+> -      composerNoDev ? finalAttrs.composerNoDev or true,
+> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> +      composerNoDev ? true,
+> +      composerNoPlugins ? true,
 
-instead of mentiong what not to do, it's best to mention what to do, aka "pulling master before the nix-build" a few lines earlier. Or adjust the command to be `NIX_PATH=nixpkgs=. nix-shell -p vimPluginsUpdater . I am not sure that works though, I remember having issues with nix-shell ignoring my NIX_PATH sometimes.
+> Why those changes ?
+
+Those parameters need to be added to the top-level attrset, and I got an infinite recursion error without this change.
+
+> And why not doing the same to other parameters ?
+
+The default parameter values were already a mishmash where some provided default values and others referenced `finalAttrs`, so I just made the minimal change necessary to fix the bug.
+
+Moreover, I'm not 100% certain what the practical difference is between the different styles, but I did test that removing references to `finalAttrs` didn't break the functionality of `composerNoDev`, `composerNoPlugins`, and `composerNoScripts`.
+
+Should I make the same change for `composerLock`, `vendorHash`, and `composerStrictValidation`?
