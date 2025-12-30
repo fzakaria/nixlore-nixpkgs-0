@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs-plugin-update: improve commit message generation
-Date: Tue, 30 Dec 2025 09:55:42 +0000
-Message-ID: <472423.c3698868465@nixpkgs.nixlore.dev>
-In-Reply-To: <472423@nixpkgs.nixlore.dev>
-References: <472423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmidecode: 3.6 -> 3.7
+Date: Tue, 30 Dec 2025 11:46:02 +0000
+Message-ID: <472394.c3699110420@nixpkgs.nixlore.dev>
+In-Reply-To: <472394@nixpkgs.nixlore.dev>
+References: <472394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472423#issuecomment-3698868465
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472394#issuecomment-3699110420
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475269
+Tested build and reading out data on x86_64-linux.
+
+@NixOS/nixpkgs-merge-bot merge
