@@ -1,80 +1,55 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysqlcipher3: drop
-Date: Tue, 30 Dec 2025 04:40:41 +0000
-Message-ID: <475218.patch.0715d0eac9b6@nixpkgs.nixlore.dev>
-In-Reply-To: <475218@nixpkgs.nixlore.dev>
-References: <475218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/suricata: avoid IFD in config generation
+Date: Tue, 30 Dec 2025 04:44:41 +0000
+Message-ID: <475219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475218/commits/0715d0eac9b6ceec0713fbcda81c91ec65e96c99
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475219
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysqlcipher3/default.nix   | 28 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pysqlcipher3/default.nix
+can build `nixosTests.suricate` on systems where IFD is disabled
 
-diff --git a/pkgs/development/python-modules/pysqlcipher3/default.nix b/pkgs/development/python-modules/pysqlcipher3/default.nix
-deleted file mode 100644
-index 1727d1dd49c8..000000000000
---- a/pkgs/development/python-modules/pysqlcipher3/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  sqlcipher,
--}:
--
--buildPythonPackage rec {
--  pname = "pysqlcipher3";
--  version = "1.2.0";
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-PIAzgSZVlH6/KagJrFEGsrxpvgJ06szva1j0WAyNBsU=";
--  };
--
--  buildInputs = [ sqlcipher ];
--
--  pythonImportsCheck = [ "pysqlcipher3" ];
--
--  meta = {
--    description = "Python 3 bindings for SQLCipher";
--    homepage = "https://github.com/rigglemania/pysqlcipher3/";
--    license = lib.licenses.zlib;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index edd05855207a..546784261cf2 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -370,6 +370,7 @@ mapAliases {
-   pySmartDL = throw "'pySmartDL' has been renamed to/replaced by 'pysmartdl'"; # Converted to throw 2025-10-29
-   pysmi-lextudio = throw "'pysmi-lextudio' has been renamed to/replaced by 'pysmi'"; # Converted to throw 2025-10-29
-   pysnmp-lextudio = throw "'pysnmp-lextudio' has been renamed to/replaced by 'pysnmp'"; # Converted to throw 2025-10-29
-+  pysqlcipher3 = throw "'pysqlcipher3' has been removed has it was abandonned upstream and broken"; # Added 2025-12-30
-   PyStemmer = throw "'PyStemmer' has been renamed to/replaced by 'pystemmer'"; # Converted to throw 2025-10-29
-   pysuez = throw "'pysuez' has been renamed to/replaced by 'pysuezv2'"; # Converted to throw 2025-10-29
-   pytado = throw "'pytado' has been renamed to/replaced by 'python-tado'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 555bd9c72053..1cdd84b71645 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14720,8 +14720,6 @@ self: super: with self; {
- 
-   pyspx = callPackage ../development/python-modules/pyspx { };
- 
--  pysqlcipher3 = callPackage ../development/python-modules/pysqlcipher3 { inherit (pkgs) sqlcipher; };
--
-   pysqlitecipher = callPackage ../development/python-modules/pysqlitecipher { };
- 
-   pysqueezebox = callPackage ../development/python-modules/pysqueezebox { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475219
+base-commit: 20d530bdb67785e35039b2d50e9d128494a152f4
