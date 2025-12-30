@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: 3.16.0 -> 3.21.0
-Date: Mon, 29 Dec 2025 17:45:17 +0000
-Message-ID: <450535.merged.1767030317@nixpkgs.nixlore.dev>
-In-Reply-To: <450535@nixpkgs.nixlore.dev>
-References: <450535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: init at 1.1.12; maintainers: add v3rm1n0
+Date: Tue, 30 Dec 2025 12:37:23 +0000
+Message-ID: <450455.r3618110028@nixpkgs.nixlore.dev>
+In-Reply-To: <450455@nixpkgs.nixlore.dev>
+References: <450455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450535
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450455#pullrequestreview-3618110028
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3017d2b27b532d627c396a5351bee1c9d0e8b259.
+Approved.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
