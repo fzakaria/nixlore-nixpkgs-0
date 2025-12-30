@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx-vlm: 0.3.3 -> 0.3.9
-Date: Mon, 29 Dec 2025 23:36:35 +0000
-Message-ID: <468778.merged.1767051395@nixpkgs.nixlore.dev>
-In-Reply-To: <468778@nixpkgs.nixlore.dev>
-References: <468778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-doctor: 8.0.1 -> 8.1.1
+Date: Tue, 30 Dec 2025 03:51:00 +0000
+Message-ID: <468813.merged.1767066660@nixpkgs.nixlore.dev>
+In-Reply-To: <468813@nixpkgs.nixlore.dev>
+References: <468813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468778
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468813
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76e4a5dd157fb346ce2a2d6a5aef74615ca43347.
+Merged into master as 794c4f42dee549c231c874fd94c8be83c79d4233.
