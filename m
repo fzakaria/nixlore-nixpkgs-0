@@ -1,15 +1,17 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cavezofphear: init at 0.6.2
-Date: Tue, 30 Dec 2025 16:24:12 +0000
-Message-ID: <446633.r3618694055@nixpkgs.nixlore.dev>
-In-Reply-To: <446633@nixpkgs.nixlore.dev>
-References: <446633@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 16:25:50 +0000
+Message-ID: <446633.rc2653357510@nixpkgs.nixlore.dev>
+In-Reply-To: <446633.patch.a04d83bdbea9@nixpkgs.nixlore.dev>
+References: <446633@nixpkgs.nixlore.dev> <446633.patch.a04d83bdbea9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446633#pullrequestreview-3618694055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446633#discussion_r2653357510
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ca/cavezofphear/package.nix b/pkgs/by-name/ca/cavezofphear/package.nix
+
+[version 0.6.2](https://github.com/AMDmi3/cavezofphear/releases/tag/0.6.2) is out if wanna update
