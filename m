@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsnow: 3.8.5 -> 3.9.0
-Date: Tue, 30 Dec 2025 04:12:34 +0000
-Message-ID: <460911.merged.1767067954@nixpkgs.nixlore.dev>
-In-Reply-To: <460911@nixpkgs.nixlore.dev>
-References: <460911@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pandoc_3.7.0.2_=E2=86=92_3.11?=
+Date: Tue, 30 Dec 2025 11:18:54 +0000
+Message-ID: <461018.c3699057998@nixpkgs.nixlore.dev>
+In-Reply-To: <461018@nixpkgs.nixlore.dev>
+References: <461018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460911
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461018#issuecomment-3699057998
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59badd4f23760568382fb231436a282cfee100b9.
+Stackage LTS 26 won't update to pandoc 3.8, so we'd need to do something akin to hledger.
