@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glance: add `configFile` option
-Date: Tue, 30 Dec 2025 12:35:15 +0000
-Message-ID: <473922.r3618087447@nixpkgs.nixlore.dev>
-In-Reply-To: <473922@nixpkgs.nixlore.dev>
-References: <473922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: remove passthru.updateScript
+Date: Tue, 30 Dec 2025 12:37:43 +0000
+Message-ID: <474033.merged.1767098263@nixpkgs.nixlore.dev>
+In-Reply-To: <474033@nixpkgs.nixlore.dev>
+References: <474033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473922#pullrequestreview-3618087447
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474033
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Looks mostly good at first sight.
-
-Can you also add a NixOS test? A new machine that uses `configFile` would be nice.
-
-Personally I like keeping all my config files in Nix, but I agree for glance it's more verbose and this benefits people who already has a config in yaml.
+Merged into master as 8dddedb986f0d6f04a1aa65494bbc2d2987ac0ee.
