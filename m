@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpredict-unstable: 2.2.1-unstable-2025-09-20 -> 2.5.1-unstable-2026-04-09
-Date: Tue, 30 Dec 2025 20:13:22 +0000
-Message-ID: <475281.c3700420776@nixpkgs.nixlore.dev>
-In-Reply-To: <475281@nixpkgs.nixlore.dev>
-References: <475281@nixpkgs.nixlore.dev>
+Subject: Re: beets: Musicbrainz lookup always fails
+Date: Tue, 30 Dec 2025 20:13:25 +0000
+Message-ID: <475360.c3700420920@nixpkgs.nixlore.dev>
+In-Reply-To: <475360@nixpkgs.nixlore.dev>
+References: <475360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475281#issuecomment-3700420776
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475360#issuecomment-3700420920
+X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right now there is an up-to-date stable version. I.e. we could remove the unstable version.
-
-We could, but I don't see a compelling reason other than "right now it builds to the same thing as stable gpredict", but removal has the aforementioned downsides, as well as one I just thought of in the form of it breaks peoples' configs. I'm happy to continue to maintain `gpredict-unstable`.
+Looking at the diff, it's clear that the musicbrainz functionality moved to a plugin, and enabling that plugin in my config restores the previous behavior.  Apologies for bothering people with this,
