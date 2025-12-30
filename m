@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkchromecast-unstable: 2022-10-31 -> 2025-12-21
-Date: Tue, 30 Dec 2025 08:41:07 +0000
-Message-ID: <473070.merged.1767084067@nixpkgs.nixlore.dev>
-In-Reply-To: <473070@nixpkgs.nixlore.dev>
-References: <473070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_5: 3.5.25 -> 3.5.26
+Date: Tue, 30 Dec 2025 13:39:57 +0000
+Message-ID: <473059.r3618271342@nixpkgs.nixlore.dev>
+In-Reply-To: <473059@nixpkgs.nixlore.dev>
+References: <473059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473070
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473059#pullrequestreview-3618271342
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9cd0cd124fe67c744e77782bf4b684a43cb44f3.
+Approved.
+
+Tests are good.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
