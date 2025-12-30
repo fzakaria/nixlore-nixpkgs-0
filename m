@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zabbix: Multiple versions
-Date: Tue, 30 Dec 2025 03:33:09 +0000
-Message-ID: <472448.c3698203246@nixpkgs.nixlore.dev>
-In-Reply-To: <472448@nixpkgs.nixlore.dev>
-References: <472448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 143.0.3650.80 -> 143.0.3650.96
+Date: Tue, 30 Dec 2025 08:37:16 +0000
+Message-ID: <472320.c3698657611@nixpkgs.nixlore.dev>
+In-Reply-To: <472320@nixpkgs.nixlore.dev>
+References: <472320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472448#issuecomment-3698203246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472320#issuecomment-3698657611
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475213
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-472320-to-release-25.11 origin/release-25.11
+cd .worktree/backport-472320-to-release-25.11
+git switch --create backport-472320-to-release-25.11
+git cherry-pick -x 9070355de5efa18d85db0ac0258d0c9c690b4c02
+```
