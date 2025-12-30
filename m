@@ -1,17 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
-Date: Tue, 30 Dec 2025 16:10:49 +0000
-Message-ID: <475318.c3699816980@nixpkgs.nixlore.dev>
-In-Reply-To: <475318@nixpkgs.nixlore.dev>
-References: <475318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] eigenwallet: 3.6.1 -> 3.6.3
+Date: Tue, 30 Dec 2025 16:18:26 +0000
+Message-ID: <475347.r3618680942@nixpkgs.nixlore.dev>
+In-Reply-To: <475347@nixpkgs.nixlore.dev>
+References: <475347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3699816980
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475347#pullrequestreview-3618680942
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope you have powerful enough hardware to build the browser too, as the build takes about 1,5 hours for me :)
+Approved.
 
-The audio issues and branding should be fixed now :+1:
+Reviewed-by: JacoMalan1 <JacoMalan1@users.noreply.github.com>
