@@ -1,30 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ckstevenson" <ckstevenson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.21 -> 3.1.22
-Date: Tue, 30 Dec 2025 20:25:33 +0000
-Message-ID: <475262.c3700498727@nixpkgs.nixlore.dev>
-In-Reply-To: <475262@nixpkgs.nixlore.dev>
-References: <475262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-artifacts-credprovider: add multi-platform support
+Date: Tue, 30 Dec 2025 20:26:00 +0000
+Message-ID: <475397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475262#issuecomment-3700498727
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475397
+X-GitHub-Login: ckstevenson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Summary
+Extend platform support from `x86_64-linux` only to all Unix platforms (`lib.platforms.unix`), enabling use on aarch64-linux, x86_64-darwin, and aarch64-darwin.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Motivation
+macOS users currently cannot use this package from nixpkgs. The underlying .NET code is platform-agnostic and `buildDotnetModule` handles cross-platform builds correctly.
 
-Command: `nixpkgs-review pr 475262`
-Commit: `465098476c6b7e436d2ba01f8be5e5a10cc463eb`
+## Things done
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+## Testing Details
+On aarch64-darwin:
+- Build completed successfully
+- Binary runs and responds to credential provider protocol requests
+- Verified with: `./result/bin/CredentialProvider.Microsoft -h`
+
+@anpin I guess I should make you aware of this change.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/475397
+base-commit: 0145e9ce111f49dec458f51f8844d68a335abafa
