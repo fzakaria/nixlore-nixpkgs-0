@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lato
-Date: Tue, 30 Dec 2025 06:38:09 +0000
-Message-ID: <473007.reopened.1767076689@nixpkgs.nixlore.dev>
-In-Reply-To: <473007@nixpkgs.nixlore.dev>
-References: <473007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qui: init service
+Date: Tue, 30 Dec 2025 09:34:56 +0000
+Message-ID: <472934.c3698813138@nixpkgs.nixlore.dev>
+In-Reply-To: <472934@nixpkgs.nixlore.dev>
+References: <472934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473007
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#issuecomment-3698813138
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks for your review @BatteredBunny. Just pushed a commit that includes your proposed changes. 
+
+Any input on the use, and potential issues, of `DynamicUser` for this service? See this comment for some more info: https://github.com/NixOS/nixpkgs/pull/472934#discussion_r2637914787.
