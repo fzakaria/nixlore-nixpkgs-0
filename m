@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actionlint: 1.7.9 -> 1.7.10
-Date: Tue, 30 Dec 2025 21:04:53 +0000
-Message-ID: <475416.patch.efb5e996a260@nixpkgs.nixlore.dev>
-In-Reply-To: <475416@nixpkgs.nixlore.dev>
-References: <475416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 11.0.0 -> 11.0.2
+Date: Tue, 30 Dec 2025 21:06:04 +0000
+Message-ID: <475406.c3700566147@nixpkgs.nixlore.dev>
+In-Reply-To: <475406@nixpkgs.nixlore.dev>
+References: <475406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475416/commits/efb5e996a2608e714ba8fdd687d2ee416de2823a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475406#issuecomment-3700566147
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/actionlint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ac/actionlint/package.nix b/pkgs/by-name/ac/actionlint/package.nix
-index f395401a9b70..97bf67288744 100644
---- a/pkgs/by-name/ac/actionlint/package.nix
-+++ b/pkgs/by-name/ac/actionlint/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule rec {
-   pname = "actionlint";
--  version = "1.7.9";
-+  version = "1.7.10";
- 
-   subPackages = [ "cmd/actionlint" ];
- 
-@@ -19,10 +19,10 @@ buildGoModule rec {
-     owner = "rhysd";
-     repo = "actionlint";
-     tag = "v${version}";
--    hash = "sha256-QZVZ4pF69rtdXmFIMXooTpAjzPM4TTzUKVVMWYqmUvQ=";
-+    hash = "sha256-KnvFzV1VDivt7JL1lavM9wgaxdsdnEiLAk/pmzkXi+c=";
-   };
- 
--  vendorHash = "sha256-oejeEImMgNXnbDIFg7MslcisVJj4Pl150ZMJ0YqGdLM=";
-+  vendorHash = "sha256-McXlYsJvANyPAXAaXM8/NCFxbDs9IgSgFvt68h8mGek=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475406`
+Commit: `dbf0619c7ee90e053291af0c2b092571e1ab09d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.alexa_devices
+- python313Packages.aioamazondevices
+- python313Packages.aioamazondevices.dist
+- python314Packages.aioamazondevices
+- python314Packages.aioamazondevices.dist
