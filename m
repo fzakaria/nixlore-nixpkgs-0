@@ -1,46 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aleclearmind" <aleclearmind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airgeddon: 11.52 -> 12.10
-Date: Tue, 30 Dec 2025 03:49:50 +0000
-Message-ID: <458631.r3617204604@nixpkgs.nixlore.dev>
-In-Reply-To: <458631@nixpkgs.nixlore.dev>
-References: <458631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
+Date: Tue, 30 Dec 2025 10:14:40 +0000
+Message-ID: <458935.c3698919033@nixpkgs.nixlore.dev>
+In-Reply-To: <458935@nixpkgs.nixlore.dev>
+References: <458935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458631#pullrequestreview-3617204604
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#issuecomment-3698919033
+X-GitHub-Login: aleclearmind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Merge conflict needs fixing,
 
-```
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 18222: /nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddonrc: Read-only file system
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 19288: language_strings: command not found
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 19289: language_strings: command not found
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 19290: language_strings: command not found
+Done.
 
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 17582: language_strings: command not found
+> it would be nice to see more reasoning for each change in the commit messages
 
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 17358: language_strings: command not found
-
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 16365: language_strings: command not found
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 16366: language_strings: command not found
-
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 16369: language_strings: command not found
-/nix/store/zs2s7pjblnzbw5l3iyjklq4iq0hlxwf1-airgeddon-11.60/bin/.airgeddon-wrapped: line 16404: language_strings: command not found
- .... Ok
-```
+I added some more reasoning, but certain things would mostly delve into guessing what the original author intended to do, which is a bit hard.
