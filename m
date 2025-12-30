@@ -1,40 +1,28 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sidplayfp: Add passthru.tests version check
-Date: Tue, 30 Dec 2025 09:50:00 +0000
-Message-ID: <475268.patch.832eadfa8bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <475268@nixpkgs.nixlore.dev>
-References: <475268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2025-12-23 -> 0-unstable-2025-12-29
+Date: Tue, 30 Dec 2025 09:51:56 +0000
+Message-ID: <475174.c3698858417@nixpkgs.nixlore.dev>
+In-Reply-To: <475174@nixpkgs.nixlore.dev>
+References: <475174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475268/commits/832eadfa8bdf6c73334ece81b75ba56d12d0fe8a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475174#issuecomment-3698858417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sidplayfp/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@delafthi wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
-index 97d306aa517a..bee6807e5c84 100644
---- a/pkgs/by-name/si/sidplayfp/package.nix
-+++ b/pkgs/by-name/si/sidplayfp/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchFromGitHub,
-   gitUpdater,
-+  testers,
-   alsaSupport ? stdenv.hostPlatform.isLinux,
-   alsa-lib,
-   autoreconfHook,
-@@ -54,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
- 
-   passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-     updateScript = gitUpdater {
-       rev-prefix = "v";
-       ignoredVersions = "rc$";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
