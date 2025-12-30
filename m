@@ -1,40 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.python-arango: 8.2.4 -> 8.2.5
-Date: Tue, 30 Dec 2025 00:32:30 +0000
-Message-ID: <475186.patch.1ee197fb78f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] eigenwallet: 3.6.1 -> 3.6.3
+Date: Tue, 30 Dec 2025 00:32:31 +0000
+Message-ID: <475186.patch.efe319bd22a0@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/1ee197fb78f462d6135392faad64f0249621443a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/efe319bd22a09de2f6c6b91298eae87683fc91d8
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-arango/default.nix | 4 ++--
+ pkgs/by-name/ei/eigenwallet/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-arango/default.nix b/pkgs/development/python-modules/python-arango/default.nix
-index 4762e862fdb3..7ff598a4aedf 100644
---- a/pkgs/development/python-modules/python-arango/default.nix
-+++ b/pkgs/development/python-modules/python-arango/default.nix
-@@ -32,7 +32,7 @@ in
+diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
+index 300e3ae69549..1dcaabe8b7d4 100644
+--- a/pkgs/by-name/ei/eigenwallet/package.nix
++++ b/pkgs/by-name/ei/eigenwallet/package.nix
+@@ -12,11 +12,11 @@
  
- buildPythonPackage rec {
-   pname = "python-arango";
--  version = "8.2.4";
-+  version = "8.2.5";
-   format = "pyproject";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eigenwallet";
+-  version = "3.6.1";
++  version = "3.6.3";
  
-   disabled = pythonOlder "3.9";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "arangodb";
-     repo = "python-arango";
-     tag = version;
--    hash = "sha256-xkUUpkkRBIcEjE4mETEtADL8rGUcf4n3cSxqaykF3v8=";
-+    hash = "sha256-WzoQ3pwFDbPoXjHPdX03S9MAnNJTwe6MqXhq0g/pAs0=";
+   src = fetchurl {
+     url = "https://github.com/eigenwallet/core/releases/download/${finalAttrs.version}/eigenwallet_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-L0JNKbirnZSVNNhEzSpwq5JstfpSGSo5E83zmxoOuXU=";
++    hash = "sha256-3lgHMkiwbE7P72sZZ9pcxdaN3/X8XDq3uNcaj/IV+v8=";
    };
  
    nativeBuildInputs = [
