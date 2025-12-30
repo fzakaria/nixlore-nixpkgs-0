@@ -1,42 +1,34 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] cosmic-icons: 1.0.0-beta.9 -> 1.0.0
-Date: Tue, 30 Dec 2025 19:47:28 +0000
-Message-ID: <475390.patch.015e8ed12989@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] cosmic-idle: 1.0.0-beta.9 -> 1.0.0
+Date: Tue, 30 Dec 2025 19:47:29 +0000
+Message-ID: <475390.patch.b28b1151f54e@nixpkgs.nixlore.dev>
 In-Reply-To: <475390@nixpkgs.nixlore.dev>
 References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/015e8ed12989ec7dff8ced896f18c105769e4f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/b28b1151f54edb1f7e46f8c3bd72f265a8af6fef
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-icons/compare/epoch-1.0.0-beta.9...epoch-1.0.0
+Diff: https://github.com/pop-os/cosmic-idle/compare/epoch-1.0.0-beta.9...epoch-1.0.0
 
-(cherry picked from commit 2ea339379581e765a7829bd827614aa605e2f0bf)
+(cherry picked from commit ad7026170dbfb88d49b8aa3dd8271f3d982557dc)
 ---
- pkgs/by-name/co/cosmic-icons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-idle/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-index 93712ff2c7da..0b0c98dc5da7 100644
---- a/pkgs/by-name/co/cosmic-icons/package.nix
-+++ b/pkgs/by-name/co/cosmic-icons/package.nix
-@@ -9,14 +9,14 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cosmic-icons";
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+index fd6b7cccc256..d8f4db72363b 100644
+--- a/pkgs/by-name/co/cosmic-idle/package.nix
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-idle";
 -  version = "1.0.0-beta.9";
 +  version = "1.0.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-icons";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-jxt0x0Ctk0PaaFQjf8p9y1yEgWkuEi7bR2VtybwlQAs=";
-+    hash = "sha256-lbj64wH180UGO3jYW9HhuHIwy/tU2Ka86wXz+Wjde8g=";
-   };
- 
-   nativeBuildInputs = [ just ];
