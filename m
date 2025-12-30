@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] home-manager: 0-unstable-2025-12-19 -> 0-unstable-2025-12-25
-Date: Tue, 30 Dec 2025 00:32:23 +0000
-Message-ID: <475186.patch.7aad3e6dc165@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] numix-icon-theme-square: 25.12.15 -> 25.12.27
+Date: Tue, 30 Dec 2025 00:32:24 +0000
+Message-ID: <475186.patch.7bdf25965e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/7aad3e6dc16575701ac1ea24aaff49e2a8012af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/7bdf25965e9a3557d4d4e9e09a6fbf9d6aed0f5c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/numix-icon-theme-square/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index 603f25507c6b..e70d5ad09357 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/by-name/nu/numix-icon-theme-square/package.nix b/pkgs/by-name/nu/numix-icon-theme-square/package.nix
+index 372b6c7f7ad4..80418717a368 100644
+--- a/pkgs/by-name/nu/numix-icon-theme-square/package.nix
++++ b/pkgs/by-name/nu/numix-icon-theme-square/package.nix
+@@ -10,13 +10,13 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2025-12-19";
-+  version = "0-unstable-2025-12-25";
+ stdenvNoCC.mkDerivation rec {
+   pname = "numix-icon-theme-square";
+-  version = "25.12.15";
++  version = "25.12.27";
  
    src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "bb35f07cc95a73aacbaf1f7f46bb8a3f40f265b5";
--    hash = "sha256-47Ee0bTidhF/3/sHuYnWRuxcCrrm0mBNDxBkOTd3wWQ=";
-+    rev = "91cdb0e2d574c64fae80d221f4bf09d5592e9ec2";
-+    hash = "sha256-GKO35onS711ThCxwWcfuvbIBKXwriahGqs+WZuJ3v9E=";
+     owner = "numixproject";
+     repo = "numix-icon-theme-square";
+     rev = version;
+-    sha256 = "sha256-89OyttP8Mc1zRqIbIE9gpY9BHINLGJwUqkGVfeULCH4=";
++    sha256 = "sha256-D4Tclt0GQ70Ka4tmMPhOPVSHL/42hAB2D0PLe9iyN+U=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ gtk3 ];
