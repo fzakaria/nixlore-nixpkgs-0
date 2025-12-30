@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
-Date: Tue, 30 Dec 2025 19:19:36 +0000
-Message-ID: <474847.c3700241225@nixpkgs.nixlore.dev>
-In-Reply-To: <474847@nixpkgs.nixlore.dev>
-References: <474847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.makeVimPackageInfo: to help deal with plugin dependencies
+Date: Tue, 30 Dec 2025 19:53:46 +0000
+Message-ID: <474920.c3700327000@nixpkgs.nixlore.dev>
+In-Reply-To: <474920@nixpkgs.nixlore.dev>
+References: <474920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847#issuecomment-3700241225
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474920#issuecomment-3700327000
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #475369
+`nix-build -A neovim.tests` passes. It doesn't change much actually but makes it easier for outsiders to replace the neovim wrapper.
