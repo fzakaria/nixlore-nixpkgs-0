@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toml-test: 2.0.0 -> 2.1.0
-Date: Sun, 28 Dec 2025 18:18:29 +0000
-Message-ID: <474546.merged.1766945909@nixpkgs.nixlore.dev>
-In-Reply-To: <474546@nixpkgs.nixlore.dev>
-References: <474546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grayjay: 12 -> 13
+Date: Tue, 30 Dec 2025 15:57:22 +0000
+Message-ID: <474547.r3618641599@nixpkgs.nixlore.dev>
+In-Reply-To: <474547@nixpkgs.nixlore.dev>
+References: <474547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474546
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474547#pullrequestreview-3618641599
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6be1a15af517faa92293cd5794f49897231b49.
+Approved.
+
+Reviewed-by: samfundev <samfundev@users.noreply.github.com>
