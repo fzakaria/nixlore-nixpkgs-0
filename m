@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mcp: 1.15.0 -> 1.25.0
-Date: Tue, 30 Dec 2025 07:34:32 +0000
-Message-ID: <475244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mcp: 1.15.0 -> 1.25.0
+Date: Tue, 30 Dec 2025 07:34:33 +0000
+Message-ID: <475244.patch.53c443e6c582@nixpkgs.nixlore.dev>
+In-Reply-To: <475244@nixpkgs.nixlore.dev>
+References: <475244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475244/commits/53c443e6c582ad4ba6693c4dd9ea67780df9debf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +16,44 @@ It was failing some tests now:
 https://hydra.nixos.org/build/316823035/nixlog/5/tail
 
 Note that 1.19.0 mentions CVE-2025-62518
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/mcp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475244
-base-commit: 66a58ee92ea90e5cc717148974b7eeb4924c8ce5
+diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
+index a1561ed3d4f0..1a0519f1e2ed 100644
+--- a/pkgs/development/python-modules/mcp/default.nix
++++ b/pkgs/development/python-modules/mcp/default.nix
+@@ -15,6 +15,7 @@
+   jsonschema,
+   pydantic,
+   pydantic-settings,
++  pyjwt,
+   python-multipart,
+   sse-starlette,
+   starlette,
+@@ -41,14 +42,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mcp";
+-  version = "1.15.0";
++  version = "1.25.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "modelcontextprotocol";
+     repo = "python-sdk";
+     tag = "v${version}";
+-    hash = "sha256-pvbrNkGfQaZX95JZyYXuuH2gMzWouuGXjaDxPyKW0Zw=";
++    hash = "sha256-fSQCvKaNMeCzguM2tcTJJlAeZQmzSJmbfEK35D8pQcs=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
+@@ -79,6 +80,7 @@ buildPythonPackage rec {
+     jsonschema
+     pydantic
+     pydantic-settings
++    pyjwt
+     python-multipart
+     sse-starlette
+     starlette
