@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] duckmarines: build from source, add love 11 support, move to by-name, fix license
-Date: Mon, 29 Dec 2025 22:09:06 +0000
-Message-ID: <447796.merged.1767046146@nixpkgs.nixlore.dev>
-In-Reply-To: <447796@nixpkgs.nixlore.dev>
-References: <447796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love_0_10: drop
+Date: Tue, 30 Dec 2025 17:22:28 +0000
+Message-ID: <447805.c3700012612@nixpkgs.nixlore.dev>
+In-Reply-To: <447805@nixpkgs.nixlore.dev>
+References: <447805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447796
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447805#issuecomment-3700012612
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56a5a89b7eec00b77e3c4ab0bbaaf5ec872addf2.
+Motivation? Love2D games are often published as frozen artifacts, and backward compatibility is within minor versions. Once it breaks, yeah maybe it's no longer worth fixing, but until then — what's the point of willingly dropping compatibility with existing artifacts?
