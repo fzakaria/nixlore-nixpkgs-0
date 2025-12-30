@@ -1,101 +1,239 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calamares-nixos-extensions: add filesystem type chooser with btrfs support
-Date: Tue, 30 Dec 2025 12:35:27 +0000
-Message-ID: <475297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calamares-nixos-extensions: add filesystem type chooser
+Date: Tue, 30 Dec 2025 12:35:28 +0000
+Message-ID: <475297.patch.d73a36d3b64e@nixpkgs.nixlore.dev>
+In-Reply-To: <475297@nixpkgs.nixlore.dev>
+References: <475297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475297/commits/d73a36d3b64eb068e0304b4d72b5ff3878dc9d65
 X-GitHub-Login: jasonodoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a filesystem type chooser to the NixOS Calamares installer allowing users to select between ext4, btrfs, xfs and f2fs during
-  installation.
-
-  **Changes:**
-
-  - partition.conf: Added filesystem type chooser with ext4, btrfs, xfs and f2fs options. Added separate /boot partition (1GB ext4) for reliable GRUB boot on all filesystem types.
-  - mount.conf: Added btrfs subvolume layout (root, /home, /nix) and mount options (compress=zstd, noatime).
-  - main.py: Addeded `fix_btrfs_subvolumes()` to correct subvol options in hardware-configuration.nix. Added btrfs-specific GRUB config with`fsIdentifier = "provided"` to avoid blkid issues. Fix root mount point permissions.
-
-  **Testing:**
-
-  Manually tested in QEMU with both BIOS (SeaBIOS) and UEFI (OVMF) firmware:
-  - BIOS/GRUB with ext4, xfs and f2fs
-  - BIOS/GRUB with btrfs (subvolumes + compression)
-  - EFI/systemd-boot with ext4, xfs and f2fs
-  - EFI/systemd-boot with btrfs (subvolumes + compression)
-
- **How to test:**
-
-To test these changes, build the Calamares GNOME ISO:
-
-  `nix-build '<nixpkgs/nixos>' -A config.system.build.isoImage -I`
-
-  `nixos-config=nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix -I nixpkgs=.`
-
-  Create a virtual disk for installation:
-
-  `qemu-img create -f qcow2 test-disk.qcow2 20G`
-
-  Test BIOS/GRUB install:
-
-  `qemu-system-x86_64 -enable-kvm -m 4G -drive file=test-disk.qcow2,format=qcow2 -cdrom result/iso/*.iso -boot d`
-
-  Test EFI/systemd-boot install:
-```bash
-  cp /run/libvirt/nix-ovmf/edk2-i386-vars.fd edk2-vars.fd
-  qemu-system-x86_64 -enable-kvm -m 4G \
-    -drive if=pflash,format=raw,readonly=on,file=/run/libvirt/nix-ovmf/edk2-x86_64-code.fd \
-    -drive if=pflash,format=raw,file=edk2-vars.fd \
-    -drive file=test-disk-efi.qcow2,format=qcow2 \
-    -cdrom result/iso/*.iso -boot d
-```
- Boot from installed disk (remove -cdrom and -boot d):
-
-  `qemu-system-x86_64 -enable-kvm -m 4G -drive file=test-disk.qcow2,format=qcow2`
-
-  After install run `df -hT`to verify partition layout. For btrfs you should see separate /boot (ext4) and btrfs subvolumes for `/` `/home` and `/nix` with compress=zstd in mount options.
-
-  ## Things done
-
-  - Built on platform:
-    - [x] x86_64-linux
-    - [ ] aarch64-linux
-    - [ ] x86_64-darwin
-    - [ ] aarch64-darwin
-  - Tested, as applicable:
-    - [ ] [NixOS tests] in [nixos/tests].
-    - [ ] [Package tests] at `passthru.tests`.
-    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - Nixpkgs Release Notes
-    - [ ] Package update: when the change is major or breaking.
-  - NixOS Release Notes
-    - [ ] Module addition: when adding a new NixOS module.
-    - [ ] Module update: when the change is significant.
-  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-  [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-  [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-  [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-  [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-  [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-  [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-  [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-  [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-  [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../src/config/modules/mount.conf             | 16 +++-
+ .../src/config/modules/partition.conf         | 20 +++-
+ .../src/modules/nixos/main.py                 | 92 ++++++++++++++++++-
+ 3 files changed, 120 insertions(+), 8 deletions(-)
 
-  Add a :+1: [reaction] to [pull requests you find important].
-
-  [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-  [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475297
-base-commit: 90aa61a8d1775b0b13894e301e37625431978809
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/mount.conf b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/mount.conf
+index dad6c229df2b..7113acc881a9 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/mount.conf
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/mount.conf
+@@ -20,8 +20,20 @@ extraMounts:
+       mountPoint: /sys/firmware/efi/efivars
+       efi: true
+ 
+-# Ensure the right fmask/dmask is set on the ESP, as it will be
+-# picked up by nixos-generate-config later
++# Btrfs subvolume layout for NixOS
++# Empty subvolume for / means no subvolume (top-level) for GRUB compatibility
++btrfsSubvolumes:
++    - mountPoint: /
++      subvolume: ""
++    - mountPoint: /home
++      subvolume: /home
++    - mountPoint: /nix
++      subvolume: /nix
++
++# Mount options by filesystem type
++# nixos-generate-config picks these up for hardware-configuration.nix
+ mountOptions:
+     - filesystem: efi
+       options: [ fmask=0077, dmask=0077 ]
++    - filesystem: btrfs
++      options: [ compress=zstd, noatime ]
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/partition.conf b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/partition.conf
+index 3e067e8d2343..75d04cec9dfa 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/partition.conf
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/config/modules/partition.conf
+@@ -12,11 +12,29 @@ userSwapChoices:
+ 
+ luksGeneration: luks2
+ 
++defaultFileSystemType: "ext4"
++
++availableFileSystemTypes:
++    - ext4
++    - btrfs
++    - xfs
++    - f2fs
++
+ showNotEncryptedBootMessage: false
+ 
++bios:
++    mountPoint: "/boot"
++    minimumSize: 512MiB
++    recommendedSize: 1GiB
++    label: "BOOT"
++
+ partitionLayout:
+-    - name: "root"
++    - name: "boot"
+       filesystem: "ext4"
++      mountPoint: "/boot"
++      size: 1GiB
++    - name: "root"
++      filesystem: "unknown"
+       noEncrypt: false
+       mountPoint: "/"
+       size: 100%
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+index 261a03cc9a8c..929a4e2266e1 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+@@ -45,6 +45,15 @@ cfgbootbios = """  # Bootloader.
+ 
+ """
+ 
++cfgbootbiosbtrfs = """  # Bootloader.
++  boot.loader.grub.enable = true;
++  boot.loader.grub.device = "@@bootdev@@";
++  boot.loader.grub.useOSProber = true;
++  # Use provided UUIDs instead of blkid probing (required for btrfs subvolumes)
++  boot.loader.grub.fsIdentifier = "provided";
++
++"""
++
+ cfgbootnone = """  # Disable bootloader.
+   boot.loader.grub.enable = false;
+ 
+@@ -360,6 +369,46 @@ def catenate(d, key, *values):
+     d[key] = "".join(values)
+ 
+ 
++def fix_btrfs_subvolumes(hardware_config, partitions):
++    """
++    Fix btrfs subvolume configuration in hardware-configuration.nix.
++
++    nixos-generate-config generates incorrect subvol options for btrfs
++    by setting them to mount points instead of actual subvolume names.
++    This function corrects the subvol options to match what Calamares configured.
++    """
++    # Map of mount points to their correct btrfs subvolume names
++    # These match what is configured in mount.conf btrfsSubvolumes
++    # Root uses top-level (no subvolume) for GRUB compatibility
++    subvol_map = {
++        "/home": "home",
++        "/nix": "nix",
++    }
++
++    # Check if root is actually btrfs
++    root_is_btrfs = False
++    for part in partitions:
++        if part.get("mountPoint") == "/" and part.get("fs") == "btrfs":
++            root_is_btrfs = True
++            break
++
++    if not root_is_btrfs:
++        return hardware_config
++
++    libcalamares.utils.debug("Fixing btrfs subvolume configuration")
++
++    # Fix subvol options for each mount point
++    # nixos-generate-config may generate "subvol=/" instead of "subvol=@"
++    for mount_point, correct_subvol in subvol_map.items():
++        # Match any "subvol=<something>" and replace with correct subvolume
++        # This handles cases like "subvol=/" or "subvol=/home"
++        pattern = r'(fileSystems\."{}"[^;]*"subvol=)[^"]*"'.format(re.escape(mount_point))
++        replacement = r'\g<1>{}"'.format(correct_subvol)
++        hardware_config = re.sub(pattern, replacement, hardware_config, flags=re.DOTALL)
++
++    return hardware_config
++
++
+ def run():
+     """NixOS Configuration."""
+ 
+@@ -388,11 +437,22 @@ def run():
+ 
+     # Pick config parts and prepare substitution
+ 
++    # Check if root filesystem is btrfs
++    root_is_btrfs = False
++    for part in gs.value("partitions"):
++        if part.get("mountPoint") == "/" and part.get("fs") == "btrfs":
++            root_is_btrfs = True
++            break
++
+     # Check bootloader
+     if fw_type == "efi":
+         cfg += cfgbootefi
+     elif bootdev != "nodev":
+-        cfg += cfgbootbios
++        # Use btrfs-specific config to avoid blkid issues with subvolumes
++        if root_is_btrfs:
++            cfg += cfgbootbiosbtrfs
++        else:
++            cfg += cfgbootbios
+         catenate(variables, "bootdev", bootdev)
+     else:
+         cfg += cfgbootnone
+@@ -734,9 +794,20 @@ def run():
+             libcalamares.utils.error(e.output.decode("utf8"))
+         return (_("nixos-generate-config failed"), _(e.output.decode("utf8")))
+ 
+-    # Check for unfree stuff in hardware-configuration.nix
++    # Read and fix hardware-configuration.nix
+     hf = open(root_mount_point + "/etc/nixos/hardware-configuration.nix", "r")
+     htxt = hf.read()
++    hf.close()
++
++    hardware_modified = False
++
++    # Fix btrfs subvolume configuration if needed
++    htxt_fixed = fix_btrfs_subvolumes(htxt, gs.value("partitions"))
++    if htxt_fixed != htxt:
++        htxt = htxt_fixed
++        hardware_modified = True
++
++    # Check for unfree stuff in hardware-configuration.nix
+     search = re.search(r"boot\.extraModulePackages = \[ (.*) \];", htxt)
+ 
+     # Check if any extraModulePackages are defined, and remove if only free packages are allowed
+@@ -765,14 +836,17 @@ def run():
+                     )
+                 )
+                 expkgs.remove(pkg)
+-        hardwareout = re.sub(
++        htxt = re.sub(
+             r"boot\.extraModulePackages = \[ (.*) \];",
+             "boot.extraModulePackages = [ {}];".format(
+                 "".join(map(lambda x: x + " ", expkgs))
+             ),
+             htxt,
+         )
+-        # Write the hardware-configuration.nix file
++        hardware_modified = True
++
++    # Write the hardware-configuration.nix file if modified
++    if hardware_modified:
+         libcalamares.utils.host_env_process_output(
+             [
+                 "cp",
+@@ -780,7 +854,7 @@ def run():
+                 root_mount_point + "/etc/nixos/hardware-configuration.nix",
+             ],
+             None,
+-            hardwareout,
++            htxt,
+         )
+ 
+     # Write the configuration.nix file
+@@ -789,6 +863,14 @@ def run():
+     status = _("Installing NixOS")
+     libcalamares.job.setprogress(0.3)
+ 
++    try:
++        subprocess.check_output(
++            ["pkexec", "chmod", "755", root_mount_point],
++            stderr=subprocess.STDOUT,
++        )
++    except subprocess.CalledProcessError as e:
++        libcalamares.utils.warning("Failed to set permissions on {}: {}".format(root_mount_point, e.output))
++
+     # build nixos-install command
+     nixosInstallCmd = [ "pkexec" ]
+     nixosInstallCmd.extend(generateProxyStrings())
