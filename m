@@ -1,45 +1,55 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: 0.6.0 -> 0.7.2
-Date: Tue, 30 Dec 2025 09:46:43 +0000
-Message-ID: <475157.c3698844913@nixpkgs.nixlore.dev>
-In-Reply-To: <475157@nixpkgs.nixlore.dev>
-References: <475157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sidplayfp: 2.15.2 -> 2.16.0
+Date: Tue, 30 Dec 2025 09:49:57 +0000
+Message-ID: <475268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475157#issuecomment-3698844913
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475268
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/libsidplayfp/sidplayfp/releases/tag/v2.16.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 475157`
-Commit: [`1f3a5386d003428dcf53c3172fe5bb49eab1fa20`](https://github.com/NixOS/nixpkgs/commit/1f3a5386d003428dcf53c3172fe5bb49eab1fa20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f3a5386d003428dcf53c3172fe5bb49eab1fa20..pull/475157/head))
-Merge: [`e7fa9d43ea80d542b30934d9f5ea2a82594c5d5c`](https://github.com/NixOS/nixpkgs/commit/e7fa9d43ea80d542b30934d9f5ea2a82594c5d5c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20593534322
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- impala
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- impala
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/475268
+base-commit: 8e7af603c8c18915ecdcd3167ccf7af714ed87cc
