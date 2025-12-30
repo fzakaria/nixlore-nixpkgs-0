@@ -1,27 +1,15 @@
-From: "PedroManse" <PedroManse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPluginsUpdater: recommend using the script from master
-Date: Tue, 30 Dec 2025 18:32:31 +0000
-Message-ID: <475272.rc2653601991@nixpkgs.nixlore.dev>
-In-Reply-To: <475272.rc2653567144@nixpkgs.nixlore.dev>
-References: <475272@nixpkgs.nixlore.dev> <475272.rc2653567144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 1.4.4 -> 1.4.6
+Date: Tue, 30 Dec 2025 18:33:32 +0000
+Message-ID: <475216.merged.1767119612@nixpkgs.nixlore.dev>
+In-Reply-To: <475216@nixpkgs.nixlore.dev>
+References: <475216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475272#discussion_r2653601991
-X-GitHub-Login: PedroManse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -146,12 +146,27 @@ vim-full.customize {
-> [...]
-> +Use the updater using this command, while you are in nixpkgs repository:
-> +
-> +```sh
-> +nix-build -A vimPluginsUpdater
-> +./result/bin/vim-plugins-updater ...
-> +```
-> +
-> +You shouldn't use the updater script using `nix-shell`, as it may be an outdated version (and mostly it has). Keep reading for the usage instruction.
-
-Just tested `nix-shell` with `NIX_PATH` and it works.
+Merged into master as ee889ba3c108edae7bb38a33a0fa33f318aa09e9.
