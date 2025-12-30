@@ -1,52 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python313Packages.flask-socketio: modernize
-Date: Tue, 30 Dec 2025 00:32:34 +0000
-Message-ID: <475186.patch.7dd045bb8248@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] glooctl: 1.20.4 -> 1.20.6
+Date: Tue, 30 Dec 2025 00:32:35 +0000
+Message-ID: <475186.patch.d508b3203969@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/7dd045bb8248e3c7d7f0445dd707e10a673300e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/d508b32039698b785715a0d1808a87d639ba935d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-socketio/default.nix            | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/gl/glooctl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-socketio/default.nix b/pkgs/development/python-modules/flask-socketio/default.nix
-index e5d45f3e9664..9eb34ef0fd92 100644
---- a/pkgs/development/python-modules/flask-socketio/default.nix
-+++ b/pkgs/development/python-modules/flask-socketio/default.nix
-@@ -6,16 +6,13 @@
-   flask,
-   pytestCheckHook,
-   python-socketio,
--  pythonOlder,
-   redis,
- }:
+diff --git a/pkgs/by-name/gl/glooctl/package.nix b/pkgs/by-name/gl/glooctl/package.nix
+index 84715a4b78cf..2638074be719 100644
+--- a/pkgs/by-name/gl/glooctl/package.nix
++++ b/pkgs/by-name/gl/glooctl/package.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "flask-socketio";
-   version = "5.6.0";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
+ buildGoModule rec {
+   pname = "glooctl";
+-  version = "1.20.4";
++  version = "1.20.6";
  
    src = fetchFromGitHub {
-     owner = "miguelgrinberg";
-@@ -24,9 +21,9 @@ buildPythonPackage rec {
-     hash = "sha256-1FMAooXktrbA4FDHrS0CQuqoTV6B4xWh5IIxRTDAzLs=";
+     owner = "solo-io";
+     repo = "gloo";
+     rev = "v${version}";
+-    hash = "sha256-RPt353Rwahr9a4xodm//4TZGNuHPGOF/GurxchI2y7s=";
++    hash = "sha256-B3Hbj9T2ZefH9c/Zlgi7odInuIH96tFtyhrQLIiZPpU=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     flask
-     python-socketio
-   ];
+   vendorHash = "sha256-zJmp3UWzZSI7G54DTOEOEo2ZIKjM6GZ0Cf5/BukaB4o=";
