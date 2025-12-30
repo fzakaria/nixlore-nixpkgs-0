@@ -1,94 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpyro skip failing tests
+Subject: [PATCH 004/100] python3Packages.pypdfium2: 5.1.0 -> 5.2.0
 Date: Tue, 30 Dec 2025 00:32:00 +0000
-Message-ID: <475178.c3697916825@nixpkgs.nixlore.dev>
-In-Reply-To: <475178@nixpkgs.nixlore.dev>
-References: <475178@nixpkgs.nixlore.dev>
+Message-ID: <475186.patch.c58a6fb949d7@nixpkgs.nixlore.dev>
+In-Reply-To: <475186@nixpkgs.nixlore.dev>
+References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475178#issuecomment-3697916825
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/c58a6fb949d71ff665d1b9bb5a95881c25acb9f7
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475178`
-Commit: `21641cd006c8bfee47e4b8863ac7ca58f738d0e4`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/pypdfium2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :x: 12 packages failed to build:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
-
----
-### `aarch64-linux`
-
-  :x: 12 packages failed to build:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
+diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+index cab24eaee3ab..4d3684d3e025 100644
+--- a/pkgs/development/python-modules/pypdfium2/default.nix
++++ b/pkgs/development/python-modules/pypdfium2/default.nix
+@@ -36,14 +36,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pypdfium2";
+-  version = "5.1.0";
++  version = "5.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pypdfium2-team";
+     repo = "pypdfium2";
+     tag = version;
+-    hash = "sha256-u/bmvik6HRrSksO5QKRAqTr5r/qBPNFlooIZxWNoA+Y=";
++    hash = "sha256-A/NNyEmGXk21r5eXOYqIx6LXceOKnj2jUQFhUJbl7nU=";
+   };
+ 
+   build-system = [
