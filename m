@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkit: 126 -> 127
-Date: Tue, 30 Dec 2025 14:21:07 +0000
-Message-ID: <473068.merged.1767104467@nixpkgs.nixlore.dev>
-In-Reply-To: <473068@nixpkgs.nixlore.dev>
-References: <473068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove remaining 'with [a-zA-Z]*lib;' from pkgs
+Date: Tue, 30 Dec 2025 17:08:00 +0000
+Message-ID: <473062.rc2653467650@nixpkgs.nixlore.dev>
+In-Reply-To: <473062.rc2652056728@nixpkgs.nixlore.dev>
+References: <473062@nixpkgs.nixlore.dev> <473062.rc2652056728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473062#discussion_r2653467650
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0a35e0fd7d3490ba2e6ec8dca37ea1ca893c1512.
+> diff --git a/pkgs/by-name/so/sonic-pi/update.sh b/pkgs/by-name/so/sonic-pi/update.sh
+> @@ -14,7 +14,7 @@ nixeval() {
+>  }
+>  
+>  vendorhash() {
+> -    (nix --extra-experimental-features nix-command build --impure --argstr nixpkgs "$nixpkgs" --argstr attr "$1" --expr '{ nixpkgs, attr }: let pkgs = import nixpkgs {}; in with pkgs.lib; (getAttrFromPath (splitString "." attr) pkgs).overrideAttrs (attrs: { outputHash = fakeHash; })' --no-link 2>&1 >/dev/null | tail -n3 | grep -F got: | cut -d: -f2- | stripwhitespace) 2>/dev/null || true
+> +    (nix --extra-experimental-features nix-command build --impure --argstr nixpkgs "$nixpkgs" --argstr attr "$1" --expr '{ nixpkgs, attr }: let pkgs = import nixpkgs {}; in lib.getAttrFromPath (lib.splitString "." attr) pkgs).overrideAttrs (attrs: { outputHash = fakeHash; }' --no-link 2>&1 >/dev/null | tail -n3 | grep -F got: | cut -d: -f2- | stripwhitespace) 2>/dev/null || true
+
+🤦‍♂️ indeed.
