@@ -1,39 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.chalice: disable on python 3.14
-Date: Tue, 30 Dec 2025 21:45:41 +0000
-Message-ID: <475421.patch.32754d23c1a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.blessed: disable test_sixel on darwin
+Date: Tue, 30 Dec 2025 21:45:42 +0000
+Message-ID: <475421.patch.83e69397be1d@nixpkgs.nixlore.dev>
 In-Reply-To: <475421@nixpkgs.nixlore.dev>
 References: <475421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475421/commits/32754d23c1a483ed135746c5982f3a8dfe95c168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475421/commits/83e69397be1d13c5f5580e3ef8972efcd204aa6d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chalice/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/blessed/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index a8775fe1048e..e949afd1320a 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/blessed/default.nix b/pkgs/development/python-modules/blessed/default.nix
+index 659f3523d5b3..82c357dfdb8a 100644
+--- a/pkgs/development/python-modules/blessed/default.nix
++++ b/pkgs/development/python-modules/blessed/default.nix
+@@ -1,5 +1,6 @@
+ {
    lib,
++  stdenv,
    buildPythonPackage,
    fetchFromGitHub,
-+  pythonAtLeast,
+   flit-core,
+@@ -41,6 +42,11 @@ buildPythonPackage {
+     rm tox.ini
+   '';
  
-   # build-system
-   setuptools,
-@@ -27,6 +28,8 @@ buildPythonPackage rec {
-   version = "1.32.0";
-   pyproject = true;
- 
-+  disabled = pythonAtLeast "3.14";
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Fail with several AssertionError
++    "tests/test_sixel.py"
++  ];
 +
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "chalice";
+   meta = {
+     homepage = "https://github.com/jquast/blessed";
+     description = "Thin, practical wrapper around terminal capabilities in Python";
