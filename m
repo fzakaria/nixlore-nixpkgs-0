@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6Packages.qgpgme: split outputs
-Date: Tue, 30 Dec 2025 10:39:20 +0000
-Message-ID: <475050.closed.1767091160@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 10:39:21 +0000
+Message-ID: <475050.reopened.1767091161@nixpkgs.nixlore.dev>
 In-Reply-To: <475050@nixpkgs.nixlore.dev>
 References: <475050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
