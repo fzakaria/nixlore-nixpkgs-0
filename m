@@ -1,17 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.18 -> 0.9.20
-Date: Tue, 30 Dec 2025 11:38:21 +0000
-Message-ID: <475227.c3699096917@nixpkgs.nixlore.dev>
-In-Reply-To: <475227@nixpkgs.nixlore.dev>
-References: <475227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smuxi: fix build
+Date: Tue, 30 Dec 2025 11:41:07 +0000
+Message-ID: <475284.r3617968657@nixpkgs.nixlore.dev>
+In-Reply-To: <475284@nixpkgs.nixlore.dev>
+References: <475284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475227#issuecomment-3699096917
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475284#pullrequestreview-3617968657
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like darwin failures are due to sandbox settings.
+Approved.
 
-https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20593767425/job/59143984798
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
