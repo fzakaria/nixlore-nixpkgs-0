@@ -1,46 +1,15 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] cosmic-randr: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Tue, 30 Dec 2025 19:46:46 +0000
-Message-ID: <475390.patch.bedfa584c825@nixpkgs.nixlore.dev>
-In-Reply-To: <475390@nixpkgs.nixlore.dev>
-References: <475390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpredict-unstable: 2.2.1-unstable-2025-09-20 -> 2.5.1-unstable-2026-04-09
+Date: Tue, 30 Dec 2025 19:46:47 +0000
+Message-ID: <475281.c3700311182@nixpkgs.nixlore.dev>
+In-Reply-To: <475281@nixpkgs.nixlore.dev>
+References: <475281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/bedfa584c825c662473b5600243068302be45382
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475281#issuecomment-3700311182
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-randr/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
-
-(cherry picked from commit 90de8ac78d6c75d1f63faafae68ba9a9abd994fc)
----
- pkgs/by-name/co/cosmic-randr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/cosmic-randr/package.nix b/pkgs/by-name/co/cosmic-randr/package.nix
-index a921ee941fe8..1101e31c9c92 100644
---- a/pkgs/by-name/co/cosmic-randr/package.nix
-+++ b/pkgs/by-name/co/cosmic-randr/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-randr";
--  version = "1.0.0-beta.7";
-+  version = "1.0.0-beta.8";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-randr";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-daP2YZ7B1LXzqh2n0KoSTJbitdK+hlZO+Ydt9behzmQ=";
-+    hash = "sha256-g5s4TIk8nS3qPIAlWQC4D5A936+DYMbEEnU6v8iO9TI=";
-   };
- 
--  cargoHash = "sha256-tkmBthh+nM3Mb9WoSjxMbx3t0NTf6lv91TwEwEANS6U=";
-+  cargoHash = "sha256-ZStjzRqgCnRy1v2K1upUbioedmDaa1ml1gRNZc32Q00=";
- 
-   nativeBuildInputs = [
-     just
+@Pandapip1 is there really a need to maintain two versions here? Right now there is an up-to-date stable version. I.e. we could remove the unstable version. If there is a need for an update (i.e. outdated URLs etc.) we can still turn the stable version into an unstable version.
