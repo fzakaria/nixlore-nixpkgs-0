@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkit: 126 -> 127
-Date: Tue, 30 Dec 2025 18:34:23 +0000
-Message-ID: <473068.c3700147587@nixpkgs.nixlore.dev>
-In-Reply-To: <473068@nixpkgs.nixlore.dev>
-References: <473068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love: fix segfault on Darwin by using CMake build
+Date: Tue, 30 Dec 2025 19:04:35 +0000
+Message-ID: <473153.rc2653656991@nixpkgs.nixlore.dev>
+In-Reply-To: <473153.patch.578702242a9d@nixpkgs.nixlore.dev>
+References: <473153@nixpkgs.nixlore.dev> <473153.patch.578702242a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473068#issuecomment-3700147587
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473153#discussion_r2653656991
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw i did build a couple nixos tests which do polkit things (`nixosTests.udisks2 nixosTests.rtkit nixosTests.startx nixosTests.libvirtd`), none of those caused any issues
+> diff --git a/pkgs/development/interpreters/love/11.nix b/pkgs/development/interpreters/love/11.nix
+> @@ -59,28 +57,52 @@ stdenv.mkDerivation rec {
+> [...]
+> -      --replace "-Wl,-bundle" "-Wl,-dynamiclib"
+> +  # CMake doesn't define install target for LÖVE, so install manually
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/lib
+> +    cp love $out/bin/
+> +    cp libliblove.* $out/lib/
+
+Isn't it liblove* not libliblove* ?
