@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] weblate: 5.14.3 -> 5.15.1, python3Packages.translate-toolkit: 3.16.1 -> 3.17.5, python3Packages.(unicode-segmentation-rs|pyaskalono): init
-Date: Tue, 30 Dec 2025 10:10:56 +0000
-Message-ID: <474309.c3698911770@nixpkgs.nixlore.dev>
-In-Reply-To: <474309@nixpkgs.nixlore.dev>
-References: <474309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pymc: 5.26.1 -> 5.27.0
+Date: Tue, 30 Dec 2025 10:14:36 +0000
+Message-ID: <474390.r3617815972@nixpkgs.nixlore.dev>
+In-Reply-To: <474390@nixpkgs.nixlore.dev>
+References: <474390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474309#issuecomment-3698911770
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474390#pullrequestreview-3617815972
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews! Sorry for missing things and the back and forth.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
