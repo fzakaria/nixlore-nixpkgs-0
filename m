@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio_rs: 0.6.2 -> 0.7.0
-Date: Tue, 30 Dec 2025 22:30:28 +0000
-Message-ID: <475381.c3700696483@nixpkgs.nixlore.dev>
-In-Reply-To: <475381@nixpkgs.nixlore.dev>
-References: <475381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] filezilla: 3.69.3 -> 3.69.5 ; libfilezilla: 0.51.1 -> 0.52.0 ; both: add iedame as maintainer
+Date: Tue, 30 Dec 2025 22:31:24 +0000
+Message-ID: <475426.c3700698346@nixpkgs.nixlore.dev>
+In-Reply-To: <475426@nixpkgs.nixlore.dev>
+References: <475426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475381#issuecomment-3700696483
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475426#issuecomment-3700698346
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarkusZoppelt wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: MarkusZoppelt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MarkusZoppelt is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 475426`
+Commit: `cbc72d2be82e4129dcf7ff9b7b3aeb6e4c508979`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- filezilla
+- libfilezilla
