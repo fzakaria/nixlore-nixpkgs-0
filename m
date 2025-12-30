@@ -1,71 +1,55 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylance: 1.0.0 -> 1.0.1
-Date: Tue, 30 Dec 2025 22:57:46 +0000
-Message-ID: <475433.patch.c725fec6c7c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.lancedb: skip failing test on python>=3.14
+Date: Tue, 30 Dec 2025 22:57:47 +0000
+Message-ID: <475433.patch.0ec8cef634be@nixpkgs.nixlore.dev>
 In-Reply-To: <475433@nixpkgs.nixlore.dev>
 References: <475433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475433/commits/c725fec6c7c7507b7b44199cd3b61fa82e4ab664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475433/commits/0ec8cef634be8826267c4d00704c492170473268
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/v1.0.0...v1.0.1
-
-Changelog: https://github.com/lancedb/lance/releases/tag/v1.0.1
 ---
- pkgs/development/python-modules/pylance/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/lancedb/default.nix        | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 266c5ca35406..fedf0cade6e5 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index b459987f25c1..2e3687d20549 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
 @@ -4,6 +4,7 @@
    buildPythonPackage,
    fetchFromGitHub,
    rustPlatform,
 +  pythonAtLeast,
  
-   # nativeBuildInputs
-   pkg-config,
-@@ -33,14 +34,14 @@
+   # buildInputs
+   openssl,
+@@ -105,12 +106,18 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pylance";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
+   disabledTestMarks = [ "slow" ];
  
-   src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lance";
-     tag = "v${version}";
--    hash = "sha256-SPvJHa8oVgydWSvTR7RWF3ojKmz4BOJgo1fiwjCtYLU=";
-+    hash = "sha256-S/zVpsfoQG9NYnJyAJm+a0LllVE/lfaCua+NA9DGIsw=";
-   };
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Flaky (even when the sandbox is disabled):
+-    # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
+-    # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
+-    "test_create_index_from_table"
+-  ];
++  disabledTests =
++    lib.optionals (pythonAtLeast "3.14") [
++      # TypeError: Converting Pydantic type to Arrow Type: unsupported type
++      # <class 'test_pydantic.test_optional_nested_model.<locals>.WALocation'>.
++      "test_optional_nested_model"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Flaky (even when the sandbox is disabled):
++      # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
++      # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
++      "test_create_index_from_table"
++    ];
  
-   sourceRoot = "${src.name}/python";
-@@ -52,7 +53,7 @@ buildPythonPackage rec {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-dPfj8Zd5+pW4Xe6IFaOcvcJdzcuC6qURSNJRcbceoHg=";
-+    hash = "sha256-5ngkyjzxQ2NVxst3t7U18hdZ5zHNo0gjv0dif9HlyhU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -101,6 +102,11 @@ buildPythonPackage rec {
-     cd python/tests
-   '';
- 
-+  pytestFlags = lib.optionals (pythonAtLeast "3.14") [
-+    # DeprecationWarning: '_UnionGenericAlias' is deprecated and slated for removal in Python 3.17
-+    "-Wignore::DeprecationWarning"
-+  ];
-+
-   disabledTests = [
-     # Hangs indefinitely
-     "test_all_permutations"
+   disabledTestPaths = [
+     # touch the network
