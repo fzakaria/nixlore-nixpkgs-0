@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.advanced-scene-switcher: 1.32.5 -> 1.32.6
-Date: Tue, 30 Dec 2025 17:52:59 +0000
-Message-ID: <475362.patch.8fb612c86953@nixpkgs.nixlore.dev>
-In-Reply-To: <475362@nixpkgs.nixlore.dev>
-References: <475362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] angie: 1.11.0 -> 1.11.2
+Date: Tue, 30 Dec 2025 17:53:24 +0000
+Message-ID: <475363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475362/commits/8fb612c869533b680bad232799be3e5a2c753d48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475363
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../obs-studio/plugins/advanced-scene-switcher/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update Angie package to version 1.11.1.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index c3e6cf80be64..2eae324b17e3 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -36,13 +36,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
--  version = "1.32.5";
-+  version = "1.32.6";
- 
-   src = fetchFromGitHub {
-     owner = "WarmUpTill";
-     repo = "SceneSwitcher";
-     rev = version;
--    hash = "sha256-MoOakwxyDlhB4YFXWR5Q2jLb0k3wuj87tOO5f0Xy5Vg=";
-+    hash = "sha256-BQnu7zRk1zOsEqFjmRrOeK/jE+rmnsB1ktW+OfH+L3I=";
-   };
- 
-   nativeBuildInputs = [
+Changelog:
+https://en.angie.software/angie/docs/oss_changes/#angie-1-11-1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475363
+base-commit: 043f8454b6d54ca4b453a3628a995c55a857f8f4
