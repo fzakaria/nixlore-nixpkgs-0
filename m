@@ -1,39 +1,107 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] libretro.pcsx-rearmed: 0-unstable-2025-12-16 -> 0-unstable-2025-12-28
-Date: Tue, 30 Dec 2025 00:33:16 +0000
-Message-ID: <475186.patch.a7e8a1a55ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.vllm: 0.12.0 -> 0.13.0
+Date: Tue, 30 Dec 2025 00:33:17 +0000
+Message-ID: <475186.patch.536e96c867ec@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/a7e8a1a55ab48e963d8c70920490a80f74f31993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/536e96c867ecc7da5e1ad04c36aa18eef4871fa5
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/vllm-project/vllm/compare/v0.12.0...v0.13.0
 
-diff --git a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-index 907d6487e312..eb974426687a 100644
---- a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-+++ b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx-rearmed";
--  version = "0-unstable-2025-12-16";
-+  version = "0-unstable-2025-12-28";
+Changelog: https://github.com/vllm-project/vllm/releases/tag/v0.13.0
+---
+ .../python-modules/vllm/default.nix           | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+index 3b569c9c4ef2..22211f4d38bd 100644
+--- a/pkgs/development/python-modules/vllm/default.nix
++++ b/pkgs/development/python-modules/vllm/default.nix
+@@ -8,7 +8,7 @@
+   symlinkJoin,
+   autoAddDriverRunpath,
  
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "pcsx_rearmed";
--    rev = "8d91fbdff8f4db6e256370f030a9f6ac8c7f2c62";
--    hash = "sha256-3DaKohQ5HoR7Un7mZF4yeFs4fQ0WfVUS15P1HQU0H+0=";
-+    rev = "a2640fe1a0e21729054cdb74db8a21e4bf6dde17";
-+    hash = "sha256-HzgpqgTcFT0Dz0SIn4zW4oF4FxOTYzgg1/sFi3XDwQ4=";
+-  # build system
++  # build-system
+   cmake,
+   jinja2,
+   ninja,
+@@ -52,6 +52,8 @@
+   importlib-metadata,
+   partial-json-parser,
+   compressed-tensors,
++  mcp,
++  ijson,
+   mistral-common,
+   msgspec,
+   model-hosting-container-standards,
+@@ -154,6 +156,15 @@ let
+     '';
    };
  
-   dontConfigure = true;
++  # grep for DEFAULT_TRITON_KERNELS_TAG in the following file
++  # https://github.com/vllm-project/vllm/blob/v${version}/cmake/external_projects/triton_kernels.cmake
++  triton-kernels = fetchFromGitHub {
++    owner = "triton-lang";
++    repo = "triton";
++    tag = "v3.5.0";
++    hash = "sha256-F6T0n37Lbs+B7UHNYzoIQHjNNv3TcMtoXjNrT8ZUlxY=";
++  };
++
+   # grep for GIT_TAG in the following file
+   # https://github.com/vllm-project/vllm/blob/v${version}/cmake/external_projects/qutlass.cmake
+   qutlass = fetchFromGitHub {
+@@ -304,7 +315,7 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "vllm";
+-  version = "0.12.0";
++  version = "0.13.0";
+   pyproject = true;
+ 
+   stdenv = torch.stdenv;
+@@ -313,7 +324,7 @@ buildPythonPackage rec {
+     owner = "vllm-project";
+     repo = "vllm";
+     tag = "v${version}";
+-    hash = "sha256-ioAgZZbMv99UudaHtb3KQFAdjJv9GqeNDXDAqQOIMN8=";
++    hash = "sha256-pI9vQBhjRPlKOjZp6kH+n8Y0Q4t9wLYM7SnLftSfYgs=";
+   };
+ 
+   patches = [
+@@ -345,10 +356,6 @@ buildPythonPackage rec {
+       --replace-fail \
+         'set(PYTHON_SUPPORTED_VERSIONS' \
+         'set(PYTHON_SUPPORTED_VERSIONS "${lib.versions.majorMinor python.version}"'
+-
+-    # Pass build environment PYTHONPATH to vLLM's Python configuration scripts
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail '$PYTHONPATH' '$ENV{PYTHONPATH}'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -412,8 +419,10 @@ buildPythonPackage rec {
+     cbor2
+     depyf
+     fastapi
++    ijson
+     llguidance
+     lm-format-enforcer
++    mcp
+     numpy
+     openai
+     opencv-python-headless
+@@ -500,6 +509,7 @@ buildPythonPackage rec {
+     lib.optionalAttrs cudaSupport {
+       VLLM_TARGET_DEVICE = "cuda";
+       CUDA_HOME = "${lib.getDev cudaPackages.cuda_nvcc}";
++      TRITON_KERNELS_SRC_DIR = "${lib.getDev triton-kernels}/python/triton_kernels/triton_kernels";
+     }
+     // lib.optionalAttrs rocmSupport {
+       VLLM_TARGET_DEVICE = "rocm";
