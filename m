@@ -1,30 +1,28 @@
-From: "Cameron Stevenson" <cameron.stevenson@kaleris.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-artifacts-credprovider: add multi-platform support
-Date: Tue, 30 Dec 2025 20:26:01 +0000
-Message-ID: <475397.patch.64f7d1140537@nixpkgs.nixlore.dev>
-In-Reply-To: <475397@nixpkgs.nixlore.dev>
-References: <475397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theharvester: 4.8.2 -> 4.9.0
+Date: Tue, 30 Dec 2025 20:26:50 +0000
+Message-ID: <475264.c3700502362@nixpkgs.nixlore.dev>
+In-Reply-To: <475264@nixpkgs.nixlore.dev>
+References: <475264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475397/commits/64f7d1140537f29fa61d933cf9fb7dff522a2fa9
-X-GitHub-Login: ckstevenson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475264#issuecomment-3700502362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-artifacts-credprovider/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/az/azure-artifacts-credprovider/package.nix b/pkgs/by-name/az/azure-artifacts-credprovider/package.nix
-index 1fe29665fb55..4bf73d07de4b 100644
---- a/pkgs/by-name/az/azure-artifacts-credprovider/package.nix
-+++ b/pkgs/by-name/az/azure-artifacts-credprovider/package.nix
-@@ -29,6 +29,6 @@ buildDotnetModule rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ anpin ];
-     mainProgram = "CredentialProvider.Microsoft";
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.unix;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475264`
+Commit: `5b7537153aaf1fb45576c18512b09e591ae25899`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- theharvester
+- theharvester.dist
