@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 143.0.3650.66 -> 143.0.3650.80
-Date: Tue, 30 Dec 2025 22:58:24 +0000
-Message-ID: <475434.patch.84c56b7f2a51@nixpkgs.nixlore.dev>
-In-Reply-To: <475434@nixpkgs.nixlore.dev>
-References: <475434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 143.0.3650.66 -> 143.0.3650.80
+Date: Tue, 30 Dec 2025 22:58:38 +0000
+Message-ID: <475435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475434/commits/84c56b7f2a51093b8c9cc4d1fa33e780953d277d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475435
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2395cd63edaf78d5d1ad8c1f9c7743449e5cbbe)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #470303.
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 37333dfe89be..2c3c14c31b91 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -162,11 +162,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "143.0.3650.66";
-+  version = "143.0.3650.80";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-Oak7r7ykODJsqzdb+cEmzkUrcezTUe+Xl9oo1lUrq6w=";
-+    hash = "sha256-Uoh3cx2Cw7Af4fNiK3sP3vpppjP0vHuMFYK8ngfQjwA=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475435
+base-commit: 99fbae3803f1805a2a3f3c8a1e029d021e19a95d
