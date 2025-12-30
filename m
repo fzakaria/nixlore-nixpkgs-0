@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liammcdermott" <liammcdermott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-health-probe: 0.4.42 -> 0.4.43
-Date: Tue, 30 Dec 2025 01:45:36 +0000
-Message-ID: <475200.patch.76757222eb09@nixpkgs.nixlore.dev>
-In-Reply-To: <475200@nixpkgs.nixlore.dev>
-References: <475200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Tue, 30 Dec 2025 01:49:27 +0000
+Message-ID: <475201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475200/commits/76757222eb0973169304f6de30275802e60d5bce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201
+X-GitHub-Login: liammcdermott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-health-probe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix `composerFlags` regression in `buildComposerProject2`. Issue #475198
 
-diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
-index ea2037cadcde..98d4f51d48da 100644
---- a/pkgs/by-name/gr/grpc-health-probe/package.nix
-+++ b/pkgs/by-name/gr/grpc-health-probe/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grpc-health-probe";
--  version = "0.4.42";
-+  version = "0.4.43";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-health-probe";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/7Xxti2QOClWRo6EwHRb369+x/NeT6LHhDDyIJSHv00=";
-+    hash = "sha256-xmNqo+Wa/58944v52MAtFCy9G0LJVIn/XGG7JYqcCvM=";
-   };
- 
-   tags = [
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     "-X main.versionTag=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-9NDSkfHUa6xfLByjtuDMir2UM5flaKhD6jZDa71D+0w=";
-+  vendorHash = "sha256-WGY4vj1a+sOKKmuY+1RD/GPOKIUunfdBor0xG64IJY8=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475201
+base-commit: b8cf7a601aa6f9e9c1b79e26c1096d7885739483
