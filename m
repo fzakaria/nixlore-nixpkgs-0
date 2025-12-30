@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncer: 0.0.11 -> 0.0.12
-Date: Tue, 30 Dec 2025 09:15:24 +0000
-Message-ID: <475259.patch.6f7c90a75700@nixpkgs.nixlore.dev>
-In-Reply-To: <475259@nixpkgs.nixlore.dev>
-References: <475259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: fix test_tri_nonconcrete failure with JAX 0.8.2
+Date: Tue, 30 Dec 2025 09:15:46 +0000
+Message-ID: <475211.rc2652571795@nixpkgs.nixlore.dev>
+In-Reply-To: <475211.patch.c04cd150ac9c@nixpkgs.nixlore.dev>
+References: <475211@nixpkgs.nixlore.dev> <475211.patch.c04cd150ac9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475259/commits/6f7c90a75700a11d1d5493b4cffb1a2b0b5306d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475211#discussion_r2652571795
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+> @@ -80,6 +90,7 @@ buildPythonPackage rec {
+>  
+>    # Ensure that the installed package is used instead of the source files from the current workdir
+>    preCheck = ''
+> +    mkdir -p $HOME/.pytensor
 
-diff --git a/pkgs/development/python-modules/asyncer/default.nix b/pkgs/development/python-modules/asyncer/default.nix
-index db2a6b3b3ddf..8f779c1f26b2 100644
---- a/pkgs/development/python-modules/asyncer/default.nix
-+++ b/pkgs/development/python-modules/asyncer/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "asyncer";
--  version = "0.0.11";
-+  version = "0.0.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastapi";
-     repo = "asyncer";
-     tag = version;
--    hash = "sha256-Akp76yZKkI/LRJH/tdLMviIB1tcfsLay7l0pCbvZThk=";
-+    hash = "sha256-ViPCy9N93qcpaAeawuUoSnLiW1jVGFM14K9LC/AQ+Fc=";
-   };
- 
-   build-system = [ pdm-backend ];
+this is not necessary in next version of pytensor @GaetanLepage feel free to pull https://github.com/pymc-devs/pytensor/pull/1805 into https://github.com/NixOS/nixpkgs/pull/474390
