@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] freifunk-meshviewer: 12.7.0 -> 12.8.0
-Date: Tue, 30 Dec 2025 19:47:36 +0000
-Message-ID: <475391@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cosmic-screenshot: 1.0.0-beta.9 -> 1.0.0
+Date: Tue, 30 Dec 2025 19:47:37 +0000
+Message-ID: <475390.patch.b2689429745a@nixpkgs.nixlore.dev>
+In-Reply-To: <475390@nixpkgs.nixlore.dev>
+References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475391
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/b2689429745a9e2e8cab50b100f31c586c33be14
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475197.
+Diff: https://github.com/pop-os/cosmic-screenshot/compare/epoch-1.0.0-beta.9...epoch-1.0.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 33d14838af708f7668ae1ed8a9b8ca6b6ae787a0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475391
-base-commit: 99fbae3803f1805a2a3f3c8a1e029d021e19a95d
+ pkgs/by-name/co/cosmic-screenshot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+index e8ab78b96982..e40d7b140b7b 100644
+--- a/pkgs/by-name/co/cosmic-screenshot/package.nix
++++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
+@@ -11,14 +11,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-screenshot";
+-  version = "1.0.0-beta.9";
++  version = "1.0.0";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-screenshot";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-80PNYY6jiyKDFusF8c1feS6z4Is/6Azj9uEPlm0Ae3I=";
++    hash = "sha256-mGkYUMVEMY4nWJ9H33tqRSd7cZUvsT0tqXKsnMbjP04=";
+   };
+ 
+   cargoHash = "sha256-O8fFeg1TkKCg+QbTnNjsH52xln4+ophh/BW/b4zQs9o=";
