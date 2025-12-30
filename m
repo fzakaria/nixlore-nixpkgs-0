@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ziafont: 0.10 -> 0.11
-Date: Tue, 30 Dec 2025 21:40:38 +0000
-Message-ID: <466686.c3700620796@nixpkgs.nixlore.dev>
-In-Reply-To: <466686@nixpkgs.nixlore.dev>
-References: <466686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.schemdraw: 0.21 -> 0.22
+Date: Tue, 30 Dec 2025 21:40:39 +0000
+Message-ID: <466780.c3700620816@nixpkgs.nixlore.dev>
+In-Reply-To: <466780@nixpkgs.nixlore.dev>
+References: <466780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466686#issuecomment-3700620796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466780#issuecomment-3700620816
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
