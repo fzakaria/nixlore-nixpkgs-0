@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] lunar-client: 3.5.15 -> 3.5.16
-Date: Tue, 30 Dec 2025 00:32:32 +0000
-Message-ID: <475186.patch.94a34984cdfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.flask-socketio: 5.5.1 -> 5.6.0
+Date: Tue, 30 Dec 2025 00:32:33 +0000
+Message-ID: <475186.patch.a4e8200f885e@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/94a34984cdfb2e88d469ba392ccb0229f1be85ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/a4e8200f885ea34c1a24c76723e835a099f3d8e9
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
+ pkgs/development/python-modules/flask-socketio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index ce64197dd9b4..da183b106722 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/flask-socketio/default.nix b/pkgs/development/python-modules/flask-socketio/default.nix
+index 769cd6bff6f2..e5d45f3e9664 100644
+--- a/pkgs/development/python-modules/flask-socketio/default.nix
++++ b/pkgs/development/python-modules/flask-socketio/default.nix
+@@ -12,7 +12,7 @@
  
- appimageTools.wrapType2 rec {
-   pname = "lunarclient";
--  version = "3.5.15";
-+  version = "3.5.16";
+ buildPythonPackage rec {
+   pname = "flask-socketio";
+-  version = "5.5.1";
++  version = "5.6.0";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}-ow.AppImage";
--    hash = "sha512-ALMU80lGg1kwQAETpMtuUoW/nT0I05wRhe3+FafP2rVud+OoqnVt2W8PFPhZ66wSdmS1Zs9AWvr2mQG/3aoMfg==";
-+    hash = "sha512-V0aeQTFRAoheUsI/gFZMaTTgWaCxQXEirkKr2mFnUhBXdesYGwnKmIJk0v1JOtK2RQT0V536yEMsRJVZgfscNw==";
+   disabled = pythonOlder "3.6";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "miguelgrinberg";
+     repo = "Flask-SocketIO";
+     tag = "v${version}";
+-    hash = "sha256-C/eNyvAfyu2oTBZUFvDhTZqyyB+aohAHDNzShqbD4O4=";
++    hash = "sha256-1FMAooXktrbA4FDHrS0CQuqoTV6B4xWh5IIxRTDAzLs=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ setuptools ];
