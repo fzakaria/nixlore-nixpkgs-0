@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-facter: 0.4.2 -> 0.4.3
-Date: Tue, 30 Dec 2025 07:54:15 +0000
-Message-ID: <475249.patch.80a5efd38e81@nixpkgs.nixlore.dev>
-In-Reply-To: <475249@nixpkgs.nixlore.dev>
-References: <475249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.18 -> 0.9.20
+Date: Tue, 30 Dec 2025 08:00:09 +0000
+Message-ID: <475227.c3698593970@nixpkgs.nixlore.dev>
+In-Reply-To: <475227@nixpkgs.nixlore.dev>
+References: <475227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475249/commits/80a5efd38e81ca5b36b55973d865e847705f5347
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475227#issuecomment-3698593970
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-facter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixos-facter/package.nix b/pkgs/by-name/ni/nixos-facter/package.nix
-index 7578c0ad78b0..a099b89fb9f7 100644
---- a/pkgs/by-name/ni/nixos-facter/package.nix
-+++ b/pkgs/by-name/ni/nixos-facter/package.nix
-@@ -25,13 +25,13 @@ let
- in
- buildGoModule rec {
-   pname = "nixos-facter";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "nixos-facter";
-     tag = "v${version}";
--    hash = "sha256-oMOiZhppyUwyhLMtTofmeQINi8rHwsuQ1cD8Kr1/KwM=";
-+    hash = "sha256-bbF16siqAqokXOHwLmBL61p/C7YiDGqBJhhJiF08pHk=";
-   };
- 
-   vendorHash = "sha256-5duwAxAgbPZIbbgzZE2m574TF/0+jF/TvTKI4YBH6jM=";
+While not finished, https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20589613663 seems to show some failures about darwin.
