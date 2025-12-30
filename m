@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.pypdfium2: 5.1.0 -> 5.2.0
-Date: Tue, 30 Dec 2025 00:32:00 +0000
-Message-ID: <475186.patch.c58a6fb949d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] yaookctl: 0-unstable-2025-11-18 -> 0-unstable-2025-12-12
+Date: Tue, 30 Dec 2025 00:32:01 +0000
+Message-ID: <475186.patch.4110fa17ee65@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/c58a6fb949d71ff665d1b9bb5a95881c25acb9f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/4110fa17ee65cdfc73d06e464a8ec0df473d6e02
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pypdfium2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yaookctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
-index cab24eaee3ab..4d3684d3e025 100644
---- a/pkgs/development/python-modules/pypdfium2/default.nix
-+++ b/pkgs/development/python-modules/pypdfium2/default.nix
-@@ -36,14 +36,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "pypdfium2";
--  version = "5.1.0";
-+  version = "5.2.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
+index 4d2b30e5deb0..880f72a1dbfa 100644
+--- a/pkgs/by-name/ya/yaookctl/package.nix
++++ b/pkgs/by-name/ya/yaookctl/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ python3.pkgs.buildPythonApplication {
+   pname = "yaookctl";
+-  version = "0-unstable-2025-11-18";
++  version = "0-unstable-2025-12-12";
  
-   src = fetchFromGitHub {
-     owner = "pypdfium2-team";
-     repo = "pypdfium2";
-     tag = version;
--    hash = "sha256-u/bmvik6HRrSksO5QKRAqTr5r/qBPNFlooIZxWNoA+Y=";
-+    hash = "sha256-A/NNyEmGXk21r5eXOYqIx6LXceOKnj2jUQFhUJbl7nU=";
+   src = fetchFromGitLab {
+     owner = "yaook";
+     repo = "yaookctl";
+-    rev = "cc339565b136ec9bad36f9eb3dc1b3da728cc0ec";
+-    hash = "sha256-9UCF1qo6OOfOBoWqsQMxlHZNJD7OQnSFONJ+cXT0LUs=";
++    rev = "94215db203cd8e471616d557cd83d71f0bc9918d";
++    hash = "sha256-rAd69fJQSqo6Xe0yL4CmPn0/HmygWkojwBXPEOAY1dE=";
    };
  
-   build-system = [
+   pyproject = true;
