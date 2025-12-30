@@ -1,17 +1,24 @@
-From: "eightballocto" <eightballocto@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: canon-cups-ufr2: error when processing prints
-Date: Tue, 30 Dec 2025 16:05:26 +0000
-Message-ID: <440634.c3699804731@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 23:47:32 +0000
+Message-ID: <440634.c3700868578@nixpkgs.nixlore.dev>
 In-Reply-To: <440634@nixpkgs.nixlore.dev>
 References: <440634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3699804731
-X-GitHub-Login: eightballocto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/440634#issuecomment-3700868578
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's easy enough then. I prepared a PR with this change. Can anyone with the issue here try the PR and see whether printing works with older libxml2?
+Great, thanks for testing! 
 
-Done. I overlayed your forked branch in my config file and I can happily say that the issue is fixed with the changes you made.
+I  just copy the whole `package.nix` into my NixOS configuration and use an overlay like this for testing:
+
+```nix
+  nixpkgs.overlays = [ (final: prev:
+    {
+      canon-cups-ufr2 = prev.callPackage ./pkgs/canon-cups-ufr2.nix {};
+    }) ];
+```
