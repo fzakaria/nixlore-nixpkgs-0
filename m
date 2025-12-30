@@ -1,34 +1,42 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] cosmic-settings-daemon: 1.0.0-beta.7 -> 1.0.0-beta.8
-Date: Tue, 30 Dec 2025 19:46:50 +0000
-Message-ID: <475390.patch.f9bd49e36adf@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] cosmic-store: 1.0.0-beta.7 -> 1.0.0-beta.8
+Date: Tue, 30 Dec 2025 19:46:51 +0000
+Message-ID: <475390.patch.ff7a82bb30ac@nixpkgs.nixlore.dev>
 In-Reply-To: <475390@nixpkgs.nixlore.dev>
 References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/f9bd49e36adf98a9760c0f5668f4a3734b9efc0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/ff7a82bb30acaf7e95ff47a8fc52450f4f7cd0e2
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-settings-daemon/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
+Diff: https://github.com/pop-os/cosmic-store/compare/epoch-1.0.0-beta.7...epoch-1.0.0-beta.8
 
-(cherry picked from commit 2563ef3bd325949babdfb812ccabe745cd7e6c81)
+(cherry picked from commit 15f2bb29d8c0134c0258e7599bb4fdda8544f61e)
 ---
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-store/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index 5680859fe516..057c1819607c 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index 3c060790157b..8d2df5c76e0e 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -15,14 +15,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
+   pname = "cosmic-store";
 -  version = "1.0.0-beta.7";
 +  version = "1.0.0-beta.8";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-store";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-6Qn9+kwuiArxTHpN410gy+7bKXBwv87OPPDMatAYr38=";
++    hash = "sha256-rrM0ibnapXv+IYDPqw/dXQJ44cDWPNlz7rREVQw5J1o=";
+   };
+ 
+   cargoHash = "sha256-nJLowAuWvj5JfmPyExQyfCJ9pqNJ0OdzPPku9z7RDWc=";
