@@ -1,32 +1,28 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.f3d: fix src hash
-Date: Tue, 30 Dec 2025 19:41:23 +0000
-Message-ID: <475387.patch.3095b73c2fb2@nixpkgs.nixlore.dev>
-In-Reply-To: <475387@nixpkgs.nixlore.dev>
-References: <475387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freifunk-meshviewer: 12.7.0 -> 12.8.0
+Date: Tue, 30 Dec 2025 19:41:48 +0000
+Message-ID: <475197.c3700299240@nixpkgs.nixlore.dev>
+In-Reply-To: <475197@nixpkgs.nixlore.dev>
+References: <475197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475387/commits/3095b73c2fb2e5d9450c6f0c7c2e64da6de09890
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475197#issuecomment-3700299240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sha256-nZXz5FiGAcDqTi5hlSH7rq2QazhqYg1IoNDog35dygA= -> sha256-ej4rbsTDvaVpFZCeYlOOBq6r9PGMESFcXcV6dqx+Hbw=
----
- pkgs/by-name/f3/f3d/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-index 2c5f0895bd9b..1a1eedfbe05c 100644
---- a/pkgs/by-name/f3/f3d/package.nix
-+++ b/pkgs/by-name/f3/f3d/package.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "f3d-app";
-     repo = "f3d";
-     tag = "v${version}";
--    hash = "sha256-nZXz5FiGAcDqTi5hlSH7rq2QazhqYg1IoNDog35dygA=";
-+    hash = "sha256-ej4rbsTDvaVpFZCeYlOOBq6r9PGMESFcXcV6dqx+Hbw=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
