@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hermitcli: 0.46.2 -> 0.47.0
-Date: Tue, 30 Dec 2025 19:19:51 +0000
-Message-ID: <475203.merged.1767122391@nixpkgs.nixlore.dev>
-In-Reply-To: <475203@nixpkgs.nixlore.dev>
-References: <475203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clooj: migrate to by-name
+Date: Tue, 30 Dec 2025 19:21:05 +0000
+Message-ID: <475375.merged.1767122465@nixpkgs.nixlore.dev>
+In-Reply-To: <475375@nixpkgs.nixlore.dev>
+References: <475375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475203
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475375
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a80a3d89e011981d92bad6aed03836c7adc1037f.
+Merged into master as cfe5456da2c3972d4f567b0175ffbc1223914e95.
