@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.8.121 -> 0.8.129
-Date: Tue, 30 Dec 2025 20:54:21 +0000
-Message-ID: <475223.c3700548501@nixpkgs.nixlore.dev>
-In-Reply-To: <475223@nixpkgs.nixlore.dev>
-References: <475223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 12.15.0 -> 12.16.0
+Date: Tue, 30 Dec 2025 20:54:22 +0000
+Message-ID: <475332.c3700548521@nixpkgs.nixlore.dev>
+In-Reply-To: <475332@nixpkgs.nixlore.dev>
+References: <475332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475223#issuecomment-3700548501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475332#issuecomment-3700548521
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin wants to merge this PR.
+@mariuskimmina wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+- :white_check_mark: mariuskimmina is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mariuskimmina is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
