@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncer: 0.0.11 -> 0.0.12
-Date: Tue, 30 Dec 2025 09:21:08 +0000
-Message-ID: <475259.r3617670880@nixpkgs.nixlore.dev>
-In-Reply-To: <475259@nixpkgs.nixlore.dev>
-References: <475259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 5.4.0 -> 5.5.0
+Date: Tue, 30 Dec 2025 09:25:35 +0000
+Message-ID: <475194.c3698783597@nixpkgs.nixlore.dev>
+In-Reply-To: <475194@nixpkgs.nixlore.dev>
+References: <475194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475259#pullrequestreview-3617670880
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475194#issuecomment-3698783597
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
