@@ -1,26 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Tue, 30 Dec 2025 20:52:23 +0000
-Message-ID: <475201.rc2653884409@nixpkgs.nixlore.dev>
-In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.8.121 -> 0.8.129
+Date: Tue, 30 Dec 2025 20:54:21 +0000
+Message-ID: <475223.c3700548501@nixpkgs.nixlore.dev>
+In-Reply-To: <475223@nixpkgs.nixlore.dev>
+References: <475223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2653884409
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475223#issuecomment-3700548501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-> @@ -13,9 +13,9 @@ let
->        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
->        composerLock ? finalAttrs.composerLock or null,
->        vendorHash ? finalAttrs.vendorHash or "",
-> -      composerNoDev ? finalAttrs.composerNoDev or true,
-> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
-> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
-> +      composerNoDev ? true,
-> +      composerNoPlugins ? true,
+@marcin-serwin wants to merge this PR.
 
-What would you recommend to do here ?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
