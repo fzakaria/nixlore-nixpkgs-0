@@ -1,54 +1,48 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild-ng: pass the NIXOS_NO_CHECK variable through the systemd-run and sudo invocations
-Date: Tue, 30 Dec 2025 12:19:58 +0000
-Message-ID: <475295.patch.15dc91ff952d@nixpkgs.nixlore.dev>
-In-Reply-To: <475295@nixpkgs.nixlore.dev>
-References: <475295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.20 -> 1.3.21
+Date: Tue, 30 Dec 2025 12:20:30 +0000
+Message-ID: <475282.c3699186332@nixpkgs.nixlore.dev>
+In-Reply-To: <475282@nixpkgs.nixlore.dev>
+References: <475282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475295/commits/15dc91ff952da117ed95ca7bc9d5a097b67d3b9a
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475282#issuecomment-3699186332
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to skip nixos pre-switch check when running switch-to-configuration.
----
- nixos/modules/system/activation/switchable-system.nix | 11 +++++++++++
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py      |  2 ++
- 2 files changed, 13 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/activation/switchable-system.nix b/nixos/modules/system/activation/switchable-system.nix
-index 380b52b6825d..8c7159c3ec7e 100644
---- a/nixos/modules/system/activation/switchable-system.nix
-+++ b/nixos/modules/system/activation/switchable-system.nix
-@@ -140,5 +140,16 @@
-           fi
-         '';
-     };
-+
-+    security =
-+      let
-+        extraConfig = ''
-+          Defaults env_keep+=NIXOS_NO_CHECK
-+        '';
-+      in
-+      {
-+        sudo = { inherit extraConfig; };
-+        sudo-rs = { inherit extraConfig; };
-+      };
-   };
- }
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index cf3f1eefc891..f30ccf90d1ea 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -37,6 +37,8 @@ SWITCH_TO_CONFIGURATION_CMD_PREFIX: Final = [
-     "LOCALE_ARCHIVE",
-     "-E",
-     "NIXOS_INSTALL_BOOTLOADER",
-+    "-E",
-+    "NIXOS_NO_CHECK",
-     "--collect",
-     "--no-ask-password",
-     "--pipe",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475282`
+Commit: `0caba48b4a2b53adf731f95ab832cb03eeed7de8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sniprun
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sniprun
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sniprun
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.sniprun
