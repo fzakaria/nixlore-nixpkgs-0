@@ -1,22 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: fix test_tri_nonconcrete failure with JAX 0.8.2
+Subject: [PATCH 3/3] sidplayfp: Add passthru.tests version check
 Date: Tue, 30 Dec 2025 09:50:00 +0000
-Message-ID: <475211.rc2652633002@nixpkgs.nixlore.dev>
-In-Reply-To: <475211.rc2652571795@nixpkgs.nixlore.dev>
-References: <475211@nixpkgs.nixlore.dev> <475211.rc2652571795@nixpkgs.nixlore.dev>
+Message-ID: <475268.patch.832eadfa8bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <475268@nixpkgs.nixlore.dev>
+References: <475268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475211#discussion_r2652633002
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475268/commits/832eadfa8bdf6c73334ece81b75ba56d12d0fe8a
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-> @@ -80,6 +90,7 @@ buildPythonPackage rec {
->  
->    # Ensure that the installed package is used instead of the source files from the current workdir
->    preCheck = ''
-> +    mkdir -p $HOME/.pytensor
+---
+ pkgs/by-name/si/sidplayfp/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Thanks! Just did.
+diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
+index 97d306aa517a..bee6807e5c84 100644
+--- a/pkgs/by-name/si/sidplayfp/package.nix
++++ b/pkgs/by-name/si/sidplayfp/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchFromGitHub,
+   gitUpdater,
++  testers,
+   alsaSupport ? stdenv.hostPlatform.isLinux,
+   alsa-lib,
+   autoreconfHook,
+@@ -54,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
+ 
+   passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
+     updateScript = gitUpdater {
+       rev-prefix = "v";
+       ignoredVersions = "rc$";
