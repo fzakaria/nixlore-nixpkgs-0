@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "RhydianJenkins" <RhydianJenkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tableplus: add linux support
-Date: Tue, 30 Dec 2025 12:01:03 +0000
-Message-ID: <459230.rc2652860877@nixpkgs.nixlore.dev>
-In-Reply-To: <459230.patch.1bac715b6c3b@nixpkgs.nixlore.dev>
-References: <459230@nixpkgs.nixlore.dev> <459230.patch.1bac715b6c3b@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 22:19:32 +0000
+Message-ID: <459230.rc2654008975@nixpkgs.nixlore.dev>
+In-Reply-To: <459230.rc2652860877@nixpkgs.nixlore.dev>
+References: <459230@nixpkgs.nixlore.dev> <459230.rc2652860877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459230#discussion_r2652860877
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459230#discussion_r2654008975
+X-GitHub-Login: RhydianJenkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.unfree;
 > +    maintainers = with lib.maintainers; [ rhydianjenkins ];
 
-See https://github.com/NixOS/nixpkgs/blob/18b698b6564e86fa05be8668f43a7ca28ee076c4/pkgs/README.md#meta-attributes
-```suggestion
-    maintainers = with lib.maintainers; [ rhydianjenkins ];
-    mainProgram = "tableplus";
-```
+Seem to be missing `mainProgram` and `sourceProvenance`, from reading that link. I'll add those :+1:
