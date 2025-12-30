@@ -1,52 +1,31 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "gnumake: set passthru.updateScript"
-Date: Tue, 30 Dec 2025 13:44:22 +0000
-Message-ID: <475316.patch.ab68df498040@nixpkgs.nixlore.dev>
-In-Reply-To: <475316@nixpkgs.nixlore.dev>
-References: <475316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleDBus: 0.10.3 -> 0.10.4
+Date: Tue, 30 Dec 2025 13:48:53 +0000
+Message-ID: <475124.c3699405566@nixpkgs.nixlore.dev>
+In-Reply-To: <475124@nixpkgs.nixlore.dev>
+References: <475124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475316/commits/ab68df4980407d3ccec8c4f7b3c054784c62d2e0
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475124#issuecomment-3699405566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1c96fc458662d498158909e27ccbaadaa662fb41.
+@aciceri wants to merge this PR.
 
-Seems to take too long.
----
- .../tools/build-managers/gnumake/default.nix        | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aciceri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aciceri is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
-index 277f9be89d16..8929ff08c0a9 100644
---- a/pkgs/development/tools/build-managers/gnumake/default.nix
-+++ b/pkgs/development/tools/build-managers/gnumake/default.nix
-@@ -9,7 +9,6 @@
-   inBootstrap ? false,
-   pkg-config,
-   gnumake,
--  directoryListingUpdater,
- }:
- 
- let
-@@ -53,15 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   separateDebugInfo = true;
- 
--  passthru = {
--    tests = {
--      # make sure that the override doesn't break bootstrapping
--      gnumakeWithGuile = gnumake.override { guileSupport = true; };
--    };
--    updateScript = directoryListingUpdater {
--      inherit (finalAttrs) pname version;
--      url = "https://ftp.gnu.org/gnu/make/";
--    };
-+  passthru.tests = {
-+    # make sure that the override doesn't break bootstrapping
-+    gnumakeWithGuile = gnumake.override { guileSupport = true; };
-   };
- 
-   meta = {
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
