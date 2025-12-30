@@ -1,15 +1,28 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso: 0.3.2 -> 0.4.0-pre.18
-Date: Tue, 30 Dec 2025 20:27:56 +0000
-Message-ID: <475376.closed.1767126476@nixpkgs.nixlore.dev>
-In-Reply-To: <475376@nixpkgs.nixlore.dev>
-References: <475376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vunnel: 0.46.1 -> 0.46.2
+Date: Tue, 30 Dec 2025 20:28:27 +0000
+Message-ID: <475265.c3700505746@nixpkgs.nixlore.dev>
+In-Reply-To: <475265@nixpkgs.nixlore.dev>
+References: <475265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475376
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475265#issuecomment-3700505746
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475265`
+Commit: `d25c2ec71a8bf54f6b5d814541c1c449e9b3fd68`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vunnel
+- vunnel.dist
