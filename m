@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python313Packages.boto3-stubs: 1.42.17 -> 1.42.18
-Date: Tue, 30 Dec 2025 09:08:01 +0000
-Message-ID: <475258.patch.2a9f867c9c56@nixpkgs.nixlore.dev>
-In-Reply-To: <475258@nixpkgs.nixlore.dev>
-References: <475258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: 3.0 -> 3.1
+Date: Tue, 30 Dec 2025 09:08:15 +0000
+Message-ID: <475204.merged.1767085695@nixpkgs.nixlore.dev>
+In-Reply-To: <475204@nixpkgs.nixlore.dev>
+References: <475204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475258/commits/2a9f867c9c560517250cb60ec215cba58a0f2077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475204
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index cfe65be72471..25ff99755a88 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.42.17";
-+  version = "1.42.18";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-hHVnEH1liqAUPdCQdLupy2RkUyUahvuWxf4Ss7DlBO4=";
-+    hash = "sha256-iFJwsP9w9LDUS7zDp5m4AlUhQbJVErb5arnZUwWsf6M=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 936656d5ad00f51e1d3df84d7784aef69e4e248d.
