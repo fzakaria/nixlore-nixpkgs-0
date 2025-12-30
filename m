@@ -1,36 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202512291 -> 0.1.202512301
-Date: Tue, 30 Dec 2025 20:36:14 +0000
-Message-ID: <475263.c3700518223@nixpkgs.nixlore.dev>
-In-Reply-To: <475263@nixpkgs.nixlore.dev>
-References: <475263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.16.1 -> 2.17.0
+Date: Tue, 30 Dec 2025 20:37:13 +0000
+Message-ID: <475365.merged.1767127033@nixpkgs.nixlore.dev>
+In-Reply-To: <475365@nixpkgs.nixlore.dev>
+References: <475365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475263#issuecomment-3700518223
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475365
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475263`
-Commit: `c9408dd3120ddb2c189c4bb1eaa6f9e9c9eef46c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.iamdata
-- python312Packages.iamdata.dist
-- python312Packages.py-iam-expand
-- python312Packages.py-iam-expand.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
+Merged into master as 44666f9e0b23ad04fa914ff779415c21f0c086ee.
