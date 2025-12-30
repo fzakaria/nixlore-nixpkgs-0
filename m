@@ -1,46 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] docker-credential-gcr: 2.1.30 -> 2.1.31
-Date: Tue, 30 Dec 2025 00:32:15 +0000
-Message-ID: <475186.patch.fe4eff7f7a25@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] mycli: 1.41.2 -> 1.42.0
+Date: Tue, 30 Dec 2025 00:32:16 +0000
+Message-ID: <475186.patch.acc92aa7ab17@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/fe4eff7f7a25c7ee35a3840a30100dbaafa080c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/acc92aa7ab176fcea48a9426bc6883b574af0da2
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/docker-credential-gcr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/my/mycli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/docker-credential-gcr/package.nix b/pkgs/by-name/do/docker-credential-gcr/package.nix
-index 8decf4d0cb56..f7868d4b9921 100644
---- a/pkgs/by-name/do/docker-credential-gcr/package.nix
-+++ b/pkgs/by-name/do/docker-credential-gcr/package.nix
-@@ -9,20 +9,20 @@
+diff --git a/pkgs/by-name/my/mycli/package.nix b/pkgs/by-name/my/mycli/package.nix
+index cd1094e64f37..c9c12deea349 100644
+--- a/pkgs/by-name/my/mycli/package.nix
++++ b/pkgs/by-name/my/mycli/package.nix
+@@ -7,14 +7,14 @@
  
- buildGoModule rec {
-   pname = "docker-credential-gcr";
--  version = "2.1.30";
-+  version = "2.1.31";
+ python3Packages.buildPythonApplication rec {
+   pname = "mycli";
+-  version = "1.41.2";
++  version = "1.42.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
+     owner = "dbcli";
+     repo = "mycli";
      tag = "v${version}";
--    hash = "sha256-ZHQLZLw5Qe+60POSxfUZ5nh9punLXHzlXbjrUVR9MKU=";
-+    hash = "sha256-DAqMdVayRRf8MqcE+Vfm3Inh7ja7CjMaHCuvg7/AcUA=";
+-    hash = "sha256-k6GgJpgjn2sFzdoPNVmsfOzAwIUiq5rSW7faLbijpnk=";
++    hash = "sha256-V8HqrhC+bVEgXlRPAZEo5KI8Bpz8qWbqd0qyLzSbSEQ=";
    };
  
-   postPatch = ''
-     rm -rf ./test
-   '';
- 
--  vendorHash = "sha256-eQ9ZsJqW+FF3XHrqaDm254/vdLxR1Mw5wt+TkWqtXBg=";
-+  vendorHash = "sha256-6NLem27nG6SMxxoIWOg5xLyCo8ZDb8kGPSX3TKWi/N4=";
- 
-   env.CGO_ENABLED = 0;
- 
+   pythonRelaxDeps = [
