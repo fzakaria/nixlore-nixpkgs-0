@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nikh-str" <nikh-str@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-doctor: 8.0.1 -> 8.1.1
-Date: Tue, 30 Dec 2025 03:51:00 +0000
-Message-ID: <468813.merged.1767066660@nixpkgs.nixlore.dev>
-In-Reply-To: <468813@nixpkgs.nixlore.dev>
-References: <468813@nixpkgs.nixlore.dev>
+Subject: Re: Brave: no profiles feature
+Date: Tue, 30 Dec 2025 11:46:33 +0000
+Message-ID: <468815.closed.1767095193@nixpkgs.nixlore.dev>
+In-Reply-To: <468815@nixpkgs.nixlore.dev>
+References: <468815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468813
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468815
+X-GitHub-Login: nikh-str
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794c4f42dee549c231c874fd94c8be83c79d4233.
+Closed.
