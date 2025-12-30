@@ -1,49 +1,42 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] cosmic-greeter: 1.0.0-beta.9 -> 1.0.0
-Date: Tue, 30 Dec 2025 19:47:27 +0000
-Message-ID: <475390.patch.71224d7e75c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] cosmic-icons: 1.0.0-beta.9 -> 1.0.0
+Date: Tue, 30 Dec 2025 19:47:28 +0000
+Message-ID: <475390.patch.015e8ed12989@nixpkgs.nixlore.dev>
 In-Reply-To: <475390@nixpkgs.nixlore.dev>
 References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/71224d7e75c52df25634f3004ede070dfd088ea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/015e8ed12989ec7dff8ced896f18c105769e4f85
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pop-os/cosmic-greeter/compare/epoch-1.0.0-beta.9...epoch-1.0.0
+Diff: https://github.com/pop-os/cosmic-icons/compare/epoch-1.0.0-beta.9...epoch-1.0.0
 
-(cherry picked from commit 39b8e0fbf798112d91b4532b34792485bb58d7ef)
+(cherry picked from commit 2ea339379581e765a7829bd827614aa605e2f0bf)
 ---
- pkgs/by-name/co/cosmic-greeter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-icons/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-index 18d775912867..0135b8ac8b1c 100644
---- a/pkgs/by-name/co/cosmic-greeter/package.nix
-+++ b/pkgs/by-name/co/cosmic-greeter/package.nix
-@@ -19,20 +19,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-greeter";
+diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
+index 93712ff2c7da..0b0c98dc5da7 100644
+--- a/pkgs/by-name/co/cosmic-icons/package.nix
++++ b/pkgs/by-name/co/cosmic-icons/package.nix
+@@ -9,14 +9,14 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-icons";
 -  version = "1.0.0-beta.9";
 +  version = "1.0.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-greeter";
+     repo = "cosmic-icons";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-ldB9t+WMN/K5Xk6wO4lZ6+VJIDNI2iAl9240iRsvNCg=";
-+    hash = "sha256-HP2Dl/vEX4K3XaXtjOpN1EW6uE4RuLm2+RMLB3QvOXQ=";
+-    hash = "sha256-jxt0x0Ctk0PaaFQjf8p9y1yEgWkuEi7bR2VtybwlQAs=";
++    hash = "sha256-lbj64wH180UGO3jYW9HhuHIwy/tU2Ka86wXz+Wjde8g=";
    };
  
-   cargoHash = "sha256-4yRBgFrH4RBpuvChTED+ynx+PyFumoT2Z+R1gXxF4Xc=";
- 
-   env = {
--    VERGEN_GIT_COMMIT_DATE = "2025-11-24";
-+    VERGEN_GIT_COMMIT_DATE = "2025-12-05";
-     VERGEN_GIT_SHA = finalAttrs.src.tag;
-   };
- 
+   nativeBuildInputs = [ just ];
