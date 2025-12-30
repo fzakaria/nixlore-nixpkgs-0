@@ -1,55 +1,99 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/users-groups: run the update-users-groups script in a systemd service
-Date: Tue, 30 Dec 2025 13:01:17 +0000
-Message-ID: <475306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/users-groups: run the update-users-groups script in a systemd service
+Date: Tue, 30 Dec 2025 13:01:18 +0000
+Message-ID: <475306.patch.bad1167412c8@nixpkgs.nixlore.dev>
+In-Reply-To: <475306@nixpkgs.nixlore.dev>
+References: <475306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475306/commits/bad1167412c8d5f5687e7ca9d5f352a8bdd013cb
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 See https://github.com/NixOS/nixpkgs/issues/475305
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/config/users-groups.nix | 68 ++++++++++++++++++++-------
+ 1 file changed, 50 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475306
-base-commit: 12725fde0cb001fa4164a85c05b2e4265a6804c1
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index defde2707ae7..9950ead550e0 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -886,25 +886,57 @@ in
+         clock.gid = ids.gids.clock;
+       };
+ 
+-      system.activationScripts.users =
+-        if !config.systemd.sysusers.enable && !config.services.userborn.enable then
++      systemd.services.users-groups =
++        lib.mkIf (!config.systemd.sysusers.enable && !config.services.userborn.enable)
+           {
+-            supportsDryActivation = true;
+-            text = ''
+-              install -m 0700 -d /root
+-              install -m 0755 -d /home
+-
+-              ${
+-                pkgs.perl.withPackages (p: [
+-                  p.FileSlurp
+-                  p.JSON
+-                ])
+-              }/bin/perl \
+-              -w ${./update-users-groups.pl} ${spec}
+-            '';
+-          }
+-        else
+-          ""; # keep around for backwards compatibility
++            wantedBy = [ "sysinit.target" ];
++            requiredBy = [ "sysinit-reactivation.target" ];
++            after = [
++              "systemd-remount-fs.service"
++              "systemd-tmpfiles-setup-dev-early.service"
++            ];
++            before = [
++              "systemd-tmpfiles-setup-dev.service"
++              "sysinit.target"
++              "shutdown.target"
++              "sysinit-reactivation.target"
++            ];
++            conflicts = [ "shutdown.target" ];
++            # This way we don't have to re-declare all the dependencies to other
++            # services again.
++            aliases = [ "systemd-sysusers.service" ];
++
++            restartTriggers = [
++              spec
++            ];
++
++            unitConfig = {
++              Description = "Manage Users and Groups";
++              DefaultDependencies = false;
++            };
++
++            serviceConfig = {
++              Type = "oneshot";
++              RemainAfterExit = true;
++              TimeoutSec = "90s";
++
++              ExecStartPre = [
++                "${lib.getExe' pkgs.coreutils "install"} -m 0700 -d /root"
++                "${lib.getExe' pkgs.coreutils "install"} -m 0755 -d /home"
++              ];
++
++              ExecStart =
++                let
++                  perl = pkgs.perl.withPackages (p: [
++                    p.FileSlurp
++                    p.JSON
++                  ]);
++                in
++                ''${lib.getExe perl} -w ${./update-users-groups.pl} ${spec}'';
++            };
++          };
++
++      system.activationScripts.users = ""; # keep around for backwards compatibility
+ 
+       systemd.services.linger-users = lib.mkIf cfg.manageLingering {
+         wantedBy = [ "multi-user.target" ];
