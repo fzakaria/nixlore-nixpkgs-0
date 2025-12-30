@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stack: Built against deprecated `rio-0.1.23.0` (which has a serious bug), and fails
-Date: Tue, 30 Dec 2025 17:47:36 +0000
-Message-ID: <467614.closed.1767116856@nixpkgs.nixlore.dev>
-In-Reply-To: <467614@nixpkgs.nixlore.dev>
-References: <467614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: 0.17.0 -> 0.18.0
+Date: Tue, 30 Dec 2025 18:21:51 +0000
+Message-ID: <467671.merged.1767118911@nixpkgs.nixlore.dev>
+In-Reply-To: <467671@nixpkgs.nixlore.dev>
+References: <467671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467614
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467671
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cdff872c0f3c9d6040a3e86d365548f15f44e3e0.
