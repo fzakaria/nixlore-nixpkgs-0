@@ -1,36 +1,24 @@
-From: "liammcdermott" <liammcdermott@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Tue, 30 Dec 2025 18:09:37 +0000
-Message-ID: <475201.rc2653568636@nixpkgs.nixlore.dev>
-In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] qpwgraph: 0.9.7 -> 0.9.8
+Date: Tue, 30 Dec 2025 18:12:35 +0000
+Message-ID: <475364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2653568636
-X-GitHub-Login: liammcdermott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-> @@ -13,9 +13,9 @@ let
->        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
->        composerLock ? finalAttrs.composerLock or null,
->        vendorHash ? finalAttrs.vendorHash or "",
-> -      composerNoDev ? finalAttrs.composerNoDev or true,
-> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
-> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
-> +      composerNoDev ? true,
-> +      composerNoPlugins ? true,
+Bot-based backport to `release-25.11`, triggered by a label in #461773.
 
-> Why those changes ?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Those parameters need to be added to the top-level attrset, and I got an infinite recursion error without this change.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-> And why not doing the same to other parameters ?
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-The default parameter values were already a mishmash where some provided default values and others referenced `finalAttrs`, so I just made the minimal change necessary to fix the bug.
-
-Moreover, I'm not 100% certain what the practical difference is between the different styles, but I did test that removing references to `finalAttrs` didn't break the functionality of `composerNoDev`, `composerNoPlugins`, and `composerNoScripts`.
-
-Should I make the same change for `composerLock`, `vendorHash`, and `composerStrictValidation`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475364
+base-commit: 148acd17d1347e68e5085032ff97410185739c05
