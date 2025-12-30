@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfeed: 2.2 -> 2.3
-Date: Tue, 30 Dec 2025 09:58:35 +0000
-Message-ID: <475189.r3617778634@nixpkgs.nixlore.dev>
-In-Reply-To: <475189@nixpkgs.nixlore.dev>
-References: <475189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nixpkgs-plugin-update: improve commit message generation
+Date: Tue, 30 Dec 2025 09:58:58 +0000
+Message-ID: <475269.c3698878309@nixpkgs.nixlore.dev>
+In-Reply-To: <475269@nixpkgs.nixlore.dev>
+References: <475269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475189#pullrequestreview-3617778634
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475269#issuecomment-3698878309
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I've seen a bunch of PRs that add new plugins and still use the old updater script. This backport should update the script for stable channel users.
