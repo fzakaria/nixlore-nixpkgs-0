@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] php: 8.4.15 -> 8.4.16, 8.3.28 -> 8.3.29, 8.2.29 -> 8.2.30, fixes CVE-2025-14177, CVE-2025-14178, CVE-2025-14180, GHSA-www2-q4fc-65wf
-Date: Tue, 30 Dec 2025 12:03:57 +0000
-Message-ID: <475267.merged.1767096237@nixpkgs.nixlore.dev>
-In-Reply-To: <475267@nixpkgs.nixlore.dev>
-References: <475267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.0.204 -> 1.0.210
+Date: Tue, 30 Dec 2025 12:04:03 +0000
+Message-ID: <475283.merged.1767096243@nixpkgs.nixlore.dev>
+In-Reply-To: <475283@nixpkgs.nixlore.dev>
+References: <475283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475267
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475283
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f39bfeb64fa789447a863204a8176a39fc86bcf8.
+Merged into master as 83cbbe01f434df3a2fdb5edbd1853e03bcccca2c.
