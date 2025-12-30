@@ -1,66 +1,30 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test/nominatim: replace activation script by ExecStartPre
-Date: Tue, 30 Dec 2025 20:22:43 +0000
-Message-ID: <475396.patch.0818fcf64b2d@nixpkgs.nixlore.dev>
-In-Reply-To: <475396@nixpkgs.nixlore.dev>
-References: <475396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.21 -> 3.1.22
+Date: Tue, 30 Dec 2025 20:25:33 +0000
+Message-ID: <475262.c3700498727@nixpkgs.nixlore.dev>
+In-Reply-To: <475262@nixpkgs.nixlore.dev>
+References: <475262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475396/commits/0818fcf64b2d58c8f74ea29ac7f0a8aa74487c0f
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475262#issuecomment-3700498727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/475305
----
- nixos/tests/nominatim.nix | 36 ++++++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/nominatim.nix b/nixos/tests/nominatim.nix
-index 78106b61d778..4294d04fe880 100644
---- a/nixos/tests/nominatim.nix
-+++ b/nixos/tests/nominatim.nix
-@@ -59,14 +59,34 @@ in
-       { config, pkgs, ... }:
-       {
-         # Database password
--        system.activationScripts = {
--          passwordFile.text = with config.services.nominatim.database; ''
--            mkdir -p /run/secrets
--            echo "${host}:${toString port}:${dbname}:${apiUser}:password" \
--              > /run/secrets/pgpass
--            chown nominatim-api:nominatim-api /run/secrets/pgpass
--            chmod 0600 /run/secrets/pgpass
--          '';
-+        systemd.services.nominatim = {
-+          serviceConfig.ExecStartPre =
-+            let
-+              createPasswordFile = lib.getExe (
-+                pkgs.writeShellApplication {
-+                  name = "nominatim-pre-start";
-+                  text =
-+                    let
-+                      inherit (config.services.nominatim.database)
-+                        host
-+                        port
-+                        dbname
-+                        apiUser
-+                        ;
-+                    in
-+                    ''
-+                      mkdir -p /run/secrets
-+                      echo "${host}:${toString port}:${dbname}:${apiUser}:password" \
-+                        > /run/secrets/pgpass
-+                      chown nominatim-api:nominatim-api /run/secrets/pgpass
-+                      chmod 0600 /run/secrets/pgpass
-+                    '';
-+                }
-+              );
-+            in
-+            [
-+              "+${createPasswordFile}"
-+            ];
-         };
- 
-         # Nominatim
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475262`
+Commit: `465098476c6b7e436d2ba01f8be5e5a10cc463eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
