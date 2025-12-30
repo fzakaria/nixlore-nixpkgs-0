@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "carapace: 1.5.5 -> 1.5.7"
-Date: Tue, 30 Dec 2025 11:37:34 +0000
-Message-ID: <475285.merged.1767094654@nixpkgs.nixlore.dev>
-In-Reply-To: <475285@nixpkgs.nixlore.dev>
-References: <475285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.18 -> 0.9.20
+Date: Tue, 30 Dec 2025 11:38:21 +0000
+Message-ID: <475227.c3699096917@nixpkgs.nixlore.dev>
+In-Reply-To: <475227@nixpkgs.nixlore.dev>
+References: <475227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475285
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475227#issuecomment-3699096917
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 181a60a2522fbedaee8f34a213d4d88c9bbfec3b.
+Looks like darwin failures are due to sandbox settings.
+
+https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20593767425/job/59143984798
