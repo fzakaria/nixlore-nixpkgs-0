@@ -1,17 +1,38 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.13-django-5.2.9
-Date: Tue, 30 Dec 2025 13:06:09 +0000
-Message-ID: <475149.c3699305703@nixpkgs.nixlore.dev>
-In-Reply-To: <475149@nixpkgs.nixlore.dev>
-References: <475149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleDBus: 0.10.3 -> 0.10.4
+Date: Tue, 30 Dec 2025 13:06:21 +0000
+Message-ID: <475124.c3699306641@nixpkgs.nixlore.dev>
+In-Reply-To: <475124@nixpkgs.nixlore.dev>
+References: <475124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475149#issuecomment-3699305703
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475124#issuecomment-3699306641
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I locally disabled the installCheck phase of django_5_2 for now, I hope the tests will be made more robust by upstream in the future.
+## `nixpkgs-review` result
 
-In the meantime, since `services.paperless` forces local building of the package when `PAPERLESS_OCR_LANGUAGE` is set, it might be nice to make disabling of the checks easier for users. Right now I used a global overlay with `pythonPackagesExtensions` because `paperless` itself sets `packageOverrides` on the python package set, which cannot be composed (#44426).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475124`
+Commit: `5ae0380ac727fdea3e07ddbff465756b49e41e44`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- simpleDBus
+- simpleDBus.dev
+- zmkBATx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- simpleDBus
+- simpleDBus.dev
+- zmkBATx
