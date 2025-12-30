@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] gf: 0-unstable-2025-11-09 -> 0-unstable-2025-12-25
-Date: Tue, 30 Dec 2025 00:32:29 +0000
-Message-ID: <475186.patch.eddd62c3c91f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.python-arango: 8.2.4 -> 8.2.5
+Date: Tue, 30 Dec 2025 00:32:30 +0000
+Message-ID: <475186.patch.1ee197fb78f4@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/eddd62c3c91f7e8889178f2311301b548daa6750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/1ee197fb78f462d6135392faad64f0249621443a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gf/gf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-arango/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
-index c342c5c9498a..78f7413b4148 100644
---- a/pkgs/by-name/gf/gf/package.nix
-+++ b/pkgs/by-name/gf/gf/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/python-arango/default.nix b/pkgs/development/python-modules/python-arango/default.nix
+index 4762e862fdb3..7ff598a4aedf 100644
+--- a/pkgs/development/python-modules/python-arango/default.nix
++++ b/pkgs/development/python-modules/python-arango/default.nix
+@@ -32,7 +32,7 @@ in
  
- stdenv.mkDerivation {
-   pname = "gf";
--  version = "0-unstable-2025-11-09";
-+  version = "0-unstable-2025-12-25";
+ buildPythonPackage rec {
+   pname = "python-arango";
+-  version = "8.2.4";
++  version = "8.2.5";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     repo = "gf";
-     owner = "nakst";
--    rev = "64e7ece68a61d90db0dcc11a6d6eecab04af8561";
--    hash = "sha256-BvPgBJ/2pEoe4hIgqYi5JXI0ihOJkc/pXAJK/Kf9lVg=";
-+    rev = "a8c0fb67756c043d63832c008e3ad12132b121cb";
-+    hash = "sha256-OJE51lVkHWAgo7u/SX46s3pzQBeMW3zViiXJnB86bpo=";
+   disabled = pythonOlder "3.9";
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     owner = "arangodb";
+     repo = "python-arango";
+     tag = version;
+-    hash = "sha256-xkUUpkkRBIcEjE4mETEtADL8rGUcf4n3cSxqaykF3v8=";
++    hash = "sha256-WzoQ3pwFDbPoXjHPdX03S9MAnNJTwe6MqXhq0g/pAs0=";
    };
  
    nativeBuildInputs = [
