@@ -1,41 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] tun2proxy: 0.7.18 -> 0.7.19
-Date: Tue, 30 Dec 2025 00:33:10 +0000
-Message-ID: <475186.patch.e163b364b7b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.textual-speedups: init at 0.2.1
+Date: Tue, 30 Dec 2025 00:33:11 +0000
+Message-ID: <475186.patch.1ca9a2595cec@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/e163b364b7b30160a2ee091659c8e72a450005d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/1ca9a2595cec854a40ebf7f36ecb45786503c699
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tu/tun2proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../textual-speedups/default.nix              | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/textual-speedups/default.nix
 
-diff --git a/pkgs/by-name/tu/tun2proxy/package.nix b/pkgs/by-name/tu/tun2proxy/package.nix
-index 3454f9bdedb0..40f205111f98 100644
---- a/pkgs/by-name/tu/tun2proxy/package.nix
-+++ b/pkgs/by-name/tu/tun2proxy/package.nix
-@@ -8,15 +8,15 @@
+diff --git a/pkgs/development/python-modules/textual-speedups/default.nix b/pkgs/development/python-modules/textual-speedups/default.nix
+new file mode 100644
+index 000000000000..83ace2e8fe7a
+--- /dev/null
++++ b/pkgs/development/python-modules/textual-speedups/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++buildPythonPackage rec {
++  pname = "textual-speedups";
++  version = "0.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "willmcgugan";
++    repo = "textual-speedups";
++    tag = "v${version}";
++    hash = "sha256-zsDA8qPpeiOlmL18p4pItEgXQjgrQEBVRJazrGJT9Bw=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname version src;
++    hash = "sha256-Bz4ocEziOlOX4z5F9EDry99YofeGyxL/6OTIf/WEgK4=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  pythonImportsCheck = [ "textual_speedups" ];
++
++  # No tests
++  doCheck = false;
++
++  meta = {
++    description = "Optional Rust speedups for Textual";
++    homepage = "https://github.com/willmcgugan/textual-speedups";
++    # No license (yet?)
++    # https://github.com/willmcgugan/textual-speedups/issues/2
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b2b4a45098af..556697f2a3b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18784,6 +18784,8 @@ self: super: with self; {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tun2proxy";
--  version = "0.7.18";
-+  version = "0.7.19";
+   textual-slider = callPackage ../development/python-modules/textual-slider { };
  
-   src = fetchCrate {
-     pname = "tun2proxy";
-     inherit (finalAttrs) version;
--    hash = "sha256-abgknJuP0p5QS2iTyix0Uq6xiQkeTGK+M/weIHoZNgI=";
-+    hash = "sha256-mg1GGtWCjxSPhlb0pjFNPVTblZWfUXQa3643T9siD20=";
-   };
++  textual-speedups = callPackage ../development/python-modules/textual-speedups { };
++
+   textual-textarea = callPackage ../development/python-modules/textual-textarea { };
  
--  cargoHash = "sha256-8DGlQCXXrq5s0TkqpWhgb2Gw1ve8LCxT0KNzZLvd0zY=";
-+  cargoHash = "sha256-ZoLy3iknPUq2OmXQUomVVWij+mexixB6eDvGhrlsWDk=";
- 
-   env.GIT_HASH = "000000000000000000000000000000000000000000000000000";
- 
+   textual-universal-directorytree =
