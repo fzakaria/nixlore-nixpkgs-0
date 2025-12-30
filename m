@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] slade-unstable: 3.2.9-unstable-2025-12-01 -> 3.2.9-unstable-2025-12-26
-Date: Tue, 30 Dec 2025 00:32:43 +0000
-Message-ID: <475186.patch.22adb78c5354@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] jd-diff-patch: 2.3.0 -> 2.3.1
+Date: Tue, 30 Dec 2025 00:32:44 +0000
+Message-ID: <475186.patch.d090f3d8f1d8@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/22adb78c5354e3f5f0b6cc7b6ec494da5bd7dab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/d090f3d8f1d8ac71eaac7641a2f22ec88d226875
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slade-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/jd/jd-diff-patch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slade-unstable/package.nix b/pkgs/by-name/sl/slade-unstable/package.nix
-index 2193cca056ca..3de4868c10a0 100644
---- a/pkgs/by-name/sl/slade-unstable/package.nix
-+++ b/pkgs/by-name/sl/slade-unstable/package.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/by-name/jd/jd-diff-patch/package.nix b/pkgs/by-name/jd/jd-diff-patch/package.nix
+index 2fbec7493657..7e224e360fc3 100644
+--- a/pkgs/by-name/jd/jd-diff-patch/package.nix
++++ b/pkgs/by-name/jd/jd-diff-patch/package.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation {
-   pname = "slade";
--  version = "3.2.9-unstable-2025-12-01";
-+  version = "3.2.9-unstable-2025-12-26";
+ buildGoModule (finalAttrs: {
+   pname = "jd-diff-patch";
+-  version = "2.3.0";
++  version = "2.3.1";
  
    src = fetchFromGitHub {
-     owner = "sirjuddington";
-     repo = "SLADE";
--    rev = "e76a6921b3295d34066f5ceedad9d3604b0354c3";
--    hash = "sha256-BwxooUtblNa9fdZ62hgxh6RU0g1reCJrEMV77A8Y9dQ=";
-+    rev = "23c0c881780316304e4441e3f910f9db2b1ea2f9";
-+    hash = "sha256-egzcc1rqlZdUAjyumHXqmL6XP3G6YzkS2iaX48ZBJiA=";
+     owner = "josephburnett";
+     repo = "jd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-eaNP7cSJ0IxfHLmPaNAw5MQzD41AiOIjVbAjQkU8uec=";
++    hash = "sha256-HVbEVRe9u5D6Blfif9mEw9QZYJM7786GLB4njq3n+2U=";
    };
  
-   nativeBuildInputs = [
+   sourceRoot = "${finalAttrs.src.name}/v2";
