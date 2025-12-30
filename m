@@ -1,22 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-artifacts-credprovider: add multi-platform support
-Date: Tue, 30 Dec 2025 20:55:19 +0000
-Message-ID: <475397.r3619297056@nixpkgs.nixlore.dev>
-In-Reply-To: <475397@nixpkgs.nixlore.dev>
-References: <475397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speechd: fix broken Generic Synth
+Date: Tue, 30 Dec 2025 20:55:24 +0000
+Message-ID: <475182.c3700550056@nixpkgs.nixlore.dev>
+In-Reply-To: <475182@nixpkgs.nixlore.dev>
+References: <475182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475397#pullrequestreview-3619297056
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475182#issuecomment-3700550056
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Soup-64 Why are you merging the `master` branch into this feature branch? We should typically keep a feature branch flat. (I personally use such hacks only on a draft PR depending on other PRs.)
 
-LGTM, thanks 
-
-
-The only reason Mac wasn't included was that I don't have one easily accessible for testing.
-
-Reviewed-by: anpin <anpin@users.noreply.github.com>
+Maybe you want to `git rebase` your feature branch onto the tip of the `master` branch instead.
