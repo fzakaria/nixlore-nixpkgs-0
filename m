@@ -1,28 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ralichkov" <ralichkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl-jstest: 0.2.2-unstable-2025-12-05 -> 0.2.2-unstable-2025-11-28
-Date: Tue, 30 Dec 2025 14:14:03 +0000
-Message-ID: <473955.c3699471063@nixpkgs.nixlore.dev>
-In-Reply-To: <473955@nixpkgs.nixlore.dev>
-References: <473955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glance: add `configFile` option
+Date: Tue, 30 Dec 2025 14:19:44 +0000
+Message-ID: <473922.rc2653108008@nixpkgs.nixlore.dev>
+In-Reply-To: <473922.rc2652911840@nixpkgs.nixlore.dev>
+References: <473922@nixpkgs.nixlore.dev> <473922.rc2652911840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473955#issuecomment-3699471063
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473922#discussion_r2653108008
+X-GitHub-Login: ralichkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan wants to merge this PR.
+> diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
+> @@ -99,6 +99,16 @@ in
+> [...]
+> +    configFile = mkOption {
+> +      type = types.nullOr types.path;
+> +      default = null;
+> +      example = lib.literalExpression "./glance.yaml";
+> +      description = ''
+> +        Path to a YAML configuration file for Glance.
+> +        If set, `services.glance.settings` will be ignored.
+> +      '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yuannan is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks! Great suggestion for the description - will do.
+As for the NixOS test, I'll invest some time to understand those and try my best.
