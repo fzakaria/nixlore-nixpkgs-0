@@ -1,84 +1,101 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.translate-toolkit: 3.16.1 -> 3.17.5
-Date: Tue, 30 Dec 2025 12:51:46 +0000
-Message-ID: <475302.patch.ced6d0161bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] weblate: 5.14.3 -> 5.15.1
+Date: Tue, 30 Dec 2025 12:51:47 +0000
+Message-ID: <475302.patch.420a756a0632@nixpkgs.nixlore.dev>
 In-Reply-To: <475302@nixpkgs.nixlore.dev>
 References: <475302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475302/commits/ced6d0161bcb6e3502a384e1ba58e3803883148e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475302/commits/420a756a0632c900de7cab02b812397e95bebddb
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2025-67492, CVE-2025-64725, CVE-2025-67715, CVE-2025-68398
+and CVE-2025-68279.
+
 Changes:
-https://github.com/translate/translate/releases/tag/3.16.2
-https://github.com/translate/translate/releases/tag/3.16.3
-https://github.com/translate/translate/releases/tag/3.17.0
-https://github.com/translate/translate/releases/tag/3.17.1
-https://github.com/translate/translate/releases/tag/3.17.2
-https://github.com/translate/translate/releases/tag/3.17.3
-https://github.com/translate/translate/releases/tag/3.17.4
-https://github.com/translate/translate/releases/tag/3.17.5
-(cherry picked from commit 969b4c2320233f5c363160f440e625e2d0a2a770)
+https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.15.1
+https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.15.0
+(cherry picked from commit 9041a48e8b6563cd302626558304ac60e901e9fb)
 ---
- .../python-modules/translate-toolkit/default.nix | 16 ++++++++++++----
+ pkgs/by-name/we/weblate/package.nix | 16 ++++++++++++----
  1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index 75feebacc1b6..3031c3843208 100644
---- a/pkgs/development/python-modules/translate-toolkit/default.nix
-+++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -7,7 +7,9 @@
-   setuptools-scm,
- 
-   # dependencies
--  cwcwidth,
-+  unicode-segmentation-rs,
-+  urllib3,
-+  tomlkit,
-   lxml,
- 
-   # tests
-@@ -28,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "translate-toolkit";
--  version = "3.16.1";
-+  version = "3.17.5";
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index f2625af2956f..9e9a45612d0c 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -23,7 +23,7 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "weblate";
+-  version = "5.14.3";
++  version = "5.15.1";
  
    pyproject = true;
  
-@@ -36,16 +38,21 @@ buildPythonPackage rec {
-     owner = "translate";
-     repo = "translate";
-     tag = version;
--    hash = "sha256-AEMqnTnnbqNsVQY0eE2ATn2NbV9jVPtfCo3Lve7MEmg=";
-+    hash = "sha256-I0HpVL/bH78oFGDWkXyRvZejXzjDHXFfdPu/+iMgAQw=";
+@@ -36,7 +36,7 @@ python.pkgs.buildPythonApplication rec {
+     owner = "WeblateOrg";
+     repo = "weblate";
+     tag = "weblate-${version}";
+-    hash = "sha256-DwoJ24yGLJt+bItN/9SW0ruf+Lz3A9JxvD4QjlKaqzw=";
++    hash = "sha256-9k6H9/XW7vbXix+zadxHCNl9UJ3yE1ONa/+VRvIGk28=";
    };
  
-   build-system = [ setuptools-scm ];
+   build-system = with python.pkgs; [ setuptools ];
+@@ -65,6 +65,9 @@ python.pkgs.buildPythonApplication rec {
  
-   dependencies = [
--    cwcwidth
-+    unicode-segmentation-rs
-+    urllib3
-     lxml
+   pythonRelaxDeps = [
+     "certifi"
++    "cyrtranslit"
++    "django-appconf"
++    "urllib3"
    ];
  
-+  optional-dependencies = {
-+    toml = [ tomlkit ];
-+  };
-+
-   nativeCheckInputs = [
-     aeidon
-     charset-normalizer
-@@ -59,6 +66,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     ruamel-yaml
-     syrupy
-+    tomlkit
-     vobject
-   ];
+   dependencies =
+@@ -77,6 +80,7 @@ python.pkgs.buildPythonApplication rec {
+       celery
+       certifi
+       charset-normalizer
++      confusable-homoglyphs
+       crispy-bootstrap3
+       crispy-bootstrap5
+       cryptography
+@@ -101,6 +105,7 @@ python.pkgs.buildPythonApplication rec {
+       docutils
+       drf-spectacular
+       drf-standardized-errors
++      fedora-messaging
+       filelock
+       fluent-syntax
+       gitpython
+@@ -115,6 +120,7 @@ python.pkgs.buildPythonApplication rec {
+       packaging
+       phply
+       pillow
++      pyaskalono
+       pycairo
+       pygments
+       pygobject3
+@@ -130,7 +136,6 @@ python.pkgs.buildPythonApplication rec {
+       siphashc
+       social-auth-app-django
+       social-auth-core
+-      standardwebhooks
+       tesserocr
+       translate-toolkit
+       translation-finder
+@@ -142,7 +147,10 @@ python.pkgs.buildPythonApplication rec {
+     ++ django.optional-dependencies.argon2
+     ++ celery.optional-dependencies.redis
+     ++ drf-spectacular.optional-dependencies.sidecar
+-    ++ drf-standardized-errors.optional-dependencies.openapi;
++    ++ drf-standardized-errors.optional-dependencies.openapi
++    ++ translate-toolkit.optional-dependencies.toml
++    ++ urllib3.optional-dependencies.brotli
++    ++ urllib3.optional-dependencies.zstd;
  
+   optional-dependencies = {
+     postgres = with python.pkgs; [ psycopg ];
