@@ -1,17 +1,28 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
-Date: Tue, 30 Dec 2025 19:21:09 +0000
-Message-ID: <474601.c3700245399@nixpkgs.nixlore.dev>
-In-Reply-To: <474601@nixpkgs.nixlore.dev>
-References: <474601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyhaj: init at version 0.2.0
+Date: Tue, 30 Dec 2025 19:27:17 +0000
+Message-ID: <474820.rc2653714450@nixpkgs.nixlore.dev>
+In-Reply-To: <474820.rc2651759614@nixpkgs.nixlore.dev>
+References: <474820@nixpkgs.nixlore.dev> <474820.rc2651759614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601#issuecomment-3700245399
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474820#discussion_r2653714450
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  It's probably still in the cache of your system and/or NixOS.
+> diff --git a/pkgs/by-name/je/jellyfin-tui-rs/package.nix b/pkgs/by-name/je/jellyfin-tui-rs/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  buildFeatures = lib.optional mpris "mpris";
+> +
+> +  meta = {
+> +    description = "Terminal client for Jellyfin trying to reimplement parts of the web ui";
+> +    license = lib.licenses.mit;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +    mainProgram = "jellyfin-tui-rs";
+> +    homepage = "https://github.com/owo-uwu-nyaa/jellyfin-tui-rs";
 
-I was referring to why it would say that nixpkgs-review had built [`pkgs.nixpkgs-manual`](https://search.nixos.org/packages?channel=25.11&show=nixpkgs-manual) instead of `pkgs.mpv`
+I am not sure what are the requirements for new packages but what you mention is what refrained me from merging. 
+Seems like there is a flake in the repo now, which can act as a workaround until the program matures enough to get merged ?
