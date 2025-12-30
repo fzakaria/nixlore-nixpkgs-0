@@ -1,15 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: remove passthru.updateScript
-Date: Tue, 30 Dec 2025 12:37:43 +0000
-Message-ID: <474033.merged.1767098263@nixpkgs.nixlore.dev>
-In-Reply-To: <474033@nixpkgs.nixlore.dev>
-References: <474033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd: 3.6.6 -> 3.6.7
+Date: Tue, 30 Dec 2025 13:36:21 +0000
+Message-ID: <473782.r3618259883@nixpkgs.nixlore.dev>
+In-Reply-To: <473782@nixpkgs.nixlore.dev>
+References: <473782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474033
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473782#pullrequestreview-3618259883
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dddedb986f0d6f04a1aa65494bbc2d2987ac0ee.
+Approved.
+
+Tests are good.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
