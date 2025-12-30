@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.schemdraw: 0.21 -> 0.22
-Date: Tue, 30 Dec 2025 21:40:39 +0000
-Message-ID: <466780.c3700620816@nixpkgs.nixlore.dev>
-In-Reply-To: <466780@nixpkgs.nixlore.dev>
-References: <466780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwacom: 2.16.1 -> 2.17.0
+Date: Tue, 30 Dec 2025 22:43:25 +0000
+Message-ID: <467023.merged.1767134605@nixpkgs.nixlore.dev>
+In-Reply-To: <467023@nixpkgs.nixlore.dev>
+References: <467023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466780#issuecomment-3700620816
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467023
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6221
+Merged into master as 1163235c6f19e65d27dfd513c78870c1bd8551c8.
