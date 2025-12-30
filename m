@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] yaookctl: 0-unstable-2025-11-18 -> 0-unstable-2025-12-12
-Date: Tue, 30 Dec 2025 00:32:01 +0000
-Message-ID: <475186.patch.4110fa17ee65@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] tpnote: 1.25.16 -> 1.25.17
+Date: Tue, 30 Dec 2025 00:32:02 +0000
+Message-ID: <475186.patch.939716e0f0d8@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/4110fa17ee65cdfc73d06e464a8ec0df473d6e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/939716e0f0d869a7dcbbd4bc13722fe45730db95
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaookctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/getreu/tp-note/releases/tag/v1.25.17
 
-diff --git a/pkgs/by-name/ya/yaookctl/package.nix b/pkgs/by-name/ya/yaookctl/package.nix
-index 4d2b30e5deb0..880f72a1dbfa 100644
---- a/pkgs/by-name/ya/yaookctl/package.nix
-+++ b/pkgs/by-name/ya/yaookctl/package.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication {
-   pname = "yaookctl";
--  version = "0-unstable-2025-11-18";
-+  version = "0-unstable-2025-12-12";
+Closes #470485
+---
+ pkgs/by-name/tp/tpnote/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
+index 06f44f3036fc..c49129093465 100644
+--- a/pkgs/by-name/tp/tpnote/package.nix
++++ b/pkgs/by-name/tp/tpnote/package.nix
+@@ -13,16 +13,16 @@
  
-   src = fetchFromGitLab {
-     owner = "yaook";
-     repo = "yaookctl";
--    rev = "cc339565b136ec9bad36f9eb3dc1b3da728cc0ec";
--    hash = "sha256-9UCF1qo6OOfOBoWqsQMxlHZNJD7OQnSFONJ+cXT0LUs=";
-+    rev = "94215db203cd8e471616d557cd83d71f0bc9918d";
-+    hash = "sha256-rAd69fJQSqo6Xe0yL4CmPn0/HmygWkojwBXPEOAY1dE=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tpnote";
+-  version = "1.25.16";
++  version = "1.25.17";
+ 
+   src = fetchFromGitHub {
+     owner = "getreu";
+     repo = "tp-note";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gltzK1C+4qddJ49vv+OZ8AVuMeBWArwOZkL+v7cxFzw=";
++    hash = "sha256-XOoqPhWS50kj2n48A0SyOuUZHsoP7YxMrWpzgpTr/DY=";
    };
  
-   pyproject = true;
+-  cargoHash = "sha256-OH3aSQdcAGNRJWGmgQ4LNnD89hqCIEh+ieHosjFhAbk=";
++  cargoHash = "sha256-4e06W8Q+pJTcUgfDSHU1ZTMG/55mYvJ6DAX3QeAa9TI=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -34,6 +34,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     oniguruma
+   ];
+ 
++  postPatch = ''
++    # In these `Cargo.toml`s, local dependencies should be specified by path,
++    # otherwise they will be looked up in vendored dependencies.
++    substituteInPlace tpnote/Cargo.toml \
++      --replace-fail 'tpnote-lib = { version =' 'tpnote-lib = { path = "../tpnote-lib", version ='
++
++    substituteInPlace tpnote-lib/Cargo.toml \
++      --replace-fail 'tpnote-html2md = { version =' 'tpnote-html2md = { path = "../tpnote-html2md", version ='
++  '';
++
+   postInstall = ''
+     installManPage docs/build/man/man1/tpnote.1
+   '';
