@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.hijridate: 2.5.0 -> 2.6.0
-Date: Tue, 30 Dec 2025 11:13:20 +0000
-Message-ID: <475278.patch.57d3dad58fe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] softmaker-{office,nx}: 1228 -> 1230
+Date: Tue, 30 Dec 2025 11:13:21 +0000
+Message-ID: <475278.patch.99e1a1602345@nixpkgs.nixlore.dev>
 In-Reply-To: <475278@nixpkgs.nixlore.dev>
 References: <475278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/57d3dad58fe99334effb92016b3ee40ca42d29c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/99e1a1602345e120bfbd4a101d06b9968a70d393
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hijridate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/softmaker/softmaker-office-nx.nix | 4 ++--
+ pkgs/applications/office/softmaker/softmaker-office.nix    | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hijridate/default.nix b/pkgs/development/python-modules/hijridate/default.nix
-index f440f6c427ce..afa2ca565f0d 100644
---- a/pkgs/development/python-modules/hijridate/default.nix
-+++ b/pkgs/development/python-modules/hijridate/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/applications/office/softmaker/softmaker-office-nx.nix b/pkgs/applications/office/softmaker/softmaker-office-nx.nix
+index 0c0a8369d922..e6e4e1c33937 100644
+--- a/pkgs/applications/office/softmaker/softmaker-office-nx.nix
++++ b/pkgs/applications/office/softmaker/softmaker-office-nx.nix
+@@ -6,9 +6,9 @@
+   # overridable. This is useful when the upstream archive was replaced
+   # and nixpkgs is not in sync yet.
+   officeVersion ? {
+-    version = "1228";
++    version = "1230";
+     edition = "";
+-    hash = "sha256-Va0QkLQtsPbDAo3ygfp6UKr0OkLLBS0yAup+xLoLD0s=";
++    hash = "sha256-/4qKFnLoou1ZuGkRt+2Yf/FPGOnYhx7fnE+8D3gutaY=";
+   },
  
- buildPythonPackage rec {
-   pname = "hijridate";
--  version = "2.5.0";
-+  version = "2.6.0";
-   pyproject = true;
+   ...
+diff --git a/pkgs/applications/office/softmaker/softmaker-office.nix b/pkgs/applications/office/softmaker/softmaker-office.nix
+index ef178c0ce109..e92103a3bd1a 100644
+--- a/pkgs/applications/office/softmaker/softmaker-office.nix
++++ b/pkgs/applications/office/softmaker/softmaker-office.nix
+@@ -7,9 +7,9 @@
+   # Softmaker Office or when the upstream archive was replaced and
+   # nixpkgs is not in sync yet.
+   officeVersion ? {
+-    version = "1228";
++    version = "1230";
+     edition = "2024";
+-    hash = "sha256-3/pdn3LLYy5U6GZp5jABH2oMpP/kDU9oAO9KvMwo9V8=";
++    hash = "sha256-xaXS22feHbRVPWP43vGbfptoT2S6jLUrGVFQ3xY7SJY=";
+   },
  
-   src = fetchFromGitHub {
-     owner = "dralshehri";
-     repo = "hijridate";
-     tag = "v${version}";
--    hash = "sha256-IT5OnFDuNQ9tMfuZ5pFqnAPd7nspIfAmeN6Pqtn0OwA=";
-+    hash = "sha256-xnFF81l1ZqtH91NzYvjzXpXpN/zeHdARJYx6L5VNBSo=";
-   };
- 
-   build-system = [
+   ...
