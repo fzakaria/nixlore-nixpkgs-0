@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcore: 1.9.8 -> 1.10.0
-Date: Tue, 30 Dec 2025 09:08:50 +0000
-Message-ID: <475241.r3617641525@nixpkgs.nixlore.dev>
-In-Reply-To: <475241@nixpkgs.nixlore.dev>
-References: <475241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.selectel_selectel: 7.2.1 -> 7.3.0
+Date: Tue, 30 Dec 2025 09:11:26 +0000
+Message-ID: <475255.merged.1767085886@nixpkgs.nixlore.dev>
+In-Reply-To: <475255@nixpkgs.nixlore.dev>
+References: <475255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475241#pullrequestreview-3617641525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475255
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as f824d3cce7288cb6f2592e8378e2f659540c1ec2.
