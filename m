@@ -1,17 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
-Date: Mon, 29 Dec 2025 21:41:37 +0000
-Message-ID: <446307.c3697601282@nixpkgs.nixlore.dev>
-In-Reply-To: <446307@nixpkgs.nixlore.dev>
-References: <446307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutils: init at 1.15
+Date: Tue, 30 Dec 2025 00:41:13 +0000
+Message-ID: <446428.r3617018431@nixpkgs.nixlore.dev>
+In-Reply-To: <446428@nixpkgs.nixlore.dev>
+References: <446428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3697601282
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446428#pullrequestreview-3617018431
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It allowed specifying a file containing an [enroll key](https://docs.crowdsec.net/docs/cscli/cscli_console_enroll/), basically to connect your instance to their cloud.
+Approved.
 
-I see. That should be doable. But I wonder why it got removed...
+lgtm
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
