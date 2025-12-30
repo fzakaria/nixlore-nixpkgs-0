@@ -1,35 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wgpu-py: skip failing test
-Date: Tue, 30 Dec 2025 05:33:45 +0000
-Message-ID: <475233.patch.736236ab0989@nixpkgs.nixlore.dev>
-In-Reply-To: <475233@nixpkgs.nixlore.dev>
-References: <475233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jobspy: 1.1.79 -> 1.1.82
+Date: Tue, 30 Dec 2025 05:37:38 +0000
+Message-ID: <475234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475233/commits/736236ab0989fa4c1be64cb89e9259fbf9c524b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475234
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wgpu-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No GH release was made but here's the tag:
+https://github.com/speedyapply/JobSpy/releases/tag/1.1.82
 
-diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-index 4a20862682ac..72d937d01fc3 100644
---- a/pkgs/development/python-modules/wgpu-py/default.nix
-+++ b/pkgs/development/python-modules/wgpu-py/default.nix
-@@ -127,9 +127,9 @@ buildPythonPackage rec {
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
--    for suite in tests examples codegen tests_mem; do
--      pytest -vvv $suite
--    done
-+    pytest tests -k "not test_render_timestamps_inside_encoder"
-+    pytest examples
-+    pytest tests_mem
- 
-     runHook postInstallCheck
-   '';
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475234
+base-commit: ee81194075d7e6b45bce79531b50a84c84742ef8
