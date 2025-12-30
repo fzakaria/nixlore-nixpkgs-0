@@ -1,19 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.0.204 -> 1.0.210
-Date: Tue, 30 Dec 2025 11:50:51 +0000
-Message-ID: <475283.r3617984781@nixpkgs.nixlore.dev>
-In-Reply-To: <475283@nixpkgs.nixlore.dev>
-References: <475283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speechd: fix broken Generic Synth
+Date: Tue, 30 Dec 2025 11:54:50 +0000
+Message-ID: <475182.rc2652851013@nixpkgs.nixlore.dev>
+In-Reply-To: <475182@nixpkgs.nixlore.dev>
+References: <475182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475283#pullrequestreview-3617984781
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475182#discussion_r2652851013
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sp/speechd/fix-shell.patch b/pkgs/by-name/sp/speechd/fix-shell.patch
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+I'm not sure about the current convention of patch fetching. Still, given this change has been merged upstream, could we fetch this patch remotely?
