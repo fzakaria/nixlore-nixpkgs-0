@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202512291 -> 0.1.202512301
-Date: Tue, 30 Dec 2025 09:36:22 +0000
-Message-ID: <475263.patch.c9408dd3120d@nixpkgs.nixlore.dev>
-In-Reply-To: <475263@nixpkgs.nixlore.dev>
-References: <475263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 5.4.0 -> 5.5.0
+Date: Tue, 30 Dec 2025 09:37:10 +0000
+Message-ID: <475194.c3698820089@nixpkgs.nixlore.dev>
+In-Reply-To: <475194@nixpkgs.nixlore.dev>
+References: <475194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475263/commits/c9408dd3120ddb2c189c4bb1eaa6f9e9c9eef46c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475194#issuecomment-3698820089
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202512291...v0.1.202512301
+@Zebradil wants to merge this PR.
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202512301
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Zebradil is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index a5fcc3116566..e79db32270e4 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "iamdata";
--  version = "0.1.202512291";
-+  version = "0.1.202512301";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${version}";
--    hash = "sha256-mxnPrl9INy/PgSc0M9qPDTvI5vtlvpLvbity5YWqDeg=";
-+    hash = "sha256-IafnDDsOVzsQsBJb5QhUuwfbVixnoBWGHTAmETslefQ=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
