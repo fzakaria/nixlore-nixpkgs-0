@@ -1,74 +1,33 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] nixos/ncps: Use systemd.tmpfiles.settings.ncps for declarative directories
-Date: Tue, 30 Dec 2025 22:10:49 +0000
-Message-ID: <475423.patch.dbf35e94e5ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] nixos/tests/ncps: Add a test for custom SQLite path
+Date: Tue, 30 Dec 2025 22:10:50 +0000
+Message-ID: <475423.patch.977f5baed383@nixpkgs.nixlore.dev>
 In-Reply-To: <475423@nixpkgs.nixlore.dev>
 References: <475423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423/commits/dbf35e94e5ab1301c70c2fbbefb51a11fcdf968f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423/commits/977f5baed383f47f7b832db5827c73f9e05b6a76
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ncps.nix | 45 ++++++++--------------
- 1 file changed, 17 insertions(+), 28 deletions(-)
+ nixos/tests/all-tests.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index bd26b09cbfb5..88cb1c29f757 100644
---- a/nixos/modules/services/networking/ncps.nix
-+++ b/nixos/modules/services/networking/ncps.nix
-@@ -372,34 +372,23 @@ in
-     };
-     users.groups.ncps = { };
- 
--    systemd.services.ncps-create-directories = {
--      description = "Created required directories by ncps";
--      serviceConfig = {
--        Type = "oneshot";
--        UMask = "0066";
--      };
--      script =
--        (lib.optionalString (cfg.cache.storage.s3 == null && cfg.cache.storage.local != "/var/lib/ncps") ''
--          if ! test -d ${cfg.cache.storage.local}; then
--            mkdir -p ${cfg.cache.storage.local}
--            chown ncps:ncps ${cfg.cache.storage.local}
--          fi
--        '')
--        + (lib.optionalString isSqlite ''
--          if ! test -d ${dbDir}; then
--            mkdir -p ${dbDir}
--            chown ncps:ncps ${dbDir}
--          fi
--        '')
--        + (lib.optionalString (cfg.cache.tempPath != "/tmp") ''
--          if ! test -d ${cfg.cache.tempPath}; then
--            mkdir -p ${cfg.cache.tempPath}
--            chown ncps:ncps ${cfg.cache.tempPath}
--          fi
--        '');
--      wantedBy = [ "ncps.service" ];
--      before = [ "ncps.service" ];
--    };
-+    systemd.tmpfiles.settings.ncps =
-+      let
-+        perms = {
-+          group = "ncps";
-+          mode = "0700";
-+          user = "ncps";
-+        };
-+      in
-+      lib.mkMerge [
-+        (lib.mkIf (cfg.cache.storage.s3 == null && cfg.cache.storage.local != "/var/lib/ncps") {
-+          "${cfg.cache.storage.local}".d = perms;
-+        })
-+
-+        (lib.mkIf (isSqlite) { "${dbDir}".d = perms; })
-+
-+        (lib.mkIf (cfg.cache.tempPath != "/tmp") { "${cfg.cache.tempPath}".d = perms; })
-+      ];
- 
-     systemd.services.ncps = {
-       description = "ncps binary cache proxy service";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 51aa5ac033c5..a17ceeb311e5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1029,6 +1029,10 @@ in
+   nbd = runTest ./nbd.nix;
+   ncdns = runTest ./ncdns.nix;
+   ncps = runTest ./ncps.nix;
++  ncps-custom-sqlite-directory = runTest {
++    imports = [ ./ncps.nix ];
++    defaults.services.ncps.cache.databaseURL = "sqlite:/path/to/ncps/db.sqlite";
++  };
+   ncps-custom-storage-local = runTest {
+     imports = [ ./ncps.nix ];
+     defaults.services.ncps.cache.storage.local = "/path/to/ncps";
