@@ -1,55 +1,178 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stm32cubeprog: init at 2.21.0
-Date: Tue, 30 Dec 2025 08:02:11 +0000
-Message-ID: <475250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stm32cubeprog: init at 2.21.0
+Date: Tue, 30 Dec 2025 08:02:12 +0000
+Message-ID: <475250.patch.efbddd750e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <475250@nixpkgs.nixlore.dev>
+References: <475250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475250/commits/efbddd750e7ab2611fc61d67c46dd04a291907d8
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-package from https://github.com/NixOS/nixpkgs/issues/355181#issuecomment-3595404667
-Closes https://github.com/NixOS/nixpkgs/issues/355181
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/st/stm32cubeprog/package.nix | 153 ++++++++++++++++++++++
+ 1 file changed, 153 insertions(+)
+ create mode 100644 pkgs/by-name/st/stm32cubeprog/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475250
-base-commit: 0627ce56bf894e776faa3932ed9e84b163419259
+diff --git a/pkgs/by-name/st/stm32cubeprog/package.nix b/pkgs/by-name/st/stm32cubeprog/package.nix
+new file mode 100644
+index 000000000000..ba8df68e09d8
+--- /dev/null
++++ b/pkgs/by-name/st/stm32cubeprog/package.nix
+@@ -0,0 +1,153 @@
++{
++  lib,
++  stdenv,
++  requireFile,
++  autoPatchelfHook,
++  unzip,
++  openjdk,
++  writeShellScript,
++  buildFHSEnv,
++  libusb1,
++  glib,
++  libz,
++  libkrb5,
++  openssl,
++  xorg,
++  icoutils,
++  qt6Packages,
++  gtk3,
++  pcsclite,
++  wrapGAppsHook3,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++}:
++
++let
++  pname = "stm32cubeprog";
++  version = "2.21.0";
++  fileVerStr = builtins.replaceStrings [ "." ] [ "-" ] version;
++  jdk = openjdk.override (
++    lib.optionalAttrs stdenv.hostPlatform.isLinux {
++      enableJavaFX = true;
++    }
++  );
++in
++stdenv.mkDerivation {
++  inherit version pname;
++
++  src = requireFile {
++    name = "stm32cubeprg-lin-v${fileVerStr}.zip";
++    url = "https://www.st.com/en/development-tools/stm32cubeprog.html";
++    sha256 = "85e35c46793b2f65f7d19cc06e593cabfbbd459e970d58fb962460a918697af2";
++  };
++
++  nativeBuildInputs = [
++    jdk
++    unzip
++    qt6Packages.wrapQtAppsHook
++    wrapGAppsHook3
++    copyDesktopItems
++    autoPatchelfHook
++    icoutils
++  ];
++
++  buildInputs = [
++    jdk
++    libusb1
++    glib
++    libz
++    libkrb5
++    openssl
++    pcsclite
++    xorg.libX11
++    qt6Packages.qtbase
++    qt6Packages.qtserialport
++    qt6Packages.qtwayland
++    gtk3
++  ];
++
++  unpackCmd = ''
++    unzip -d stm32cubeprg $curSrc SetupSTM32CubeProgrammer-${version}.exe
++    mkdir -p stm32cubeprg/jre/bin
++    touch stm32cubeprg/jre/bin/java
++  '';
++
++  installPhase =
++    let
++      installEnv = buildFHSEnv {
++        name = "installer-env";
++        targetPkgs = pkgs: [ jdk ];
++        runScript = "java";
++      };
++    in
++    ''
++      runHook preInstall
++
++      ${installEnv}/bin/${installEnv.name} -jar -DINSTALL_PATH=stm32cubeprg SetupSTM32CubeProgrammer-${version}.exe -options-system
++      rm -r stm32cubeprg/bin/jre
++
++      mkdir $out
++      mv ./stm32cubeprg/* $out
++
++      mkdir newjar
++      cd newjar
++      jar -xf $out/bin/STM32CubeProgrammerLauncher
++      jar -cfm $out/bin/STM32CubeProgrammerLauncher META-INF/MANIFEST.MF .
++      cd ..
++
++      mkdir icons/
++      icotool -x $out/util/Programmer.ico -o icons/
++      cd icons/
++      ls | awk -v prefix=$out/share/icons/hicolor/ -F'[_x.]' '{ dest=prefix $3 "x" $4; print "mkdir -p " dest "/apps/ && mv " $0 " " dest "/apps/" "${pname}" "." $NF}' | bash
++      cd ..
++
++      mkdir -p $out/lib/udev/rules.d/
++      mv $out/Drivers/rules/* $out/lib/udev/rules.d/
++
++      autoPatchelf $out/bin/STM32_Programmer_CLI
++      autoPatchelf $out/bin/STM32_SigningTool_CLI
++      autoPatchelf $out/bin/STM32_KeyGen_CLI
++
++      makeWrapper ${installEnv}/bin/${installEnv.name} $out/bin/${pname} --add-flags "-jar $out/bin/STM32CubeProgrammerLauncher"
++
++      runHook postInstall
++    '';
++
++  autoPatchelfIgnoreMissingDeps = [
++    "libSTLinkUSBDriver.so"
++    "libhsmp11.so"
++    "libcrypto.so.1.0.0"
++    "libQt5Core.so.5"
++    "libQt6WaylandEglClientHwIntegration.so.6"
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      icon = pname;
++      desktopName = "STM32CubeProgrammer";
++      comment = "All-in-one multi-OS software tool for programming STM32 products";
++      exec = pname;
++      categories = [ "Development" ];
++    })
++  ];
++
++  meta = {
++    description = "All-in-one multi-OS software tool for programming STM32 products";
++    longDescription = ''
++      STM32CubeProgrammer (STM32CubeProg) is an all-in-one multi-OS
++      software tool for programming STM32 products.
++      It provides an easy-to-use and efficient environment for reading,
++      writing, and verifying device memory through both the debug interface
++      (JTAG and SWD)and the bootloader interface (UART and USB DFU, I2C, SPI, and CAN).
++      STM32CubeProgrammer offers a wide range of features to program STM32 internal memories
++      (such as flash, RAM, and OTP) as well as external memories.
++      STM32CubeProgrammer also allows option programming and upload,
++      programming content verification, and programming automation through scripting.
++    '';
++    homepage = "https://www.st.com/en/development-tools/stm32cubeprog.html";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++  };
++}
