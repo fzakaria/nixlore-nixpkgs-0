@@ -1,33 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] grafanaPlugins.grafana-metricsdrilldown-app: 1.0.25 -> 1.0.26
-Date: Tue, 30 Dec 2025 00:32:26 +0000
-Message-ID: <475186.patch.0537d68476a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] vscode-extensions.detachhead.basedpyright: 1.36.1 -> 1.36.2
+Date: Tue, 30 Dec 2025 00:32:27 +0000
+Message-ID: <475186.patch.1e8428833659@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/0537d68476a62215b193bfccb58a09cab1dda191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/1e842883365978492dac00b7365a6b9b48d192a4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana/plugins/grafana-metricsdrilldown-app/default.nix  | 4 ++--
+ .../vscode/extensions/detachhead.basedpyright/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix
-index e7871a6b219c..72724ac7d65b 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-metricsdrilldown-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-metricsdrilldown-app";
--  version = "1.0.25";
--  zipHash = "sha256-qN4o0u9Lh/jLjQEcdWp/pOwfz+jqss8esukGeI1y3Ps=";
-+  version = "1.0.26";
-+  zipHash = "sha256-XLcsIH8gxWYRlPUy9WGwsxQClj13Ct/xHLh2pseJYB0=";
+diff --git a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
+index d83b8fbb533a..aec6ca22b052 100644
+--- a/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/detachhead.basedpyright/default.nix
+@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "basedpyright";
+     publisher = "detachhead";
+-    version = "1.36.1";
+-    hash = "sha256-D3bKfUb/cm9zGfUCl0G/X2nxylZqSNv406BQ8c5GtgI=";
++    version = "1.36.2";
++    hash = "sha256-FOu5ZpjNhtWxV+7Jt9V1RZ4YrK5BZ5t8Ut06raZURFI=";
+   };
    meta = {
-     description = "Queryless experience for browsing Prometheus-compatible metrics. Quickly find related metrics without writing PromQL queries";
-     license = lib.licenses.agpl3Only;
+     changelog = "https://github.com/detachhead/basedpyright/releases";
