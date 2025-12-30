@@ -1,158 +1,53 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] nixos/ncps: Add all options for Redis
-Date: Tue, 30 Dec 2025 22:10:53 +0000
-Message-ID: <475423.patch.fc8e29743006@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] nixos/ncps: Use dbmate-wrapper from ncps
+Date: Tue, 30 Dec 2025 22:10:54 +0000
+Message-ID: <475423.patch.99c4bb7c9334@nixpkgs.nixlore.dev>
 In-Reply-To: <475423@nixpkgs.nixlore.dev>
 References: <475423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423/commits/fc8e297430062ad72108c58f9cb626c6f6233cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423/commits/99c4bb7c9334f89dbd8f798bfc6e17c02622f403
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ncps.nix | 101 +++++++++++++++++++++
- 1 file changed, 101 insertions(+)
+ nixos/modules/services/networking/ncps.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index a05c542db11a..05c76ce1e9ab 100644
+index 05c76ce1e9ab..a3ef2c0c8be3 100644
 --- a/nixos/modules/services/networking/ncps.nix
 +++ b/nixos/modules/services/networking/ncps.nix
-@@ -23,6 +23,10 @@ let
-       export CACHE_STORAGE_S3_SECRET_ACCESS_KEY="$(cat "$CREDENTIALS_DIRECTORY/s3SecretAccessKey")"
-     ''}
+@@ -119,6 +119,12 @@ in
+       [ "services" "ncps" "upstream" "publicKeys" ]
+       [ "services" "ncps" "cache" "upstream" "publicKeys" ]
+     )
++
++    (lib.mkRemovedOptionModule [
++      "services"
++      "ncps"
++      "dbmatePackage"
++    ] "dbmate is now wrapped within ncps package, you need to override ncps to change dbmate package")
+   ];
  
-+    ${lib.optionalString (cfg.cache.redis != null && cfg.cache.redis.passwordFile != null) ''
-+      export CACHE_REDIS_PASSWORD="$(cat "$CREDENTIALS_DIRECTORY/redisPassword")"
-+    ''}
-+
-     exec ${lib.getExe cfg.package} "$@"
-   '';
+   options = {
+@@ -135,8 +141,6 @@ in
  
-@@ -47,6 +51,20 @@ let
-       "--cache-temp-path='${cfg.cache.tempPath}'"
-       "--server-addr='${cfg.server.addr}'"
-     ]
-+    ++ (lib.optionals (cfg.cache.redis != null) (
-+      [
-+        "--cache-redis-addrs='${builtins.concatStringsSep "," cfg.cache.redis.addresses}'"
-+        "--cache-redis-db='${builtins.toString cfg.cache.redis.database}'"
-+        "--cache-redis-pool-size='${builtins.toString cfg.cache.redis.poolSize}'"
-+      ]
-+      ++ (lib.optional (
-+        cfg.cache.redis.username != null
-+      ) "--cache-redis-username='${cfg.cache.redis.username}'")
-+      ++ (lib.optional (
-+        cfg.cache.redis.password != null
-+      ) "--cache-redis-password='${cfg.cache.redis.password}'")
-+      ++ (lib.optional cfg.cache.redis.useTLS "--cache-redis-use-tls")
-+    ))
-     ++ (lib.optional (
-       cfg.cache.storage.s3 == null
-     ) "--cache-storage-local='${cfg.cache.storage.local}'")
-@@ -208,6 +226,79 @@ in
-           '';
-         };
+       package = lib.mkPackageOption pkgs "ncps" { };
  
-+        redis = lib.mkOption {
-+          type = lib.types.nullOr (
-+            lib.types.submodule {
-+              options = {
-+                addresses = lib.mkOption {
-+                  type = lib.types.listOf lib.types.str;
-+                  example = ''
-+                    ["redis0:6379" "redis1:6379"]
-+                  '';
-+                  description = ''
-+                    A list of host:port for the Redis servers that are part of a cluster.
-+                    To use a single Redis instance, just set this to its single address.
-+                  '';
-+                };
-+
-+                database = lib.mkOption {
-+                  type = lib.types.int;
-+                  default = 0;
-+                  description = ''
-+                    Redis database number (0-15)
-+                  '';
-+                };
-+
-+                username = lib.mkOption {
-+                  type = lib.types.nullOr lib.types.str;
-+                  default = null;
-+                  description = ''
-+                    Redis username for authentication (for Redis ACL).
-+                  '';
-+                };
-+
-+                password = lib.mkOption {
-+                  type = lib.types.nullOr lib.types.str;
-+                  default = null;
-+                  description = ''
-+                    Redis password for authentication (for Redis ACL).
-+                  '';
-+                };
-+
-+                passwordFile = lib.mkOption {
-+                  type = lib.types.nullOr lib.types.path;
-+                  default = null;
-+                  description = ''
-+                    File containing the redis password for authentication (for Redis ACL).
-+                  '';
-+                };
-+
-+                poolSize = lib.mkOption {
-+                  type = lib.types.int;
-+                  default = 10;
-+                  description = ''
-+                    Redis connection pool size.
-+                  '';
-+                };
-+
-+                useTLS = lib.mkOption {
-+                  type = lib.types.bool;
-+                  default = false;
-+                  description = ''
-+                    Use TLS for Redis connection.
-+                  '';
-+                };
-+              };
-+            }
-+          );
-+
-+          default = null;
-+
-+          description = ''
-+            Configure Redis.
-+          '';
-+        };
-+
-         secretKeyPath = lib.mkOption {
-           type = lib.types.nullOr lib.types.path;
-           default = null;
-@@ -371,6 +462,11 @@ in
-         assertion = cfg.cache.lru.schedule == null || cfg.cache.maxSize != null;
-         message = "You must specify config.ncps.cache.lru.schedule when config.ncps.cache.maxSize is set";
-       }
-+      {
-+        assertion =
-+          cfg.cache.redis == null || cfg.cache.redis.password == null || cfg.cache.redis.passwordFile == null;
-+        message = "You cannot specify both config.ncps.cache.redis.password and config.ncps.cache.redis.passwordFile";
-+      }
-     ];
+-      dbmatePackage = lib.mkPackageOption pkgs "dbmate" { };
+-
+       openTelemetry = {
+         enable = lib.mkEnableOption "Enable OpenTelemetry logs, metrics, and tracing";
  
-     users.users.ncps = {
-@@ -430,6 +526,11 @@ in
-           ];
-         })
+@@ -501,7 +505,7 @@ in
+       wantedBy = [ "multi-user.target" ];
  
-+        # credentials for Redis
-+        (lib.mkIf (cfg.cache.redis != null && cfg.cache.redis.passwordFile != null) {
-+          LoadCredential = lib.singleton "redisPassword:${cfg.cache.redis.passwordFile}";
-+        })
-+
-         # ensure permissions on required directories
-         (lib.mkIf (cfg.cache.storage.s3 == null && cfg.cache.storage.local != "/var/lib/ncps") {
-           ReadWritePaths = [ cfg.cache.storage.local ];
+       preStart = ''
+-        ${lib.getExe cfg.dbmatePackage} --migrations-dir=${cfg.package}/share/ncps/db/migrations/sqlite --url=${cfg.cache.databaseURL} up
++        ${cfg.package}/bin/dbmate-ncps --url="${cfg.cache.databaseURL}" up
+       '';
+ 
+       serviceConfig = lib.mkMerge [
