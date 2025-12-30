@@ -1,60 +1,94 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legends-of-equestria: 2025.05.001 -> 2025.06.002
-Date: Tue, 30 Dec 2025 05:26:56 +0000
-Message-ID: <475230.patch.99460972f161@nixpkgs.nixlore.dev>
-In-Reply-To: <475230@nixpkgs.nixlore.dev>
-References: <475230@nixpkgs.nixlore.dev>
+Subject: Build failure: evtest
+Date: Tue, 30 Dec 2025 05:27:36 +0000
+Message-ID: <475231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475230/commits/99460972f1613e335c81fd704fdd6cf9ef967951
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475231
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/legends-of-equestria/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/le/legends-of-equestria/package.nix b/pkgs/by-name/le/legends-of-equestria/package.nix
-index 3f2c198ad6d3..e58c489d0684 100644
---- a/pkgs/by-name/le/legends-of-equestria/package.nix
-+++ b/pkgs/by-name/le/legends-of-equestria/package.nix
-@@ -33,21 +33,21 @@
- 
- let
-   pname = "legends-of-equestria";
--  version = "2025.05.001";
-+  version = "2025.06.002";
-   description = "Free-to-play MMORPG";
- 
-   srcOptions = {
-     x86_64-linux = {
--      url = "https://mega.nz/file/cjhDAZ5S#dsCHHfZ3rhmGBynu4FxooK5kf2w7oHYwgzf4E7vzerM";
--      outputHash = "WbJL/+T/BNrk4GllCM4C4K2OymHmjzf5BuFR4V1N5Ds=";
-+      url = "https://mega.nz/file/QmBXXDiC#XoG19N2_uBIHVKDNId5mE4cod9q29iPkYOfGDgAX_Oo";
-+      outputHash = "IdcowkU2k2grg133jTf3EOENATCCige64BMYXtFupRE=";
-     };
-     x86_64-darwin = {
--      url = "https://mega.nz/file/dqQyjaSC#Aazc0tyu3v5WZcGet8ouHWlBB4to6Eu1SADYa3iSmAw";
--      outputHash = "V8qGABS1uNnj/0CVLsFNXLjzBAjq/UXAT11gczVP298=";
-+      url = "https://mega.nz/file/Uy4WzbCL#5tCRmmrizaIdilo2iYLSVkoSSNDleyQ8ZNYYT5hJsR4";
-+      outputHash = "D/2G7w89Z4JTP0TEjnlBKI7XCBx2LBurXZcEp0gW+JA=";
-     };
-     aarch64-darwin = {
--      url = "https://mega.nz/file/I6QCSZqL#by23SjXBl0EMtgxex9Fhv5FO4qkhFX4uWSr3l5N4f-M";
--      outputHash = "ISmtCw35kA4p6nWcDWIk4UucVT7fIGS9XC73rzwSigo=";
-+      url = "https://mega.nz/file/xr4AHIrb#pD5wDIiYys2my4_59UWiYoqBpdyUQHf_CalPZe7hpME";
-+      outputHash = "PpDUFnobznB5FHYSF+m9S3RcNIdi7eWyxxDHRdS+zlY=";
-     };
-   };
- 
-@@ -134,7 +134,7 @@ stdenv.mkDerivation {
- 
-         loeHome=$out/lib/${pname}
-         mkdir -p $loeHome
--        cp -r LoE/* $loeHome
-+        cp -r * $loeHome
- 
-         chmod +x $loeHome/LoE.x86_64
-         makeWrapper $loeHome/LoE.x86_64 $out/bin/LoE \
+- Unstable (26.05)
+
+### Steps to reproduce
+
+build the src attribute
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/h3nm2xixxmgbjgzi7q3rvx0j3pinficv-evtest.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/nmhiz1cifr66q92xf6ccw964rdkl6qdj-evtest
+       Last 22 log lines:
+       > structuredAttrs is enabled
+       > exporting git://anongit.freedesktop.org/evtest (rev refs/tags/evtest-1.36) into /nix/store/nmhiz1cifr66q92xf6ccw964rdkl6qdj-evtest
+       > Initialized empty Git repository in /nix/store/nmhiz1cifr66q92xf6ccw964rdkl6qdj-evtest/.git/
+       > fatal: unable to connect to anongit.freedesktop.org:
+       > anongit.freedesktop.org[0: 131.252.210.161]: errno=Connection refused
+       > anongit.freedesktop.org[1: 2610:10:20:722:a800:0:83fc:d2a1]: errno=Network is unreachable
+       >
+       > fatal: unable to connect to anongit.freedesktop.org:
+       > anongit.freedesktop.org[0: 131.252.210.161]: errno=Connection refused
+       > anongit.freedesktop.org[1: 2610:10:20:722:a800:0:83fc:d2a1]: errno=Network is unreachable
+       >
+       > fatal: unable to connect to anongit.freedesktop.org:
+       > anongit.freedesktop.org[0: 131.252.210.161]: errno=Connection refused
+       > anongit.freedesktop.org[1: 2610:10:20:722:a800:0:83fc:d2a1]: errno=Network is unreachable
+       >
+       > ERROR: `git fetch' failed.
+       > This might be due to the dumb transfer protocol not supporting shallow fetch or no-tag cloning. Trying with `--tags' and without `--depth=1'...
+       > fatal: unable to connect to anongit.freedesktop.org:
+       > anongit.freedesktop.org[0: 131.252.210.161]: errno=Connection refused
+       > anongit.freedesktop.org[1: 2610:10:20:722:a800:0:83fc:d2a1]: errno=Network is unreachable
+       >
+       > Unable to checkout refs/tags/evtest-1.36 from git://anongit.freedesktop.org/evtest.
+       For full logs, run:
+         nix log /nix/store/h3nm2xixxmgbjgzi7q3rvx0j3pinficv-evtest.drv
+```
+
+### Additional context
+
+Looks like the src has been moved. I didn't look into it too far yet
+
+### System metadata
+
+system: "x86_64-linux", multi-user?: no, version: nix-env (Nix) 2.33.0, nixpkgs: not found
+
+### Notify maintainers
+
+@bjornfor 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475231
