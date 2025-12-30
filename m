@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debian-devscripts: 2.25.32 -> 2.25.33
-Date: Tue, 30 Dec 2025 10:01:39 +0000
-Message-ID: <475270.patch.93e7d19f674d@nixpkgs.nixlore.dev>
-In-Reply-To: <475270@nixpkgs.nixlore.dev>
-References: <475270@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_age-plugin-se_0.1.4_=E2=86=92_v0.2.1?=
+Date: Tue, 30 Dec 2025 10:10:20 +0000
+Message-ID: <475271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475270/commits/93e7d19f674dd2f114e2a82eee6ae990691eb0ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475271
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/debian-devscripts/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/de/debian-devscripts/package.nix b/pkgs/by-name/de/debian-devscripts/package.nix
-index 4ffb67da48d2..8b60ddb5edd4 100644
---- a/pkgs/by-name/de/debian-devscripts/package.nix
-+++ b/pkgs/by-name/de/debian-devscripts/package.nix
-@@ -30,14 +30,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "debian-devscripts";
--  version = "2.25.32";
-+  version = "2.25.33";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "debian";
-     repo = "devscripts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zf12gMhJ2gHh3ZKiH0tLG28CUhz73gpV2PJyjT9YJqM=";
-+    hash = "sha256-Vn8RiTmMSxqHgP9u4tFJY6xl0RR6MT12+mBQv7W4m1U=";
-   };
- 
-   patches = [
+- Stable (25.11)
+
+### Package name
+
+age-plugin-se
+
+### Upstream version
+
+0.2.1
+
+### Nixpkgs version
+
+0.1.4
+
+### Changelog
+
+https://github.com/remko/age-plugin-se/releases
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@onnimonni @remko
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475271
