@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freifunk-meshviewer: 12.7.0 -> 12.8.0
-Date: Tue, 30 Dec 2025 19:47:37 +0000
-Message-ID: <475391.patch.611fb01b3185@nixpkgs.nixlore.dev>
-In-Reply-To: <475391@nixpkgs.nixlore.dev>
-References: <475391@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] cosmic-session: 1.0.0-beta.9 -> 1.0.0
+Date: Tue, 30 Dec 2025 19:47:38 +0000
+Message-ID: <475390.patch.3c5d5ba032a7@nixpkgs.nixlore.dev>
+In-Reply-To: <475390@nixpkgs.nixlore.dev>
+References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475391/commits/611fb01b31855a38f72b9e5f1ad0d3371fb4ce4d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390/commits/3c5d5ba032a7bd15329a546e79f1f71eed6a2692
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d57554d480a5fd0e2f63be4ae158cc2464ba68d)
----
- pkgs/by-name/fr/freifunk-meshviewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/pop-os/cosmic-session/compare/epoch-1.0.0-beta.9...epoch-1.0.0
 
-diff --git a/pkgs/by-name/fr/freifunk-meshviewer/package.nix b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-index b0d20f0105ec..2214353fe409 100644
---- a/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-+++ b/pkgs/by-name/fr/freifunk-meshviewer/package.nix
-@@ -7,16 +7,16 @@
- buildNpmPackage (finalAttrs: {
-   pname = "freifunk-meshviewer";
+(cherry picked from commit 992c9c97144fc47e084336fbbcfe394ec0b2d167)
+---
+ pkgs/by-name/co/cosmic-session/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+index eb1a96b23e34..292f37fb031c 100644
+--- a/pkgs/by-name/co/cosmic-session/package.nix
++++ b/pkgs/by-name/co/cosmic-session/package.nix
+@@ -12,14 +12,14 @@
  
--  version = "12.7.0";
-+  version = "12.8.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-session";
+-  version = "1.0.0-beta.9";
++  version = "1.0.0";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "freifunk";
-     repo = "meshviewer";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-nle99URK1s8v+fatpf9D0dIOIp6BKeaEYZ1PijLkt9A=";
-+    sha256 = "sha256-M0ZTGH6MW8admkHvbFTgCHbRIlpDkgvSzaIfv7rDiyA=";
+     owner = "pop-os";
+     repo = "cosmic-session";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-ZmZxah5mRY14LeUTGBTljlUP7MaGxwguiwTzL1rhMHY=";
++    hash = "sha256-0yGg0uW+lBBFYjl0ivqwiZ4slfgL5GRvqOvrv3Q8JOY=";
    };
  
--  npmDepsHash = "sha256-6XUe55X1WDPNldPRlgqG1C7CuGyYrS2vSiLmoza3QIs=";
-+  npmDepsHash = "sha256-zrXhdR2k8HHvPBid004WtyZYPDWuRggSIkKcLVdb8Lc=";
- 
-   installPhase = ''
-     mkdir -p $out/share/freifunk-meshviewer/
+   cargoHash = "sha256-bo46A7hS1U0cOsa/T4oMTKUTjxVCaGuFdN2qCjVHxhg=";
