@@ -1,59 +1,31 @@
-From: "sigmike" <sigmike@users.noreply.github.com>
+From: "Michael Witrant" <mike+nixpkgs@lepton.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autokey: fix missing imghdr dependency
-Date: Tue, 30 Dec 2025 13:08:43 +0000
-Message-ID: <475309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autokey: fix missing imghdr dependency
+Date: Tue, 30 Dec 2025 13:08:44 +0000
+Message-ID: <475309.patch.76282a59c27f@nixpkgs.nixlore.dev>
+In-Reply-To: <475309@nixpkgs.nixlore.dev>
+References: <475309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475309/commits/76282a59c27f1692d9426e64c29cdde730287c41
 X-GitHub-Login: sigmike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/456801
-
-I added the missing `imghdr` dependency by adding `standard-imghdr`. I don't know where this is used so I haven't checked the functionality, but the `autokey-gtk` starts.
-
-I checked the other binaries, and `autokey-shell` doesn't work well, but it's not related to this change and the fix is more difficult, so I guess it should be in another PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/autokey/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475309
-base-commit: 9a7ded1cac5996234901a184e3c5f70468181705
+diff --git a/pkgs/by-name/au/autokey/package.nix b/pkgs/by-name/au/autokey/package.nix
+index 9e2b40106a22..15c7f51a41ef 100644
+--- a/pkgs/by-name/au/autokey/package.nix
++++ b/pkgs/by-name/au/autokey/package.nix
+@@ -42,6 +42,7 @@ python3Packages.buildPythonApplication rec {
+     xlib
+     pygobject3
+     packaging
++    standard-imghdr
+   ];
+ 
+   runtimeDeps = [
