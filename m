@@ -1,57 +1,63 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/redlib: Make into modular service
-Date: Tue, 30 Dec 2025 18:46:58 +0000
-Message-ID: <475372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.options.mkModularPackageOption: Init
+Date: Tue, 30 Dec 2025 18:46:59 +0000
+Message-ID: <475372.patch.0e5eacde13a5@nixpkgs.nixlore.dev>
+In-Reply-To: <475372@nixpkgs.nixlore.dev>
+References: <475372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475372/commits/0e5eacde13a54bff29d312e1c9458bf02dd46652
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to understand what is needed to backwards-compatibly retrofit and existing NixOS module.
+This new function doesn't set a default value. This allows it to be used
+with modular services which don't support a `pkgs` argument to the
+module.
 
-(I don't know anything about `redlib` in particular, I picked it basically at random.)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Could we mark this unstable? It might be nice to avoid instantly
+stabilizing it as we experiment with modular services.
 ---
+ lib/options.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475372
-base-commit: b312b0e6c8daeb4923a3b45ad5c514e3bbd199d4
+diff --git a/lib/options.nix b/lib/options.nix
+index 1cf93d5bdf92..0ec2683abe54 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -313,9 +313,8 @@ rec {
+       example ? null,
+       extraDescription ? "",
+       pkgsText ? "pkgs",
+-    }:
++    }@attrs:
+     let
+-      name' = if isList name then last name else name;
+       default' = toList default;
+       defaultText = showAttrPath default';
+       defaultValue = attrByPath default' (throw "${defaultText} cannot be found in ${pkgsText}") pkgs;
+@@ -330,8 +329,22 @@ rec {
+             default = null;
+           };
+     in
++    mkModularPackageOption name ({ extra = defaults; } // lib.removeAttrs attrs [ "default" ]);
++
++  mkModularPackageOption =
++    name:
++    {
++      nullable ? false,
++      example ? null,
++      extraDescription ? "",
++      pkgsText ? "pkgs",
++      extra ? { },
++    }:
++    let
++      name' = if isList name then last name else name;
++    in
+     mkOption (
+-      defaults
++      extra
+       // {
+         description =
+           "The ${name'} package to use." + (if extraDescription == "" then "" else " ") + extraDescription;
