@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-tools: handle -cxx-isystem in wrapper
-Date: Tue, 30 Dec 2025 04:59:25 +0000
-Message-ID: <475078.c3698317900@nixpkgs.nixlore.dev>
-In-Reply-To: <475078@nixpkgs.nixlore.dev>
-References: <475078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 142.0.3595.65 -> 143.0.3650.66
+Date: Tue, 30 Dec 2025 07:35:21 +0000
+Message-ID: <475058.r3617465570@nixpkgs.nixlore.dev>
+In-Reply-To: <475058@nixpkgs.nixlore.dev>
+References: <475058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475078#issuecomment-3698317900
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475058#pullrequestreview-3617465570
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-475078-to-release-25.11 origin/release-25.11
-cd .worktree/backport-475078-to-release-25.11
-git switch --create backport-475078-to-release-25.11
-git cherry-pick -x 91bc3381e467c2bdda0659bff9f7c5eaa5a1893a
-```
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
