@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 2.5.1 -> 2.5.3
-Date: Tue, 30 Dec 2025 15:31:52 +0000
-Message-ID: <457638.merged.1767108712@nixpkgs.nixlore.dev>
-In-Reply-To: <457638@nixpkgs.nixlore.dev>
-References: <457638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] render-cli: init at 2.5.0
+Date: Tue, 30 Dec 2025 18:31:04 +0000
+Message-ID: <457928.r3618975128@nixpkgs.nixlore.dev>
+In-Reply-To: <457928@nixpkgs.nixlore.dev>
+References: <457928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457638
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457928#pullrequestreview-3618975128
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d6a82e3a039850b67793008937db58924679837.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
