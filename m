@@ -1,21 +1,15 @@
-From: "PedroManse" <PedroManse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] smuxi: fix build
-Date: Tue, 30 Dec 2025 12:46:45 +0000
-Message-ID: <475290.r3618137287@nixpkgs.nixlore.dev>
-In-Reply-To: <475290@nixpkgs.nixlore.dev>
-References: <475290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gettext: unvendor libxml2
+Date: Tue, 30 Dec 2025 12:49:58 +0000
+Message-ID: <475301.c3699260298@nixpkgs.nixlore.dev>
+In-Reply-To: <475301@nixpkgs.nixlore.dev>
+References: <475301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475290#pullrequestreview-3618137287
-X-GitHub-Login: PedroManse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475301#issuecomment-3699260298
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built workings binaries with warnings.
-
-[build.log](https://github.com/user-attachments/files/24382278/build.log)
-
-Reviewed-by: PedroManse <PedroManse@users.noreply.github.com>
+Darwin and Musl is both being annoying, this is a bit more than i was willing to commit to this
