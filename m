@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-12-22 -> 2025-12-29
-Date: Tue, 30 Dec 2025 06:57:59 +0000
-Message-ID: <475093.r3617417657@nixpkgs.nixlore.dev>
-In-Reply-To: <475093@nixpkgs.nixlore.dev>
-References: <475093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: init
+Date: Tue, 30 Dec 2025 07:07:05 +0000
+Message-ID: <475237.rc2652371298@nixpkgs.nixlore.dev>
+In-Reply-To: <475237@nixpkgs.nixlore.dev>
+References: <475237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475093#pullrequestreview-3617417657
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#discussion_r2652371298
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/redox-os/libc/default.nix b/pkgs/os-specific/redox-os/libc/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    expect
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.redox-os.org/redox-os/relibc";
+> +    description = "C Library in Rust for Redox and Linux";
+> +    license = licenses.mit;
+> +    maintainers = [ lib.teams.redox ];
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+`redox` needs to be added in team-list.nix. Add me `anderscs` too.
