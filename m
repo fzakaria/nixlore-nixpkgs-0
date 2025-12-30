@@ -1,63 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.solo-python: remove superfluous disabled
-Date: Tue, 30 Dec 2025 11:12:23 +0000
-Message-ID: <475278.patch.8e7df30b93ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools: 1.3.28 -> 1.3.29
+Date: Tue, 30 Dec 2025 11:12:24 +0000
+Message-ID: <475278.patch.3e5c7ad26bfe@nixpkgs.nixlore.dev>
 In-Reply-To: <475278@nixpkgs.nixlore.dev>
 References: <475278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/8e7df30b93ca2450b34cb38435285984316167a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/3e5c7ad26bfe7271e1a6500cbef8dcce2182fadc
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/solo-python/default.nix | 10 ++++------
- pkgs/top-level/python-packages.nix                     |  4 +---
- 2 files changed, 5 insertions(+), 9 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-index 30f7c9b90e78..6c43296561df 100644
---- a/pkgs/development/python-modules/solo-python/default.nix
-+++ b/pkgs/development/python-modules/solo-python/default.nix
-@@ -17,20 +17,18 @@
- buildPythonPackage rec {
-   pname = "solo-python";
-   version = "0.1.1";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.6";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "solokeys";
-     repo = "solo-python";
--    rev = version;
-+    tag = version;
-     hash = "sha256-XVPYr7JwxeZfZ68+vQ7a7MNiAfJ2bvMbM3R1ryVJ+OU=";
-   };
- 
--  nativeBuildInputs = [ flit ];
-+  build-system = [ flit ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     cryptography
-     ecdsa
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b60dcaf2b9a..7bf7e72fe977 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17614,9 +17614,7 @@ self: super: with self; {
- 
-   solidpython2 = callPackage ../development/python-modules/solidpython2 { };
- 
--  solo-python = disabledIf (!pythonAtLeast "3.6") (
--    callPackage ../development/python-modules/solo-python { }
--  );
-+  solo-python = callPackage ../development/python-modules/solo-python { };
- 
-   somajo = callPackage ../development/python-modules/somajo { };
- 
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index dff3b671517b..087869bdc3c7 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3196,8 +3196,8 @@ let
+         mktplcRef = {
+           name = "vscode-kubernetes-tools";
+           publisher = "ms-kubernetes-tools";
+-          version = "1.3.28";
+-          hash = "sha256-5O0WxTuAIDeTk2/YospejjvHWVkCcMvVwiVYQWQYZKc=";
++          version = "1.3.29";
++          hash = "sha256-FzNVg925O76GTmc/14W/IjC5VLkKoRIlK1p/b+xRsiw=";
+         };
+         meta = {
+           license = lib.licenses.mit;
