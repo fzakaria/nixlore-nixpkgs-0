@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] copilot-language-server: 1.406.0 -> 1.408.0
-Date: Tue, 30 Dec 2025 11:13:05 +0000
-Message-ID: <475278.patch.8a5f2fb456dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] elixir_1_19: 1.19.4 -> 1.19.5
+Date: Tue, 30 Dec 2025 11:13:06 +0000
+Message-ID: <475278.patch.eebeb17c3f40@nixpkgs.nixlore.dev>
 In-Reply-To: <475278@nixpkgs.nixlore.dev>
 References: <475278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/8a5f2fb456dd35841748d5d18a7b7bed3aff7439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/eebeb17c3f40773c4af77c4c0b64fec9069bad1a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/elixir-lang/elixir/releases/tag/v1.19.5
 ---
- pkgs/by-name/co/copilot-language-server/package.nix | 4 ++--
+ pkgs/development/interpreters/elixir/1.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index b9fcc520ddc5..37d6a1241ae7 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
--  version = "1.406.0";
-+  version = "1.408.0";
- 
-   src = fetchzip {
-     url = "https://github.com/github/copilot-language-server-release/releases/download/${finalAttrs.version}/copilot-language-server-js-${finalAttrs.version}.zip";
--    hash = "sha256-GGTERNSfg/XgM+5URVin05ocNe3JuH6+8JB7hBOqPrE=";
-+    hash = "sha256-sO6ea8SV3/7V0wgotEp7eLs5BUjQlFxBgOdWF1aoHuY=";
-     stripRoot = false;
-   };
- 
+diff --git a/pkgs/development/interpreters/elixir/1.19.nix b/pkgs/development/interpreters/elixir/1.19.nix
+index b7979d498f9c..9444d4958a01 100644
+--- a/pkgs/development/interpreters/elixir/1.19.nix
++++ b/pkgs/development/interpreters/elixir/1.19.nix
+@@ -1,6 +1,6 @@
+ import ./generic-builder.nix {
+-  version = "1.19.4";
+-  hash = "sha256-lJC/xXkVIsX6AgL3ynU6C9AncBDwHPsUGxyYlTRdaMY=";
++  version = "1.19.5";
++  hash = "sha256-ph7zu0F5q+/QZcsVIwpdU1icN84Rn3nIVpnRelpRIMQ=";
+   # https://hexdocs.pm/elixir/1.19.0-rc.1/compatibility-and-deprecations.html#between-elixir-and-erlang-otp
+   minimumOTPVersion = "26";
+   maximumOTPVersion = "28";
