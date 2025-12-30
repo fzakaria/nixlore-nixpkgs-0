@@ -1,39 +1,26 @@
-From: "c6rg0" <gdrozbik08@gmail.com>
+From: "c6rg0" <c6rg0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iaito: 6.0.4 -> 6.0.7
-Date: Tue, 30 Dec 2025 15:41:01 +0000
-Message-ID: <475344.patch.562887ddf8fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iaito: 6.0.4 -> 6.0.7
+Date: Tue, 30 Dec 2025 15:41:08 +0000
+Message-ID: <475344.c3699745426@nixpkgs.nixlore.dev>
 In-Reply-To: <475344@nixpkgs.nixlore.dev>
 References: <475344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475344/commits/562887ddf8fdf811c6d24237ccc675f9992ce273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475344#issuecomment-3699745426
 X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ia/iaito/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ia/iaito/package.nix b/pkgs/by-name/ia/iaito/package.nix
-index 8eb467c7aca3..4edb3551cf30 100644
---- a/pkgs/by-name/ia/iaito/package.nix
-+++ b/pkgs/by-name/ia/iaito/package.nix
-@@ -11,14 +11,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "iaito";
--  version = "6.0.4";
-+  version = "6.0.7";
- 
-   srcs = [
-     (fetchFromGitHub {
-       owner = "radareorg";
-       repo = "iaito";
-       tag = finalAttrs.version;
--      hash = "sha256-99SuUTwHcpyJ5V9Cnanm6ylH3NVgyk3TmDoaFVwFE4E=";
-+      hash = "sha256-sATBtjNboSnk3j1PVm60HZO1MDw1A4FRttVp0M4t+/I=";
-       name = "main";
-     })
-     (fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iaito
