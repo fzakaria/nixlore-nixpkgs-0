@@ -1,17 +1,20 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "half-duplex" <half-duplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-kyodialog: 9.3 -> 9.4
-Date: Mon, 29 Dec 2025 19:33:48 +0000
-Message-ID: <445074.r3616598917@nixpkgs.nixlore.dev>
-In-Reply-To: <445074@nixpkgs.nixlore.dev>
-References: <445074@nixpkgs.nixlore.dev>
+Subject: Re: nixos/rtorrent: dump core
+Date: Tue, 30 Dec 2025 00:26:05 +0000
+Message-ID: <445186.c3697904978@nixpkgs.nixlore.dev>
+In-Reply-To: <445186@nixpkgs.nixlore.dev>
+References: <445186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445074#pullrequestreview-3616598917
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445186#issuecomment-3697904978
+X-GitHub-Login: half-duplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`@chown` [does include](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#:~:text=%40chown) `fchownat2()` "and related calls"
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+`~` inverts, and rules apply in order:
+> if you have started with an allow list rule for read() and write(), and right after it add a deny list rule for write(), then write() will be removed from the set.)
+
+It's annoyingly non-obvious to confirm `~@privileged` includes `fchownat2()`, but it must if the current order breaks it.
