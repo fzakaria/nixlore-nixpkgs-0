@@ -1,57 +1,65 @@
-From: "c6rg0" <c6rg0@users.noreply.github.com>
+From: "c6rg0" <gdrozbik08@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radare2: 6.0.4 -> 6.0.7
-Date: Tue, 30 Dec 2025 20:09:28 +0000
-Message-ID: <475394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radare2: 6.0.4 -> 6.0.7
+Date: Tue, 30 Dec 2025 20:09:29 +0000
+Message-ID: <475394.patch.66a19f3c4590@nixpkgs.nixlore.dev>
+In-Reply-To: <475394@nixpkgs.nixlore.dev>
+References: <475394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475394/commits/66a19f3c45904f10e63b4a47dc7ed1c6af50debe
 X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Edit: I downgraded the package to 6.0.7 since 6.0.8 wasn't compatible with iaito.
-
-Changelog: https://github.com/radareorg/radare2/releases/tag/6.0.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../tools/analysis/radare2/default.nix         | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475394
-base-commit: 02694764e73c99f7d983f81977428519bbaea27b
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index c1385454c145..2c02ec2648ce 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -32,33 +32,33 @@ let
+   binaryninja = fetchFromGitHub {
+     owner = "Vector35";
+     repo = "binaryninja-api";
+-    rev = "c40a5f04deec68d388b2072dc42b29141089f9ce"; # https://github.com/radareorg/radare2/blob/master/subprojects/binaryninja.wrap
+-    hash = "sha256-IfuGgwVI51urQxhaYkYsE45NkScgxKmmEBV6Pllhwmo=";
++    rev = "5accfca2dc53fe5685dbe9e74f519a7f2f657d48"; # https://github.com/radareorg/radare2/blob/master/subprojects/binaryninja.wrap
++    hash = "sha256-ysTLRmD372mZNAxL+ua7tsPsYyFVPaiDctLUNKKIE4o=";
+   };
+ 
+   sdb = fetchFromGitHub {
+-    owner = "radare";
++    owner = "radareorg";
+     repo = "sdb";
+-    tag = "2.2.0"; # https://github.com/radareorg/radare2/blob/master/subprojects/sdb.wrap
+-    hash = "sha256-S/aL3F6+Z/rqelfIJaZaBF1IxSmhA1qE9ahFvKARoaE=";
++    tag = "2.3.0"; # https://github.com/radareorg/radare2/blob/master/subprojects/sdb.wrap
++    hash = "sha256-u8sD278Gd5XZkxJZikojh44WketQImx+FtHBQEj8EO0=";
+   };
+ 
+   qjs = fetchFromGitHub {
+     owner = "quickjs-ng";
+     repo = "quickjs";
+-    rev = "7238ee64dbc2fbdea044555cda8cda78785a93ed"; # https://github.com/radareorg/radare2/blob/master/subprojects/qjs.wrap
+-    hash = "sha256-1ZeLCTmbrlRrZB9El3L497gt3QUA5GIScrFVIBkxA88=";
++    rev = "d405777f7eefa22c17c12970317ef3d6e7658f5a"; # https://github.com/radareorg/radare2/blob/master/subprojects/qjs.wrap
++    hash = "sha256-6/9DmEU+CrZiykiKdLaQy7ds1TvNuyEbat7M6RNuTgs=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "radare2";
+-  version = "6.0.4";
++  version = "6.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "radare";
+     repo = "radare2";
+     tag = finalAttrs.version;
+-    hash = "sha256-B0xCQPD27NcCDvRJK1/yyjtrlEJoSTD7e2cu5JIo95w=";
++    hash = "sha256-/WVzqHaDwztvLskE9mSewPlfnVfFPRHQYKvuOitSeNo=";
+   };
+ 
+   mesonFlags = [
