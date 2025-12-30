@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: fix homepage link
-Date: Tue, 30 Dec 2025 20:05:45 +0000
-Message-ID: <475254.merged.1767125145@nixpkgs.nixlore.dev>
-In-Reply-To: <475254@nixpkgs.nixlore.dev>
-References: <475254@nixpkgs.nixlore.dev>
+Subject: Re: beets: Musicbrainz lookup always fails
+Date: Tue, 30 Dec 2025 20:06:52 +0000
+Message-ID: <475360.c3700382429@nixpkgs.nixlore.dev>
+In-Reply-To: <475360@nixpkgs.nixlore.dev>
+References: <475360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475254
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475360#issuecomment-3700382429
+X-GitHub-Login: jasom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ccfd63d5338184d659dfe1b29197169cfba2a6a.
+I did some bisecting and confirmed that this behavior changed with fde3a6e26dbed44056 which bumps beets from 2.3.1 to 2.4.0
