@@ -1,17 +1,45 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Sat, 27 Dec 2025 22:46:42 +0000
-Message-ID: <427528.c3694274468@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 12:21:22 +0000
+Message-ID: <427528.c3699188406@nixpkgs.nixlore.dev>
 In-Reply-To: <427528@nixpkgs.nixlore.dev>
 References: <427528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3694274468
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3699188406
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+```Nix
+let
+  secretPath = "wpa_supplicant/wireless.secret";
+in
+{
+  users.users.nixos.extraGroups = ["wpa_supplicant"];
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/116
+  environment.etc."${secretPath}" = {
+    enable = true;
+    user = "wpa_supplicant";
+    group = "wpa_supplicant";
+    mode = "0440";
+    source = config.sops.secrets."wireless".path;
+  };
+
+  networking.wireless = {
+    enable = true;
+    fallbackToWPA2 = false;
+    secretsFile = "/etc/${secretPath}";
+    networks = ...;
+    userControlled = true;
+    extraConfig = ''
+      p2p_disabled=1
+    '';
+  };
+}
+```
+
+The code works as expected when using `wpa_cli`, but running `wpa_gui` results in the error `Could not get status from wpa_supplicant`. Any ideas or pointers would be appreciated. 
+
+@rnhmjoj
