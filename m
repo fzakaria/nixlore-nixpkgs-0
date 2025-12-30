@@ -1,39 +1,22 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sidplayfp: 2.15.2 -> 2.16.0
-Date: Tue, 30 Dec 2025 09:49:59 +0000
-Message-ID: <475268.patch.34b510da50ad@nixpkgs.nixlore.dev>
-In-Reply-To: <475268@nixpkgs.nixlore.dev>
-References: <475268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: fix test_tri_nonconcrete failure with JAX 0.8.2
+Date: Tue, 30 Dec 2025 09:50:00 +0000
+Message-ID: <475211.rc2652633002@nixpkgs.nixlore.dev>
+In-Reply-To: <475211.rc2652571795@nixpkgs.nixlore.dev>
+References: <475211@nixpkgs.nixlore.dev> <475211.rc2652571795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475268/commits/34b510da50ad1801559649a4ede0ef7caa7589c6
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475211#discussion_r2652633002
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sidplayfp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+> @@ -80,6 +90,7 @@ buildPythonPackage rec {
+>  
+>    # Ensure that the installed package is used instead of the source files from the current workdir
+>    preCheck = ''
+> +    mkdir -p $HOME/.pytensor
 
-diff --git a/pkgs/by-name/si/sidplayfp/package.nix b/pkgs/by-name/si/sidplayfp/package.nix
-index 3329dac0f2d1..97d306aa517a 100644
---- a/pkgs/by-name/si/sidplayfp/package.nix
-+++ b/pkgs/by-name/si/sidplayfp/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sidplayfp";
--  version = "2.15.2";
-+  version = "2.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "sidplayfp";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-XUf4lqWwNC0bYSb1AdX2zZ46+0Ki1001XAjFOh7EAJ0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-IZFF3ft04+wweknX2iQ+pyuqkogxcVB1aUYiOWLSAVU=";
-   };
- 
-   strictDeps = true;
+Thanks! Just did.
