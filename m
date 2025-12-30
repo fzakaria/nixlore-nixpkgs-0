@@ -1,61 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] jackett: 0.24.420 -> 0.24.532
-Date: Tue, 30 Dec 2025 00:32:12 +0000
-Message-ID: <475186.patch.35352c8c93b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] ruby_4_0: 4.0.0-preview3 -> 4.0.0
+Date: Tue, 30 Dec 2025 00:32:13 +0000
+Message-ID: <475186.patch.e87da9904b50@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/35352c8c93b5ee95b6573d1d164ba8ce40cd5d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/e87da9904b50e0fb40249c6ca696ffcdae5c1ef7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release: https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/
 ---
- pkgs/servers/jackett/default.nix | 4 ++--
- pkgs/servers/jackett/deps.json   | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 392d8f233b9a..6e3775e63816 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -11,13 +11,13 @@
- 
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.24.420";
-+  version = "0.24.532";
- 
-   src = fetchFromGitHub {
-     owner = "jackett";
-     repo = "jackett";
-     tag = "v${version}";
--    hash = "sha256-mmwKrcAiLVNcYyo/IdaroDsbdypoyGBYkOjIAy5ua7o=";
-+    hash = "sha256-9dLBQOAyR2oyN1lGLPN/QLZtGLASRKUXUCLCdvqOmmE=";
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 15a90e41c5e4..420c883e290c 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -413,8 +413,8 @@ in
    };
  
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
-diff --git a/pkgs/servers/jackett/deps.json b/pkgs/servers/jackett/deps.json
-index a2457973c10a..376ebb06cdd9 100644
---- a/pkgs/servers/jackett/deps.json
-+++ b/pkgs/servers/jackett/deps.json
-@@ -406,13 +406,13 @@
-   },
-   {
-     "pname": "Polly",
--    "version": "8.6.4",
--    "hash": "sha256-Z+ZbhnHWMu55qgQkxvw3yMiMd+zIMzzQiFhvn/PeQ3I="
-+    "version": "8.6.5",
-+    "hash": "sha256-2YRacrP3b3C6EBCb5Pjg6fQdGj+SgbTeaWHN/oZ1d8s="
-   },
-   {
-     "pname": "Polly.Core",
--    "version": "8.6.4",
--    "hash": "sha256-4Xrg/H481Y/WOHk1sGvFNEOfgaGrdKi+4U54PTXhh9I="
-+    "version": "8.6.5",
-+    "hash": "sha256-m12obNfMZdWQWJoCaF03H5qEbFDdp9FSdHTHcIIsACQ="
-   },
-   {
-     "pname": "runtime.any.System.Collections",
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "0" "preview3";
+-    hash = "sha256-Q9CSbndvvVWZrcx7zLTMyAThCfQCogaGB6KoZWLCzcA=";
++    version = rubyVersion "4" "0" "0" "";
++    hash = "sha256-LoOJyMByy2WMk6E3JzLZ6shAgsiLBldQ2x5SpaxjAnE=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
