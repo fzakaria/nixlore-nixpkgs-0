@@ -1,16 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 8.4.15 -> 8.4.16, 8.3.28 -> 8.3.29, 8.2.29 -> 8.2.30, fixes CVE-2025-14177, CVE-2025-14178, CVE-2025-14180, GHSA-www2-q4fc-65wf
+Subject: [PATCH 1/3] php84: 8.4.15 -> 8.4.16, fixes CVE-2025-14177, CVE-2025-14178, CVE-2025-14180, GHSA-www2-q4fc-65wf
 Date: Tue, 30 Dec 2025 09:41:35 +0000
-Message-ID: <475115.c3698831929@nixpkgs.nixlore.dev>
-In-Reply-To: <475115@nixpkgs.nixlore.dev>
-References: <475115@nixpkgs.nixlore.dev>
+Message-ID: <475266.patch.0a87413d4812@nixpkgs.nixlore.dev>
+In-Reply-To: <475266@nixpkgs.nixlore.dev>
+References: <475266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475115#issuecomment-3698831929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475266/commits/0a87413d48128d0dc071087d446710744d75321d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #475266
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.4.16
+(cherry picked from commit 2652fae156a7d5e05aa1e71ccc0284a9ede49d41)
+---
+ pkgs/development/interpreters/php/8.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.4.nix b/pkgs/development/interpreters/php/8.4.nix
+index 4aaa4f3e02b4..6e5c02fcfceb 100644
+--- a/pkgs/development/interpreters/php/8.4.nix
++++ b/pkgs/development/interpreters/php/8.4.nix
+@@ -4,8 +4,8 @@ let
+   base = callPackage ./generic.nix (
+     _args
+     // {
+-      version = "8.4.15";
+-      hash = "sha256-txVb3UmNYNY+S8Mg3CJIY5dtMbW9kzlplybJYSVaMZc=";
++      version = "8.4.16";
++      hash = "sha256-bEjGXrpqL3oQKSXQh3Ijmx9FEQrtIYf92BuTPtQ5xpI=";
+     }
+   );
+ in
