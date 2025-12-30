@@ -1,31 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleDBus: 0.10.3 -> 0.10.4
-Date: Tue, 30 Dec 2025 13:48:53 +0000
-Message-ID: <475124.c3699405566@nixpkgs.nixlore.dev>
-In-Reply-To: <475124@nixpkgs.nixlore.dev>
-References: <475124@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kanata: the module does not allow providing more than one config per keyboard
+Date: Tue, 30 Dec 2025 13:49:38 +0000
+Message-ID: <475179.c3699407494@nixpkgs.nixlore.dev>
+In-Reply-To: <475179@nixpkgs.nixlore.dev>
+References: <475179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475124#issuecomment-3699405566
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475179#issuecomment-3699407494
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aciceri wants to merge this PR.
+This issue requests that the nixos module `services.kanata` supports multiple config files for one keyboard, which is a feature [added][1] in kanata-1.2.0.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: aciceri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aciceri is a maintainer of all touched packages.
+A good support needs a large refactor in `services.kanata`, which I do not have a clear vision yet.  In addition, I do not have the motivation to implement it myself.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+A basic level support already exists in `services.kanata`: you can use `services.kanata.keyboards.<name>.extraArgs` to pass `--cfg another.cfg --cfg yet-another.cfg` to kanata.  The first config file is `services.kanata.keyboards.<name>.configFile` and you can modify that to generate other config files.
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+
+BTW, I think the right way to support your specific use case (disabling chord feature in kanata temporarily) is to implement that in kanata proper.
+
+[1]: https://github.com/jtroo/kanata/pull/292
