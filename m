@@ -1,8 +1,8 @@
 From: "jasom" <jasom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: beets: Musicbrainz lookup always fails
-Date: Tue, 30 Dec 2025 20:13:25 +0000
-Message-ID: <475360.closed.1767125605@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 20:13:54 +0000
+Message-ID: <475360.closed.1767125634@nixpkgs.nixlore.dev>
 In-Reply-To: <475360@nixpkgs.nixlore.dev>
 References: <475360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
