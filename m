@@ -1,56 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages: several fixes
-Date: Tue, 30 Dec 2025 19:43:49 +0000
-Message-ID: <475389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mcp: update postPatch
+Date: Tue, 30 Dec 2025 19:43:50 +0000
+Message-ID: <475389.patch.fa82e35cff84@nixpkgs.nixlore.dev>
+In-Reply-To: <475389@nixpkgs.nixlore.dev>
+References: <475389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475389/commits/fa82e35cff84e48b3fff7b58b4eae9b8f7f994fc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Maybe that's too much for a single PR.
-Feel free to grab fixes from this one and open smaller PRs.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/mcp/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475389
-base-commit: 484834e3037fedccb517691de17dbe6bf17253c4
+diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
+index 1a0519f1e2ed..9df48a47c598 100644
+--- a/pkgs/development/python-modules/mcp/default.nix
++++ b/pkgs/development/python-modules/mcp/default.nix
+@@ -52,15 +52,10 @@ buildPythonPackage rec {
+     hash = "sha256-fSQCvKaNMeCzguM2tcTJJlAeZQmzSJmbfEK35D8pQcs=";
+   };
+ 
++  # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
++  # testing this on macOS under load.
+   postPatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
+-    # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
+-    # testing this on macOS under load.
+-    substituteInPlace \
+-      "tests/client/test_stdio.py" \
+-      "tests/server/fastmcp/test_integration.py" \
+-      "tests/shared/test_ws.py" \
+-      "tests/shared/test_sse.py" \
+-      "tests/shared/test_streamable_http.py" \
++    substituteInPlace tests/client/test_stdio.py \
+       --replace-fail "time.sleep(0.1)" "time.sleep(1)"
+   '';
+ 
