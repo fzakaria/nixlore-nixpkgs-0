@@ -1,46 +1,125 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] dbeaver-bin: 25.3.1 -> 25.3.2
-Date: Tue, 30 Dec 2025 11:12:03 +0000
-Message-ID: <475278.patch.fd8d362dff60@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] fleet: package with frontend
+Date: Tue, 30 Dec 2025 11:12:04 +0000
+Message-ID: <475278.patch.27591c127a0c@nixpkgs.nixlore.dev>
 In-Reply-To: <475278@nixpkgs.nixlore.dev>
 References: <475278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/fd8d362dff6029932770996463cb63c3b24e7fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475278/commits/27591c127a0c052f781049154999b756716e7e42
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously, when running the Fleet server, any requests that fetch templates or assets will fail as they are not included in this package. With this addition, the required files will be built using webpack and included in the go build using go-bindata (as per upstream).
 ---
- pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/fl/fleet/package.nix | 65 +++++++++++++++++++++++++++++--
+ 1 file changed, 61 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index db70f7bb9b9e..52ec029bcc38 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
+index 1224bb1f33d9..1b3feb13c58c 100644
+--- a/pkgs/by-name/fl/fleet/package.nix
++++ b/pkgs/by-name/fl/fleet/package.nix
+@@ -1,20 +1,59 @@
+ {
+   lib,
+   fetchFromGitHub,
++  stdenvNoCC,
++  yarnConfigHook,
++  yarnBuildHook,
++  nodejs_24,
++  fetchYarnDeps,
+   buildGoModule,
++  go-bindata,
+   versionCheckHook,
+ }:
+-
+-buildGoModule (finalAttrs: {
++let
+   pname = "fleet";
+   version = "4.78.1";
+-
+   src = fetchFromGitHub {
+     owner = "fleetdm";
+     repo = "fleet";
+-    tag = "fleet-v${finalAttrs.version}";
++    tag = "fleet-v${version}";
+     hash = "sha256-3F9vzY1JAw2DMzUhMl7j9I8RGjVXulQH2JcYCFuAwDY=";
+   };
++
++  frontend = stdenvNoCC.mkDerivation {
++    pname = "${pname}-frontend";
++    inherit version src;
++
++    nativeBuildInputs = [
++      yarnConfigHook
++      yarnBuildHook
++      nodejs_24
++    ];
++
++    yarnOfflineCache = fetchYarnDeps {
++      yarnLock = src + "/yarn.lock";
++      hash = "sha256-cCf0Q6g+VJaTCOZ12/7z8gcDf3+YT2LBTCJb39InJVw=";
++    };
++
++    NODE_ENV = "production";
++    yarnBuildScript = "webpack";
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/assets
++      cp -r assets/* $out/assets/
++
++      mkdir -p $out/frontend/templates
++      cp frontend/templates/react.tmpl $out/frontend/templates/react.tmpl
++
++      runHook postInstall
++    '';
++  };
++in
++buildGoModule (finalAttrs: {
++  inherit pname version src;
++
+   vendorHash = "sha256-EwPbZLcqJV5J7ieoQwAJLIn4wwMlwZoTtWaXgvY3pR0=";
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbeaver-bin";
--  version = "25.3.1";
-+  version = "25.3.2";
+   subPackages = [
+@@ -26,12 +65,29 @@ buildGoModule (finalAttrs: {
+     "-X github.com/fleetdm/fleet/v4/server/version.version=${finalAttrs.version}"
+   ];
  
-   src =
-     let
-@@ -32,10 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-aarch64.dmg";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-+9bKKfLFR+9iBv/Sgwbd/gVpUa2c4uvkZGzx61x5bJ8=";
--        aarch64-linux = "sha256-sfrytO39RnqODECo0CPj2tusvZBIo5I9KuRqzoLbE0M=";
--        x86_64-darwin = "sha256-74EMwaG2xmH2gEyhcwqZKgVzNOup81DG8T8DmELN53g=";
--        aarch64-darwin = "sha256-cJ9hS/jQySoGbXd0yLmBNlVak8OOnMW2ToXojnx9Th4=";
-+        x86_64-linux = "sha256-kOlQLHrE5QmrmtzyX9fDJ0tCZ21YPAO+jnR0B+kXSrA=";
-+        aarch64-linux = "sha256-+GegQSZIUMqWsQJBVoC1xqEN9rQAXPh0ApKl2lDPpUA=";
-+        x86_64-darwin = "sha256-eimRS96Mpej3BUU5O1XPS/oze0mGw3+4QV2DrRQy68U=";
-+        aarch64-darwin = "sha256-S7sdXGfL16Q5hIXmkM22dbmfZeSHKEv3MthoQOYO6n0=";
-       };
-     in
-     fetchurl {
++  nativeBuildInputs = [ go-bindata ];
++
++  preBuild = ''
++    cp -r ${frontend}/assets/* assets
++    cp -r ${frontend}/frontend/templates/react.tmpl frontend/templates/react.tmpl
++
++    go-bindata -pkg=bindata -tags full \
++      -o=server/bindata/generated.go \
++      frontend/templates/ assets/... server/mail/templates
++  '';
++
++  tags = [ "full" ];
++
+   doInstallCheck = true;
+   versionCheckProgramArg = "version";
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+ 
++  passthru = {
++    inherit frontend;
++  };
++
+   meta = {
+     homepage = "https://github.com/fleetdm/fleet";
+     changelog = "https://github.com/fleetdm/fleet/releases/tag/fleet-v${finalAttrs.version}";
+@@ -40,6 +96,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       asauzeau
+       lesuisse
++      bddvlpr
+     ];
+     mainProgram = "fleet";
+   };
