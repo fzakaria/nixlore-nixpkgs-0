@@ -1,45 +1,77 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] nixos/tests/ncps: rename client01 to client
-Date: Tue, 30 Dec 2025 22:10:46 +0000
-Message-ID: <475423.patch.10d518244787@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] nixos/ncps: types.str -> types.path
+Date: Tue, 30 Dec 2025 22:10:47 +0000
+Message-ID: <475423.patch.de1b9a1308c8@nixpkgs.nixlore.dev>
 In-Reply-To: <475423@nixpkgs.nixlore.dev>
 References: <475423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423/commits/10d5182447877709d354316a5eefde8eaaa188a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423/commits/de1b9a1308c8716ac13de04c4769a1f3916af177
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Change all types.str that are supposed to hold an absolute path to
+types.str.
 ---
- nixos/tests/ncps.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/ncps.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/ncps.nix b/nixos/tests/ncps.nix
-index 0daef543fbff..8de7bb053be1 100644
---- a/nixos/tests/ncps.nix
-+++ b/nixos/tests/ncps.nix
-@@ -49,7 +49,7 @@
-       networking.firewall.allowedTCPPorts = [ 8501 ];
-     };
+diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+index a22c815c094e..7282dcffb938 100644
+--- a/nixos/modules/services/networking/ncps.nix
++++ b/nixos/modules/services/networking/ncps.nix
+@@ -202,7 +202,7 @@ in
+         };
  
--    client01 = {
-+    client = {
-       nix.settings = {
-         substituters = lib.mkForce [ "http://ncps:8501" ];
-         trusted-public-keys = lib.mkForce [
-@@ -85,10 +85,10 @@
+         secretKeyPath = lib.mkOption {
+-          type = lib.types.nullOr lib.types.str;
++          type = lib.types.nullOr lib.types.path;
+           default = null;
+           description = ''
+             The path to load the secretKey for signing narinfos. Leave this
+@@ -212,7 +212,7 @@ in
  
-       ncps.wait_for_unit("ncps.service")
+         storage = {
+           local = lib.mkOption {
+-            type = lib.types.str;
++            type = lib.types.path;
+             default = "/var/lib/ncps";
+             description = ''
+               The local directory for storing configuration and cached store
+@@ -257,14 +257,14 @@ in
+                   };
  
--      client01.wait_until_succeeds("curl -f http://ncps:8501/ | grep '\"hostname\":\"${toString nodes.ncps.services.ncps.cache.hostName}\"' >&2")
-+      client.wait_until_succeeds("curl -f http://ncps:8501/ | grep '\"hostname\":\"${toString nodes.ncps.services.ncps.cache.hostName}\"' >&2")
+                   accessKeyIdPath = lib.mkOption {
+-                    type = lib.types.str;
++                    type = lib.types.path;
+                     description = ''
+                       The path to a file containing only the access-key-id.
+                     '';
+                   };
  
--      client01.succeed("cat /etc/nix/nix.conf >&2")
--      client01.succeed("nix-store --realise ${pkgs.emptyFile}")
-+      client.succeed("cat /etc/nix/nix.conf >&2")
-+      client.succeed("nix-store --realise ${pkgs.emptyFile}")
+                   secretAccessKeyPath = lib.mkOption {
+-                    type = lib.types.str;
++                    type = lib.types.path;
+                     description = ''
+                       The path to a file containing only the secret-access-key.
+                     '';
+@@ -280,7 +280,7 @@ in
+         };
  
-       ncps.succeed("cat ${narinfoPath} >&2")
-     '';
+         tempPath = lib.mkOption {
+-          type = lib.types.str;
++          type = lib.types.path;
+           default = "/tmp";
+           description = ''
+             The path to the temporary directory that is used by the cache to download NAR files
+@@ -347,7 +347,7 @@ in
+       };
+ 
+       netrcFile = lib.mkOption {
+-        type = lib.types.nullOr lib.types.str;
++        type = lib.types.nullOr lib.types.path;
+         default = null;
+         example = "/etc/nix/netrc";
+         description = ''
