@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: 0.22.1 -> 0.23.5
-Date: Sat, 20 Dec 2025 15:27:53 +0000
-Message-ID: <436502.closed.1766244473@nixpkgs.nixlore.dev>
-In-Reply-To: <436502@nixpkgs.nixlore.dev>
-References: <436502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.sierra-breeze-enhanced: migrate to by-name, switch to unstable qt6
+Date: Tue, 30 Dec 2025 19:47:22 +0000
+Message-ID: <436501.c3700312685@nixpkgs.nixlore.dev>
+In-Reply-To: <436501@nixpkgs.nixlore.dev>
+References: <436501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436502
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436501#issuecomment-3700312685
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The changes themselves LGTM, just need to fix conflicts.
