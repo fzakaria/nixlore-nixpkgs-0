@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bazel_7: 7.6.0 -> 7.7.1
-Date: Tue, 30 Dec 2025 20:58:07 +0000
-Message-ID: <474010.reopened.1767128287@nixpkgs.nixlore.dev>
-In-Reply-To: <474010@nixpkgs.nixlore.dev>
-References: <474010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] treewide: move LDFLAGS into env for structuredAttrs
+Date: Tue, 30 Dec 2025 21:39:02 +0000
+Message-ID: <473918.rc2653941850@nixpkgs.nixlore.dev>
+In-Reply-To: <473918.rc2648682976@nixpkgs.nixlore.dev>
+References: <473918@nixpkgs.nixlore.dev> <473918.rc2648682976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473918#discussion_r2653941850
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+> @@ -126,9 +131,6 @@ builder rec {
+>    #  https://github.com/NixOS/nixpkgs/pull/160051#issuecomment-1046193028
+>    ++ lib.optional (stdenv.hostPlatform.isDarwin) "--disable-lto";
+>  
+> -  # Fix build with gcc15
+
+Good catch! Restored comment (and moved the other libgcc_s related comment closer again as well).
