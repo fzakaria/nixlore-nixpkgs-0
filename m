@@ -1,55 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.lancedb: skip failing test on python>=3.14
-Date: Tue, 30 Dec 2025 22:57:47 +0000
-Message-ID: <475433.patch.0ec8cef634be@nixpkgs.nixlore.dev>
-In-Reply-To: <475433@nixpkgs.nixlore.dev>
-References: <475433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 143.0.3650.66 -> 143.0.3650.80
+Date: Tue, 30 Dec 2025 22:58:23 +0000
+Message-ID: <475434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475433/commits/0ec8cef634be8826267c4d00704c492170473268
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475434
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lancedb/default.nix        | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #470303.
 
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index b459987f25c1..2e3687d20549 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   rustPlatform,
-+  pythonAtLeast,
- 
-   # buildInputs
-   openssl,
-@@ -105,12 +106,18 @@ buildPythonPackage rec {
- 
-   disabledTestMarks = [ "slow" ];
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    # Flaky (even when the sandbox is disabled):
--    # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
--    # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
--    "test_create_index_from_table"
--  ];
-+  disabledTests =
-+    lib.optionals (pythonAtLeast "3.14") [
-+      # TypeError: Converting Pydantic type to Arrow Type: unsupported type
-+      # <class 'test_pydantic.test_optional_nested_model.<locals>.WALocation'>.
-+      "test_optional_nested_model"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Flaky (even when the sandbox is disabled):
-+      # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
-+      # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
-+      "test_create_index_from_table"
-+    ];
- 
-   disabledTestPaths = [
-     # touch the network
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475434
+base-commit: cf39f0b4e968537a9dad5a81401c4052a3f0f106
