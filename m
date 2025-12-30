@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.2.1 -> 4.3.1
-Date: Tue, 30 Dec 2025 15:57:07 +0000
-Message-ID: <474847.c3699786968@nixpkgs.nixlore.dev>
-In-Reply-To: <474847@nixpkgs.nixlore.dev>
-References: <474847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitcoin: Remove libsodium and libz transistive dependencies from bitcoin
+Date: Tue, 30 Dec 2025 16:07:16 +0000
+Message-ID: <474827.rc2653316693@nixpkgs.nixlore.dev>
+In-Reply-To: <474827.patch.4a7e14bf8516@nixpkgs.nixlore.dev>
+References: <474827@nixpkgs.nixlore.dev> <474827.patch.4a7e14bf8516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474847#issuecomment-3699786968
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474827#discussion_r2653316693
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit seems to fix the issue: https://github.com/fish-shell/fish-shell/commit/a3cbb01b27a7e881d5117688be79e19e1684657a
+> diff --git a/pkgs/by-name/ze/zeromq/package.nix b/pkgs/by-name/ze/zeromq/package.nix
+> @@ -61,13 +63,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      xmlto
+>    ];
+>  
+> -  buildInputs = [ libsodium ];
+> +  buildInputs = lib.optional withLibsodium libsodium;
+
+`optional` is nasty, i very much prefer `optionals`
+
+```suggestion
+  buildInputs = lib.optionals withLibsodium [ libsodium ];
+```
