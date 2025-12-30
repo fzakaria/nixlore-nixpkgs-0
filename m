@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] sqls: 0.2.28 -> 0.2.30
-Date: Tue, 30 Dec 2025 00:32:54 +0000
-Message-ID: <475186.patch.40e8129be494@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] prometheus-nut-exporter: 3.2.2 -> 3.2.3
+Date: Tue, 30 Dec 2025 00:32:55 +0000
+Message-ID: <475186.patch.e3096288b6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <475186@nixpkgs.nixlore.dev>
 References: <475186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/40e8129be494ea3bcceff31595d7804b642c6b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475186/commits/e3096288b6e75a8184410b28d82bdf0e3e5a8756
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/sqls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/prometheus/nut-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sq/sqls/package.nix b/pkgs/by-name/sq/sqls/package.nix
-index 13d3e55ad6cc..44af7f46ceab 100644
---- a/pkgs/by-name/sq/sqls/package.nix
-+++ b/pkgs/by-name/sq/sqls/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/monitoring/prometheus/nut-exporter.nix b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
+index c6bf38b08d80..e045d6e24d59 100644
+--- a/pkgs/servers/monitoring/prometheus/nut-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
+@@ -6,13 +6,13 @@
  
  buildGoModule rec {
-   pname = "sqls";
--  version = "0.2.28";
-+  version = "0.2.30";
+   pname = "nut-exporter";
+-  version = "3.2.2";
++  version = "3.2.3";
  
    src = fetchFromGitHub {
-     owner = "sqls-server";
-     repo = "sqls";
+     owner = "DRuggeri";
+     repo = "nut_exporter";
      rev = "v${version}";
--    hash = "sha256-b3zLyj2n+eKOPBRooS68GfM0bsiTVXDblYKyBYKiYug=";
-+    hash = "sha256-vsU0EZZ7Wwo2esv7StmSB4DbQXCwp4Mi+KsylCL0WcM=";
+-    sha256 = "sha256-p1IUJOSY7dXAzSPBpKvDKvy4etM3q3oI5OXg6l+3KLw=";
++    sha256 = "sha256-tgYxkVen2aegX+py9goQIQtw1eNZJ7K8CqgaKOsDgxA=";
    };
  
--  vendorHash = "sha256-6IFJvdT7YLnWsg7Icd3nKXXHM6TZKZ+IG9nEBosRCwA=";
-+  vendorHash = "sha256-BSGKFSw/ReeADnB3FuEJoxstkCcJx434vNaFf5A+Gbw=";
- 
-   ldflags = [
-     "-s"
+   vendorHash = "sha256-cMZ4GSal03LIZi7ESr/sQx8zLHNepOTZGEEsdvsNhec=";
