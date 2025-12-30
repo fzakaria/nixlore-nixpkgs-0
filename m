@@ -1,15 +1,60 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simpleDBus: 0.10.3 -> 0.10.4
-Date: Tue, 30 Dec 2025 13:33:14 +0000
-Message-ID: <475124.c3699366255@nixpkgs.nixlore.dev>
-In-Reply-To: <475124@nixpkgs.nixlore.dev>
-References: <475124@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pixelorama_1.1.5_=E2=86=92_1.1.7?=
+Date: Tue, 30 Dec 2025 13:37:19 +0000
+Message-ID: <475315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475124#issuecomment-3699366255
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475315
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+### Nixpkgs version
+
+Please select a version.
+
+### Package name
+
+pixelorama
+
+### Upstream version
+
+1.1.7
+
+### Nixpkgs version
+
+1.1.5
+
+### Changelog
+
+https://github.com/Orama-Interactive/Pixelorama/releases
+
+### Additional context
+
+The current package is missing macOS / Darwin support (for arm64). There are macOS builds available.
+
+### Notify maintainers
+
+@felschr
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475315
