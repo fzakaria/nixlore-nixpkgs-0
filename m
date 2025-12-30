@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-file: 0.5.5 -> 0.5.6
-Date: Tue, 30 Dec 2025 09:20:37 +0000
-Message-ID: <475116.merged.1767086437@nixpkgs.nixlore.dev>
-In-Reply-To: <475116@nixpkgs.nixlore.dev>
-References: <475116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncer: 0.0.11 -> 0.0.12
+Date: Tue, 30 Dec 2025 09:21:08 +0000
+Message-ID: <475259.r3617670880@nixpkgs.nixlore.dev>
+In-Reply-To: <475259@nixpkgs.nixlore.dev>
+References: <475259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475259#pullrequestreview-3617670880
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a7806819a1713161aeb900f9afb1a5996a341a.
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
