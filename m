@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.15.20250811 -> 9.15.20251225
-Date: Tue, 30 Dec 2025 11:18:36 +0000
-Message-ID: <474783.merged.1767093516@nixpkgs.nixlore.dev>
-In-Reply-To: <474783@nixpkgs.nixlore.dev>
-References: <474783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrotpm-tools: init at 1.1.0
+Date: Tue, 30 Dec 2025 12:08:34 +0000
+Message-ID: <474812.c3699155638@nixpkgs.nixlore.dev>
+In-Reply-To: <474812@nixpkgs.nixlore.dev>
+References: <474812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474783
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474812#issuecomment-3699155638
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b879692f668a7e669c3ac80f9561e829184b25d8.
+Upstream maintainer wants to co-maintain https://github.com/aws/nitrotpm-attestation-samples/issues/11#issuecomment-3694864935
+
+but they're not in `maintainer-list.nix` yet. I suggest we review this as is and then Marius can open a new PR adding themselves to the list and as a maintainer of this package
