@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/users-groups: run the update-users-groups script in a systemd service
-Date: Tue, 30 Dec 2025 14:36:52 +0000
-Message-ID: <475306.closed.1767105412@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 14:36:53 +0000
+Message-ID: <475306.reopened.1767105413@nixpkgs.nixlore.dev>
 In-Reply-To: <475306@nixpkgs.nixlore.dev>
 References: <475306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
