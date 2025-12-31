@@ -1,36 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.makeVimPackageInfo: to help deal with plugin dependencies
-Date: Tue, 30 Dec 2025 23:31:22 +0000
-Message-ID: <474920.rc2654306695@nixpkgs.nixlore.dev>
-In-Reply-To: <474920.patch.84c982d44783@nixpkgs.nixlore.dev>
-References: <474920@nixpkgs.nixlore.dev> <474920.patch.84c982d44783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peertubePlugins, peertubePlugins.akismet: init
+Date: Wed, 31 Dec 2025 07:14:58 +0000
+Message-ID: <474874.rc2654927814@nixpkgs.nixlore.dev>
+In-Reply-To: <474874.patch.492c3bc9fd9a@nixpkgs.nixlore.dev>
+References: <474874@nixpkgs.nixlore.dev> <474874.patch.492c3bc9fd9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474920#discussion_r2654306695
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874#discussion_r2654927814
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -59,6 +59,70 @@ let
+> diff --git a/pkgs/by-name/pe/peertube/plugins/akismet/default.nix b/pkgs/by-name/pe/peertube/plugins/akismet/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +    - plugin dependencies (vim plugins, python deps)
-> +  */
-> +  makeVimPackageInfo =
-> +    # a list of neovim plugin derivations, for instance
-> +    #  plugins = [
-> +    # { plugin=vimPlugins.far-vim; config = "let g:far#source='rg'"; optional = false; }
-> +    # vimPlugins.vim-fugitive
-> +    # ]
+> +
+> +  npmDepsHash = "sha256-cd/vCw2oP8lOEeg9LFj1Zh2Mmj+KKArFhtjd5G7hhTo=";
+> +
+> +  meta = {
+> +    description = "Reject local comments, remote comments and registrations based on Akismet service";
+> +    homepage = "https://framagit.org/framasoft/peertube/official-plugins/tree/master/peertube-plugin-akismet";
+> +    license = lib.licenses.agpl3Only;
+> +    maintainers = with lib.maintainers; [ ethancedwards8 ];
 
-```suggestion
-    # plugins = [
-    #   {
-    #     plugin = vimPlugins.far-vim;
-    #     config = "let g:far#source='rg'";
-    #     optional = false;
-    #   }
-    #   vimPlugins.vim-fugitive
-    # ];
-```
+Please add the NGI team as well.
