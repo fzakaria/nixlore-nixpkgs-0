@@ -1,46 +1,58 @@
-From: "Ameya Shenoy" <shenoy.ameya@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.forge: 49.2 -> 49.3
-Date: Wed, 31 Dec 2025 12:12:53 +0000
-Message-ID: <475581.patch.321615de6565@nixpkgs.nixlore.dev>
-In-Reply-To: <475581@nixpkgs.nixlore.dev>
-References: <475581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
+Date: Wed, 31 Dec 2025 12:13:08 +0000
+Message-ID: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475581/commits/321615de65659e5fff9394ff798b128766afb18b
-X-GitHub-Login: codingcoffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a bug in the current gnome forge extension which does't toggle
-floating windows correctly. There is already a fix present in the forge
-repo [here](https://github.com/forge-ext/forge/commit/a2fabeb5102d3b96661cde0e332c288bea21a1a5)
+- Revert "librewolf-bin: mark with `knownVulnerabilities` due to lack of maintenance in nixpkgs"
 
-Updating the gnome forge version to incorporate the fix
+also adopt and bump
+closes #464467
 
-Signed-off-by: Ameya Shenoy <shenoy.ameya@gmail.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/desktops/gnome/extensions/forge/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/forge/default.nix b/pkgs/desktops/gnome/extensions/forge/default.nix
-index f51bfd14205c..eeb41376e369 100644
---- a/pkgs/desktops/gnome/extensions/forge/default.nix
-+++ b/pkgs/desktops/gnome/extensions/forge/default.nix
-@@ -10,13 +10,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "gnome-shell-extension-forge";
--  version = "49.2-development";
-+  version = "49.3-development";
- 
-   src = fetchFromGitHub {
-     owner = "forge-ext";
-     repo = "forge";
--    rev = "701e7587e88fd51cc10e0f2fc5124ac61c82cf1c";
--    hash = "sha256-yKBH4Hv4b0CUVubsfs8a8fg3nIuogvGp5DJT/HjBcns=";
-+    rev = "a2fabeb5102d3b96661cde0e332c288bea21a1a5";
-+    hash = "sha256-nk2olkhNX7dIKO9xYR1yWaaKHjxtMv7mPvmUf2sCDD8=";
-   };
- 
-   nativeBuildInputs = [ glib ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475582
+base-commit: ae31c1446567694217c10be1b42c100c5dbe6959
