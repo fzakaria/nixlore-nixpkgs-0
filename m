@@ -1,20 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: fix build by pinning nodejs to v22
-Date: Wed, 31 Dec 2025 00:45:02 +0000
-Message-ID: <475393.c3700937570@nixpkgs.nixlore.dev>
-In-Reply-To: <475393@nixpkgs.nixlore.dev>
-References: <475393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinact: 3.4.5 -> 3.8.0
+Date: Wed, 31 Dec 2025 00:45:07 +0000
+Message-ID: <475447.r3619802242@nixpkgs.nixlore.dev>
+In-Reply-To: <475447@nixpkgs.nixlore.dev>
+References: <475447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475393#issuecomment-3700937570
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475447#pullrequestreview-3619802242
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re qwen:
-@taranarmo that's same build error as i got with gemini-cli, so try pining nodejs to 22 :-)
+Approved.
 
-as for proper fix, I would start by regenerating lock file using nodejs 24, might have some time today to give that a try
+Frequent Go patch releases cause nixpkgs-update to fail often for this package. This issue prevented updates since version 3.4.5. I submitted a solution in another PR https://github.com/NixOS/nixpkgs/pull/472064.
 
-re darwin error, I don't know whats really going on :shrug:
+Reviewed-by: kachick <kachick@users.noreply.github.com>
