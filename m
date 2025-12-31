@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "meanwhile131" <51206659+meanwhile131@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] wxedid: init at 0.0.33
-Date: Wed, 31 Dec 2025 19:09:04 +0000
-Message-ID: <475697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add meanwhile131
+Date: Wed, 31 Dec 2025 19:09:05 +0000
+Message-ID: <475697.patch.186f217401ea@nixpkgs.nixlore.dev>
+In-Reply-To: <475697@nixpkgs.nixlore.dev>
+References: <475697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475697/commits/186f217401eaa84bde37473e32aa0a6e8fc036cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #345711.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 003587750dda62a3c4d17974090840badc1f482c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475697
-base-commit: 970a3cf4ee9b697d939c225b5876d2d028115e0d
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30927af17850..029e04000b86 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16751,6 +16751,11 @@
+     githubId = 14259816;
+     name = "Abin Simon";
+   };
++  meanwhile131 = {
++    name = "meanwhile131";
++    github = "meanwhile131";
++    githubId = 51206659;
++  };
+   meatcar = {
+     email = "nixpkgs@denys.me";
+     github = "meatcar";
