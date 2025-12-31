@@ -1,48 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python313Packages.asyauth: modernize
-Date: Wed, 31 Dec 2025 09:15:31 +0000
-Message-ID: <475515.patch.f9359185b982@nixpkgs.nixlore.dev>
-In-Reply-To: <475515@nixpkgs.nixlore.dev>
-References: <475515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: add update script for r-ryantm
+Date: Wed, 31 Dec 2025 09:15:55 +0000
+Message-ID: <475512.rc2655066507@nixpkgs.nixlore.dev>
+In-Reply-To: <475512.patch.1d250dd18c7a@nixpkgs.nixlore.dev>
+References: <475512@nixpkgs.nixlore.dev> <475512.patch.1d250dd18c7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475515/commits/f9359185b982469e9c3da8456be49f144e89f7ee
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475512#discussion_r2655066507
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyauth/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ie/ieda/update.sh b/pkgs/by-name/ie/ieda/update.sh
+> @@ -0,0 +1,28 @@
+> [...]
+> +#!nix-shell -i bash -p curl jq nix-prefetch-scripts
+> +
+> +set -eu -o pipefail
+> +
+> +oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ieda" | tr -d '"')"
+> +latestCommit="$(curl -s https://gitee.com/api/v5/repos/oscc-project/iEDA/commits?sha=master | jq -r '.[0].sha')"
+> +commitDate="$(curl -s https://gitee.com/api/v5/repos/oscc-project/iEDA/commits/"$latestCommit" | jq -r '.commit.committer.date[:10]')"
+> +newVersion="0.1.0-unstable-$commitDate"
 
-diff --git a/pkgs/development/python-modules/asyauth/default.nix b/pkgs/development/python-modules/asyauth/default.nix
-index b6a89d1bf7e0..1bf1fc0db692 100644
---- a/pkgs/development/python-modules/asyauth/default.nix
-+++ b/pkgs/development/python-modules/asyauth/default.nix
-@@ -5,7 +5,6 @@
-   buildPythonPackage,
-   fetchPypi,
-   minikerberos,
--  pythonOlder,
-   setuptools,
-   unicrypto,
- }:
-@@ -15,8 +14,6 @@ buildPythonPackage rec {
-   version = "0.0.23";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-NvA4TdsrYloQMzNjyv4ZDW6cntF/0Hs+KIdkGjzGJvA=";
-@@ -40,7 +37,7 @@ buildPythonPackage rec {
-     description = "Unified authentication library";
-     homepage = "https://github.com/skelsec/asyauth";
-     changelog = "https://github.com/skelsec/asyauth/releases/tag/${version}";
--    license = with lib.licenses; [ mit ];
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Currently, there are no plans to release a new version from the iEDA upstream. However, we expect to push forward a release plan within the next year, so we will consider modifying the way this `newVersion` is generated in the future.
