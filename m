@@ -1,27 +1,17 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qui: init service
-Date: Wed, 31 Dec 2025 09:19:36 +0000
-Message-ID: <472934.c3701810868@nixpkgs.nixlore.dev>
-In-Reply-To: <472934@nixpkgs.nixlore.dev>
-References: <472934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/vaultwarden: enable TLS
+Date: Wed, 31 Dec 2025 10:22:04 +0000
+Message-ID: <472563.c3701919207@nixpkgs.nixlore.dev>
+In-Reply-To: <472563@nixpkgs.nixlore.dev>
+References: <472563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#issuecomment-3701810868
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472563#issuecomment-3701919207
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'd also suggest that you change commit message to `nixosTests.vaultwarden: enable TLS` to better reflect _how_ the test is fixed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 472934 --package nixosTests.qui`
-Commit: `28bb1c7f34f9b61958cacf1b5fad1c303ff0507b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.qui
+Especially since the test is now also broken in another way after merging https://github.com/NixOS/nixpkgs/pull/474836.
