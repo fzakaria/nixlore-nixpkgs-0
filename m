@@ -1,40 +1,39 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mattermost: fix build with nodejs_24
-Date: Wed, 31 Dec 2025 04:58:40 +0000
-Message-ID: <475485.patch.adbb41e6c937@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] promptfoo: fix build with nodejs_24
+Date: Wed, 31 Dec 2025 04:58:41 +0000
+Message-ID: <475485.patch.324aa4ea21ca@nixpkgs.nixlore.dev>
 In-Reply-To: <475485@nixpkgs.nixlore.dev>
 References: <475485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475485/commits/adbb41e6c93770ea180164e7887536b30308a8b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475485/commits/324aa4ea21ca6d3bcbb7a421ad6e9250e9c9fe64
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mattermost/package.nix | 4 ++++
+ pkgs/by-name/pr/promptfoo/package.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index ea2a2db86ae7..cfdc80dd38b0 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -5,6 +5,7 @@
-   buildGoModule,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/pr/promptfoo/package.nix b/pkgs/by-name/pr/promptfoo/package.nix
+index d8e0ef7e37fa..e59916cc03e5 100644
+--- a/pkgs/by-name/pr/promptfoo/package.nix
++++ b/pkgs/by-name/pr/promptfoo/package.nix
+@@ -1,5 +1,6 @@
+ {
    buildNpmPackage,
 +  nodejs_22,
-   nix-update-script,
-   npm-lockfile-fix,
-   fetchNpmDeps,
-@@ -220,6 +221,9 @@ buildMattermost rec {
-           --replace-fail 'options: {}' 'options: { disable: true }'
-       '';
+   fetchFromGitHub,
+   lib,
+ }:
+@@ -17,6 +18,9 @@ buildNpmPackage (finalAttrs: {
  
-+      # https://github.com/NixOS/nixpkgs/issues/474535
-+      nodejs = nodejs_22;
+   npmDepsHash = "sha256-mpe00J5iRwaH7hJIDP3fDuJSUOKk01COpOOvF1YJMyg=";
+ 
++  # https://github.com/NixOS/nixpkgs/issues/474535
++  nodejs = nodejs_22;
 +
-       npmDepsHash = npmDeps.hash;
-       makeCacheWritable = true;
-       forceGitDeps = true;
+   # don't fetch playwright binary
+   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
+ 
