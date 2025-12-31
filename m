@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-continuwuity: 0.5.0-rc.8.1 -> 0.5.0, nixos/matrix-continuwuity: set TimeoutStartSec to account for database migrations
-Date: Wed, 31 Dec 2025 10:39:56 +0000
-Message-ID: <473790.c3701952036@nixpkgs.nixlore.dev>
-In-Reply-To: <473790@nixpkgs.nixlore.dev>
-References: <473790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiosource: init at 1.4
+Date: Wed, 31 Dec 2025 10:43:07 +0000
+Message-ID: <473776.rc2655193259@nixpkgs.nixlore.dev>
+In-Reply-To: <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev> <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473790#issuecomment-3701952036
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2655193259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/au/audiosource/package.nix b/pkgs/by-name/au/audiosource/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-SlX8gjs7X5jfoeU6pyk4n8f6oMJgneGVt0pmFs48+mQ=";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postPatch = ''
+> +
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-473790-to-release-25.05 origin/release-25.05
-cd .worktree/backport-473790-to-release-25.05
-git switch --create backport-473790-to-release-25.05
-git cherry-pick -x d7030cb579163b70a2da200fa37ebf52baa24bde d6d60e38e48691d689bb0e4089b0133370538905
+```suggestion
 ```
