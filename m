@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lact: allow configuring declaratively
-Date: Wed, 31 Dec 2025 17:53:26 +0000
-Message-ID: <427876.c3702601633@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 18:21:39 +0000
+Message-ID: <427876.c3702655146@nixpkgs.nixlore.dev>
 In-Reply-To: <427876@nixpkgs.nixlore.dev>
 References: <427876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#issuecomment-3702601633
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427876#issuecomment-3702655146
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've solved that issue like this in my module:
-
-https://github.com/Atemu/nixos-config/blob/287eae40b569b229eebea8b89aea21030560eb64/modules/lact/module.nix#L11-L21
+Would you consider PRing your solution to the module? This is obviously a YAML quirk that I almost feel compelled to ignore but it would be nice to fix :)
