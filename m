@@ -1,17 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cavezofphear: init at 0.6.2
-Date: Tue, 30 Dec 2025 16:25:50 +0000
-Message-ID: <446633.rc2653357510@nixpkgs.nixlore.dev>
-In-Reply-To: <446633.patch.a04d83bdbea9@nixpkgs.nixlore.dev>
-References: <446633@nixpkgs.nixlore.dev> <446633.patch.a04d83bdbea9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: rm -f tempfiles
+Date: Wed, 31 Dec 2025 17:16:44 +0000
+Message-ID: <446825.merged.1767201404@nixpkgs.nixlore.dev>
+In-Reply-To: <446825@nixpkgs.nixlore.dev>
+References: <446825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446633#discussion_r2653357510
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446825
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cavezofphear/package.nix b/pkgs/by-name/ca/cavezofphear/package.nix
-
-[version 0.6.2](https://github.com/AMDmi3/cavezofphear/releases/tag/0.6.2) is out if wanna update
+Merged into master as e225651d55fed68b269baa44bd707eb614d3087e.
