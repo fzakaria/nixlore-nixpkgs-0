@@ -1,32 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network-interfaces: drop unused variable
-Date: Wed, 31 Dec 2025 16:36:34 +0000
-Message-ID: <475662.patch.4692f4dfae4e@nixpkgs.nixlore.dev>
-In-Reply-To: <475662@nixpkgs.nixlore.dev>
-References: <475662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.13.3 -> 1.13.5
+Date: Wed, 31 Dec 2025 16:38:11 +0000
+Message-ID: <475577.c3702485879@nixpkgs.nixlore.dev>
+In-Reply-To: <475577@nixpkgs.nixlore.dev>
+References: <475577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475662/commits/4692f4dfae4e435e54794f2caa72c0827f2c2f05
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475577#issuecomment-3702485879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces.nix | 3 ---
- 1 file changed, 3 deletions(-)
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 2a6d00296303..1c745bec5ec6 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -65,9 +65,6 @@ let
-     }
-   );
- 
--  # We must escape interfaces due to the systemd interpretation
--  subsystemDevice = interface: "sys-subsystem-net-devices-${escapeSystemdPath interface}.device";
--
-   addrOpts =
-     v:
-     assert v == 4 || v == 6;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
