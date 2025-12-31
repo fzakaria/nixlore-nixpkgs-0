@@ -1,32 +1,27 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Wed, 31 Dec 2025 14:14:24 +0000
-Message-ID: <461881.c3702281339@nixpkgs.nixlore.dev>
-In-Reply-To: <461881@nixpkgs.nixlore.dev>
-References: <461881@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: Failed to install bootloader if /boot/loader/random-seed does not exist
+Date: Wed, 31 Dec 2025 16:37:13 +0000
+Message-ID: <461676.c3702484629@nixpkgs.nixlore.dev>
+In-Reply-To: <461676@nixpkgs.nixlore.dev>
+References: <461676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#issuecomment-3702281339
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461676#issuecomment-3702484629
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * https://github.com/PolyMC/PolyMC/commits/develop/
-> 
->     * https://github.com/PrismLauncher/PrismLauncher/commits/develop/
-> 
-> 
-> Wow I should've just done this from the start. It's pointless to pontificate over [air-bud rules](https://www.explainxkcd.com/wiki/index.php/1552:_Rulebook) when this tells the whole story.
-> 
-> I'm not wasting any more time on this. Nixpkgs reputation is not going to be put into jeopardy because we want the software from a person who crashed his own project over a code of conduct (and is not sorry about it!).
-> 
-> https://prismlauncher.org/wiki/overview/faq/
-> 
-> > Prism Launcher was forked from PolyMC due to a sequence of actions by Lenny McLennington on the 17th of October, 2022. Lenny made several politically charged changes to the PolyMC GitHub repository and organization to remove those supporting "left-wing ideologies". In a commit, Lenny removed the PolyMC Code of Conduct, which outlined and prohibited discrimination against the LGBTQIA+ community and subsequently removed all maintainers. The commit and subsequent mass purge of maintainers were done without prior warning or discussion with the rest of the PolyMC team; the incident can be considered a hostile takeover.
-> 
-> Getting your own project fractured over a piece of paper saying you can't insult minorities is, shocker, not something we should associate with!
-> 
-> My changes requested is not a veto, but I'm done speaking about this and I think I have summarized the viewpoints contrary to this "fork" being included.
+I'm still seeing bootctl status exit with status 1 with the latest proposed fix.
 
-If you believe we should not allow software into nixpkgs because of the reputation of said developers, we could start by removing hyprland and dwm, since we don't want to associate with neither vaxry or suckless.
+Invocation is `/nix/store/6yyyn7455xqhhk1p0bxld6k5vp3r4a3k-systemd-258.3/bin/bootctl --esp-path=/boot status --no-pager` -- the output looks fine, just the exit status is 1. And this causes switch-to-configuration to fail. (cc @arianvp -- this is a custom AWS AMI).
+
+I see this which is suspicious:
+```
+Dec 31 13:44:34 nixos systemd[1]: Starting Update Boot Loader Random Seed...
+Dec 31 13:44:34 nixos bootctl[778]: No ESP found, not initializing random seed.
+```
+
+Not sure why it's not finding the ESP -- when I run `bootctl --graceful random-seed` myself it works.
+
+Creating an empty `/boot/loader/random-seed` and rebooting (on 258.3) did seem to fix the problem but I'm not certain this is the right thing to do.
