@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] libcamera: 0.5.2 -> 0.6.0
-Date: Tue, 30 Dec 2025 19:15:14 +0000
-Message-ID: <471900.merged.1767122114@nixpkgs.nixlore.dev>
-In-Reply-To: <471900@nixpkgs.nixlore.dev>
-References: <471900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peerbanhelper: init at 9.2.3, add nixos module
+Date: Wed, 31 Dec 2025 04:47:02 +0000
+Message-ID: <471934.c3701437672@nixpkgs.nixlore.dev>
+In-Reply-To: <471934@nixpkgs.nixlore.dev>
+References: <471934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471900
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471934#issuecomment-3701437672
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 0548fe7d77b4592195d7d355929a92b561303ace.
+@Aleksanaa Would you mind taking a look at this PR when convenient? Totally fine if not. Thanks in advance!
