@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rPackages.rvisidata: fix runtime failure
-Date: Wed, 31 Dec 2025 16:28:15 +0000
-Message-ID: <475659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.rvisidata: fix runtime failure
+Date: Wed, 31 Dec 2025 16:28:16 +0000
+Message-ID: <475659.patch.0489bbd8d310@nixpkgs.nixlore.dev>
+In-Reply-To: <475659@nixpkgs.nixlore.dev>
+References: <475659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475659/commits/0489bbd8d310dd1844ac0e584bb773921e069d2b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473407.
+Point the package to the vd binary
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7adc846037211352e6a3072557c1c2f8397990af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475659
-base-commit: bf38f135f74b7caf85c5c09abc6714a7d025c2ba
+ pkgs/development/r-modules/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 0b4ec5fc52c1..8bd4045ed9df 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1764,6 +1764,15 @@ let
+       };
+     });
+ 
++    rvisidata = old.rvisidata.overrideAttrs (attrs: {
++      postPatch = ''
++        substituteInPlace R/main.r --replace-fail \
++          "system(\"vd" "system(\"${lib.getBin pkgs.visidata}/bin/vd"
++        substituteInPlace R/tmux.r --replace-fail \
++          "return(\"vd\")" "return(\"${lib.getBin pkgs.visidata}/bin/vd\")"
++      '';
++    });
++
+     timeless = old.timeless.overrideAttrs (attrs: {
+       preConfigure = "patchShebangs configure";
+       cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
