@@ -1,30 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockrtui: init at 0.1.3
-Date: Wed, 31 Dec 2025 00:09:24 +0000
-Message-ID: <473897.rc2654339263@nixpkgs.nixlore.dev>
-In-Reply-To: <473897.patch.99718f89ab28@nixpkgs.nixlore.dev>
-References: <473897@nixpkgs.nixlore.dev> <473897.patch.99718f89ab28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: use tags instead of rev, remove unnecessary string interpolation
+Date: Wed, 31 Dec 2025 00:09:29 +0000
+Message-ID: <473846.c3700896213@nixpkgs.nixlore.dev>
+In-Reply-To: <473846@nixpkgs.nixlore.dev>
+References: <473846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473897#discussion_r2654339263
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473846#issuecomment-3700896213
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dockrtui/package.nix b/pkgs/by-name/do/dockrtui/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  nix-update-script,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
+I'm not convinced this was very useful for this particular PR (though perhaps useful more generally?). Most of the packages I've seen I think were already failing for one reason or another. But maybe it's useful to confirm on a separate machine that the attributes that were changed did build.
 
-Lets use finalAttrs nixpkgs pattern instead of rec to avoid its drawbacks!
-- #315337
-```suggestion
-rustPlatform.buildRustPackage (finalAttrs: {
-```
+For example, 31 of the failures were on a mismatched hash.
