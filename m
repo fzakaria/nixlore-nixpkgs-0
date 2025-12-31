@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netron: 8.7.8 -> 8.8.0
-Date: Wed, 31 Dec 2025 09:09:40 +0000
-Message-ID: <475514.patch.df2c7b32db10@nixpkgs.nixlore.dev>
-In-Reply-To: <475514@nixpkgs.nixlore.dev>
-References: <475514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.22 -> 3.1.23
+Date: Wed, 31 Dec 2025 09:09:41 +0000
+Message-ID: <475467.merged.1767172181@nixpkgs.nixlore.dev>
+In-Reply-To: <475467@nixpkgs.nixlore.dev>
+References: <475467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475514/commits/df2c7b32db10b5d3729186a43f916463261469b0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475467
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f298aa2c481d0ee3f3f4688f085168926606c21)
----
- pkgs/by-name/ne/netron/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netron/package.nix b/pkgs/by-name/ne/netron/package.nix
-index ab91cb264f7c..98d22a6294e0 100644
---- a/pkgs/by-name/ne/netron/package.nix
-+++ b/pkgs/by-name/ne/netron/package.nix
-@@ -16,16 +16,16 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "netron";
--  version = "8.7.8";
-+  version = "8.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "lutzroeder";
-     repo = "netron";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Q5Pj086Sd4YfO0+6EepZ2dwN/Ao56lAu792pB9SQqVQ=";
-+    hash = "sha256-sArT0xYJPY48TEIZTIUXR2v6Kf1cGaZT/GpQmTQOXRo=";
-   };
- 
--  npmDepsHash = "sha256-tbgEpg3+BXYRhlLdOqSqDW9i7wfV0cm7d3QHxAUHVUc=";
-+  npmDepsHash = "sha256-x5ExZ4YaO9BUZ570NYJE0tS4QDc22DqW2pFYvABmPnM=";
- 
-   nativeBuildInputs = [ jq ];
- 
+Merged into master as b61d11e87484618e0abce0f1b36e5c1b79dc424a.
