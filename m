@@ -1,15 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogdns: drop
-Date: Wed, 31 Dec 2025 16:52:51 +0000
-Message-ID: <475657.c3702507452@nixpkgs.nixlore.dev>
-In-Reply-To: <475657@nixpkgs.nixlore.dev>
-References: <475657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.35.3 -> 2.36.0
+Date: Wed, 31 Dec 2025 16:53:33 +0000
+Message-ID: <475584.c3702509056@nixpkgs.nixlore.dev>
+In-Reply-To: <475584@nixpkgs.nixlore.dev>
+References: <475584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475657#issuecomment-3702507452
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475584#issuecomment-3702509056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remember someone has proposed to switch this to their fork and I rejected, maybe last year. The idea is the switched upstream, like the newly added package, needs to meet the requirements of popularity and activity. Otherwise, the switch would be meaningless. On top of that, we often expect the new project to gain at least the same level of attention as the original project to prove that the new project is worthy of taking the original name.
+@ofalvai wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ofalvai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ofalvai is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
