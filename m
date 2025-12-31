@@ -1,101 +1,119 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libmspub
-Date: Wed, 31 Dec 2025 10:00:04 +0000
-Message-ID: <475540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.asysocks: 0.2.17 -> 0.2.18, python313Packages.minikerberos: 0.4.7 -> 0.4.9, python313Packages.asyauth: 0.0.22 -> 0.0.23
+Date: Wed, 31 Dec 2025 10:00:14 +0000
+Message-ID: <475515.c3701874277@nixpkgs.nixlore.dev>
+In-Reply-To: <475515@nixpkgs.nixlore.dev>
+References: <475515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475540
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475515#issuecomment-3701874277
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libmspub is a dependency of scribus
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 475515`
+Commit: `f9359185b982469e9c3da8456be49f144e89f7ee`
 
-use nixos-unstable-small enable global cudaSupport on nixpkgs
-```
+---
+### `x86_64-linux`
 
-error: Cannot build '/nix/store/gqyzcjp7c2kdn8qg0qjpx18s9ydw4phr-libmspub-0.1.4.drv'.
-       Reason: builder failed with exit code 2.
-       Output paths:
-         /nix/store/axm05fnchdcpyj25q0xvknpv6kbwrs0l-libmspub-0.1.4
-copying path '/nix/store/3vzqgd2jnbhr1d7h7mdhr32k1p4lx4yx-dependent-map-0.4.0.1-doc' from 'https://cache.nixos.org'
-error: Cannot build '/nix/store/zxyak31knhwy20dvi52akjr5n9i44kbb-scribus-1.7.0.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/hrvig4vskhnbipn4c04cs5x1pjh3vrp4-scribus-1.7.0
-```
-### Can Hydra reproduce this build failure?
+  :x: 2 packages failed to build:
 
-Please select the Hydra Status.
+- python314Packages.aardwolf
+- python314Packages.aardwolf.dist
 
-### Link to Hydra build job
+  :white_check_mark: 62 packages built:
 
-hydra search doesn't work for me. 500
-
-### Relevant log output
-```console
-In file included from PolygonUtils.h:19,
-                 from PolygonUtils.cpp:10:
-Coordinate.h: In member function 'double libmspub::Coordinate::getWidthIn() const':
-Coordinate.h:32:19: error: 'int64_t' was not declared in this scope
-   32 |     return double(int64_t(m_xe) - m_xs) / EMUS_IN_INCH;
-      |                   ^~~~~~~
-Coordinate.h:14:1: note: 'int64_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
-   13 | #include "MSPUBConstants.h"
-  +++ |+#include <cstdint>
-   14 | 
-Coordinate.h: In member function 'double libmspub::Coordinate::getHeightIn() const':
-Coordinate.h:36:19: error: 'int64_t' was not declared in this scope
-   36 |     return double(int64_t(m_ye) - m_ys) / EMUS_IN_INCH;
-      |                   ^~~~~~~
-Coordinate.h:36:19: note: 'int64_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
-make[3]: *** [Makefile:547: PolygonUtils.lo] Error 1
-make[3]: Leaving directory '/build/source/src/lib'
-make[2]: *** [Makefile:386: all-recursive] Error 1
-make[2]: Leaving directory '/build/source/src'
-make[1]: *** [Makefile:492: all-recursive] Error 1
-make[1]: Leaving directory '/build/source'
-make: *** [Makefile:403: all] Error 2
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.2-cachyos, NixOS, 26.05 (Yarara), 26.05.20251228.c0b0e0f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2+1`
- - nixpkgs: `/nix/store/xzl5dhddgjxp2p18h5qpkhvlkp8128j1-source`
-
-### Notify maintainers
-
-@arthsmn
+- autobloody
+- autobloody.dist
+- knowsmore
+- knowsmore.dist
+- netexec
+- netexec.dist
+- pygpoabuse
+- pygpoabuse.dist
+- python313Packages.aardwolf
+- python313Packages.aardwolf.dist
+- python313Packages.aiosmb
+- python313Packages.aiosmb.dist
+- python313Packages.asyauth
+- python313Packages.asyauth.dist
+- python313Packages.asysocks
+- python313Packages.asysocks.dist
+- python313Packages.badauth
+- python313Packages.badauth.dist
+- python313Packages.badldap
+- python313Packages.badldap.dist
+- python313Packages.bloodyad
+- python313Packages.bloodyad.dist
+- python313Packages.kerbad
+- python313Packages.kerbad.dist
+- python313Packages.lsassy
+- python313Packages.lsassy.dist
+- python313Packages.minikerberos
+- python313Packages.minikerberos.dist
+- python313Packages.msldap
+- python313Packages.msldap.dist
+- python313Packages.pypykatz
+- python313Packages.pypykatz.dist
+- python313Packages.unidns
+- python313Packages.unidns.dist
+- python313Packages.winsspi
+- python313Packages.winsspi.dist
+- python314Packages.aiosmb
+- python314Packages.aiosmb.dist
+- python314Packages.asyauth
+- python314Packages.asyauth.dist
+- python314Packages.asysocks
+- python314Packages.asysocks.dist
+- python314Packages.badauth
+- python314Packages.badauth.dist
+- python314Packages.badldap
+- python314Packages.badldap.dist
+- python314Packages.bloodyad
+- python314Packages.bloodyad.dist
+- python314Packages.kerbad
+- python314Packages.kerbad.dist
+- python314Packages.lsassy
+- python314Packages.lsassy.dist
+- python314Packages.minikerberos
+- python314Packages.minikerberos.dist
+- python314Packages.msldap
+- python314Packages.msldap.dist
+- python314Packages.pypykatz
+- python314Packages.pypykatz.dist
+- python314Packages.unidns
+- python314Packages.unidns.dist
+- python314Packages.winsspi
+- python314Packages.winsspi.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-### I assert that this issue is relevant for Nixpkgs
+python314Packages.aardwolf
+<pre>  cargo:rustc-check-cfg=cfg(Py_3_13)
+  cargo:rerun-if-env-changed=PYO3_CROSS
+  cargo:rerun-if-env-changed=PYO3_CROSS_LIB_DIR
+  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_VERSION
+  cargo:rerun-if-env-changed=PYO3_CROSS_PYTHON_IMPLEMENTATION
+  cargo:rerun-if-env-changed=PYO3_NO_PYTHON
+  cargo:rerun-if-env-changed=_PYTHON_SYSCONFIGDATA_NAME
+  cargo:rerun-if-env-changed=PYO3_ENVIRONMENT_SIGNATURE
+  cargo:rerun-if-env-changed=PYO3_PYTHON
+  cargo:rerun-if-env-changed=PYO3_PRINT_CONFIG
+  cargo:rerun-if-env-changed=PYO3_USE_ABI3_FORWARD_COMPATIBILITY
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+  --- stderr
+  error: the configured Python interpreter version (3.14) is newer than PyO3&#x27;s maximum supported version (3.13)
+  = help: please check if an updated version of PyO3 is available. Current version: 0.23.5
+  = help: set PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 to suppress this check and build anyway using the stable ABI
+warning: build failed, waiting for other jobs to finish...
+error: `cargo rustc --lib --message-format=json-render-diagnostics --manifest-path aardwolf/utils/rlers/Cargo.toml --target x86_64-unknown-linux-gnu --release -v --features pyo3/extension-module --crate-type cdylib --` failed with code 101
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/475540
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
