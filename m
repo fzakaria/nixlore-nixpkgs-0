@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 4.4.0 -> 4.4.1
-Date: Wed, 31 Dec 2025 10:02:46 +0000
-Message-ID: <474198.merged.1767175366@nixpkgs.nixlore.dev>
-In-Reply-To: <474198@nixpkgs.nixlore.dev>
-References: <474198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] nixos/nextcloud-spreed-signaling: init module
+Date: Wed, 31 Dec 2025 11:17:21 +0000
+Message-ID: <474302.merged.1767179841@nixpkgs.nixlore.dev>
+In-Reply-To: <474302@nixpkgs.nixlore.dev>
+References: <474302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474198
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474302
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cff42484711c7ec445f9e8eb65cb02a4f79af79b.
+Merged into release-25.11 as db4405fc42c82078e5e5db9a0f862757ccedcf23.
