@@ -1,41 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
-Date: Wed, 31 Dec 2025 13:09:57 +0000
-Message-ID: <475183.rc2655381900@nixpkgs.nixlore.dev>
-In-Reply-To: <475183.patch.55ca18efc6ef@nixpkgs.nixlore.dev>
-References: <475183@nixpkgs.nixlore.dev> <475183.patch.55ca18efc6ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: enroll machine only if file exists
+Date: Wed, 31 Dec 2025 13:14:30 +0000
+Message-ID: <475327.c3702192270@nixpkgs.nixlore.dev>
+In-Reply-To: <475327@nixpkgs.nixlore.dev>
+References: <475327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655381900
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475327#issuecomment-3702192270
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src_maven.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src_maven.py
-> @@ -0,0 +1,114 @@
-> [...]
-> +            [
-> +                "nix",
-> +                "--extra-experimental-features",
-> +                "nix-command",
-> +                "build",
-> +                "--out-link",
-> +                root_path,
-> +                f".#jetbrains.{ide.name}.src.src",
-
-Why use the experimental nix-command here? Also, I believe the `.#` flakeref requires the `flakes` experimental feature too.
-
-Also, using `nix build` creates an unnecessary copy-to-store of the current nixpkgs worktree.
-
-It could instead be:
-
-```suggestion
-                "nix-build",
-                "--out-link",
-                root_path,
-                "--attr",
-                f"jetbrains.{ide.name}.src.src",
-```
-
-Which is simpler and avoid copying nixpkgs into the nix-store.
+Could you please give me your email address (see here for the reason: https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors#creating-co-authored-commits-on-github)? Or should I use the `no-reply` address from github ([I'd need to know if you created your github account prior or after 2017](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address))
