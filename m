@@ -1,45 +1,24 @@
-From: "Samuel Holland" <samuel@sholland.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/udev: Copy dmi_memory_id only if installed
-Date: Wed, 31 Dec 2025 01:01:21 +0000
-Message-ID: <475455.patch.ab2bc9944360@nixpkgs.nixlore.dev>
-In-Reply-To: <475455@nixpkgs.nixlore.dev>
-References: <475455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 143.0.3650.80 -> 143.0.3650.96
+Date: Wed, 31 Dec 2025 01:03:03 +0000
+Message-ID: <475456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475455/commits/ab2bc9944360bd1e202d8f70d4814bc579d3566f
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tool is only built on certain architectures that systemd
-enumerates as supporting DMI[1]. Notably, this excludes POWER.
+Bot-based backport to `release-25.05`, triggered by a label in #472320.
 
-[1]: https://github.com/systemd/systemd/blob/v259/meson.build#L1529-L1530
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/services/hardware/udev.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 6e779df94e77..b8e7549b1322 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -462,10 +462,17 @@ in
-       "${config.boot.initrd.systemd.package}/lib/systemd/systemd-udevd"
-       "${config.boot.initrd.systemd.package}/lib/udev/ata_id"
-       "${config.boot.initrd.systemd.package}/lib/udev/cdrom_id"
--      "${config.boot.initrd.systemd.package}/lib/udev/dmi_memory_id"
-       "${config.boot.initrd.systemd.package}/lib/udev/scsi_id"
-       "${config.boot.initrd.systemd.package}/lib/udev/rules.d"
-     ]
-+    ++ lib.optional (
-+      # https://github.com/systemd/systemd/blob/v259/meson.build#L1529-L1530
-+      pkgs.stdenv.hostPlatform.isx86
-+      || pkgs.stdenv.hostPlatform.isAarch
-+      || pkgs.stdenv.hostPlatform.isLoongArch64
-+      || pkgs.stdenv.hostPlatform.isMips
-+      || pkgs.stdenv.hostPlatform.isRiscV64
-+    ) "${config.boot.initrd.systemd.package}/lib/udev/dmi_memory_id"
-     ++ map (x: "${x}/bin") config.boot.initrd.services.udev.binPackages;
- 
-     # Generate the udev rules for the initrd
+GitHub: https://github.com/NixOS/nixpkgs/pull/475456
+base-commit: 7e5349c78ad8d6fea195aa9d2866bbd187f08df0
