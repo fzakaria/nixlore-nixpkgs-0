@@ -1,19 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: protoc-gen-js
-Date: Wed, 31 Dec 2025 17:08:44 +0000
-Message-ID: <475586.c3702531065@nixpkgs.nixlore.dev>
-In-Reply-To: <475586@nixpkgs.nixlore.dev>
-References: <475586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rPackages.rvisidata: fix runtime failure
+Date: Wed, 31 Dec 2025 17:10:44 +0000
+Message-ID: <475659.merged.1767201044@nixpkgs.nixlore.dev>
+In-Reply-To: <475659@nixpkgs.nixlore.dev>
+References: <475659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475586#issuecomment-3702531065
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475659
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, I am able to build this on unstable with a fresh (locally built) bazel_7, but not master.
-
-E.g. on top of #475668 cherry-picked to origin/nixos-usntable commit c0b0e0fddf73fd517c3471e546c0df87a42d53f4, it seems to build for me.
-
-But, I get this error hydra ran into on master.
+Merged into release-25.11 as cf06d442f236a3539e5ae0a78263ad33225c5c7d.
