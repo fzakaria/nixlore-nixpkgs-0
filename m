@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luaossl: fixup build with gcc15
-Date: Wed, 31 Dec 2025 10:39:37 +0000
-Message-ID: <475556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luaossl: fixup build with gcc15
+Date: Wed, 31 Dec 2025 10:39:38 +0000
+Message-ID: <475556.patch.8ca2ed4586a1@nixpkgs.nixlore.dev>
+In-Reply-To: <475556@nixpkgs.nixlore.dev>
+References: <475556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475556/commits/8ca2ed4586a115150fa0d3be6577e4895f6d28cb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/317380691/nixlog/2/tail
 (same for all lua*Packages)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/lua-modules/overrides.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475556
-base-commit: 3a63ddd31d37f39d5dbf58e04d3fdf91358552c5
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 9eecf781a3d1..f663b0fa7682 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -589,7 +589,7 @@ in
+     '';
+   });
+ 
+-  luaossl = prev.luaossl.overrideAttrs (_: {
++  luaossl = prev.luaossl.overrideAttrs (old: {
+     externalDeps = [
+       {
+         name = "CRYPTO";
+@@ -600,6 +600,10 @@ in
+         dep = openssl;
+       }
+     ];
++
++    env = old.env // {
++      NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types"; # for gcc15
++    };
+   });
+ 
+   luaposix = prev.luaposix.overrideAttrs (_: {
