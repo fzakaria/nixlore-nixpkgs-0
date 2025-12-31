@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boinor: init at 0.19.0-unstable-2025-12-27
-Date: Tue, 30 Dec 2025 23:55:59 +0000
-Message-ID: <474693.r3619750285@nixpkgs.nixlore.dev>
-In-Reply-To: <474693@nixpkgs.nixlore.dev>
-References: <474693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
+Date: Wed, 31 Dec 2025 07:26:20 +0000
+Message-ID: <474601.merged.1767165980@nixpkgs.nixlore.dev>
+In-Reply-To: <474601@nixpkgs.nixlore.dev>
+References: <474601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474693#pullrequestreview-3619750285
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 0489aa4e9aba6839217eca178289b19e87cdf114.
