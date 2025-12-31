@@ -1,15 +1,40 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.schedula: 1.5.71 -> 1.5.72
-Date: Wed, 31 Dec 2025 11:25:25 +0000
-Message-ID: <475021.c3702018188@nixpkgs.nixlore.dev>
-In-Reply-To: <475021@nixpkgs.nixlore.dev>
-References: <475021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] matrix-continuwuity: 0.5.0-rc.8.1 -> 0.5.0, nixos/matrix-continuwuity: set TimeoutStartSec to account for database migrations
+Date: Wed, 31 Dec 2025 11:32:47 +0000
+Message-ID: <474852.r3620733691@nixpkgs.nixlore.dev>
+In-Reply-To: <474852@nixpkgs.nixlore.dev>
+References: <474852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475021#issuecomment-3702018188
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474852#pullrequestreview-3620733691
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs https://github.com/NixOS/nixpkgs/pull/475569 first
+Approved.
+
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474852 --additional-package matrix-continuwuity.tests`
+Commit: `4cc92c873940ab30accb8140b813790ccea08b2e`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- matrix-continuwuity
+- matrix-continuwuity.tests.matrix-continuwuity
+- matrix-continuwuity.tests.version
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
