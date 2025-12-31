@@ -1,60 +1,55 @@
-From: "9p4" <9p4@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_wl-kbptr_0.4.0_=E2=86=92_0.4.1?=
-Date: Wed, 31 Dec 2025 00:01:41 +0000
-Message-ID: <475446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: fix build by pinning nodejs to v22
+Date: Wed, 31 Dec 2025 00:04:26 +0000
+Message-ID: <475393.c3700888425@nixpkgs.nixlore.dev>
+In-Reply-To: <475393@nixpkgs.nixlore.dev>
+References: <475393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475446
-X-GitHub-Login: 9p4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475393#issuecomment-3700888425
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Package name
+Command: `nixpkgs-review pr 475393`
+Commit: [`73771abf0a908a41b9105ef2e3862c2eb97326e2`](https://github.com/NixOS/nixpkgs/commit/73771abf0a908a41b9105ef2e3862c2eb97326e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73771abf0a908a41b9105ef2e3862c2eb97326e2..pull/475393/head))
+Merge: [`18a07cbb973905010511be391697794fd3f6d5d7`](https://github.com/NixOS/nixpkgs/commit/18a07cbb973905010511be391697794fd3f6d5d7)
 
-wl-kbptr
-
-### Upstream version
-
-0.4.1
-
-### Nixpkgs version
-
-0.4.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@luftmensch-luftmensch @clementpoiret
+Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/20608323463
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/475446
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
