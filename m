@@ -1,19 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.0 -> 1.35.1
-Date: Wed, 31 Dec 2025 13:48:22 +0000
-Message-ID: <475548.r3620934073@nixpkgs.nixlore.dev>
-In-Reply-To: <475548@nixpkgs.nixlore.dev>
-References: <475548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 143.0.3650.80 -> 143.0.3650.96
+Date: Wed, 31 Dec 2025 13:53:37 +0000
+Message-ID: <475457.r3620940870@nixpkgs.nixlore.dev>
+In-Reply-To: <475457@nixpkgs.nixlore.dev>
+References: <475457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475548#pullrequestreview-3620934073
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475457#pullrequestreview-3620940870
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Updated my server, and it seems to work just fine. So should be OK to merge :)
-
-Reviewed-by: eyJhb <eyJhb@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
