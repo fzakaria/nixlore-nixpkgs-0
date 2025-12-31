@@ -1,35 +1,55 @@
 From: "saylesss88" <saylesss87@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add saylesss88
-Date: Wed, 31 Dec 2025 13:49:41 +0000
-Message-ID: <475605.patch.3e0b2a27be99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdbook-rss-feed: init at 1.3.0
+Date: Wed, 31 Dec 2025 13:49:42 +0000
+Message-ID: <475605.patch.e1995060757f@nixpkgs.nixlore.dev>
 In-Reply-To: <475605@nixpkgs.nixlore.dev>
 References: <475605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475605/commits/3e0b2a27be997e80ea594d7d08afbf1801ab43d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475605/commits/e1995060757fcc441c5ba30514a50acc2ecf5e35
 X-GitHub-Login: saylesss88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/md/mdbook-rss-feed/package.nix | 30 +++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdbook-rss-feed/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 27ec72e63093..7fdf190f7686 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23475,6 +23475,12 @@
-     githubId = 11632726;
-     name = "Arijit Basu";
-   };
-+  saylesss88 = {
-+    email = "saylesss87@proton.me";
-+    github = "saylesss88";
-+    githubId = 209646716;
-+    name = "T. Sawyer";
+diff --git a/pkgs/by-name/md/mdbook-rss-feed/package.nix b/pkgs/by-name/md/mdbook-rss-feed/package.nix
+new file mode 100644
+index 000000000000..dfe10860cce8
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-rss-feed/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-rss-feed";
++  version = "1.3.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-zeI5O4qdQEhh3qmOhT4s3Jdw2GLuWsNjwimchEM1wCU=";
 +  };
-   sb0 = {
-     email = "sb@m-labs.hk";
-     github = "sbourdeauducq";
++
++  cargoHash = "sha256-0+Fe/NJZby0ygSRJLz1WWoG9B5dZmluoXVqzQPtBXSc=";
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "mdBook preprocessor that generates RSS, Atom, and JSON feeds with rich HTML previews, optional full-content entries, and pagination support";
++    mainProgram = "mdbook-rss-feed";
++    homepage = "https://crates.io/crates/mdbook-rss-feed";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.saylesss88 ];
++  };
++}
