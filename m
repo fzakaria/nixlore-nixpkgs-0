@@ -1,43 +1,41 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] surrealdb: move RUSTFLAGS env variables into env for structuredAttrs
-Date: Wed, 31 Dec 2025 10:16:40 +0000
-Message-ID: <475545.patch.482f0f533487@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] tokio-console: move RUSTFLAGS env variables into env for structuredAttrs
+Date: Wed, 31 Dec 2025 10:16:41 +0000
+Message-ID: <475545.patch.ef55e0656664@nixpkgs.nixlore.dev>
 In-Reply-To: <475545@nixpkgs.nixlore.dev>
 References: <475545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545/commits/482f0f53348795123ae22d9cc7d047180f8802c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545/commits/ef55e0656664714caebb139ae24224703f22be0c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fix checkFlags for structuredAttrs
 ---
- pkgs/by-name/su/surrealdb/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/to/tokio-console/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/su/surrealdb/package.nix b/pkgs/by-name/su/surrealdb/package.nix
-index affd7a93ed0a..133674bb10a0 100644
---- a/pkgs/by-name/su/surrealdb/package.nix
-+++ b/pkgs/by-name/su/surrealdb/package.nix
-@@ -26,13 +26,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm .cargo/config.toml
-   '';
+diff --git a/pkgs/by-name/to/tokio-console/package.nix b/pkgs/by-name/to/tokio-console/package.nix
+index daafce25d061..f57ef2d3f986 100644
+--- a/pkgs/by-name/to/tokio-console/package.nix
++++ b/pkgs/by-name/to/tokio-console/package.nix
+@@ -28,13 +28,13 @@ rustPlatform.buildRustPackage rec {
+   ];
  
--  PROTOC = "${protobuf}/bin/protoc";
--  PROTOC_INCLUDE = "${protobuf}/include";
-+  env = {
-+    PROTOC = "${protobuf}/bin/protoc";
-+    PROTOC_INCLUDE = "${protobuf}/include";
+   # uses currently unstable tokio features
+-  RUSTFLAGS = "--cfg tokio_unstable";
++  env.RUSTFLAGS = "--cfg tokio_unstable";
  
--  ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
--  ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-+    ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
-+    ROCKSDB_LIB_DIR = "${rocksdb}/lib";
+   checkFlags = [
+     # tests depend upon git repository at test execution time
+-    "--skip bootstrap"
+-    "--skip config::tests::args_example_changed"
+-    "--skip config::tests::toml_example_changed"
++    "--skip=bootstrap"
++    "--skip=config::tests::args_example_changed"
++    "--skip=config::tests::toml_example_changed"
+   ];
  
--  RUSTFLAGS = "--cfg surrealdb_unstable";
-+    RUSTFLAGS = "--cfg surrealdb_unstable";
-+  };
- 
-   nativeBuildInputs = [
-     pkg-config
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
