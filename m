@@ -1,57 +1,97 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deltachat-desktop: 2.25.3 -> 2.35.0
-Date: Wed, 31 Dec 2025 11:04:56 +0000
-Message-ID: <475564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deltachat-desktop: 2.25.3 -> 2.33.0
+Date: Wed, 31 Dec 2025 11:04:57 +0000
+Message-ID: <475564.patch.4fb8c512fded@nixpkgs.nixlore.dev>
+In-Reply-To: <475564@nixpkgs.nixlore.dev>
+References: <475564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475564/commits/4fb8c512fded859e24142caf905b31e9852a1bb1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.25.3...v2.35.0
+Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.25.3...v2.33.0
 
-Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.35.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.33.0/CHANGELOG.md
+(cherry picked from commit 319fac74eb2b09fa28d5b5fa7abd608852a7f794)
 ---
+ pkgs/by-name/de/deltachat-desktop/package.nix | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475564
-base-commit: 563b563c54bce637ecc82e1f735d13fc2c4c936e
+diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+index 0fb5dad8a701..bc205240938c 100644
+--- a/pkgs/by-name/de/deltachat-desktop/package.nix
++++ b/pkgs/by-name/de/deltachat-desktop/package.nix
+@@ -3,6 +3,7 @@
+   copyDesktopItems,
+   electron_37,
+   fetchFromGitHub,
++  fetchpatch,
+   deltachat-rpc-server,
+   makeDesktopItem,
+   makeWrapper,
+@@ -21,37 +22,46 @@
+ 
+ let
+   deltachat-rpc-server' = deltachat-rpc-server.overrideAttrs rec {
+-    version = "2.25.0";
++    version = "2.33.0";
+     src = fetchFromGitHub {
+       owner = "chatmail";
+       repo = "core";
+       tag = "v${version}";
+-      hash = "sha256-pW1+9aljtnYJmlJOj+m0aQekYO5IsL0fduR7kIAPdN8=";
++      hash = "sha256-4cnYTtm5bQ86BgMOOH5d881ahjuFFOxVuGffRp3Nbw4=";
+     };
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       pname = "chatmail-core";
+       inherit version src;
+-      hash = "sha256-iIC9wE7P2SKeCMtc/hFTRaOGXD2F7kh1TptOoes/Qi0=";
++      hash = "sha256-TOGSvvFKsWshfMqGNEOtjhHcpTJ0FAiK6RigmlT4AFA=";
+     };
+   };
+   electron = electron_37;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deltachat-desktop";
+-  version = "2.25.3";
++  version = "2.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xaeO1mHqJJwEMAuuzlKnFP9TiPYPygGAV+26QdXoAxk=";
++    hash = "sha256-PA2Faq1AmFxxizN1+NDYRB3uFI2bXdGshtyfHwY2btM=";
+   };
+ 
++  patches = [
++    # https://github.com/deltachat/deltachat-desktop/pull/5854
++    (fetchpatch {
++      name = "dont-load-env-file-in-production.patch";
++      url = "https://github.com/deltachat/deltachat-desktop/commit/e0eca1672b2f0c951b96c1e921219d2a4a4dbcb0.patch";
++      hash = "sha256-/Dc8VjdF10qJOrEa0dJeBib+R+8kb5yD4/iKt9/VnBA=";
++    })
++  ];
++
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_9;
+-    fetcherVersion = 1;
+-    hash = "sha256-aih6WusKV44Wu9eF8te5t/liEcPB1pnYRganlJSSnXg=";
++    fetcherVersion = 2;
++    hash = "sha256-4BAcCzPZbCjUfHTnJ98TzcfI5UnfMmGdbdvCFaQNNsk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -86,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+       = ${lib.versions.major electron.version} \
+       || (echo 'error: electron version doesn not match package-lock.json' && exit 1)
+ 
+-    pnpm -w build:electron
++    pnpm --filter=@deltachat-desktop/target-electron build4production
+ 
+     pnpm --filter=@deltachat-desktop/target-electron pack:generate_config
+     pnpm --filter=@deltachat-desktop/target-electron pack:patch-node-modules
