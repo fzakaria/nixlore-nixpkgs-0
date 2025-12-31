@@ -1,20 +1,55 @@
-From: "vaelendev" <vaelendev@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD Radeon RX 6700 GPU timeout and Vulkan ICD discovery failure on NixOS
-Date: Wed, 31 Dec 2025 21:42:28 +0000
-Message-ID: <475609.c3702937552@nixpkgs.nixlore.dev>
-In-Reply-To: <475609@nixpkgs.nixlore.dev>
-References: <475609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] superseedr: init at 0.9.29
+Date: Wed, 31 Dec 2025 21:49:27 +0000
+Message-ID: <475721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475609#issuecomment-3702937552
-X-GitHub-Login: vaelendev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475721
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OrgunTheExplorer 
-From my research AMDVLK is discontinued on NixOS 25.11, so Mesa/RADV is the only AMD Vulkan driver available.
+Superseedr is a modern Rust BitTorrent client featuring a high-performance terminal UI, real-time swarm observability, secure VPN-aware Docker setups, and zero manual network configuration. It is fast, privacy-oriented, and built for both desktop users and homelab/server workflows.
 
-Important detail: when running under steam-run, or Steam, I do not need to force VK_ICD_FILENAMES. Vulkan is found automatically in those environments, however, the result is still the same: the first launch works, and on the 2nd or 3rd launch the GPU hits a ring timeout and resets in loop and i need to force restart trough the power button.
+## Things done
 
-Regardless of the environment or how Vulkan is discovered, the issue consistently occurs: the first launch works, but subsequent launches result in GPU ring timeouts and resets, pointing clearly to RADV + amdgpu + kernel instability on NixOS, not ICD selection or missing AMDVLK.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475721
+base-commit: c3d6e5f1326e377e8be5f9a84214cd934f777815
