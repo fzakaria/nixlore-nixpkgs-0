@@ -1,18 +1,22 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildComposerProject2: nondeterministic output when doing github fallback
-Date: Wed, 31 Dec 2025 19:00:45 +0000
-Message-ID: <475465.c3702723014@nixpkgs.nixlore.dev>
-In-Reply-To: <475465@nixpkgs.nixlore.dev>
-References: <475465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.5.1 -> 2.5.2
+Date: Wed, 31 Dec 2025 19:22:49 +0000
+Message-ID: <475233.rc2655801225@nixpkgs.nixlore.dev>
+In-Reply-To: <475233.patch.736236ab0989@nixpkgs.nixlore.dev>
+References: <475233@nixpkgs.nixlore.dev> <475233.patch.736236ab0989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475465#issuecomment-3702723014
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475233#discussion_r2655801225
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think github ends up changing the downloaded source based on things like .git or .gitattributes, thus changing the hash. A clean way around this isn't immediately obvious to me. But the current behavior is confusing because it will lead to weird failures where you think you've got a mismatched hash but you actually don't. There's two possibilities I can think of:
+> diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+> @@ -124,12 +126,18 @@ buildPythonPackage rec {
+>    # as there is no "script" to wrap.
+>    doCheck = stdenv.hostPlatform.isDarwin;
+>  
+> +  # pytestFlags = [ "--timeout=30" ];
 
-- We can drop `git` from the path when running composer, so it errors out? That seems like a better outcome than "succeeding" but having a mismatched hash.
-- We could make git the default instead of dist. Then, we could pull curl from the path beforehand to ensure consistency
+@GaetanLepage should we remove this?
