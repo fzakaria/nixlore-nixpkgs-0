@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: separate completion and integration cleanly, for real
-Date: Wed, 31 Dec 2025 09:05:21 +0000
-Message-ID: <474955.rc2655052923@nixpkgs.nixlore.dev>
-In-Reply-To: <474955.rc2654980696@nixpkgs.nixlore.dev>
-References: <474955@nixpkgs.nixlore.dev> <474955.rc2654980696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gpgme: remove -unknown suffix from pkgconfig version, add meta.pkgConfigModules
+Date: Wed, 31 Dec 2025 10:25:28 +0000
+Message-ID: <475048.merged.1767176728@nixpkgs.nixlore.dev>
+In-Reply-To: <475048@nixpkgs.nixlore.dev>
+References: <475048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474955#discussion_r2655052923
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-> @@ -43,16 +43,26 @@ let
-> [...]
-> +          }
-> +        ' television/utils/shell/completion.$shell completion.$shell
-> +
-> +        installShellCompletion --cmd tv completion_pure.$shell
-> +      done
-> +
-> +      # nushell doesn't contain regular completion for now
-> +      "$out/bin/tv" init nu > $out/share/television/completion.nu
-
-> The package installs the complete.nu in ~/.nix-profile/share/television/completion.nu, and Nushell will source it automatically
-
-Really? Shouldn't it be loaded from `share/nushell/vendor/autoload/tv.nu`?
+Merged into staging as ef4aadb9a7f97c309ff9dfbb14dd94d5d3586d9f.
