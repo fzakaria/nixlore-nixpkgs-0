@@ -1,32 +1,15 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dependency-track: fix fetchedMavenDeps hash
-Date: Wed, 31 Dec 2025 13:33:44 +0000
-Message-ID: <475603.patch.6fbf41857b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <475603@nixpkgs.nixlore.dev>
-References: <475603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: fix cross-compile with gcc 15
+Date: Wed, 31 Dec 2025 13:35:14 +0000
+Message-ID: <475599.c3702223785@nixpkgs.nixlore.dev>
+In-Reply-To: <475599@nixpkgs.nixlore.dev>
+References: <475599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475603/commits/6fbf41857b7e8eacda0bad4dcfe380c39666538f
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475599#issuecomment-3702223785
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sha256-HZK/o/RMbMj7OUfucizO5/LpJhwNhHfwbyvUOcO13dA= -> sha256-Y4imt+eB9KrLN6f1X5CqYoj0FiGU/6ST79R5tK4rWw4=
----
- pkgs/by-name/de/dependency-track/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/de/dependency-track/package.nix b/pkgs/by-name/de/dependency-track/package.nix
-index c6bafecd78fa..5b6596206277 100644
---- a/pkgs/by-name/de/dependency-track/package.nix
-+++ b/pkgs/by-name/de/dependency-track/package.nix
-@@ -65,7 +65,7 @@ maven.buildMavenPackage rec {
-   '';
- 
-   mvnJdk = jre_headless;
--  mvnHash = "sha256-HZK/o/RMbMj7OUfucizO5/LpJhwNhHfwbyvUOcO13dA=";
-+  mvnHash = "sha256-Y4imt+eB9KrLN6f1X5CqYoj0FiGU/6ST79R5tK4rWw4=";
-   manualMvnArtifacts = [ "com.coderplus.maven.plugins:copy-rename-maven-plugin:1.0.1" ];
-   buildOffline = true;
- 
+hm it seems that nix-prefetch doesn’t quite work with fetchPatch. fixed now
