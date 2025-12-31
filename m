@@ -1,53 +1,24 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@pyxel.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privoxy: 3.0.34 -> 4.0.0
-Date: Wed, 31 Dec 2025 15:54:09 +0000
-Message-ID: <475640.patch.c3967d78ad3b@nixpkgs.nixlore.dev>
-In-Reply-To: <475640@nixpkgs.nixlore.dev>
-References: <475640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cppcms: fix build with cmake4
+Date: Wed, 31 Dec 2025 15:54:31 +0000
+Message-ID: <475641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475640/commits/c3967d78ad3b22669a45a89de296ccdbd4c2ba55
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Privoxy 3.0.34 fails with the GCC update
-(https://github.com/NixOS/nixpkgs/pull/471587).
+Bot-based backport to `release-25.11`, triggered by a label in #475613.
 
-Privoxy 4.0.0 seems to build and work fine.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-See https://github.com/NixOS/nixpkgs/issues/475479
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/tools/networking/privoxy/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
-index 4ce3c3892425..646eef378047 100644
---- a/pkgs/tools/networking/privoxy/default.nix
-+++ b/pkgs/tools/networking/privoxy/default.nix
-@@ -16,22 +16,13 @@
- stdenv.mkDerivation rec {
- 
-   pname = "privoxy";
--  version = "3.0.34";
-+  version = "4.0.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/ijbswa/Sources/${version}%20%28stable%29/${pname}-${version}-stable-src.tar.gz";
--    sha256 = "sha256-5sy8oWVvTmFrRlf4UU4zpw9ml+nXKUNWV3g5Mio8XSw=";
-+    sha256 = "sha256-wI4roASTBwF7+dimPdKg37lqoM3rNK4Ad3bmPrpiom8=";
-   };
- 
--  # Patch to fix socks4 and socks4a support under glibc's source fortification
--  # (enabled by default since glibc 2.38-0)
--  patches = [
--    (fetchpatch {
--      url = "https://www.privoxy.org/gitweb/?p=privoxy.git;a=commitdiff_plain;h=19d7684ca10f6c1279568aa19e9a9da2276851f1";
--      sha256 = "sha256-bCb0RUVrWeGfqZYFHXDEEx+76xiNyVqehtLvk9C1j+4=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     w3m
+GitHub: https://github.com/NixOS/nixpkgs/pull/475641
+base-commit: 86ec6e6be86c512e063421e07cb249df7fe06f0b
