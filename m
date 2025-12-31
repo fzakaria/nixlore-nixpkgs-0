@@ -1,15 +1,19 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
-Date: Wed, 31 Dec 2025 20:09:07 +0000
-Message-ID: <472119.c3702838161@nixpkgs.nixlore.dev>
-In-Reply-To: <472119@nixpkgs.nixlore.dev>
-References: <472119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.8.1 -> 5.8.2
+Date: Wed, 31 Dec 2025 20:35:51 +0000
+Message-ID: <472286.r3621414398@nixpkgs.nixlore.dev>
+In-Reply-To: <472286@nixpkgs.nixlore.dev>
+References: <472286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#issuecomment-3702838161
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472286#pullrequestreview-3621414398
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should really merge this as soon as possible, otherwise we break 12 out of 19 plugins that depend on nvim-treesitter (12 plugins still depend on the master branch, others are updated)
+Approved.
+
+Tested on aarch64-linux
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
