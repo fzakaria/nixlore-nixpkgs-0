@@ -1,20 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amphetype: modernize
-Date: Wed, 31 Dec 2025 13:30:35 +0000
-Message-ID: <475600.rc2655407184@nixpkgs.nixlore.dev>
-In-Reply-To: <475600.rc2655403958@nixpkgs.nixlore.dev>
-References: <475600@nixpkgs.nixlore.dev> <475600.rc2655403958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex: fix cross-compile with gcc 15
+Date: Wed, 31 Dec 2025 13:30:56 +0000
+Message-ID: <475599.c3702217086@nixpkgs.nixlore.dev>
+In-Reply-To: <475599@nixpkgs.nixlore.dev>
+References: <475599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475600#discussion_r2655407184
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475599#issuecomment-3702217086
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amphetype/package.nix b/pkgs/by-name/am/amphetype/package.nix
-> @@ -1,7 +1,7 @@
->  {
-> +  lib,
-
-No strict convention, just common preference that lib comes as first argumet for better readability
+not sure why i was thinking 17 originally ^^'
