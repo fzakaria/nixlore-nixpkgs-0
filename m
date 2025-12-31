@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpsd: 3.27.2 -> 3.27.3
-Date: Wed, 31 Dec 2025 18:09:19 +0000
-Message-ID: <475688.patch.3087d881c1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <475688@nixpkgs.nixlore.dev>
-References: <475688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2025-12-10 -> 2.20220925.4.0a-unstable-2025-12-30
+Date: Wed, 31 Dec 2025 18:10:23 +0000
+Message-ID: <475663.r3621259378@nixpkgs.nixlore.dev>
+In-Reply-To: <475663@nixpkgs.nixlore.dev>
+References: <475663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475688/commits/3087d881c1a1220a9c3ba0dc195d428a8d7958c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475663#pullrequestreview-3621259378
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpsd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gp/gpsd/package.nix b/pkgs/by-name/gp/gpsd/package.nix
-index 32273a388b1b..028ab4931ba9 100644
---- a/pkgs/by-name/gp/gpsd/package.nix
-+++ b/pkgs/by-name/gp/gpsd/package.nix
-@@ -35,11 +35,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpsd";
--  version = "3.27.2";
-+  version = "3.27.3";
- 
-   src = fetchurl {
-     url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-67Zu2SAYt5zsiO+2DjWllpJe70ZQLPA9b/CupjbudGE=";
-+    sha256 = "sha256-pNhbZ3l1Iq6GEZWLX9oLtn5JIa/ia9U+HS/wpBWNrMs=";
-   };
- 
-   # TODO: render & install HTML documentation using asciidoctor
+## `nixpkgs-review` result for [#475663](https://github.com/NixOS/nixpkgs/pull/475663)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475663`
+Commit: [`4cd3c383938be42096a67da7d2e97e7736cf2c85`](https://github.com/NixOS/nixpkgs/commit/4cd3c383938be42096a67da7d2e97e7736cf2c85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4cd3c383938be42096a67da7d2e97e7736cf2c85..pull/475663/head))
+Merge: [`36c621fd873f9f8eda05b52b438cbec3698f4e47`](https://github.com/NixOS/nixpkgs/commit/36c621fd873f9f8eda05b52b438cbec3698f4e47)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/20624084827
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- re-isearch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- re-isearch
+
+---
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
