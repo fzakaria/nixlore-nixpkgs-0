@@ -1,17 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.20 -> 0.9.21
-Date: Wed, 31 Dec 2025 01:27:06 +0000
-Message-ID: <475440.r3619944726@nixpkgs.nixlore.dev>
-In-Reply-To: <475440@nixpkgs.nixlore.dev>
-References: <475440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agorakit: fix composerVendor hash
+Date: Wed, 31 Dec 2025 01:29:45 +0000
+Message-ID: <475448.r3619954176@nixpkgs.nixlore.dev>
+In-Reply-To: <475448@nixpkgs.nixlore.dev>
+References: <475448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475440#pullrequestreview-3619944726
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475448#pullrequestreview-3619954176
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+thanks. diff lgtm
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
