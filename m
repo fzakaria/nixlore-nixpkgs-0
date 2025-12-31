@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Witrant" <mike+nixpkgs@lepton.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] autokey: fix missing imghdr dependency
-Date: Wed, 31 Dec 2025 16:56:45 +0000
-Message-ID: <475669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autokey: fix missing imghdr dependency
+Date: Wed, 31 Dec 2025 16:56:46 +0000
+Message-ID: <475669.patch.c760fcb69c99@nixpkgs.nixlore.dev>
+In-Reply-To: <475669@nixpkgs.nixlore.dev>
+References: <475669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475669/commits/c760fcb69c9957afd038c2b6535f066d3558bb2e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475309.
+Fixes https://github.com/NixOS/nixpkgs/issues/456801
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 76282a59c27f1692d9426e64c29cdde730287c41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475669
-base-commit: 22bde070c415b23541be90b5be3ff697f933448a
+ pkgs/by-name/au/autokey/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/au/autokey/package.nix b/pkgs/by-name/au/autokey/package.nix
+index 43779249f897..6856747f2aca 100644
+--- a/pkgs/by-name/au/autokey/package.nix
++++ b/pkgs/by-name/au/autokey/package.nix
+@@ -47,6 +47,7 @@ python3Packages.buildPythonApplication rec {
+     xlib
+     pygobject3
+     packaging
++    standard-imghdr
+   ];
+ 
+   runtimeDeps = [
