@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] falcon: fix build with cmake4
-Date: Wed, 31 Dec 2025 15:53:52 +0000
-Message-ID: <475638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] falcon: fix build with cmake4
+Date: Wed, 31 Dec 2025 15:53:53 +0000
+Message-ID: <475638.patch.55cb6608ba17@nixpkgs.nixlore.dev>
+In-Reply-To: <475638@nixpkgs.nixlore.dev>
+References: <475638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475638/commits/55cb6608ba176adf4390ad97d9f1ce77b40983fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475631.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 82d7f75791b95225882da6c33fe4cfffb6d4a639)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475638
-base-commit: 86ec6e6be86c512e063421e07cb249df7fe06f0b
+ pkgs/by-name/fa/falcon/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/fa/falcon/package.nix b/pkgs/by-name/fa/falcon/package.nix
+index 156aff2f6507..f511b92ae385 100644
+--- a/pkgs/by-name/fa/falcon/package.nix
++++ b/pkgs/by-name/fa/falcon/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   pkg-config,
+   pcre,
+@@ -20,6 +21,15 @@ stdenv.mkDerivation {
+     hash = "sha256-0yLhwDVFNbfiW23hNxrvItCCkyaOvEbFSg1ZQuJvhIs=";
+   };
+ 
++  patches = [
++    # part of https://github.com/falconpl/falcon/pull/11
++    (fetchpatch {
++      name = "bump-minimum-cmake-required-version.patch";
++      url = "https://github.com/falconpl/falcon/commit/a1f4fa1607249b0356c2cd2c54134cb3dc2dc231.patch";
++      hash = "sha256-oYLB+71/oan2MOyHTr/IpgDwik+T8ToP1q7AroaBq1g=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
