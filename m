@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coreutils: add mdaniels5757 as co-maintainer
-Date: Wed, 31 Dec 2025 21:49:51 +0000
-Message-ID: <475701.c3702943971@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 21:50:12 +0000
+Message-ID: <475701.c3702944266@nixpkgs.nixlore.dev>
 In-Reply-To: <475701@nixpkgs.nixlore.dev>
 References: <475701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475701#issuecomment-3702943971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475701#issuecomment-3702944266
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh god
+Tsym for your work @mdaniels5757
