@@ -1,23 +1,50 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-10-31 -> 0-unstable-2025-12-27
-Date: Wed, 31 Dec 2025 15:29:49 +0000
-Message-ID: <475611.rc2655554139@nixpkgs.nixlore.dev>
-In-Reply-To: <475611.rc2655489965@nixpkgs.nixlore.dev>
-References: <475611@nixpkgs.nixlore.dev> <475611.rc2655489965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibis-framework: fix on python>=3.14
+Date: Wed, 31 Dec 2025 15:33:53 +0000
+Message-ID: <475621.c3702399395@nixpkgs.nixlore.dev>
+In-Reply-To: <475621@nixpkgs.nixlore.dev>
+References: <475621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475611#discussion_r2655554139
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475621#issuecomment-3702399395
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -928,7 +928,7 @@ https://github.com/theHamsta/nvim-treesitter-pairs/,HEAD,
->  https://github.com/eddiebergman/nvim-treesitter-pyfold/,,
->  https://github.com/nvim-treesitter/nvim-treesitter-refactor/,,
->  https://github.com/PaterJason/nvim-treesitter-sexp/,HEAD,
-> -https://github.com/nvim-treesitter/nvim-treesitter-textobjects/,,
-> +https://github.com/nvim-treesitter/nvim-treesitter-textobjects/,main,
+## `nixpkgs-review` result
 
-Is there a need for the legacy version? I've been using the `main` version with nvim-treesitter `master` and it works fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475621 --package python314Packages.ibis-framework --package python3Packages.ibis-framework`
+Commit: `898e3c8a58c208962c63ed225df4e1270e174292`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.ibis-framework
+- python314Packages.ibis-framework.dist (python314Packages.ibis-framework.dist.dist)
+- python3Packages.ibis-framework
+- python3Packages.ibis-framework.dist (python3Packages.ibis-framework.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.ibis-framework
+- python314Packages.ibis-framework.dist (python314Packages.ibis-framework.dist.dist)
+- python3Packages.ibis-framework
+- python3Packages.ibis-framework.dist (python3Packages.ibis-framework.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.ibis-framework
+- python314Packages.ibis-framework.dist (python314Packages.ibis-framework.dist.dist)
+- python3Packages.ibis-framework
+- python3Packages.ibis-framework.dist (python3Packages.ibis-framework.dist.dist)
