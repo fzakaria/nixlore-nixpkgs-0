@@ -1,99 +1,17 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.foreign-env: 0-unstable-2020-02-09 -> 0-unstable-2023-08-23
-Date: Wed, 31 Dec 2025 03:13:02 +0000
-Message-ID: <475471.patch.abc0fe3fa48f@nixpkgs.nixlore.dev>
-In-Reply-To: <475471@nixpkgs.nixlore.dev>
-References: <475471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yazi: refactor settings
+Date: Wed, 31 Dec 2025 03:14:25 +0000
+Message-ID: <475151.r3620137921@nixpkgs.nixlore.dev>
+In-Reply-To: <475151@nixpkgs.nixlore.dev>
+References: <475151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475471/commits/abc0fe3fa48fe373163f2c1068bf289a895a1c25
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475151#pullrequestreview-3620137921
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fish/plugins/foreign-env/default.nix      | 22 ++++++++----------
- .../suppress-harmless-warnings.patch          | 23 -------------------
- 2 files changed, 9 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch
+Approved.
 
-diff --git a/pkgs/shells/fish/plugins/foreign-env/default.nix b/pkgs/shells/fish/plugins/foreign-env/default.nix
-index fe1713f991e0..287009acce4d 100644
---- a/pkgs/shells/fish/plugins/foreign-env/default.nix
-+++ b/pkgs/shells/fish/plugins/foreign-env/default.nix
-@@ -1,36 +1,32 @@
- {
-+  bash,
-   lib,
-   buildFishPlugin,
-   fetchFromGitHub,
--  gnused,
--  bash,
--  coreutils,
- }:
- 
- buildFishPlugin {
-   pname = "foreign-env";
--  version = "0-unstable-2020-02-09";
-+  version = "0-unstable-2023-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "oh-my-fish";
-     repo = "plugin-foreign-env";
--    rev = "dddd9213272a0ab848d474d0cbde12ad034e65bc";
--    sha256 = "00xqlyl3lffc5l0viin1nyp819wf81fncqyz87jx8ljjdhilmgbs";
-+    rev = "7f0cf099ae1e1e4ab38f46350ed6757d54471de7";
-+    hash = "sha256-4+k5rSoxkTtYFh/lEjhRkVYa2S4KEzJ/IJbyJl+rJjQ=";
-   };
- 
--  patches = [ ./suppress-harmless-warnings.patch ];
--
-   preInstall = ''
--    sed -e "s|sed|${gnused}/bin/sed|" \
--        -e "s|bash|${bash}/bin/bash|" \
--        -e "s|\| tr|\| ${coreutils}/bin/tr|" \
--        -i functions/*
-+    sed -i -e "s|bash|${lib.getExe bash}|" functions/fenv.main.fish
-   '';
- 
-   meta = {
-     description = "Foreign environment interface for Fish shell";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jgillich ];
-+    maintainers = with lib.maintainers; [
-+      jgillich
-+      prince213
-+    ];
-     platforms = with lib.platforms; unix;
-   };
- }
-diff --git a/pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch b/pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch
-deleted file mode 100644
-index 6eed35152120..000000000000
---- a/pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
--diff --git a/functions/fenv.apply.fish b/functions/fenv.apply.fish
--index 34a25e3..3d94135 100644
----- a/functions/fenv.apply.fish
--+++ b/functions/fenv.apply.fish
--@@ -27,11 +27,17 @@ function fenv.apply
--     for variable in $variables
--         set key (echo $variable | sed 's/=.*//')
--         set value (echo $variable | sed 's/[^=]*=//')
--+        set ignore PATH _
-- 
--         if test "$key" = 'PATH'
--           set value (echo $value | tr ':' '\n')
--         end
-- 
---        set -g -x $key $value
--+        if contains $key $ignore
--+          set -g -x $key $value 2>/dev/null
--+        else
--+          set -g -x $key $value
--+        end
--+
--     end
-- end
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
