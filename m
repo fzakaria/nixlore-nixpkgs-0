@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcppt: 4.2.1 -> 5.0.0
-Date: Wed, 31 Dec 2025 16:57:12 +0000
-Message-ID: <472381.merged.1767200232@nixpkgs.nixlore.dev>
-In-Reply-To: <472381@nixpkgs.nixlore.dev>
-References: <472381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter-legacy: init
+Date: Wed, 31 Dec 2025 20:09:07 +0000
+Message-ID: <472119.c3702838161@nixpkgs.nixlore.dev>
+In-Reply-To: <472119@nixpkgs.nixlore.dev>
+References: <472119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472119#issuecomment-3702838161
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c751f5de9f50e09a2bb54f6b869b0f2cd8dc609.
+We should really merge this as soon as possible, otherwise we break 12 out of 19 plugins that depend on nvim-treesitter (12 plugins still depend on the master branch, others are updated)
