@@ -1,19 +1,28 @@
-From: "michalrus" <michalrus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 2 - 2025-12-27
-Date: Wed, 31 Dec 2025 11:15:11 +0000
-Message-ID: <475079.c3702003245@nixpkgs.nixlore.dev>
-In-Reply-To: <475079@nixpkgs.nixlore.dev>
-References: <475079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.11]_temporal:_1.29.1_?= =?utf-8?q?=E2=86=92_1.29.2?=
+Date: Wed, 31 Dec 2025 11:25:52 +0000
+Message-ID: <475551.c3702018826@nixpkgs.nixlore.dev>
+In-Reply-To: <475551@nixpkgs.nixlore.dev>
+References: <475551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475079#issuecomment-3702003245
-X-GitHub-Login: michalrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475551#issuecomment-3702018826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+@jpds wants to merge this PR.
 
-A mini-reminder that users currently can’t print from graphical interfaces on the latest `nixos-25.11` – since CUPS 2.4.15 released a bug:
-* https://github.com/OpenPrinting/cups/issues/1429
-* https://github.com/NixOS/nixpkgs/issues/473491
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpds is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
