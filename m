@@ -1,17 +1,27 @@
 From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/qui: init service
-Date: Wed, 31 Dec 2025 09:13:05 +0000
-Message-ID: <472934.c3701800843@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 09:19:36 +0000
+Message-ID: <472934.c3701810868@nixpkgs.nixlore.dev>
 In-Reply-To: <472934@nixpkgs.nixlore.dev>
 References: <472934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#issuecomment-3701800843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472934#issuecomment-3701810868
 X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in the [comment thread](https://github.com/NixOS/nixpkgs/pull/472934/changes#r2655055507) the current state of the module is enough for the initial merge. Even though there are some rough edges when trying to run [external programs](https://github.com/autobrr/qui/blob/main/internal/api/handlers/EXTERNAL_PROGRAMS.md).
+## `nixpkgs-review` result
 
-In a future PR we could look into improving support for the external programs functionality.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472934 --package nixosTests.qui`
+Commit: `28bb1c7f34f9b61958cacf1b5fad1c303ff0507b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.qui
