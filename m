@@ -1,99 +1,30 @@
-From: "Borgvall" <Borgvall@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/services.printing: GTK applications freeze when opening print dialog on NixOS 25.11 (CUPS) - CLI printing works
-Date: Wed, 31 Dec 2025 15:57:27 +0000
-Message-ID: <475644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaossl: fixup build with gcc15
+Date: Wed, 31 Dec 2025 15:57:28 +0000
+Message-ID: <475556.c3702432996@nixpkgs.nixlore.dev>
+In-Reply-To: <475556@nixpkgs.nixlore.dev>
+References: <475556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475644
-X-GitHub-Login: Borgvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475556#issuecomment-3702432996
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 475556 -p luaPackages.luaossl`
+Commit: [`8ca2ed4586a115150fa0d3be6577e4895f6d28cb`](https://github.com/NixOS/nixpkgs/commit/8ca2ed4586a115150fa0d3be6577e4895f6d28cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ca2ed4586a115150fa0d3be6577e4895f6d28cb..pull/475556/head))
+Merge: [`ed19d7120ae45357b2fcd9ac98e1caa2a18e60df`](https://github.com/NixOS/nixpkgs/commit/ed19d7120ae45357b2fcd9ac98e1caa2a18e60df)
 
-I am experiencing an issue on NixOS 25.11 where GTK-based applications (Firefox, Evince/Papers, etc.) freeze indefinitely when attempting to open the print dialog.
-
-The underlying printing system seems fully functional, as printing via the command line (lpr) works perfectly with the exact same CUPS queue. This suggests a problem specifically in the interaction between GTK (or libcups used by GTK) and the CUPS daemon/network backend in the current stable channel.
-
-### Steps to reproduce
-
-1.    Setup a network printer (HP OfficeJet 6950 in my case) on NixOS 25.11.
-
-2.    Configure the printer using socket://<IP>:9100 to rule out IPP/TLS handshake issues.
-
-3.    Verify printing works via terminal: lpr -P <PrinterName> test.pdf (Successful).
-
-4.    Open a GTK application (Firefox, Evince or Gnome Papers).
-
-5.    Attempt to print.
-
-6.    *Result*: The application hangs/freezes immediately. The print dialog either does not appear (Papers)  or appears but is unresponsive (Evince), or appears, but hangs, when the print-button is pressed.
-
-### Expected behaviour
-
-The print dialog should open, query the printer capabilities, and submit the job, just like lpr does.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- have performed extensive troubleshooting to isolate the issue:
-
- *   Network/Hardware: The printer works fine from other distros (Fedora 43) and from NixOS via lpr.
-
- *   Protocols tried: tried both ipp:// and socket://. The freeze happens with both in the GUI.
-
- *   Drivers tried:
-
-     -   hpcups (HPLIP 3.25.2)
-
-      -  Generic PCL 6
-
-      -  Result: lpr works with both, GUI freezes with both.
-
- *   Firewall: Tested with networking.firewall.enable = false; -> Issue persists.
-
- *   AppArmor: Tested with security.apparmor.enable = false; -> Issue persists.
-
- *   DNS: Added printer IP to /etc/hosts to rule out DNS timeouts -> Issue persists.
-
-  *  SNMP: Disabled SNMP on the printer queue (lpadmin -p ... -o snmp-enabled=false) -> Issue persists.
-
-### Notify maintainers
-
-@matthewbauer
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20622407453
 
 ---
+### `aarch64-darwin` (sandbox = relaxed)
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/475644
+- luaPackages.luaossl
