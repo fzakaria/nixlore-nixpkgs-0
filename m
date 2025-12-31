@@ -1,55 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Dele=C5=84kec?= <lotte@chir.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinny-unwrapped: use nodejs-22
-Date: Wed, 31 Dec 2025 15:59:19 +0000
-Message-ID: <475645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny-unwrapped: use nodejs-22
+Date: Wed, 31 Dec 2025 15:59:20 +0000
+Message-ID: <475645.patch.363fd7e4df4e@nixpkgs.nixlore.dev>
+In-Reply-To: <475645@nixpkgs.nixlore.dev>
+References: <475645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475645/commits/363fd7e4df4e953244142ba83a2465178317dff1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The (version of?) node-sass it uses doesn’t support nodejs-24, so let’s lock it to nodejs 22
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The (version of?) node-sass it uses doesn’t support nodejs-24, so let’s
+lock it to nodejs 22
 ---
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475645
-base-commit: 9abe5f9734d1bd9ea5746ef53ef3851eaf0c0430
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 42a1e2e9e47d..111fd54dd3ed 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -6,6 +6,7 @@
+   python3,
+   pkg-config,
+   pixman,
++  nodejs_22,
+   cairo,
+   pango,
+   stdenv,
+@@ -22,6 +23,8 @@ buildNpmPackage rec {
+     hash = "sha256-RPFEquxMRnNW+L6azcDmrIKXG27DAF2PxDmSB3ErOHk=";
+   };
+ 
++  nodejs = nodejs_22;
++
+   npmDepsHash = "sha256-h4Ipmmo0Jf6/rzCAKtLLCYrUi1anVKZSgy/kcEKDQJg=";
+ 
+   nativeBuildInputs = [
