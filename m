@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] runtimeShellPackage: drop
-Date: Wed, 31 Dec 2025 11:08:39 +0000
-Message-ID: <474932.closed.1767179319@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 11:08:40 +0000
+Message-ID: <474932.reopened.1767179320@nixpkgs.nixlore.dev>
 In-Reply-To: <474932@nixpkgs.nixlore.dev>
 References: <474932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
