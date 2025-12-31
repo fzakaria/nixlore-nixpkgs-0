@@ -1,41 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.google-cloud-logging: 3.12.1 -> 3.13.0
-Date: Wed, 31 Dec 2025 09:29:50 +0000
-Message-ID: <475521.patch.d905f0f3af48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.google-cloud-logging: remove disabled
+Date: Wed, 31 Dec 2025 09:29:51 +0000
+Message-ID: <475521.patch.954be37f84cc@nixpkgs.nixlore.dev>
 In-Reply-To: <475521@nixpkgs.nixlore.dev>
 References: <475521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475521/commits/d905f0f3af4839631fa09b4d825f33ff19006b4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475521/commits/954be37f84cced5ebdcfcca339eb192161e54da1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-logging/blob/v3.13.0/CHANGELOG.md
 ---
- .../python-modules/google-cloud-logging/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-cloud-logging/default.nix            | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index 0f768c08a982..ef67536e6fa7 100644
+index ef67536e6fa7..6dccc4cdb373 100644
 --- a/pkgs/development/python-modules/google-cloud-logging/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-logging";
--  version = "3.12.1";
-+  version = "3.13.0";
+@@ -17,7 +17,6 @@
+   protobuf,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pythonOlder,
+   rich,
+   setuptools,
+ }:
+@@ -27,8 +26,6 @@ buildPythonPackage rec {
+   version = "3.13.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
+-
    src = fetchPypi {
      pname = "google_cloud_logging";
      inherit version;
--    hash = "sha256-Nu/II5hQVbIDkE6D4cj5+ZmzxkJwvNo51XOGyk7/1ng=";
-+    hash = "sha256-Oq4Fc7GhpPWezfRXH054gbWCO9Ep/kaVYcHEmn+opME=";
-   };
- 
-   build-system = [ setuptools ];
