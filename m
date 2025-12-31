@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various: pin to nodejs 22 to fix build
-Date: Wed, 31 Dec 2025 14:04:52 +0000
-Message-ID: <475485.c3702267046@nixpkgs.nixlore.dev>
-In-Reply-To: <475485@nixpkgs.nixlore.dev>
-References: <475485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 143.0.3650.80 -> 143.0.3650.96
+Date: Wed, 31 Dec 2025 14:08:58 +0000
+Message-ID: <475456.r3620959573@nixpkgs.nixlore.dev>
+In-Reply-To: <475456@nixpkgs.nixlore.dev>
+References: <475456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475485#issuecomment-3702267046
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475456#pullrequestreview-3620959573
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i fixed activitywatch in #475608, is this pr prefered?
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
