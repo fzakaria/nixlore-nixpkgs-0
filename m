@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nixpkgs-plugin-update: improve commit message generation
-Date: Wed, 31 Dec 2025 15:55:22 +0000
-Message-ID: <475269.merged.1767196522@nixpkgs.nixlore.dev>
-In-Reply-To: <475269@nixpkgs.nixlore.dev>
-References: <475269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] starship: 1.24.1 -> 1.24.2
+Date: Wed, 31 Dec 2025 15:55:34 +0000
+Message-ID: <475474.c3702430526@nixpkgs.nixlore.dev>
+In-Reply-To: <475474@nixpkgs.nixlore.dev>
+References: <475474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475269
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475474#issuecomment-3702430526
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 50c5a4032a4a5017405e31873bb41b58ba4b4f03.
+Welp, that's unfortunate.
