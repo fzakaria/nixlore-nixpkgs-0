@@ -1,40 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwm-settings-manager: fix build with cmake4
-Date: Wed, 31 Dec 2025 18:55:08 +0000
-Message-ID: <475693.patch.0025f16b5551@nixpkgs.nixlore.dev>
-In-Reply-To: <475693@nixpkgs.nixlore.dev>
-References: <475693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openjfx: 17.0.11+3 -> 21.0.3+2
+Date: Wed, 31 Dec 2025 18:57:35 +0000
+Message-ID: <475694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475693/commits/0025f16b55517297f11b2c7ddb4c5ed42ba2646d
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/jwm/jwm-settings-manager.nix       | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #475113.
 
-diff --git a/pkgs/applications/window-managers/jwm/jwm-settings-manager.nix b/pkgs/applications/window-managers/jwm/jwm-settings-manager.nix
-index 8b53f1711cfc..b240cfc8e9ef 100644
---- a/pkgs/applications/window-managers/jwm/jwm-settings-manager.nix
-+++ b/pkgs/applications/window-managers/jwm/jwm-settings-manager.nix
-@@ -42,14 +42,10 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
--      --replace 'CMAKE_INSTALL_PREFIX "/usr"' "CMAKE_INSTALL_PREFIX $out"
-+      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)" \
-+      --replace-fail 'CMAKE_INSTALL_PREFIX "/usr"' "CMAKE_INSTALL_PREFIX $out"
-     substituteInPlace data/CMakeLists.txt \
--      --replace 'DESTINATION usr/share' "DESTINATION share"
--  '';
--
--  postConfigure = ''
--    substituteInPlace cmake_install.cmake \
--      --replace "/var/empty" "/usr"
-+      --replace-fail 'DESTINATION usr/share' "DESTINATION share"
-   '';
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475694
+base-commit: 970a3cf4ee9b697d939c225b5876d2d028115e0d
