@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: add mdaniels5757 as co-maintainer
-Date: Wed, 31 Dec 2025 21:50:12 +0000
-Message-ID: <475701.c3702944266@nixpkgs.nixlore.dev>
-In-Reply-To: <475701@nixpkgs.nixlore.dev>
-References: <475701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_28: unbreak builds
+Date: Wed, 31 Dec 2025 21:52:37 +0000
+Message-ID: <475643.r3621467986@nixpkgs.nixlore.dev>
+In-Reply-To: <475643@nixpkgs.nixlore.dev>
+References: <475643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475701#issuecomment-3702944266
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475643#pullrequestreview-3621467986
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tsym for your work @mdaniels5757
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
