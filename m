@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
-Date: Wed, 31 Dec 2025 06:37:10 +0000
-Message-ID: <470517.rc2654891182@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 06:39:03 +0000
+Message-ID: <470517.rc2654892829@nixpkgs.nixlore.dev>
 In-Reply-To: <470517.rc2654846166@nixpkgs.nixlore.dev>
 References: <470517@nixpkgs.nixlore.dev> <470517.rc2654846166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#discussion_r2654891182
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#discussion_r2654892829
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let host = url.host_str()?;
 > +    if !host.contains("npmjs.org") && !host.contains("npm.") {
 
-Moot with https://github.com/NixOS/nixpkgs/pull/470517#discussion_r2654850776.
+Now that we are not using urls anymore, this is no longer needed at all.
