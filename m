@@ -1,39 +1,16 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ThePuzzlemaker" <ThePuzzlemaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.google-cloud-trace: remove disabled
-Date: Wed, 31 Dec 2025 09:24:41 +0000
-Message-ID: <475518.patch.eab02c577b22@nixpkgs.nixlore.dev>
-In-Reply-To: <475518@nixpkgs.nixlore.dev>
-References: <475518@nixpkgs.nixlore.dev>
+Subject: vatprism: maintainer needed
+Date: Wed, 31 Dec 2025 09:26:09 +0000
+Message-ID: <475519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475518/commits/eab02c577b22013816ac2472e6ebeff0846362f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475519
+X-GitHub-Login: ThePuzzlemaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-trace/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+I no longer use Nix/NixOS and no longer use vatprism, and I find myself not having the motivation to maintain a package I no longer use within a package set I no longer use.
 
-diff --git a/pkgs/development/python-modules/google-cloud-trace/default.nix b/pkgs/development/python-modules/google-cloud-trace/default.nix
-index 58d06b3d682d..d1f5aa99b7e1 100644
---- a/pkgs/development/python-modules/google-cloud-trace/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-trace/default.nix
-@@ -9,7 +9,6 @@
-   protobuf,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
- }:
- 
-@@ -18,8 +17,6 @@ buildPythonPackage rec {
-   version = "1.17.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     pname = "google_cloud_trace";
-     inherit version;
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475519
