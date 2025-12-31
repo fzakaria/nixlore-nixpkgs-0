@@ -1,31 +1,60 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "9p4" <9p4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lrzsz: fix build with gcc15
-Date: Wed, 31 Dec 2025 00:00:01 +0000
-Message-ID: <475445.patch.49467cd1c012@nixpkgs.nixlore.dev>
-In-Reply-To: <475445@nixpkgs.nixlore.dev>
-References: <475445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wl-kbptr_0.4.0_=E2=86=92_0.4.1?=
+Date: Wed, 31 Dec 2025 00:01:41 +0000
+Message-ID: <475446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475445/commits/49467cd1c012060ab1ed238d1e5d03446f752a72
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475446
+X-GitHub-Login: 9p4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lr/lrzsz/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/lr/lrzsz/package.nix b/pkgs/by-name/lr/lrzsz/package.nix
-index fe1350ad1a5e..4b65642e2534 100644
---- a/pkgs/by-name/lr/lrzsz/package.nix
-+++ b/pkgs/by-name/lr/lrzsz/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--program-transform-name=s/^l//" ];
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=incompatible-pointer-types";
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=incompatible-pointer-types -std=gnu17";
- 
-   meta = {
-     homepage = "https://ohse.de/uwe/software/lrzsz.html";
+- Unstable (26.05)
+
+### Package name
+
+wl-kbptr
+
+### Upstream version
+
+0.4.1
+
+### Nixpkgs version
+
+0.4.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@luftmensch-luftmensch @clementpoiret
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475446
