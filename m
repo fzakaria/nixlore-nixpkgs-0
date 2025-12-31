@@ -1,61 +1,41 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grap: fix build with cmake4
-Date: Wed, 31 Dec 2025 16:24:15 +0000
-Message-ID: <475658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grap: fix build with cmake4
+Date: Wed, 31 Dec 2025 16:24:16 +0000
+Message-ID: <475658.patch.4faa7d6993c0@nixpkgs.nixlore.dev>
+In-Reply-To: <475658@nixpkgs.nixlore.dev>
+References: <475658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475658/commits/4faa7d6993c0ba27877aecbde75db5b8ecbfcab6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-Ok this one is a bit misterious, because i add to remove a previous fix:
-```
-mv pygrap.so _pygrap.so
-```
-as this seems to emit `_pygrap.so` already :thinking:
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grap/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475658
-base-commit: 8e3a38fe25298539c5d2db6f6d5121240d45e75f
+diff --git a/pkgs/by-name/gr/grap/package.nix b/pkgs/by-name/gr/grap/package.nix
+index b51ce8452a0c..3115c362ac7f 100644
+--- a/pkgs/by-name/gr/grap/package.nix
++++ b/pkgs/by-name/gr/grap/package.nix
+@@ -50,6 +50,9 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   postPatch = ''
++    substituteInPlace src/CMakeLists.txt \
++     --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
++
+     substituteInPlace src/tools/grap-match/CMakeLists.txt --replace-fail "/usr/local/bin" "$out/bin"
+ 
+     substituteInPlace src/tools/grap/CMakeLists.txt --replace-fail "/usr/local/bin" "$out/bin"
+@@ -61,7 +64,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   postInstall = ''
+     cd $out/${python3Packages.python.sitePackages}
+-    mv pygrap.so _pygrap.so
++
+     substituteInPlace pygrap.py \
+       --replace-fail "import imp" "import importlib" \
+       --replace-fail "imp." "importlib."
