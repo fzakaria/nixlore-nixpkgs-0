@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Tue, 30 Dec 2025 23:56:58 +0000
-Message-ID: <427528.c3700879358@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 16:34:20 +0000
+Message-ID: <427528.c3702481046@nixpkgs.nixlore.dev>
 In-Reply-To: <427528@nixpkgs.nixlore.dev>
 References: <427528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3700879358
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3702481046
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The code works as expected when using wpa_cli, but running wpa_gui results in the error Could not get status from wpa_supplicant. 
-
-I think wpa_gui needs to be patched to use the new socket location.
-
-UPDATE:  See PR #475438 for the fix.
+Since this PR https://github.com/NixOS/nixpkgs/blob/82de48822d2721cbe55a0591c2475a63da8cf86f/nixos/modules/tasks/network-interfaces.nix#L1777-L1778 , this is now active which it was not before. Is that intentional?
