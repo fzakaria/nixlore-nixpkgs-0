@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] firezone-gateway: move RUSTFLAGS env variables into env for structuredAttrs
-Date: Wed, 31 Dec 2025 10:16:25 +0000
-Message-ID: <475545.patch.3a786efe148c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] firezone-gui-client: move RUSTFLAGS env variables into env for structuredAttrs
+Date: Wed, 31 Dec 2025 10:16:26 +0000
+Message-ID: <475545.patch.4d09b2c9c68b@nixpkgs.nixlore.dev>
 In-Reply-To: <475545@nixpkgs.nixlore.dev>
 References: <475545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545/commits/3a786efe148c29c19623fa8bd1c8e933bc961404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545/commits/4d09b2c9c68b895d8fe67815d74a65c0ef88da74
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firezone-gateway/package.nix | 2 +-
+ pkgs/by-name/fi/firezone-gui-client/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/firezone-gateway/package.nix b/pkgs/by-name/fi/firezone-gateway/package.nix
-index a17287029514..e71acd697d53 100644
---- a/pkgs/by-name/fi/firezone-gateway/package.nix
-+++ b/pkgs/by-name/fi/firezone-gateway/package.nix
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-8YftVt72JpmxWB/WvOPpduE0/QgYvQhSuFRmsFth2iU=";
+diff --git a/pkgs/by-name/fi/firezone-gui-client/package.nix b/pkgs/by-name/fi/firezone-gui-client/package.nix
+index 2c9ddac6b374..b45ab51dd27e 100644
+--- a/pkgs/by-name/fi/firezone-gui-client/package.nix
++++ b/pkgs/by-name/fi/firezone-gui-client/package.nix
+@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-TDP1Z4MeQaSER8MGnCEQfIhRsakaSCeJ7boUMBYkkI0=";
    sourceRoot = "${src.name}/rust";
-   buildAndTestSubdir = "gateway";
+   buildAndTestSubdir = "gui-client";
 -  RUSTFLAGS = "--cfg system_certs";
 +  env.RUSTFLAGS = "--cfg system_certs";
  
-   # Required to remove profiling arguments which conflict with this builder
-   postPatch = ''
+   nativeBuildInputs = [
+     cargo-tauri.hook
