@@ -1,26 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Wed, 31 Dec 2025 03:41:57 +0000
-Message-ID: <475201.rc2654751831@nixpkgs.nixlore.dev>
-In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agorakit: fix composerVendor hash
+Date: Wed, 31 Dec 2025 03:42:24 +0000
+Message-ID: <475448.c3701376254@nixpkgs.nixlore.dev>
+In-Reply-To: <475448@nixpkgs.nixlore.dev>
+References: <475448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2654751831
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475448#issuecomment-3701376254
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-> @@ -13,9 +13,9 @@ let
->        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
->        composerLock ? finalAttrs.composerLock or null,
->        vendorHash ? finalAttrs.vendorHash or "",
-> -      composerNoDev ? finalAttrs.composerNoDev or true,
-> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
-> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
-> +      composerNoDev ? true,
-> +      composerNoPlugins ? true,
+## `nixpkgs-review` result
 
-Sorry in advance if this question may be dumb but... To me this PR is complete, do you suggest something else to do in another PR?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475448`
+Commit: `b917cb93ab63ff57231d397fa958d0ad6a611049`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- agorakit
