@@ -1,31 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undock: 0.10.0 -> 0.11.0
-Date: Wed, 31 Dec 2025 12:42:19 +0000
-Message-ID: <475373.c3702136876@nixpkgs.nixlore.dev>
-In-Reply-To: <475373@nixpkgs.nixlore.dev>
-References: <475373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.5.1 -> 2.5.2
+Date: Wed, 31 Dec 2025 12:44:31 +0000
+Message-ID: <475233.c3702140171@nixpkgs.nixlore.dev>
+In-Reply-To: <475233@nixpkgs.nixlore.dev>
+References: <475233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475373#issuecomment-3702136876
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475233#issuecomment-3702140171
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nolith wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nolith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nolith is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 475233`
+Commit: `7fba5dc9dbf198a4477b4984b046e26dd3aa3bf9`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python314Packages.rendercanvas
+- python314Packages.rendercanvas.dist
+- python314Packages.wgpu-py
+- python314Packages.wgpu-py.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python314Packages.rendercanvas
+- python314Packages.rendercanvas.dist
+- python314Packages.wgpu-py
+- python314Packages.wgpu-py.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.rendercanvas
+- python313Packages.rendercanvas.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist
+- python314Packages.rendercanvas
+- python314Packages.rendercanvas.dist
+- python314Packages.wgpu-py
+- python314Packages.wgpu-py.dist
