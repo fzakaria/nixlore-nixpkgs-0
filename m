@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] veilid: 0.4.8 -> 0.5.0
-Date: Wed, 31 Dec 2025 16:57:50 +0000
-Message-ID: <475671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veilid: 0.4.8 -> 0.5.0
+Date: Wed, 31 Dec 2025 16:57:51 +0000
+Message-ID: <475671.patch.cd75645fc25c@nixpkgs.nixlore.dev>
+In-Reply-To: <475671@nixpkgs.nixlore.dev>
+References: <475671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475671/commits/cd75645fc25c52ad3e0aab6c5d248252ea1f2616
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473128.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6c9e353c0213fd2f754a390635ec21f6baddd883)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475671
-base-commit: 22bde070c415b23541be90b5be3ff697f933448a
+ pkgs/by-name/ve/veilid/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/veilid/package.nix b/pkgs/by-name/ve/veilid/package.nix
+index 3e6f80b4e028..d4b32d6ef24a 100644
+--- a/pkgs/by-name/ve/veilid/package.nix
++++ b/pkgs/by-name/ve/veilid/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "veilid";
+-  version = "0.4.8";
++  version = "0.5.0";
+ 
+   src = fetchFromGitLab {
+     owner = "veilid";
+     repo = "veilid";
+     rev = "v${version}";
+-    hash = "sha256-ZhF9dMYrd+nui/tw1SuL0i6zB/niBfsd40SQzRgGF6Q=";
++    hash = "sha256-cdFC5KgdLxykXtB2YG/HKJCrEBnw1lYJ3IJkRwMC49s=";
+   };
+ 
+-  cargoHash = "sha256-Q4M6cb9xYxeH4O7YL2K8olJ9w8Iq34hYpuJEGGhVN+Y=";
++  cargoHash = "sha256-TtGXCxEEb8PngN3tzybY5P0LgeAMQoxvUp1qSLfj830=";
+ 
+   nativeBuildInputs = [
+     capnproto
