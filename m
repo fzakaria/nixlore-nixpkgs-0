@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "RobinMarchart" <RobinMarchart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv{,-unwrapped,Scripts}: move to by-name
-Date: Wed, 31 Dec 2025 07:26:20 +0000
-Message-ID: <474601.merged.1767165980@nixpkgs.nixlore.dev>
-In-Reply-To: <474601@nixpkgs.nixlore.dev>
-References: <474601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyhaj: init at version 0.2.0
+Date: Wed, 31 Dec 2025 09:14:10 +0000
+Message-ID: <474820.rc2655064363@nixpkgs.nixlore.dev>
+In-Reply-To: <474820.rc2651759614@nixpkgs.nixlore.dev>
+References: <474820@nixpkgs.nixlore.dev> <474820.rc2651759614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474601
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474820#discussion_r2655064363
+X-GitHub-Login: RobinMarchart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0489aa4e9aba6839217eca178289b19e87cdf114.
+> diff --git a/pkgs/by-name/je/jellyfin-tui-rs/package.nix b/pkgs/by-name/je/jellyfin-tui-rs/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  buildFeatures = lib.optional mpris "mpris";
+> +
+> +  meta = {
+> +    description = "Terminal client for Jellyfin trying to reimplement parts of the web ui";
+> +    license = lib.licenses.mit;
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+> +    mainProgram = "jellyfin-tui-rs";
+> +    homepage = "https://github.com/owo-uwu-nyaa/jellyfin-tui-rs";
+
+Yes I realised yesterday that I made the PR a little bit to early and should wait until the queue of easily implemented stuff is done. Will close the pr and come back when the package is more stable.
