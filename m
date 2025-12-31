@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.forge: 49.2 -> 49.3
-Date: Wed, 31 Dec 2025 16:25:21 +0000
-Message-ID: <475581.c3702469860@nixpkgs.nixlore.dev>
-In-Reply-To: <475581@nixpkgs.nixlore.dev>
-References: <475581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.13.3 -> 1.13.5
+Date: Wed, 31 Dec 2025 16:27:10 +0000
+Message-ID: <475577.c3702472100@nixpkgs.nixlore.dev>
+In-Reply-To: <475577@nixpkgs.nixlore.dev>
+References: <475577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475581#issuecomment-3702469860
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475577#issuecomment-3702472100
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please reword commit message according to https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions
+@NixOS/nixpkgs-merge-bot merge
