@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-runner: 3.0.6 -> 3.0.7
-Date: Wed, 31 Dec 2025 20:09:40 +0000
-Message-ID: <475708.patch.4a104b0b8fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <475708@nixpkgs.nixlore.dev>
-References: <475708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
+Date: Wed, 31 Dec 2025 20:12:03 +0000
+Message-ID: <475582.c3702841619@nixpkgs.nixlore.dev>
+In-Reply-To: <475582@nixpkgs.nixlore.dev>
+References: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475708/commits/4a104b0b8fb5631c7f3f38e5b74d57bc2307cde5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3702841619
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jetbrains-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jetbrains-runner/package.nix b/pkgs/by-name/je/jetbrains-runner/package.nix
-index c5caba3c2a16..d2b399fd0cf2 100644
---- a/pkgs/by-name/je/jetbrains-runner/package.nix
-+++ b/pkgs/by-name/je/jetbrains-runner/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "jetbrains-runner";
--  version = "3.0.6";
-+  version = "3.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "alex1701c";
-     repo = "JetBrainsRunner";
-     tag = version;
--    hash = "sha256-Jw86JFaaJ5kGB4dnOInAcdGsLmE4XO7O8/aBaV1zcNU=";
-+    hash = "sha256-TaueSAxGiKiPVT26DSy1mzwsw2vBUK3D//vtOLtw2KQ=";
-     fetchSubmodules = true;
-   };
- 
+Well they are saying that the merge-bot isn't enough because there needs to be a committer that is able to merge security updates. The merge bot can only merge PRs that are created by committers or `r-ryantm` (ryan isn't the fastest to update packages)...It's probably good to ask someone with more expertise on this topic ¯\_(ツ)_/¯
