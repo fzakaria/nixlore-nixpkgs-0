@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Wed, 31 Dec 2025 03:41:56 +0000
-Message-ID: <475201.rc2654751783@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 03:41:57 +0000
+Message-ID: <475201.rc2654751831@nixpkgs.nixlore.dev>
 In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
 References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2654751783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2654751831
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
