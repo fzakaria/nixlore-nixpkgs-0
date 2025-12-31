@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.11.1 -> 1.11.2
-Date: Wed, 31 Dec 2025 18:33:12 +0000
-Message-ID: <475502.merged.1767205992@nixpkgs.nixlore.dev>
-In-Reply-To: <475502@nixpkgs.nixlore.dev>
-References: <475502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-sss: 0.3.0 -> 0.3.1
+Date: Wed, 31 Dec 2025 18:35:10 +0000
+Message-ID: <475415.merged.1767206110@nixpkgs.nixlore.dev>
+In-Reply-To: <475415@nixpkgs.nixlore.dev>
+References: <475415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475415
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4782c7c8e29120a12b95e754220bc221f547329.
+Merged into master as 960c7167f85c84133ae9ad9863d8e7fff86fd71d.
