@@ -1,17 +1,29 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbird,netbird-*: 0.60.8 -> 0.61.0
-Date: Wed, 31 Dec 2025 15:19:48 +0000
-Message-ID: <475382.r3621045218@nixpkgs.nixlore.dev>
-In-Reply-To: <475382@nixpkgs.nixlore.dev>
-References: <475382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
+Date: Wed, 31 Dec 2025 15:26:13 +0000
+Message-ID: <475183.rc2655549940@nixpkgs.nixlore.dev>
+In-Reply-To: <475183.rc2655329893@nixpkgs.nixlore.dev>
+References: <475183@nixpkgs.nixlore.dev> <475183.rc2655329893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475382#pullrequestreview-3621045218
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655549940
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm-community.nix b/pkgs/applications/editors/jetbrains/ides/pycharm-community.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  buildNumber = "252.28238.29";
+> +
+> +  src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+> +
+> +  meta = {
+> +    homepage = "https://www.jetbrains.com/pycharm/";
+> +    description = "Free Python IDE from JetBrains (built from source)";
+> +    longDescription = "Python IDE with complete set of tools for productive development with Python programming language. In addition, the IDE provides high-class capabilities for professional Web development with Django framework and Google App Engine. It has powerful coding assistance, navigation, a lot of refactoring features, tight integration with various Version Control Systems, Unit testing, powerful all-singing all-dancing Debugger and entire customization. PyCharm is developer driven IDE. It was developed with the aim of providing you almost everything you need for your comfortable and productive development!";
 
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+Unfortunately right now it does. I'll investigate why.
+
+Edit: I'm pretty sure it's the desktop file.
