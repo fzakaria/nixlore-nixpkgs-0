@@ -1,16 +1,27 @@
-From: "ThePuzzlemaker" <ThePuzzlemaker@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vatprism: maintainer needed
-Date: Wed, 31 Dec 2025 09:26:09 +0000
-Message-ID: <475519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] prometheus-qbittorrent-exporter: 1.12.1 -> 1.13.0
+Date: Wed, 31 Dec 2025 09:28:28 +0000
+Message-ID: <475516.c3701824753@nixpkgs.nixlore.dev>
+In-Reply-To: <475516@nixpkgs.nixlore.dev>
+References: <475516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475519
-X-GitHub-Login: ThePuzzlemaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475516#issuecomment-3701824753
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use Nix/NixOS and no longer use vatprism, and I find myself not having the motivation to maintain a package I no longer use within a package set I no longer use.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475516 --package prometheus-qbittorrent-exporter`
+Commit: `efaadfe097c916a49e039ec9514ffe2e252d326e`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/475519
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-qbittorrent-exporter
