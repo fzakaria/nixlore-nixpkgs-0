@@ -1,15 +1,17 @@
-From: "Arbel-arad" <Arbel-arad@users.noreply.github.com>
+From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-sss: 0.3.0 -> 0.3.1
-Date: Wed, 31 Dec 2025 18:21:13 +0000
-Message-ID: <475415.c3702654276@nixpkgs.nixlore.dev>
-In-Reply-To: <475415@nixpkgs.nixlore.dev>
-References: <475415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-judge: 1.11.1 -> 1.11.2
+Date: Wed, 31 Dec 2025 18:27:07 +0000
+Message-ID: <475502.r3621276975@nixpkgs.nixlore.dev>
+In-Reply-To: <475502@nixpkgs.nixlore.dev>
+References: <475502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475415#issuecomment-3702654276
-X-GitHub-Login: Arbel-arad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475502#pullrequestreview-3621276975
+X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: criyle <criyle@users.noreply.github.com>
