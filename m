@@ -1,17 +1,27 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peertubePlugins, peertubePlugins.akismet: init
-Date: Wed, 31 Dec 2025 07:27:28 +0000
-Message-ID: <474874.rc2654940739@nixpkgs.nixlore.dev>
-In-Reply-To: <474874.patch.492c3bc9fd9a@nixpkgs.nixlore.dev>
-References: <474874@nixpkgs.nixlore.dev> <474874.patch.492c3bc9fd9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.helium: init at 5.1.2
+Date: Wed, 31 Dec 2025 07:37:34 +0000
+Message-ID: <474865.rc2654951931@nixpkgs.nixlore.dev>
+In-Reply-To: <474865.patch.c916ab72363c@nixpkgs.nixlore.dev>
+References: <474865@nixpkgs.nixlore.dev> <474865.patch.c916ab72363c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474874#discussion_r2654940739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474865#discussion_r2654951931
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/peertube/plugins/akismet/default.nix b/pkgs/by-name/pe/peertube/plugins/akismet/default.nix
+> diff --git a/pkgs/development/python-modules/helium/default.nix b/pkgs/development/python-modules/helium/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    pytestCheckHook
+> +    which
+> +    writableTmpDirAsHomeHook
+> +  ];
+> +
+> +  # Selenium doesn't support testing on all setups
+> +  doCheck = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64);
+> +
 
-IMO adding `peertubePlugins` is the main focus of this PR rather than this specific plugin, and that should be reflected in the title.
+What about [darwin](https://github.com/ngi-nix/ngipkgs/blob/dfab738d4a1d00f6c1b958be29163d672badf05f/pkgs/by-name/helium/package.nix#L48)?
