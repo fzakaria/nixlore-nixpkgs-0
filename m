@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpaper: 0.7.6 -> 0.8.0
-Date: Wed, 31 Dec 2025 03:32:36 +0000
-Message-ID: <475150.merged.1767151956@nixpkgs.nixlore.dev>
-In-Reply-To: <475150@nixpkgs.nixlore.dev>
-References: <475150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
+Date: Wed, 31 Dec 2025 03:35:34 +0000
+Message-ID: <475318.c3701361119@nixpkgs.nixlore.dev>
+In-Reply-To: <475318@nixpkgs.nixlore.dev>
+References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475150
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3701361119
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f665af0cdb70ed27e1bd8f9fdfecaf451260fc55.
+I'll try to start a build for this on my macbook before I go to sleep. Thank you for your work on this!
