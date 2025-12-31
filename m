@@ -1,41 +1,15 @@
-From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Dele=C5=84kec?= <lotte@chir.rs>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-unwrapped: use nodejs-22
-Date: Wed, 31 Dec 2025 15:59:20 +0000
-Message-ID: <475645.patch.363fd7e4df4e@nixpkgs.nixlore.dev>
-In-Reply-To: <475645@nixpkgs.nixlore.dev>
-References: <475645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaossl: fixup build with gcc15
+Date: Wed, 31 Dec 2025 16:07:46 +0000
+Message-ID: <475556.merged.1767197266@nixpkgs.nixlore.dev>
+In-Reply-To: <475556@nixpkgs.nixlore.dev>
+References: <475556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475645/commits/363fd7e4df4e953244142ba83a2465178317dff1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475556
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The (version of?) node-sass it uses doesn’t support nodejs-24, so let’s
-lock it to nodejs 22
----
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 42a1e2e9e47d..111fd54dd3ed 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -6,6 +6,7 @@
-   python3,
-   pkg-config,
-   pixman,
-+  nodejs_22,
-   cairo,
-   pango,
-   stdenv,
-@@ -22,6 +23,8 @@ buildNpmPackage rec {
-     hash = "sha256-RPFEquxMRnNW+L6azcDmrIKXG27DAF2PxDmSB3ErOHk=";
-   };
- 
-+  nodejs = nodejs_22;
-+
-   npmDepsHash = "sha256-h4Ipmmo0Jf6/rzCAKtLLCYrUi1anVKZSgy/kcEKDQJg=";
- 
-   nativeBuildInputs = [
+Merged into master as 8c8ef57f01e670b4e8b9b3de4b4b3fe0d96c6a0b.
