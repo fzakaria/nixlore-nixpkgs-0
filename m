@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
-Date: Wed, 31 Dec 2025 06:54:57 +0000
-Message-ID: <470517.rc2654908152@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 06:59:47 +0000
+Message-ID: <470517.rc2654913258@nixpkgs.nixlore.dev>
 In-Reply-To: <470517.rc2654902491@nixpkgs.nixlore.dev>
 References: <470517@nixpkgs.nixlore.dev> <470517.rc2654902491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#discussion_r2654908152
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#discussion_r2654913258
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        .iter()
 > +        .filter_map(|p| p.name.rsplit_once("node_modules/").map(|(_, n)| n.to_string()))
 
-Adding back the makeCacheWritable indeed fixed it.
+(Is qwen-code not using buildNpmPackage? If it is, why didn’t my cache writable by default change kick in?)
