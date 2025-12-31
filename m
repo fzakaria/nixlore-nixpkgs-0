@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcpp: 2.7.2.2 -> 2.7.2.3
-Date: Wed, 31 Dec 2025 01:46:41 +0000
-Message-ID: <475462.patch.d60fb9a25e22@nixpkgs.nixlore.dev>
-In-Reply-To: <475462@nixpkgs.nixlore.dev>
-References: <475462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speechd: fix broken Generic Synth
+Date: Wed, 31 Dec 2025 01:52:04 +0000
+Message-ID: <475182.r3620027993@nixpkgs.nixlore.dev>
+In-Reply-To: <475182@nixpkgs.nixlore.dev>
+References: <475182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475462/commits/d60fb9a25e2291b329e359eb491ea291a23bbdec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475182#pullrequestreview-3620027993
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mc/mcpp/package.nix b/pkgs/by-name/mc/mcpp/package.nix
-index 5141f375d4e7..a7f1028cd5af 100644
---- a/pkgs/by-name/mc/mcpp/package.nix
-+++ b/pkgs/by-name/mc/mcpp/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mcpp";
--  version = "2.7.2.2";
-+  version = "2.7.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "museoa";
-     repo = "mcpp";
-     rev = finalAttrs.version;
--    hash = "sha256-wz225bhBF0lFerOAhl8Rwmw8ItHd9BXQceweD9BqvEQ=";
-+    hash = "sha256-g+dqyC9Aik9vxqmixRKzV5GCLiw2tk8mJDHJ/HyiHKw=";
-   };
- 
-   env = lib.optionalAttrs stdenv.cc.isGNU {
+These commits should be squashed. Otherwise LGTM, with the upstream patch always applying over our substitution - since this seems to affect non pico-enabled builds (`speechd-minimal`) as well
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
