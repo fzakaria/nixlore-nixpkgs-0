@@ -1,55 +1,99 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.foreign-env: 0-unstable-2020-02-09 -> 0-unstable-2023-08-23
-Date: Wed, 31 Dec 2025 03:13:01 +0000
-Message-ID: <475471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.foreign-env: 0-unstable-2020-02-09 -> 0-unstable-2023-08-23
+Date: Wed, 31 Dec 2025 03:13:02 +0000
+Message-ID: <475471.patch.abc0fe3fa48f@nixpkgs.nixlore.dev>
+In-Reply-To: <475471@nixpkgs.nixlore.dev>
+References: <475471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475471/commits/abc0fe3fa48fe373163f2c1068bf289a895a1c25
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related-to: https://github.com/nix-community/home-manager/issues/8435
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../fish/plugins/foreign-env/default.nix      | 22 ++++++++----------
+ .../suppress-harmless-warnings.patch          | 23 -------------------
+ 2 files changed, 9 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475471
-base-commit: cdb2a15b3a1b135e73e97779396a4ff4f2dd10c5
+diff --git a/pkgs/shells/fish/plugins/foreign-env/default.nix b/pkgs/shells/fish/plugins/foreign-env/default.nix
+index fe1713f991e0..287009acce4d 100644
+--- a/pkgs/shells/fish/plugins/foreign-env/default.nix
++++ b/pkgs/shells/fish/plugins/foreign-env/default.nix
+@@ -1,36 +1,32 @@
+ {
++  bash,
+   lib,
+   buildFishPlugin,
+   fetchFromGitHub,
+-  gnused,
+-  bash,
+-  coreutils,
+ }:
+ 
+ buildFishPlugin {
+   pname = "foreign-env";
+-  version = "0-unstable-2020-02-09";
++  version = "0-unstable-2023-08-23";
+ 
+   src = fetchFromGitHub {
+     owner = "oh-my-fish";
+     repo = "plugin-foreign-env";
+-    rev = "dddd9213272a0ab848d474d0cbde12ad034e65bc";
+-    sha256 = "00xqlyl3lffc5l0viin1nyp819wf81fncqyz87jx8ljjdhilmgbs";
++    rev = "7f0cf099ae1e1e4ab38f46350ed6757d54471de7";
++    hash = "sha256-4+k5rSoxkTtYFh/lEjhRkVYa2S4KEzJ/IJbyJl+rJjQ=";
+   };
+ 
+-  patches = [ ./suppress-harmless-warnings.patch ];
+-
+   preInstall = ''
+-    sed -e "s|sed|${gnused}/bin/sed|" \
+-        -e "s|bash|${bash}/bin/bash|" \
+-        -e "s|\| tr|\| ${coreutils}/bin/tr|" \
+-        -i functions/*
++    sed -i -e "s|bash|${lib.getExe bash}|" functions/fenv.main.fish
+   '';
+ 
+   meta = {
+     description = "Foreign environment interface for Fish shell";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ jgillich ];
++    maintainers = with lib.maintainers; [
++      jgillich
++      prince213
++    ];
+     platforms = with lib.platforms; unix;
+   };
+ }
+diff --git a/pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch b/pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch
+deleted file mode 100644
+index 6eed35152120..000000000000
+--- a/pkgs/shells/fish/plugins/foreign-env/suppress-harmless-warnings.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-diff --git a/functions/fenv.apply.fish b/functions/fenv.apply.fish
+-index 34a25e3..3d94135 100644
+---- a/functions/fenv.apply.fish
+-+++ b/functions/fenv.apply.fish
+-@@ -27,11 +27,17 @@ function fenv.apply
+-     for variable in $variables
+-         set key (echo $variable | sed 's/=.*//')
+-         set value (echo $variable | sed 's/[^=]*=//')
+-+        set ignore PATH _
+- 
+-         if test "$key" = 'PATH'
+-           set value (echo $value | tr ':' '\n')
+-         end
+- 
+--        set -g -x $key $value
+-+        if contains $key $ignore
+-+          set -g -x $key $value 2>/dev/null
+-+        else
+-+          set -g -x $key $value
+-+        end
+-+
+-     end
+- end
