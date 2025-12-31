@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebels-in-the-sky: 1.4.0 -> 1.5.1
-Date: Wed, 31 Dec 2025 05:12:16 +0000
-Message-ID: <475488.patch.1b689a8abe1f@nixpkgs.nixlore.dev>
-In-Reply-To: <475488@nixpkgs.nixlore.dev>
-References: <475488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Wed, 31 Dec 2025 05:15:58 +0000
+Message-ID: <475201.rc2654819647@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.patch.ab729870ff8c@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.patch.ab729870ff8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475488/commits/1b689a8abe1f3a13560e6331ef170e16ff62063b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2654819647
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rebels-in-the-sky/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh b/pkgs/build-support/php/builders/v2/hooks/composer-install-hook.sh
+> @@ -11,9 +11,9 @@ declare -g composerNoScripts
+>  
+>  declare -ga composerFlags=()
+>  
+> -[[ 1 == "${composerNoDev:-1}" ]] && composerFlags+=(--no-dev)
+> -[[ 1 == "${composerNoPlugins:-1}" ]] && composerFlags+=(--no-plugins)
+> -[[ 1 == "${composerNoScripts:-1}" ]] && composerFlags+=(--no-scripts)
+> +[[ "${composerNoDev:-0}" == 1 ]] && composerFlags+=(--no-dev)
 
-diff --git a/pkgs/by-name/re/rebels-in-the-sky/package.nix b/pkgs/by-name/re/rebels-in-the-sky/package.nix
-index 144d25859e29..e18a155323a2 100644
---- a/pkgs/by-name/re/rebels-in-the-sky/package.nix
-+++ b/pkgs/by-name/re/rebels-in-the-sky/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rebels-in-the-sky";
--  version = "1.4.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "ricott1";
-     repo = "rebels-in-the-sky";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uucR8P08g1tIFUcAhB0OAa975vITfcqObx7cPPRuSao=";
-+    hash = "sha256-VyQfwZWvutc5BnAi6BbIfgRm5G4xBre76cyraQSvn6o=";
-   };
- 
--  cargoHash = "sha256-iIJBM+XjZhM/zp8PDwfIvffoNfr1ih54/gPsr4LRmxM=";
-+  cargoHash = "sha256-PL5WhqCLlH482uDoWETfwHarz3e2NJ0vezDMs52QavQ=";
- 
-   patches = lib.optionals (!withRadio) [
-     ./disable-radio.patch
+Nit-picking:
+
+People typically do `test -n` and `test -z`, which is what `$stdenv/setup.sh` is using.
+
+```suggestion
+[[ -n "${composerNoDev-}" ]] && composerFlags+=(--no-dev)
+```
+
+(I cannot do multi-line comment on mobile GitHub pages, so please help fix other lines as well.)
