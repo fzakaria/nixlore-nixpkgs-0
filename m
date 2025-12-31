@@ -1,56 +1,58 @@
 From: "Kirk Sweeney" <kirk@cntd.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fix: use stdenv parsed cpu and kernel values
-Date: Wed, 31 Dec 2025 02:05:56 +0000
-Message-ID: <475464.patch.1f7e9bb32138@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] fix: inline update script
+Date: Wed, 31 Dec 2025 02:05:57 +0000
+Message-ID: <475464.patch.890d0d41e769@nixpkgs.nixlore.dev>
 In-Reply-To: <475464@nixpkgs.nixlore.dev>
 References: <475464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475464/commits/1f7e9bb321389218e77497344e4e29b1b64a9bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475464/commits/890d0d41e769842ae4e90ae638f2e2f99317c641
 X-GitHub-Login: kirksw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/proton-pass-cli/package.nix | 25 +++++++++------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/by-name/pr/proton-pass-cli/package.nix | 7 ++++++-
+ pkgs/by-name/pr/proton-pass-cli/update.sh   | 7 -------
+ 2 files changed, 6 insertions(+), 8 deletions(-)
+ delete mode 100644 pkgs/by-name/pr/proton-pass-cli/update.sh
 
 diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index 2cef51fef12a..de443caf7148 100644
+index de443caf7148..53b920ed89ac 100644
 --- a/pkgs/by-name/pr/proton-pass-cli/package.nix
 +++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -10,22 +10,19 @@
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   makeWrapper,
++  writeShellScript,
+   jq,
+   curl,
+   testers,
+@@ -61,7 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
+       package = finalAttrs.finalPackage;
+       command = "pass-cli --version";
+     };
+-    updateScript = ./update.sh;
++    updateScript = writeShellScript "update-version" ''
++      set -euo pipefail
++      ${lib.getExe curl} -fsSL -o pkgs/by-name/pr/proton-pass-cli/versions.json \
++        https://proton.me/download/pass-cli/versions.json
++    '';
+   };
  
- let
-   versions = lib.importJSON ./versions.json;
--  arch =
--    if stdenv.hostPlatform.isx86_64 then
--      "x86_64"
--    else if stdenv.hostPlatform.isAarch64 then
--      "aarch64"
--    else
--      throw "Unsupported architecture";
-+  arch = stdenv.hostPlatform.parsed.cpu.name;
-+  # proton use macos designation instead of darwin
-+  os = if stdenv.hostPlatform.isDarwin then "macos" else stdenv.hostPlatform.parsed.kernel.name;
- 
--  os =
--    if stdenv.hostPlatform.isLinux then
--      "linux"
--    else if stdenv.hostPlatform.isDarwin then
--      "macos"
-+  supportedCombinations = versions.passCliVersions.urls or { };
-+  isSupported = supportedCombinations ? ${os} && supportedCombinations.${os} ? ${arch};
-+  versionInfo =
-+    if isSupported then
-+      versions.passCliVersions.urls.${os}.${arch}
-     else
--      throw "Unsupported OS";
--  inherit (versions.passCliVersions.urls.${os}.${arch}) url hash;
-+      throw "Unsupported platform: ${os}-${arch}";
-+
-+  inherit (versionInfo) url hash;
-   inherit (versions.passCliVersions) version;
- in
- stdenv.mkDerivation (finalAttrs: {
+   meta = {
+diff --git a/pkgs/by-name/pr/proton-pass-cli/update.sh b/pkgs/by-name/pr/proton-pass-cli/update.sh
+deleted file mode 100644
+index af298314abe6..000000000000
+--- a/pkgs/by-name/pr/proton-pass-cli/update.sh
++++ /dev/null
+@@ -1,7 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl
+-# shellcheck shell=bash
+-
+-set -e
+-
+-curl https://proton.me/download/pass-cli/versions.json >versions.json
