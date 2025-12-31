@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cifs-utils: 7.4 -> 7.5
-Date: Wed, 31 Dec 2025 10:38:02 +0000
-Message-ID: <475453.merged.1767177482@nixpkgs.nixlore.dev>
-In-Reply-To: <475453@nixpkgs.nixlore.dev>
-References: <475453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cifs-utils: 7.4 -> 7.5
+Date: Wed, 31 Dec 2025 10:38:35 +0000
+Message-ID: <475554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475453
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa482360636d5dcbd91d773a01be671ae0aff1d5.
+Bot-based backport to `release-25.11`, triggered by a label in #475453.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475554
+base-commit: 16e25e5209b04e1b4d086b2e203ec3848ee18b03
