@@ -1,56 +1,35 @@
-From: "hhei48" <hhei48@users.noreply.github.com>
+From: "udontur" <h@hadrian.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] instagram-cli: init at 1.4.0
-Date: Wed, 31 Dec 2025 08:26:30 +0000
-Message-ID: <475508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add udontur
+Date: Wed, 31 Dec 2025 08:26:31 +0000
+Message-ID: <475508.patch.4ca118204fbf@nixpkgs.nixlore.dev>
+In-Reply-To: <475508@nixpkgs.nixlore.dev>
+References: <475508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475508/commits/4ca118204fbffc6ced44a9e1002e13aa96a46fcf
 X-GitHub-Login: hhei48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-Add [instagram-cli](https://github.com/supreme-gg-gg/instagram-cli), the ultimate weapon against brainrot. The fastest, lightest, and most portable Instagram client.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475508
-base-commit: de8538c9fd4731889910ea87824b1edc102af294
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9b146e5363cf..550b26c8610b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27236,6 +27236,12 @@
+     githubId = 347983;
+     name = "Udo Spallek";
+   };
++  udontur = {
++    email = "contact@hadrian.cc";
++    github = "udontur";
++    githubId = 118540129;
++    name = "Hadrian";
++  };
+   ufUNnxagpM = {
+     github = "ufUNnxagpM";
+     githubId = 12422133;
