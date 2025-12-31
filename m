@@ -1,62 +1,76 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ctpp2: drop
-Date: Wed, 31 Dec 2025 14:34:02 +0000
-Message-ID: <475618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ctpp2: drop
+Date: Wed, 31 Dec 2025 14:34:03 +0000
+Message-ID: <475618.patch.753a1ef7d50d@nixpkgs.nixlore.dev>
+In-Reply-To: <475618@nixpkgs.nixlore.dev>
+References: <475618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475618/commits/753a1ef7d50d3fdcc860196dec61ea652a4e4c05
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/445447
-
-This packages does not show any sign of maintenance, which for a template engine seems not great at all. Our version is outdated (although latest version is from 2023) but i couldn't get `2.9.0` to build due to SSL certificate error when fetching for the tarball.
-
-- fail to build (cmake4)
-- no proper tests `doCheck = false`
-- outdated for at least 2 years
-- SSL certificate error
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ct/ctpp2/package.nix | 38 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/by-name/ct/ctpp2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475618
-base-commit: d202c92759162f40a162061d323200dbfdfc0015
+diff --git a/pkgs/by-name/ct/ctpp2/package.nix b/pkgs/by-name/ct/ctpp2/package.nix
+deleted file mode 100644
+index 45590ddef419..000000000000
+--- a/pkgs/by-name/ct/ctpp2/package.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  cmake,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ctpp2";
+-  version = "2.8.3";
+-
+-  src = fetchurl {
+-    url = "https://ctpp.havoc.ru/download/${pname}-${version}.tar.gz";
+-    sha256 = "1z22zfw9lb86z4hcan9hlvji49c9b7vznh7gjm95gnvsh43zsgx8";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  patchPhase = ''
+-    # include <unistd.h> to fix undefined getcwd
+-    sed -i -e 's/<stdlib.h>/<stdlib.h>\n#include <unistd.h>/' src/CTPP2FileSourceLoader.cpp
+-  '';
+-
+-  cmakeFlags = [
+-    # RPATH of binary /nix/store/.../bin/ctpp2json contains a forbidden reference to /build/
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-  ];
+-
+-  doCheck = false; # fails
+-
+-  meta = {
+-    description = "High performance templating engine";
+-    homepage = "https://ctpp.havoc.ru/";
+-    maintainers = [ lib.maintainers.robbinch ];
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.bsd2;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 181e875e7708..3dbf40cc5018 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -483,6 +483,7 @@ mapAliases {
+   crystal_1_11 = throw "'crystal_1_11' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-09-04
+   csslint = throw "'csslint' has been removed as upstream considers it abandoned."; # Addeed 2025-11-07
+   cstore_fdw = throw "'cstore_fdw' has been removed. Use 'postgresqlPackages.cstore_fdw' instead."; # Added 2025-07-19
++  ctpp2 = throw "'ctpp2' has been removed due to lack of maintenance."; # Added 2025-12-31
+   cudaPackages_11 = throw "CUDA 11 has been removed from Nixpkgs, as it is unmaintained upstream and depends on unsupported compilers"; # Added 2025-08-08
+   cudaPackages_11_0 = throw "CUDA 11.0 has been removed from Nixpkgs, as it is unmaintained upstream and depends on unsupported compilers"; # Added 2025-08-08
+   cudaPackages_11_1 = throw "CUDA 11.1 has been removed from Nixpkgs, as it is unmaintained upstream and depends on unsupported compilers"; # Added 2025-08-08
