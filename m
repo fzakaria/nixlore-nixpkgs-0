@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cifs-utils: 7.4 -> 7.5
-Date: Wed, 31 Dec 2025 00:49:00 +0000
-Message-ID: <475453.patch.b356ff9c4062@nixpkgs.nixlore.dev>
-In-Reply-To: <475453@nixpkgs.nixlore.dev>
-References: <475453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2025.12.2 -> 2025.12.3
+Date: Wed, 31 Dec 2025 00:49:01 +0000
+Message-ID: <475452.merged.1767142141@nixpkgs.nixlore.dev>
+In-Reply-To: <475452@nixpkgs.nixlore.dev>
+References: <475452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475453/commits/b356ff9c4062fefedd3713710ac7326e33345f5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475452
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cifs-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cifs-utils/package.nix b/pkgs/by-name/ci/cifs-utils/package.nix
-index 27fa81073e87..f6f1434e7f7f 100644
---- a/pkgs/by-name/ci/cifs-utils/package.nix
-+++ b/pkgs/by-name/ci/cifs-utils/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cifs-utils";
--  version = "7.4";
-+  version = "7.5";
- 
-   src = fetchurl {
-     url = "https://download.samba.org/pub/linux-cifs/cifs-utils/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-UzU9BcMLT8nawAao8MUFTN2KGDTBdjE8keRpQCXEuJE=";
-+    sha256 = "sha256-f6zoXj0tXrXnrb0YGt7mdZCX8TWxDW+zC+jgcK9+cFQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as c35d2fcb5836b3b8088d6930237545897663dc99.
