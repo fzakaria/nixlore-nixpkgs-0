@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gelly: 0.13.1 -> 0.14.0
-Date: Wed, 31 Dec 2025 04:38:59 +0000
-Message-ID: <475483.patch.336809c1eab3@nixpkgs.nixlore.dev>
-In-Reply-To: <475483@nixpkgs.nixlore.dev>
-References: <475483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [Backport release-25.11] COSMIC Beta 7 -> COSMIC Stable
+Date: Wed, 31 Dec 2025 04:42:24 +0000
+Message-ID: <475390.merged.1767156144@nixpkgs.nixlore.dev>
+In-Reply-To: <475390@nixpkgs.nixlore.dev>
+References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475483/commits/336809c1eab365fde3d876e1fabb22c304e726bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gelly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ge/gelly/package.nix b/pkgs/by-name/ge/gelly/package.nix
-index 8fab5e56c3d6..f745cb78d999 100644
---- a/pkgs/by-name/ge/gelly/package.nix
-+++ b/pkgs/by-name/ge/gelly/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gelly";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "Fingel";
-     repo = "gelly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0iqBAwSWcYJyu7YbFvlSzGvRKYAXyDzDzy0yWjL4eu0=";
-+    hash = "sha256-7EmRC8qFN0q9O8FsQiSqYqEfvCg7yKKOxLca098867A=";
-   };
- 
--  cargoHash = "sha256-1bPmSz20UOAGvIbWwsB6BoNxXcOxg+f0dpnLw3V80CM=";
-+  cargoHash = "sha256-INxtgEg1a8PK0BofySwB2OsLFlVZaiz9nbXGNKB+icE=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into release-25.11 as 129e7faa03027471fe3a92d3bab022434089ab1a.
