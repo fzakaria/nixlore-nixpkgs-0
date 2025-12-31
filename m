@@ -1,19 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subsurface: 6.0.5436 -> 6.0.5504
-Date: Wed, 31 Dec 2025 13:26:10 +0000
-Message-ID: <474618.r3620894362@nixpkgs.nixlore.dev>
-In-Reply-To: <474618@nixpkgs.nixlore.dev>
-References: <474618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.mustache: 3.1.0 -> 3.3.0
+Date: Wed, 31 Dec 2025 13:32:02 +0000
+Message-ID: <474697.merged.1767187922@nixpkgs.nixlore.dev>
+In-Reply-To: <474697@nixpkgs.nixlore.dev>
+References: <474697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474618#pullrequestreview-3620894362
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474697
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, tested basic functionality
-
-Reviewed-by: mguentner <mguentner@users.noreply.github.com>
+Merged into master as bab75b79eed16460b090ecc47ab722065f3e9517.
