@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Himura2la" <Himura2la@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-qbittorrent-exporter: 1.12.1 -> 1.13.0
-Date: Wed, 31 Dec 2025 09:21:28 +0000
-Message-ID: <467983.c3701813479@nixpkgs.nixlore.dev>
-In-Reply-To: <467983@nixpkgs.nixlore.dev>
-References: <467983@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD: FreeCAD 1.0.2 crashes when opening any file dialog
+Date: Wed, 31 Dec 2025 11:18:40 +0000
+Message-ID: <467783.c3702008467@nixpkgs.nixlore.dev>
+In-Reply-To: <467783@nixpkgs.nixlore.dev>
+References: <467783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467983#issuecomment-3701813479
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467783#issuecomment-3702008467
+X-GitHub-Login: Himura2la
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475516
+@hubslade, unfortunately, your workaround does not work for me. 
+and yes, I'm also affected
+
+only `XDG_DATA_DIRS="$(realpath $(nix eval --raw nixpkgs#gtk3)/share/gsettings-schemas/*):$XDG_DATA_DIRS" freecad` works
