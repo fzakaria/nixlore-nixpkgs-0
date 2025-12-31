@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evtx: 0.9.0 -> 0.10.0
-Date: Wed, 31 Dec 2025 09:07:59 +0000
-Message-ID: <475460.r3620514243@nixpkgs.nixlore.dev>
-In-Reply-To: <475460@nixpkgs.nixlore.dev>
-References: <475460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] netron: 8.7.8 -> 8.8.0
+Date: Wed, 31 Dec 2025 09:09:39 +0000
+Message-ID: <475514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475460#pullrequestreview-3620514243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #473875.
 
-Change looks good to me.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475514
+base-commit: 129e7faa03027471fe3a92d3bab022434089ab1a
