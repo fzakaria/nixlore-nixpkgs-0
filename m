@@ -1,66 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlfluff: relax click, cleanup
-Date: Wed, 31 Dec 2025 16:07:53 +0000
-Message-ID: <475646.patch.6623b98a47ff@nixpkgs.nixlore.dev>
-In-Reply-To: <475646@nixpkgs.nixlore.dev>
-References: <475646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidrd: fix build with gcc15
+Date: Wed, 31 Dec 2025 16:08:14 +0000
+Message-ID: <475642.c3702447657@nixpkgs.nixlore.dev>
+In-Reply-To: <475642@nixpkgs.nixlore.dev>
+References: <475642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475646/commits/6623b98a47ffe14aa8d134cf4d1ca10eb31cd1b7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475642#issuecomment-3702447657
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlfluff/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqlfluff/package.nix b/pkgs/by-name/sq/sqlfluff/package.nix
-index cf1d4b457919..f5a17eb0c58c 100644
---- a/pkgs/by-name/sq/sqlfluff/package.nix
-+++ b/pkgs/by-name/sq/sqlfluff/package.nix
-@@ -1,10 +1,11 @@
- {
-   lib,
-   fetchFromGitHub,
--  python3,
-+  python3Packages,
-+  versionCheckHook,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "sqlfluff";
-   version = "3.5.0";
-   pyproject = true;
-@@ -16,10 +17,13 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-fO4a1DCDM5RCeaPUHtPPGgTtZPRHOl9nuxbipDJZy7A=";
-   };
- 
--  build-system = with python3.pkgs; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "click"
-+  ];
-   dependencies =
--    with python3.pkgs;
-+    with python3Packages;
-     [
-       appdirs
-       cached-property
-@@ -44,10 +48,12 @@ python3.pkgs.buildPythonApplication rec {
-       importlib_metadata
-     ];
- 
--  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with python3Packages; [
-     hypothesis
-     pytestCheckHook
-+    versionCheckHook
-   ];
-+  versionCheckProgramArg = "--version";
- 
-   disabledTestPaths = [
-     # Don't run the plugin related tests
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475642`
+Commit: [`ee8b4b4d201d39ca6a1f30e353fde37e0b82a5ff`](https://github.com/NixOS/nixpkgs/commit/ee8b4b4d201d39ca6a1f30e353fde37e0b82a5ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee8b4b4d201d39ca6a1f30e353fde37e0b82a5ff..pull/475642/head))
+Merge: [`43cd2643b89cec7aa79ea8ebbe04b3244c62979f`](https://github.com/NixOS/nixpkgs/commit/43cd2643b89cec7aa79ea8ebbe04b3244c62979f)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20622459249
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hidrd
+- iptsd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hidrd
+- iptsd
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
