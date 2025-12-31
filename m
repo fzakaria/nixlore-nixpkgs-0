@@ -1,26 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.0 -> 1.35.1
-Date: Wed, 31 Dec 2025 14:37:42 +0000
-Message-ID: <475548.rc2655489502@nixpkgs.nixlore.dev>
-In-Reply-To: <475548.rc2655458844@nixpkgs.nixlore.dev>
-References: <475548@nixpkgs.nixlore.dev> <475548.rc2655458844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
+Date: Wed, 31 Dec 2025 14:38:10 +0000
+Message-ID: <475183.rc2655490119@nixpkgs.nixlore.dev>
+In-Reply-To: <475183.rc2655329893@nixpkgs.nixlore.dev>
+References: <475183@nixpkgs.nixlore.dev> <475183.rc2655329893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475548#discussion_r2655489502
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655490119
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vaultwarden/webvault.nix b/pkgs/by-name/va/vaultwarden/webvault.nix
-> @@ -11,7 +11,7 @@
->  
->  buildNpmPackage rec {
->    pname = "vaultwarden-webvault";
-> -  version = "2025.12.0.0";
-> +  version = "2025.12.1.0";
->  
->    # doesn't build with newer versions
->    nodejs = nodejs_22;
+> diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm-community.nix b/pkgs/applications/editors/jetbrains/ides/pycharm-community.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  buildNumber = "252.28238.29";
+> +
+> +  src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+> +
+> +  meta = {
+> +    homepage = "https://www.jetbrains.com/pycharm/";
+> +    description = "Free Python IDE from JetBrains (built from source)";
+> +    longDescription = "Python IDE with complete set of tools for productive development with Python programming language. In addition, the IDE provides high-class capabilities for professional Web development with Django framework and Google App Engine. It has powerful coding assistance, navigation, a lot of refactoring features, tight integration with various Version Control Systems, Unit testing, powerful all-singing all-dancing Debugger and entire customization. PyCharm is developer driven IDE. It was developed with the aim of providing you almost everything you need for your comfortable and productive development!";
 
-A quick test indicates that it does not. Maybe it can work if some more effort is put into it, but it looks like upstream still uses nodejs version 20(?) :)
+Nothing in `meta` should cause rebuilds, with a few specific exceptions like `meta.mainProgram` when using `versionCheckHook`.
