@@ -1,27 +1,24 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usb-modeswitch: 2.6.0 -> 2.6.2, cleanup
-Date: Wed, 31 Dec 2025 14:22:46 +0000
-Message-ID: <475484.rc2655471322@nixpkgs.nixlore.dev>
-In-Reply-To: <475484.patch.77cb5c3a5fb5@nixpkgs.nixlore.dev>
-References: <475484@nixpkgs.nixlore.dev> <475484.patch.77cb5c3a5fb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/ncps: Add support for S3, PostgreSQL and Redis
+Date: Wed, 31 Dec 2025 14:22:49 +0000
+Message-ID: <475423.rc2655471382@nixpkgs.nixlore.dev>
+In-Reply-To: <475423.patch.5ab49ddaa444@nixpkgs.nixlore.dev>
+References: <475423@nixpkgs.nixlore.dev> <475423.patch.5ab49ddaa444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475484#discussion_r2655471322
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423#discussion_r2655471382
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usb-modeswitch/package.nix b/pkgs/by-name/us/usb-modeswitch/package.nix
-> @@ -11,19 +11,16 @@
-> [...]
->    pname = "usb-modeswitch";
-> -  version = "2.6.0";
-> +  version = "2.6.2";
+> diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+> @@ -174,6 +208,80 @@ in
+>            '';
+>          };
 >  
->    src = fetchurl {
-> -    url = "http://www.draisberghof.de/usb_modeswitch/${pname}-${version}.tar.bz2";
-> -    sha256 = "18wbbxc5cfsmikba0msdvd5qlaga27b32nhrzicyd9mdddp265f2";
-> +    url = "http://www.draisberghof.de/usb_modeswitch/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
+> +        storage = {
+> +          local = lib.mkOption {
+> +            type = lib.types.str;
 
-`finalAttrs.pname` should just be replaced with the string `usb-modeswitch`. If somebody overrides things and sets a new pname, it will no longer be able to fetch the sources.
+Why not `lib.types.path`?
