@@ -1,47 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
-Date: Wed, 31 Dec 2025 12:41:57 +0000
-Message-ID: <475183.rc2655348886@nixpkgs.nixlore.dev>
-In-Reply-To: <475183.patch.55ca18efc6ef@nixpkgs.nixlore.dev>
-References: <475183@nixpkgs.nixlore.dev> <475183.patch.55ca18efc6ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.22.49 -> 1.22.51
+Date: Wed, 31 Dec 2025 12:42:16 +0000
+Message-ID: <475499.c3702136807@nixpkgs.nixlore.dev>
+In-Reply-To: <475499@nixpkgs.nixlore.dev>
+References: <475499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475499#issuecomment-3702136807
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  libX11,
-> +
-> +  vmopts ? null,
-> +  forceWayland ? false,
-> +}:
-> +let
-> +  baseBuilder = if stdenv.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix;
-> +  mkJetBrainsProductCore = callPackage baseBuilder { inherit vmopts; };
+@chewblacka wants to merge this PR.
 
-FYI, when adding fix-point args support (separate PR), we'll need to use `lib.extendMkDerivation` in all `builder/*` files.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: chewblacka is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chewblacka is a maintainer of all touched packages.
 
-Here in `builder/default.nix` you'll configure `constructDrv` as:
-
-```nix
-constructDrv =
-  let
-    baseBuilder = if stdenv.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix;
-  in
-  callPackage baseBuilder { inherit vmopts; };
-```
-
-And `vmopts` must be moved out of the builder's args and into the file's callPackage args to avoid bootstrapping issues.
-
----
-
-Alternatively, `vmopts` can become a derivation attr, instead of being passed via baseBuilder's callPackage args:
-```nix
-constructDrv = callPackage (if stdenv.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix) { };
-```
-The baseBuilder can then access `finalAttrs.vmopts`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
