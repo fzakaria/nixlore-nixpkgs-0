@@ -1,16 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-chinese-addons: patch CLOUDPINYIN build flag
-Date: Wed, 31 Dec 2025 11:52:33 +0000
-Message-ID: <475084.c3702057771@nixpkgs.nixlore.dev>
-In-Reply-To: <475084@nixpkgs.nixlore.dev>
-References: <475084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bump-my-version: 1.2.5 -> 1.2.6
+Date: Wed, 31 Dec 2025 11:59:04 +0000
+Message-ID: <475196.merged.1767182344@nixpkgs.nixlore.dev>
+In-Reply-To: <475196@nixpkgs.nixlore.dev>
+References: <475196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475084#issuecomment-3702057771
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475196
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like that commit of [5.1.11](https://github.com/fcitx/fcitx5-chinese-addons/releases/tag/5.1.11)  is dropped from master branch.
-Fine, let us ignore this tag.
+Merged into master as 3a9542aaa5e82d21d37ae3e2d904454c42800b35.
