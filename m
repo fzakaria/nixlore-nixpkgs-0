@@ -1,31 +1,41 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] mitra: move RUSTFLAGS env variables into env for structuredAttrs
-Date: Wed, 31 Dec 2025 10:16:34 +0000
-Message-ID: <475545.patch.9a05cd27ea00@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] proxmox-backup-client: move RUSTFLAGS env variables into env for structuredAttrs
+Date: Wed, 31 Dec 2025 10:16:35 +0000
+Message-ID: <475545.patch.5ba23e33e507@nixpkgs.nixlore.dev>
 In-Reply-To: <475545@nixpkgs.nixlore.dev>
 References: <475545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545/commits/9a05cd27ea00398dae8d580757f61c271728e268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545/commits/5ba23e33e507e101bdd43ee20ffeefbb17568f3d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mitra/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pr/proxmox-backup-client/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mitra/package.nix b/pkgs/by-name/mi/mitra/package.nix
-index 52c86feb8c44..7a62527e4d4f 100644
---- a/pkgs/by-name/mi/mitra/package.nix
-+++ b/pkgs/by-name/mi/mitra/package.nix
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-   # require running database
+diff --git a/pkgs/by-name/pr/proxmox-backup-client/package.nix b/pkgs/by-name/pr/proxmox-backup-client/package.nix
+index 46461df67457..1ba669faae8b 100644
+--- a/pkgs/by-name/pr/proxmox-backup-client/package.nix
++++ b/pkgs/by-name/pr/proxmox-backup-client/package.nix
+@@ -124,13 +124,14 @@ rustPlatform.buildRustPackage {
+     "--bin=pxar"
+   ];
+ 
+-  RUSTFLAGS = [ "-L.dep-stubs" ];
++  env = {
++    RUSTFLAGS = toString [ "-L.dep-stubs" ];
++    # pbs-buildcfg requires this set, would be the git commit id
++    REPOID = "";
++  };
+ 
    doCheck = false;
  
--  RUSTFLAGS = [
-+  env.RUSTFLAGS = toString [
-     # MEMO: mitra use ammonia crate with unstable rustc flag
-     "--cfg=ammonia_unstable"
-   ];
+-  # pbs-buildcfg requires this set, would be the git commit id
+-  REPOID = "";
+-
+   nativeBuildInputs = [
+     pkgconf
+     rustPlatform.bindgenHook
