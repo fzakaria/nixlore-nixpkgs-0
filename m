@@ -1,55 +1,130 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: fix build by pinning nodejs to v22
-Date: Wed, 31 Dec 2025 00:04:26 +0000
-Message-ID: <475393.c3700888425@nixpkgs.nixlore.dev>
-In-Reply-To: <475393@nixpkgs.nixlore.dev>
-References: <475393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [Backport release-25.11] COSMIC Beta 7 -> COSMIC Stable
+Date: Wed, 31 Dec 2025 00:04:57 +0000
+Message-ID: <475390.c3700889040@nixpkgs.nixlore.dev>
+In-Reply-To: <475390@nixpkgs.nixlore.dev>
+References: <475390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475393#issuecomment-3700888425
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475390#issuecomment-3700889040
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 475393`
-Commit: [`73771abf0a908a41b9105ef2e3862c2eb97326e2`](https://github.com/NixOS/nixpkgs/commit/73771abf0a908a41b9105ef2e3862c2eb97326e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73771abf0a908a41b9105ef2e3862c2eb97326e2..pull/475393/head))
-Merge: [`18a07cbb973905010511be391697794fd3f6d5d7`](https://github.com/NixOS/nixpkgs/commit/18a07cbb973905010511be391697794fd3f6d5d7)
-
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/20608323463
+Command: `nixpkgs-review pr 475390`
+Commit: `36f56918477cd338b792a673eccc1015cbf232db`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 42 packages built:
 
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 42 packages built:
 
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- examine
+- forecast
+- libcosmicAppHook
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- cosmic-wallpapers
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+- cosmic-wallpapers
