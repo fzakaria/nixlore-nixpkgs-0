@@ -1,32 +1,17 @@
-From: "Justin Restivo" <justin@restivo.me>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] finamp: fix pubcache hash
-Date: Wed, 31 Dec 2025 14:58:40 +0000
-Message-ID: <475626.patch.9eb4aeac1327@nixpkgs.nixlore.dev>
-In-Reply-To: <475626@nixpkgs.nixlore.dev>
-References: <475626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: pin nodejs version to nodejs_22
+Date: Wed, 31 Dec 2025 15:01:15 +0000
+Message-ID: <475593.r3621023066@nixpkgs.nixlore.dev>
+In-Reply-To: <475593@nixpkgs.nixlore.dev>
+References: <475593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475626/commits/9eb4aeac132782205402de37f51c80d5156cdf84
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475593#pullrequestreview-3621023066
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sha256-lSDR5dDjZ4garRbBPI+wSxC5iScg8wVSD5kymmLbYbk= -> sha256-U+gtC9AaUFp3gVkUzYMWAUSuUV7kYB8ZE2BsclnxwkA=
----
- pkgs/by-name/fi/finamp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/fi/finamp/package.nix b/pkgs/by-name/fi/finamp/package.nix
-index 11d9d6f34b18..47f1620feaad 100644
---- a/pkgs/by-name/fi/finamp/package.nix
-+++ b/pkgs/by-name/fi/finamp/package.nix
-@@ -29,7 +29,7 @@ flutter338.buildFlutterApplication {
-   buildInputs = [ mpv-unwrapped ];
- 
-   gitHashes = {
--    balanced_text = "sha256-lSDR5dDjZ4garRbBPI+wSxC5iScg8wVSD5kymmLbYbk=";
-+    balanced_text = "sha256-U+gtC9AaUFp3gVkUzYMWAUSuUV7kYB8ZE2BsclnxwkA=";
-     isar_generator = "sha256-EthUFM+YI3bnM0U0sECoNOCRXpo4qjP71VXYBuO/u+I=";
-     isar_flutter_libs = "sha256-Z5IdfiaZ7348XwYSQb81z0YZEoIHWmsSZr6mYqqz4Oo=";
-     media_kit_libs_windows_audio = "sha256-p3hRq79whLFJLNUgL9atXyTGvOIqCbTRKVk1ie0Euqs=";
+Reviewed-by: starsep <starsep@users.noreply.github.com>
