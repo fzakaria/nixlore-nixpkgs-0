@@ -1,31 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.14.7 -> 0.14.8
-Date: Wed, 31 Dec 2025 10:14:01 +0000
-Message-ID: <475495.c3701901369@nixpkgs.nixlore.dev>
-In-Reply-To: <475495@nixpkgs.nixlore.dev>
-References: <475495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-cli: fix eval on Darwin
+Date: Wed, 31 Dec 2025 10:16:05 +0000
+Message-ID: <475529.c3701906438@nixpkgs.nixlore.dev>
+In-Reply-To: <475529@nixpkgs.nixlore.dev>
+References: <475529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475495#issuecomment-3701901369
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475529#issuecomment-3701906438
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hakan-demirli is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 475529`
+Commit: [`dc878b3ffb516511386901b0ca465c9ef3a8eb72`](https://github.com/NixOS/nixpkgs/commit/dc878b3ffb516511386901b0ca465c9ef3a8eb72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc878b3ffb516511386901b0ca465c9ef3a8eb72..pull/475529/head))
+Merge: [`bad6da7054b7fe95932aa93cffc60ec63368a163`](https://github.com/NixOS/nixpkgs/commit/bad6da7054b7fe95932aa93cffc60ec63368a163)
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20616870329
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
