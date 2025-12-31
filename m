@@ -1,29 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
-Date: Wed, 31 Dec 2025 12:18:23 +0000
-Message-ID: <475183.rc2655321810@nixpkgs.nixlore.dev>
-In-Reply-To: <475183.patch.340274bddbcf@nixpkgs.nixlore.dev>
-References: <475183@nixpkgs.nixlore.dev> <475183.patch.340274bddbcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] treewide: prepare Rust packages for structuredAttrs by putting RUSTFLAGS in env
+Date: Wed, 31 Dec 2025 12:19:42 +0000
+Message-ID: <475545.c3702102703@nixpkgs.nixlore.dev>
+In-Reply-To: <475545@nixpkgs.nixlore.dev>
+References: <475545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655321810
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475545#issuecomment-3702102703
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -1,165 +1,60 @@
-> [...]
-> +        else
-> +            ${python3.interpreter} plugins/python/helpers/pydev/setup_cython.py build_ext --inplace
-> +        fi
-> +      '';
-> +      # See https://www.jetbrains.com/help/pycharm/2022.1/cython-speedups.html
-> +    }
-> +  );
->    patchSharedLibs = lib.optionalString stdenv.hostPlatform.isLinux ''
+## `nixpkgs-review` result
 
-Feels like this could be packaged as a hook, `jetbrains.patchSharedLibsHook`. That way packages that use it could access it via callPackage args and its definition could be in a dedicated file.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Out of scope for this PR, I think.
+Command: `nixpkgs-review pr 475545`
+Commit: `01ed14aaf22f408d85467cfda317093aa77fde3b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- alvr
+- tokio-console
