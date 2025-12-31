@@ -1,47 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xremap: 0.14.7 -> 0.14.8
-Date: Wed, 31 Dec 2025 06:15:56 +0000
-Message-ID: <475495.patch.7d506f43c4d4@nixpkgs.nixlore.dev>
-In-Reply-To: <475495@nixpkgs.nixlore.dev>
-References: <475495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrzsz: fix build with gcc15
+Date: Wed, 31 Dec 2025 06:18:22 +0000
+Message-ID: <475445.c3701537574@nixpkgs.nixlore.dev>
+In-Reply-To: <475445@nixpkgs.nixlore.dev>
+References: <475445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475495/commits/7d506f43c4d4427232d5d9fe27126fc031fb0640
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475445#issuecomment-3701537574
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index ae4a9918a1f5..9a61af5eee0b 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -43,13 +43,13 @@ assert (
- );
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xremap${variant.suffix or ""}";
--  version = "0.14.7";
-+  version = "0.14.8";
- 
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nnq9UlIhrcG7cLuOE0UV8Qnl9coXCSIcJX2SC4TSmfE=";
-+    hash = "sha256-FPZ4iQA/vVZGzbO8i8lTK8i9A3zs9BLqMvTMeAVv9rQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -57,7 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = variant.features;
- 
--  cargoHash = "sha256-3uXhzIivcn5VSh9DEZtUoA7PRg1xC0OKtc7q1DWX+18=";
-+  cargoHash = "sha256-FMd3z+49qvheFrlL81+diVJVKDjVy4am85IHR1IgA1U=";
- 
-   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475445`
+Commit: [`49467cd1c012060ab1ed238d1e5d03446f752a72`](https://github.com/NixOS/nixpkgs/commit/49467cd1c012060ab1ed238d1e5d03446f752a72) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49467cd1c012060ab1ed238d1e5d03446f752a72..pull/475445/head))
+Merge: [`452ae3ddee1c736d50e8c233a0c0c38f7f9066fb`](https://github.com/NixOS/nixpkgs/commit/452ae3ddee1c736d50e8c233a0c0c38f7f9066fb)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20613361957
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- akkuPackages.xyz-modem
+- lrzsz
+- minicom
+- picocom
+- python313Packages.xmodem
+- python313Packages.xmodem.dist
+- python314Packages.xmodem
+- python314Packages.xmodem.dist
