@@ -1,50 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python313Packages.google-cloud-logging: migrate to finalAttrs
-Date: Wed, 31 Dec 2025 09:29:52 +0000
-Message-ID: <475521.patch.68376b6ece1e@nixpkgs.nixlore.dev>
-In-Reply-To: <475521@nixpkgs.nixlore.dev>
-References: <475521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.google-cloud-pubsub: 2.33.0 -> 2.34.0
+Date: Wed, 31 Dec 2025 09:29:58 +0000
+Message-ID: <475522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475521/commits/68376b6ece1eaff4924c2e4aa7fb0c435d16fb16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475522
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-logging/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://github.com/googleapis/python-pubsub/blob/v2.34.0/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index 6dccc4cdb373..01a18a64c7e2 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -21,14 +21,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-logging";
-   version = "3.13.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_logging";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-Oq4Fc7GhpPWezfRXH054gbWCO9Ep/kaVYcHEmn+opME=";
-   };
- 
-@@ -85,8 +85,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Stackdriver Logging API client library";
-     homepage = "https://github.com/googleapis/python-logging";
--    changelog = "https://github.com/googleapis/python-logging/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/googleapis/python-logging/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475522
+base-commit: 89d8ba87bab00cdefda8adb42a71e9229a6412fe
