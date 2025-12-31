@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flex: fix cross-compile with gcc 15
-Date: Wed, 31 Dec 2025 13:29:30 +0000
-Message-ID: <475599.c3702214665@nixpkgs.nixlore.dev>
-In-Reply-To: <475599@nixpkgs.nixlore.dev>
-References: <475599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voicevox: patch to ignore node version
+Date: Wed, 31 Dec 2025 13:30:18 +0000
+Message-ID: <475597.c3702215905@nixpkgs.nixlore.dev>
+In-Reply-To: <475597@nixpkgs.nixlore.dev>
+References: <475597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475599#issuecomment-3702214665
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475597#issuecomment-3702215905
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what a timing :)
+We might be able to just patch the package itself to accept non nodejs_22 versions.
+I'll take a look at it soon
