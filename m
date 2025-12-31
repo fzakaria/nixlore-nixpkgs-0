@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] chartdb: init at 1.19.0
-Date: Wed, 31 Dec 2025 00:12:58 +0000
-Message-ID: <473469.rc2654342913@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 00:13:09 +0000
+Message-ID: <473469.rc2654343147@nixpkgs.nixlore.dev>
 In-Reply-To: <473469.patch.d5b46bfdb487@nixpkgs.nixlore.dev>
 References: <473469@nixpkgs.nixlore.dev> <473469.patch.d5b46bfdb487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473469#discussion_r2654342913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473469#discussion_r2654343147
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ch/chartdb/package.nix b/pkgs/by-name/ch/chartdb/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +in
 > +buildNpmPackage {
 > +  pname = name;
 > +  inherit version;
@@ -23,9 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = name;
 > +    repo = name;
+> +    rev = "v${version}";
 
-- instance of #277994
 ```suggestion
-    owner = "chartdb";
-    repo = "chartdb";
+    rev = "v${finalAttrs.version}";
 ```
