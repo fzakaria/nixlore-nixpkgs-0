@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.busylight-for-humans: 0.45.2 -> 0.45.3
-Date: Wed, 31 Dec 2025 09:11:07 +0000
-Message-ID: <475413.merged.1767172267@nixpkgs.nixlore.dev>
-In-Reply-To: <475413@nixpkgs.nixlore.dev>
-References: <475413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: accept more symlink patterns for /etc/localtime
+Date: Wed, 31 Dec 2025 09:12:06 +0000
+Message-ID: <475466.c3701799350@nixpkgs.nixlore.dev>
+In-Reply-To: <475466@nixpkgs.nixlore.dev>
+References: <475466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475466#issuecomment-3701799350
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 806ee52e220f03c9ee70d6310d4b53fb5e57feee.
+This seems to be a recent-ish regression, i can confirm seeing these log lines in December and end of November, but not before.
+
+Of course I don't change timezones that often, but if I had to guess I'd assume this was the 258 bump in 1c5d47dd782dd7e63d16978d4bc0c6065361bcd8 ?
