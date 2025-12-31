@@ -1,35 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microdnf: with build with cmake4
-Date: Wed, 31 Dec 2025 19:18:15 +0000
-Message-ID: <475700.patch.4c7cc3838016@nixpkgs.nixlore.dev>
-In-Reply-To: <475700@nixpkgs.nixlore.dev>
-References: <475700@nixpkgs.nixlore.dev>
+Subject: Re: gnumake: "No impure bin sh" patch breaks usage with scripts without a shebang
+Date: Wed, 31 Dec 2025 19:18:21 +0000
+Message-ID: <475670.c3702745195@nixpkgs.nixlore.dev>
+In-Reply-To: <475670@nixpkgs.nixlore.dev>
+References: <475670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475700/commits/4c7cc383801638136ee019563d7f75dba9b8eb03
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475670#issuecomment-3702745195
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microdnf/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/mi/microdnf/package.nix b/pkgs/by-name/mi/microdnf/package.nix
-index 989eeeed5cbf..028bcd2e1474 100644
---- a/pkgs/by-name/mi/microdnf/package.nix
-+++ b/pkgs/by-name/mi/microdnf/package.nix
-@@ -25,6 +25,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-xWHE05CeX8I8YO0gqf5FDiqLexirwKdyCe4grclOVYc=";
-   };
- 
-+  # inlined of https://github.com/rpm-software-management/microdnf/pull/151
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required (VERSION 2.8.5)" "cmake_minimum_required (VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [
-     pkg-config
-     cmake
+Surprising this was present for so long! Fix in #475699.
