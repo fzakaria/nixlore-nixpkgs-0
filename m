@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cxxheaderparser: 1.6.0 -> 1.6.2
-Date: Wed, 31 Dec 2025 09:10:51 +0000
-Message-ID: <475419.merged.1767172251@nixpkgs.nixlore.dev>
-In-Reply-To: <475419@nixpkgs.nixlore.dev>
-References: <475419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.busylight-for-humans: 0.45.2 -> 0.45.3
+Date: Wed, 31 Dec 2025 09:11:07 +0000
+Message-ID: <475413.merged.1767172267@nixpkgs.nixlore.dev>
+In-Reply-To: <475413@nixpkgs.nixlore.dev>
+References: <475413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475413
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccf4c128f148f0760716ed17bf390f2bc45a5c27.
+Merged into master as 806ee52e220f03c9ee70d6310d4b53fb5e57feee.
