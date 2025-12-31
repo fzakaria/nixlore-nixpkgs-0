@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex-acp: 0.7.4 -> 0.8.2
-Date: Wed, 31 Dec 2025 23:11:12 +0000
-Message-ID: <475733.patch.0a18841e0931@nixpkgs.nixlore.dev>
-In-Reply-To: <475733@nixpkgs.nixlore.dev>
-References: <475733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pince: init at 0.4.5
+Date: Wed, 31 Dec 2025 23:12:59 +0000
+Message-ID: <475728.c3703020561@nixpkgs.nixlore.dev>
+In-Reply-To: <475728@nixpkgs.nixlore.dev>
+References: <475728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475733/commits/0a18841e09313e39c791672dccd6a2f8c505957d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#issuecomment-3703020561
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex-acp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-index aea61bbfcde8..78f3d6fc2445 100644
---- a/pkgs/by-name/co/codex-acp/package.nix
-+++ b/pkgs/by-name/co/codex-acp/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "codex-acp";
--  version = "0.7.4";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "zed-industries";
-     repo = "codex-acp";
-     tag = "v${version}";
--    hash = "sha256-QGK4CkcH3eaOsjBwCoUSIYglFQ7pw0KtIfJAR9tTpbI=";
-+    hash = "sha256-f3hT7sriur7hO8HY98fMlkugMstZTyeKnKjU7BoWerw=";
-   };
- 
--  cargoHash = "sha256-Cojr5+ZZTpnOYA0QJ622UFlMhiEbdkkxvnVQqkFxBEI=";
-+  cargoHash = "sha256-HpoFJgPZnEo9cI9Qake3Z1S00O1KJEtmIde1vXbj8hA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475728`
+Commit: `2a4bad8e949104ef03279b558ff309c8200a4753`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pince
