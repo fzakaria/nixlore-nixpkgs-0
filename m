@@ -1,39 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.google-cloud-logging: remove disabled
-Date: Wed, 31 Dec 2025 09:29:51 +0000
-Message-ID: <475521.patch.954be37f84cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.google-cloud-logging: migrate to finalAttrs
+Date: Wed, 31 Dec 2025 09:29:52 +0000
+Message-ID: <475521.patch.68376b6ece1e@nixpkgs.nixlore.dev>
 In-Reply-To: <475521@nixpkgs.nixlore.dev>
 References: <475521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475521/commits/954be37f84cced5ebdcfcca339eb192161e54da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475521/commits/68376b6ece1eaff4924c2e4aa7fb0c435d16fb16
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-logging/default.nix            | 3 ---
- 1 file changed, 3 deletions(-)
+ .../python-modules/google-cloud-logging/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index ef67536e6fa7..6dccc4cdb373 100644
+index 6dccc4cdb373..01a18a64c7e2 100644
 --- a/pkgs/development/python-modules/google-cloud-logging/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -17,7 +17,6 @@
-   protobuf,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   rich,
+@@ -21,14 +21,14 @@
    setuptools,
  }:
-@@ -27,8 +26,6 @@ buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-logging";
    version = "3.13.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
--
    src = fetchPypi {
      pname = "google_cloud_logging";
-     inherit version;
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-Oq4Fc7GhpPWezfRXH054gbWCO9Ep/kaVYcHEmn+opME=";
+   };
+ 
+@@ -85,8 +85,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Stackdriver Logging API client library";
+     homepage = "https://github.com/googleapis/python-logging";
+-    changelog = "https://github.com/googleapis/python-logging/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/python-logging/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
