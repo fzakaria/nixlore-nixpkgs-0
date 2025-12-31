@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copybara: 20251222 -> 20251229
-Date: Wed, 31 Dec 2025 09:34:38 +0000
-Message-ID: <475524.patch.35148ed8c7f4@nixpkgs.nixlore.dev>
-In-Reply-To: <475524@nixpkgs.nixlore.dev>
-References: <475524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
+Date: Wed, 31 Dec 2025 09:35:24 +0000
+Message-ID: <475318.c3701835344@nixpkgs.nixlore.dev>
+In-Reply-To: <475318@nixpkgs.nixlore.dev>
+References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475524/commits/35148ed8c7f42ba97729ff4c365c17d08adaf4c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3701835344
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copybara/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'll try to start a build for this on my macbook before I go to sleep. Thank you for your work on this!
 
-diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-index b3b4a8690468..d54b9897e309 100644
---- a/pkgs/by-name/co/copybara/package.nix
-+++ b/pkgs/by-name/co/copybara/package.nix
-@@ -13,11 +13,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "copybara";
--  version = "20251222";
-+  version = "20251229";
- 
-   src = fetchurl {
-     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
--    hash = "sha256-QRr/3McBxf88T2eO0DH+Ka/i6j4/HV6wgS+fLkw07sE=";
-+    hash = "sha256-H+3VHZ/RCM2rZPSwIpi8shFrtNJ5f+/HPLPnhadDttg=";
-   };
- 
-   nativeBuildInputs = [
+Would you also be interested in becoming a maintainer, as it would be really good to have someone is a Darwin maintainer on the maintainer team?
