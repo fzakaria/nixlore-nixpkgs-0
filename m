@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.atproto: don't test coverage
-Date: Wed, 31 Dec 2025 10:28:17 +0000
-Message-ID: <475057.merged.1767176897@nixpkgs.nixlore.dev>
-In-Reply-To: <475057@nixpkgs.nixlore.dev>
-References: <475057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baresip: 4.3.0 -> 4.4.0
+Date: Wed, 31 Dec 2025 11:23:04 +0000
+Message-ID: <475069.r3620722408@nixpkgs.nixlore.dev>
+In-Reply-To: <475069@nixpkgs.nixlore.dev>
+References: <475069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475057
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475069#pullrequestreview-3620722408
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f2e84b0071ac30d9b12d7719fea6fe69921d51.
+Approved.
+
+Built on x86_64-linux and tested calling.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
