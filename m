@@ -1,72 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nixpkgs-plugin-update: improve commit message generation
-Date: Wed, 31 Dec 2025 15:50:14 +0000
-Message-ID: <475269.c3702423208@nixpkgs.nixlore.dev>
-In-Reply-To: <475269@nixpkgs.nixlore.dev>
-References: <475269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptsd: 3 -> 3.1.0
+Date: Wed, 31 Dec 2025 15:50:52 +0000
+Message-ID: <475275.merged.1767196252@nixpkgs.nixlore.dev>
+In-Reply-To: <475275@nixpkgs.nixlore.dev>
+References: <475275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475269#issuecomment-3702423208
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475275
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475269`
-Commit: `ea3426c191a43068b1489de507dc2082f40e12cd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- python312Packages.nixpkgs-plugin-update
-- python312Packages.nixpkgs-plugin-update.dist
-- python313Packages.nixpkgs-plugin-update
-- python313Packages.nixpkgs-plugin-update.dist
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- python312Packages.nixpkgs-plugin-update
-- python312Packages.nixpkgs-plugin-update.dist
-- python313Packages.nixpkgs-plugin-update
-- python313Packages.nixpkgs-plugin-update.dist
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- python312Packages.nixpkgs-plugin-update
-- python312Packages.nixpkgs-plugin-update.dist
-- python313Packages.nixpkgs-plugin-update
-- python313Packages.nixpkgs-plugin-update.dist
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- python312Packages.nixpkgs-plugin-update
-- python312Packages.nixpkgs-plugin-update.dist
-- python313Packages.nixpkgs-plugin-update
-- python313Packages.nixpkgs-plugin-update.dist
-- vimPluginsUpdater
+Merged into master as 4667e1d40876a27e52f93fdaee9b4979ac25c3d5.
