@@ -1,15 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x265: fix build with structuredAttrs, clean up
-Date: Tue, 30 Dec 2025 19:09:46 +0000
-Message-ID: <471512.merged.1767121786@nixpkgs.nixlore.dev>
-In-Reply-To: <471512@nixpkgs.nixlore.dev>
-References: <471512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bincrypter: init at v1.3
+Date: Wed, 31 Dec 2025 00:23:59 +0000
+Message-ID: <471222.rc2654350161@nixpkgs.nixlore.dev>
+In-Reply-To: <471222.patch.c075ed4e7d61@nixpkgs.nixlore.dev>
+References: <471222@nixpkgs.nixlore.dev> <471222.patch.c075ed4e7d61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471512
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471222#discussion_r2654350161
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0c2c9731d418f69801fb53b2e3bf131973260dea.
+> diff --git a/pkgs/by-name/bi/bincrypter/package.nix b/pkgs/by-name/bi/bincrypter/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "bincrypter";
+> +  version = "1.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hackerschoice";
+> +    repo = "bincrypter";
+> +    rev = "master";
+
+```suggestion
+    rev = "v{finalAttrs.version}";
+```
