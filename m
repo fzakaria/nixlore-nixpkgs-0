@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.google-cloud-artifact-registry: 1.16.1 -> 1.18.0
-Date: Wed, 31 Dec 2025 14:13:17 +0000
-Message-ID: <475543.c3702279730@nixpkgs.nixlore.dev>
-In-Reply-To: <475543@nixpkgs.nixlore.dev>
-References: <475543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
+Date: Wed, 31 Dec 2025 14:17:14 +0000
+Message-ID: <475183.rc2655464676@nixpkgs.nixlore.dev>
+In-Reply-To: <475183.rc2655389573@nixpkgs.nixlore.dev>
+References: <475183@nixpkgs.nixlore.dev> <475183.rc2655389573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475543#issuecomment-3702279730
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655464676
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nit: typo in 31f496a338817c24be7ca0f886b652506c0e48d0 commit name
+> diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/util.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/util.py
+> @@ -0,0 +1,67 @@
+> [...]
+> +            raise Exception(
+> +                f"Either start or end marker for `{name}` block missing in `{file}`"
+> +            )
+> +
+> +    with open(file, "w") as f:
+> +        f.writelines(lines)
+> +
+> +    run_command(["nixfmt", file])
+
+The script's entrypoint uses nix-shell for the shebang, so I'll just add treefmt there.
