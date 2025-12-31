@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: 16.3 -> 17.1
-Date: Wed, 31 Dec 2025 15:40:32 +0000
-Message-ID: <472817.merged.1767195632@nixpkgs.nixlore.dev>
-In-Reply-To: <472817@nixpkgs.nixlore.dev>
-References: <472817@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gscan2pdf
+Date: Wed, 31 Dec 2025 15:55:40 +0000
+Message-ID: <472749.c3702430630@nixpkgs.nixlore.dev>
+In-Reply-To: <472749@nixpkgs.nixlore.dev>
+References: <472749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472817
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472749#issuecomment-3702430630
+X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2e864b1d8524d75b517113cbca6b187719bafb24.
+I never actually pull in `gscan2pdf` directly, it must be pulled in by a dependency (I'm not sure what though) so I don't think that would work for me.
