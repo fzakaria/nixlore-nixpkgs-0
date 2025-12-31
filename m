@@ -1,27 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains: split IDEs into separate nix files & reimplement update scripts
-Date: Wed, 31 Dec 2025 13:02:28 +0000
-Message-ID: <475183.rc2655373584@nixpkgs.nixlore.dev>
-In-Reply-To: <475183.patch.55ca18efc6ef@nixpkgs.nixlore.dev>
-References: <475183@nixpkgs.nixlore.dev> <475183.patch.55ca18efc6ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: enroll machine only if file exists
+Date: Wed, 31 Dec 2025 13:04:33 +0000
+Message-ID: <475327.c3702174719@nixpkgs.nixlore.dev>
+In-Reply-To: <475327@nixpkgs.nixlore.dev>
+References: <475327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655373584
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475327#issuecomment-3702174719
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +def run_bin_update(ide: Ide, info: VersionInfo, _config: UpdaterConfig):
-> +    urls_nix = ""
-> +    for system, url in info.urls.items():
-> +        urls_nix += f"""
-> +        {system} = {{
-> +          url = "{url}";
-> +          sha256 = "{info.download_sha256(system)}";
+Hi! Thank you for the contribution @Yash-Garg 
+I've already created [a big refactoring](https://github.com/NixOS/nixpkgs/pull/446307) to clean up some issues and I'd like to include this change as well.
+Would you like to create a PR to my PR or should I pick up your change and add an `Co-Authored-By` with you?
 
-As a TODO item, this could be an SRI hash
+PS: Would be nice if you could ping the maintainers. I just saw this one by accident ;)
