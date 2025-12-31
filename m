@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpqxx: 7.10.4 -> 7.10.5
-Date: Wed, 31 Dec 2025 15:43:40 +0000
-Message-ID: <475634.patch.2f8f48ea012b@nixpkgs.nixlore.dev>
-In-Reply-To: <475634@nixpkgs.nixlore.dev>
-References: <475634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butler: unbreak on gcc 15+
+Date: Wed, 31 Dec 2025 15:44:19 +0000
+Message-ID: <475623.c3702414308@nixpkgs.nixlore.dev>
+In-Reply-To: <475623@nixpkgs.nixlore.dev>
+References: <475623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475634/commits/2f8f48ea012b56668c8dedd77af429d7ea09e8fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475623#issuecomment-3702414308
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libpqxx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
-index c0c7e0c38db1..ad7e333c3f25 100644
---- a/pkgs/by-name/li/libpqxx/package.nix
-+++ b/pkgs/by-name/li/libpqxx/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpqxx";
--  version = "7.10.4";
-+  version = "7.10.5";
- 
-   src = fetchFromGitHub {
-     owner = "jtv";
-     repo = "libpqxx";
-     rev = finalAttrs.version;
--    hash = "sha256-0/gkfoJg+Zt9LLLQ/TVkUhBZ3NYIzg+uIClU89ORr+4=";
-+    hash = "sha256-QlzP/4ze9PFdadkcCxppVeOAKYGscrc4Db52xHcbPIA=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475623`
+Commit: [`7da64610db4aa225d770f2d559ab09abc45402e2`](https://github.com/NixOS/nixpkgs/commit/7da64610db4aa225d770f2d559ab09abc45402e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7da64610db4aa225d770f2d559ab09abc45402e2..pull/475623/head))
+Merge: [`d25cfde7cb729076a6413066a56bcc5932cfeb87`](https://github.com/NixOS/nixpkgs/commit/d25cfde7cb729076a6413066a56bcc5932cfeb87)
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20622163711
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- butler
