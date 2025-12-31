@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: 3.6.1 -> 3.6.2
-Date: Wed, 31 Dec 2025 19:34:00 +0000
-Message-ID: <475703.patch.fbf9c4385361@nixpkgs.nixlore.dev>
-In-Reply-To: <475703@nixpkgs.nixlore.dev>
-References: <475703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.78.1 -> 0.78.2
+Date: Wed, 31 Dec 2025 19:34:07 +0000
+Message-ID: <475696.r3621338719@nixpkgs.nixlore.dev>
+In-Reply-To: <475696@nixpkgs.nixlore.dev>
+References: <475696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475703/commits/fbf9c4385361f6cc33fdacfbd001f3a0021005b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475696#pullrequestreview-3621338719
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
-index 4fd37338d4cb..815a31caa2c5 100644
---- a/pkgs/by-name/nu/nuclei/package.nix
-+++ b/pkgs/by-name/nu/nuclei/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei";
-     tag = "v${version}";
--    hash = "sha256-CuR/8vTNnHsD4yuc39SF4kjh6SCH7VTVgicU7HekYhI=";
-+    hash = "sha256-cWfX1W9foaCmqH17RDNHq38SYbl9enzZmyYZKkHz36k=";
-   };
- 
--  vendorHash = "sha256-j5+PpCAYV5NsXQHbyXg7Of6MmEmGDbLZBsXBSKCBo+8=";
-+  vendorHash = "sha256-yXXjYsLO3jQI0fS7f5LG/KTVpRg+ROc0DPUVYdNOW8I=";
- 
-   proxyVendor = true; # hash mismatch between Linux and Darwin
- 
+Tested basic functionality locally
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475696 --additional-package dnsproxy.tests`
+Commit: `9f60060730520557bfc067ada89c56f3708a7634`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- dnsproxy.tests
+
+  :white_check_mark: 1 package built:
+
+- dnsproxy
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
