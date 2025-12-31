@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] speechd: fix broken Generic Synth
-Date: Wed, 31 Dec 2025 02:13:31 +0000
-Message-ID: <475182.closed.1767147211@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 02:13:32 +0000
+Message-ID: <475182.reopened.1767147212@nixpkgs.nixlore.dev>
 In-Reply-To: <475182@nixpkgs.nixlore.dev>
 References: <475182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
