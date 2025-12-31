@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: welkin
-Date: Wed, 31 Dec 2025 03:04:06 +0000
-Message-ID: <475439.c3701317716@nixpkgs.nixlore.dev>
-In-Reply-To: <475439@nixpkgs.nixlore.dev>
-References: <475439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.14.1 -> 0.14.3
+Date: Wed, 31 Dec 2025 03:10:28 +0000
+Message-ID: <475442.r3620132003@nixpkgs.nixlore.dev>
+In-Reply-To: <475442@nixpkgs.nixlore.dev>
+References: <475442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475439#issuecomment-3701317716
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475442#pullrequestreview-3620132003
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, the fork's maven repo reference is also broken… And in Maven Central OpenRDF Sesame has been rename to RDF4J,apparently including old versions…
+Approved.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
