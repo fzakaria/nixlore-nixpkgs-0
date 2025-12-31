@@ -1,39 +1,26 @@
-From: "aleksana" <me@aleksana.moe>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] promptfoo: fix build with nodejs_24
-Date: Wed, 31 Dec 2025 04:58:41 +0000
-Message-ID: <475485.patch.324aa4ea21ca@nixpkgs.nixlore.dev>
-In-Reply-To: <475485@nixpkgs.nixlore.dev>
-References: <475485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
+Date: Wed, 31 Dec 2025 05:02:33 +0000
+Message-ID: <475201.rc2654810643@nixpkgs.nixlore.dev>
+In-Reply-To: <475201.rc2652336085@nixpkgs.nixlore.dev>
+References: <475201@nixpkgs.nixlore.dev> <475201.rc2652336085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475485/commits/324aa4ea21ca6d3bcbb7a421ad6e9250e9c9fe64
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2654810643
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/promptfoo/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
+> @@ -13,9 +13,9 @@ let
+>        composer ? finalAttrs.php.packages.composer or toplevel.php.packages.composer,
+>        composerLock ? finalAttrs.composerLock or null,
+>        vendorHash ? finalAttrs.vendorHash or "",
+> -      composerNoDev ? finalAttrs.composerNoDev or true,
+> -      composerNoPlugins ? finalAttrs.composerNoPlugins or true,
+> -      composerNoScripts ? finalAttrs.composerNoScripts or true,
+> +      composerNoDev ? true,
+> +      composerNoPlugins ? true,
 
-diff --git a/pkgs/by-name/pr/promptfoo/package.nix b/pkgs/by-name/pr/promptfoo/package.nix
-index d8e0ef7e37fa..e59916cc03e5 100644
---- a/pkgs/by-name/pr/promptfoo/package.nix
-+++ b/pkgs/by-name/pr/promptfoo/package.nix
-@@ -1,5 +1,6 @@
- {
-   buildNpmPackage,
-+  nodejs_22,
-   fetchFromGitHub,
-   lib,
- }:
-@@ -17,6 +18,9 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsHash = "sha256-mpe00J5iRwaH7hJIDP3fDuJSUOKk01COpOOvF1YJMyg=";
- 
-+  # https://github.com/NixOS/nixpkgs/issues/474535
-+  nodejs = nodejs_22;
-+
-   # don't fetch playwright binary
-   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
- 
+Yes please do it, so I can also see what you have in mind :)
