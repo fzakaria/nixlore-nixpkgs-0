@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] nixos/nextcloud-spreed-signaling: init module
-Date: Wed, 31 Dec 2025 11:17:21 +0000
-Message-ID: <474302.merged.1767179841@nixpkgs.nixlore.dev>
-In-Reply-To: <474302@nixpkgs.nixlore.dev>
-References: <474302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limitcpu: 3.1 -> 3.2
+Date: Wed, 31 Dec 2025 12:48:48 +0000
+Message-ID: <474465.merged.1767185328@nixpkgs.nixlore.dev>
+In-Reply-To: <474465@nixpkgs.nixlore.dev>
+References: <474465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474302
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474465
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as db4405fc42c82078e5e5db9a0f862757ccedcf23.
+Merged into master as f2bd99d285e6ce39dd0abeb5698c2762247e8c67.
