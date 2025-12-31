@@ -1,20 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiosource: init at 1.4
-Date: Wed, 31 Dec 2025 08:46:49 +0000
-Message-ID: <473776.c3701753275@nixpkgs.nixlore.dev>
-In-Reply-To: <473776@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netron: 8.7.8 -> 8.8.0
+Date: Wed, 31 Dec 2025 09:09:07 +0000
+Message-ID: <473875.merged.1767172147@nixpkgs.nixlore.dev>
+In-Reply-To: <473875@nixpkgs.nixlore.dev>
+References: <473875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#issuecomment-3701753275
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473875
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-I'm seeing a lot of sed.
-Perhaps a patch would be more appropriate ?
-
-Best Regards
+Merged into master as ea5eb6661249ed5684da996f1f253d07465297ac.
