@@ -1,78 +1,54 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sandhole: init at 0.8.6
-Date: Wed, 31 Dec 2025 10:41:34 +0000
-Message-ID: <475557.patch.9b9b533dcd89@nixpkgs.nixlore.dev>
-In-Reply-To: <475557@nixpkgs.nixlore.dev>
-References: <475557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] runtimeShellPackage: drop
+Date: Wed, 31 Dec 2025 10:43:29 +0000
+Message-ID: <475558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475557/commits/9b9b533dcd89fe56d5387614588085c7178af872
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475558
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sandhole/package.nix | 53 ++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/sa/sandhole/package.nix
+Rebuild heavy part of #474932
+Contains a commit of previous pr until merged
 
-diff --git a/pkgs/by-name/sa/sandhole/package.nix b/pkgs/by-name/sa/sandhole/package.nix
-new file mode 100644
-index 000000000000..fa10203be944
---- /dev/null
-+++ b/pkgs/by-name/sa/sandhole/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  lib,
-+  perl,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sandhole";
-+  version = "0.8.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "EpicEric";
-+    repo = "sandhole";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-30ltOQLobRy/M1v+0jFpBmH5ZkTmkZ+mQP7BX5RKo2s=";
-+  };
-+
-+  cargoHash = "sha256-BE7y4VlvINWdJM4/36CDn4YxPWUQnT22YJtcvjup0Ec=";
-+
-+  # All integration tests require networking.
-+  postPatch = ''
-+    echo "fn main() {}" > tests/integration/main.rs
-+  '';
-+
-+  buildInputs = [ cmake ];
-+  nativeBuildInputs = [ perl ];
-+
-+  useNextest = true;
-+  checkFlags = [
-+    # Some unit tests require networking.
-+    "--skip"
-+    "login"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Expose HTTP/SSH/TCP services through SSH port forwarding";
-+    longDescription = ''
-+      A reverse proxy that just works with an OpenSSH client.
-+      No extra software required to beat NAT!
-+    '';
-+    homepage = "https://sandhole.com.br";
-+    changelog = "https://github.com/EpicEric/sandhole/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    mainProgram = "sandhole";
-+    maintainers = with lib.maintainers; [ EpicEric ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475558
+base-commit: 2323943792726b489258d7817d71db49c47ee9cb
