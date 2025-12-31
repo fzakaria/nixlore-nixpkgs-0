@@ -1,25 +1,16 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.libnvvm: broken - but existits in nvcc
-Date: Wed, 31 Dec 2025 00:25:25 +0000
-Message-ID: <472439.c3700915740@nixpkgs.nixlore.dev>
-In-Reply-To: <472439@nixpkgs.nixlore.dev>
-References: <472439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 143.0.3650.80 -> 143.0.3650.96
+Date: Wed, 31 Dec 2025 01:03:04 +0000
+Message-ID: <472320.c3700973540@nixpkgs.nixlore.dev>
+In-Reply-To: <472320@nixpkgs.nixlore.dev>
+References: <472320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472439#issuecomment-3700915740
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472320#issuecomment-3700973540
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But `cudaPackages.libnvvm` is not "marked as broken". Its `meta.platforms` is empty which might be a consequence of the redist files content...
-
-One my system I get the following output from the repl:
-```repl
-nix-repl> pkgs.cudaPackages_12.libnvvm.meta.badPlatforms
-[ "x86_64-linux" ]
-
-nix-repl> pkgs.unstable.cudaPackages_12.libnvvm.meta.badPlatforms
-[ "x86_64-linux" ]
-```
-`pkgs.unstable` is just an overlay for packages from the unstable branch.
+Successfully created backport PR for `release-25.05`:
+- #475456
