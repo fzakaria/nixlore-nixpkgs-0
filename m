@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.schedula: 1.5.70 -> 1.5.71
-Date: Wed, 31 Dec 2025 11:24:41 +0000
-Message-ID: <475569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.schedula: 1.5.70 -> 1.5.71
+Date: Wed, 31 Dec 2025 11:24:42 +0000
+Message-ID: <475569.patch.4bc3991f0b8c@nixpkgs.nixlore.dev>
+In-Reply-To: <475569@nixpkgs.nixlore.dev>
+References: <475569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475569/commits/4bc3991f0b8c5a4361f95909d2c1316da6d478d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469547.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ab55c61e6d17764f7d54f813efc93851d00accfb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475569
-base-commit: db4405fc42c82078e5e5db9a0f862757ccedcf23
+ pkgs/development/python-modules/schedula/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/schedula/default.nix b/pkgs/development/python-modules/schedula/default.nix
+index 0a411a9fa3bf..13e3b496ea64 100644
+--- a/pkgs/development/python-modules/schedula/default.nix
++++ b/pkgs/development/python-modules/schedula/default.nix
+@@ -25,14 +25,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "schedula";
+-  version = "1.5.70";
++  version = "1.5.71";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "vinci1it2000";
+     repo = "schedula";
+     tag = "v${version}";
+-    hash = "sha256-F/mP9z+FfcOXZx8neVg5hbCNORaqwrF0jjhcs1jXFEE=";
++    hash = "sha256-Ru9GCdhfC8WU8YxVlpBqxGvoIPhfpl9Zd7cBrom4CL0=";
+   };
+ 
+   build-system = [ setuptools ];
