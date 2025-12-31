@@ -1,24 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogdns: drop
-Date: Wed, 31 Dec 2025 16:56:20 +0000
-Message-ID: <475657.c3702514097@nixpkgs.nixlore.dev>
-In-Reply-To: <475657@nixpkgs.nixlore.dev>
-References: <475657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
+Date: Wed, 31 Dec 2025 16:56:21 +0000
+Message-ID: <475582.c3702514114@nixpkgs.nixlore.dev>
+In-Reply-To: <475582@nixpkgs.nixlore.dev>
+References: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475657#issuecomment-3702514097
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3702514114
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @Aleksanaa 
+As per [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)
 
-No worries, I like the tool and I updated it because it bothered me a bit when I saw it hadn't been updated for four years.
+> Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates.
 
-Especially regarding security vulnerabilities.
-
-Anyway, what solution do you prefer? Should I delete it?
-Or leave it as is?
-
-Best Regards
+Unless I'm mistaken only `librewolf-unwrapped` and `librewolf` have a committer as maintainer.
