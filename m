@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.numbagg: 0.9.3 -> 0.9.4
-Date: Wed, 31 Dec 2025 11:23:29 +0000
-Message-ID: <475568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.numbagg: 0.9.3 -> 0.9.4
+Date: Wed, 31 Dec 2025 11:23:30 +0000
+Message-ID: <475568.patch.1f58ae2257b5@nixpkgs.nixlore.dev>
+In-Reply-To: <475568@nixpkgs.nixlore.dev>
+References: <475568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475568/commits/1f58ae2257b520b9d82dba32ebc9d1f7af438085
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473078.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6572ef0b9988d5c874da6b957b9a901d9b3e4f98)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475568
-base-commit: db4405fc42c82078e5e5db9a0f862757ccedcf23
+ pkgs/development/python-modules/numbagg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numbagg/default.nix b/pkgs/development/python-modules/numbagg/default.nix
+index 8ec945dd890f..38d47436b392 100644
+--- a/pkgs/development/python-modules/numbagg/default.nix
++++ b/pkgs/development/python-modules/numbagg/default.nix
+@@ -21,7 +21,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.9.3";
++  version = "0.9.4";
+   pname = "numbagg";
+   pyproject = true;
+ 
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "numbagg";
+     repo = "numbagg";
+     tag = "v${version}";
+-    hash = "sha256-MEgSxxKZaL0sPhERFa8DWF+Vkc/VuHDyyB2yfFv/uYw=";
++    hash = "sha256-JYgjeExpL+rbiaFPO9IHsm4Qh6GTLdTWB5dO3zIIPbs=";
+   };
+ 
+   build-system = [
