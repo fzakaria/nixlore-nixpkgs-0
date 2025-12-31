@@ -1,56 +1,35 @@
-From: "0xMillyByte" <0xMillyByte@users.noreply.github.com>
+From: "Emilia Daelman" <emilia.daelman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sc2-smurf-detector: add package
-Date: Wed, 31 Dec 2025 15:05:13 +0000
-Message-ID: <475627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add _0xMillyByte
+Date: Wed, 31 Dec 2025 15:05:14 +0000
+Message-ID: <475627.patch.c04a1f0f210b@nixpkgs.nixlore.dev>
+In-Reply-To: <475627@nixpkgs.nixlore.dev>
+References: <475627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475627/commits/c04a1f0f210bf3bea7828c2c3e1e96eba7e47b7e
 X-GitHub-Login: 0xMillyByte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the sc2-smurf-detector package and added myself as a maintainer.
-https://git.kittycloud.eu/mizule/sc2-smurf-detector
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475627
-base-commit: e1bd7f4b63d91e48ae932c33a43fa57484212fa8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 27ec72e63093..977cdaa0db47 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -140,6 +140,12 @@
+     github = "0xd61";
+     githubId = 8351869;
+   };
++  _0xMillyByte = {
++    email = "emilia.daelman@gmail.com";
++    name = "Emilia Daelman";
++    github = "0xMillyByte";
++    githubId = 48217459;
++  };
+   _0xMRTT = {
+     email = "0xMRTT@proton.me";
+     name = "0xMRTT";
