@@ -1,15 +1,15 @@
-From: "Borgvall" <Borgvall@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.printing: GTK applications freeze when opening print dialog on NixOS 25.11 (CUPS) - CLI printing works
-Date: Wed, 31 Dec 2025 16:16:42 +0000
-Message-ID: <475644.c3702459161@nixpkgs.nixlore.dev>
-In-Reply-To: <475644@nixpkgs.nixlore.dev>
-References: <475644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra-cpp-driver: fix build with cmake4
+Date: Wed, 31 Dec 2025 16:17:52 +0000
+Message-ID: <475601.merged.1767197872@nixpkgs.nixlore.dev>
+In-Reply-To: <475601@nixpkgs.nixlore.dev>
+References: <475601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475644#issuecomment-3702459161
-X-GitHub-Login: Borgvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475601
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the [release notes of CUPS v2.4.16](https://github.com/OpenPrinting/cups/releases/tag/v2.4.16) are specifically describing the issue.
+Merged into master as 05264bf86a777c3ba5a66e282b9deb33707962b2.
