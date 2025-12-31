@@ -1,22 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bakito" <bakito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.5.1 -> 2.5.2
-Date: Wed, 31 Dec 2025 19:22:49 +0000
-Message-ID: <475233.rc2655801225@nixpkgs.nixlore.dev>
-In-Reply-To: <475233.patch.736236ab0989@nixpkgs.nixlore.dev>
-References: <475233@nixpkgs.nixlore.dev> <475233.patch.736236ab0989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubexporter: 0.7.1 -> 0.8.3
+Date: Wed, 31 Dec 2025 19:24:45 +0000
+Message-ID: <475450.r3621329832@nixpkgs.nixlore.dev>
+In-Reply-To: <475450@nixpkgs.nixlore.dev>
+References: <475450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475233#discussion_r2655801225
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475450#pullrequestreview-3621329832
+X-GitHub-Login: bakito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-> @@ -124,12 +126,18 @@ buildPythonPackage rec {
->    # as there is no "script" to wrap.
->    doCheck = stdenv.hostPlatform.isDarwin;
->  
-> +  # pytestFlags = [ "--timeout=30" ];
+Approved.
 
-@GaetanLepage should we remove this?
+Reviewed-by: bakito <bakito@users.noreply.github.com>
