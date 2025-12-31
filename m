@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eiskaltdcpp: fix build by adding minimum version policy to cmakeFlags
-Date: Wed, 31 Dec 2025 15:17:07 +0000
-Message-ID: <471534.r3621041981@nixpkgs.nixlore.dev>
-In-Reply-To: <471534@nixpkgs.nixlore.dev>
-References: <471534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: split unwrapped package, prepare for qt6 build
+Date: Wed, 31 Dec 2025 16:41:26 +0000
+Message-ID: <471324.rc2655636815@nixpkgs.nixlore.dev>
+In-Reply-To: <471324.patch.1be52aee9121@nixpkgs.nixlore.dev>
+References: <471324@nixpkgs.nixlore.dev> <471324.patch.1be52aee9121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471534#pullrequestreview-3621041981
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471324#discussion_r2655636815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/kr/krita/default.nix b/pkgs/by-name/kr/krita/default.nix
 
-Setting minimum version policy to cmakeFlags is a last resort technique with should avoid if possible. Please follow the step from the tracking and look into shipping the patch upstream.
-
-- part of https://github.com/NixOS/nixpkgs/issues/445447
+Removing that file is neat.
