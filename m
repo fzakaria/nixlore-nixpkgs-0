@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neo4j: 2025.10.1 -> 2025.12.1
-Date: Wed, 31 Dec 2025 20:52:21 +0000
-Message-ID: <475717.patch.3582c949541a@nixpkgs.nixlore.dev>
-In-Reply-To: <475717@nixpkgs.nixlore.dev>
-References: <475717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] veilid: 0.4.8 -> 0.5.0
+Date: Wed, 31 Dec 2025 20:57:14 +0000
+Message-ID: <475671.c3702888725@nixpkgs.nixlore.dev>
+In-Reply-To: <475671@nixpkgs.nixlore.dev>
+References: <475671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475717/commits/3582c949541ab69acde6d86fc1bb3d0a34d6d38a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475671#issuecomment-3702888725
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neo4j/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/neo4j/package.nix b/pkgs/by-name/ne/neo4j/package.nix
-index 30bed9da58f5..cffd5fe97ceb 100644
---- a/pkgs/by-name/ne/neo4j/package.nix
-+++ b/pkgs/by-name/ne/neo4j/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neo4j";
--  version = "2025.10.1";
-+  version = "2025.12.1";
- 
-   src = fetchurl {
-     url = "https://neo4j.com/artifact.php?name=neo4j-community-${finalAttrs.version}-unix.tar.gz";
--    hash = "sha256-aa3hZeM0ehMt6mZk/Of9qG85GnrvsasA8hzpQOppLwk=";
-+    hash = "sha256-BsPXtsuVMuPsLAPyTQduOsrFq/5tc5T4VZENLBL3xUI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475671`
+Commit: `cd75645fc25c52ad3e0aab6c5d248252ea1f2616`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib
