@@ -1,36 +1,62 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some packages may fail to compile with GCC 15
-Date: Wed, 31 Dec 2025 04:21:35 +0000
-Message-ID: <475479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netns: init module to manage network namespaces
+Date: Wed, 31 Dec 2025 04:24:14 +0000
+Message-ID: <475480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475479
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475480
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/471587 merged, GCC 15 becomes the default C/C++ compiler on Linux. This brings some breaking changes that may cause some packages to fail to compile:
+Initiate a service to create network namespaces.
+Useful to sandbox VPN.
 
-1. GCC 15 updates the default C version from `gnu17` to `gnu23`, which brings some syntax breakages. `bool`, `true`, `false`, `nullptr`, `thread_local`, etc., are currently reserved keywords, so they can no longer be defined as variable names in the code. The parameters of function declaration must be explicit, and can no longer be empty to indicate that any parameters can be accepted.
+## Things done
+- [X] Pull this from https://github.com/NixOS/nixpkgs/pull/109643 to dignify it with its own PR
 
-2. Reduced the number of headers in C++ that implicitly include other standard library headers, which would result in the need to add a `<cstdint>` header in some old code.
+## RoadMap
+- [ ] NixOS test
+- [ ] Release note
 
-3. Some new compilation warnings have been added, such as `-Wrestrict`, which generally will not error out, but some projects may turn on -Werror by default.
+## Checks
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-See https://gcc.gnu.org/gcc-15/porting_to.html for more detailed explanation.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-We've tried to fix most of the packages that affect more in staging-next, but some leaf packages may still fail. When you try to fix these packages, you can try the following methods:
-
-1. Check the upstream repository to see if there is already a fix. If there is, you can pull the corresponding commit with `fetchpatch`, or update to the latest version if a new version is available.
-
-2. Search for the package in https://repology.org/projects/, and check how other distributions such as arch, debian, gentoo, and alpine patch these packages.
-
-3. It's better if you can fix it yourself, but don't forget to submit patches upstream if possible.
-
-4. If none of these methods are applicable, you can fix by setting `env.NIX_CFLAGS_COMPILE = "-std=gnu17"` (some projects may require gnu11 or even older) and adding. Note that in mixed C/C++ projects, `NIX_CFLAGS_COMPILE` may be incorrectly passed to clang's c++ frontend, causing it to fail on macOS (TODO: ask for proper solution). If C++ code lacks headers, you can use `sed` to add headers temporarily, for example, `sed -e '1i #include <cstdint>' -i db/blob/blob_file_meta.h`.
-
-5. For packages that are already unmaintained upstream for a long time, one possible option is to drop them directly instead of fixing them. You can also tell by repology whether other distributions still package them.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/475479
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475480
+base-commit: 2dfa9e360c462934b68e22222268a15751aac407
