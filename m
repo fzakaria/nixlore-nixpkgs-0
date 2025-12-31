@@ -1,45 +1,57 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "chordtoll" <chordtoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autopsy: 4.21.0 -> 4.22.1
-Date: Wed, 31 Dec 2025 05:39:56 +0000
-Message-ID: <475407.c3701494079@nixpkgs.nixlore.dev>
-In-Reply-To: <475407@nixpkgs.nixlore.dev>
-References: <475407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.pyml: fix hash mismatch error
+Date: Wed, 31 Dec 2025 05:40:02 +0000
+Message-ID: <475491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475407#issuecomment-3701494079
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475491
+X-GitHub-Login: chordtoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looks like PYML upstream moved their tags again. Until https://github.com/ocamllibs/pyml/issues/112 gets comments, I'm just updating the hash here to unblock builds.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Confirmed the new revision is still functional by building several downstream packages.
 
-Command: `nixpkgs-review pr 475407`
-Commit: [`026508649659c085297b537afad02de5782ddfd5`](https://github.com/NixOS/nixpkgs/commit/026508649659c085297b537afad02de5782ddfd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/026508649659c085297b537afad02de5782ddfd5..pull/475407/head))
-Merge: [`c7c707a5f89852a6a006579abc684f471d3422db`](https://github.com/NixOS/nixpkgs/commit/c7c707a5f89852a6a006579abc684f471d3422db)
+## Things done
 
-Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/20612765256
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- autopsy
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- autopsy
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/475491
+base-commit: 2dfa9e360c462934b68e22222268a15751aac407
