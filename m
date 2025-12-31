@@ -1,17 +1,15 @@
-From: "sdedovic" <sdedovic@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tsx: modernize, 4.19.3 -> 4.21.0, add self as maintainer
-Date: Tue, 30 Dec 2025 18:52:26 +0000
-Message-ID: <458471.r3619007679@nixpkgs.nixlore.dev>
-In-Reply-To: <458471@nixpkgs.nixlore.dev>
-References: <458471@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: old notification config files aren't removed
+Date: Wed, 31 Dec 2025 12:54:26 +0000
+Message-ID: <458206.c3702157159@nixpkgs.nixlore.dev>
+In-Reply-To: <458206@nixpkgs.nixlore.dev>
+References: <458206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458471#pullrequestreview-3619007679
-X-GitHub-Login: sdedovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458206#issuecomment-3702157159
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sdedovic <sdedovic@users.noreply.github.com>
+Alright. This is also fixed now in https://github.com/NixOS/nixpkgs/pull/446307
