@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: fix build with gcc15
-Date: Wed, 31 Dec 2025 12:00:31 +0000
-Message-ID: <468796.c3702071668@nixpkgs.nixlore.dev>
-In-Reply-To: <468796@nixpkgs.nixlore.dev>
-References: <468796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] libxslt: 1.1.43 -> 1.1.45
+Date: Thu, 01 Jan 2026 01:04:30 +0000
+Message-ID: <468597.closed.1767229470@nixpkgs.nixlore.dev>
+In-Reply-To: <468597@nixpkgs.nixlore.dev>
+References: <468597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468796#issuecomment-3702071668
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468597
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/475479
+Closed without merging.
