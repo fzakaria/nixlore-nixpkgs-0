@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-25.11] python3Packages.marshmallow: 3.26.1 -> 3.26.2
-Date: Thu, 01 Jan 2026 04:04:13 +0000
-Message-ID: <475788.closed.1767240253@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 04:04:14 +0000
+Message-ID: <475788.reopened.1767240254@nixpkgs.nixlore.dev>
 In-Reply-To: <475788@nixpkgs.nixlore.dev>
 References: <475788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
