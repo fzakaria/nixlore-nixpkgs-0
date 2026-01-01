@@ -1,16 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microdnf: with build with cmake4
+Subject: [PATCH 1/1] microdnf: with build with cmake4
 Date: Thu, 01 Jan 2026 07:35:57 +0000
-Message-ID: <475700.c3703372402@nixpkgs.nixlore.dev>
-In-Reply-To: <475700@nixpkgs.nixlore.dev>
-References: <475700@nixpkgs.nixlore.dev>
+Message-ID: <475813.patch.9e8d9c414e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <475813@nixpkgs.nixlore.dev>
+References: <475813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475700#issuecomment-3703372402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475813/commits/9e8d9c414e8f316dc12a5acffc0a92b3468a6956
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475813
+(cherry picked from commit 4c7cc383801638136ee019563d7f75dba9b8eb03)
+---
+ pkgs/by-name/mi/microdnf/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/mi/microdnf/package.nix b/pkgs/by-name/mi/microdnf/package.nix
+index 989eeeed5cbf..028bcd2e1474 100644
+--- a/pkgs/by-name/mi/microdnf/package.nix
++++ b/pkgs/by-name/mi/microdnf/package.nix
+@@ -25,6 +25,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-xWHE05CeX8I8YO0gqf5FDiqLexirwKdyCe4grclOVYc=";
+   };
+ 
++  # inlined of https://github.com/rpm-software-management/microdnf/pull/151
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "cmake_minimum_required (VERSION 2.8.5)" "cmake_minimum_required (VERSION 3.10)"
++  '';
++
+   nativeBuildInputs = [
+     pkg-config
+     cmake
