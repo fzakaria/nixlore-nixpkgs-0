@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Justin !" <just1602@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] treewide: fix or-as-identifier
-Date: Thu, 01 Jan 2026 13:36:19 +0000
-Message-ID: <475902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix or-as-identifier
+Date: Thu, 01 Jan 2026 13:36:20 +0000
+Message-ID: <475902.patch.f58a071a286b@nixpkgs.nixlore.dev>
+In-Reply-To: <475902@nixpkgs.nixlore.dev>
+References: <475902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475902/commits/f58a071a286b4001fd1dae2f233b9658a7380764
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475723.
+Lix will soon warn, and in the future, error when `or` is used as an
+identifier. This commit fix those cases.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 511bf56650e7a29dde9e48ee1e06ec3250df140c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475902
-base-commit: f9b868b18fd03cc60fba94bb56ba35261d69a492
+ lib/default.nix | 2 +-
+ lib/options.nix | 2 +-
+ lib/trivial.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 044277fa24f5..f3499e60578d 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -119,7 +119,7 @@ let
+         const
+         pipe
+         concat
+-        or
++        "or"
+         and
+         xor
+         bitAnd
+diff --git a/lib/options.nix b/lib/options.nix
+index b1db6ff76e46..216656e00d50 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -433,7 +433,7 @@ rec {
+     else if all isAttrs list then
+       foldl' lib.mergeAttrs { } list
+     else if all isBool list then
+-      foldl' lib.or false list
++      foldl' lib."or" false list
+     else if all isString list then
+       lib.concatStrings list
+     else if all isInt list && all (x: x == head list) list then
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index e940a67d778d..c4bb2bdb3d7c 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -180,7 +180,7 @@ in
+ 
+     : 2\. Function argument
+   */
+-  or = x: y: x || y;
++  "or" = x: y: x || y;
+ 
+   /**
+     boolean “and”
