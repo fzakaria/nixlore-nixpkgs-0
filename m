@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foomatic-filters: fix build with gcc15; modernize
-Date: Thu, 01 Jan 2026 12:49:42 +0000
-Message-ID: <475888.rc2656337417@nixpkgs.nixlore.dev>
-In-Reply-To: <475888.patch.6cee19c60923@nixpkgs.nixlore.dev>
-References: <475888@nixpkgs.nixlore.dev> <475888.patch.6cee19c60923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-converter: 0-unstable-2025-04-14 -> 0-unstable-2025-12-29
+Date: Thu, 01 Jan 2026 12:49:55 +0000
+Message-ID: <475860.merged.1767271795@nixpkgs.nixlore.dev>
+In-Reply-To: <475860@nixpkgs.nixlore.dev>
+References: <475860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475888#discussion_r2656337417
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475860
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foomatic-filters/package.nix b/pkgs/by-name/fo/foomatic-filters/package.nix
-> @@ -33,10 +34,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +    #   process.h:31:45: note: expected 'int (*)(void)' but argument is of type 'int (*)(FILE *, FILE *, void *)'
-> +    ./fix-incompatible-pointer-types.patch
->    ];
->  
->    preConfigure = ''
-> -    substituteInPlace foomaticrip.c --replace /bin/bash ${stdenv.shell}
-> +    substituteInPlace foomaticrip.c \
-> +      --replace-fail /bin/bash ${stdenv.shell}
-
-oh this is nit, i didn't knew about `stdenv.shell`
+Merged into master as 713b4f4e0399053d700d8cac3a1ee51e1354d2ba.
