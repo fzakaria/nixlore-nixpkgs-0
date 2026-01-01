@@ -1,17 +1,19 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sdl3-image: 3.2.4 -> 3.2.6
-Date: Thu, 01 Jan 2026 11:22:31 +0000
-Message-ID: <475844.c3703586840@nixpkgs.nixlore.dev>
-In-Reply-To: <475844@nixpkgs.nixlore.dev>
-References: <475844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qwen-code: fix build by pinning nodejs 22
+Date: Thu, 01 Jan 2026 11:24:16 +0000
+Message-ID: <475848.c3703588698@nixpkgs.nixlore.dev>
+In-Reply-To: <475848@nixpkgs.nixlore.dev>
+References: <475848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475844#issuecomment-3703586840
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475848#issuecomment-3703588698
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, turns out the tests fail on darwin.
+This doesn't fix building of latest 0.6.0 which produces similar error for different dependency.
+https://nixpkgs-update-logs.nix-community.org/qwen-code/2025-12-29.log
+This log is prior the fix but on my side error message is the same with the fix.
 
-[Déjà vu](https://github.com/NixOS/nixpkgs/pull/400078#issuecomment-2819200061)
+Should I seek the root of the problem upstream?
