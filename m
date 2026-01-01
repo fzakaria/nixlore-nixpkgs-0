@@ -1,22 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twisted: fix build on darwin
-Date: Thu, 01 Jan 2026 10:23:16 +0000
-Message-ID: <475846.r3621762587@nixpkgs.nixlore.dev>
-In-Reply-To: <475846@nixpkgs.nixlore.dev>
-References: <475846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
+Date: Thu, 01 Jan 2026 10:24:27 +0000
+Message-ID: <475836.rc2656247629@nixpkgs.nixlore.dev>
+In-Reply-To: <475836@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475846#pullrequestreview-3621762587
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2656247629
+X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 7 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto f08bd3b4755a20fad6ea7cdd32d2a78451a7f3d8 3defbb9c317d9caa19c72b073305ea986d2f248e
-  git push --force-with-lease
-  ```
+> diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
+> @@ -253,4 +256,61 @@ in
+> [...]
+> +      credential,
+> +      defaultId,
+> +      bindPath ? null,
+> +      nullable ? false,
+> +      conditional ? false,
+> +      asserted ? false,
+> +    }:
+> +    with (
+
+Seems convenient to use `with` a couple of times here, but I wouldn't be too surprised if there are style guidelines which discourage this, thought it would be worth pointing out.
