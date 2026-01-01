@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix or-as-identifier
-Date: Thu, 01 Jan 2026 13:35:07 +0000
-Message-ID: <475723.merged.1767274507@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 13:35:55 +0000
+Message-ID: <475723.c3703701255@nixpkgs.nixlore.dev>
 In-Reply-To: <475723@nixpkgs.nixlore.dev>
 References: <475723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475723
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475723#issuecomment-3703701255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb0c9a413f88bb4ba7191a3448712365208253c6.
+Successfully created backport PR for `release-25.05`:
+- #475901
