@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code: 0.6.5 -> 0.6.16
-Date: Thu, 01 Jan 2026 18:10:18 +0000
-Message-ID: <473001.closed.1767291018@nixpkgs.nixlore.dev>
-In-Reply-To: <473001@nixpkgs.nixlore.dev>
-References: <473001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 7.0.10 -> 8.0.2
+Date: Thu, 01 Jan 2026 19:29:57 +0000
+Message-ID: <472650.rc2656566692@nixpkgs.nixlore.dev>
+In-Reply-To: <472650@nixpkgs.nixlore.dev>
+References: <472650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473001
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472650#discussion_r2656566692
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/su/suricata/suricatasc-socket-path.patch b/pkgs/by-name/su/suricata/suricatasc-socket-path.patch
+
+i assume we can now remove this file
