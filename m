@@ -1,26 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SemMulder" <SemMulder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tlp-pd: init at 1.9.0
-Date: Thu, 01 Jan 2026 15:09:11 +0000
-Message-ID: <475894.rc2656419887@nixpkgs.nixlore.dev>
-In-Reply-To: <475894.rc2656414841@nixpkgs.nixlore.dev>
-References: <475894@nixpkgs.nixlore.dev> <475894.rc2656414841@nixpkgs.nixlore.dev>
+Subject: Re: actual-server 25.12.0: service fails to start
+Date: Thu, 01 Jan 2026 15:11:20 +0000
+Message-ID: <475898.c3703811045@nixpkgs.nixlore.dev>
+In-Reply-To: <475898@nixpkgs.nixlore.dev>
+References: <475898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656419887
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475898#issuecomment-3703811045
+X-GitHub-Login: SemMulder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
-> @@ -112,7 +138,11 @@ in
->        # use native tlp instead because it can also differentiate between AC/BAT
->        services.cpufreq.enable = false;
->  
-> -      packages = [ cfg.package ];
-> +      packages = [
-> +        cfg.package
-> +      ]
-> +      ++ lib.optionals cfg.pd.enable [ cfg.pd.package ];
+Overriding `nodejs` like so is not enough:
 
-This pattern is not encouraged (but not very discouraged at the same time) because it's not very explicit that the result is a list
+```nix
+actual-server.override {
+  yarn-berry_4 = yarn-berry_4.override { nodejs = nodejs_22; };
+}
+```
+
+This is because `nodejs-24.12.0` is still pulled in via `yarn-berry_4.yarnBerryConfigHook`:
+
+```console
+$ nix why-depends --derivation /nix/store/rjk70c5iiwsqqjby60h6wzlba3bs8ljw-actual-server-25.12.0 /nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source
+/nix/store/b0qfz0yrrgxiii8gfvr7764avp6y1sjr-actual-server-25.12.0.drv
+└───/nix/store/6d6jxzrcfkh75s8sv35wwrl0a7qh2axj-yarn-berry-config-hook.drv
+    └───/nix/store/2fxzdc3p2ss7jv9dnz1azdl4ny9b2p8r-nodejs-24.12.0-source.drv
+```
