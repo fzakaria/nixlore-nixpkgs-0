@@ -1,31 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: 1.25.11 -> 1.25.12
-Date: Thu, 01 Jan 2026 03:18:38 +0000
-Message-ID: <473596.c3703209544@nixpkgs.nixlore.dev>
-In-Reply-To: <473596@nixpkgs.nixlore.dev>
-References: <473596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualgamepad-pc: init at 0.4.1
+Date: Thu, 01 Jan 2026 03:23:14 +0000
+Message-ID: <473749.r3621588847@nixpkgs.nixlore.dev>
+In-Reply-To: <473749@nixpkgs.nixlore.dev>
+References: <473749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473596#issuecomment-3703209544
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473749#pullrequestreview-3621588847
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paperdigits wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: paperdigits is a maintainer of all touched packages.
+Looks good, please squash into only two commits:
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+```
+maintainers: add poyo86
+virtualgamepad-pc: init at 0.4.1
+```
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
