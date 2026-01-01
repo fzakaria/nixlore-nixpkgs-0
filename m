@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quantiphy: 2.20 -> 2.21
-Date: Thu, 01 Jan 2026 20:39:18 +0000
-Message-ID: <474915.merged.1767299958@nixpkgs.nixlore.dev>
-In-Reply-To: <474915@nixpkgs.nixlore.dev>
-References: <474915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.100.0 -> 0.101.1
+Date: Thu, 01 Jan 2026 21:15:08 +0000
+Message-ID: <474953.merged.1767302108@nixpkgs.nixlore.dev>
+In-Reply-To: <474953@nixpkgs.nixlore.dev>
+References: <474953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474915
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474953
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11dcabcef226dfb6af1468bc6984277d1d6a722f.
+Merged into master as 75279b141a967722d92569f2fe3d9b8e6017c6c9.
