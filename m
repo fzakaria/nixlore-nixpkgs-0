@@ -1,17 +1,15 @@
-From: "vaelendev" <vaelendev@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD Radeon RX 6700 GPU timeout and Vulkan ICD discovery failure on NixOS
-Date: Thu, 01 Jan 2026 21:52:38 +0000
-Message-ID: <475609.c3704143854@nixpkgs.nixlore.dev>
-In-Reply-To: <475609@nixpkgs.nixlore.dev>
-References: <475609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: 1.14.1 -> 1.15.0
+Date: Thu, 01 Jan 2026 22:09:13 +0000
+Message-ID: <475587.merged.1767305353@nixpkgs.nixlore.dev>
+In-Reply-To: <475587@nixpkgs.nixlore.dev>
+References: <475587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475609#issuecomment-3704143854
-X-GitHub-Login: vaelendev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475587
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat 
-I'll check tomorrow but it can worth the try (I think)
-Cause I suspect a faulty firmware since I have the line that update it automatically and my system auto update weekly (Monday) and I have the issues since Monday (and thanks of taking your time too)
+Merged into master as 96b45151689cecd490b286d3a5ec95b4ed118c0c.
