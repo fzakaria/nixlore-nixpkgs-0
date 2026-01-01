@@ -1,31 +1,38 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unrtf: fix build with gcc 15
-Date: Thu, 01 Jan 2026 02:00:05 +0000
-Message-ID: <475764.patch.6c9533a6fba0@nixpkgs.nixlore.dev>
-In-Reply-To: <475764@nixpkgs.nixlore.dev>
-References: <475764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
+Date: Thu, 01 Jan 2026 02:01:08 +0000
+Message-ID: <475582.c3703161169@nixpkgs.nixlore.dev>
+In-Reply-To: <475582@nixpkgs.nixlore.dev>
+References: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475764/commits/6c9533a6fba0c073b131133ea591f058b9edd05c
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3703161169
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unrtf/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> I think it's better to retain knownVulnerabilities, but this might be incompatible with nixpkgs-update.
 
-diff --git a/pkgs/by-name/un/unrtf/package.nix b/pkgs/by-name/un/unrtf/package.nix
-index ec986657c241..0657563f8012 100644
---- a/pkgs/by-name/un/unrtf/package.nix
-+++ b/pkgs/by-name/un/unrtf/package.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-   pname = "unrtf";
-   version = "0.21.10";
- 
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   src = fetchurl {
-     url = "https://ftp.gnu.org/gnu/${pname}/${pname}-${version}.tar.gz";
-     sha256 = "1bil6z4niydz9gqm2j861dkxmqnpc8m7hvidsjbzz7x63whj17xl";
+Looks like it is indeed incompatible. https://github.com/nix-community/nixpkgs-update/blob/fa3d076db5878cfd6eb0886862a0db5d64495e71/src/Utils.hs#L251 :(
+
+> I recommend using lib.optionals for knownVulnerabilities and checking if the version of that package is lower than the version of librewolf.
+
+And then doing what? That is, do you want (in pseudo-nix, for this package):
+```nix
+meta.knownVulnerabilities = lib.optionals (librewolf-bin.version < librewolf.version) [ ... ]
+```
+or
+```nix
+meta.knownVulnerabilities = lib.optionals (librewolf-bin.version >= librewolf.version) [ ... ]
+```
+?
+
+<s>I think both of these options are bad.
+
+The first option would *unmark* this package as vulnerable whenever it is known to be out of date (and likely vulnerable), in the hopes that r-ryantm will see and produce an update that a non-committer can merge.
+
+The second would mark it as vulnerable when it is not known to be out of date, but not if it is.
+
+How perverse!
+</s> (Oops, I got this mixed up.)
