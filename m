@@ -1,43 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.46.1 -> 0.46.3
-Date: Thu, 01 Jan 2026 20:46:21 +0000
-Message-ID: <476024.patch.d78f1e152b55@nixpkgs.nixlore.dev>
-In-Reply-To: <476024@nixpkgs.nixlore.dev>
-References: <476024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaziPlugins: update on 2026-01-04
+Date: Thu, 01 Jan 2026 20:47:11 +0000
+Message-ID: <476025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476024/commits/d78f1e152b552ec72aedb9d5063ca4eda830145a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476025
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- chmod: 25.5.31-unstable-2025-11-25 → 25.12.29-unstable-2025-12-29
+- compress: 0.5.0-unstable-2025-08-15 → 0-unstable-2026-01-03
+- diff: 25.2.7-unstable-2025-03-02 → 25.2.7-unstable-2025-12-31
+- git: 25.5.31-unstable-2025-11-19 → 25.12.29-unstable-2026-01-02
+- lazygit: 0-unstable-2025-12-19 → 0-unstable-2025-12-31
+- lsar: 25.5.31-unstable-2025-06-18 → 25.5.31-unstable-2025-12-31
+- mactag: 25.5.31-unstable-2025-07-02 → 25.12.29-unstable-2025-12-29
+- mediainfo: 25.5.31-unstable-2025-12-04 → 25.5.31-unstable-2026-01-01
+- mime-ext: 25.5.31-unstable-2025-06-18 → 25.12.29-unstable-2025-12-30
+- mount: 25.5.31-unstable-2025-10-13 → 25.12.29-unstable-2025-12-29
+- vcs-files: 25.5.31-unstable-2025-06-18 → 25.9.15-unstable-2025-09-15
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index bdaca11548c8..5fc49b71e2eb 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.46.1";
-+  version = "0.46.3";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-BMGTUoIkDUaM1Ox+U8rquqZ822qB2oGuk7/5b1EnX2I=";
-+    hash = "sha256-GtYOfmtjKw0xEBxUUZlHz/XXqVCFp1WiwlznVY/9Vbg=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-mXJuZXf5zcxarC+ftT2W15+yvC7gt7rocoCMq00v9a0=";
-+  cargoHash = "sha256-A9ay3ooyGB1oCOz7CrRlWgOjEEFW6k0Hm4rVUARvH/k=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476025
+base-commit: bd1ec1e43487f9bda8a4d8da71d70716aad36fca
