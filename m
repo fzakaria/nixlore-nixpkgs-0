@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] actual-server: use the same version of Node.js for everywhere
-Date: Thu, 01 Jan 2026 12:23:25 +0000
-Message-ID: <475880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] actual-server: use the same version of Node.js everywhere
+Date: Thu, 01 Jan 2026 12:23:26 +0000
+Message-ID: <475880.patch.4e362566c87c@nixpkgs.nixlore.dev>
+In-Reply-To: <475880@nixpkgs.nixlore.dev>
+References: <475880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475880/commits/4e362566c87c2af961c53396357d94e48c1798e8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,41 @@ Content-Transfer-Encoding: 8bit
 This fixes nixosTests.actual which is currently failing with
 
     Error: /nix/store/l632q16pynl84bqqjsmf4mmrp03hhscg-actual-server-25.12.0/lib/actual/node_modules/better-sqlite3/build/Release/better_sqlite3.node: undefined symbol: _ZN2v86String9Utf8ValueC1EPNS_7IsolateENS_5LocalINS_5ValueEEENS0_12WriteOptionsE
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ac/actual-server/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475880
-base-commit: c26eb5e78b1ac63a8e99c210ef131e155e93e090
+diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+index 846b8df66115..30a3eeb62b89 100644
+--- a/pkgs/by-name/ac/actual-server/package.nix
++++ b/pkgs/by-name/ac/actual-server/package.nix
+@@ -11,7 +11,8 @@
+   nixosTests,
+ }:
+ let
+-  yarn-berry = yarn-berry_4;
++  nodejs = nodejs_22;
++  yarn-berry = yarn-berry_4.override { inherit nodejs; };
+   version = "25.12.0";
+   src = fetchFromGitHub {
+     name = "actualbudget-actual-source";
+@@ -40,8 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     yarn-berry
+-    nodejs_22
+-    yarn-berry.yarnBerryConfigHook
++    nodejs
++    (yarn-berry.yarnBerryConfigHook.override { inherit nodejs; })
+     (python3.withPackages (ps: [ ps.setuptools ])) # Used by node-gyp
+     makeWrapper
+   ]
+@@ -120,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -r node_modules/.bin
+     cp -r ./node_modules $out/lib/actual/
+ 
+-    makeWrapper ${lib.getExe nodejs_22} "$out/bin/actual-server" \
++    makeWrapper ${lib.getExe nodejs} "$out/bin/actual-server" \
+       --add-flags "$out/lib/actual/packages/sync-server/bin/actual-server.js" \
+       --set NODE_PATH "$out/actual/lib/node_modules"
+ 
