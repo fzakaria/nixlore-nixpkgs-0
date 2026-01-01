@@ -1,83 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.typer-injector: init at 0.2.0
-Date: Thu, 01 Jan 2026 11:39:14 +0000
-Message-ID: <475863.patch.8993cd1d5905@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pymobiledevice3: 6.2.0 -> 7.0.7
+Date: Thu, 01 Jan 2026 11:39:15 +0000
+Message-ID: <475863.patch.60e89244179b@nixpkgs.nixlore.dev>
 In-Reply-To: <475863@nixpkgs.nixlore.dev>
 References: <475863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475863/commits/8993cd1d59056c76c24dcecd39d15548fa44b19e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475863/commits/60e89244179b364bc19cb90157adb2474a4d2f77
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/typer-injector/default.nix | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/typer-injector/default.nix
+Diff: https://github.com/doronz88/pymobiledevice3/compare/v6.2.0...v7.0.7
 
-diff --git a/pkgs/development/python-modules/typer-injector/default.nix b/pkgs/development/python-modules/typer-injector/default.nix
-new file mode 100644
-index 000000000000..109ae7c7b796
---- /dev/null
-+++ b/pkgs/development/python-modules/typer-injector/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  lib,
-+  pytestCheckHook,
-+  typer-slim,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "typer-injector";
-+  version = "0.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "BenjyWiener";
-+    repo = "typer-injector";
-+    tag = "v${version}";
-+    hash = "sha256-nwEYFw+4jeF/SoaZWR51VWRezqBFjGoLiVgJWdPNoIk=";
-+  };
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    typer-slim
-+  ];
-+
-+  pythonImportsCheck = [ "typer_injector" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Dependency injection for Typer";
-+    homepage = "https://github.com/BenjyWiener/typer-injector";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de97391232de..4e0bae5e58f3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19421,6 +19421,8 @@ self: super: with self; {
+Changelog: https://github.com/doronz88/pymobiledevice3/releases/tag/v7.0.7
+---
+ .../python-modules/pymobiledevice3/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymobiledevice3/default.nix b/pkgs/development/python-modules/pymobiledevice3/default.nix
+index 9acb35471961..10567ef0a329 100644
+--- a/pkgs/development/python-modules/pymobiledevice3/default.nix
++++ b/pkgs/development/python-modules/pymobiledevice3/default.nix
+@@ -1,7 +1,6 @@
+ {
+   bpylist2,
+   buildPythonPackage,
+-  click,
+   coloredlogs,
+   construct,
+   construct-typing,
+@@ -41,6 +40,8 @@
+   srptools,
+   sslpsk-pmd3,
+   tqdm,
++  typer,
++  typer-injector,
+   uvicorn,
+   wsproto,
+   xonsh,
+@@ -48,14 +49,14 @@
  
-   typer-config = callPackage ../development/python-modules/typer-config { };
+ buildPythonPackage rec {
+   pname = "pymobiledevice3";
+-  version = "6.2.0";
++  version = "7.0.7";
+   pyproject = true;
  
-+  typer-injector = callPackage ../development/python-modules/typer-injector { };
-+
-   typer-shell = callPackage ../development/python-modules/typer-shell { };
+   src = fetchFromGitHub {
+     owner = "doronz88";
+     repo = "pymobiledevice3";
+     tag = "v${version}";
+-    hash = "sha256-Sc02p2zZb/CPYFU+lz6fe1UZgWhdJYH2/pSJ5gVE0iY=";
++    hash = "sha256-akJjxGj8kSvp9cRzEZrndW9il1zCabneZfKx8ACOmLk=";
+   };
  
-   typer-slim = callPackage ../development/python-modules/typer-slim { };
+   build-system = [
+@@ -65,7 +66,6 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     bpylist2
+-    click
+     coloredlogs
+     construct
+     construct-typing
+@@ -99,6 +99,8 @@ buildPythonPackage rec {
+     srptools
+     sslpsk-pmd3
+     tqdm
++    typer
++    typer-injector
+     uvicorn
+     wsproto
+     xonsh
