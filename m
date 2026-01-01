@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: Copy dmi_memory_id only if installed
-Date: Thu, 01 Jan 2026 15:01:38 +0000
-Message-ID: <475455.rc2656414041@nixpkgs.nixlore.dev>
-In-Reply-To: <475455.rc2656399086@nixpkgs.nixlore.dev>
-References: <475455@nixpkgs.nixlore.dev> <475455.rc2656399086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discourse: 3.5.2 -> 3.5.3
+Date: Thu, 01 Jan 2026 15:29:18 +0000
+Message-ID: <475361.merged.1767281358@nixpkgs.nixlore.dev>
+In-Reply-To: <475361@nixpkgs.nixlore.dev>
+References: <475361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475455#discussion_r2656414041
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475361
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -462,10 +462,16 @@ in
-> [...]
->        "${config.boot.initrd.systemd.package}/lib/udev/ata_id"
->        "${config.boot.initrd.systemd.package}/lib/udev/cdrom_id"
-> -      "${config.boot.initrd.systemd.package}/lib/udev/dmi_memory_id"
->        "${config.boot.initrd.systemd.package}/lib/udev/scsi_id"
->        "${config.boot.initrd.systemd.package}/lib/udev/rules.d"
->      ]
-> +    ++ lib.optional (
-> +      pkgs.stdenv.hostPlatform.isx86
-
-It would probably be better if you put the link to the code here?
+Merged into master as 905a7d2e4cdd903ef8de1571e7a4e0fcfd43dfb2.
