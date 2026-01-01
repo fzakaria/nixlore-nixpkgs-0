@@ -1,15 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: disable network-dependent pip_manager_test
-Date: Thu, 01 Jan 2026 13:01:17 +0000
-Message-ID: <475797.merged.1767272477@nixpkgs.nixlore.dev>
-In-Reply-To: <475797@nixpkgs.nixlore.dev>
-References: <475797@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: uget
+Date: Thu, 01 Jan 2026 13:01:56 +0000
+Message-ID: <475852.c3703669085@nixpkgs.nixlore.dev>
+In-Reply-To: <475852@nixpkgs.nixlore.dev>
+References: <475852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475797
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475852#issuecomment-3703669085
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75eeaa9145450f8e71ba554a3743978007d5d5f4.
+The error is from:
+```
+uget> UgtkSettingDialog.c:50:21: error: conflicting types for 'ugtk_setting_dialog_new'; have 'UgtkSettingDialog *(const gchar *, GtkWindow *)' {aka 'UgtkSettingDialog *(const char *, struct _GtkWindow *)'}
+uget>    50 | UgtkSettingDialog*  ugtk_setting_dialog_new (const gchar* title, GtkWindow* parent)
+uget>       |                     ^~~~~~~~~~~~~~~~~~~~~~~
+```
