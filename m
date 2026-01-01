@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobgp: 4.1.0 -> 4.2.0
-Date: Thu, 01 Jan 2026 20:05:34 +0000
-Message-ID: <476009.patch.d746d35d11f7@nixpkgs.nixlore.dev>
-In-Reply-To: <476009@nixpkgs.nixlore.dev>
-References: <476009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixVersions.nix_2_28: unbreak builds"
+Date: Thu, 01 Jan 2026 20:05:41 +0000
+Message-ID: <476006.c3704061607@nixpkgs.nixlore.dev>
+In-Reply-To: <476006@nixpkgs.nixlore.dev>
+References: <476006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476009/commits/d746d35d11f7f7cd8db03488bf683c2f3d2af1bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476006#issuecomment-3704061607
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gobgp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sounds good. I can try poking at this and see if we could instead have a writableTmpDirAsHome? I think componentized builds use it for the purposes of unit tests and that seems to not have this issue. Did you have any luck with that or does that not work for different reasons?
 
-diff --git a/pkgs/by-name/go/gobgp/package.nix b/pkgs/by-name/go/gobgp/package.nix
-index 88796c53bebb..ccd60485ed23 100644
---- a/pkgs/by-name/go/gobgp/package.nix
-+++ b/pkgs/by-name/go/gobgp/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gobgp";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "osrg";
-     repo = "gobgp";
-     rev = "v${version}";
--    sha256 = "sha256-Lm0nJfvXGoRBu6Yv698zf74/xOfG7UagzvTExK6KXbo=";
-+    sha256 = "sha256-KSP5mdyLbsLij/twNZiuMs8YxVg9gGa7JSmt6Q0btns=";
-   };
- 
-   vendorHash = "sha256-y8nhrKQnTXfnDDyr/xZd5b9ccXaM85rd8RKHtoDBuwI=";
+Though yikes, unsandboxed builds is not exactly the best way to run nix.
