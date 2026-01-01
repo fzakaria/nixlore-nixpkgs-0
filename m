@@ -1,28 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forth-lsp: init at 0.4.1-unstable-2025-12-18
-Date: Thu, 01 Jan 2026 00:29:50 +0000
-Message-ID: <475744.rc2656005698@nixpkgs.nixlore.dev>
-In-Reply-To: <475744@nixpkgs.nixlore.dev>
-References: <475744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupatch: adopt, cleanup
+Date: Thu, 01 Jan 2026 00:31:08 +0000
+Message-ID: <475743.c3703102353@nixpkgs.nixlore.dev>
+In-Reply-To: <475743@nixpkgs.nixlore.dev>
+References: <475743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475744#discussion_r2656005698
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475743#issuecomment-3703102353
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/forth-lsp/default.nix b/pkgs/development/tools/language-servers/forth-lsp/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +rustPlatform.buildRustPackage {
-> +  pname = "forth-lsp";
-> +  version = "0.4.1";
+> This never ends...
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
-Require upstream to publish tags, or use an unstable version number.
+You can help make it end: there are ~20 other packages in stdenv needing maintainers in https://github.com/NixOS/nixpkgs/issues/416200#issuecomment-3691803324 :)
