@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: protoc-gen-js
-Date: Thu, 01 Jan 2026 20:52:00 +0000
-Message-ID: <475586.c3704096617@nixpkgs.nixlore.dev>
-In-Reply-To: <475586@nixpkgs.nixlore.dev>
-References: <475586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hl-log-viewer: 0.33.1 -> 0.33.2
+Date: Thu, 01 Jan 2026 20:59:01 +0000
+Message-ID: <475570.r3622047197@nixpkgs.nixlore.dev>
+In-Reply-To: <475570@nixpkgs.nixlore.dev>
+References: <475570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475586#issuecomment-3704096617
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475570#pullrequestreview-3622047197
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/package-builds-on-ci-but-not-my-machine/73874/2
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
