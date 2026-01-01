@@ -1,42 +1,35 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/53] python3Packages.langchain-core: 1.1.3 -> 1.2.2
-Date: Thu, 01 Jan 2026 17:54:12 +0000
-Message-ID: <475972.patch.2fd528351c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/53] python3Packages.langchain-classic: disable bulk update
+Date: Thu, 01 Jan 2026 17:54:13 +0000
+Message-ID: <475972.patch.4dd46050f675@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/2fd528351c4218c2f1f8ef9fc98ee65f83b6052e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/4dd46050f67552c72e00e274de6e71b8e5bf1a84
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CHANGELOG: https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.2.2
-DIFF: https://github.com/langchain-ai/langchain/compare/langchain-core%3D%3D1.1.3...langchain-core%3D%3D1.2.2
-(cherry picked from commit 64e1548fb594cb9549049304efb87ffb19f0dc86)
----
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This doesn't have a tagged release yet and bulk update keeps assigning a tag.
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 6959d502dace..26127cddb86a 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -37,14 +37,14 @@
+(cherry picked from commit 5649ce33cb41056062cde1e03ff53b0dbb07ca1b)
+---
+ pkgs/development/python-modules/langchain-classic/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
+index 18bf037bebc9..568329772527 100644
+--- a/pkgs/development/python-modules/langchain-classic/default.nix
++++ b/pkgs/development/python-modules/langchain-classic/default.nix
+@@ -103,6 +103,9 @@ buildPythonPackage rec {
+     "test_socket_disabled"
+   ];
  
- buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "1.1.3";
-+  version = "1.2.2";
-   pyproject = true;
++  # Bulk updater selects wrong tag (there is no tag for this yet)
++  passthru.skipBulkUpdate = true;
++
+   pythonImportsCheck = [ "langchain_classic" ];
  
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-core==${version}";
--    hash = "sha256-2wOe9vIqYIxPDh3gXnuHTqcXx1iOtBTCInFieWsL4Ow=";
-+    hash = "sha256-WJITm+8XIqezr/2U8HpE0J4hYdzg2Z6tw8b5s6SF6m0=";
-   };
- 
-   sourceRoot = "${src.name}/libs/core";
+   meta = {
