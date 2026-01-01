@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.avante-nvim: 0.0.27-unstable-2025-12-22 -> 0.0.27-unstable-2025-12-30
-Date: Thu, 01 Jan 2026 15:01:21 +0000
-Message-ID: <475913.patch.3032c15f81a5@nixpkgs.nixlore.dev>
-In-Reply-To: <475913@nixpkgs.nixlore.dev>
-References: <475913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tlp-pd: init at 1.9.0
+Date: Thu, 01 Jan 2026 15:02:58 +0000
+Message-ID: <475894.rc2656414841@nixpkgs.nixlore.dev>
+In-Reply-To: <475894.patch.7d1c0d753d91@nixpkgs.nixlore.dev>
+References: <475894@nixpkgs.nixlore.dev> <475894.patch.7d1c0d753d91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475913/commits/3032c15f81a57b0b3e2588cbc4613c1b68e2817b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656414841
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/avante-nvim/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+> @@ -112,7 +138,11 @@ in
+>        # use native tlp instead because it can also differentiate between AC/BAT
+>        services.cpufreq.enable = false;
+>  
+> -      packages = [ cfg.package ];
+> +      packages = [
+> +        cfg.package
+> +      ]
+> +      ++ lib.optionals cfg.pd.enable [ cfg.pd.package ];
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-index ea1882506256..1af7eee86a52 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-@@ -12,12 +12,12 @@
-   pkgs,
- }:
- let
--  version = "0.0.27-unstable-2025-12-22";
-+  version = "0.0.27-unstable-2025-12-30";
-   src = fetchFromGitHub {
-     owner = "yetone";
-     repo = "avante.nvim";
--    rev = "476f342fe6bc1e120ba3e334b5d9cf3ef66de56a";
--    hash = "sha256-jnDANbe2PfCl375rK+goEu2LkwBpqvTaPBk6zq5ada0=";
-+    rev = "7a9fbbd4ddc9affc6a33bff644b1af7c0f908e74";
-+    hash = "sha256-YpNNd9x6GFeWLxaShL6+g1Z29wUM/aJKZQ24/twXvAU=";
-   };
-   avante-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "avante-nvim-lib";
+```suggestion
+      ++ lib.optional cfg.pd.enable cfg.pd.package;
+```
