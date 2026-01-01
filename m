@@ -1,21 +1,31 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grayjay: fix auto update url
-Date: Thu, 01 Jan 2026 02:25:41 +0000
-Message-ID: <475766.r3621577600@nixpkgs.nixlore.dev>
-In-Reply-To: <475766@nixpkgs.nixlore.dev>
-References: <475766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 1.6.7 -> 1.6.8
+Date: Thu, 01 Jan 2026 02:26:14 +0000
+Message-ID: <475758.c3703181919@nixpkgs.nixlore.dev>
+In-Reply-To: <475758@nixpkgs.nixlore.dev>
+References: <475758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475766#pullrequestreview-3621577600
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475758#issuecomment-3703181919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@RoGreat wants to merge this PR.
 
-Grayjay's development seems a bit all over! They also keep re-tagging commit's.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
 
-They retagged 13 to a newer commit recently so I'll update the hash for that in the 12 -> 13 PR now!
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-Reviewed-by: Kruziikrel13 <Kruziikrel13@users.noreply.github.com>
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
