@@ -1,34 +1,19 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: add qtimageformats
-Date: Thu, 01 Jan 2026 19:16:05 +0000
-Message-ID: <475994.patch.f8fa2d6c8892@nixpkgs.nixlore.dev>
-In-Reply-To: <475994@nixpkgs.nixlore.dev>
-References: <475994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {,skia-}aseprite: fix build
+Date: Thu, 01 Jan 2026 19:18:55 +0000
+Message-ID: <475963.r3622017155@nixpkgs.nixlore.dev>
+In-Reply-To: <475963@nixpkgs.nixlore.dev>
+References: <475963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475994/commits/f8fa2d6c88922c4a20f28cfd0ec1b969e4b69ca4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475963#pullrequestreview-3622017155
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was previously missing and caused issues with rendering some
-formats
+Approved.
 
-(cherry picked from commit 3c1651866b37dd04d543604ae7dcd0913268a416)
----
- pkgs/by-name/pr/prismlauncher/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://github.com/user-attachments/assets/9bd7c0ad-2ee0-47ed-852b-5c98036cbc6b
 
-diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
-index 3cf8eab66143..d75ffdca3114 100644
---- a/pkgs/by-name/pr/prismlauncher/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher/package.nix
-@@ -64,6 +64,7 @@ symlinkJoin {
- 
-   buildInputs = [
-     kdePackages.qtbase
-+    kdePackages.qtimageformats
-     kdePackages.qtsvg
-   ]
-   ++ lib.optional (
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
