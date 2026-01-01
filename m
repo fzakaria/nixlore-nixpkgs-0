@@ -1,17 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.paddlepaddle: 3.2.0 -> 3.2.2
-Date: Thu, 01 Jan 2026 11:27:00 +0000
-Message-ID: <475501.c3703591831@nixpkgs.nixlore.dev>
-In-Reply-To: <475501@nixpkgs.nixlore.dev>
-References: <475501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.5.1 -> 2.5.2
+Date: Thu, 01 Jan 2026 11:35:32 +0000
+Message-ID: <475233.rc2656294818@nixpkgs.nixlore.dev>
+In-Reply-To: <475233.rc2655801225@nixpkgs.nixlore.dev>
+References: <475233@nixpkgs.nixlore.dev> <475233.rc2655801225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475501#issuecomment-3703591831
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475233#discussion_r2656294818
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing it is good, I just hadn't seen the information anywhere.
-Even now looking at the installation docs, I didn't see the version mentioned.
-If you have the actual link that mentions the version requirement it would be good to add it as a comment so that people know why the version was actually fixed.
+> diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+> @@ -124,12 +126,18 @@ buildPythonPackage rec {
+>    # as there is no "script" to wrap.
+>    doCheck = stdenv.hostPlatform.isDarwin;
+>  
+> +  # pytestFlags = [ "--timeout=30" ];
+
+Indeed, I forgot to push...
