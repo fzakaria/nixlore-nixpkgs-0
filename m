@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: 1.6.1 -> 1.6.3
-Date: Thu, 01 Jan 2026 18:19:06 +0000
-Message-ID: <474029.c3703969422@nixpkgs.nixlore.dev>
-In-Reply-To: <474029@nixpkgs.nixlore.dev>
-References: <474029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 1.41 -> 1.42
+Date: Thu, 01 Jan 2026 21:24:08 +0000
+Message-ID: <473718.c3704123293@nixpkgs.nixlore.dev>
+In-Reply-To: <473718@nixpkgs.nixlore.dev>
+References: <473718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474029#issuecomment-3703969422
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473718#issuecomment-3704123293
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #475978
+@NixOS/nixpkgs-merge-bot merge
