@@ -1,15 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: fix src hash
-Date: Thu, 01 Jan 2026 22:42:29 +0000
-Message-ID: <475420.c3704197236@nixpkgs.nixlore.dev>
-In-Reply-To: <475420@nixpkgs.nixlore.dev>
-References: <475420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
+Date: Thu, 01 Jan 2026 23:12:07 +0000
+Message-ID: <475318.c3704216592@nixpkgs.nixlore.dev>
+In-Reply-To: <475318@nixpkgs.nixlore.dev>
+References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475420#issuecomment-3704197236
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-3704216592
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's good news! The source diff makes sense then.
+While we still need a commiter as a maintainer to get this merged, I'll still mark this as `ready for review`, because the package is in a functional state. Also thanks for the help on darwin, ethancedwards8!
