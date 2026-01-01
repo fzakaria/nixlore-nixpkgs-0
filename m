@@ -1,70 +1,55 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tenacity: fix compilation for gcc 15
-Date: Thu, 01 Jan 2026 02:34:43 +0000
-Message-ID: <475771.patch.4e3d30137bff@nixpkgs.nixlore.dev>
-In-Reply-To: <475771@nixpkgs.nixlore.dev>
-References: <475771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.extract-msg: relax dependency to beautifulsoup4
+Date: Thu, 01 Jan 2026 02:36:03 +0000
+Message-ID: <475772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475771/commits/4e3d30137bff4439803bf31e990c03eb9144b91f
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475772
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/te/tenacity/cstdlib.patch | 26 ++++++++++++++++++++++++++
- pkgs/by-name/te/tenacity/package.nix   |  6 ++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/te/tenacity/cstdlib.patch
+Closes #475942
 
-diff --git a/pkgs/by-name/te/tenacity/cstdlib.patch b/pkgs/by-name/te/tenacity/cstdlib.patch
-new file mode 100644
-index 000000000000..ed74657c8a97
---- /dev/null
-+++ b/pkgs/by-name/te/tenacity/cstdlib.patch
-@@ -0,0 +1,26 @@
-+From f523f6a4272910417da6d8f02597a560a9c594e4 Mon Sep 17 00:00:00 2001
-+From: Ethan Carter Edwards <ethan@ethancedwards.com>
-+Date: Wed, 31 Dec 2025 21:17:39 -0500
-+Subject: [PATCH] fix compilation for gcc 15
-+
-+Link: https://github.com/NixOS/nixpkgs/issues/475574
-+
-+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-+---
-+ libraries/lib-utility/MemoryX.h | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/libraries/lib-utility/MemoryX.h b/libraries/lib-utility/MemoryX.h
-+index 2c96af17b..58bf67127 100644
-+--- a/libraries/lib-utility/MemoryX.h
-++++ b/libraries/lib-utility/MemoryX.h
-+@@ -5,6 +5,7 @@
-+ #include <iterator>
-+ #include <memory>
-+ #include <new> // align_val_t and hardware_destructive_interference_size
-+ #include <cstdlib> // Needed for free.
-++#include <cstdint>
-+ #ifndef safenew
-+ #define safenew new
-+-- 
-+2.47.3
-diff --git a/pkgs/by-name/te/tenacity/package.nix b/pkgs/by-name/te/tenacity/package.nix
-index 3636dc9342ee..4af8231506fb 100644
---- a/pkgs/by-name/te/tenacity/package.nix
-+++ b/pkgs/by-name/te/tenacity/package.nix
-@@ -61,6 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-2gndOwgEJK2zDSbjcZigbhEpGv301/ygrf+EQhKp8PI=";
-   };
- 
-+  # https://codeberg.org/tenacityteam/tenacity/pulls/696
-+  # can be removed at next version bump
-+  patches = [
-+    ./cstdlib.patch
-+  ];
-+
-   postPatch = ''
-     # GIT_DESCRIBE is used for the version string and can't be passed in
-     # as an option, so we substitute it instead.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475772
+base-commit: fc198b3c4b07bfe4627118bc419826ec33bd4812
