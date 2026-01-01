@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop gspia
-Date: Thu, 01 Jan 2026 15:10:43 +0000
-Message-ID: <473856.merged.1767280243@nixpkgs.nixlore.dev>
-In-Reply-To: <473856@nixpkgs.nixlore.dev>
-References: <473856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: 1.6.1 -> 1.6.3
+Date: Thu, 01 Jan 2026 16:47:50 +0000
+Message-ID: <474029.r3621961051@nixpkgs.nixlore.dev>
+In-Reply-To: <474029@nixpkgs.nixlore.dev>
+References: <474029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473856
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474029#pullrequestreview-3621961051
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fdc9a3016b428f7051d88983b8746d13f7a8025.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
