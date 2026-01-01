@@ -1,35 +1,31 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvino: fix build on gcc 15
-Date: Thu, 01 Jan 2026 21:51:26 +0000
-Message-ID: <476048.patch.6bfe666ebbbd@nixpkgs.nixlore.dev>
-In-Reply-To: <476048@nixpkgs.nixlore.dev>
-References: <476048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.46.1 -> 0.46.3
+Date: Thu, 01 Jan 2026 21:51:45 +0000
+Message-ID: <476024.c3704143272@nixpkgs.nixlore.dev>
+In-Reply-To: <476024@nixpkgs.nixlore.dev>
+References: <476024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476048/commits/6bfe666ebbbdbf9eb588f426a0d9fe104957f87b
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476024#issuecomment-3704143272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch is included in a newer release, but don’t want to test a new
-release, just want the smallest patch to fix the build.
----
- pkgs/by-name/op/openvino/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@cybardev wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index efa8b979e18d..bdf547611b39 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -72,6 +72,10 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/openvinotoolkit/openvino/commit/677716c2471cadf1bf1268eca6343498a886a229.patch?full_index=1";
-       hash = "sha256-iaifJBdl7+tQZq1d8SiczUaXz+AdfMrLtwzfTmSG+XA=";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/openvinotoolkit/openvino/commit/564d2d6b9ca179004d32b70466dbd088eef8a307.patch?full_index=1";
-+      hash = "sha256-2khosDwlV7Dwxu0dvyDuCbo/XzR/eeYRGhlSieOfrFQ=";
-+    })
-   ];
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cybardev is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
