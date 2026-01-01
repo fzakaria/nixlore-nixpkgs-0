@@ -1,56 +1,207 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "Elias Vasylenko" <elias@vasylenko.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Improve systemd creds support for radicle
-Date: Thu, 01 Jan 2026 09:27:58 +0000
-Message-ID: <475836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radicle: Update radicle to support systemd creds more completely via ImportCredential
+Date: Thu, 01 Jan 2026 09:27:59 +0000
+Message-ID: <475836.patch.914bb2e6dbe2@nixpkgs.nixlore.dev>
+In-Reply-To: <475836@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836/commits/914bb2e6dbe2094ca81e57234ff78ca713ff35a0
 X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update radicle to support systemd creds more completely via ImportCredential.
-
-By default it will look for the cred names supported by the upstream package (https://app.radicle.xyz/nodes/seed.radicle.xyz/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/patches/cfbc8ab4edd0eddb24e56a7ce56a1a0f6d2d3d39, https://radicle.xyz/2026/01/14/radicle-1.6.0), but alternate cred names can be chosen to produce a rename on the ImportCredential.
-
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+By default it will look for the cred names supported by the upstream package, but alternate cred names can be chosen to produce a rename on the ImportCredential.
 ---
+ .../manual/release-notes/rl-2605.section.md   |  2 +
+ nixos/lib/systemd-unit-options.nix            |  4 --
+ nixos/modules/services/misc/radicle.nix       | 69 +++++++++++++------
+ nixos/tests/radicle-ci-broker.nix             |  5 +-
+ nixos/tests/radicle.nix                       |  5 +-
+ pkgs/test/systemd/nixos/default.nix           |  1 -
+ 6 files changed, 59 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475836
-base-commit: 4429d46444ab87829099380f06fd6d08abb7caca
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index b20d1902c5c9..2c8db7efde8a 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -306,3 +306,5 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
+     ```
+ 
+     **Do not set this globally!** This makes your setup inherently less secure.
++
++- `services.radicle` now supports importing the private key and passphrase as systemd creds.
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 5e85a9c2a1d9..8538c8519c53 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -3,12 +3,8 @@
+ let
+   inherit (systemdUtils.lib)
+     assertValueOneOf
+-    automountConfig
+     checkUnitConfig
+     makeJobScript
+-    mountConfig
+-    serviceConfig
+-    unitConfig
+     unitNameType
+     ;
+ 
+diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+index 7979bd451b27..feb5eb1d7bb4 100644
+--- a/nixos/modules/services/misc/radicle.nix
++++ b/nixos/modules/services/misc/radicle.nix
+@@ -2,6 +2,7 @@
+   config,
+   lib,
+   pkgs,
++  utils,
+   ...
+ }:
+ let
+@@ -15,6 +16,11 @@ let
+     RAD_HOME = HOME;
+   };
+ 
++  credentials = {
++    privateKey = "xyz.radicle.node.secret";
++    privateKeyPassphrase = "xyz.radicle.node.passphrase";
++  };
++
+   # Convenient wrapper to run `rad` in the namespaces of `radicle-node.service`
+   rad-system = pkgs.writeShellScriptBin "rad-system" ''
+     set -o allexport
+@@ -131,16 +137,34 @@ in
+     services.radicle = {
+       enable = lib.mkEnableOption "Radicle Seed Node";
+       package = lib.mkPackageOption pkgs "radicle-node" { };
+-      privateKeyFile = lib.mkOption {
+-        # Note that a key encrypted by systemd-creds is not a path but a str.
+-        type = with lib.types; either path str;
++      privateKey = lib.mkOption {
++        type = with lib.types; nullOr (either path str);
++        default = null;
+         description = ''
+-          Absolute file path to an SSH private key,
++          An SSH private key (as an absolute file path or Systemd credential name),
+           usually generated by `rad auth`.
+ 
+-          If it contains a colon (`:`) the string before the colon
+-          is taken as the credential name
+-          and the string after as a path encrypted with `systemd-creds`.
++          If set to the default value of `null`, radicle will import the private key from a credential
++          named `${credentials.privateKey}`.
++
++          If configured as a credential name it will be imported via `ImportCredential=` in the service configuration.
++          Refer to the systemd-creds documentation for more details <https://systemd.io/CREDENTIALS/>
++        '';
++      };
++      privateKeyPassphrase = lib.mkOption {
++        type = with lib.types; nullOr str;
++        default = null;
++        description = ''
++          A passphrase for an SSH private key (as a Systemd credential name),
++          usually provided on generation of the key with `rad auth`.
++
++          If set to the default value of `null`, radicle will optionally import the passphrase from a
++          credential named `${credentials.privateKeyPassphrase}`.
++
++          If the passphrase is not set, radicle will prompt for it.
++
++          If configured as a credential name it will be imported via `ImportCredential=` in the service configuration.
++          Refer to the systemd-creds documentation for more details <https://systemd.io/CREDENTIALS/>
+         '';
+       };
+       publicKey = lib.mkOption {
+@@ -304,23 +328,28 @@ in
+           # Give only access to the private key to radicle-node.
+           {
+             serviceConfig =
+-              let
+-                keyCred = builtins.split ":" "${cfg.privateKeyFile}";
+-              in
+-              if lib.length keyCred > 1 then
++              if cfg.privateKey == null then
+                 {
+-                  LoadCredentialEncrypted = [ cfg.privateKeyFile ];
+-                  # Note that neither %d nor ${CREDENTIALS_DIRECTORY} works in BindReadOnlyPaths=
+-                  BindReadOnlyPaths = [
+-                    "/run/credentials/radicle-node.service/${lib.head keyCred}:${env.RAD_HOME}/keys/radicle"
+-                  ];
++                  ImportCredential = [ credentials.privateKey ];
++                }
++              else if lib.types.path.check cfg.privateKey then
++                {
++                  LoadCredential = [ "${credentials.privateKey}:${cfg.privateKey}" ];
+                 }
+               else
+                 {
+-                  LoadCredential = [ "radicle:${cfg.privateKeyFile}" ];
+-                  BindReadOnlyPaths = [
+-                    "/run/credentials/radicle-node.service/radicle:${env.RAD_HOME}/keys/radicle"
+-                  ];
++                  ImportCredential = [ "${cfg.privateKey}:${credentials.privateKey}" ];
++                };
++          }
++          {
++            serviceConfig =
++              if cfg.privateKeyPassphrase == null then
++                {
++                  ImportCredential = [ credentials.privateKeyPassphrase ];
++                }
++              else
++                {
++                  ImportCredential = [ "${cfg.privateKeyPassphrase}:${credentials.privateKeyPassphrase}" ];
+                 };
+           }
+         ];
+diff --git a/nixos/tests/radicle-ci-broker.nix b/nixos/tests/radicle-ci-broker.nix
+index 6fb0953daac8..19f48aa33fe0 100644
+--- a/nixos/tests/radicle-ci-broker.nix
++++ b/nixos/tests/radicle-ci-broker.nix
+@@ -19,9 +19,12 @@ in
+   meta.maintainers = with lib.maintainers; [ defelo ];
+ 
+   nodes.seed = {
++    virtualisation.credentials = {
++      "xyz.radicle.node.secret".source = "${seed-ssh-keys.snakeOilEd25519PrivateKey}";
++    };
++
+     services.radicle = {
+       enable = true;
+-      privateKeyFile = seed-ssh-keys.snakeOilEd25519PrivateKey;
+       publicKey = seed-ssh-keys.snakeOilEd25519PublicKey;
+       node.openFirewall = true;
+       settings = {
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index e802be63e83d..74ee577a1911 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -76,9 +76,12 @@ in
+       {
+         imports = [ commonHostConfig ];
+ 
++        virtualisation.credentials = {
++          "xyz.radicle.node.secret".source = "${seed-ssh-keys.snakeOilEd25519PrivateKey}";
++        };
++
+         services.radicle = {
+           enable = true;
+-          privateKeyFile = seed-ssh-keys.snakeOilEd25519PrivateKey;
+           publicKey = seed-ssh-keys.snakeOilEd25519PublicKey;
+           node = {
+             openFirewall = true;
+diff --git a/pkgs/test/systemd/nixos/default.nix b/pkgs/test/systemd/nixos/default.nix
+index 1590fd1a47fc..ff3fcd211307 100644
+--- a/pkgs/test/systemd/nixos/default.nix
++++ b/pkgs/test/systemd/nixos/default.nix
+@@ -1,7 +1,6 @@
+ {
+   pkgs,
+   lib,
+-  stdenv,
+   ...
+ }:
+ 
