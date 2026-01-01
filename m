@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
-Date: Thu, 01 Jan 2026 16:50:42 +0000
-Message-ID: <475820.r3621961951@nixpkgs.nixlore.dev>
-In-Reply-To: <475820@nixpkgs.nixlore.dev>
-References: <475820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.0.30 -> 3.0.31
+Date: Thu, 01 Jan 2026 16:51:27 +0000
+Message-ID: <475706.merged.1767286287@nixpkgs.nixlore.dev>
+In-Reply-To: <475706@nixpkgs.nixlore.dev>
+References: <475706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#pullrequestreview-3621961951
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 137bb98e45ade14645a8dcdb0331904c4d43da8b.
