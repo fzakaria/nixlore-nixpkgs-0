@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numr: 0.3.1 -> 0.4.0
-Date: Thu, 01 Jan 2026 15:57:43 +0000
-Message-ID: <475927.c3703848022@nixpkgs.nixlore.dev>
-In-Reply-To: <475927@nixpkgs.nixlore.dev>
-References: <475927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygame: rename to pygame-original, point to pygame-ce for Python >= 3.14
+Date: Thu, 01 Jan 2026 15:58:50 +0000
+Message-ID: <475917.c3703848770@nixpkgs.nixlore.dev>
+In-Reply-To: <475917@nixpkgs.nixlore.dev>
+References: <475917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475927#issuecomment-3703848022
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475917#issuecomment-3703848770
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I would drop brutalmaze instead if it not even supports python 3.13 by now.
