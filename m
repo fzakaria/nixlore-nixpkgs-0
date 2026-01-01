@@ -1,19 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: fix src hash
-Date: Thu, 01 Jan 2026 21:46:29 +0000
-Message-ID: <475420.r3622060973@nixpkgs.nixlore.dev>
-In-Reply-To: <475420@nixpkgs.nixlore.dev>
-References: <475420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
+Date: Thu, 01 Jan 2026 21:49:41 +0000
+Message-ID: <475273.c3704141874@nixpkgs.nixlore.dev>
+In-Reply-To: <475273@nixpkgs.nixlore.dev>
+References: <475273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475420#pullrequestreview-3622060973
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#issuecomment-3704141874
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hah, in https://github.com/NixOS/nixpkgs/pull/429949 I forgot to update the `sha256`, so actually this all makes sense. It was still using `3.0.0` code apparently. Thanks!
-
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6224
