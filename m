@@ -1,39 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain: 1.1.3 -> 1.2.0
-Date: Thu, 01 Jan 2026 10:15:02 +0000
-Message-ID: <475849.patch.403f24edeff5@nixpkgs.nixlore.dev>
-In-Reply-To: <475849@nixpkgs.nixlore.dev>
-References: <475849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdl3-image: 3.2.4 -> 3.2.6
+Date: Thu, 01 Jan 2026 10:15:43 +0000
+Message-ID: <475844.c3703506452@nixpkgs.nixlore.dev>
+In-Reply-To: <475844@nixpkgs.nixlore.dev>
+References: <475844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475849/commits/403f24edeff5466cfdaeafe6be2e8829d2312011
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475844#issuecomment-3703506452
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index f0cc30d47699..edd0a43514cf 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -46,14 +46,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain";
--  version = "1.1.3";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain==${version}";
--    hash = "sha256-oW1Gn7ChRwUThrnkNBcGKn96sqRO84rSf75J2bNdBMY=";
-+    hash = "sha256-DximXCwrDSUVXZenUrubuGcxdnRCPCPMgdW9UJnkGnE=";
-   };
- 
-   sourceRoot = "${src.name}/libs/langchain_v1";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475844`
+Commit: `b51c9c4624f7eea7757194f15ac7ad9256420a99`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- brutespray
+- medusa
+- medusa.man
+
+  :white_check_mark: 36 packages built:
+
+- budgie-control-center
+- budgie-control-center.debug
+- crowbar
+- crowbar.dist
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdc.debug
+- kdePackages.krdc.dev
+- kdePackages.krdc.devtools
+- kdePackages.krdp
+- kdePackages.krdp.debug
+- kdePackages.krdp.dev
+- kdePackages.krdp.devtools
+- phosh
+- phosh-mobile-settings
+- python313Packages.pysdl3
+- python313Packages.pysdl3.dist
+- python314Packages.pysdl3
+- python314Packages.pysdl3.dist
+- remmina
+- sdl3-image
+- sdl3-image.dev
+- sdl3-image.lib
+- tauon
+- tauon.dist
+- weston
+- winboat
+- x11docker
+- xwayland-run
+- xwayland-run.man
+
+---
+
+Error logs: `x86_64-linux`
+
+medusa
+<pre>  442 |   pResponseCallback = response_callback;
+      |                     ^
+ssh.c:398:6: note: &#x27;response_callback&#x27; declared here
+  398 | void response_callback(const char* name, int name_len, const char* instruction, int instruction_len, int num_prompts, const LIBSSH2_USERAUTH_KBDINT_PROMPT* prompts, LIBSSH2_USERAUTH_KBDINT_RESPONSE* responses, void **abstract)
+      |      ^~~~~~~~~~~~~~~~~
+ssh.c:495:11: error: passing argument 4 of &#x27;libssh2_userauth_keyboard_interactive_ex&#x27; from incompatible pointer type [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
+  495 |       if (libssh2_userauth_keyboard_interactive(session, szLogin, pResponseCallback) )
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           |
+      |           void (*)(void)
+/nix/store/dp3sg21kr75b2059s94g3a2vg8dfajmv-libssh2-1.11.1-dev/include/libssh2.h:798:42: note: expected &#x27;void (*)(const char *, int,  const char *, int,  int,  const LIBSSH2_USERAUTH_KBDINT_PROMPT *, LIBSSH2_USERAUTH_KBDINT_RESPONSE *, void **)&#x27; but argument is of type &#x27;void (*)(void)&#x27;
+  798 |                                          LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC
+      |                                          ^
+make[3]: *** [Makefile:781: ssh.o] Error 1
+make[3]: Leaving directory &#x27;/build/source/src/modsrc&#x27;
+make[2]: *** [Makefile:418: all-recursive] Error 1
+make[2]: Leaving directory &#x27;/build/source/src&#x27;
+make[1]: *** [Makefile:446: all-recursive] Error 1
+make[1]: Leaving directory &#x27;/build/source&#x27;
+make: *** [Makefile:344: all] Error 2</pre>
