@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ssdfs-utils: 4.65 -> 4.66
-Date: Thu, 01 Jan 2026 22:01:19 +0000
-Message-ID: <476043.merged.1767304879@nixpkgs.nixlore.dev>
-In-Reply-To: <476043@nixpkgs.nixlore.dev>
-References: <476043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: fix build on gcc 15
+Date: Thu, 01 Jan 2026 22:02:18 +0000
+Message-ID: <476048.merged.1767304938@nixpkgs.nixlore.dev>
+In-Reply-To: <476048@nixpkgs.nixlore.dev>
+References: <476048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476043
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476048
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b61c01e278988103c7e13e1428afba0a0902274d.
+Merged into master as 0e5094c56cbd5020bbf5b3bd6ba7dbc443e8037d.
