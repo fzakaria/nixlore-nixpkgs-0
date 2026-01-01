@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates 2025-12-30
-Date: Wed, 31 Dec 2025 14:57:02 +0000
-Message-ID: <475083.merged.1767193022@nixpkgs.nixlore.dev>
-In-Reply-To: <475083@nixpkgs.nixlore.dev>
-References: <475083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baresip: 4.3.0 -> 4.4.0
+Date: Thu, 01 Jan 2026 19:19:27 +0000
+Message-ID: <475069.merged.1767295167@nixpkgs.nixlore.dev>
+In-Reply-To: <475069@nixpkgs.nixlore.dev>
+References: <475069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475083
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475069
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af776532c70cdf34d28710665cd0e71c4b5110be.
+Merged into master as bbb5ad6ebd574693e720058809830d0de44ca0fa.
