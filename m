@@ -1,58 +1,64 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shutter: 0.99.2 -> 0.99.6
-Date: Thu, 01 Jan 2026 14:50:33 +0000
-Message-ID: <475912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shutter: 0.99.2 -> 0.99.6
+Date: Thu, 01 Jan 2026 14:50:34 +0000
+Message-ID: <475912.patch.3a939e0795fd@nixpkgs.nixlore.dev>
+In-Reply-To: <475912@nixpkgs.nixlore.dev>
+References: <475912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475912/commits/3a939e0795fdb6d7f6620e808300f47c5a8b4473
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+It needs two new deps now: Moo, SubQuote.
+And remove some now unneeded deps that the changelog mentioned.
 
-Update to latest.
-
-- **shutter: 0.99.2 -> 0.99.6**
-- **shutter: sort perlModules list**
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog:
+https://github.com/shutter-project/shutter/blob/master/CHANGES
 ---
+ pkgs/by-name/sh/shutter/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475912
-base-commit: 1c4d72de11c5053c5d7058bfcea366ee050ab752
+diff --git a/pkgs/by-name/sh/shutter/package.nix b/pkgs/by-name/sh/shutter/package.nix
+index 00c9fdf1c01b..b2ab729e4fe2 100644
+--- a/pkgs/by-name/sh/shutter/package.nix
++++ b/pkgs/by-name/sh/shutter/package.nix
+@@ -32,13 +32,12 @@ let
+     ImageExifTool
+     JSON
+     JSONMaybeXS
+-    NetOAuth
+     PathClass
+     LWP
+     LWPProtocolHttps
++    Moo
+     NetDBus
+     TryTiny
+-    WWWMechanize
+     HTTPMessage
+     HTTPDate
+     HTMLForm
+@@ -59,18 +58,19 @@ let
+     GooCanvas2
+     GooCanvas2CairoTypes
+     commonsense
++    SubQuote
+     TypesSerialiser
+   ];
+ in
+ stdenv.mkDerivation rec {
+   pname = "shutter";
+-  version = "0.99.2";
++  version = "0.99.6";
+ 
+   src = fetchFromGitHub {
+     owner = "shutter-project";
+     repo = "shutter";
+     rev = "v${version}";
+-    sha256 = "sha256-o95skSr6rszh0wsHQTpu1GjqCDmde7aygIP+i4XQW9A=";
++    sha256 = "sha256-2wRPmTpFfgU8xW9Fyn1+TMowcKm3pukT1ck06IWPiGo=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook3 ];
