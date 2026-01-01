@@ -1,187 +1,82 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeroc-ice: fix build failure of forked mcpp
-Date: Thu, 01 Jan 2026 15:45:34 +0000
-Message-ID: <475929.patch.72b516c21688@nixpkgs.nixlore.dev>
-In-Reply-To: <475929@nixpkgs.nixlore.dev>
-References: <475929@nixpkgs.nixlore.dev>
+Subject: Build failure: aseprite
+Date: Thu, 01 Jan 2026 15:46:42 +0000
+Message-ID: <475930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475929/commits/72b516c216887ef328de32f96fcb496984fa7ff2
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475930
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps to the latest tag of https://github.com/zeroc-ice/mcpp and applies
-some pending patches, to fix build against GCC 15 from
-https://github.com/zeroc-ice/mcpp/pull/12.
+### Nixpkgs version
 
-Additionally, I used an override of mcpp instead of creating an inline
-derivation here, to make the code closer to what other packages are
-doing with forks like this.
+- Unstable (26.05)
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+### Steps to reproduce
+
+`nix-build -A aseprite`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+Running phase: unpackPhase
+unpacking source archive /nix/store/szngrgp5w6snlq713vklim5rgj2c0xxc-source
+source root is source
+Running phase: patchPhase
+substitute(): ERROR: file 'include/private/SkSLProgramKind.h' does not exist
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20251228.c0b0e0f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2+1`
+ - nixpkgs: `/nix/store/72ym7zz89wa91k3g4vz2g97pma1n51zy-xzl5dhddgjxp2p18h5qpkhvlkp8128j1-source`
+```
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/ze/zeroc-ice/fix-mb_init.patch   | 34 ++++++++++++
- .../ze/zeroc-ice/fix-reserved-keywords.patch  | 55 +++++++++++++++++++
- pkgs/by-name/ze/zeroc-ice/package.nix         | 22 +++++---
- 3 files changed, 103 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/ze/zeroc-ice/fix-mb_init.patch
- create mode 100644 pkgs/by-name/ze/zeroc-ice/fix-reserved-keywords.patch
 
-diff --git a/pkgs/by-name/ze/zeroc-ice/fix-mb_init.patch b/pkgs/by-name/ze/zeroc-ice/fix-mb_init.patch
-new file mode 100644
-index 000000000000..bac289fc81f6
---- /dev/null
-+++ b/pkgs/by-name/ze/zeroc-ice/fix-mb_init.patch
-@@ -0,0 +1,34 @@
-+From faa694a7171a06f83034fd869adc4cffa2ae0c18 Mon Sep 17 00:00:00 2001
-+From: laurensmiers <laurensmiers@protonmail.com>
-+Date: Wed, 22 Oct 2025 14:50:23 +0200
-+Subject: [PATCH] fix: mb_init does not accept any parameter
-+
-+Defined in mbchar.c:114 :
-+```c
-+void    mb_init()
-+/*
-+ * Initialize multi-byte character settings.
-+ * First called prior to setting the 'mcpp_mode'.
-+ * Will be called again each time the multibyte character encoding is changed.
-+ */
-+{
-+```
-+
-+It does not expect any parameters.
-+---
-+ mcpp_main.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/mcpp_main.c b/mcpp_main.c
-+index 54a62b2..44265ad 100644
-+--- a/mcpp_main.c
-++++ b/mcpp_main.c
-+@@ -302,7 +302,7 @@ int     mcpp_lib_main
-+     inc_dirp = &null;   /* Initialize to current (null) directory   */
-+     cur_fname = cur_fullname = "(predefined)";  /* For predefined macros    */
-+     init_defines();                         /* Predefine macros     */
-+-    mb_init(TRUE);      /* Should be initialized prior to get options   */
-++    mb_init();      /* Should be initialized prior to get options   */
-+     do_options( argc, argv, &in_file, &out_file);   /* Command line options */
-+ 
-+     /* Open input file, "-" means stdin.    */
-diff --git a/pkgs/by-name/ze/zeroc-ice/fix-reserved-keywords.patch b/pkgs/by-name/ze/zeroc-ice/fix-reserved-keywords.patch
-new file mode 100644
-index 000000000000..90b409f322c8
---- /dev/null
-+++ b/pkgs/by-name/ze/zeroc-ice/fix-reserved-keywords.patch
-@@ -0,0 +1,55 @@
-+From bd5ddbde9e4ed24101cdc86007f26e95f38dd5b1 Mon Sep 17 00:00:00 2001
-+From: laurensmiers <laurensmiers@protonmail.com>
-+Date: Wed, 22 Oct 2025 14:52:30 +0200
-+Subject: [PATCH] fix: don't use reserved keyword for goto statement
-+
-+Rename:
-+- 'true' to 'exit_success'
-+- 'false' to 'exit_fail'
-+
-+Chose not to change the flow of the code by removing the goto's to
-+avoid regressions.
-+---
-+ system.c | 10 +++++-----
-+ 1 file changed, 5 insertions(+), 5 deletions(-)
-+
-+diff --git a/system.c b/system.c
-+index 646caf6..0a15aec 100644
-+--- a/system.c
-++++ b/system.c
-+@@ -1738,7 +1738,7 @@ static int  open_file(
-+     if (! fullname)                 /* Non-existent or directory    */
-+         return  FALSE;
-+     if (included( fullname))        /* Once included    */
-+-        goto  true;
-++        goto  exit_success;
-+ 
-+     if ((max_open != 0 && max_open <= include_nest)
-+                             /* Exceed the known limit of open files */
-+@@ -1765,12 +1765,12 @@ static int  open_file(
-+         if ((fp = mcpp_fopen( fullname, "r")) == NULL) {
-+             file->fp = mcpp_fopen( cur_fullname, "r");
-+             fseek( file->fp, file->pos, SEEK_SET);
-+-            goto  false;
-++            goto  exit_fail;
-+         }
-+         if (max_open == 0)      /* Remember the limit of the system */
-+             max_open = include_nest;
-+     } else if (fp == NULL)                  /* No read permission   */
-+-        goto  false;
-++        goto  exit_fail;
-+     /* Truncate buffer of the includer to save memory   */
-+     len = (int) (file->bptr - file->buffer);
-+     if (len) {
-+@@ -1802,9 +1802,9 @@ static int  open_file(
-+     if (mkdep && ((mkdep & MD_SYSHEADER) || ! infile->sys_header))
-+         put_depend( fullname);          /* Output dependency line   */
-+ 
-+-true:
-++exit_success:
-+     return  TRUE;
-+-false:
-++exit_fail:
-+     free( fullname);
-+     return  FALSE;
-+ }
-diff --git a/pkgs/by-name/ze/zeroc-ice/package.nix b/pkgs/by-name/ze/zeroc-ice/package.nix
-index 9331ac1502a6..6832f757beb7 100644
---- a/pkgs/by-name/ze/zeroc-ice/package.nix
-+++ b/pkgs/by-name/ze/zeroc-ice/package.nix
-@@ -6,6 +6,7 @@
-   expat,
-   libedit,
-   lmdb,
-+  mcpp,
-   openssl,
-   libxcrypt,
-   python3, # for tests only
-@@ -13,21 +14,26 @@
- }:
- 
- let
--  zeroc_mcpp = stdenv.mkDerivation rec {
--    pname = "zeroc-mcpp";
--    version = "2.7.2.14";
-+  mcpp' = mcpp.overrideAttrs (prevAttrs: rec {
-+    pname = "mcpp-zeroc-ice";
-+    version = "2.7.3";
- 
-     src = fetchFromGitHub {
-       owner = "zeroc-ice";
-       repo = "mcpp";
-       rev = "v${version}";
--      sha256 = "1psryc2ql1cp91xd3f8jz84mdaqvwzkdq2pr96nwn03ds4cd88wh";
-+      hash = "sha256-hZGU5mqMRTTHV2bR9uzM6ALj1sypjPxO5Ajg8aKzLxc=";
-     };
- 
--    configureFlags = [ "--enable-mcpplib" ];
--    installFlags = [ "PREFIX=$(out)" ];
--  };
-+    # zeroc-ice's fork diverges quite a bit from upstream mcpp, so prevAttrs.patches is not used here
-+    patches = [
-+      # See https://github.com/zeroc-ice/mcpp/pull/12
-+      ./fix-mb_init.patch
-+      ./fix-reserved-keywords.patch
-+    ];
- 
-+    installFlags = prevAttrs.installFlags or [ ] ++ [ "PREFIX=$(out)" ];
-+  });
- in
- stdenv.mkDerivation rec {
-   pname = "zeroc-ice";
-@@ -41,7 +47,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
--    zeroc_mcpp
-+    mcpp'
-     bzip2
-     expat
-     libedit
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475930
