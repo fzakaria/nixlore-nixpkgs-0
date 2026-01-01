@@ -1,29 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Thu, 01 Jan 2026 15:13:53 +0000
-Message-ID: <475728.rc2656422955@nixpkgs.nixlore.dev>
-In-Reply-To: <475728.rc2656009174@nixpkgs.nixlore.dev>
-References: <475728@nixpkgs.nixlore.dev> <475728.rc2656009174@nixpkgs.nixlore.dev>
+Subject: Re: firefox: crashes associated with libgallium-25.2.6.so and nvidia cards
+Date: Thu, 01 Jan 2026 15:22:18 +0000
+Message-ID: <475673.c3703821031@nixpkgs.nixlore.dev>
+In-Reply-To: <475673@nixpkgs.nixlore.dev>
+References: <475673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2656422955
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475673#issuecomment-3703821031
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/share/pince
-> +    cp -r * $out/share/pince/
-> +
-> +    mkdir -p $out/bin
-> +    makeWrapper ${pythonEnv}/bin/python $out/bin/pince \
-
-https://github.com/korcankaraokcu/PINCE/blob/master/pyproject.toml
-
-is basically empty and they have a custom `install.sh` script for it instead.
+Per https://bugzilla.mozilla.org/show_bug.cgi?id=1970768 this is an issue in mesa, cc @K900.
