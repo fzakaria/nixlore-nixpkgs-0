@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Thu, 01 Jan 2026 00:38:49 +0000
-Message-ID: <475728.rc2656009613@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 00:39:47 +0000
+Message-ID: <475728.rc2656009884@nixpkgs.nixlore.dev>
 In-Reply-To: <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
 References: <475728@nixpkgs.nixlore.dev> <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2656009613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2656009884
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,195 @@
 > [...]
 > +
-> +    runHook postBuild
-> +  '';
+> +    echo "Installing libptrscan..."
+> +    mkdir -p libpince/libptrscan
+> +    tar xf ${libptrscanSource} -C libpince/libptrscan
+> +    tar xf ${libptrscanBinary} -C libpince/libptrscan --strip-components 1
 > +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/share/pince
+> +    echo "Compiling translations..."
+> +    if [ -d "i18n/ts" ]; then
 
-Is this architecture-independent?
+Why use if, and under what circumstances does the directory exist or not?
