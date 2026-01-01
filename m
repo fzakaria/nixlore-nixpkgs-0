@@ -1,25 +1,15 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: init at 0.1.67
-Date: Thu, 01 Jan 2026 16:21:59 +0000
-Message-ID: <475139.c3703869475@nixpkgs.nixlore.dev>
-In-Reply-To: <475139@nixpkgs.nixlore.dev>
-References: <475139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gelly: 0.13.1 -> 0.14.0
+Date: Thu, 01 Jan 2026 16:27:13 +0000
+Message-ID: <475483.merged.1767284833@nixpkgs.nixlore.dev>
+In-Reply-To: <475483@nixpkgs.nixlore.dev>
+References: <475483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475139#issuecomment-3703869475
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475483
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my previous packaging, some test issues have been resolved, so a more detailed checkflag can be set (I do not further check whether these issues still exist):
-
-```nix
-  # v0.1.65
-  # Permission denied errors
-  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-    "--skip=services::release_checker::tests::"
-  ];
-```
-
-In addition, it is recommended to use `gitMinimal` instead of `git`, as we do not need the full functionality of git.
+Merged into master as a45d0c3e3bdffcac70664d86153f1e083850afc9.
