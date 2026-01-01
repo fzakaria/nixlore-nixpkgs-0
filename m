@@ -1,30 +1,22 @@
-From: "PerchunPak" <git@perchun.it>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMavenPackage: remove cache directory from dependencies
-Date: Thu, 01 Jan 2026 20:13:54 +0000
-Message-ID: <476018.patch.da0a951182e1@nixpkgs.nixlore.dev>
-In-Reply-To: <476018@nixpkgs.nixlore.dev>
-References: <476018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: use vips_8_17
+Date: Thu, 01 Jan 2026 20:17:51 +0000
+Message-ID: <476014.rc2656588018@nixpkgs.nixlore.dev>
+In-Reply-To: <476014.patch.39537ffab2d6@nixpkgs.nixlore.dev>
+References: <476014@nixpkgs.nixlore.dev> <476014.patch.39537ffab2d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476018/commits/da0a951182e11d0b9afd4d29214f2255901bb857
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476014#discussion_r2656588018
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maven/build-maven-package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -109,7 +109,7 @@ let
+>  
+>    # Without this thumbnail generation for raw photos fails with
+>    #     Error: Input file has corrupt header: tiff2vips: samples_per_pixel not a whole number of bytes
+> -  vips' = vips.overrideAttrs (prev: {
 
-diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
-index 98b0f927ad37..92b47d2f9519 100644
---- a/pkgs/by-name/ma/maven/build-maven-package.nix
-+++ b/pkgs/by-name/ma/maven/build-maven-package.nix
-@@ -95,6 +95,7 @@ let
-       ''
-       + lib.optionalString (!buildOffline) ''
-         mvn $MAVEN_EXTRA_ARGS package -Dmaven.repo.local=$out/.m2 ${mvnSkipTests} ${mvnParameters}
-+        rm -rf $out/.m2/.cache
-       ''
-       + ''
-         runHook postBuild
+Add comment here about why we are using a vips_8_17 instead of the normal vips package.
