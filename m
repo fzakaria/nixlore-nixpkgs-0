@@ -1,28 +1,19 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cage: fix crash at startup with kodi
-Date: Thu, 01 Jan 2026 17:00:42 +0000
-Message-ID: <475920.c3703901357@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 17:00:43 +0000
+Message-ID: <475920.r3621965300@nixpkgs.nixlore.dev>
 In-Reply-To: <475920@nixpkgs.nixlore.dev>
 References: <475920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475920#issuecomment-3703901357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475920#pullrequestreview-3621965300
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 475920`
-Commit: `a119aca3aeba7375841ef9de8f3853412a4c9bd0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cage
-- wio
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
