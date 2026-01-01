@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.signify: 0.9.1 -> 0.9.2
-Date: Thu, 01 Jan 2026 18:10:49 +0000
-Message-ID: <475976.patch.862229420ece@nixpkgs.nixlore.dev>
-In-Reply-To: <475976@nixpkgs.nixlore.dev>
-References: <475976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: fix build failure with GCC 15
+Date: Thu, 01 Jan 2026 18:10:57 +0000
+Message-ID: <475970.c3703961144@nixpkgs.nixlore.dev>
+In-Reply-To: <475970@nixpkgs.nixlore.dev>
+References: <475970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475976/commits/862229420ecea05a5fde7db04409eb48f5c32fad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475970#issuecomment-3703961144
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/signify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/signify/default.nix b/pkgs/development/python-modules/signify/default.nix
-index b4121166c4ea..3de07d6a398e 100644
---- a/pkgs/development/python-modules/signify/default.nix
-+++ b/pkgs/development/python-modules/signify/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "signify";
--  version = "0.9.1";
-+  version = "0.9.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "ralphje";
-     repo = "signify";
-     tag = "v${version}";
--    hash = "sha256-UnhH9z5bjcydxM5DkEVFYkb9jGB8fcbYKAwyZIY99jQ=";
-+    hash = "sha256-ICmBzIbkynxRNojNQrQZoydMyFd6j3F1BLWN8VeB5dE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475970`
+Commit: `7452c55ef66dc80d5f3d26a413f145afd8c3c513`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- murmur
+- nixpkgs-manual
+- zeroc-ice
+- zeroc-ice-cpp11
+- zeroc-ice-cpp11.bin
+- zeroc-ice-cpp11.dev
+- zeroc-ice.bin
+- zeroc-ice.dev
+
+</detail
