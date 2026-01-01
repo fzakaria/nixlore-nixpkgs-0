@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sqlmodel: 0.0.24 -> 0.0.31
-Date: Thu, 01 Jan 2026 15:59:36 +0000
-Message-ID: <475566.r3621938003@nixpkgs.nixlore.dev>
-In-Reply-To: <475566@nixpkgs.nixlore.dev>
-References: <475566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgrc: init at 0.6.5
+Date: Thu, 01 Jan 2026 15:59:56 +0000
+Message-ID: <475839.r3621938136@nixpkgs.nixlore.dev>
+In-Reply-To: <475839@nixpkgs.nixlore.dev>
+References: <475839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475566#pullrequestreview-3621938003
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475839#pullrequestreview-3621938136
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Works great. You could add the [releases](https://github.com/lazywalker/rgrc/releases/tag/v0.6.4) as `meta.changelog`. Other than that LGTM :)
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
