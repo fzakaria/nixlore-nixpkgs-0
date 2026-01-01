@@ -1,45 +1,24 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluesky-pds: fix build error
-Date: Thu, 01 Jan 2026 12:10:44 +0000
-Message-ID: <475870.patch.936bbe421f02@nixpkgs.nixlore.dev>
-In-Reply-To: <475870@nixpkgs.nixlore.dev>
-References: <475870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vimPlugins.artio-nvim: init at 2025-12-28
+Date: Thu, 01 Jan 2026 12:13:13 +0000
+Message-ID: <475871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475870/commits/936bbe421f02b46c6cc488ba4aa7dbbfec3a694f
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475871
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pin to nodejs 22, this seems fine to me since upstream is using nodejs
-20.
+Bot-based backport to `release-25.11`, triggered by a label in #474917.
 
-closes https://github.com/NixOS/nixpkgs/issues/475830
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/bl/bluesky-pds/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
-index 1e40d137f770..e48ae021f483 100644
---- a/pkgs/by-name/bl/bluesky-pds/package.nix
-+++ b/pkgs/by-name/bl/bluesky-pds/package.nix
-@@ -8,7 +8,7 @@
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   fetchFromGitHub,
--  nodejs,
-+  nodejs_22,
-   vips,
-   pkg-config,
-   nixosTests,
-@@ -18,6 +18,9 @@
- }:
- 
- let
-+  # build failure against better-sqlite3, so we use nodejs_22; upstream
-+  # bluesky-pds uses 20
-+  nodejs = nodejs_22;
-   nodeSources = srcOnly nodejs;
-   pythonEnv = python3.withPackages (p: [ p.setuptools ]);
- in
+GitHub: https://github.com/NixOS/nixpkgs/pull/475871
+base-commit: ecc80d100651071e918b71cedbd5c2465f9b5926
