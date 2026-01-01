@@ -1,35 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iodash: fix build with cmake4
-Date: Thu, 01 Jan 2026 07:36:49 +0000
-Message-ID: <475814.patch.a9ed0f1276a2@nixpkgs.nixlore.dev>
-In-Reply-To: <475814@nixpkgs.nixlore.dev>
-References: <475814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] igprof: fix build with cmake4
+Date: Thu, 01 Jan 2026 07:37:19 +0000
+Message-ID: <475815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475814/commits/a9ed0f1276a25255b526d045d7043f2a668fdc7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475815
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit af93978187ce10313a8ef71e5fe01fdf9b306d51)
----
- pkgs/by-name/io/iodash/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #475687.
 
-diff --git a/pkgs/by-name/io/iodash/package.nix b/pkgs/by-name/io/iodash/package.nix
-index ba18acdb079c..cc2fa56e6687 100644
---- a/pkgs/by-name/io/iodash/package.nix
-+++ b/pkgs/by-name/io/iodash/package.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation {
-   # https://github.com/YukiWorkshop/IODash/pull/2
-   patches = [ ./0001-Add-cmake-install-directives.patch ];
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475815
+base-commit: 61bb7552492afa76187453fc58070217f921501d
