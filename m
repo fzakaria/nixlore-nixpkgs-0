@@ -1,11 +1,11 @@
-From: "xiaot-evo" <xiaot-evo@users.noreply.github.com>
+From: "sorz" <sorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wechat : WeChatLinux_x86_64.AppImage hash mismatch (fallback to web.archive.org)
-Date: Thu, 01 Jan 2026 08:56:10 +0000
-Message-ID: <475829@nixpkgs.nixlore.dev>
+Subject: Build failure: bluesky-pds
+Date: Thu, 01 Jan 2026 08:56:19 +0000
+Message-ID: <475830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475829
-X-GitHub-Login: xiaot-evo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475830
+X-GitHub-Login: sorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,103 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 - Unstable (26.05)
 
-### Describe the bug
-
-The `wechat` package fails to build due to a fixed-output derivation
-hash mismatch.
-
-The original upstream download URL for `WeChatLinux_x86_64.AppImage` appears to
-be unavailable, causing the fetcher to fall back to `web.archive.org`.
-The archived AppImage has different contents than the hash currently specified
-in nixpkgs, which results in a build failure.
-
-This issue breaks both NixOS and Home Manager configurations that include
-`wechat`.
-
 ### Steps to reproduce
 
-1. Use a nixpkgs revision that includes `wechat`.
-2. Enable `wechat` in a NixOS or Home Manager configuration.
-3. Run `nixos-rebuild switch` or `home-manager switch`.
-4. Observe the build failure caused by a hash mismatch.
+`nix build "github:NixOS/nixpkgs/nixos-unstable#bluesky-pds"`
 
-### Expected behaviour
+### Can Hydra reproduce this build failure?
 
-`wechat` should build successfully without requiring users to manually update the SHA256 hash.
+Please select the Hydra Status.
 
-### Screenshots
-
-https://github.com/user-attachments/assets/25d400f0-f6fb-4e26-af72-d4306a16f64e
-
-### Relevant log output
-```console
-these 14 derivations will be built:
-  /nix/store/dn3mwpjwjlbkyfwhaqlfvahlshvkcpah-WeChatLinux_x86_64.AppImage.drv
-  /nix/store/0bmd9df75y0aa6hcm922d848g84knjrs-wechat-4.1.0.13-extracted.drv
-  /nix/store/bgsnw692q07c9y392m4za40w9rsb57f4-wechat-4.1.0.13-init.drv
-  /nix/store/m4nqn5lkv2a6l0b287fyi2qpvavim1w0-wechat-4.1.0.13-bwrap.drv
-  /nix/store/8553x1chgp3ngl2klpvyqb8gdlmkysg0-wechat-4.1.0.13.drv
-  /nix/store/gspb44c0c1zgyydz24shy8xfrssjs086-home-manager-path.drv
-  /nix/store/0yda4yfnjkksw9pgppl6s3mi2jadyxzz-activation-script.drv
-  /nix/store/darrjr27qw3fql3pp8sfwjbvqa788lx9-wechat-4.1.0.13-fish-completions.drv
-  /nix/store/a6wr0p4bwy1a6fmzjzz2s8gc7ca0s3c1-xiaot_evo-fish-completions.drv
-  /nix/store/b7njnxibvfjrbz74hz3ns155xm4p3g5w-man-paths.drv
-  /nix/store/qiij5p51nzk6j3rn9pzpaz77hfa89s7n-man-cache.drv
-  /nix/store/hzdzxs0f9j0525dd6ch6b9x3y3rncv83-hm_.manpath.drv
-  /nix/store/lwmc1r1v76lfvs1hxampmicnbkjpzy4g-home-manager-files.drv
-  /nix/store/bn5v3g1h54211sb9xhzk61pw0fha2b37-home-manager-generation.drv
-WeChatLinux_x86_64.AppImage> building '/nix/store/dn3mwpjwjlbkyfwhaqlfvahlshvkcpah-WeChatLinux_x86_64.AppImage.drv'
-WeChatLinux_x86_64.AppImage> structuredAttrs is enabled
-WeChatLinux_x86_64.AppImage>
-WeChatLinux_x86_64.AppImage> trying https://web.archive.org/web/20251219062558if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage
-WeChatLinux_x86_64.AppImage>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-WeChatLinux_x86_64.AppImage>                                  Dload  Upload   Total   Spent    Left  Speed
-WeChatLinux_x86_64.AppImage> 100 31317k 100 31317k   0     0  1036k     0   0:00:30  0:00:30 --:--:--  1961k
-error: hash mismatch in fixed-output derivation '/nix/store/dn3mwpjwjlbkyfwhaqlfvahlshvkcpah-WeChatLinux_x86_64.AppImage.drv':
-         specified: sha256-+r5Ebu40GVGG2m2lmCFQ/JkiDsN/u7XEtnLrB98602w=
-            got:    sha256-kTAeaLPAbaemHy2ob4atiNoYiPq8TDMkSrTPBbVMkFQ=
-error: Cannot build '/nix/store/0bmd9df75y0aa6hcm922d848g84knjrs-wechat-4.1.0.13-extracted.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/3jz8gqjfn7hsm93ppdv64wlx7c4fgkyf-wechat-4.1.0.13-extracted
-error: Cannot build '/nix/store/8553x1chgp3ngl2klpvyqb8gdlmkysg0-wechat-4.1.0.13.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/9j8apfv09d8fqppgl02d77aj7bc11vp6-wechat-4.1.0.13
-error: Cannot build '/nix/store/gspb44c0c1zgyydz24shy8xfrssjs086-home-manager-path.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/9ic9bgcckzkaza1srjp5drxlynck1ah5-home-manager-path
-error: Cannot build '/nix/store/b7njnxibvfjrbz74hz3ns155xm4p3g5w-man-paths.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/fz1iy6pfpy9s1grxkcfzjkvj8zj263dh-man-paths
-error: Cannot build '/nix/store/darrjr27qw3fql3pp8sfwjbvqa788lx9-wechat-4.1.0.13-fish-completions.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/bskfaa709kkxsa59l57abi6v6gjgbgjh-wechat-4.1.0.13-fish-completions
-error: Cannot build '/nix/store/bn5v3g1h54211sb9xhzk61pw0fha2b37-home-manager-generation.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/47f4d6r2rd2lvk9nczd008xd0wv65a9w-home-manager-generation
-```
-### Additional context
+### Link to Hydra build job
 
 _No response_
 
+### Relevant log output
+```console
+gyp info spawn make
+gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+make: Entering directory '/build/source/service/node_modules/.pnpm/better-sqlite3@10.1.0/node_modules/better-sqlite3/build'
+  TOUCH ba23eeee118cd63e16015df367567cb043fed872.intermediate
+  ACTION deps_sqlite3_gyp_locate_sqlite3_target_copy_builtin_sqlite3 ba23eeee118cd63e16015df367567cb043fed872.intermediate
+  TOUCH Release/obj.target/deps/locate_sqlite3.stamp
+  CC(target) Release/obj.target/sqlite3/gen/sqlite3/sqlite3.o
+rm -f Release/obj.target/deps/sqlite3.a Release/obj.target/deps/sqlite3.a.ar-file-list; mkdir -p `dirname Release/obj.target/deps/sqlite3.a`
+ar crs Release/obj.target/deps/sqlite3.a @Release/obj.target/deps/sqlite3.a.ar-file-list
+  COPY Release/sqlite3.a
+  CXX(target) Release/obj.target/better_sqlite3/src/better_sqlite3.o
+In file included from /nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/deps/v8/include/cppgc/common.h:8,
+                 from /nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/deps/v8/include/v8.h:23,
+                 from /nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/src/node.h:74,
+                 from ./src/better_sqlite3.lzz:11,
+                 from ../src/better_sqlite3.cpp:4:
+/nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/deps/v8/include/v8config.h:13:2: error: #error "C++20 or later required."
+   13 | #error "C++20 or later required."
+      |  ^~~~~
+In file included from /nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/deps/v8/include/v8-array-buffer.h:12,
+                 from /nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/deps/v8/include/v8.h:24:
+/nix/store/pq5996xinzcns0k5la4xhmlwzwgz2w6s-nodejs-24.12.0-source/deps/v8/include/v8-local-handle.h:280:5: warning: identifier 'requires' is a keyword in C++20 [-Wc++20-compat]
+  280 |     requires std::is_base_of_v<T, S>
+      |     ^~~~~~~~
+```
+### Additional context
+
+Overriding `nodejs` back to `nodejs_22` fixes build failure.
+
 ### System metadata
 
-nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.18.1, NixOS, 26.05 (Yarara), 26.05.20251228.c0b0e0f`
+ - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20251230.cad22e7`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.31.2+1`
- - nixpkgs: `/nix/store/z06njwg9ih0wrfil85s2mynf2q6qwl75-nixpkgs/nixpkgs`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/lv4kcr2y4b9k4ynhkga157507zxf372b-source`
 
 ### Notify maintainers
 
-@Prince213
+@t4ccer @isabelroses
+
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -118,7 +78,7 @@ nix-shell -p nix-info --run "nix-info -m"
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -129,4 +89,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/475829
+GitHub: https://github.com/NixOS/nixpkgs/issues/475830
