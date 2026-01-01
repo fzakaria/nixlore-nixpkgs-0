@@ -1,23 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: pin to Node.js 22
-Date: Thu, 01 Jan 2026 18:36:52 +0000
-Message-ID: <475956.c3703983098@nixpkgs.nixlore.dev>
-In-Reply-To: <475956@nixpkgs.nixlore.dev>
-References: <475956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] sdl3-image: 3.2.4 -> 3.2.6
+Date: Thu, 01 Jan 2026 18:40:58 +0000
+Message-ID: <475925.c3703986098@nixpkgs.nixlore.dev>
+In-Reply-To: <475925@nixpkgs.nixlore.dev>
+References: <475925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475956#issuecomment-3703983098
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475925#issuecomment-3703986098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Basic research says better-sqlite3>9 makes no sense as upstream calls for 7.x?
+@marcin-serwin wants to merge this PR.
 
-See https://github.com/the-draupnir-project/Draupnir/blob/7ef871d3c70cb3b0bab88264ad15d108798e09ed/package.json#L58
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
 
-I think you might have looked at `@types/better-sqlite3` in the `package.json` file, which is indeed 7.x.x.
-
-Either way, checking [hydra logs](https://hydra.nixos.org/build/316953776) reveals that better-sqlite3's native code is failing to build here. Note that the library in question had multiple major releases since 9.x.x, so upgrading it might be a non trivial, but still something upstream should consider.
-
-The reason for this build failure is [the recent bump from Node.js 22 to 24](https://github.com/NixOS/nixpkgs/pull/462407) for the default `nodejs` alias.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
