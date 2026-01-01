@@ -1,38 +1,31 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sc2-smurf-detector: add package
-Date: Thu, 01 Jan 2026 19:06:48 +0000
-Message-ID: <475627.rc2656555597@nixpkgs.nixlore.dev>
-In-Reply-To: <475627.patch.5c7cde91a747@nixpkgs.nixlore.dev>
-References: <475627@nixpkgs.nixlore.dev> <475627.patch.5c7cde91a747@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 19:08:35 +0000
+Message-ID: <475627.r3622013406@nixpkgs.nixlore.dev>
+In-Reply-To: <475627@nixpkgs.nixlore.dev>
+References: <475627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475627#discussion_r2656555597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475627#pullrequestreview-3622013406
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/sc2-smurf-detector/package.nix b/pkgs/by-name/sc/sc2-smurf-detector/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ];
-> +
-> +  meta = {
+Other than the small comment I left, this LGTM. Tested `sc2-smurf-detector --version` locally and it seems to work fine.
 
-```suggestion
-  ];
+Welcome to nixpkgs!
 
-  nativeInstallCheckInputs = [ versionCheckHook ];
-  doInstallCheck = true;
+## `nixpkgs-review` result
 
-  meta = {
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This is a nitpick, but perhaps you can add this check hook, so that we can validate the binary is working after the build?
+Command: `nixpkgs-review pr 475627`
+Commit: `18d97f42fb60ee8cf4778c37761172fff2d2ff3b`
 
-Check the manual for more information: https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sc2-smurf-detector
