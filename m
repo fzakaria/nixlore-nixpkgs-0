@@ -1,58 +1,72 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prisma_7, prisma-engines_7: 7.0.1 -> 7.2.0
-Date: Thu, 01 Jan 2026 19:29:59 +0000
-Message-ID: <476000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prisma_7, prisma-engines_7: 7.0.1 -> 7.2.0
+Date: Thu, 01 Jan 2026 19:30:00 +0000
+Message-ID: <476000.patch.25dcf113c836@nixpkgs.nixlore.dev>
+In-Reply-To: <476000@nixpkgs.nixlore.dev>
+References: <476000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476000/commits/25dcf113c83685da29a1f373c8484061a45afc69
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/prisma/prisma/releases/tag/7.1.0
-https://github.com/prisma/prisma/releases/tag/7.2.0
-
-Didn't update `fetcherVersion` of `prisma_6` to not cause unnecessary rebuilds, but I'm not opposed to it if someone thinks it's a good idea.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/pr/prisma-engines_7/package.nix | 6 +++---
+ pkgs/by-name/pr/prisma_7/package.nix         | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476000
-base-commit: d7781f208b2ea4654a4f55168012056ae245c333
+diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
+index 88164ec1e541..fb0d8de22367 100644
+--- a/pkgs/by-name/pr/prisma-engines_7/package.nix
++++ b/pkgs/by-name/pr/prisma-engines_7/package.nix
+@@ -11,16 +11,16 @@
+ # function correctly.
+ rustPlatform.buildRustPackage rec {
+   pname = "prisma-engines_7";
+-  version = "7.0.1";
++  version = "7.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma-engines";
+     tag = version;
+-    hash = "sha256-+8k+M2+WySR2CeywYlhU/jd3av/4UeUoEOlO/qHUk5o=";
++    hash = "sha256-1CwpUtNuqxGNjBmmmo/Aet8XrmnCQfDToI7vZaNupDI=";
+   };
+ 
+-  cargoHash = "sha256-n83hJfSlvuaoBb3w9Rk8+q2emjGCoPDHhFdoVzhf4sM=";
++  cargoHash = "sha256-U5d/HkuWnD/XSrAJr5AYh+WPVGDOcK/e4sC0udPZoyU=";
+ 
+   # Use system openssl.
+   OPENSSL_NO_VENDOR = 1;
+diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
+index 710c5d4b8051..f767d11986ca 100644
+--- a/pkgs/by-name/pr/prisma_7/package.nix
++++ b/pkgs/by-name/pr/prisma_7/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prisma_7";
+-  version = "7.0.1";
++  version = "7.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma";
+     tag = finalAttrs.version;
+-    hash = "sha256-bmmthEFMBMJAracWUCU/6Nyic05JglP5t1VAWPVKFnU=";
++    hash = "sha256-oDfb/RwSa63ErWHF86q5xPPUUsRUV2DwNHARTV5gxyk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 1;
+-    hash = "sha256-sJmlMF8nay4/3LTHEWzBWaS8Xq91JRZlzKBfeMnJEMM=";
++    hash = "sha256-2I3QeSWCoZDNVrWY0VySHT05T4FQ0PQLoMirs2vuuNM=";
+   };
+ 
+   patchPhase = ''
