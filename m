@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.85.0 -> 3.86.0
-Date: Thu, 01 Jan 2026 22:00:57 +0000
-Message-ID: <476019.merged.1767304857@nixpkgs.nixlore.dev>
-In-Reply-To: <476019@nixpkgs.nixlore.dev>
-References: <476019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ssdfs-utils: 4.65 -> 4.66
+Date: Thu, 01 Jan 2026 22:01:19 +0000
+Message-ID: <476043.merged.1767304879@nixpkgs.nixlore.dev>
+In-Reply-To: <476043@nixpkgs.nixlore.dev>
+References: <476043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476019
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476043
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0974a56db9ad7f2c3554e5051161bb4b87aab44.
+Merged into release-25.11 as b61c01e278988103c7e13e1428afba0a0902274d.
