@@ -1,39 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.microsoft-kiota-authentication-azure: remove disabled
-Date: Thu, 01 Jan 2026 12:15:32 +0000
-Message-ID: <475874.patch.d69d1e4371f4@nixpkgs.nixlore.dev>
-In-Reply-To: <475874@nixpkgs.nixlore.dev>
-References: <475874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-converter: 0-unstable-2025-04-14 -> 0-unstable-2025-12-29
+Date: Thu, 01 Jan 2026 12:15:37 +0000
+Message-ID: <475860.c3703635740@nixpkgs.nixlore.dev>
+In-Reply-To: <475860@nixpkgs.nixlore.dev>
+References: <475860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475874/commits/d69d1e4371f443741c60e8f21a7be953f7c6854b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475860#issuecomment-3703635740
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-authentication-azure/default.nix           | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix b/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
-index bb26f8299edb..2a74ff7b87fa 100644
---- a/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-authentication-azure/default.nix
-@@ -11,7 +11,6 @@
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
--  pythonOlder,
-   gitUpdater,
- }:
- 
-@@ -20,8 +19,6 @@ buildPythonPackage rec {
-   version = "1.9.8";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 475860`
+Commit: [`b7bd780d8a684bd47232fb4fd65160527b19c175`](https://github.com/NixOS/nixpkgs/commit/b7bd780d8a684bd47232fb4fd65160527b19c175) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7bd780d8a684bd47232fb4fd65160527b19c175..pull/475860/head))
+Merge: [`4f24a85ea1f60aa661047f47da27957ba9305c5e`](https://github.com/NixOS/nixpkgs/commit/4f24a85ea1f60aa661047f47da27957ba9305c5e)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/20638160355
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-converter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-converter
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- nix-converter
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- nix-converter
