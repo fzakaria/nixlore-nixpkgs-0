@@ -1,202 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Pui Yong Qing" <puiyongqing@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vips_8_17: init at 8.17.3
+Subject: [PATCH 1/1] rocmPackages.amdsmi: fix build with gcc15
 Date: Thu, 01 Jan 2026 20:10:11 +0000
-Message-ID: <476014.patch.1d20140e2a78@nixpkgs.nixlore.dev>
-In-Reply-To: <476014@nixpkgs.nixlore.dev>
-References: <476014@nixpkgs.nixlore.dev>
+Message-ID: <476015.patch.6355638c7122@nixpkgs.nixlore.dev>
+In-Reply-To: <476015@nixpkgs.nixlore.dev>
+References: <476015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476014/commits/1d20140e2a78038ca60e3aa20861a33cc2001c01
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476015/commits/6355638c7122e46efc244893a0b50650cb7c214e
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/vips_8_17/package.nix | 177 ++++++++++++++++++++++++++
- 1 file changed, 177 insertions(+)
- create mode 100644 pkgs/by-name/vi/vips_8_17/package.nix
+ pkgs/development/rocm-modules/6/amdsmi/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/vi/vips_8_17/package.nix b/pkgs/by-name/vi/vips_8_17/package.nix
-new file mode 100644
-index 000000000000..85b20e7222be
---- /dev/null
-+++ b/pkgs/by-name/vi/vips_8_17/package.nix
-@@ -0,0 +1,177 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  # Native build inputs
-+  docbook-xsl-nons,
-+  gi-docgen,
-+  gobject-introspection,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  buildPackages,
-+
-+  # Build inputs
-+  expat,
-+  glib,
-+  libxml2,
-+  python3,
-+
-+  # Optional dependencies
-+  cfitsio,
-+  cgif,
-+  fftw,
-+  imagemagick,
-+  lcms2,
-+  libarchive,
-+  libexif,
-+  libheif,
-+  libhwy,
-+  libimagequant,
-+  libjpeg,
-+  libjxl,
-+  librsvg,
-+  libpng,
-+  libtiff,
-+  libwebp,
-+  matio,
-+  openexr,
-+  openjpeg,
-+  openslide,
-+  pango,
-+  poppler,
-+  withIntrospection ?
-+    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-+    && stdenv.hostPlatform.emulatorAvailable buildPackages,
-+
-+  # passthru
-+  testers,
-+  nix-update-script,
-+
-+  # meta
-+  immich,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vips";
-+  version = "8.17.3";
-+
-+  outputs = [
-+    "bin"
-+    "out"
-+    "man"
-+    "dev"
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) [ "devdoc" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "libvips";
-+    repo = "libvips";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yxjfkb2R3JPHbz0vCG4hkW9Davoc9MUPHL9Cqc+Ik0Y=";
-+    # Remove unicode file names which leads to different checksums on HFS+
-+    # vs. other filesystems because of unicode normalisation.
-+    postFetch = ''
-+      rm -r $out/test/test-suite/images/
-+    '';
-+  };
-+
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-+  nativeBuildInputs = [
-+    docbook-xsl-nons
-+    gobject-introspection
-+    meson
-+    ninja
-+    pkg-config
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) [
-+    gi-docgen
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    libxml2
-+    expat
-+    (python3.withPackages (p: [ p.pycairo ]))
-+
-+    # Optional dependencies
-+    cfitsio
-+    cgif
-+    fftw
-+    imagemagick
-+    lcms2
-+    libarchive
-+    libexif
-+    libheif
-+    libhwy
-+    libimagequant
-+    libjpeg
-+    libjxl
-+    librsvg
-+    libpng
-+    libtiff
-+    libwebp
-+    matio
-+    openexr
-+    openjpeg
-+    openslide
-+    pango
-+    poppler
-+  ];
-+
-+  # Required by .pc file
-+  propagatedBuildInputs = [
-+    glib
-+  ];
-+
-+  mesonFlags = [
-+    (lib.mesonEnable "pdfium" false)
-+    (lib.mesonEnable "nifti" false)
-+    (lib.mesonEnable "spng" false) # we want to use libpng
-+    (lib.mesonEnable "introspection" withIntrospection)
-+  ]
-+  ++ lib.optional (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) (
-+    lib.mesonBool "docs" true
-+  )
-+  ++ lib.optional (imagemagick == null) (lib.mesonEnable "magick" false);
-+
-+  postFixup = ''
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-+  passthru = {
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "vips --version";
-+      };
-+    };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^v([0-9.]+)$"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/libvips/libvips/blob/${finalAttrs.src.rev}/ChangeLog";
-+    homepage = "https://www.libvips.org/";
-+    description = "Image processing system for large images";
-+    license = lib.licenses.lgpl2Plus;
-+    inherit (immich.meta) maintainers;
-+    pkgConfigModules = [
-+      "vips"
-+      "vips-cpp"
-+    ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "vips";
-+  };
-+})
+diff --git a/pkgs/development/rocm-modules/6/amdsmi/default.nix b/pkgs/development/rocm-modules/6/amdsmi/default.nix
+index 089420f3ccea..df9125aa40c8 100644
+--- a/pkgs/development/rocm-modules/6/amdsmi/default.nix
++++ b/pkgs/development/rocm-modules/6/amdsmi/default.nix
+@@ -48,6 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/ROCm/amdsmi/commit/49aa2af045a4bc688e6f3ee0545f12afc45c1efe.patch";
+       hash = "sha256-5dH9N4m+2mJIGVEB86SvdK3uAYyGFTfbCBJ8e09iQ3w=";
+     })
++    (fetchpatch {
++      name = "fix-build-with-gcc15.patch";
++      url = "https://github.com/ROCm/amdsmi/commit/902667db3cafe72e2009287cb96b160854ab9d81.patch";
++      hash = "sha256-MoOY5q6tQ7Q+bgm/600Etz+cxRk4L2ujkarnBjnfANw=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
