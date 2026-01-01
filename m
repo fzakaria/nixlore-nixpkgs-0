@@ -1,55 +1,33 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vector: fix build with gcc 15
-Date: Thu, 01 Jan 2026 23:31:17 +0000
-Message-ID: <476073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vector: fix build with gcc 15
+Date: Thu, 01 Jan 2026 23:31:18 +0000
+Message-ID: <476073.patch.1099bacdff49@nixpkgs.nixlore.dev>
+In-Reply-To: <476073@nixpkgs.nixlore.dev>
+References: <476073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476073/commits/1099bacdff49245505e085829ca39f632e0575f3
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream https://github.com/vectordotdev/vector/issues/22888
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/ve/vector/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476073
-base-commit: 468146edf45dbb55d88d7ea313445a46bb642f6f
+diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+index aa599f06f90d..f0b1af619f8e 100644
+--- a/pkgs/by-name/ve/vector/package.nix
++++ b/pkgs/by-name/ve/vector/package.nix
+@@ -61,6 +61,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zlib
+   ];
+ 
++  # Fix build with gcc 15
++  # https://github.com/vectordotdev/vector/issues/22888
++  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
++
+   # Without this, we get SIGSEGV failure
+   RUST_MIN_STACK = 33554432;
+ 
