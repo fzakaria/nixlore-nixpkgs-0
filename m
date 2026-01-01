@@ -1,42 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/53] python3Packages.anthropic: 0.71.0 -> 0.75.0
-Date: Thu, 01 Jan 2026 17:54:55 +0000
-Message-ID: <475972.patch.9fc475c4ea42@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/53] python3Packages.google-genai: 1.38.0 -> 1.54.0
+Date: Thu, 01 Jan 2026 17:54:56 +0000
+Message-ID: <475972.patch.7827f4468876@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/9fc475c4ea42599d530adc11c9bf1933f502fbae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/7827f4468876c6428439457faeac022c80593897
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CHANGELOG: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.75.0
-DIFF: https://github.com/anthropics/anthropic-sdk-python/compare/v0.71.0...v0.75.0
-(cherry picked from commit fb86236f64e373c5ec236478f14627907c3a4c3a)
+(cherry picked from commit 12da60dbce0bfe8b78baa3ad7525b74d0e954a0f)
 ---
- pkgs/development/python-modules/anthropic/default.nix | 4 ++--
+ pkgs/development/python-modules/google-genai/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index 696115fc61b9..6c1ed7d2b848 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
+index 39a9ee131d4a..92ce14652cea 100644
+--- a/pkgs/development/python-modules/google-genai/default.nix
++++ b/pkgs/development/python-modules/google-genai/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "anthropic";
--  version = "0.71.0";
-+  version = "0.75.0";
+   pname = "google-genai";
+-  version = "1.38.0";
++  version = "1.54.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
+     owner = "googleapis";
+     repo = "python-genai";
      tag = "v${version}";
--    hash = "sha256-n8hu2RFuZN0ojHhhU4qPQaT2DUvqSglFhBo2ORln/mc=";
-+    hash = "sha256-wwaH9/o7qr8eXKvmKpj+/ubOdDydcXId/qiA6dXpd2I=";
+-    hash = "sha256-gJaLEpNKHl6n1MvQDIUW7ynsHYH2eEPGsYso5jSysNg=";
++    hash = "sha256-yN45JvchpG8RJ7p2I5/MQ0gUg7GQDjugP0wrYWWr3ps=";
    };
  
-   postPatch = ''
+   build-system = [
