@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.twisted: fix build on darwin
-Date: Thu, 01 Jan 2026 10:24:55 +0000
-Message-ID: <475846.closed.1767263095@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 10:24:56 +0000
+Message-ID: <475846.reopened.1767263096@nixpkgs.nixlore.dev>
 In-Reply-To: <475846@nixpkgs.nixlore.dev>
 References: <475846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
