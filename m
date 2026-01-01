@@ -1,61 +1,55 @@
-From: "Andreas Wiese" <aw-devel@meterriblecrew.net>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gscan2pdf: disable a failing test
-Date: Thu, 01 Jan 2026 03:09:55 +0000
-Message-ID: <475780.patch.3231520de272@nixpkgs.nixlore.dev>
-In-Reply-To: <475780@nixpkgs.nixlore.dev>
-References: <475780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-gate: fix compatibility with marshmallow 4.x
+Date: Thu, 01 Jan 2026 03:10:48 +0000
+Message-ID: <475774.c3703204419@nixpkgs.nixlore.dev>
+In-Reply-To: <475774@nixpkgs.nixlore.dev>
+References: <475774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475780/commits/3231520de27282f99d29cba77c16fb42be8e5cc7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475774#issuecomment-3703204419
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test suite currently fails with
+## `nixpkgs-review` result
 
-```
-    t/04_Page.t ................................... 1/12
-        Failed test 'undefined'
-        at t/04_Page.t line 114.
-            got: '72'
-        expected: '300'
-    Looks like you failed 1 test of 12.
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-A bisect identified the update of ImageMagick from 7.1.2-8 -> 7.1.2-9 as
-the cause of this.  A further bisect of ImageMagick identified commit
-ImageMagick@f46647c030 (»Correct parsing of the density«) to be the
-actual cause.
+Command: `nixpkgs-review pr 475774`
+Commit: [`59830f1fbc4661fc5ecf6398a8468b05b02531d6`](https://github.com/NixOS/nixpkgs/commit/59830f1fbc4661fc5ecf6398a8468b05b02531d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/59830f1fbc4661fc5ecf6398a8468b05b02531d6..pull/475774/head))
+Merge: [`28bc0cefd48dac720fc382230ed9d18e111b1755`](https://github.com/NixOS/nixpkgs/commit/28bc0cefd48dac720fc382230ed9d18e111b1755)
 
-I'm lacking the expertise to actually fix this, but informed
-[upsteam](https://sourceforge.net/p/gscan2pdf/bugs/439/) about the
-problem.
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20631464257
 
-For now, disable the test.
-
-(cherry picked from commit 5cc17f29ad6b24608b25a30d75673cdd974f775a)
 ---
- pkgs/by-name/gs/gscan2pdf/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
-index 012440348119..fc62127f647b 100644
---- a/pkgs/by-name/gs/gscan2pdf/package.nix
-+++ b/pkgs/by-name/gs/gscan2pdf/package.nix
-@@ -123,6 +123,15 @@ perlPackages.buildPerlPackage rec {
-   ]);
- 
-   checkPhase = ''
-+    # Temporarily disable a test failing because of a behavioural change in ImageMagick7
-+    # t/04_Page.t ................................... 1/12
-+    #   Failed test 'undefined'
-+    #   at t/04_Page.t line 114.
-+    #          got: '72'
-+    #     expected: '300'
-+    # Looks like you failed 1 test of 12.
-+    rm t/04_Page.t
-+
-     export XDG_CACHE_HOME="$(mktemp -d)"
-     xvfb-run -s '-screen 0 800x600x24' \
-       make test
+  :white_check_mark: 2 packages built:
+
+- aws-gate
+- aws-gate.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- aws-gate
+- aws-gate.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- aws-gate
+- aws-gate.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- aws-gate
+- aws-gate.dist
