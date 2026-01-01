@@ -1,55 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.blink-cmp-nixpkgs-maintainers: init at 0-unstable-2026-01-01
-Date: Thu, 01 Jan 2026 19:41:54 +0000
-Message-ID: <476002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.blink-cmp-nixpkgs-maintainers: init at 0-unstable-2026-01-01
+Date: Thu, 01 Jan 2026 19:41:55 +0000
+Message-ID: <476002.patch.55a528599f04@nixpkgs.nixlore.dev>
+In-Reply-To: <476002@nixpkgs.nixlore.dev>
+References: <476002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476002/commits/55a528599f0466304c53df3c311d8f1723269933
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [blink-cmp-nixpkgs-maintainers](https://github.com/GaetanLepage/blink-cmp-nixpkgs-maintainers), a blink.cmp source for nixpkgs maintainers GitHub handles.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/GaetanLepage/blink-cmp-nixpkgs-maintainers
 ---
+ .../editors/vim/plugins/generated.nix           | 17 +++++++++++++++--
+ .../editors/vim/plugins/overrides.nix           |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names        |  1 +
+ 3 files changed, 20 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476002
-base-commit: be8c8ea7693896c7421c966c3976cefa60bdccf3
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d4c176ce9cac..d4f8dbbf2571 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -765,12 +765,12 @@ final: prev: {
+ 
+   alabaster-nvim = buildVimPlugin {
+     pname = "alabaster.nvim";
+-    version = "2025-11-21";
++    version = "0-unstable-2025-11-21";
+     src = fetchFromGitHub {
+       owner = "p00f";
+       repo = "alabaster.nvim";
+       rev = "1fc9e29fbbce94f127cc8b21960b7e3c85187960";
+-      sha256 = "0jm5rlc1j4gni8qgcba0ssdnakdpl0hrqlm61xmipv0k2sr3wy2y";
++      hash = "sha256-Xng+shYT7BtrD6ZSnCGgt01lm9ZALfYwivYRGRjNpUo=";
+     };
+     meta.homepage = "https://github.com/p00f/alabaster.nvim/";
+     meta.hydraPlatforms = [ ];
+@@ -1674,6 +1674,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  blink-cmp-nixpkgs-maintainers = buildVimPlugin {
++    pname = "blink-cmp-nixpkgs-maintainers";
++    version = "0-unstable-2026-01-01";
++    src = fetchFromGitHub {
++      owner = "GaetanLepage";
++      repo = "blink-cmp-nixpkgs-maintainers";
++      rev = "b572f807ca3b4b6f87c791b0d5ceaa81dbb00d70";
++      hash = "sha256-ollZI9Bd3eAKvzS84oIzToVruYbCERKKhZpIR+cBxBE=";
++    };
++    meta.homepage = "https://github.com/GaetanLepage/blink-cmp-nixpkgs-maintainers/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   blink-cmp-npm-nvim = buildVimPlugin {
+     pname = "blink-cmp-npm.nvim";
+     version = "0.3.0-unstable-2025-05-18";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 2f9fa3b91a21..b59c16654d66 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -301,6 +301,10 @@ assertNoAdditions {
+     dependencies = [ self.plenary-nvim ];
+   };
+ 
++  blink-cmp-nixpkgs-maintainers = super.blink-cmp-nixpkgs-maintainers.overrideAttrs {
++    dependencies = [ self.blink-cmp ];
++  };
++
+   blink-cmp-npm-nvim = super.blink-cmp-npm-nvim.overrideAttrs {
+     nvimSkipModules = [
+       # Test files
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ee1e9e3a4738..8d2beba80046 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -127,6 +127,7 @@ https://github.com/Kaiser-Yang/blink-cmp-dictionary/,HEAD,
+ https://github.com/bydlw98/blink-cmp-env/,HEAD,
+ https://github.com/Kaiser-Yang/blink-cmp-git/,HEAD,
+ https://github.com/erooke/blink-cmp-latex/,HEAD,
++https://github.com/GaetanLepage/blink-cmp-nixpkgs-maintainers/,HEAD,
+ https://github.com/alexandre-abrioux/blink-cmp-npm.nvim/,HEAD,
+ https://github.com/ribru17/blink-cmp-spell/,HEAD,
+ https://github.com/mgalliou/blink-cmp-tmux/,HEAD,
