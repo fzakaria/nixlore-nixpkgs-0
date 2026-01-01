@@ -1,55 +1,31 @@
-From: "samfundev" <samfundev@users.noreply.github.com>
+From: "samfundev" <samdinner@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grayjay: fix auto update url
-Date: Thu, 01 Jan 2026 02:08:19 +0000
-Message-ID: <475766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grayjay: fix auto update url
+Date: Thu, 01 Jan 2026 02:08:20 +0000
+Message-ID: <475766.patch.20319fa17b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <475766@nixpkgs.nixlore.dev>
+References: <475766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475766/commits/20319fa17b0c3381d9314d85065e7334fd385231
 X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grayjay seems to have stopped tagging their GitHub releases, so I switched over to using their GitLab.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gr/grayjay/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475766
-base-commit: f3808daf81641334e853a2388405ec681ab44451
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index 93c690aa8698..e0f247491023 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -181,7 +181,7 @@ buildDotnetModule (finalAttrs: {
+         "--subpackage"
+         "frontend"
+         "--url"
+-        "https://github.com/futo-org/Grayjay.Desktop"
++        "https://gitlab.futo.org/api/v4/projects/videostreaming%2FGrayjay%2EDesktop/repository/archive.tar.gz?sha=refs%2Ftags%2F10"
+       ];
+     })
+     (finalAttrs.passthru.fetch-deps)
