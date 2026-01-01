@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kraft: fix pname
-Date: Thu, 01 Jan 2026 15:37:26 +0000
-Message-ID: <457452.closed.1767281846@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 15:37:29 +0000
+Message-ID: <457452.reopened.1767281849@nixpkgs.nixlore.dev>
 In-Reply-To: <457452@nixpkgs.nixlore.dev>
 References: <457452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
