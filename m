@@ -1,19 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: fix build by pinning nodejs 22
-Date: Thu, 01 Jan 2026 11:24:16 +0000
-Message-ID: <475848.c3703588698@nixpkgs.nixlore.dev>
-In-Reply-To: <475848@nixpkgs.nixlore.dev>
-References: <475848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dogdns: drop
+Date: Thu, 01 Jan 2026 11:24:23 +0000
+Message-ID: <475657.merged.1767266663@nixpkgs.nixlore.dev>
+In-Reply-To: <475657@nixpkgs.nixlore.dev>
+References: <475657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475848#issuecomment-3703588698
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475657
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't fix building of latest 0.6.0 which produces similar error for different dependency.
-https://nixpkgs-update-logs.nix-community.org/qwen-code/2025-12-29.log
-This log is prior the fix but on my side error message is the same with the fix.
-
-Should I seek the root of the problem upstream?
+Merged into master as 6810cb39fe2c6ec8e6d9f950065f8ef4a7f52a9a.
