@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] river-classic: update license to GPL-3.0-only
-Date: Thu, 01 Jan 2026 13:03:09 +0000
-Message-ID: <475896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river-classic: update license to GPL-3.0-only
+Date: Thu, 01 Jan 2026 13:03:10 +0000
+Message-ID: <475896.patch.49b34124b36f@nixpkgs.nixlore.dev>
+In-Reply-To: <475896@nixpkgs.nixlore.dev>
+References: <475896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475896/commits/49b34124b36ff4d47c871a108b3fa6b32bdad06e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475785.
+river-classic, previously know as river has update their license to
+GPL-3.0-only in
+[79d7775a3de5](https://codeberg.org/river/river-classic/commit/79d7775a3de5).
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2d98e3319fde601527254d1a4acdcdceb5680e9e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475896
-base-commit: ecc80d100651071e918b71cedbd5c2465f9b5926
+ pkgs/by-name/ri/river-classic/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ri/river-classic/package.nix b/pkgs/by-name/ri/river-classic/package.nix
+index 408e3c67ff70..42d82834a8ec 100644
+--- a/pkgs/by-name/ri/river-classic/package.nix
++++ b/pkgs/by-name/ri/river-classic/package.nix
+@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+       the river 0.4.0 release.
+     '';
+     changelog = "https://codeberg.org/river/river-classic/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       adamcstephens
+       moni
