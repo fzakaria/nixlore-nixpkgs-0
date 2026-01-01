@@ -1,29 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualgamepad-pc: init at 0.4.1
-Date: Thu, 01 Jan 2026 03:32:41 +0000
-Message-ID: <473749.rc2656064818@nixpkgs.nixlore.dev>
-In-Reply-To: <473749.patch.cab00655696e@nixpkgs.nixlore.dev>
-References: <473749@nixpkgs.nixlore.dev> <473749.patch.cab00655696e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_validator-nu:_23.4.11-unstable-2023-12-18_?= =?utf-8?q?=E2=86=92_25.12.12?=
+Date: Thu, 01 Jan 2026 06:17:44 +0000
+Message-ID: <473999.rc2656115647@nixpkgs.nixlore.dev>
+In-Reply-To: <473999.rc2655577210@nixpkgs.nixlore.dev>
+References: <473999@nixpkgs.nixlore.dev> <473999.rc2655577210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473749#discussion_r2656064818
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473999#discussion_r2656115647
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/virtualgamepad-pc/package.nix b/pkgs/by-name/vi/virtualgamepad-pc/package.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/by-name/va/validator-nu/package.nix b/pkgs/by-name/va/validator-nu/package.nix
+> @@ -12,67 +15,78 @@
 > [...]
-> +    sha256 = "sha256-lE/0ucdeShL3RRlKh4UmrlHdajQpQqO2/SA/NwLi0ZM=";
-> +  };
-> +
-> +  VGP_Data_Exchange = fetchFromGitHub {
-> +    owner = "kitswas";
-> +    repo = "VGP_Data_Exchange";
-> +    rev = "3b1496d03f841b229741b5b4eb6e127ef88ad8a3";
-> +    sha256 = "sha256-NW6HbDzBDoQ6MwN749imgmqZhtHC/QpQ9kL03H8tF5U=";
+>  
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    mkdir -p "$out/bin" "$out/share/java"
+> +    mkdir -p "$out/bin" "$out/share/java" "$out/share/man/man1"
+>      mv build/dist/vnu.jar "$out/share/java/"
+> +    mv docs/*.1 "$out/share/man/man1/"
 
-```suggestion
-    hash = "sha256-NW6HbDzBDoQ6MwN749imgmqZhtHC/QpQ9kL03H8tF5U=";
-```
+Done, thanks.
