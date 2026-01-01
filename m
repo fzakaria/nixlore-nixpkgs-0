@@ -1,53 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-desktop: use easier dart-sass patch
-Date: Thu, 01 Jan 2026 18:30:14 +0000
-Message-ID: <475984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: use easier dart-sass patch
+Date: Thu, 01 Jan 2026 18:30:15 +0000
+Message-ID: <475984.patch.efa4a612ef35@nixpkgs.nixlore.dev>
+In-Reply-To: <475984@nixpkgs.nixlore.dev>
+References: <475984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475984/commits/efa4a612ef353368a5204bacc6f1c394d9d7f575
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475984
-base-commit: b5994a0f673fb2838c73809201442d7a23c8e0e3
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 6c56b6cebffc..b6c4f148fcf8 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -108,6 +108,7 @@ buildNpmPackage' rec {
+ 
+   nativeBuildInputs = [
+     cargo
++    dart-sass
+     jq
+     makeWrapper
+     napi-rs-cli
+@@ -131,12 +132,7 @@ buildNpmPackage' rec {
+     fi
+ 
+     # force our dart-sass executable
+-    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+-      --replace-fail "dart-sass/src/sass.snapshot" "dart-sass/src/sass.snapshot.disabled"
+-
+-    for f in $(find node_modules/ -name sass -type f -executable); do
+-      ln -sf ${lib.getExe dart-sass} $f
+-    done
++    echo "export const compilerCommand = ['dart-sass'];" > node_modules/sass-embedded/dist/lib/src/compiler-path.js
+ 
+     pushd apps/desktop/desktop_native/napi
+     npm run build
