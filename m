@@ -1,19 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: init at 0.1.67
-Date: Thu, 01 Jan 2026 15:42:42 +0000
-Message-ID: <475139.c3703837219@nixpkgs.nixlore.dev>
-In-Reply-To: <475139@nixpkgs.nixlore.dev>
-References: <475139@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: welkin
+Date: Thu, 01 Jan 2026 15:57:14 +0000
+Message-ID: <475439.c3703847670@nixpkgs.nixlore.dev>
+In-Reply-To: <475439@nixpkgs.nixlore.dev>
+References: <475439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475139#issuecomment-3703837219
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475439#issuecomment-3703847670
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/b8070a96-2591-43c0-a0c8-6fb4fdbe1246
-
-@sinelaw I think that proves that the embedded plugins are available.
-
-You can also run the pull request locally at any time with this command: `nix run github:NixOS/nixpkgs/pull/475139/head#fresh-editor`
+Lack of updates would not be an issue in itself, but loss of availability of dependencies needing an actual code update is indeed a problem
