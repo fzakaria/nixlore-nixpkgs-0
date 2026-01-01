@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove dtzWill
-Date: Thu, 01 Jan 2026 18:03:37 +0000
-Message-ID: <474212.merged.1767290617@nixpkgs.nixlore.dev>
-In-Reply-To: <474212@nixpkgs.nixlore.dev>
-References: <474212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] zvbi: fix darwin build
+Date: Thu, 01 Jan 2026 19:54:00 +0000
+Message-ID: <474396.c3704052781@nixpkgs.nixlore.dev>
+In-Reply-To: <474396@nixpkgs.nixlore.dev>
+References: <474396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474212
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474396#issuecomment-3704052781
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a7dd31b9c6c7b4a7a96981f6c81686aa4396fa5.
+This is fixed for me now after the recent `staging-next merge: https://github.com/NixOS/nixpkgs/pull/471587
