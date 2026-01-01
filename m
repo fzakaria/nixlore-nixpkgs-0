@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptodatahub: 1.0.0 -> 1.0.1
-Date: Thu, 01 Jan 2026 03:45:16 +0000
-Message-ID: <472177.closed.1767239116@nixpkgs.nixlore.dev>
-In-Reply-To: <472177@nixpkgs.nixlore.dev>
-References: <472177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaak: fix version reporting and icon rendering
+Date: Thu, 01 Jan 2026 04:31:01 +0000
+Message-ID: <472438.r3621602633@nixpkgs.nixlore.dev>
+In-Reply-To: <472438@nixpkgs.nixlore.dev>
+References: <472438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472177
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472438#pullrequestreview-3621602633
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
