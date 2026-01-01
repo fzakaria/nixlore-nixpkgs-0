@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/cygwin: add cross bootstrap tools
-Date: Thu, 01 Jan 2026 20:42:35 +0000
-Message-ID: <475998.r3622042393@nixpkgs.nixlore.dev>
-In-Reply-To: <475998@nixpkgs.nixlore.dev>
-References: <475998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sandhole: init module
+Date: Thu, 01 Jan 2026 20:42:57 +0000
+Message-ID: <476020.c3704090345@nixpkgs.nixlore.dev>
+In-Reply-To: <476020@nixpkgs.nixlore.dev>
+References: <476020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475998#pullrequestreview-3622042393
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476020#issuecomment-3704090345
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+@drupol Let me know if this needs any changes!
