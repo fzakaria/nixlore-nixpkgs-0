@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river-classic: update license to GPL-3.0-only
-Date: Thu, 01 Jan 2026 18:11:51 +0000
-Message-ID: <475785.c3703961866@nixpkgs.nixlore.dev>
-In-Reply-To: <475785@nixpkgs.nixlore.dev>
-References: <475785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sandhole: init at 0.8.6
+Date: Thu, 01 Jan 2026 18:11:56 +0000
+Message-ID: <475557.merged.1767291116@nixpkgs.nixlore.dev>
+In-Reply-To: <475557@nixpkgs.nixlore.dev>
+References: <475557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475785#issuecomment-3703961866
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475557
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still worth backporting to 25.05 and older releases?
+Merged into master as bf340ad2c70bff797f0ec8ad252d943980c32ffd.
