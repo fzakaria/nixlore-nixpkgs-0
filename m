@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diskonaut-ng: init at 0.13.2
-Date: Wed, 31 Dec 2025 04:08:25 +0000
-Message-ID: <465532.rc2654771432@nixpkgs.nixlore.dev>
-In-Reply-To: <465532@nixpkgs.nixlore.dev>
-References: <465532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] ciscoPacketTracer{7,8}: mark as vulnerable
+Date: Thu, 01 Jan 2026 01:11:14 +0000
+Message-ID: <465424.closed.1767229874@nixpkgs.nixlore.dev>
+In-Reply-To: <465424@nixpkgs.nixlore.dev>
+References: <465424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465532#discussion_r2654771432
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465424
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diskonaut/package.nix b/pkgs/by-name/di/diskonaut/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "diskonaut";
-
-I suggest keeping it `diskonaut-ng` everywhere, like your readme says instead of the previous `diskonaut` name.
+Closed without merging.
