@@ -1,55 +1,66 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sdl3: 3.2.28 -> 3.4.0, modernize; sdl2-compat: 2.32.60 -> 2.32.62
-Date: Thu, 01 Jan 2026 10:42:05 +0000
-Message-ID: <475854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sdl3: 3.2.28 -> 3.4.0
+Date: Thu, 01 Jan 2026 10:42:06 +0000
+Message-ID: <475854.patch.dca0c9dbf61c@nixpkgs.nixlore.dev>
+In-Reply-To: <475854@nixpkgs.nixlore.dev>
+References: <475854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475854/commits/dca0c9dbf61cb2f2ec57c62bb88c3c74683a8164
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pbsds edit: closes https://github.com/NixOS/nixpkgs/pull/476243
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/sd/sdl3/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475854
-base-commit: e67af94d15c7515f47ce8ff2c1114a6673020096
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index dae3517ae9be..9574da77d4d9 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -18,6 +18,7 @@
+   libusb1,
+   libxkbcommon,
+   libgbm,
++  libxtst,
+   ninja,
+   nix-update-script,
+   nixosTests,
+@@ -61,7 +62,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl3";
+-  version = "3.2.28";
++  version = "3.4.0";
+ 
+   outputs = [
+     "lib"
+@@ -74,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-nfnvzog1bON2IaBOeWociV82lmRY+qXgdeXBe6GYlww=";
++    hash = "sha256-/A1y/NaZVebzI58F4TlwtDwuzlcA33Y1YuZqd5lz/Sk=";
+   };
+ 
+   postPatch =
+@@ -84,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail 'set(noninteractive_timeout 10)' 'set(noninteractive_timeout 30)'
+     ''
+     + lib.optionalString waylandSupport ''
+-      substituteInPlace src/video/wayland/SDL_waylandmessagebox.c \
++      substituteInPlace src/dialog/unix/SDL_zenitymessagebox.c \
+         --replace-fail '"zenity"' '"${lib.getExe zenity}"'
+       substituteInPlace src/dialog/unix/SDL_zenitydialog.c \
+         --replace-fail '"zenity"' '"${lib.getExe zenity}"'
+@@ -132,6 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
+       xorg.libXfixes
+       xorg.libXi
+       xorg.libXrandr
++      libxtst
+     ]
+     ++ [
+       vulkan-headers
