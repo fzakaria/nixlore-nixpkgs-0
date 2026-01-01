@@ -1,19 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] uclibc-ng: improve detection of FPU, endianess and ABI
-Date: Tue, 30 Dec 2025 18:06:56 +0000
-Message-ID: <458935.r3618937878@nixpkgs.nixlore.dev>
-In-Reply-To: <458935@nixpkgs.nixlore.dev>
-References: <458935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] minimal-bootstrap: add static packages
+Date: Thu, 01 Jan 2026 14:16:49 +0000
+Message-ID: <459002.r3621884751@nixpkgs.nixlore.dev>
+In-Reply-To: <459002@nixpkgs.nixlore.dev>
+References: <459002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458935#pullrequestreview-3618937878
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459002#pullrequestreview-3621884751
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Let's wait for @alyssais, but I think this looks good to me!
+LGTM, thanks so much!
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
