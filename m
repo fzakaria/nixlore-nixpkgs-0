@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: crashes associated with libgallium-25.2.6.so and nvidia cards
-Date: Thu, 01 Jan 2026 15:22:18 +0000
-Message-ID: <475673.c3703821031@nixpkgs.nixlore.dev>
-In-Reply-To: <475673@nixpkgs.nixlore.dev>
-References: <475673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix or-as-identifier
+Date: Thu, 01 Jan 2026 15:22:46 +0000
+Message-ID: <475723.c3703821573@nixpkgs.nixlore.dev>
+In-Reply-To: <475723@nixpkgs.nixlore.dev>
+References: <475723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475673#issuecomment-3703821031
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475723#issuecomment-3703821573
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://bugzilla.mozilla.org/show_bug.cgi?id=1970768 this is an issue in mesa, cc @K900.
+It would be fine to keep if Nix had true first-class raw identifiers, but alas
