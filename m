@@ -1,35 +1,68 @@
 From: "Oli" <oli@olillin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add olillin
-Date: Thu, 01 Jan 2026 05:21:22 +0000
-Message-ID: <475795.patch.b75ec417880c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvcat: init at 0.1.5
+Date: Thu, 01 Jan 2026 05:21:23 +0000
+Message-ID: <475795.patch.66a08058a972@nixpkgs.nixlore.dev>
 In-Reply-To: <475795@nixpkgs.nixlore.dev>
 References: <475795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475795/commits/b75ec417880cea781f6f26faadafa3f754bb9e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475795/commits/66a08058a972aefc4d59df9331112de027f7d75e
 X-GitHub-Login: olillin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/nv/nvcat/package.nix | 43 +++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/nv/nvcat/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 161b48e0498b..4bb894df9ebf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19613,6 +19613,12 @@
-     githubId = 14004859;
-     name = "Ole Mussmann";
-   };
-+  olillin = {
-+    email = "oli@olillin.com";
-+    github = "olillin";
-+    githubId = 55047947;
-+    name = "Oli";
+diff --git a/pkgs/by-name/nv/nvcat/package.nix b/pkgs/by-name/nv/nvcat/package.nix
+new file mode 100644
+index 000000000000..3cff0f5cd86d
+--- /dev/null
++++ b/pkgs/by-name/nv/nvcat/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "nvcat";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "brianhuster";
++    repo = "nvcat";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-F23trNMmoifPyOVp5hK+xUM3m96PIBniO9mmyfTMnFE=";
 +  };
-   oliver-koss = {
-     email = "oliver.koss06@gmail.com";
-     github = "oliver-koss";
++
++  vendorHash = "sha256-IZ1+RAKKYG9TblT30FmqMGswnUrzLdrK+haNmqGdGSk=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "v(.+)"
++    ];
++  };
++
++  meta = {
++    description = "`cat` but with syntax highlighting powered by Neovim";
++    homepage = "https://github.com/brianhuster/nvcat";
++    changelog = "https://github.com/brianhuster/nvcat/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    longDescription = ''
++      A command-line utility that displays files with Neovim's syntax highlighting in the terminal.
++    '';
++    mainProgram = "nvcat";
++    maintainers = with lib.maintainers; [ olillin ];
++  };
++})
