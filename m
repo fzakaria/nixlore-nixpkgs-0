@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/53] python3Packages.groq: 0.36.0 -> 0.37.1
-Date: Thu, 01 Jan 2026 17:54:26 +0000
-Message-ID: <475972.patch.29c8ae3cfb2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/53] python3Packages.langchain-groq: 1.0.1 -> 1.1.0
+Date: Thu, 01 Jan 2026 17:54:27 +0000
+Message-ID: <475972.patch.cadbe8eae34d@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/29c8ae3cfb2e21e120e5ef855ca42b1f949642ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/cadbe8eae34d267f8d4151a0f8890cc834f8c50c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2c22cdafae8ae5d578fdae9cc208badda3b6b07)
+(cherry picked from commit 2fde943df6040f9d0d5feac4656223b1769b90b6)
 ---
- pkgs/development/python-modules/groq/default.nix | 4 ++--
+ pkgs/development/python-modules/langchain-groq/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
-index b2fb92b15eb8..592a6b5f2ee8 100644
---- a/pkgs/development/python-modules/groq/default.nix
-+++ b/pkgs/development/python-modules/groq/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/langchain-groq/default.nix b/pkgs/development/python-modules/langchain-groq/default.nix
+index da74e64c54a8..e22b989117bd 100644
+--- a/pkgs/development/python-modules/langchain-groq/default.nix
++++ b/pkgs/development/python-modules/langchain-groq/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "groq";
--  version = "0.36.0";
-+  version = "0.37.1";
+   pname = "langchain-groq";
+-  version = "1.0.1";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "groq";
-     repo = "groq-python";
-     tag = "v${version}";
--    hash = "sha256-qN1DMJN5bp5Cnea161ePONsD6V0avAt/oavKHkm/Ec4=";
-+    hash = "sha256-PWqJK150eIaNIBS8uIoiZwQypES8/i750yc/FrIGdbc=";
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-groq==${version}";
+-    hash = "sha256-08dEZI+sI33i4FGSAVvE3i5KIRccdslw0PXqXlMLldE=";
++    hash = "sha256-dmuDgKQW1yAz/8tjQx7LaUiuz5Sh4cAyd9nt33mCPbI=";
    };
  
-   postPatch = ''
+   sourceRoot = "${src.name}/libs/partners/groq";
