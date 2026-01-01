@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-ktop: 0.4.1 -> 0.5.0
-Date: Thu, 01 Jan 2026 13:24:34 +0000
-Message-ID: <475759.c3703690182@nixpkgs.nixlore.dev>
-In-Reply-To: <475759@nixpkgs.nixlore.dev>
-References: <475759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshell: 4.8.2 -> 4.8.3
+Date: Thu, 01 Jan 2026 13:24:39 +0000
+Message-ID: <475762.c3703690258@nixpkgs.nixlore.dev>
+In-Reply-To: <475762@nixpkgs.nixlore.dev>
+References: <475762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475759#issuecomment-3703690182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475762#issuecomment-3703690258
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ivankovnatsky wants to merge this PR.
+@arminius-smh wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ivankovnatsky is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ivankovnatsky is a maintainer of all touched packages.
+- :white_check_mark: arminius-smh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arminius-smh is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
