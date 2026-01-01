@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnote: 49.1 -> 49.2
-Date: Thu, 01 Jan 2026 16:10:59 +0000
-Message-ID: <475941.patch.f90dd4157df9@nixpkgs.nixlore.dev>
-In-Reply-To: <475941@nixpkgs.nixlore.dev>
-References: <475941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygame: rename to pygame-original, point to pygame-ce for Python >= 3.14
+Date: Thu, 01 Jan 2026 16:11:27 +0000
+Message-ID: <475917.c3703860314@nixpkgs.nixlore.dev>
+In-Reply-To: <475917@nixpkgs.nixlore.dev>
+References: <475917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475941/commits/f90dd4157df901b67dda920b3f09032b7cd159bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475917#issuecomment-3703860314
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I would drop brutalmaze instead if it not even supports python 3.13 by now.
 
-diff --git a/pkgs/by-name/gn/gnote/package.nix b/pkgs/by-name/gn/gnote/package.nix
-index 37d0508c7e88..fe1159cba73a 100644
---- a/pkgs/by-name/gn/gnote/package.nix
-+++ b/pkgs/by-name/gn/gnote/package.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnote";
--  version = "49.1";
-+  version = "49.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-l845YCx31l3w1d0z4HtbhtakWFdtzh5rbtGx5If14HM=";
-+    hash = "sha256-lC8CsXIFff4HbdBNDwNlLqafNjg3Lsbrn8p3CBYEp7U=";
-   };
- 
-   buildInputs = [
+It's caused by `cython_0` failure so it's part of a larger problem. I've seen other packages pin to 3.12 (e.g., `cockpit-zfs`) but I don't mind dropping it if you think that's better.
