@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paq: 1.4.0 -> 1.4.1
-Date: Thu, 01 Jan 2026 17:47:43 +0000
-Message-ID: <475291.merged.1767289663@nixpkgs.nixlore.dev>
-In-Reply-To: <475291@nixpkgs.nixlore.dev>
-References: <475291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.feedparser: clean up
+Date: Thu, 01 Jan 2026 18:00:17 +0000
+Message-ID: <475185.c3703951101@nixpkgs.nixlore.dev>
+In-Reply-To: <475185@nixpkgs.nixlore.dev>
+References: <475185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475185#issuecomment-3703951101
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26f2138cfd836d885216e096db143588e2d093c0.
+Calibre error seems unrelated
