@@ -1,79 +1,33 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] prisma-engines_{6,7}: use finalAttrs construct
-Date: Thu, 01 Jan 2026 19:30:01 +0000
-Message-ID: <476000.patch.62928f5547ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prisma_7: update fetchPnpmDeps.fetcherVersion to 3
+Date: Thu, 01 Jan 2026 19:30:02 +0000
+Message-ID: <476000.patch.4c1d99b9b7fa@nixpkgs.nixlore.dev>
 In-Reply-To: <476000@nixpkgs.nixlore.dev>
 References: <476000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476000/commits/62928f5547ad9bf033b2e8158dfa99e19b59f751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476000/commits/4c1d99b9b7fa9cc2f14cafa9e8608c7e1657156f
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prisma-engines_6/package.nix | 6 +++---
- pkgs/by-name/pr/prisma-engines_7/package.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/pr/prisma_7/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prisma-engines_6/package.nix b/pkgs/by-name/pr/prisma-engines_6/package.nix
-index c49edabc8d2d..74f5d5964d3d 100644
---- a/pkgs/by-name/pr/prisma-engines_6/package.nix
-+++ b/pkgs/by-name/pr/prisma-engines_6/package.nix
-@@ -10,14 +10,14 @@
- # Updating this package will force an update for prisma. The
- # version of prisma-engines and prisma must be the same for them to
- # function correctly.
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prisma-engines_6";
-   version = "6.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma-engines";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-z3GdnrLEMJIGPKXXbz2wrbiGpuNlgYxqg3iYINYTnPI=";
+diff --git a/pkgs/by-name/pr/prisma_7/package.nix b/pkgs/by-name/pr/prisma_7/package.nix
+index f767d11986ca..113c33111ead 100644
+--- a/pkgs/by-name/pr/prisma_7/package.nix
++++ b/pkgs/by-name/pr/prisma_7/package.nix
+@@ -36,8 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+-    fetcherVersion = 1;
+-    hash = "sha256-2I3QeSWCoZDNVrWY0VySHT05T4FQ0PQLoMirs2vuuNM=";
++    fetcherVersion = 3;
++    hash = "sha256-HZsrHYUh4nxUgwVbmJ+fV4/OZvEWDKkD4CT8hIt1SRY=";
    };
  
-@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage rec {
-       aqrln
-     ];
-   };
--}
-+})
- 
- ### Troubleshooting
- # Here's an example application using Prisma with Nix: https://github.com/pimeys/nix-prisma-example
-diff --git a/pkgs/by-name/pr/prisma-engines_7/package.nix b/pkgs/by-name/pr/prisma-engines_7/package.nix
-index fb0d8de22367..91854e23a96e 100644
---- a/pkgs/by-name/pr/prisma-engines_7/package.nix
-+++ b/pkgs/by-name/pr/prisma-engines_7/package.nix
-@@ -9,14 +9,14 @@
- # Updating this package will force an update for prisma. The
- # version of prisma-engines and prisma must be the same for them to
- # function correctly.
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prisma-engines_7";
-   version = "7.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "prisma";
-     repo = "prisma-engines";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-1CwpUtNuqxGNjBmmmo/Aet8XrmnCQfDToI7vZaNupDI=";
-   };
- 
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage rec {
-       aqrln
-     ];
-   };
--}
-+})
- 
- ### Troubleshooting
- # Here's an example application using Prisma with Nix: https://github.com/pimeys/nix-prisma-example
+   patchPhase = ''
