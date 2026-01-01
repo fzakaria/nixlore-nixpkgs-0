@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: document why it is not packaged from source
-Date: Thu, 01 Jan 2026 21:03:57 +0000
-Message-ID: <476017.merged.1767301437@nixpkgs.nixlore.dev>
-In-Reply-To: <476017@nixpkgs.nixlore.dev>
-References: <476017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidplayfp: 2.15.2 -> 2.16.0rc
+Date: Thu, 01 Jan 2026 21:04:23 +0000
+Message-ID: <475958.r3622048826@nixpkgs.nixlore.dev>
+In-Reply-To: <475958@nixpkgs.nixlore.dev>
+References: <475958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476017
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475958#pullrequestreview-3622048826
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f63e489020ab0929cf8d06835442af95cfca90d.
+Changes requested.
+
+#475268 includes a fix so the `updateScript` doesn't try to bump to an RC version.
