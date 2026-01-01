@@ -1,65 +1,24 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiobookshelf: use Node.js 22 to resolve build failure
-Date: Thu, 01 Jan 2026 16:06:33 +0000
-Message-ID: <475939.patch.eadd95083bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <475939@nixpkgs.nixlore.dev>
-References: <475939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] {python3Packages.,}duckdb: 1.4.1 -> 1.4.3; update python hash in duckdb updateScript
+Date: Thu, 01 Jan 2026 16:09:47 +0000
+Message-ID: <475940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475939/commits/eadd95083bb78ec7d9c78367ecdd52b2ebf09751
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Node.js 24 causes the following error duing a clean-install:
+Bot-based backport to `release-25.11`, triggered by a label in #474603.
 
-    Missing: fsevents@ from lock file
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Perhaps upstream needs to switch to Node.js 24 and regenerate their
-lockfile. Until then, we can use Node.js 22.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/au/audiobookshelf/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index d8a3370426b0..e86b27abbfa3 100644
---- a/pkgs/by-name/au/audiobookshelf/package.nix
-+++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   runCommand,
-   buildNpmPackage,
--  nodejs,
-+  nodejs_22,
-   ffmpeg-full,
-   nunicode,
-   util-linux,
-@@ -32,6 +32,8 @@ let
-     pname = "audiobookshelf-client";
-     inherit (source) version;
- 
-+    nodejs = nodejs_22;
-+
-     src = runCommand "cp-source" { } ''
-       cp -r ${src}/client $out
-     '';
-@@ -59,6 +61,7 @@ buildNpmPackage {
- 
-   inherit src;
-   inherit (source) npmDepsHash version;
-+  nodejs = nodejs_22;
- 
-   buildInputs = [ util-linux ];
-   nativeBuildInputs = [ python3 ];
-@@ -73,7 +76,7 @@ buildNpmPackage {
-     mkdir $out/bin
- 
-     echo '${wrapper}' > $out/bin/audiobookshelf
--    echo "  exec ${nodejs}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
-+    echo "  exec ${nodejs_22}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
- 
-     chmod +x $out/bin/audiobookshelf
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/475940
+base-commit: 663eca5b4029adf4a75c5107e2da5c84146f6aa3
