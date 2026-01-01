@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actionlint: 1.7.9 -> 1.7.10
-Date: Thu, 01 Jan 2026 13:30:21 +0000
-Message-ID: <475416.merged.1767274221@nixpkgs.nixlore.dev>
-In-Reply-To: <475416@nixpkgs.nixlore.dev>
-References: <475416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.6.0 -> 0.7.2
+Date: Thu, 01 Jan 2026 14:10:35 +0000
+Message-ID: <475157.c3703742984@nixpkgs.nixlore.dev>
+In-Reply-To: <475157@nixpkgs.nixlore.dev>
+References: <475157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475416
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475157#issuecomment-3703742984
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0109f78084915b5291757db4935e15a9d378850.
+Is this affected by https://github.com/NixOS/nixpkgs/issues/145726?
