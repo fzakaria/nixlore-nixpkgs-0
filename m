@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] publicsuffix-list: 0-unstable-2025-11-14 -> 0-unstable-2025-12-28
-Date: Thu, 01 Jan 2026 05:11:03 +0000
-Message-ID: <475794.patch.787c83a733d2@nixpkgs.nixlore.dev>
-In-Reply-To: <475794@nixpkgs.nixlore.dev>
-References: <475794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] sub-store: init at 2.20.61; sub-store-frontend: init at 2.15.85
+Date: Thu, 01 Jan 2026 05:12:34 +0000
+Message-ID: <475792.c3703274809@nixpkgs.nixlore.dev>
+In-Reply-To: <475792@nixpkgs.nixlore.dev>
+References: <475792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475794/commits/787c83a733d22bac18a529e40d6bc3a02d3ce437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475792#issuecomment-3703274809
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8eed45c095774bd6d857a48f6f4cfd1c71351be)
----
- pkgs/by-name/pu/publicsuffix-list/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/pu/publicsuffix-list/package.nix b/pkgs/by-name/pu/publicsuffix-list/package.nix
-index a54b70e96ead..4d53a001b997 100644
---- a/pkgs/by-name/pu/publicsuffix-list/package.nix
-+++ b/pkgs/by-name/pu/publicsuffix-list/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "publicsuffix-list";
--  version = "0-unstable-2025-11-14";
-+  version = "0-unstable-2025-12-28";
- 
-   src = fetchFromGitHub {
-     owner = "publicsuffix";
-     repo = "list";
--    rev = "64ba165cf391818a086139239c8fa223264eebcc";
--    hash = "sha256-Ugou4SzYx9EtzcBtocCqhCZZaU1Sngvk1IEVAIJZ4KY=";
-+    rev = "1ef6d3bc102c85d12e92be54ec0dad8ee990dd5f";
-+    hash = "sha256-rQdum6XLgfXwzpKTneakFmC80tOmlPFrZ8C7dfEnlSo=";
-   };
- 
-   dontBuild = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: Moraxyc is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
