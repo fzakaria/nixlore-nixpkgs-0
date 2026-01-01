@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
-Date: Thu, 01 Jan 2026 21:49:41 +0000
-Message-ID: <475273.c3704141874@nixpkgs.nixlore.dev>
-In-Reply-To: <475273@nixpkgs.nixlore.dev>
-References: <475273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kew: 3.7.2 -> 3.7.3
+Date: Thu, 01 Jan 2026 22:17:41 +0000
+Message-ID: <475095.merged.1767305861@nixpkgs.nixlore.dev>
+In-Reply-To: <475095@nixpkgs.nixlore.dev>
+References: <475095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#issuecomment-3704141874
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475095
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6224
+Merged into master as 33d65b1b5b375e4b82039f074fb3be93db1401ef.
