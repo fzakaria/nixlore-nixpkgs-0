@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sandhole: init at 0.8.6
-Date: Thu, 01 Jan 2026 18:07:17 +0000
-Message-ID: <475557.c3703957737@nixpkgs.nixlore.dev>
-In-Reply-To: <475557@nixpkgs.nixlore.dev>
-References: <475557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 4.16.1 -> 4.17.0
+Date: Thu, 01 Jan 2026 18:08:23 +0000
+Message-ID: <475578.r3621994675@nixpkgs.nixlore.dev>
+In-Reply-To: <475578@nixpkgs.nixlore.dev>
+References: <475578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475557#issuecomment-3703957737
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475578#pullrequestreview-3621994675
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution, welcome to the Nix community :) If you need help to create a service for `sandhole`, let me know!
+Approved.
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
