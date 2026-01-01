@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxyman: 3.5.0 -> 3.6.0
-Date: Wed, 31 Dec 2025 17:31:14 +0000
-Message-ID: <471874.merged.1767202274@nixpkgs.nixlore.dev>
-In-Reply-To: <471874@nixpkgs.nixlore.dev>
-References: <471874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: support running it without GPU
+Date: Thu, 01 Jan 2026 16:41:47 +0000
+Message-ID: <472006.merged.1767285707@nixpkgs.nixlore.dev>
+In-Reply-To: <472006@nixpkgs.nixlore.dev>
+References: <472006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471874
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472006
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9497062be0022badd55a462026251c182fd684ad.
+Merged into master as bbef2ed3bd2bec7850c1c0cad1eafcb9f090ebbd.
