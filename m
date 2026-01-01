@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] starship: 1.24.1 -> 1.24.2
-Date: Thu, 01 Jan 2026 20:51:42 +0000
-Message-ID: <475474.merged.1767300702@nixpkgs.nixlore.dev>
-In-Reply-To: <475474@nixpkgs.nixlore.dev>
-References: <475474@nixpkgs.nixlore.dev>
+Subject: Re: Some packages may fail to compile with GCC 15
+Date: Thu, 01 Jan 2026 20:52:00 +0000
+Message-ID: <475479.c3704096608@nixpkgs.nixlore.dev>
+In-Reply-To: <475479@nixpkgs.nixlore.dev>
+References: <475479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475474
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475479#issuecomment-3704096608
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c78f417d41fef95b73f5dd47091d2854c9eaf9f4.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/package-builds-on-ci-but-not-my-machine/73874/2
