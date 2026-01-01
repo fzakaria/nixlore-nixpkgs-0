@@ -1,17 +1,30 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.x-transformers: 2.11.24 -> 2.12.2
-Date: Thu, 01 Jan 2026 00:16:16 +0000
-Message-ID: <475477.r3621545665@nixpkgs.nixlore.dev>
-In-Reply-To: <475477@nixpkgs.nixlore.dev>
-References: <475477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] instagram-cli: init at 1.4.0
+Date: Thu, 01 Jan 2026 01:01:55 +0000
+Message-ID: <475508.rc2656018270@nixpkgs.nixlore.dev>
+In-Reply-To: <475508.patch.ff418b8d3ae5@nixpkgs.nixlore.dev>
+References: <475508@nixpkgs.nixlore.dev> <475508.patch.ff418b8d3ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475477#pullrequestreview-3621545665
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475508#discussion_r2656018270
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/in/instagram-cli/package.nix b/pkgs/by-name/in/instagram-cli/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    EOF
+> +    chmod +x -R $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    mainProgram = "instagram-cli";
+> +    description = "The unofficial CLI and terminal client for Instagram.";
 
-Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
+```suggestion
+    description = "Unofficial CLI and terminal client for Instagram";
+```
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes
