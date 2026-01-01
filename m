@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 3.7.0 -> 3.8.0
-Date: Thu, 01 Jan 2026 11:28:47 +0000
-Message-ID: <475739.merged.1767266927@nixpkgs.nixlore.dev>
-In-Reply-To: <475739@nixpkgs.nixlore.dev>
-References: <475739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.beanhub-import: 1.2.0 -> 1.2.1
+Date: Thu, 01 Jan 2026 11:31:36 +0000
+Message-ID: <475798.merged.1767267096@nixpkgs.nixlore.dev>
+In-Reply-To: <475798@nixpkgs.nixlore.dev>
+References: <475798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475739
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475798
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11109e0f4c68a0d01894b7ebdc14e004537468e8.
+Merged into master as db0eadedc901fc3aa979592531b38b0ac4d3a5c7.
