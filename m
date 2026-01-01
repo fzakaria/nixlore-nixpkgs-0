@@ -1,10 +1,12 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "weriomat" <engel@weriomat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-exporter-borgmatic: respect the listenAddress
-Date: Thu, 01 Jan 2026 11:36:23 +0000
-Message-ID: <475862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-exporter-borgmatic: respect the listenAddress
+Date: Thu, 01 Jan 2026 11:36:24 +0000
+Message-ID: <475862.patch.bd3ff3d066d6@nixpkgs.nixlore.dev>
+In-Reply-To: <475862@nixpkgs.nixlore.dev>
+References: <475862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475862/commits/bd3ff3d066d66a6e9626a59001a5700d2be728b3
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Support for this option was added in
 [0.4.0](https://github.com/maxim-mityutko/borgmatic-exporter/commit/1e73733c68a0248c33b880e990190f1c2a441e49).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../services/monitoring/prometheus/exporters/borgmatic.nix       | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475862
-base-commit: 095901e7684f435e6a87c27db84f5c56091d6f39
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix b/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
+index 573230c3afca..b6b2c884a707 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
+@@ -25,6 +25,7 @@ in
+       ProtectHome = lib.mkForce false;
+       ExecStart = ''
+         ${pkgs.prometheus-borgmatic-exporter}/bin/borgmatic-exporter run \
++          --host ${cfg.listenAddress} \
+           --port ${toString cfg.port} \
+           --config ${toString cfg.configFile} \
+           ${lib.concatMapStringsSep " " (f: lib.escapeShellArg f) cfg.extraFlags}
