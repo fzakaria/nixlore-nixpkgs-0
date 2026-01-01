@@ -1,15 +1,16 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contact: 1.4.6 -> 1.4.7
-Date: Thu, 01 Jan 2026 06:50:39 +0000
-Message-ID: <475238.c3703338792@nixpkgs.nixlore.dev>
-In-Reply-To: <475238@nixpkgs.nixlore.dev>
-References: <475238@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ashell_0.6.0_=E2=86=92_0.7.0?=
+Date: Thu, 01 Jan 2026 06:54:49 +0000
+Message-ID: <475353.c3703341656@nixpkgs.nixlore.dev>
+In-Reply-To: <475353@nixpkgs.nixlore.dev>
+References: <475353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475238#issuecomment-3703338792
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475353#issuecomment-3703341656
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+PR merged:
+- https://github.com/NixOS/nixpkgs/pull/473416
