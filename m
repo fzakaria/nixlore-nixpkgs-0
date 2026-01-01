@@ -1,143 +1,87 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/icecast: modernize and clean up
-Date: Thu, 01 Jan 2026 18:21:09 +0000
-Message-ID: <475979.patch.77b2f5d644f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/icecast: init
+Date: Thu, 01 Jan 2026 18:21:10 +0000
+Message-ID: <475979.patch.f120a508681e@nixpkgs.nixlore.dev>
 In-Reply-To: <475979@nixpkgs.nixlore.dev>
 References: <475979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475979/commits/77b2f5d644f2bf8d81728646ab7b67cc2d4c1dc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475979/commits/f120a508681e5582eacf712f9460036d2daef345
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/icecast.nix | 66 +++++++++++++-----------
- 1 file changed, 37 insertions(+), 29 deletions(-)
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/icecast.nix             | 25 +++++++++++++++++++++++++
+ pkgs/by-name/ic/icecast/package.nix |  5 +++++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 nixos/tests/icecast.nix
 
-diff --git a/nixos/modules/services/audio/icecast.nix b/nixos/modules/services/audio/icecast.nix
-index 930b6af004a2..feb78ca8fc5c 100644
---- a/nixos/modules/services/audio/icecast.nix
-+++ b/nixos/modules/services/audio/icecast.nix
-@@ -5,8 +5,14 @@
-   ...
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4edc8777cf16..be7df9027bb4 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -748,6 +748,7 @@ in
+   hydra = runTest ./hydra;
+   i18n = runTest ./i18n.nix;
+   i3wm = runTest ./i3wm.nix;
++  icecast = runTest ./icecast.nix;
+   icingaweb2 = runTest ./icingaweb2.nix;
+   ifm = runTest ./ifm.nix;
+   ifstate = import ./ifstate { inherit runTest; };
+diff --git a/nixos/tests/icecast.nix b/nixos/tests/icecast.nix
+new file mode 100644
+index 000000000000..bb6652e8ecf8
+--- /dev/null
++++ b/nixos/tests/icecast.nix
+@@ -0,0 +1,25 @@
++{
++  pkgs,
++  ...
++}:
++
++{
++  name = "icecast";
++  meta = {
++    inherit (pkgs.icecast.meta) maintainers;
++  };
++
++  nodes.machine = {
++    services.icecast = {
++      enable = true;
++      hostname = "nixos.test";
++      admin.password = "test";
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("icecast.service")
++    machine.wait_for_open_port(8000)
++    machine.succeed("curl -fail http://localhost:8000 | grep -q 'DO NOT ATTEMPT TO PARSE ICECAST HTML OUTPUT'")
++  '';
++}
+diff --git a/pkgs/by-name/ic/icecast/package.nix b/pkgs/by-name/ic/icecast/package.nix
+index 1c67acf92add..770ce90b5f8c 100644
+--- a/pkgs/by-name/ic/icecast/package.nix
++++ b/pkgs/by-name/ic/icecast/package.nix
+@@ -13,6 +13,7 @@
+   libxslt,
+   rhash,
+   speex,
++  nixosTests,
  }:
- let
-+  inherit (lib)
-+    mkRemovedOptionModule
-+    mkRenamedOptionModule
-+    ;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -39,6 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+     speex
+   ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) icecast;
++  };
 +
-   cfg = config.services.icecast;
-   configFile = pkgs.writeText "icecast.xml" ''
-+    <?xml version="1.0"?>
-     <icecast>
-       <hostname>${cfg.hostname}</hostname>
- 
-@@ -16,7 +22,7 @@ let
-       </authentication>
- 
-       <paths>
--        <logdir>${cfg.logDir}</logdir>
-+        <logdir>/var/log/icecast</logdir>
-         <adminroot>${pkgs.icecast}/share/icecast/admin</adminroot>
-         <webroot>${pkgs.icecast}/share/icecast/web</webroot>
-         <alias source="/" dest="/status.xsl"/>
-@@ -29,18 +35,27 @@ let
- 
-       <security>
-         <chroot>0</chroot>
--        <changeowner>
--            <user>${cfg.user}</user>
--            <group>${cfg.group}</group>
--        </changeowner>
-       </security>
- 
--      ${cfg.extraConf}
-+      ${cfg.extraConfig}
-     </icecast>
-   '';
- in
- {
- 
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "icecast" "logDir" ] ''
-+      The log directory is now managed by systemd's LogsDirectory= directive.
-+    '')
-+    (mkRemovedOptionModule [ "services" "icecast" "user" ] ''
-+      The service now runs under the dynamically allocated `icecast` user.
-+    '')
-+    (mkRemovedOptionModule [ "services" "icecast" "group" ] ''
-+      The service now runs under the dynamically allocated `icecast` group.
-+    '')
-+    (mkRenamedOptionModule [ "services" "icecast" "extraConf" ] [ "services" "icecast" "extraConfig" ])
-+  ];
-+
-   ###### interface
- 
-   options = {
-@@ -69,12 +84,6 @@ in
-         };
-       };
- 
--      logDir = lib.mkOption {
--        type = lib.types.path;
--        description = "Base directory used for logging.";
--        default = "/var/log/icecast";
--      };
--
-       listen = {
-         port = lib.mkOption {
-           type = lib.types.port;
-@@ -89,22 +98,12 @@ in
-         };
-       };
- 
--      user = lib.mkOption {
--        type = lib.types.str;
--        description = "User privileges for the server.";
--        default = "nobody";
--      };
--
--      group = lib.mkOption {
--        type = lib.types.str;
--        description = "Group privileges for the server.";
--        default = "nogroup";
--      };
--
--      extraConf = lib.mkOption {
-+      extraConfig = lib.mkOption {
-         type = lib.types.lines;
--        description = "icecast.xml content.";
-         default = "";
-+        description = ''
-+          Extra configuration added to {file}`icecast.xml` inside the `<icecast>` element.
-+        '';
-       };
- 
-     };
-@@ -120,11 +119,20 @@ in
-       description = "Icecast Network Audio Streaming Server";
-       wantedBy = [ "multi-user.target" ];
- 
--      preStart = "mkdir -p ${cfg.logDir} && chown ${cfg.user}:${cfg.group} ${cfg.logDir}";
-       serviceConfig = {
-         Type = "simple";
--        ExecStart = "${pkgs.icecast}/bin/icecast -c ${configFile}";
--        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+        DynamicUser = true;
-+        ExecStart = toString [
-+          (lib.getExe pkgs.icecast)
-+          "-c"
-+          configFile
-+        ];
-+        ExecReload = toString [
-+          (lib.getExe' pkgs.coreutils "kill")
-+          "-HUP"
-+          "$MAINPID"
-+        ];
-+        LogsDirectory = "icecast";
-       };
-     };
- 
+   meta = {
+     description = "Server software for streaming multimedia";
+     mainProgram = "icecast";
