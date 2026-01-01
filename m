@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: use Node.js 22 to resolve build failure
-Date: Thu, 01 Jan 2026 16:51:27 +0000
-Message-ID: <475939.merged.1767286287@nixpkgs.nixlore.dev>
-In-Reply-To: <475939@nixpkgs.nixlore.dev>
-References: <475939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readeck: pin nodejs version to nodejs_22
+Date: Thu, 01 Jan 2026 16:52:18 +0000
+Message-ID: <475924.c3703894961@nixpkgs.nixlore.dev>
+In-Reply-To: <475924@nixpkgs.nixlore.dev>
+References: <475924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475939
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475924#issuecomment-3703894961
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c1880056145ba8d34d00abb8563982508b5822d.
+Why is this necessary ?
