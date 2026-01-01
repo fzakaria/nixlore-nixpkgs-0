@@ -1,30 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpack: fix build with gcc15
-Date: Thu, 01 Jan 2026 03:39:11 +0000
-Message-ID: <475778.c3703221992@nixpkgs.nixlore.dev>
-In-Reply-To: <475778@nixpkgs.nixlore.dev>
-References: <475778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gscan2pdf: disable a failing test
+Date: Thu, 01 Jan 2026 03:40:18 +0000
+Message-ID: <475780.merged.1767238818@nixpkgs.nixlore.dev>
+In-Reply-To: <475780@nixpkgs.nixlore.dev>
+References: <475780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475778#issuecomment-3703221992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475780
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 475778`
-Commit: [`512833d9a87759deaecc7838edab4cdebff904ed`](https://github.com/NixOS/nixpkgs/commit/512833d9a87759deaecc7838edab4cdebff904ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/512833d9a87759deaecc7838edab4cdebff904ed..pull/475778/head))
-Merge: [`453c9b9a4d6f2e1de5a970c96eefd5c066f60c20`](https://github.com/NixOS/nixpkgs/commit/453c9b9a4d6f2e1de5a970c96eefd5c066f60c20)
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20631932846
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mpack
+Merged into release-25.11 as caf9d72629e444038941afee0121c5f7f1486cf4.
