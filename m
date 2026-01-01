@@ -1,30 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vector: add adamcstephens as maintainer
-Date: Thu, 01 Jan 2026 23:31:19 +0000
-Message-ID: <476073.patch.25a16a29d59a@nixpkgs.nixlore.dev>
-In-Reply-To: <476073@nixpkgs.nixlore.dev>
-References: <476073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] age-plugin-se: 0.1.4 -> 0.2.1
+Date: Thu, 01 Jan 2026 23:34:03 +0000
+Message-ID: <476072.c3704232263@nixpkgs.nixlore.dev>
+In-Reply-To: <476072@nixpkgs.nixlore.dev>
+References: <476072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476073/commits/25a16a29d59a0d8525f205e8bb97926020c4d5b3
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476072#issuecomment-3704232263
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vector/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index f0b1af619f8e..a6f5f79f5f4e 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -134,6 +134,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/vectordotdev/vector/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [
-+      adamcstephens
-       thoughtpolice
-       happysalada
-     ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476072`
+Commit: `d54aca3dd1ce07bf975c1c1f35ec46aa38f0a674`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- age-plugin-se
+
+---
+
+Error logs: `aarch64-darwin`
+
+age-plugin-se
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/gkd4csm7hvns2n0z1rxvrxzly40r25ph-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+build flags: -j 10 -c release
+warning: /var/empty/Library/org.swift.swiftpm/configuration is not accessible or not writable, disabling user-level cache features.
+warning: /var/empty/Library/org.swift.swiftpm/security is not accessible or not writable, disabling user-level cache features.
+warning: /var/empty/Library/Caches/org.swift.swiftpm is not accessible or not writable, disabling user-level cache features.
+error: &#x27;source&#x27;: package &#x27;source&#x27; is using Swift tools version 6.2.0 but the installed version is 5.10.1</pre>
