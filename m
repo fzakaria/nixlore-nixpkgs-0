@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tlp-pd: init at 1.9.0
-Date: Thu, 01 Jan 2026 15:16:08 +0000
-Message-ID: <475894.rc2656424301@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 15:18:21 +0000
+Message-ID: <475894.rc2656425466@nixpkgs.nixlore.dev>
 In-Reply-To: <475894.rc2656411756@nixpkgs.nixlore.dev>
 References: <475894@nixpkgs.nixlore.dev> <475894.rc2656411756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656424301
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656425466
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ tlp ]}" ];
 
-Yes, I considered this, but the problem with this approach is, although it is the only place now, as it is tied with the main tlp program it can spawn tlp anywhere in future versions. I believe this situation would be very likely.
+Thanks for the explanations, all good here.
