@@ -1,15 +1,24 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lx-music-desktop: fix build by pinning nodejs to 22
-Date: Thu, 01 Jan 2026 10:20:26 +0000
-Message-ID: <475847.closed.1767262826@nixpkgs.nixlore.dev>
-In-Reply-To: <475847@nixpkgs.nixlore.dev>
-References: <475847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fishPlugins.foreign-env: 0-unstable-2020-02-09 -> 0-unstable-2023-08-23
+Date: Thu, 01 Jan 2026 10:20:46 +0000
+Message-ID: <475850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475847
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475850
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.11`, triggered by a label in #475471.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475850
+base-commit: ecc80d100651071e918b71cedbd5c2465f9b5926
