@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dfir-ntfs: init at 1.1.19
-Date: Wed, 31 Dec 2025 16:45:59 +0000
-Message-ID: <456982.rc2655641682@nixpkgs.nixlore.dev>
-In-Reply-To: <456982.patch.274c4e7b0445@nixpkgs.nixlore.dev>
-References: <456982@nixpkgs.nixlore.dev> <456982.patch.274c4e7b0445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
+Date: Thu, 01 Jan 2026 18:52:28 +0000
+Message-ID: <456839.c3703995828@nixpkgs.nixlore.dev>
+In-Reply-To: <456839@nixpkgs.nixlore.dev>
+References: <456839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#discussion_r2655641682
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#issuecomment-3703995828
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dfir_ntfs/default.nix b/pkgs/development/python-modules/dfir_ntfs/default.nix
-> @@ -0,0 +1,44 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  python3,
-> +  runCommand,
-> +}:
-> +python3.pkgs.buildPythonPackage rec {
-> +  pname = "dfir_ntfs";
-
-```suggestion
-  pname = "dfir-ntfs";
-```
+Merge conflicts resolved, and made it build on powerpc64-linux hardware again.
