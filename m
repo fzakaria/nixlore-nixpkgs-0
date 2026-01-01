@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repomix: 1.9.2 -> 1.11.0
-Date: Thu, 01 Jan 2026 18:23:03 +0000
-Message-ID: <470722.merged.1767291783@nixpkgs.nixlore.dev>
-In-Reply-To: <470722@nixpkgs.nixlore.dev>
-References: <470722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: fix GOFLAGS for structuredAttrs
+Date: Thu, 01 Jan 2026 18:34:53 +0000
+Message-ID: <470709.c3703981572@nixpkgs.nixlore.dev>
+In-Reply-To: <470709@nixpkgs.nixlore.dev>
+References: <470709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470722
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470709#issuecomment-3703981572
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc2e07097c84c943e4dbc453ed299db0d79aa8f6.
+Is there a reason we’re inheriting `preBuild` in the deps drv to begin with? Maybe we should just remove it for everyone?
+
+(Side note: *why* does this change break running `preBuild` in these drvs? I haven’t gotten a chance to debug at all yet, but I imagine the value of `GOFLAGS` somehow changed in an important way, even if unintentional?!)
