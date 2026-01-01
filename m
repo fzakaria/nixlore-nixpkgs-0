@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxModules.vod: fix build on gcc 15; cleanup
-Date: Thu, 01 Jan 2026 22:19:54 +0000
-Message-ID: <476041.rc2656642499@nixpkgs.nixlore.dev>
-In-Reply-To: <476041.rc2656633798@nixpkgs.nixlore.dev>
-References: <476041@nixpkgs.nixlore.dev> <476041.rc2656633798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pactorio: drop
+Date: Thu, 01 Jan 2026 22:20:44 +0000
+Message-ID: <476045.c3704181058@nixpkgs.nixlore.dev>
+In-Reply-To: <476045@nixpkgs.nixlore.dev>
+References: <476045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476041#discussion_r2656642499
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476045#issuecomment-3704181058
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -996,16 +997,18 @@ let
-> [...]
-> -        postFetch = ''
-> -          substituteInPlace $out/vod/media_set.h \
-> -            --replace "MAX_CLIPS (128)" "MAX_CLIPS (1024)"
-> -          substituteInPlace $out/vod/subtitle/dfxp_format.c \
-> +        src = fetchFromGitHub {
-> +          owner = "kaltura";
-> +          repo = "nginx-vod-module";
-> +          tag = "1.33";
-
-Hm, ok.
+Closing because of #476061
