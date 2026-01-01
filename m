@@ -1,57 +1,43 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enscript: fix build with gcc15
-Date: Thu, 01 Jan 2026 07:58:21 +0000
-Message-ID: <475819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enscript: fix build with gcc15
+Date: Thu, 01 Jan 2026 07:58:22 +0000
+Message-ID: <475819.patch.e14c4a150b0c@nixpkgs.nixlore.dev>
+In-Reply-To: <475819@nixpkgs.nixlore.dev>
+References: <475819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475819/commits/e14c4a150b0cdf105072e55aec9300246f13d5b9
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/317834221
-
-https://github.com/NixOS/nixpkgs/issues/475479
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/en/enscript/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475819
-base-commit: 6ffaf2adf5e7d850ca431b0381f927eff00577ac
+diff --git a/pkgs/by-name/en/enscript/package.nix b/pkgs/by-name/en/enscript/package.nix
+index fb2efa08fd5d..0c6296adc0c9 100644
+--- a/pkgs/by-name/en/enscript/package.nix
++++ b/pkgs/by-name/en/enscript/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch2,
+   gettext,
+ }:
+ 
+@@ -19,6 +20,12 @@ stdenv.mkDerivation rec {
+     # requires that compat/getopt.h is also removed
+     # https://savannah.gnu.org/bugs/?64307
+     ./0001-use-system-getopt.patch
++    # Fix build with gcc15
++    #   regex.c:3565:13: error: too many arguments to function 're_match_2_internal'; expected 0, have 8
++    (fetchpatch2 {
++      url = "https://salsa.debian.org/debian/enscript/-/raw/7a51479540a210dee5eee4ece5b54e3ce15dec52/debian/patches/1096582-gcc-15";
++      hash = "sha256-0H8FNCKgQ1YCwcBaMChQSuFaYlmzSsoqtfsNSr567+Y=";
++    })
+   ];
+ 
+   postPatch = ''
