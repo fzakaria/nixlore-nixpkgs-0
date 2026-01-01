@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wechat : WeChatLinux_x86_64.AppImage hash mismatch (fallback to web.archive.org)
-Date: Thu, 01 Jan 2026 16:46:22 +0000
-Message-ID: <475829.closed.1767285982@nixpkgs.nixlore.dev>
-In-Reply-To: <475829@nixpkgs.nixlore.dev>
-References: <475829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
+Date: Thu, 01 Jan 2026 16:48:01 +0000
+Message-ID: <475820.rc2656485683@nixpkgs.nixlore.dev>
+In-Reply-To: <475820.patch.1e3b1232f0ea@nixpkgs.nixlore.dev>
+References: <475820@nixpkgs.nixlore.dev> <475820.patch.1e3b1232f0ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475829
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#discussion_r2656485683
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/development/python-modules/paddlex/default.nix b/pkgs/development/python-modules/paddlex/default.nix
+> @@ -17,57 +17,28 @@
+> [...]
+>    huggingface-hub,
+>    modelscope,
+>    aistudio-sdk,
+>    nix-update-script,
+>  }:
+>  
+> -let
+> -  gputil = buildPythonPackage rec {
+
+The reason it's being used in a limited area is because the upstream hasn't been maintained for many years.
