@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] gnomeExtensions.forge: 49.2 -> 49.3
-Date: Thu, 01 Jan 2026 07:35:30 +0000
-Message-ID: <475811.closed.1767252930@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 07:35:33 +0000
+Message-ID: <475811.reopened.1767252933@nixpkgs.nixlore.dev>
 In-Reply-To: <475811@nixpkgs.nixlore.dev>
 References: <475811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
