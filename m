@@ -1,22 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Jesin" <Jesin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Thu, 01 Jan 2026 07:59:19 +0000
-Message-ID: <475201.rc2656158437@nixpkgs.nixlore.dev>
-In-Reply-To: <475201@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev>
+Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
+Date: Thu, 01 Jan 2026 07:59:59 +0000
+Message-ID: <475202.c3703388544@nixpkgs.nixlore.dev>
+In-Reply-To: <475202@nixpkgs.nixlore.dev>
+References: <475202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2656158437
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3703388544
+X-GitHub-Login: Jesin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-> @@ -39,6 +39,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      vendorHash = "sha256-fLL0FAhd8r2igiZZ+wb1gse+vembHS6rzUnKe9LXXmI=";
->    };
->  
-> +  composerNoDev = true;
-
-Why is this required? Are those attributes not true by default ?
+Perhaps we should notify the wireplumber package maintainer @K900 that a wireplumber change seems to have either caused or uncovered this crashing behavior, then?
+I also suspect the information in this thread may be relevant to upstream, since the difference within nixpkgs appears to be just changing from one upstream version to another, but I'm not sure precisely where to report it yet.
