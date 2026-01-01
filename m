@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ocrmypdf: 16.12.0 -> 16.13.0
-Date: Thu, 01 Jan 2026 10:39:20 +0000
-Message-ID: <475853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ocrmypdf: 16.12.0 -> 16.13.0
+Date: Thu, 01 Jan 2026 10:39:21 +0000
+Message-ID: <475853.patch.6e32dd9ed4b9@nixpkgs.nixlore.dev>
+In-Reply-To: <475853@nixpkgs.nixlore.dev>
+References: <475853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475853/commits/6e32dd9ed4b98cf8f27320a476d746514b7c67c7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,45 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v16.12.0...v16.13.0
 
 Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v16.13.0/docs/release_notes.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475853
-base-commit: bde39e25b42a9adfec1078316a0ce429abc5acf8
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index ad641d3aa43c..0d4a256d4af9 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -28,7 +28,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ocrmypdf";
+-  version = "16.12.0";
++  version = "16.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-1KaSUitQG/c49s7X17+4x29lRM9mvA8F1EX/2I7dE0E=";
++    hash = "sha256-xxVtncIQ72echi0VogfgqwfB8IA7JEKVUV2lmL1coeU=";
+   };
+ 
+   patches = [
