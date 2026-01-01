@@ -1,15 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ain: adopt
-Date: Thu, 01 Jan 2026 22:14:10 +0000
-Message-ID: <476054.c3704168505@nixpkgs.nixlore.dev>
-In-Reply-To: <476054@nixpkgs.nixlore.dev>
-References: <476054@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bs-manager
+Date: Thu, 01 Jan 2026 22:15:27 +0000
+Message-ID: <476029.c3704170905@nixpkgs.nixlore.dev>
+In-Reply-To: <476029@nixpkgs.nixlore.dev>
+References: <476029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476054#issuecomment-3704168505
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476029#issuecomment-3704170905
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you mentioned the wrong PR :laughing:
+Thanks for reporting!
+Yup, it's very similar to https://github.com/NixOS/nixpkgs/issues/475882
+I have not figured out a solution yet though... :/
