@@ -1,19 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stereotool: 10.51 -> 10.71
-Date: Wed, 31 Dec 2025 20:39:32 +0000
-Message-ID: <461328.c3702871656@nixpkgs.nixlore.dev>
-In-Reply-To: <461328@nixpkgs.nixlore.dev>
-References: <461328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-retro-effects: 1.0.1 -> 1.0.2
+Date: Thu, 01 Jan 2026 10:07:47 +0000
+Message-ID: <461437.r3621753645@nixpkgs.nixlore.dev>
+In-Reply-To: <461437@nixpkgs.nixlore.dev>
+References: <461437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461328#issuecomment-3702871656
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461437#pullrequestreview-3621753645
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Doesn't also version need to be changed?
-> 
-> Yes, from 10.51 to 10.71. Is there something i've forgotten?
+Approved.
 
-According to the diff, you didn't changed the version from `10.51` to `10.71`
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
