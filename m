@@ -1,190 +1,98 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "imran-iq" <imran-iq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/cygwin: add cross bootstrap tools
-Date: Thu, 01 Jan 2026 19:29:09 +0000
-Message-ID: <475998.patch.13cf3827d0a0@nixpkgs.nixlore.dev>
-In-Reply-To: <475998@nixpkgs.nixlore.dev>
-References: <475998@nixpkgs.nixlore.dev>
+Subject: Build failure: fish tests are flaky
+Date: Thu, 01 Jan 2026 19:29:39 +0000
+Message-ID: <475999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475998/commits/13cf3827d0a02fb00ed8160a59ab821990aada56
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475999
+X-GitHub-Login: imran-iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cygwin/make-bootstrap-tools-cross.nix     | 30 ++++++
- pkgs/stdenv/cygwin/make-bootstrap-tools.nix   | 92 +++++++++++++++++++
- pkgs/top-level/release-cross.nix              |  9 +-
- 3 files changed, 130 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/stdenv/cygwin/make-bootstrap-tools-cross.nix
- create mode 100644 pkgs/stdenv/cygwin/make-bootstrap-tools.nix
+### Nixpkgs version
 
-diff --git a/pkgs/stdenv/cygwin/make-bootstrap-tools-cross.nix b/pkgs/stdenv/cygwin/make-bootstrap-tools-cross.nix
-new file mode 100644
-index 000000000000..c133be97d600
---- /dev/null
-+++ b/pkgs/stdenv/cygwin/make-bootstrap-tools-cross.nix
-@@ -0,0 +1,30 @@
-+{
-+  system ? builtins.currentSystem,
-+}:
-+
-+let
-+  inherit (releaseLib) lib;
-+  releaseLib = import ../../top-level/release-lib.nix {
-+    # We're not using any functions from release-lib.nix that look at
-+    # supportedSystems.
-+    supportedSystems = [ ];
-+  };
-+
-+  make =
-+    crossSystem:
-+    import ./make-bootstrap-tools.nix {
-+      pkgs = releaseLib.pkgsForCross crossSystem system;
-+    };
-+in
-+lib.mapAttrs (n: make) (
-+  with lib.systems.examples;
-+  {
-+    # NOTE: Only add platforms for which there are files in `./bootstrap-files`
-+    # or for which you plan to request the tarball upload soon. See the
-+    #   maintainers/scripts/bootstrap-files/README.md
-+    # on how to request an upload.
-+    # Sort following the sorting in `./default.nix` `bootstrapFiles` argument.
-+
-+    x86_64-pc-cygwin = x86_64-cygwin;
-+  }
-+)
-diff --git a/pkgs/stdenv/cygwin/make-bootstrap-tools.nix b/pkgs/stdenv/cygwin/make-bootstrap-tools.nix
-new file mode 100644
-index 000000000000..2252288d1f23
---- /dev/null
-+++ b/pkgs/stdenv/cygwin/make-bootstrap-tools.nix
-@@ -0,0 +1,92 @@
-+{
-+  pkgs ? import ../../.. { },
-+}:
-+let
-+  inherit (pkgs) runCommand;
-+  # splicing doesn't seem to work right here
-+  inherit (pkgs.buildPackages) dumpnar rsync nukeReferences;
-+
-+  unpacked =
-+    let
-+      inherit (pkgs)
-+        bashNonInteractive
-+        binutils-unwrapped
-+        bzip2
-+        coreutils
-+        curl
-+        diffutils
-+        file
-+        findutils
-+        gawk
-+        gcc-unwrapped
-+        gitMinimal # for fetchgit (newlib-cygwin)
-+        gnugrep
-+        gnumake
-+        gnused
-+        gnutar
-+        gzip
-+        patch
-+        xz
-+        ;
-+
-+      inherit (pkgs.cygwin)
-+        newlib-cygwin
-+        w32api
-+        ;
-+
-+    in
-+    runCommand "unpacked"
-+      {
-+        nativeBuildInputs = [ nukeReferences ];
-+        # The result should not contain any references (store paths) so
-+        # that we can safely copy them out of the store and to other
-+        # locations in the store.
-+        allowedReferences = [ ];
-+        strictDeps = true;
-+      }
-+      ''
-+        mkdir -p "$out"/{bin,include,lib,libexec}
-+        cp -d "${bashNonInteractive}"/bin/* "$out"/bin/
-+        cp -d "${binutils-unwrapped}"/bin/* "$out"/bin/
-+        cp -d "${bzip2}"/bin/* "$out"/bin/
-+        cp -d "${coreutils}"/bin/* "$out"/bin/
-+        cp -d "${curl}"/bin/* "$out"/bin/
-+        cp -d "${diffutils}"/bin/* "$out"/bin/
-+        cp -d "${file}"/bin/* "$out"/bin/
-+        cp -d "${findutils}"/bin/* "$out"/bin/
-+        cp -d "${gawk}"/bin/* "$out"/bin/
-+        cp -d "${gcc-unwrapped}"/bin/* "$out"/bin/
-+        cp -rd ${gcc-unwrapped}/include/* $out/include/
-+        cp -rd ${gcc-unwrapped}/lib/* $out/lib/
-+        cp -rd ${gcc-unwrapped}/libexec/* $out/libexec/
-+        cp -frd ${gcc-unwrapped.lib}/bin/* $out/bin/
-+        cp -rd ${gcc-unwrapped.lib}/lib/* $out/lib/
-+        cp -d "${gitMinimal}"/bin/* "$out"/bin/
-+        cp -d "${gnugrep}"/bin/* "$out"/bin/
-+        cp -d "${gnumake}"/bin/* "$out"/bin/
-+        cp -d "${gnused}"/bin/* "$out"/bin/
-+        cp -d "${gnutar}"/bin/* "$out"/bin/
-+        (shopt -s dotglob; cp -d "${gzip}"/bin/* "$out"/bin/)
-+        cp -rd ${newlib-cygwin.dev}/include/* $out/include/
-+        cp -rd ${newlib-cygwin}/lib/* "$out"/lib/
-+        cp -d "${patch}"/bin/* "$out"/bin/
-+        cp -d "${w32api}"/lib/w32api/lib{advapi,shell,user,kernel}32.a "$out"/lib/
-+        cp -d "${xz}"/bin/* "$out"/bin/
-+
-+        chmod -R +w "$out"
-+
-+        find "$out" -type l -print0 | while read -d $'\0' link; do
-+          [[ -L "$link" && -e "$link" ]] || continue
-+          [[ $(realpath "$link") != "$out"* ]] || continue
-+          cp "$link" "$link"~
-+          mv "$link"~ "$link"
-+        done
-+
-+        find "$out" -print0 | xargs -0 nuke-refs -e "$out"
-+      '';
-+in
-+{
-+  unpack = runCommand "unpack.nar.xz" {
-+    nativeBuildInputs = [ dumpnar ];
-+  } "dumpnar ${unpacked} | xz -9 -e -T $NIX_BUILD_CORES >$out";
-+}
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 7f2696a23828..1e34f3d0da35 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -299,12 +299,16 @@ in
-     let
-       linuxTools = import ../stdenv/linux/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
-       freebsdTools = import ../stdenv/freebsd/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
-+      cygwinTools = import ../stdenv/cygwin/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
-       linuxMeta = {
-         maintainers = [ maintainers.dezgeg ];
-       };
-       freebsdMeta = {
-         maintainers = [ maintainers.rhelmot ];
-       };
-+      cygwinMeta = {
-+        maintainers = [ maintainers.corngood ];
-+      };
-       mkBootstrapToolsJob =
-         meta: drv:
-         assert elem drv.system supportedSystems;
-@@ -330,8 +334,11 @@ in
-       freebsd = mapAttrsRecursiveCond (as: !isDerivation as) (
-         name: mkBootstrapToolsJob freebsdMeta
-       ) freebsdTools;
-+      cygwin = mapAttrsRecursiveCond (as: !isDerivation as) (
-+        name: mkBootstrapToolsJob cygwinMeta
-+      ) cygwinTools;
-     in
--    linux // freebsd;
-+    linux // freebsd // cygwin;
- 
-   # Cross-built nixStatic for platforms for enabled-but-unsupported platforms
-   mips64el-nixCrossStatic = mapTestOnCross systems.examples.mips64el-linux-gnuabi64 nixCrossStatic;
+- Unstable (26.05)
+
+### Steps to reproduce
+
+I am not too sure, I just have fish set as my default shell and it fails to compile for aarch64-linux (takes a really long time because my host is x86 and its being cross compiled for an arm vm)
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/318231869
+
+### Relevant log output
+
+From hydra:
+```console
+tests/pexpects/wait.py                                           FAILED    6819 ms
+Failed to match pattern: prompt 12
+wait.py:47: timeout from expect_prompt()
+<SNIP>
+188 / 189 passed (39 skipped)
+Failed tests:
+    tests/pexpects/wait.py
+FAILED: [code=1] CMakeFiles/fish_run_tests /build/source/build/CMakeFiles/fish_run_tests
+```
+Locally:
+```console
+187 / 189 passed (39 skipped)
+Failed tests:
+    tests/checks/noshebang.fish
+    tests/pexpects/torn_escapes.py
+FAILED: [code=1] CMakeFiles/fish_run_tests
+```
+### Additional context
+
+Related issue: https://github.com/NixOS/nixpkgs/issues/475953
+
+Failure is different locally than in hydra but looks like something to do with slow/bad timeout tests?
+
+Looks like there was an issue with aarch64-darwin aswell and tests were disabled: https://github.com/NixOS/nixpkgs/pull/462589
+
+### System metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.63, NixOS, 26.05 (Yarara), 26.05.20251231.fe575ad`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.0-pre20251230-dev_22b33b9
+System type: x86_64-linux
+Additional system types: aarch64-linux, i686-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/imran/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/imran/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/imran/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/imran/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/lkzinwj2j1n0ib9l7824n1abyh7xqcgd-lix-2.95.0-pre20251230-dev_22b33b9/share`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/y01isf2lfvjjqnmjln2jiknqkba9sl25-source`
+```
+### Notify maintainers
+
+@adamcstephens @cole-h @winterqt @SigmaSquadron @R-VdP @lonerOrz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/475999
