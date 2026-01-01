@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Andreas Wiese" <aw-devel@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gscan2pdf: disable a failing test
-Date: Thu, 01 Jan 2026 03:09:54 +0000
-Message-ID: <475780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gscan2pdf: disable a failing test
+Date: Thu, 01 Jan 2026 03:09:55 +0000
+Message-ID: <475780.patch.3231520de272@nixpkgs.nixlore.dev>
+In-Reply-To: <475780@nixpkgs.nixlore.dev>
+References: <475780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475780/commits/3231520de27282f99d29cba77c16fb42be8e5cc7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #472230.
+The test suite currently fails with
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+```
+    t/04_Page.t ................................... 1/12
+        Failed test 'undefined'
+        at t/04_Page.t line 114.
+            got: '72'
+        expected: '300'
+    Looks like you failed 1 test of 12.
+```
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+A bisect identified the update of ImageMagick from 7.1.2-8 -> 7.1.2-9 as
+the cause of this.  A further bisect of ImageMagick identified commit
+ImageMagick@f46647c030 (»Correct parsing of the density«) to be the
+actual cause.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+I'm lacking the expertise to actually fix this, but informed
+[upsteam](https://sourceforge.net/p/gscan2pdf/bugs/439/) about the
+problem.
 
+For now, disable the test.
+
+(cherry picked from commit 5cc17f29ad6b24608b25a30d75673cdd974f775a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475780
-base-commit: abaa3ca1c9f4d3e7fae9576e4495bd64e10b46a0
+ pkgs/by-name/gs/gscan2pdf/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
+index 012440348119..fc62127f647b 100644
+--- a/pkgs/by-name/gs/gscan2pdf/package.nix
++++ b/pkgs/by-name/gs/gscan2pdf/package.nix
+@@ -123,6 +123,15 @@ perlPackages.buildPerlPackage rec {
+   ]);
+ 
+   checkPhase = ''
++    # Temporarily disable a test failing because of a behavioural change in ImageMagick7
++    # t/04_Page.t ................................... 1/12
++    #   Failed test 'undefined'
++    #   at t/04_Page.t line 114.
++    #          got: '72'
++    #     expected: '300'
++    # Looks like you failed 1 test of 12.
++    rm t/04_Page.t
++
+     export XDG_CACHE_HOME="$(mktemp -d)"
+     xvfb-run -s '-screen 0 800x600x24' \
+       make test
