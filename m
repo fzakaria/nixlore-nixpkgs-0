@@ -1,27 +1,19 @@
-From: "LouisJalouzot" <LouisJalouzot@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foldersync-desktop: init at 2.8.5
-Date: Thu, 01 Jan 2026 21:43:10 +0000
-Message-ID: <475273.c3704137538@nixpkgs.nixlore.dev>
-In-Reply-To: <475273@nixpkgs.nixlore.dev>
-References: <475273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: fix src hash
+Date: Thu, 01 Jan 2026 21:46:29 +0000
+Message-ID: <475420.r3622060973@nixpkgs.nixlore.dev>
+In-Reply-To: <475420@nixpkgs.nixlore.dev>
+References: <475420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475273#issuecomment-3704137538
-X-GitHub-Login: LouisJalouzot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475420#pullrequestreview-3622060973
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hah, in https://github.com/NixOS/nixpkgs/pull/429949 I forgot to update the `sha256`, so actually this all makes sense. It was still using `3.0.0` code apparently. Thanks!
 
-Command: `nixpkgs-review pr 475273`
-Commit: `defb77c29140462af490464c2536ff1fb7f848e2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- foldersync-desktop
+Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
