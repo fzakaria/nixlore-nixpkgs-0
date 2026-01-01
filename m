@@ -1,19 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgrc: init at 0.6.5
-Date: Thu, 01 Jan 2026 15:59:56 +0000
-Message-ID: <475839.r3621938136@nixpkgs.nixlore.dev>
-In-Reply-To: <475839@nixpkgs.nixlore.dev>
-References: <475839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3.pkgs.paddle{ocr,x}: various improvements
+Date: Thu, 01 Jan 2026 16:03:28 +0000
+Message-ID: <475820.c3703852792@nixpkgs.nixlore.dev>
+In-Reply-To: <475820@nixpkgs.nixlore.dev>
+References: <475820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475839#pullrequestreview-3621938136
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475820#issuecomment-3703852792
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is the large amount of rebuilding due to datasets? Is it necessary?
 
-Works great. You could add the [releases](https://github.com/lazywalker/rgrc/releases/tag/v0.6.4) as `meta.changelog`. Other than that LGTM :)
+Indeed it seems so, and it is not even necessary for this PR :) (I had a messy rebase after `staging-next` got merged). Here's the update of it anyway:
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/475935
