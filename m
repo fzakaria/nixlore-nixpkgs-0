@@ -1,29 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Thu, 01 Jan 2026 00:45:00 +0000
-Message-ID: <475728.rc2656012015@nixpkgs.nixlore.dev>
-In-Reply-To: <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
-References: <475728@nixpkgs.nixlore.dev> <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forth-lsp: init at 0.4.1-unstable-2025-12-18
+Date: Thu, 01 Jan 2026 00:47:12 +0000
+Message-ID: <475744.rc2656012830@nixpkgs.nixlore.dev>
+In-Reply-To: <475744.patch.e384c7c3c1cf@nixpkgs.nixlore.dev>
+References: <475744@nixpkgs.nixlore.dev> <475744.patch.e384c7c3c1cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2656012015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475744#discussion_r2656012830
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pince/package.nix b/pkgs/by-name/pi/pince/package.nix
-> @@ -0,0 +1,195 @@
+> diff --git a/pkgs/by-name/fo/forth-lsp/package.nix b/pkgs/by-name/fo/forth-lsp/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "pince";
-> +  version = "0.4.5";
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "korcankaraokcu";
-> +    repo = "PINCE";
-> +    rev = "v${version}";
+> +rustPlatform.buildRustPackage {
+> +  pname = "forth-lsp";
+> +  version = "unstable-2025-12-18";
 
-```suggestion
-    tag = "v${version}";
-```
+It must start with a digit. Why not read the documentation?
