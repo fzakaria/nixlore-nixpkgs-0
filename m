@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] glasgow: 0-unstable-2025-07-28 -> 0-unstable-2025-12-22
-Date: Thu, 01 Jan 2026 17:58:22 +0000
-Message-ID: <475973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/glasgow: add glasgow to systemPackages
+Date: Thu, 01 Jan 2026 17:58:23 +0000
+Message-ID: <475973.patch.1171b395765e@nixpkgs.nixlore.dev>
+In-Reply-To: <475973@nixpkgs.nixlore.dev>
+References: <475973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475973/commits/1171b395765ec206b60668c18761fc5139ef3db3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474173.
+That's what various other tools in hardware.* do, it's surpising if
+`hardware.glasgow.enable` does not actually give you the `glasgow`
+binary in `$PATH`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 53193bb7294cf5f5c8f4e0a2fdc2196c8ccb101f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475973
-base-commit: f854ec99d3d04515c267ad66e4109770865fe5d1
+ nixos/modules/hardware/glasgow.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/hardware/glasgow.nix b/nixos/modules/hardware/glasgow.nix
+index 9f67937c5f86..8e478e5437d9 100644
+--- a/nixos/modules/hardware/glasgow.nix
++++ b/nixos/modules/hardware/glasgow.nix
+@@ -22,6 +22,7 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.glasgow ];
+     services.udev.packages = [ pkgs.glasgow ];
+     users.groups.plugdev = { };
+   };
