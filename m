@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/53] python3Packages.langgraph-sdk: 0.2.10 -> 0.2.12
-Date: Thu, 01 Jan 2026 17:54:51 +0000
-Message-ID: <475972.patch.3b1dd77e85a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/53] python312Packages.langgraph-sdk: 0.2.12 -> 0.2.15
+Date: Thu, 01 Jan 2026 17:54:52 +0000
+Message-ID: <475972.patch.82a22b1ab477@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/3b1dd77e85a0867dbe73d9cc4e8d7258afc822fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/82a22b1ab477df9ff369e9f2f0f2a1542a5758af
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb0fe077963cd7bd801ea4c98e602a1dc97b495b)
+(cherry picked from commit f37ddcd136946da5fbaf0831e32f63394de7d0e4)
 ---
  pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
-index edbe57e43e8d..0353c586466f 100644
+index 0353c586466f..9873caff5b34 100644
 --- a/pkgs/development/python-modules/langgraph-sdk/default.nix
 +++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
 @@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
    pname = "langgraph-sdk";
--  version = "0.2.10";
-+  version = "0.2.12";
+-  version = "0.2.12";
++  version = "0.2.15";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langgraph";
      tag = "sdk==${version}";
--    hash = "sha256-nNEfXAEwAJijM/5NgJK8nyoJBJG0Qt8vGRD6qsJ2+so=";
-+    hash = "sha256-RD+P34ksvZj8cCv4GpTGB00mZUQK9sgIzzVZoTmDowk=";
+-    hash = "sha256-RD+P34ksvZj8cCv4GpTGB00mZUQK9sgIzzVZoTmDowk=";
++    hash = "sha256-+T7FBmsSAkteabmhDO475qO46bRJwyAammUBwX2Bo/g=";
    };
  
    sourceRoot = "${src.name}/libs/sdk-py";
