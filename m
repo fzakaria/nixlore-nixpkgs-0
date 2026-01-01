@@ -1,113 +1,75 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enscript: fix build with gcc15
-Date: Thu, 01 Jan 2026 08:16:23 +0000
-Message-ID: <475819.c3703403769@nixpkgs.nixlore.dev>
-In-Reply-To: <475819@nixpkgs.nixlore.dev>
-References: <475819@nixpkgs.nixlore.dev>
+Subject: abaddon: GTK3 dependency failure
+Date: Thu, 01 Jan 2026 08:20:16 +0000
+Message-ID: <475821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475819#issuecomment-3703403769
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475821
+X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 475819`
-Commit: [`e14c4a150b0cdf105072e55aec9300246f13d5b9`](https://github.com/NixOS/nixpkgs/commit/e14c4a150b0cdf105072e55aec9300246f13d5b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e14c4a150b0cdf105072e55aec9300246f13d5b9..pull/475819/head))
-Merge: [`3eec475b591373e126c52ead1924d4e3775b597f`](https://github.com/NixOS/nixpkgs/commit/3eec475b591373e126c52ead1924d4e3775b597f)
+### Describe the bug
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/20635048028
+abaddon core dumps under Glib schema error "No GSettings schemas are installed on the system" when trying to summon a popup window i.e. clicking the file attach button. Setting environment variable `GSETTINGS_SCHEMA_DIR` according to [this module](https://github.com/thomX75/nixos-modules/tree/main/Glib-Schemas-Fix) in my `configuration.nix` file fixes the issue.
 
----
-### `x86_64-linux`
+### Steps to reproduce
 
-  :x: 2 packages failed to build:
+1. Launch abaddon with environment variable `GSETTINGS_SCHEMA_DIR` set to null.
+2. Log in and connect as usual, navigate to any text channel.
+3. Click the file attach button to the left of the textbox.
 
-- foo2zjs
-- foomatic-filters
+### Expected behaviour
 
-  :white_check_mark: 1 package built:
+Application does not exit, popup window renders on screen
 
-- enscript
+### Screenshots
 
----
+https://github.com/user-attachments/assets/b9635227-ab05-443c-89ac-593a76e96bf2
 
-Error logs: `x86_64-linux`
+### Relevant log output
+```console
 
-foomatic-filters
-<pre>pdf.c:76:34: error: passing argument 2 of &#x27;start_process&#x27; from incompatible pointer type [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
-   76 |     kid3 = start_process(&quot;kid3&quot;, exec_kid3, (void *)cmd, NULL, NULL);
-      |                                  ^~~~~~~~~
-      |                                  |
-      |                                  int (*)(FILE *, FILE *, void *)
-In file included from pdf.c:27:
-process.h:31:45: note: expected &#x27;int (*)(void)&#x27; but argument is of type &#x27;int (*)(FILE *, FILE *, void *)&#x27;
-   31 | pid_t start_process(const char *name, int (*proc_func)(), void *user_arg, FILE **fdin, FILE **fdout);
-      |                                       ~~~~~~^~~~~~~~~~~~
-In file included from pdf.c:28:
-renderer.h:28:5: note: &#x27;exec_kid3&#x27; declared here
-   28 | int exec_kid3(FILE *in, FILE *out, void *user_arg);
-      |     ^~~~~~~~~
-pdf.c: In function &#x27;pdf_count_pages&#x27;:
-pdf.c:58:5: warning: ignoring return value of &#x27;fread&#x27; declared with attribute &#x27;8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Common-Function-Attributes.html#index-warn_005funused_005fresult-function-attributewarn_unused_result8;;&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
-   58 |     fread(output, 1, 31, pd);
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~
-make[1]: *** [Makefile:397: foomatic_rip-pdf.o] Error 1
-make[1]: Leaving directory &#x27;/build/foomatic-filters-4.0.17&#x27;
-make: *** [Makefile:233: all] Error 2</pre>
+```
+### Additional context
 
----
-### `aarch64-linux`
+As mentioned in the description, adding `pkgs.gtk3` to the user's `environment.systemPackages` and setting `GSETTINGS_SCHEMA_DIR` fixes the issue. This should be addressed in the package itself, however.
 
-  :x: 2 packages failed to build:
+### System metadata
 
-- foo2zjs
-- foomatic-filters
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.59, NixOS, 25.11 (Xantusia), 25.11.650.8bb5646e0bed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/z1dcmczhn4abgvm94nqmdm1lc4i2df4f-nixos-25.11/nixos`
 
-  :white_check_mark: 1 package built:
+### Notify maintainers
 
-- enscript
+@GenericNerdyUsername
 
 ---
 
-Error logs: `aarch64-linux`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-foomatic-filters
-<pre>pdf.c:76:34: error: passing argument 2 of &#x27;start_process&#x27; from incompatible pointer type [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
-   76 |     kid3 = start_process(&quot;kid3&quot;, exec_kid3, (void *)cmd, NULL, NULL);
-      |                                  ^~~~~~~~~
-      |                                  |
-      |                                  int (*)(FILE *, FILE *, void *)
-In file included from pdf.c:27:
-process.h:31:45: note: expected &#x27;int (*)(void)&#x27; but argument is of type &#x27;int (*)(FILE *, FILE *, void *)&#x27;
-   31 | pid_t start_process(const char *name, int (*proc_func)(), void *user_arg, FILE **fdin, FILE **fdout);
-      |                                       ~~~~~~^~~~~~~~~~~~
-In file included from pdf.c:28:
-renderer.h:28:5: note: &#x27;exec_kid3&#x27; declared here
-   28 | int exec_kid3(FILE *in, FILE *out, void *user_arg);
-      |     ^~~~~~~~~
-pdf.c: In function &#x27;pdf_count_pages&#x27;:
-pdf.c:58:5: warning: ignoring return value of &#x27;fread&#x27; declared with attribute &#x27;8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Common-Function-Attributes.html#index-warn_005funused_005fresult-function-attributewarn_unused_result8;;&#x27; [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wno-unused-result-Wunused-result8;;]
-   58 |     fread(output, 1, 31, pd);
-      |     ^~~~~~~~~~~~~~~~~~~~~~~~
-make[1]: *** [Makefile:397: foomatic_rip-pdf.o] Error 1
-make[1]: Leaving directory &#x27;/build/foomatic-filters-4.0.17&#x27;
-make: *** [Makefile:233: all] Error 2</pre>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- enscript
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- enscript
+GitHub: https://github.com/NixOS/nixpkgs/issues/475821
