@@ -1,27 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxModules.vod: fix build on gcc 15; cleanup
-Date: Thu, 01 Jan 2026 22:11:01 +0000
-Message-ID: <476041.rc2656638591@nixpkgs.nixlore.dev>
-In-Reply-To: <476041.rc2656633798@nixpkgs.nixlore.dev>
-References: <476041@nixpkgs.nixlore.dev> <476041.rc2656633798@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bs-manager
+Date: Thu, 01 Jan 2026 22:12:01 +0000
+Message-ID: <476029.c3704164393@nixpkgs.nixlore.dev>
+In-Reply-To: <476029@nixpkgs.nixlore.dev>
+References: <476029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476041#discussion_r2656638591
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476029#issuecomment-3704164393
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -996,16 +997,18 @@ let
-> [...]
-> -        postFetch = ''
-> -          substituteInPlace $out/vod/media_set.h \
-> -            --replace "MAX_CLIPS (128)" "MAX_CLIPS (1024)"
-> -          substituteInPlace $out/vod/subtitle/dfxp_format.c \
-> +        src = fetchFromGitHub {
-> +          owner = "kaltura";
-> +          repo = "nginx-vod-module";
-> +          tag = "1.33";
-
-I considered it, but the version attr is not actually consumed by anything, afaict, despite a few modules having it already (most don’t).
+I’m not a maintainer of this, but tagging the maintainers so they can take a look: @Mistyttm @Scrumplex @ImSapphire @TomaSajt
