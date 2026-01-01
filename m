@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python3Packages.langchain*: fixes and updates; python3Packages.groq: 0.37.1 -> 1.0.0
-Date: Thu, 01 Jan 2026 16:06:28 +0000
-Message-ID: <474189.merged.1767283588@nixpkgs.nixlore.dev>
-In-Reply-To: <474189@nixpkgs.nixlore.dev>
-References: <474189@nixpkgs.nixlore.dev>
+Subject: Re: nixos/movim: fails to load the login page
+Date: Thu, 01 Jan 2026 16:07:46 +0000
+Message-ID: <474157.c3703856989@nixpkgs.nixlore.dev>
+In-Reply-To: <474157@nixpkgs.nixlore.dev>
+References: <474157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474189
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474157#issuecomment-3703856989
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da1ad6e8eeaef2d7a9ee977655712a57a806431a.
+@azahi That makes sense. I’m a bit busy right now to look into this—especially since I don’t run Nginx on my machines—_but_ if you had a patchset, I would review it & help out.
