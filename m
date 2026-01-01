@@ -1,28 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.372 -> 0.0.373
+Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.1, nixos/waydroid: fix systemd service
 Date: Thu, 01 Jan 2026 04:30:08 +0000
-Message-ID: <475769.c3703252453@nixpkgs.nixlore.dev>
-In-Reply-To: <475769@nixpkgs.nixlore.dev>
-References: <475769@nixpkgs.nixlore.dev>
+Message-ID: <475786.c3703252459@nixpkgs.nixlore.dev>
+In-Reply-To: <475786@nixpkgs.nixlore.dev>
+References: <475786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475769#issuecomment-3703252453
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475786#issuecomment-3703252459
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dbreyfogle wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: dbreyfogle is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dbreyfogle is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 475786`
+Commit: `9d95f6b8192d1614172627741b7689602d4f67e8`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 7 packages built:
+
+- nixpkgs-manual
+- python313Packages.gbinder-python
+- python313Packages.gbinder-python.dist
+- python314Packages.gbinder-python
+- python314Packages.gbinder-python.dist
+- waydroid
+- waydroid-nftables
