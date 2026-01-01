@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-modeltranslation: 0.19.17 -> 0.19.19
-Date: Thu, 01 Jan 2026 21:04:33 +0000
-Message-ID: <476027.patch.dd48f4344c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <476027@nixpkgs.nixlore.dev>
-References: <476027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ssdfs-utils: 4.64 -> 4.65
+Date: Thu, 01 Jan 2026 21:04:49 +0000
+Message-ID: <476028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476027/commits/dd48f4344c0e462a7644c64c6c59582223d23088
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-modeltranslation/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #468043.
 
-diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
-index c50a3909c332..7a38cf70b885 100644
---- a/pkgs/development/python-modules/django-modeltranslation/default.nix
-+++ b/pkgs/development/python-modules/django-modeltranslation/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-modeltranslation";
--  version = "0.19.17";
-+  version = "0.19.19";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "deschler";
-     repo = "django-modeltranslation";
-     tag = "v${version}";
--    hash = "sha256-SaCuo/vnH7fDZnOZvrV3HbLtq6q2bTzhPvBCdrzukoA=";
-+    hash = "sha256-q00SmHW4GyV6p/+l/UsSkgTUOPEHOWd9420wnzKVNVc=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476028
+base-commit: c78f417d41fef95b73f5dd47091d2854c9eaf9f4
