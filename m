@@ -1,55 +1,50 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twisted: fix build on darwin
-Date: Thu, 01 Jan 2026 10:58:12 +0000
-Message-ID: <475846.c3703541363@nixpkgs.nixlore.dev>
-In-Reply-To: <475846@nixpkgs.nixlore.dev>
-References: <475846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sdl3-image: 3.2.4 -> 3.2.6
+Date: Thu, 01 Jan 2026 10:58:48 +0000
+Message-ID: <475844.r3621779828@nixpkgs.nixlore.dev>
+In-Reply-To: <475844@nixpkgs.nixlore.dev>
+References: <475844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475846#issuecomment-3703541363
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475844#pullrequestreview-3621779828
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The changes look sane.
+Upstream mostly bumped vendor deps, which doesn't affect us - we devendor all the things.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+While going through all the deps, i found upstream sdl3 having optional support for jxl, which we do not enable. Enabling jxl support isn't terribly difficult:
+```diff
+diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
+index eb318ef2fdd1..f3e1f37e8d02 100644
+--- a/pkgs/by-name/sd/sdl3-image/package.nix
++++ b/pkgs/by-name/sd/sdl3-image/package.nix
+@@ -10,6 +10,7 @@
+   validatePkgConfig,
+   libpng,
+   libjpeg,
++  libjxl,
+   nix-update-script,
+   # Boolean flags
+   enableTests ? true,
+@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libtiff
+     libwebp
+     libavif
++    libjxl
+   ]
+   ++ (lib.optionals (!enableSTB) [
+     libpng
+@@ -64,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SDLIMAGE_BACKEND_IMAGEIO" enableImageIO)
+     # enable tests
+     (lib.cmakeBool "SDLIMAGE_TESTS" enableTests)
++    (lib.cmakeBool "SDLIMAGE_JXL" true)
+   ];
+ 
+   passthru.updateScript = nix-update-script {
+```
 
-Command: `nixpkgs-review pr 475846 -p python3Packages.twisted`
-Commit: [`9526462ebbbe0a348310a217574c975cfda32e57`](https://github.com/NixOS/nixpkgs/commit/9526462ebbbe0a348310a217574c975cfda32e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9526462ebbbe0a348310a217574c975cfda32e57..pull/475846/head))
-Merge: [`664dd0e20d5dcdc9564bc7d2e3463832291a0dae`](https://github.com/NixOS/nixpkgs/commit/664dd0e20d5dcdc9564bc7d2e3463832291a0dae)
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20637133691
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.twisted
-- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.twisted
-- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.twisted
-- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.twisted
-- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
+This is currently default-disabled: https://github.com/libsdl-org/SDL_image/blob/a6f4d44411018eb701b3a6f4ac3070b8fca09d50/CMakeLists.txt#L118, but jpegXL occasionally pops up and the dependency isn't really expensive.
