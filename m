@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pynmeagps: 1.0.56 -> 1.0.57
-Date: Thu, 01 Jan 2026 22:22:01 +0000
-Message-ID: <475615.merged.1767306121@nixpkgs.nixlore.dev>
-In-Reply-To: <475615@nixpkgs.nixlore.dev>
-References: <475615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: add missing fonts for basic distribution
+Date: Thu, 01 Jan 2026 22:27:25 +0000
+Message-ID: <475722.c3704188168@nixpkgs.nixlore.dev>
+In-Reply-To: <475722@nixpkgs.nixlore.dev>
+References: <475722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475615
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475722#issuecomment-3704188168
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ba8f520293c1d1fe0392089bc694db5a23bc73.
+I think it would make more sense to provide these as part of the `iosevka-bin` package, `iosevka` is intended for custom variants.
