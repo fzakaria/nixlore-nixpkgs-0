@@ -1,25 +1,25 @@
 From: "SemMulder" <SemMulder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: actual-server 25.12.0: service fails to start
-Date: Thu, 01 Jan 2026 15:24:29 +0000
-Message-ID: <475898.c3703823192@nixpkgs.nixlore.dev>
-In-Reply-To: <475898@nixpkgs.nixlore.dev>
-References: <475898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: use the same version of Node.js for everywhere
+Date: Thu, 01 Jan 2026 15:25:34 +0000
+Message-ID: <475880.rc2656430332@nixpkgs.nixlore.dev>
+In-Reply-To: <475880.rc2656323291@nixpkgs.nixlore.dev>
+References: <475880@nixpkgs.nixlore.dev> <475880.rc2656323291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475898#issuecomment-3703823192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475880#discussion_r2656430332
 X-GitHub-Login: SemMulder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oddlama I'm pretty sure it would :). I'm not in a position where I can easily test out that exact commit, but the following (equivalent) external override works fine:
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -40,8 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    nativeBuildInputs = [
+>      yarn-berry
+> -    nodejs_22
+> -    yarn-berry.yarnBerryConfigHook
+> +    nodejs
+> +    (yarn-berry.yarnBerryConfigHook.override { inherit nodejs; })
 
-```nix
-  actual-server.override {
-    yarn-berry_4 = (yarn-berry_4.override { nodejs = nodejs_22; }).overrideAttrs (old: {
-      passthru = old.passthru // {
-        yarnBerryConfigHook = old.passthru.yarnBerryConfigHook.override { nodejs = nodejs_22; };
-      };
-    });
-  }
-```
+Agreed, it's rather confusing that you have to manually override `nodejs` for these hooks too :).
