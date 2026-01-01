@@ -1,37 +1,32 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/53] python3Packages.langchain-classic: disable automatic updates
-Date: Thu, 01 Jan 2026 17:54:14 +0000
-Message-ID: <475972.patch.2fe95fea3aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/53] python3Packages.langchain: disable flaky, load-sensitive tests
+Date: Thu, 01 Jan 2026 17:54:15 +0000
+Message-ID: <475972.patch.6876b0c2c162@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/2fe95fea3aec05a2ae9901955eeacb3e385ee539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/6876b0c2c162b8c22dfd2c8cc092a12b94ff6ab0
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Langchain isn't shipping tagged updates and r-ryamtm keeps assigning tags on update. Disabled.
-
-(cherry picked from commit a9a3c1de18536e52236ca2e4c220e01fb242c51b)
+(cherry picked from commit 0f46641f4f3d628987fba7c629f146c9c6592e54)
 ---
- .../development/python-modules/langchain-classic/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/langchain/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langchain-classic/default.nix b/pkgs/development/python-modules/langchain-classic/default.nix
-index 568329772527..a2918077e6d5 100644
---- a/pkgs/development/python-modules/langchain-classic/default.nix
-+++ b/pkgs/development/python-modules/langchain-classic/default.nix
-@@ -104,7 +104,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index 47e9dbbf61d7..4994b47aa043 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -129,6 +129,8 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Their configuration tests don't place nicely with nixpkgs
+     "tests/unit_tests/test_pytest_config.py"
++    # comparison to magic time values, fails under load such as on Hydra
++    "tests/unit_tests/agents/middleware/test_tool_retry.py"
    ];
  
-   # Bulk updater selects wrong tag (there is no tag for this yet)
--  passthru.skipBulkUpdate = true;
-+  passthru = {
-+    skipBulkUpdate = true;
-+    updateScript = false;
-+  };
- 
-   pythonImportsCheck = [ "langchain_classic" ];
- 
+   pythonImportsCheck = [ "langchain" ];
