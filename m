@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] legends-of-equestria: 2025.05.001 -> 2025.06.002
-Date: Thu, 01 Jan 2026 08:37:28 +0000
-Message-ID: <475827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legends-of-equestria: 2025.05.001 -> 2025.06.002
+Date: Thu, 01 Jan 2026 08:37:29 +0000
+Message-ID: <475827.patch.d01db45ad861@nixpkgs.nixlore.dev>
+In-Reply-To: <475827@nixpkgs.nixlore.dev>
+References: <475827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475827/commits/d01db45ad861424b38badd70da04c4aefc8c6d59
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #475230.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 99460972f1613e335c81fd704fdd6cf9ef967951)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/475827
-base-commit: 2a1db189badbc0a9055f58354b24f882c12088dc
+ pkgs/by-name/le/legends-of-equestria/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/le/legends-of-equestria/package.nix b/pkgs/by-name/le/legends-of-equestria/package.nix
+index 3f2c198ad6d3..e58c489d0684 100644
+--- a/pkgs/by-name/le/legends-of-equestria/package.nix
++++ b/pkgs/by-name/le/legends-of-equestria/package.nix
+@@ -33,21 +33,21 @@
+ 
+ let
+   pname = "legends-of-equestria";
+-  version = "2025.05.001";
++  version = "2025.06.002";
+   description = "Free-to-play MMORPG";
+ 
+   srcOptions = {
+     x86_64-linux = {
+-      url = "https://mega.nz/file/cjhDAZ5S#dsCHHfZ3rhmGBynu4FxooK5kf2w7oHYwgzf4E7vzerM";
+-      outputHash = "WbJL/+T/BNrk4GllCM4C4K2OymHmjzf5BuFR4V1N5Ds=";
++      url = "https://mega.nz/file/QmBXXDiC#XoG19N2_uBIHVKDNId5mE4cod9q29iPkYOfGDgAX_Oo";
++      outputHash = "IdcowkU2k2grg133jTf3EOENATCCige64BMYXtFupRE=";
+     };
+     x86_64-darwin = {
+-      url = "https://mega.nz/file/dqQyjaSC#Aazc0tyu3v5WZcGet8ouHWlBB4to6Eu1SADYa3iSmAw";
+-      outputHash = "V8qGABS1uNnj/0CVLsFNXLjzBAjq/UXAT11gczVP298=";
++      url = "https://mega.nz/file/Uy4WzbCL#5tCRmmrizaIdilo2iYLSVkoSSNDleyQ8ZNYYT5hJsR4";
++      outputHash = "D/2G7w89Z4JTP0TEjnlBKI7XCBx2LBurXZcEp0gW+JA=";
+     };
+     aarch64-darwin = {
+-      url = "https://mega.nz/file/I6QCSZqL#by23SjXBl0EMtgxex9Fhv5FO4qkhFX4uWSr3l5N4f-M";
+-      outputHash = "ISmtCw35kA4p6nWcDWIk4UucVT7fIGS9XC73rzwSigo=";
++      url = "https://mega.nz/file/xr4AHIrb#pD5wDIiYys2my4_59UWiYoqBpdyUQHf_CalPZe7hpME";
++      outputHash = "PpDUFnobznB5FHYSF+m9S3RcNIdi7eWyxxDHRdS+zlY=";
+     };
+   };
+ 
+@@ -134,7 +134,7 @@ stdenv.mkDerivation {
+ 
+         loeHome=$out/lib/${pname}
+         mkdir -p $loeHome
+-        cp -r LoE/* $loeHome
++        cp -r * $loeHome
+ 
+         chmod +x $loeHome/LoE.x86_64
+         makeWrapper $loeHome/LoE.x86_64 $out/bin/LoE \
