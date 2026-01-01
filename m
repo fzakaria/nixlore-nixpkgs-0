@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: 1.25.11 -> 1.25.12
-Date: Thu, 01 Jan 2026 03:23:48 +0000
-Message-ID: <473596.merged.1767237828@nixpkgs.nixlore.dev>
-In-Reply-To: <473596@nixpkgs.nixlore.dev>
-References: <473596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualgamepad-pc: init at 0.4.1
+Date: Thu, 01 Jan 2026 03:31:24 +0000
+Message-ID: <473749.rc2656064475@nixpkgs.nixlore.dev>
+In-Reply-To: <473749.patch.cab00655696e@nixpkgs.nixlore.dev>
+References: <473749@nixpkgs.nixlore.dev> <473749.patch.cab00655696e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473596
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473749#discussion_r2656064475
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ac43a11df825a0072c05a66912960c3053ae514.
+> diff --git a/pkgs/by-name/vi/virtualgamepad-pc/package.nix b/pkgs/by-name/vi/virtualgamepad-pc/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin $out/share/applications $out/share/icons
+> +    cp VGamepadPC $out/bin
+> +    cp $src/res/VGamepadPC.desktop $out/share/applications
+> +    cp $src/res/logos/SquareIcon.png $out/share/icons/VGamepadPC.png
+
+The icon install dir is wrong, it should be `$out/share/icons/hicolor/256x256/icons/VGamepadPC.png`
