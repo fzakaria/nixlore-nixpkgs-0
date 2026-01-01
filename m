@@ -1,29 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dep-scan: 6.0.0b5 -> 6.0.0
-Date: Thu, 01 Jan 2026 17:56:23 +0000
-Message-ID: <475740.c3703948420@nixpkgs.nixlore.dev>
-In-Reply-To: <475740@nixpkgs.nixlore.dev>
-References: <475740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sandhole: init at 0.8.6
+Date: Thu, 01 Jan 2026 18:02:45 +0000
+Message-ID: <475557.r3621991819@nixpkgs.nixlore.dev>
+In-Reply-To: <475557@nixpkgs.nixlore.dev>
+References: <475557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475740#issuecomment-3703948420
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475557#pullrequestreview-3621991819
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like failures are because of the GHA environment. NixOS test passed on my machine.
+Approved.
 
-```
-       Reason: required system or feature not available
-       Required system: 'aarch64-linux' with features {kvm, nixos-test}
-       Current system: 'aarch64-linux' with features {benchmark, big-parallel, nixos-test, uid-range}
-```
+Tested locally, all good :)
 
-and
-
-```
-       Reason: required system or feature not available
-       Required system: 'aarch64-linux' with features {}
-       Current system: 'aarch64-darwin' with features {benchmark, big-parallel, nixos-test}
-```
+Reviewed-by: drupol <drupol@users.noreply.github.com>
