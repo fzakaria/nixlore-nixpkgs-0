@@ -1,15 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2025.12.3 -> 2025.12.4
-Date: Thu, 01 Jan 2026 19:48:25 +0000
-Message-ID: <475729.merged.1767296905@nixpkgs.nixlore.dev>
-In-Reply-To: <475729@nixpkgs.nixlore.dev>
-References: <475729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sc2-smurf-detector: add package
+Date: Thu, 01 Jan 2026 19:48:59 +0000
+Message-ID: <475627.r3622027409@nixpkgs.nixlore.dev>
+In-Reply-To: <475627@nixpkgs.nixlore.dev>
+References: <475627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475729
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475627#pullrequestreview-3622027409
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f988e50984a5ea1be7237f733bc7066188cfaba.
+Approved.
+
+Thanks! A committer should merge your PR at some point
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475627`
+Commit: `0a7dc51a1fc6146e7ec8aa6d80c01b1654e80bd4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sc2-smurf-detector
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
