@@ -1,15 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] [Backport release-25.11] python3Packages.langchain*: security fix and updates; python3Packages.{uuid-utils,pymongo-search-utils}: init
-Date: Thu, 01 Jan 2026 18:18:12 +0000
-Message-ID: <475972.c3703968660@nixpkgs.nixlore.dev>
-In-Reply-To: <475972@nixpkgs.nixlore.dev>
-References: <475972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] vesktop: 1.6.1 -> 1.6.3
+Date: Thu, 01 Jan 2026 18:19:05 +0000
+Message-ID: <475978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972#issuecomment-3703968660
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Bot-based backport to `release-25.05`, triggered by a label in #474029.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475978
+base-commit: 8686c547e27c64ccb14a670f170cbdfee50108be
