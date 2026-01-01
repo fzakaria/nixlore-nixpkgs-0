@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.teabyii.ayu: 1.0.5 -> 1.1.6
-Date: Thu, 01 Jan 2026 20:49:47 +0000
-Message-ID: <475217.merged.1767300587@nixpkgs.nixlore.dev>
-In-Reply-To: <475217@nixpkgs.nixlore.dev>
-References: <475217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonschema-rs: 0.37.4 -> 0.38.1
+Date: Thu, 01 Jan 2026 20:50:22 +0000
+Message-ID: <475103.r3622044770@nixpkgs.nixlore.dev>
+In-Reply-To: <475103@nixpkgs.nixlore.dev>
+References: <475103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475103#pullrequestreview-3622044770
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 528e7e8779c0721e313c55553a6f1de41047f7ea.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
