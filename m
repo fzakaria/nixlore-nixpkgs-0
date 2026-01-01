@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonschema-rs: 0.37.4 -> 0.38.1
-Date: Thu, 01 Jan 2026 20:59:16 +0000
-Message-ID: <475103.merged.1767301156@nixpkgs.nixlore.dev>
-In-Reply-To: <475103@nixpkgs.nixlore.dev>
-References: <475103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-linter: 0.8.1 -> 0.8.2
+Date: Thu, 01 Jan 2026 21:00:43 +0000
+Message-ID: <475481.r3622047652@nixpkgs.nixlore.dev>
+In-Reply-To: <475481@nixpkgs.nixlore.dev>
+References: <475481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475481#pullrequestreview-3622047652
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3800b773e80d35e24404410a4dd137c929456165.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
