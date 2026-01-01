@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] readline: 8.3p1 -> 8.3p3
-Date: Wed, 31 Dec 2025 20:35:16 +0000
-Message-ID: <471262.merged.1767213316@nixpkgs.nixlore.dev>
-In-Reply-To: <471262@nixpkgs.nixlore.dev>
-References: <471262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita6: init at 6.0.0-prealpha-5a2359089a
+Date: Thu, 01 Jan 2026 06:03:36 +0000
+Message-ID: <471326.c3703306608@nixpkgs.nixlore.dev>
+In-Reply-To: <471326@nixpkgs.nixlore.dev>
+References: <471326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471262
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471326#issuecomment-3703306608
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1d769dac9a6d7f43d8c67fc6b8b96157750101cd.
+> because the `krita6` package is unwrapped.
+
+Thank you for testing and that's a good catch! Rebased and pushed a fix
