@@ -1,40 +1,26 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sillytavern: fix build by pinning nodejs to v22
-Date: Thu, 01 Jan 2026 02:57:55 +0000
-Message-ID: <475776.patch.e29bd3cd9a71@nixpkgs.nixlore.dev>
-In-Reply-To: <475776@nixpkgs.nixlore.dev>
-References: <475776@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_intel-compute-runtime-legacy1:_24.35.30872.32_?= =?utf-8?q?=E2=86=92_24.35.30872.41?=
+Date: Thu, 01 Jan 2026 02:58:04 +0000
+Message-ID: <475636.rc2656055288@nixpkgs.nixlore.dev>
+In-Reply-To: <475636.patch.53c995ea8b95@nixpkgs.nixlore.dev>
+References: <475636@nixpkgs.nixlore.dev> <475636.patch.53c995ea8b95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475776/commits/e29bd3cd9a719f4904fc475c2d982b5677d5885f
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475636#discussion_r2656055288
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sillytavern/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix b/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
+> @@ -38,6 +39,13 @@ stdenv.mkDerivation rec {
+>      level-zero
+>    ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/intel/compute-runtime/commit/38fdd9d36c5e8a471f38d3f131c2fdf6720e2577.patch";
 
-diff --git a/pkgs/by-name/si/sillytavern/package.nix b/pkgs/by-name/si/sillytavern/package.nix
-index ca81a2dabe7e..342dac2c88ca 100644
---- a/pkgs/by-name/si/sillytavern/package.nix
-+++ b/pkgs/by-name/si/sillytavern/package.nix
-@@ -1,6 +1,7 @@
- {
-   buildNpmPackage,
-   fetchFromGitHub,
-+  nodejs_22,
-   lib,
- }:
- buildNpmPackage (finalAttrs: {
-@@ -17,6 +18,9 @@ buildNpmPackage (finalAttrs: {
- 
-   dontNpmBuild = true;
- 
-+  # https://github.com/NixOS/nixpkgs/issues/474535
-+  nodejs = nodejs_22;
-+
-   # These dirs are not installed automatically.
-   # And if they were not in place, the app would try to create them at runtime, which is of course impossible to achieve.
-   postInstall = ''
+Please vendor this patch and comment with PR link
+
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#patches
