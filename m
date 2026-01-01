@@ -1,27 +1,26 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tlp-pd: init at 1.9.0
-Date: Thu, 01 Jan 2026 15:08:15 +0000
-Message-ID: <475894.rc2656419374@nixpkgs.nixlore.dev>
-In-Reply-To: <475894.rc2656412027@nixpkgs.nixlore.dev>
-References: <475894@nixpkgs.nixlore.dev> <475894.rc2656412027@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 15:09:11 +0000
+Message-ID: <475894.rc2656419887@nixpkgs.nixlore.dev>
+In-Reply-To: <475894.rc2656414841@nixpkgs.nixlore.dev>
+References: <475894@nixpkgs.nixlore.dev> <475894.rc2656414841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656419374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656419887
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlp-pd/package.nix b/pkgs/by-name/tl/tlp-pd/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  '';
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +
-> +    # The program will error out but at least we are not missing python deps
-> +    ($out/bin/tlpctl --help 2>&1 || true) |\
-> +      grep -q 'g-io-error-quark: Could not connect: No such file or directory'
+> diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+> @@ -112,7 +138,11 @@ in
+>        # use native tlp instead because it can also differentiate between AC/BAT
+>        services.cpufreq.enable = false;
+>  
+> -      packages = [ cfg.package ];
+> +      packages = [
+> +        cfg.package
+> +      ]
+> +      ++ lib.optionals cfg.pd.enable [ cfg.pd.package ];
 
-It will error out because it tries to connect to dbus and fails. However, if it throws this error, we can at least know the python import part doesn't have any problems.
+This pattern is not encouraged (but not very discouraged at the same time) because it's not very explicit that the result is a list
