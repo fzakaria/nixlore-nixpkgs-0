@@ -1,58 +1,24 @@
-From: "schickling" <schickling@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fish: tests fail on aarch64-linux under binfmt/QEMU emulation
-Date: Thu, 01 Jan 2026 16:57:48 +0000
-Message-ID: <475953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
+Date: Thu, 01 Jan 2026 16:58:16 +0000
+Message-ID: <475954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475953
-X-GitHub-Login: schickling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Bot-based backport to `release-25.05`, triggered by a label in #475946.
 
-When building `fish` for `aarch64-linux` using binfmt/QEMU emulation on an x86_64 host (common pattern for Raspberry Pi deployments), two tests consistently fail:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-- `tests/checks/noshebang.fish`
-- `tests/pexpects/torn_escapes.py`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-These are timing-sensitive tests that work on native aarch64 but fail under QEMU emulation.
-
-## Build log excerpt
-
-```
-187 / 189 passed (39 skipped)
-Failed tests:
-    tests/checks/noshebang.fish
-    tests/pexpects/torn_escapes.py
-FAILED: [code=1] CMakeFiles/fish_run_tests
-```
-
-## Environment
-
-- Host: x86_64-linux with `boot.binfmt.emulatedSystems = [ "aarch64-linux" ]`
-- Target: aarch64-linux (Raspberry Pi 4)
-- Fish version: 4.3.2
-- nixpkgs: master (commit 821647d8479ce41cafa8294de5abc081e87151e2)
-
-## Expected behavior
-
-Fish should build successfully for aarch64-linux when using remote builders with binfmt emulation, similar to how Darwin already has `doCheck = !stdenv.hostPlatform.isDarwin`.
-
-## Suggested fix
-
-Either:
-1. Disable these specific flaky tests on aarch64-linux
-2. Add detection for binfmt/QEMU emulation and skip timing-sensitive tests
-3. Disable `doCheck` for aarch64-linux entirely (like Darwin)
-
-## Workaround
-
-Using an overlay to disable tests:
-```nix
-fish = prev.fish.overrideAttrs (old: { doCheck = false; });
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/475953
+GitHub: https://github.com/NixOS/nixpkgs/pull/475954
+base-commit: b203dfb5226de9961ba9ea5c9081fd0e5e85932a
