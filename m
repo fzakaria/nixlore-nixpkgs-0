@@ -1,15 +1,18 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_blint_3.0.5_=E2=86=92_3.1.2?=
-Date: Thu, 01 Jan 2026 17:02:43 +0000
-Message-ID: <472201.c3703903256@nixpkgs.nixlore.dev>
-In-Reply-To: <472201@nixpkgs.nixlore.dev>
-References: <472201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prisma, prisma-engines: 6.19.0 -> 7.0.1
+Date: Thu, 01 Jan 2026 17:33:59 +0000
+Message-ID: <472380.c3703932768@nixpkgs.nixlore.dev>
+In-Reply-To: <472380@nixpkgs.nixlore.dev>
+References: <472380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472201#issuecomment-3703903256
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472380#issuecomment-3703932768
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on blint currenlty
+Does it make sense to backport this, but keep the alias as `prisma{,-engines}` -> `prisma{,-engines}_6`?
+At some point apps are going to update to require Prisma 7 and it's also useful for local development.
+
+If no one opposes I don't mind opening a PR soon.
