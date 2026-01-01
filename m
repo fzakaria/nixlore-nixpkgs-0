@@ -1,45 +1,24 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readeck: pin nodejs version to nodejs_22
-Date: Thu, 01 Jan 2026 15:36:06 +0000
-Message-ID: <475924.patch.44cc2741ab1c@nixpkgs.nixlore.dev>
-In-Reply-To: <475924@nixpkgs.nixlore.dev>
-References: <475924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] sdl3-image: 3.2.4 -> 3.2.6
+Date: Thu, 01 Jan 2026 15:36:30 +0000
+Message-ID: <475925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475924/commits/44cc2741ab1cee07535b36c5081da170cd47a643
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/readeck/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #475844.
 
-diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
-index e9f3ccc42b78..92fe8d79ac89 100644
---- a/pkgs/by-name/re/readeck/package.nix
-+++ b/pkgs/by-name/re/readeck/package.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitea,
-   fetchNpmDeps,
-   buildGoModule,
--  nodejs,
-+  nodejs_22,
-   npmHooks,
-   python3,
- }:
-@@ -20,12 +20,8 @@ buildGoModule rec {
-     hash = "sha256-9M9Bgl1CJ35x/Onlk5xUNCFkZKW40efF6qMOM+2/HR0=";
-   };
- 
--  postPatch = ''
--    sed -i -e '/^go /s/1.25.5/1.25.4/' go.mod
--  '';
--
-   nativeBuildInputs = [
--    nodejs
-+    nodejs_22
-     npmHooks.npmConfigHook
-     (python3.withPackages (ps: with ps; [ babel ]))
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475925
+base-commit: 0d34f3dcfa42381d2d348c11fd8e98adba1aff6d
