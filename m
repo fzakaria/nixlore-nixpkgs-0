@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: 1.108.0 -> 2.5.0
-Date: Thu, 01 Jan 2026 09:28:26 +0000
-Message-ID: <460302.closed.1767259706@nixpkgs.nixlore.dev>
-In-Reply-To: <460302@nixpkgs.nixlore.dev>
-References: <460302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
+Date: Thu, 01 Jan 2026 09:29:15 +0000
+Message-ID: <460529.rc2656213254@nixpkgs.nixlore.dev>
+In-Reply-To: <460529.rc2656210850@nixpkgs.nixlore.dev>
+References: <460529@nixpkgs.nixlore.dev> <460529.rc2656210850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460302
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2656213254
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -390,6 +394,24 @@ in
+> [...]
+> +      default = { };
+> +      description = ''
+> +        Secret files to read into entries in `config.php`.
+> +        This uses `nix_read_secret` and LoadCredential to read the contents of the file into the entry in `config.php`.
+> +      '';
+> +      example = lib.literalExpression ''
+> +        {
+> +          oidc_login_client_secret = "/run/secrets/nextcloud_oidc_secret";
+
+Oh, my bad. This setting is for https://github.com/pulsejet/nextcloud-oidc-login.
