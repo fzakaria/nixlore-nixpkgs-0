@@ -1,29 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morse_cli: init at 1.16.4
-Date: Thu, 01 Jan 2026 20:22:25 +0000
-Message-ID: <475017.rc2656590133@nixpkgs.nixlore.dev>
-In-Reply-To: <475017.patch.715e1b2e1aa8@nixpkgs.nixlore.dev>
-References: <475017@nixpkgs.nixlore.dev> <475017.patch.715e1b2e1aa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.88.0 -> 1.89.0
+Date: Thu, 01 Jan 2026 20:23:20 +0000
+Message-ID: <475030.r3622037216@nixpkgs.nixlore.dev>
+In-Reply-To: <475030@nixpkgs.nixlore.dev>
+References: <475030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475017#discussion_r2656590133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475030#pullrequestreview-3622037216
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/morse_cli/package.nix b/pkgs/by-name/mo/morse_cli/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +    cp morse_cli $out/bin/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "MorseMicro cli";
-> +    homepage = "https://github.com/MorseMicro";
-> +    license = "GPL-2.0-or-later";
+Approved.
 
-```suggestion
-    license = lib.licenses.gpl2Plus;
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
