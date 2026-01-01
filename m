@@ -1,17 +1,19 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: audio-recorder
-Date: Thu, 01 Jan 2026 04:31:57 +0000
-Message-ID: <475544.c3703253561@nixpkgs.nixlore.dev>
-In-Reply-To: <475544@nixpkgs.nixlore.dev>
-References: <475544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legends-of-equestria: 2025.05.001 -> 2025.06.002
+Date: Thu, 01 Jan 2026 04:34:53 +0000
+Message-ID: <475230.r3621603327@nixpkgs.nixlore.dev>
+In-Reply-To: <475230@nixpkgs.nixlore.dev>
+References: <475230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475544#issuecomment-3703253561
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475230#pullrequestreview-3621603327
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you still using the package? I think it can be dropped in favor of e.g. [gnome-sound-recorder](https://search.nixos.org/packages?channel=unstable&query=sound-recorder) and [reco](https://search.nixos.org/packages?channel=unstable&query=reco),
+Approved.
 
-Thank you! I was looking for replacement of this package
+LGTM! Thanks for the fix!
+
+Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
