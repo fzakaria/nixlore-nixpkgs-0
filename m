@@ -1,15 +1,27 @@
-From: "SemMulder" <SemMulder@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: actual-server 25.12.0: service fails to start
-Date: Thu, 01 Jan 2026 14:51:48 +0000
-Message-ID: <475898.c3703792787@nixpkgs.nixlore.dev>
-In-Reply-To: <475898@nixpkgs.nixlore.dev>
-References: <475898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tlp-pd: init at 1.9.0
+Date: Thu, 01 Jan 2026 14:57:55 +0000
+Message-ID: <475894.rc2656411756@nixpkgs.nixlore.dev>
+In-Reply-To: <475894.patch.b4fef8d828d3@nixpkgs.nixlore.dev>
+References: <475894@nixpkgs.nixlore.dev> <475894.patch.b4fef8d828d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475898#issuecomment-3703792787
-X-GitHub-Login: SemMulder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475894#discussion_r2656411756
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it might be required to override `nodejs` within `yarn-berry` here: https://github.com/NixOS/nixpkgs/blob/1c4d72de11c5053c5d7058bfcea366ee050ab752/pkgs/by-name/ac/actual-server/package.nix#L14
+> diff --git a/pkgs/by-name/tl/tlp-pd/package.nix b/pkgs/by-name/tl/tlp-pd/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  makeFlags = [ "DESTDIR=${placeholder "out"}" ];
+> +
+> +  installTargets = [
+> +    "install-pd"
+> +    "install-man-pd"
+> +  ];
+> +
+> +  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ tlp ]}" ];
+
+Where did it call out to tlp?  Can we patch the source code directly?
