@@ -1,29 +1,29 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] anew: drop
-Date: Thu, 01 Jan 2026 22:17:06 +0000
-Message-ID: <476061.patch.8b834ce5181f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] astronomer: drop
+Date: Thu, 01 Jan 2026 22:17:07 +0000
+Message-ID: <476061.patch.a49b01d81bc7@nixpkgs.nixlore.dev>
 In-Reply-To: <476061@nixpkgs.nixlore.dev>
 References: <476061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061/commits/8b834ce5181fb985c64c7b32b89e05882750b0a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061/commits/a49b01d81bc7ef58778a7c4d7cf1d989cb42dadf
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anew/package.nix | 32 --------------------------------
- pkgs/top-level/aliases.nix       |  1 +
- 2 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/by-name/an/anew/package.nix
+ pkgs/by-name/as/astronomer/package.nix | 33 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/as/astronomer/package.nix
 
-diff --git a/pkgs/by-name/an/anew/package.nix b/pkgs/by-name/an/anew/package.nix
+diff --git a/pkgs/by-name/as/astronomer/package.nix b/pkgs/by-name/as/astronomer/package.nix
 deleted file mode 100644
-index fef86a510a0d..000000000000
---- a/pkgs/by-name/an/anew/package.nix
+index 7fae5e1f79c4..000000000000
+--- a/pkgs/by-name/as/astronomer/package.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,33 +0,0 @@
 -{
 -  lib,
 -  buildGoModule,
@@ -31,17 +31,17 @@ index fef86a510a0d..000000000000
 -}:
 -
 -buildGoModule rec {
--  pname = "anew";
--  version = "0.1.1";
+-  pname = "astronomer";
+-  version = "1.1.3";
 -
 -  src = fetchFromGitHub {
--    owner = "tomnomnom";
--    repo = "anew";
--    tag = "v${version}";
--    hash = "sha256-NQSs99/2GPOtXkO7k+ar16G4Ecu4CPGMd/CTwEhcyto=";
+-    owner = "Ullaakut";
+-    repo = "astronomer";
+-    rev = "v${version}";
+-    hash = "sha256-4hUfJI2BRZl3Trk8F2qLZAyA57kq0oW9/e13atj/BVg=";
 -  };
 -
--  vendorHash = null;
+-  vendorHash = "sha256-EOtpZPIrAVMPIZGnkZoNs7ovaR7Ts3dJsFLXClIoNVI=";
 -
 -  ldflags = [
 -    "-s"
@@ -49,22 +49,23 @@ index fef86a510a0d..000000000000
 -  ];
 -
 -  meta = {
--    description = "Tool for adding new lines to files, skipping duplicates";
--    mainProgram = "anew";
--    homepage = "https://github.com/tomnomnom/anew";
+-    description = "Tool to detect illegitimate stars from bot accounts on GitHub projects";
+-    homepage = "https://github.com/Ullaakut/astronomer";
+-    changelog = "https://github.com/Ullaakut/astronomer/releases/tag/${src.rev}";
 -    license = lib.licenses.mit;
 -    maintainers = [ ];
+-    mainProgram = "astronomer";
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6b6c3e35b0be..cc1d72cd1af2 100644
+index cc1d72cd1af2..d030feb70a0c 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -289,6 +289,7 @@ mapAliases {
-   androidndkPkgs_24 = throw "androidndkPkgs_24 has been removed, as it is EOL"; # Added 2025-08-09
-   androidndkPkgs_25 = throw "androidndkPkgs_25 has been removed, as it is EOL"; # Added 2025-08-09
-   androidndkPkgs_26 = throw "androidndkPkgs_26 has been removed, as it is EOL"; # Added 2025-08-09
-+  anew = throw "'anew' has been removed, as it has been unmaintained upstream since March 2022"; # Added 2026-01-01
-   ansible-language-server = throw "ansible-language-server was removed, because it was unmaintained in nixpkgs."; # Added 2025-09-24
-   ansible-later = throw "ansible-later has been discontinued. The author recommends switching to ansible-lint"; # Added 2025-08-24
-   ansible_2_16 = throw "ansible_2_16 has been removed, as it is EOL"; # Added 2025-11-10
+@@ -320,6 +320,7 @@ mapAliases {
+   asio_1_10 = throw "'asio_1_10' has been removed as it is outdated and unused. Use 'asio' instead"; # Added 2025-12-03
+   asitop = throw "'asitop' has been renamed to/replaced by 'macpm'"; # Converted to throw 2025-10-27
+   asterisk_18 = throw "asterisk_18: Asterisk 18 is end of life and has been removed"; # Added 2025-10-19
++  astronomer = throw "'astronomer' has been removed, as it has been unmaintained upstream since August 2020"; # Added 2026-01-01
+   atlassian-cli = appfire-cli; # Added 2025-09-29
+   ats = throw "'ats' has been removed as it is unmaintained for 10 years and broken"; # Added 2025-05-17
+   august = throw "'august' has been removed, as it has been unmaintained since august 2023"; # Added 2025-12-25
