@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.foreign-env: 0-unstable-2020-02-09 -> 0-unstable-2023-08-23
-Date: Thu, 01 Jan 2026 10:20:47 +0000
-Message-ID: <475471.c3703512149@nixpkgs.nixlore.dev>
-In-Reply-To: <475471@nixpkgs.nixlore.dev>
-References: <475471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.11.4 -> 0.12.2
+Date: Thu, 01 Jan 2026 10:46:31 +0000
+Message-ID: <475094.c3703532998@nixpkgs.nixlore.dev>
+In-Reply-To: <475094@nixpkgs.nixlore.dev>
+References: <475094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475471#issuecomment-3703512149
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475094#issuecomment-3703532998
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475850
+~~I think it's an issue with the nixpkgs-review-gha environment, I started an upterm session in it and could reproduce the failure with `--rebuild` on master which is close enough to this passing hydra build's rev: https://hydra.nixos.org/build/317975629.~~ Nevermind.
+
+The test error was due to `list_of_processes` returning `None`. After it's built (bottom 0.12.2), the program seems to work well, I can see the list of processes.
+~~What sandbox level does hydra use for darwin builds?~~
