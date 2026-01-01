@@ -1,83 +1,40 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] python3Packages.pymongo-search-utils: init at 0.1.0
-Date: Thu, 01 Jan 2026 17:54:49 +0000
-Message-ID: <475972.patch.981e7fba7ab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] python3Packages.langgraph-sdk: 0.2.9 -> 0.2.10
+Date: Thu, 01 Jan 2026 17:54:50 +0000
+Message-ID: <475972.patch.65ea345a9c13@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/981e7fba7ab05a3016870d0624c19068d32d473a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/65ea345a9c130f0e61ce7f3984e7b7de5f95a0b7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb0a9729845082732ac39d295feae141e8ac09cb)
+(cherry picked from commit 2ec3c62bf056e0c6c23f01b9967dfc080eba8de6)
 ---
- .../pymongo-search-utils/default.nix          | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymongo-search-utils/default.nix
+ pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo-search-utils/default.nix b/pkgs/development/python-modules/pymongo-search-utils/default.nix
-new file mode 100644
-index 000000000000..5702d09294f0
---- /dev/null
-+++ b/pkgs/development/python-modules/pymongo-search-utils/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pymongo,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymongo-search-utils";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mongodb-labs";
-+    repo = "pymongo-search-utils";
-+    tag = version;
-+    hash = "sha256-R0GYfVeLc0zfzfEGBil/AHyt20Y0bEo+eQ9wtdNwJL8=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    pymongo
-+  ];
-+
-+  # tests require mongodb running in the background
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "pymongo_search_utils"
-+  ];
-+
-+  meta = {
-+    description = "Vector Search utilities for PyMongo";
-+    homepage = "https://github.com/mongodb-labs/pymongo-search-utils/";
-+    changelog = "https://github.com/mongodb-labs/pymongo-search-utils/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ sarahec ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40c6446bf375..5b959bdb60d8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13774,6 +13774,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index 94bf3ba3c234..edbe57e43e8d 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -18,14 +18,14 @@
  
-   pymongo-inmemory = callPackage ../development/python-modules/pymongo-inmemory { };
+ buildPythonPackage rec {
+   pname = "langgraph-sdk";
+-  version = "0.2.9";
++  version = "0.2.10";
+   pyproject = true;
  
-+  pymongo-search-utils = callPackage ../development/python-modules/pymongo-search-utils { };
-+
-   pymonoprice = callPackage ../development/python-modules/pymonoprice { };
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langgraph";
+     tag = "sdk==${version}";
+-    hash = "sha256-aEvZFF1bTRAZ7EQ6YL7p1OcQJmdysKYtTZJVPcsNU50=";
++    hash = "sha256-nNEfXAEwAJijM/5NgJK8nyoJBJG0Qt8vGRD6qsJ2+so=";
+   };
  
-   pymoo = callPackage ../development/python-modules/pymoo { };
+   sourceRoot = "${src.name}/libs/sdk-py";
