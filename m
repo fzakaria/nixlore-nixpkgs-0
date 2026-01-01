@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "boralg" <boralg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: fix GOFLAGS for structuredAttrs
-Date: Thu, 01 Jan 2026 17:33:03 +0000
-Message-ID: <470709.c3703932129@nixpkgs.nixlore.dev>
-In-Reply-To: <470709@nixpkgs.nixlore.dev>
-References: <470709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repomix: 1.9.2 -> 1.11.0
+Date: Thu, 01 Jan 2026 18:18:03 +0000
+Message-ID: <470722.r3621998381@nixpkgs.nixlore.dev>
+In-Reply-To: <470722@nixpkgs.nixlore.dev>
+References: <470722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470709#issuecomment-3703932129
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470722#pullrequestreview-3621998381
+X-GitHub-Login: boralg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, we revert for now? Or what would be wise here?
+Approved.
+
+Reviewed-by: boralg <boralg@users.noreply.github.com>
