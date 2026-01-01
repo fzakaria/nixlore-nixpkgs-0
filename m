@@ -1,64 +1,103 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shutter: 0.99.2 -> 0.99.6
-Date: Thu, 01 Jan 2026 14:50:34 +0000
-Message-ID: <475912.patch.3a939e0795fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shutter: sort perlModules list
+Date: Thu, 01 Jan 2026 14:50:35 +0000
+Message-ID: <475912.patch.6d0c8cddcb05@nixpkgs.nixlore.dev>
 In-Reply-To: <475912@nixpkgs.nixlore.dev>
 References: <475912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475912/commits/3a939e0795fdb6d7f6620e808300f47c5a8b4473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475912/commits/6d0c8cddcb05e4b2d444a15c3b5188165ba18f6c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It needs two new deps now: Moo, SubQuote.
-And remove some now unneeded deps that the changelog mentioned.
-
-Changelog:
-https://github.com/shutter-project/shutter/blob/master/CHANGES
 ---
- pkgs/by-name/sh/shutter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sh/shutter/package.nix | 60 ++++++++++++++---------------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/by-name/sh/shutter/package.nix b/pkgs/by-name/sh/shutter/package.nix
-index 00c9fdf1c01b..b2ab729e4fe2 100644
+index b2ab729e4fe2..8486719d875b 100644
 --- a/pkgs/by-name/sh/shutter/package.nix
 +++ b/pkgs/by-name/sh/shutter/package.nix
-@@ -32,13 +32,12 @@ let
+@@ -16,50 +16,50 @@
+ 
+ let
+   perlModules = with perlPackages; [
+-    ImageMagick
+     Cairo
++    CairoGObject
++    CarpAlways
++    commonsense
++    EncodeLocale
+     FileBaseDir
+-    FileWhich
+     FileCopyRecursive
+-    XMLSimple
+-    XMLTwig
+-    XMLParser
+-    SortNaturally
+-    LocaleGettext
+-    ProcProcessTable
+-    X11Protocol
+-    ProcSimple
++    FileWhich
++    Glib
++    GlibObjectIntrospection
++    GooCanvas2
++    GooCanvas2CairoTypes
++    Gtk3
++    Gtk3ImageView
++    HTMLForm
++    HTMLParser
++    HTMLTagset
++    HTTPCookies
++    HTTPDate
++    HTTPMessage
      ImageExifTool
++    ImageMagick
      JSON
      JSONMaybeXS
--    NetOAuth
-     PathClass
+-    PathClass
++    LocaleGettext
      LWP
      LWPProtocolHttps
-+    Moo
+     Moo
      NetDBus
-     TryTiny
--    WWWMechanize
-     HTTPMessage
-     HTTPDate
-     HTMLForm
-@@ -59,18 +58,19 @@ let
-     GooCanvas2
-     GooCanvas2CairoTypes
-     commonsense
-+    SubQuote
+-    TryTiny
+-    HTTPMessage
+-    HTTPDate
+-    HTMLForm
+-    HTMLParser
+-    HTMLTagset
+-    HTTPCookies
+-    EncodeLocale
+-    URI
+-    CarpAlways
+-    GlibObjectIntrospection
+     NumberBytesHuman
+-    CairoGObject
+-    Readonly
+-    Gtk3ImageView
+-    Gtk3
+-    Glib
+     Pango
+-    GooCanvas2
+-    GooCanvas2CairoTypes
+-    commonsense
++    PathClass
++    ProcProcessTable
++    ProcSimple
++    Readonly
++    SortNaturally
+     SubQuote
++    TryTiny
      TypesSerialiser
++    URI
++    X11Protocol
++    XMLParser
++    XMLSimple
++    XMLTwig
    ];
  in
  stdenv.mkDerivation rec {
-   pname = "shutter";
--  version = "0.99.2";
-+  version = "0.99.6";
- 
-   src = fetchFromGitHub {
-     owner = "shutter-project";
-     repo = "shutter";
-     rev = "v${version}";
--    sha256 = "sha256-o95skSr6rszh0wsHQTpu1GjqCDmde7aygIP+i4XQW9A=";
-+    sha256 = "sha256-2wRPmTpFfgU8xW9Fyn1+TMowcKm3pukT1ck06IWPiGo=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook3 ];
