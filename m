@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD Radeon RX 6700 GPU timeout and Vulkan ICD discovery failure on NixOS
-Date: Thu, 01 Jan 2026 21:13:43 +0000
-Message-ID: <475609.c3704113629@nixpkgs.nixlore.dev>
-In-Reply-To: <475609@nixpkgs.nixlore.dev>
-References: <475609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2025-10-21 -> 0-unstable-2025-12-30
+Date: Thu, 01 Jan 2026 21:19:29 +0000
+Message-ID: <475801.r3622053103@nixpkgs.nixlore.dev>
+In-Reply-To: <475801@nixpkgs.nixlore.dev>
+References: <475801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475609#issuecomment-3704113629
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475801#pullrequestreview-3622053103
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinstalling rarely solves anything with Nix*.  You can check for corruption by `nix-store --verify --check-contents`
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
