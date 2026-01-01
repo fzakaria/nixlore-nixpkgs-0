@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lx-music-desktop: fix build by pinning nodejs to 22
-Date: Thu, 01 Jan 2026 10:42:26 +0000
-Message-ID: <475851.c3703530366@nixpkgs.nixlore.dev>
-In-Reply-To: <475851@nixpkgs.nixlore.dev>
-References: <475851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve systemd creds support for radicle
+Date: Thu, 01 Jan 2026 10:42:29 +0000
+Message-ID: <475836.rc2656258442@nixpkgs.nixlore.dev>
+In-Reply-To: <475836.rc2656250742@nixpkgs.nixlore.dev>
+References: <475836@nixpkgs.nixlore.dev> <475836.rc2656250742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475851#issuecomment-3703530366
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475836#discussion_r2656258442
+X-GitHub-Login: eliasvasylenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@StarryReverie wants to merge this PR.
+> diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+> @@ -58,165 +64,192 @@ let
+> [...]
+> -          httpd = {
+> -            enable = true;
+> -            nginx = {
+> -              serverName = seed-tls-certs.domain;
+> -              addSSL = true;
+> -              sslCertificate = seed-tls-certs.${seed-tls-certs.domain}.cert;
+> -              sslCertificateKey = seed-tls-certs.${seed-tls-certs.domain}.key;
+> +  makeRadicleTest =
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: StarryReverie is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: StarryReverie is a maintainer of all touched packages.
-
-:x: Merge failed with: Error: Pull request Pull request is closed (#371492)
+To elaborate on this ... the main reason I say this may be excessive is that this is really testing the library utility, not the radicle service packaging itself. Should every module which uses a utility test that the utility is behaving correctly? Surely not. But as per another comment the utility itself isn't actually tested ... and I wanted to make extra sure I'd not introduced any regressions
