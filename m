@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remote-touchpad: 1.5.2 -> 1.5.3
-Date: Thu, 01 Jan 2026 21:01:23 +0000
-Message-ID: <475489.r3622047852@nixpkgs.nixlore.dev>
-In-Reply-To: <475489@nixpkgs.nixlore.dev>
-References: <475489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testrail-api: 1.13.4 -> 1.13.5
+Date: Thu, 01 Jan 2026 21:01:57 +0000
+Message-ID: <475493.r3622048043@nixpkgs.nixlore.dev>
+In-Reply-To: <475493@nixpkgs.nixlore.dev>
+References: <475493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475489#pullrequestreview-3622047852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475493#pullrequestreview-3622048043
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
