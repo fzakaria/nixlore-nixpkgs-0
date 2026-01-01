@@ -1,57 +1,76 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] weblate: run pytest unit tests
-Date: Thu, 01 Jan 2026 16:16:52 +0000
-Message-ID: <475943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aliyun-python-sdk-alimt: init at 3.2.0
+Date: Thu, 01 Jan 2026 16:16:53 +0000
+Message-ID: <475943.patch.a361eddce2f5@nixpkgs.nixlore.dev>
+In-Reply-To: <475943@nixpkgs.nixlore.dev>
+References: <475943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475943/commits/a361eddce2f5b978784687ff673eb299ed3d063d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weblate has plenty of unit tests, but they require a running PostgreSQL instance.
-
-~~The new `weblate-pytest` VM test allows to run these tests in reasonable time (35min on my Framework 13 laptop).~~
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../aliyun-python-sdk-alimt/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aliyun-python-sdk-alimt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475943
-base-commit: a6b70508b9bee8eefc708cfbac9c5f9548dc9428
+diff --git a/pkgs/development/python-modules/aliyun-python-sdk-alimt/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-alimt/default.nix
+new file mode 100644
+index 000000000000..0cf8c0d931e7
+--- /dev/null
++++ b/pkgs/development/python-modules/aliyun-python-sdk-alimt/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  aliyun-python-sdk-core,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "aliyun-python-sdk-alimt";
++  version = "3.2.0";
++  format = "pyproject";
++
++  # Upstream doesn't tag releases on Github
++  # https://github.com/aliyun/aliyun-openapi-python-sdk/issues/551
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-oz8PNY/j6xE7pY91F8O5ed2j02q8tFl1A/u9Q5fYbuA=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aliyun-python-sdk-core ];
++
++  # All components are stored in a mono repo
++  doCheck = false;
++
++  pythonImportsCheck = [ "aliyunsdkalimt" ];
++
++  meta = {
++    description = "ALIMT module of Aliyun Python SDK";
++    homepage = "https://github.com/aliyun/aliyun-openapi-python-sdk";
++    changelog = "https://github.com/aliyun/aliyun-openapi-python-sdk/blob/master/aliyun-python-sdk-sts/ChangeLog.txt";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c0f172b404a1..ceb6f7432ea6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -640,6 +640,8 @@ self: super: with self; {
+ 
+   alive-progress = callPackage ../development/python-modules/alive-progress { };
+ 
++  aliyun-python-sdk-alimt = callPackage ../development/python-modules/aliyun-python-sdk-alimt { };
++
+   aliyun-python-sdk-cdn = callPackage ../development/python-modules/aliyun-python-sdk-cdn { };
+ 
+   aliyun-python-sdk-config = callPackage ../development/python-modules/aliyun-python-sdk-config { };
