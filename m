@@ -1,33 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prisma_7, prisma-engines_7: 7.0.1 -> 7.2.0
-Date: Thu, 01 Jan 2026 19:37:28 +0000
-Message-ID: <476000.r3622023773@nixpkgs.nixlore.dev>
-In-Reply-To: <476000@nixpkgs.nixlore.dev>
-References: <476000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish: Revert "disable checks on darwin"
+Date: Thu, 01 Jan 2026 19:37:57 +0000
+Message-ID: <476001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476000#pullrequestreview-3622023773
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476001
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476000 --additional-package prisma-engines_7.tests --additional-package prisma_7.tests`
-Commit: `4c1d99b9b7fa9cc2f14cafa9e8608c7e1657156f`
+Per #462589, it can be reverted "once #462090 is through the staging cycles". #462090 is now in master, so this PR reverts #462589.
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- prisma-engines_7.tests
-
-  :white_check_mark: 3 packages built:
-
-- prisma-engines_7
-- prisma_7
-- prisma_7.tests.cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/476001
+base-commit: be8c8ea7693896c7421c966c3976cefa60bdccf3
