@@ -1,54 +1,42 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/53] python312Packages.langchain-openai: 1.1.1 -> 1.1.6
-Date: Thu, 01 Jan 2026 17:54:43 +0000
-Message-ID: <475972.patch.95fee72597de@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/53] python3Packages.groq: 0.37.1 -> 1.0.0
+Date: Thu, 01 Jan 2026 17:54:44 +0000
+Message-ID: <475972.patch.11090a4768cc@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/95fee72597de859115dffe5f8e8d13fd5c4eb71f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/11090a4768cce7956980d9560019f248f8c11c91
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66098e848c5ba2210e7be1de3651bfaebc93fec4)
+CHANGELOG: https://github.com/groq/groq-python/releases/tag/v1.0.0
+DIFF: https://github.com/groq/groq-python/compare/v0.37.1...v1.0.0
+(cherry picked from commit 9389a1882e2cc65ab29f769e9bc5535066df5a42)
 ---
- .../python-modules/langchain-openai/default.nix       | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/groq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index 41d4d63df586..ca02978305cf 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -33,14 +33,14 @@
+diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
+index 592a6b5f2ee8..5a677192407d 100644
+--- a/pkgs/development/python-modules/groq/default.nix
++++ b/pkgs/development/python-modules/groq/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-openai";
--  version = "1.1.1";
-+  version = "1.1.6";
+   pname = "groq";
+-  version = "0.37.1";
++  version = "1.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-openai==${version}";
--    hash = "sha256-WAYzgAWw0y86rBjb2JqLNeBCjVn3o7UfLoQvmQ4SKGU=";
-+    hash = "sha256-Y+GV48rlqMfT4TrmoJFGqbHKfc8gxq61NhcUpwSsOwk=";
+     owner = "groq";
+     repo = "groq-python";
+     tag = "v${version}";
+-    hash = "sha256-PWqJK150eIaNIBS8uIoiZwQypES8/i750yc/FrIGdbc=";
++    hash = "sha256-M/W06O2xBvn7iU+62AwvyM7W54arxXViPOK4Jj4uje0=";
    };
  
-   sourceRoot = "${src.name}/libs/partners/openai";
-@@ -80,6 +80,13 @@ buildPythonPackage rec {
-     "test_get_num_tokens_from_messages"
-     "test_get_token_ids"
-     "test_embeddings_respects_token_limit"
-+
-+    # Fail when langchain-core gets ahead of this package
-+    "test_serdes"
-+    "test_loads_openai_llm"
-+    "test_load_openai_llm"
-+    "test_loads_openai_chat"
-+    "test_load_openai_chat"
-   ];
- 
-   pythonImportsCheck = [ "langchain_openai" ];
+   postPatch = ''
