@@ -1,23 +1,15 @@
-From: "wadeduvall" <wadeduvall@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ltrace
-Date: Thu, 01 Jan 2026 12:34:51 +0000
-Message-ID: <475879.c3703651175@nixpkgs.nixlore.dev>
-In-Reply-To: <475879@nixpkgs.nixlore.dev>
-References: <475879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-converter: 0-unstable-2025-04-14 -> 0-unstable-2025-12-29
+Date: Thu, 01 Jan 2026 12:40:31 +0000
+Message-ID: <475860.c3703654962@nixpkgs.nixlore.dev>
+In-Reply-To: <475860@nixpkgs.nixlore.dev>
+References: <475860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475879#issuecomment-3703651175
-X-GitHub-Login: wadeduvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475860#issuecomment-3703654962
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use the following overlay as a workaround:
-
-```nix
-  ltrace-fix = final: _prev: {
-    ltrace = _prev.ltrace.overrideAttrs {
-      env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-    };
-  };
-```
+@NixOS/nixpkgs-merge-bot merge
