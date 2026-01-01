@@ -1,77 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "anaclumos" <anaclumos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-genai: 1.54.0 -> 1.56.0
-Date: Thu, 01 Jan 2026 10:59:51 +0000
-Message-ID: <475856.patch.84dbdb09053d@nixpkgs.nixlore.dev>
-In-Reply-To: <475856@nixpkgs.nixlore.dev>
-References: <475856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heptabase: update to 1.82.4
+Date: Thu, 01 Jan 2026 11:05:59 +0000
+Message-ID: <475857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475856/commits/84dbdb09053d2c3861fe35a4bfb70af33f3ca01c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475857
+X-GitHub-Login: anaclumos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/googleapis/python-genai/compare/v1.54.0...v1.56.0
+- Bump heptabase to 1.82.4.
+- Update AppImage source URL and sha256.
 
-Changelog: https://github.com/googleapis/python-genai/blob/v1.56.0/CHANGELOG.md
+https://github.com/heptameta/project-meta/issues/3
+
+
+Changelog:
+- https://wiki.heptabase.com/changelog (v1.82.4, 2025-12-30)
+- https://github.com/heptameta/project-meta/releases/tag/v1.82.4
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran nixpkgs-review on this PR.
+- [ ] Tested basic functionality of all binary files in ./result/bin/.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
 ---
- .../python-modules/google-genai/default.nix           | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
-index 92ce14652cea..4982bdb60836 100644
---- a/pkgs/development/python-modules/google-genai/default.nix
-+++ b/pkgs/development/python-modules/google-genai/default.nix
-@@ -2,6 +2,7 @@
-   aiohttp,
-   anyio,
-   buildPythonPackage,
-+  distro,
-   fetchFromGitHub,
-   google-auth,
-   httpx,
-@@ -12,6 +13,7 @@
-   pytestCheckHook,
-   requests,
-   setuptools,
-+  sniffio,
-   tenacity,
-   twine,
-   typing-extensions,
-@@ -20,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-genai";
--  version = "1.54.0";
-+  version = "1.56.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-genai";
-     tag = "v${version}";
--    hash = "sha256-yN45JvchpG8RJ7p2I5/MQ0gUg7GQDjugP0wrYWWr3ps=";
-+    hash = "sha256-gtI2t4vgd9i7SPbSro/eC2/mwGudTY6YfekcmbaaPeY=";
-   };
- 
-   build-system = [
-@@ -43,14 +45,17 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     anyio
-+    distro
-     google-auth
-     httpx
-     pydantic
-     requests
-+    sniffio
-     tenacity
-     typing-extensions
-     websockets
--  ];
-+  ]
-+  ++ google-auth.optional-dependencies.requests;
- 
-   optional-dependencies = {
-     aiohttp = [ aiohttp ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/475857
+base-commit: c9dbfd0482cdcfd0379184e7c9abb57781db8929
