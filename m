@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: Add services.nextcloud.settings.mail_* options
-Date: Thu, 01 Jan 2026 09:29:15 +0000
-Message-ID: <460529.rc2656213254@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 11:44:48 +0000
+Message-ID: <460529.rc2656299654@nixpkgs.nixlore.dev>
 In-Reply-To: <460529.rc2656210850@nixpkgs.nixlore.dev>
 References: <460529@nixpkgs.nixlore.dev> <460529.rc2656210850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2656213254
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460529#discussion_r2656299654
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        {
 > +          oidc_login_client_secret = "/run/secrets/nextcloud_oidc_secret";
 
-Oh, my bad. This setting is for https://github.com/pulsejet/nextcloud-oidc-login.
+Asked the same in https://github.com/NixOS/nixpkgs/pull/394136#issuecomment-3296531052 :see_no_evil:
