@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river-classic: update license to GPL-3.0-only
-Date: Thu, 01 Jan 2026 18:43:56 +0000
-Message-ID: <475785.c3703988645@nixpkgs.nixlore.dev>
-In-Reply-To: <475785@nixpkgs.nixlore.dev>
-References: <475785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redis: add support for more auth options
+Date: Thu, 01 Jan 2026 18:55:11 +0000
+Message-ID: <475735.r3621993232@nixpkgs.nixlore.dev>
+In-Reply-To: <475735@nixpkgs.nixlore.dev>
+References: <475735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475785#issuecomment-3703988645
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475735#pullrequestreview-3621993232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally wouldn’t bother given they are unsupported.
+otherwise lgtm
