@@ -1,15 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.38.0 -> 1.39.0
-Date: Wed, 31 Dec 2025 19:37:23 +0000
-Message-ID: <467070.closed.1767209843@nixpkgs.nixlore.dev>
-In-Reply-To: <467070@nixpkgs.nixlore.dev>
-References: <467070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.108.0 -> 0.109.1
+Date: Thu, 01 Jan 2026 04:17:42 +0000
+Message-ID: <467152.r3621599875@nixpkgs.nixlore.dev>
+In-Reply-To: <467152@nixpkgs.nixlore.dev>
+References: <467152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467070
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467152#pullrequestreview-3621599875
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
