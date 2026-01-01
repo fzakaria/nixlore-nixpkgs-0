@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/53] python3Packages.langchain-tests: 1.0.2 -> 1.1.1
-Date: Thu, 01 Jan 2026 17:54:08 +0000
-Message-ID: <475972.patch.9063ed5d1d2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/53] python3Packages.langchain-core: 1.0.7 -> 1.1.0
+Date: Thu, 01 Jan 2026 17:54:09 +0000
+Message-ID: <475972.patch.0a3e68852e41@nixpkgs.nixlore.dev>
 In-Reply-To: <475972@nixpkgs.nixlore.dev>
 References: <475972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/9063ed5d1d2f634c38005521f2bed406378826a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972/commits/0a3e68852e41af783d7542690875d4eb74aa415e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9a827b8fc79988feac432161e293b872ebc0a0c)
+CHANGELOG: https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.1.0
+DIFF: https://github.com/langchain-ai/langchain/compare/langchain-core%3D%3D1.0.7...langchain-core%3D%3D1.1.0
+(cherry picked from commit e7d0d733a604617c1407b6ace0407081381bfbbc)
 ---
- pkgs/development/python-modules/langchain-tests/default.nix | 4 ++--
+ pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
-index e3252f1e7939..6bb4125fba83 100644
---- a/pkgs/development/python-modules/langchain-tests/default.nix
-+++ b/pkgs/development/python-modules/langchain-tests/default.nix
-@@ -30,14 +30,14 @@
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index c7584512fb76..bb1ad47775be 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -36,14 +36,14 @@
  
  buildPythonPackage rec {
-   pname = "langchain-tests";
--  version = "1.0.2";
-+  version = "1.1.1";
+   pname = "langchain-core";
+-  version = "1.0.7";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-tests==${version}";
--    hash = "sha256-ke/nIvZRtwyeN5uQuqOjJ4KdE+cJOc9XkmDuT+nnZpQ=";
-+    hash = "sha256-WJITm+8XIqezr/2U8HpE0J4hYdzg2Z6tw8b5s6SF6m0=";
+     tag = "langchain-core==${version}";
+-    hash = "sha256-esMMA9z8z9Q909buPGZP1jujEWzdXT+Mxlwvjz0XqKk=";
++    hash = "sha256-uDMex+2wvvNvdFSTHjShsrJeeMymOMKCmfS+AyMMH6c=";
    };
  
-   sourceRoot = "${src.name}/libs/standard-tests";
+   sourceRoot = "${src.name}/libs/core";
