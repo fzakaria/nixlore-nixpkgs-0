@@ -1,84 +1,67 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "mrdavidlaing" <mrdavidlaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: zeroc-ice
-Date: Thu, 01 Jan 2026 16:40:31 +0000
-Message-ID: <475949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnucobol: fix build with GCC 15
+Date: Thu, 01 Jan 2026 16:46:25 +0000
+Message-ID: <475950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475949
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475950
+X-GitHub-Login: mrdavidlaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Summary
+Fixes the gnucobol package build with GCC 15 by adding compiler flags to suppress incompatible pointer type errors.
 
-- Unstable (26.05)
-
-### Steps to reproduce
-
-`nix-build -A zeroc-ice`
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-All build links 404?
-
-### Relevant log output
-```console
-gcc -O2 -fPIC -Wno-maybe-uninitialized -Wno-implicit-function-declaration -Wno-unused-result   -c -o directive.o directive.c
-copying path '/nix/store/cl6xyak1gypkqk8rphck1f40nxa9rbdp-python3.13-passlib-1.9.3' from 'https://cache.nixos.org'...
-gcc -O2 -fPIC -Wno-maybe-uninitialized -Wno-implicit-function-declaration -Wno-unused-result   -c -o eval.o eval.c
-gcc -O2 -fPIC -Wno-maybe-uninitialized -Wno-implicit-function-declaration -Wno-unused-result   -c -o expand.o expand.c
-gcc -O2 -fPIC -Wno-maybe-uninitialized -Wno-implicit-function-declaration -Wno-unused-result   -c -o main.o main.c
-main.c: In function 'mcpp_lib_main':
-main.c:305:5: error: too many arguments to function 'mb_init'; expected 0, have 1
-  305 |     mb_init(TRUE);      /* Should be initialized prior to get options   */
-      |     ^~~~~~~
-In file included from main.c:39:
-internal.H:419:17: note: declared here
-  419 | extern void     mb_init();
-      |                 ^~~~~~~
-make: *** [<builtin>: main.o] Error 1
+## Problem
+GCC 15 changed some warnings to errors, particularly around function pointer types (C23 empty parentheses means no args, not unspecified). The build was failing with errors like:
 ```
-### Additional context
-
-Possibly related https://github.com/NixOS/nixpkgs/issues/475479
-
-### System metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.2, NixOS, 26.05 (Yarara), 26.05.20251230.cad22e7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2+1`
- - nixpkgs: `/nix/store/72ym7zz89wa91k3g4vz2g97pma1n51zy-xzl5dhddgjxp2p18h5qpkhvlkp8128j1-source`
+error: initialization of 'void * (*)(void)' from incompatible pointer type 'void * (*)(void *)' [-Wincompatible-pointer-types]
 ```
-### Notify maintainers
+
+## Solution
+Add `-Wno-error=incompatible-pointer-types -std=gnu11` to CFLAGS when building with GCC 15+.
+
+## Testing
+- Built on platform(s):
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests` (426 programs, 9748 tests passed)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+```
+--------- Report for 'x86_64-linux' ---------
+4 packages built:
+gnucobol gnucobol.bin gnucobol.dev gnucobol.lib
+```
+- [x] Tested basic functionality of all binary files (sanity check: "Hello, COBOL!" compiled and ran successfully).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## Notes
+- The fix is conditional on GCC version to avoid affecting other compilers
+- Pre-existing warnings in gnucobol (format-overflow, stringop-overflow) remain but don't block the build
+    - **`-Wformat-overflow`**: Related to potential buffer overflow in format string handling (upstream code quality issue)
+    - **`-Wstringop-overflow`**: Related to string operation bounds checking (upstream code quality issue)
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/475949
+GitHub: https://github.com/NixOS/nixpkgs/pull/475950
+base-commit: 6704ff3a03322036da3d7cbfdbcb6f454d59591b
