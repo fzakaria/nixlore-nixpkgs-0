@@ -1,35 +1,40 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/glasgow: add glasgow to systemPackages
-Date: Thu, 01 Jan 2026 17:58:23 +0000
-Message-ID: <475973.patch.1171b395765e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.fx2: 0.13 -> 0.14
+Date: Thu, 01 Jan 2026 17:58:24 +0000
+Message-ID: <475973.patch.ea38b36a7e49@nixpkgs.nixlore.dev>
 In-Reply-To: <475973@nixpkgs.nixlore.dev>
 References: <475973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475973/commits/1171b395765ec206b60668c18761fc5139ef3db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475973/commits/ea38b36a7e49376fa69efd91c746b0e4a97b9bb8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what various other tools in hardware.* do, it's surpising if
-`hardware.glasgow.enable` does not actually give you the `glasgow`
-binary in `$PATH`.
-
-(cherry picked from commit 53193bb7294cf5f5c8f4e0a2fdc2196c8ccb101f)
+(cherry picked from commit 83c0db25743cd3e43fa1164b7d4091eca6a6e539)
 ---
- nixos/modules/hardware/glasgow.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/fx2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/hardware/glasgow.nix b/nixos/modules/hardware/glasgow.nix
-index 9f67937c5f86..8e478e5437d9 100644
---- a/nixos/modules/hardware/glasgow.nix
-+++ b/nixos/modules/hardware/glasgow.nix
-@@ -22,6 +22,7 @@ in
+diff --git a/pkgs/development/python-modules/fx2/default.nix b/pkgs/development/python-modules/fx2/default.nix
+index 5f040fbb4d3c..f308641a42ef 100644
+--- a/pkgs/development/python-modules/fx2/default.nix
++++ b/pkgs/development/python-modules/fx2/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "fx2";
+-  version = "0.13";
++  version = "0.14";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "whitequark";
+     repo = "libfx2";
+     rev = "v${version}";
+-    hash = "sha256-PtWxjT+97+EeNMN36zOT1+ost/w3lRRkaON3Cl3dpp4=";
++    hash = "sha256-uMgf1VL3yvkLUfRlBn9NKcerfHfcFg9yEgHGWmwyh8I=";
    };
  
-   config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.glasgow ];
-     services.udev.packages = [ pkgs.glasgow ];
-     users.groups.plugdev = { };
-   };
+   nativeBuildInputs = [
