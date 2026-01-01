@@ -1,32 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 16.12.0 -> 16.13.0
-Date: Thu, 01 Jan 2026 10:52:40 +0000
-Message-ID: <475853.c3703537449@nixpkgs.nixlore.dev>
-In-Reply-To: <475853@nixpkgs.nixlore.dev>
-References: <475853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: fix build on darwin
+Date: Thu, 01 Jan 2026 10:58:12 +0000
+Message-ID: <475846.c3703541363@nixpkgs.nixlore.dev>
+In-Reply-To: <475846@nixpkgs.nixlore.dev>
+References: <475846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475853#issuecomment-3703537449
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475846#issuecomment-3703541363
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 475853`
-Commit: `6e32dd9ed4b98cf8f27320a476d746514b7c67c7`
+Command: `nixpkgs-review pr 475846 -p python3Packages.twisted`
+Commit: [`9526462ebbbe0a348310a217574c975cfda32e57`](https://github.com/NixOS/nixpkgs/commit/9526462ebbbe0a348310a217574c975cfda32e57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9526462ebbbe0a348310a217574c975cfda32e57..pull/475846/head))
+Merge: [`664dd0e20d5dcdc9564bc7d2e3463832291a0dae`](https://github.com/NixOS/nixpkgs/commit/664dd0e20d5dcdc9564bc7d2e3463832291a0dae)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20637133691
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- ocrmypdf (python313Packages.ocrmypdf)
-- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
-- paperless-ngx
-- paperless-ngx.dist
-- python314Packages.ocrmypdf
-- python314Packages.ocrmypdf.dist
+- python3Packages.twisted
+- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.twisted
+- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.twisted
+- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.twisted
+- python3Packages.twisted.dist (python3Packages.twisted.dist.dist)
