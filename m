@@ -1,36 +1,44 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.wagtail: build from source
-Date: Thu, 01 Jan 2026 21:41:57 +0000
-Message-ID: <475354.rc2656625905@nixpkgs.nixlore.dev>
-In-Reply-To: <475354.patch.4351bb444abc@nixpkgs.nixlore.dev>
-References: <475354@nixpkgs.nixlore.dev> <475354.patch.4351bb444abc@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 21:42:21 +0000
+Message-ID: <475354.r3622059658@nixpkgs.nixlore.dev>
+In-Reply-To: <475354@nixpkgs.nixlore.dev>
+References: <475354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475354#discussion_r2656625905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475354#pullrequestreview-3622059658
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-> @@ -29,20 +30,42 @@
-> [...]
-> +      done
-> +
-> +      runHook postInstall
-> +    '';
-> +  };
-> +in
-> +
-> +buildPythonPackage rec {
+## `nixpkgs-review` result
 
-```suggestion
-buildPythonPackage {
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think the `rec` can go, it's not needed anymore.
+Command: `nixpkgs-review pr 475354 --additional-package python312Packages.wagtail.tests --additional-package python313Packages.wagtail.tests`
+Commit: `4351bb444abc16f11d2bcc33fe221712a3eba24d`
 
-And perhaps you could put the `assets` derivation in `passthru`? For example, this is how we're doing it in the immich package: https://github.com/NixOS/nixpkgs/blob/cad22e7d996aea55ecab064e84834289143e44a0/pkgs/by-name/im/immich/package.nix#L267-L294
-Otherwise, if we leave it like you've done it, it's not possible to properly override the `src` for this package, as `assets` would be outdated.
+---
+### `x86_64-linux`
 
-If you end up doing this, please use `finalAttrs` for `buildPythonPackage`.
+  :white_check_mark: 18 packages built:
+
+- python312Packages.wagtail
+- python312Packages.wagtail-factories
+- python312Packages.wagtail-factories.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python312Packages.wagtail-modeladmin
+- python312Packages.wagtail-modeladmin.dist
+- python312Packages.wagtail.dist
+- python312Packages.wagtail.tests.wagtail
+- python313Packages.wagtail
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-factories.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- python313Packages.wagtail-modeladmin
+- python313Packages.wagtail-modeladmin.dist
+- python313Packages.wagtail.dist
+- python313Packages.wagtail.tests.wagtail
