@@ -1,15 +1,15 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-vackup: 0-unstable-2024-11-01 -> 0-unstable-2025-12-02
-Date: Thu, 01 Jan 2026 20:58:59 +0000
-Message-ID: <475549.c3704101328@nixpkgs.nixlore.dev>
-In-Reply-To: <475549@nixpkgs.nixlore.dev>
-References: <475549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-12-22 -> 2025-12-29
+Date: Thu, 01 Jan 2026 20:59:16 +0000
+Message-ID: <475093.merged.1767301156@nixpkgs.nixlore.dev>
+In-Reply-To: <475093@nixpkgs.nixlore.dev>
+References: <475093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475549#issuecomment-3704101328
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475093
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao thanks for the tip!
+Merged into master as 08ea37e16df6b033ac931cac339a9b22b4ac5e6b.
