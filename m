@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nettee: fix build with cmake4
-Date: Thu, 01 Jan 2026 08:33:30 +0000
-Message-ID: <475812.merged.1767256410@nixpkgs.nixlore.dev>
-In-Reply-To: <475812@nixpkgs.nixlore.dev>
-References: <475812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] legends-of-equestria: 2025.05.001 -> 2025.06.002
+Date: Thu, 01 Jan 2026 08:37:28 +0000
+Message-ID: <475827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475812
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2a1db189badbc0a9055f58354b24f882c12088dc.
+Bot-based backport to `release-25.11`, triggered by a label in #475230.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475827
+base-commit: 2a1db189badbc0a9055f58354b24f882c12088dc
