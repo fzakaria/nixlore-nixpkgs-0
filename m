@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wadeduvall" <wadeduvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bs-manager
-Date: Thu, 01 Jan 2026 22:33:10 +0000
-Message-ID: <476029.c3704191751@nixpkgs.nixlore.dev>
-In-Reply-To: <476029@nixpkgs.nixlore.dev>
-References: <476029@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ltrace
+Date: Thu, 01 Jan 2026 22:34:47 +0000
+Message-ID: <475879.c3704192740@nixpkgs.nixlore.dev>
+In-Reply-To: <475879@nixpkgs.nixlore.dev>
+References: <475879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476029#issuecomment-3704191751
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475879#issuecomment-3704192740
+X-GitHub-Login: wadeduvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/476063
+I can open a PR with `env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";` but I'm guessing people want to address the underlying issue...
