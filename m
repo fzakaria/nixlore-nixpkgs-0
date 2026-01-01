@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix or-as-identifier
-Date: Thu, 01 Jan 2026 13:27:19 +0000
-Message-ID: <475723.r3621861984@nixpkgs.nixlore.dev>
-In-Reply-To: <475723@nixpkgs.nixlore.dev>
-References: <475723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-ktop: 0.4.1 -> 0.5.0
+Date: Thu, 01 Jan 2026 13:29:32 +0000
+Message-ID: <475759.merged.1767274172@nixpkgs.nixlore.dev>
+In-Reply-To: <475759@nixpkgs.nixlore.dev>
+References: <475759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475723#pullrequestreview-3621861984
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as 36b4eae7d1eafe70464b91144d94935c46ba70ec.
