@@ -1,19 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdevelop: 5.6.250 -> 5.6.251
-Date: Thu, 01 Jan 2026 22:20:34 +0000
-Message-ID: <475725.r3622070708@nixpkgs.nixlore.dev>
-In-Reply-To: <475725@nixpkgs.nixlore.dev>
-References: <475725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pynmeagps: 1.0.56 -> 1.0.57
+Date: Thu, 01 Jan 2026 22:22:01 +0000
+Message-ID: <475615.merged.1767306121@nixpkgs.nixlore.dev>
+In-Reply-To: <475615@nixpkgs.nixlore.dev>
+References: <475615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475725#pullrequestreview-3622070708
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475615
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+Merged into master as d3ba8f520293c1d1fe0392089bc694db5a23bc73.
