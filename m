@@ -1,16 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gt: fix build with cmake4
+Subject: [PATCH 1/1] gt: fix build with cmake4
 Date: Thu, 01 Jan 2026 07:38:10 +0000
-Message-ID: <475661.c3703373964@nixpkgs.nixlore.dev>
-In-Reply-To: <475661@nixpkgs.nixlore.dev>
-References: <475661@nixpkgs.nixlore.dev>
+Message-ID: <475816.patch.dbd2f1e3353d@nixpkgs.nixlore.dev>
+In-Reply-To: <475816@nixpkgs.nixlore.dev>
+References: <475816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475661#issuecomment-3703373964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475816/commits/dbd2f1e3353dfd6cf81c7230c2e102e34e39c2f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #475816
+(cherry picked from commit 26991f996f509fd505aeb70b179eaf340db33bc5)
+---
+ pkgs/by-name/gt/gt/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/gt/gt/package.nix b/pkgs/by-name/gt/gt/package.nix
+index 703df6551d1e..8d0aedb32a20 100644
+--- a/pkgs/by-name/gt/gt/package.nix
++++ b/pkgs/by-name/gt/gt/package.nix
+@@ -22,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/source";
+ 
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
++  '';
++
+   preConfigure = ''
+     cmakeFlagsArray+=("-DBASH_COMPLETION_COMPLETIONSDIR=$out/share/bash-completions/completions")
+   '';
