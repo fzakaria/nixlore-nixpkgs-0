@@ -1,17 +1,24 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.joystick 20.1.9 -> 21.1.23
-Date: Thu, 01 Jan 2026 17:56:54 +0000
-Message-ID: <475960.r3621990033@nixpkgs.nixlore.dev>
-In-Reply-To: <475960@nixpkgs.nixlore.dev>
-References: <475960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] glasgow: 0-unstable-2025-07-28 -> 0-unstable-2025-12-22
+Date: Thu, 01 Jan 2026 17:58:22 +0000
+Message-ID: <475973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475960#pullrequestreview-3621990033
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #474173.
 
-Reviewed-by: nvmd <nvmd@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475973
+base-commit: f854ec99d3d04515c267ad66e4109770865fe5d1
