@@ -1,40 +1,31 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] svtplay-dl: 4.163 -> 4.167
-Date: Thu, 01 Jan 2026 16:21:37 +0000
-Message-ID: <475945.patch.f1611e68ca7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] svtplay-dl: use tag instead of rev in fetchFromGitHub
+Date: Thu, 01 Jan 2026 16:21:38 +0000
+Message-ID: <475945.patch.0c8d113b4e13@nixpkgs.nixlore.dev>
 In-Reply-To: <475945@nixpkgs.nixlore.dev>
 References: <475945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475945/commits/f1611e68ca7ea54bc30ddad00054d2191df90aa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475945/commits/0c8d113b4e138412863af7c985e2f58b555b7f07
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/svtplay-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sv/svtplay-dl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sv/svtplay-dl/package.nix b/pkgs/by-name/sv/svtplay-dl/package.nix
-index ff0671cada78..465080a26d41 100644
+index 465080a26d41..13e4697fe2eb 100644
 --- a/pkgs/by-name/sv/svtplay-dl/package.nix
 +++ b/pkgs/by-name/sv/svtplay-dl/package.nix
-@@ -22,7 +22,7 @@ let
-     requests-mock
-     ;
- 
--  version = "4.163";
-+  version = "4.167";
- 
- in
- 
-@@ -35,7 +35,7 @@ buildPythonApplication {
+@@ -34,7 +34,7 @@ buildPythonApplication {
+   src = fetchFromGitHub {
      owner = "spaam";
      repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-2Qge6jmmymIBPWVwaY43h/njlqGzQWPD718gsaIAYx0=";
-+    hash = "sha256-iQMH5IMMv8pYb/iXZvBRLVqhbxkihYFayygnmUJhQJk=";
+-    rev = version;
++    tag = version;
+     hash = "sha256-iQMH5IMMv8pYb/iXZvBRLVqhbxkihYFayygnmUJhQJk=";
    };
  
-   build-system = [ setuptools ];
