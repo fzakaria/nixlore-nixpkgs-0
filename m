@@ -1,45 +1,25 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: init at 1.3.2
-Date: Thu, 01 Jan 2026 18:27:47 +0000
-Message-ID: <470407.c3703976321@nixpkgs.nixlore.dev>
-In-Reply-To: <470407@nixpkgs.nixlore.dev>
-References: <470407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] prefetch-npm-deps: add cacheVersion for packument support
+Date: Thu, 01 Jan 2026 18:40:27 +0000
+Message-ID: <470517.rc2656543522@nixpkgs.nixlore.dev>
+In-Reply-To: <470517.patch.ab89ffc4b119@nixpkgs.nixlore.dev>
+References: <470517@nixpkgs.nixlore.dev> <470517.patch.ab89ffc4b119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470407#issuecomment-3703976321
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470517#discussion_r2656543522
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/node/prefetch-npm-deps/default.nix b/pkgs/build-support/node/prefetch-npm-deps/default.nix
+> @@ -215,6 +215,10 @@
+>        # A string with a JSON attrset specifying registry mirrors, for example
+>        #   {"registry.example.org": "my-mirror.local/registry.example.org"}
+>        npmRegistryOverridesString ? config.npmRegistryOverridesString,
+> +      # Cache format version. Bump this to invalidate all existing hashes.
+> +      # Version 1: original format (tarballs only)
+> +      # Version 2: includes packuments for workspace support
+> +      cacheVersion ? 1,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 470407`
-Commit: [`3fbd515d5d2a70d592cd61f3e2aa5eb3bf477949`](https://github.com/NixOS/nixpkgs/commit/3fbd515d5d2a70d592cd61f3e2aa5eb3bf477949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fbd515d5d2a70d592cd61f3e2aa5eb3bf477949..pull/470407/head))
-Merge: [`092974db029fac17004c9fc9e104e410ce810bf6`](https://github.com/NixOS/nixpkgs/commit/092974db029fac17004c9fc9e104e410ce810bf6)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20643265479
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+The pnpm tooling uses `fetcherVersion` for the same use case. Perhaps it should be the same here?
