@@ -1,31 +1,29 @@
-From: "wxt" <3264117476@qq.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk-flutter: fix build
-Date: Thu, 01 Jan 2026 12:55:12 +0000
-Message-ID: <475893.patch.d639b220b06a@nixpkgs.nixlore.dev>
-In-Reply-To: <475893@nixpkgs.nixlore.dev>
-References: <475893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] video2midi: drop
+Date: Thu, 01 Jan 2026 12:55:13 +0000
+Message-ID: <475872.c3703664498@nixpkgs.nixlore.dev>
+In-Reply-To: <475872@nixpkgs.nixlore.dev>
+References: <475872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475893/commits/d639b220b06a865352bbeaf2e3deee5258c57480
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475872#issuecomment-3703664498
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustdesk-flutter/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-index c4e42b91fafb..df6437fe863f 100644
---- a/pkgs/by-name/ru/rustdesk-flutter/package.nix
-+++ b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-@@ -166,6 +166,8 @@ flutter329.buildFlutterApplication rec {
-         --replace-fail "libayatana-appindicator3.so.1" "${lib.getLib libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-       # Disable static linking of ffmpeg since https://github.com/21pages/hwcodec/commit/1873c34e3da070a462540f61c0b782b7ab15dc84
-       sed -i 's/static=//g' $cargoDepsCopy/hwcodec-*/build.rs
-+      sed -e '1i #include <cstdint>' -i $cargoDepsCopy/webm-1.1.0/src/sys/libwebm/mkvparser/mkvparser.cc
-+      sed -e '1i #include <cstdint>' -i $cargoDepsCopy/webm-sys-1.0.4/libwebm/mkvparser/mkvparser.cc
-     fi
- 
-     substituteInPlace ../Cargo.toml --replace-fail ", \"staticlib\", \"rlib\"" ""
+Looking at:
+- https://github.com/NixOS/nixpkgs/pull/356869
+```
+nix-build -A video2midi https://github.com/r-ryantm/nixpkgs/archive/ee355521d0d0ae2cdc7ae33cd193a3538274f3a9.tar.gz
+```
+```
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+pygame 2.6.0 (SDL 2.30.6, Python 3.12.7)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+open file [/home/sigmanificient/Downloads/rick.mp4]
+Traceback (most recent call last):
+  File "/nix/store/p3x3agdw2xq1k25q89yysdrh6vy0cqyh-video2midi-0.4.9/bin/.v2m.py-wrapped", line 74, in <module>
+    import video2midi.settings as settings
+ModuleNotFoundError: No module named 'video2midi'
+```
