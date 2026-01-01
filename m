@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pablito2020" <Pablito2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.knx-frontend: 2025.12.25.200238 -> 2025.12.30.151231
-Date: Thu, 01 Jan 2026 15:48:04 +0000
-Message-ID: <475931.patch.a4bca70afce8@nixpkgs.nixlore.dev>
-In-Reply-To: <475931@nixpkgs.nixlore.dev>
-References: <475931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sparrow: some buttons not working because JavaFX version
+Date: Thu, 01 Jan 2026 15:48:27 +0000
+Message-ID: <475932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475931/commits/a4bca70afce8791182d0aa506ad06f538ab13ae1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475932
+X-GitHub-Login: Pablito2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index 6e336f100900..9855ac6f65fa 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "knx-frontend";
--  version = "2025.12.25.200238";
-+  version = "2025.12.30.151231";
-   pyproject = true;
- 
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit version;
--    hash = "sha256-xE54xdF/+6Un8VmdqBoqYopngIafEwU5IdtkOyxbuFI=";
-+    hash = "sha256-3KRufDLB1p+k2pmY9Mivvd2DmxWCZHZSIPhUZImKZIY=";
-   };
- 
-   build-system = [ setuptools ];
+This fixes the issue from https://github.com/sparrowwallet/sparrow/issues/1895 by updating the version and ignoring some new unneeded libraries for dragonflybsd-x86-64 and freebsd-aarch64. This isn’t just a version "bump", because this "bug" made some of the features of the app unavailable (e.g., you couldn't create a wallet because the pane of JavaFX couldn't be created) and this resolves that.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475932
+base-commit: 525e7938fed892ff2f51c18971843a00730c7970
