@@ -1,15 +1,17 @@
-From: "vaelendev" <vaelendev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: AMD Radeon RX 6700 GPU timeout and Vulkan ICD discovery failure on NixOS
-Date: Thu, 01 Jan 2026 20:50:58 +0000
-Message-ID: <475609.c3704095919@nixpkgs.nixlore.dev>
-In-Reply-To: <475609@nixpkgs.nixlore.dev>
-References: <475609@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: protoc-gen-js
+Date: Thu, 01 Jan 2026 20:52:00 +0000
+Message-ID: <475586.c3704096617@nixpkgs.nixlore.dev>
+In-Reply-To: <475586@nixpkgs.nixlore.dev>
+References: <475586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475609#issuecomment-3704095919
-X-GitHub-Login: vaelendev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475586#issuecomment-3704096617
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm gonna reinstall nixos, it might be a corrupted thing (and i need to reinstall nix for other reason so i'll try after reinstall)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/package-builds-on-ci-but-not-my-machine/73874/2
