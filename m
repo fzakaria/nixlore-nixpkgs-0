@@ -1,18 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] immich: use vips_8_17
+Subject: [PATCH 0/1] rocmPackages.amdsmi: fix build with gcc15
 Date: Thu, 01 Jan 2026 20:10:10 +0000
-Message-ID: <476014@nixpkgs.nixlore.dev>
+Message-ID: <476015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476014
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476015
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise thumbnail generation fails with
-
-    Unable to run job handler (AssetGenerateThumbnails): Error: Unknown error
+part of #475479
 
 ## Things done
 
@@ -25,7 +23,7 @@ Otherwise thumbnail generation fails with
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -53,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476014
-base-commit: d3d42f40a4397d0257560f9fc81a0a5a6a4ec84e
+GitHub: https://github.com/NixOS/nixpkgs/pull/476015
+base-commit: 700a15863ef33cc39478ac9a2ae5a92b3f4ad25e
