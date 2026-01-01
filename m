@@ -1,15 +1,17 @@
-From: "sdaugherty" <sdaugherty@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: crashes associated with libgallium-25.2.6.so and nvidia cards
-Date: Thu, 01 Jan 2026 02:43:04 +0000
-Message-ID: <475673.c3703189330@nixpkgs.nixlore.dev>
-In-Reply-To: <475673@nixpkgs.nixlore.dev>
-References: <475673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: fix build with gcc 15
+Date: Thu, 01 Jan 2026 02:47:15 +0000
+Message-ID: <475773.r3621581659@nixpkgs.nixlore.dev>
+In-Reply-To: <475773@nixpkgs.nixlore.dev>
+References: <475773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475673#issuecomment-3703189330
-X-GitHub-Login: sdaugherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475773#pullrequestreview-3621581659
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@booxter @mweinelt
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
