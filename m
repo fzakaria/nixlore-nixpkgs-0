@@ -1,59 +1,30 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cryptodatahub: 1.0.0 -> 1.0.2
-Date: Thu, 01 Jan 2026 03:45:07 +0000
-Message-ID: <475782.patch.059e667ea58e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cryptodatahub: add ngi team
+Date: Thu, 01 Jan 2026 03:45:08 +0000
+Message-ID: <475782.patch.3faa1bb9f3af@nixpkgs.nixlore.dev>
 In-Reply-To: <475782@nixpkgs.nixlore.dev>
 References: <475782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475782/commits/059e667ea58ed968ba897731828afaaf80da1e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475782/commits/3faa1bb9f3afb9364f9a9d2db7d0d6e3c89e596a
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/cryptodatahub/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cryptodatahub/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/cryptodatahub/default.nix b/pkgs/development/python-modules/cryptodatahub/default.nix
-index b608ee7688f8..89133f3dfcbc 100644
+index 89133f3dfcbc..8e74f6ca8574 100644
 --- a/pkgs/development/python-modules/cryptodatahub/default.nix
 +++ b/pkgs/development/python-modules/cryptodatahub/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "cryptodatahub";
--  version = "1.0.0";
-+  version = "1.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitLab {
-     owner = "coroner";
-     repo = "cryptodatahub";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-taYpSYkfucc9GQpVDiAZgCt/D3Akld20LkFEhsdKH0Q=";
-+    tag = "v${version}";
-+    hash = "sha256-DQspaa9GsnRjETKUca2i91iBPbT4qATmKiL8M0nBP/A=";
-   };
- 
-   build-system = [
-@@ -51,7 +51,6 @@ buildPythonPackage rec {
-   preCheck = ''
-     # failing tests
-     rm test/updaters/test_common.py
--    rm test/common/test_key.py
-     # Tests require network access
-     rm test/common/test_utils.py
-   '';
-@@ -59,7 +58,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Repository of cryptography-related data";
+@@ -60,6 +60,6 @@ buildPythonPackage rec {
      homepage = "https://gitlab.com/coroner/cryptodatahub";
--    changelog = "https://gitlab.com/coroner/cryptodatahub/-/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://gitlab.com/coroner/cryptodatahub/-/blob/${src.tag}/CHANGELOG.rst";
+     changelog = "https://gitlab.com/coroner/cryptodatahub/-/blob/${src.tag}/CHANGELOG.rst";
      license = lib.licenses.mpl20;
-     maintainers = [ ];
+-    maintainers = [ ];
++    teams = with lib.teams; [ ngi ];
    };
+ }
