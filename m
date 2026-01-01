@@ -1,30 +1,59 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normalize: fix build on gcc15
-Date: Thu, 01 Jan 2026 13:35:10 +0000
-Message-ID: <475899.rc2656363231@nixpkgs.nixlore.dev>
-In-Reply-To: <475899.patch.487f74ad5799@nixpkgs.nixlore.dev>
-References: <475899@nixpkgs.nixlore.dev> <475899.patch.487f74ad5799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] welkin: drop
+Date: Thu, 01 Jan 2026 13:35:37 +0000
+Message-ID: <475900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475899#discussion_r2656363231
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475900
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/normalize/package.nix b/pkgs/by-name/no/normalize/package.nix
-> @@ -5,15 +5,23 @@
-> [...]
->    };
-> 
-> +  postPatch = ''
-> +    sed -e '1i #include <string.h>' -i nid3lib/frame_desc.c
-> +    substituteInPlace nid3lib/frame_desc.c \
-> +      --replace-fail "int strcmp();" ""
-> +    substituteInPlace nid3lib/write.c \
-> +      --replace-fail "int ftruncate();" "int ftruncate(int a,int b);"
+The original source is unavaibale.
+There's a fork at https://github.com/lukoerfer/welkin
+but it's unmaintained for 7 years and isn't very popular.
 
-`ftruncate` should be in `<unistd.h>` with the proper signature:
-```
-int ftruncate(int fildes, off_t length);
-```
+Fixes https://github.com/NixOS/nixpkgs/issues/284763 and https://github.com/NixOS/nixpkgs/issues/475439.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475900
+base-commit: cb0c9a413f88bb4ba7191a3448712365208253c6
