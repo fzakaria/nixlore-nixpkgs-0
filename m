@@ -1,48 +1,57 @@
-From: "kylosus" <jokersus.cava@gmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: fix gcc15 compilation
-Date: Thu, 01 Jan 2026 12:54:08 +0000
-Message-ID: <475892.patch.9b87a2a9f991@nixpkgs.nixlore.dev>
-In-Reply-To: <475892@nixpkgs.nixlore.dev>
-References: <475892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustdesk-flutter: fix build
+Date: Thu, 01 Jan 2026 12:55:11 +0000
+Message-ID: <475893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475892/commits/9b87a2a9f991bc7368985133db8e458f2c07364f
-X-GitHub-Login: kylosus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475893
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polybar/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Fix https://github.com/NixOS/nixpkgs/issues/475861
 
-diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
-index 0d346aedb0a5..72b4c5017305 100644
---- a/pkgs/by-name/po/polybar/package.nix
-+++ b/pkgs/by-name/po/polybar/package.nix
-@@ -3,6 +3,7 @@
-   cairo,
-   cmake,
-   fetchFromGitHub,
-+  fetchpatch,
-   libuv,
-   libXdmcp,
-   libpthreadstubs,
-@@ -88,7 +89,16 @@ stdenv.mkDerivation (finalAttrs: {
-     i3
-   ];
- 
--  patches = [ ./remove-hardcoded-etc.diff ];
-+  patches = [
-+    # FIXME: remove after version update
-+    (fetchpatch {
-+      name = "gcc15-cstdint-fix.patch";
-+      url = "https://github.com/polybar/polybar/commit/f99e0b1c7a5b094f5a04b14101899d0cb4ece69d.patch";
-+      sha256 = "sha256-Mf9R4u1Kq4yqLqTFD5ZoLjrK+GmlvtSsEyRFRCiQ72U=";
-+    })
-+
-+    ./remove-hardcoded-etc.diff
-+  ];
- 
-   # Replace hardcoded /etc when copying and reading the default config.
-   postPatch = ''
+Track: https://github.com/NixOS/nixpkgs/issues/475479
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/475893
+base-commit: 713b4f4e0399053d700d8cac3a1ee51e1354d2ba
