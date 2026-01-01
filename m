@@ -1,62 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rendercanvas: 2.5.1 -> 2.5.2
-Date: Thu, 01 Jan 2026 11:35:36 +0000
-Message-ID: <475233.c3703602044@nixpkgs.nixlore.dev>
-In-Reply-To: <475233@nixpkgs.nixlore.dev>
-References: <475233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.paddlepaddle: 3.2.0 -> 3.2.2
+Date: Thu, 01 Jan 2026 11:41:22 +0000
+Message-ID: <475501.c3703606000@nixpkgs.nixlore.dev>
+In-Reply-To: <475501@nixpkgs.nixlore.dev>
+References: <475501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475233#issuecomment-3703602044
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475501#issuecomment-3703606000
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://www.paddlepaddle.org.cn/packages/stable/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475233`
-Commit: `204b36d7a432333b37ae5e153cfc0c21f29c5fd1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.rendercanvas
-- python313Packages.rendercanvas.dist
-- python313Packages.wgpu-py
-- python313Packages.wgpu-py.dist
-- python314Packages.rendercanvas
-- python314Packages.rendercanvas.dist
-- python314Packages.wgpu-py
-- python314Packages.wgpu-py.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.rendercanvas
-- python313Packages.rendercanvas.dist
-- python313Packages.wgpu-py
-- python313Packages.wgpu-py.dist
-- python314Packages.rendercanvas
-- python314Packages.rendercanvas.dist
-- python314Packages.wgpu-py
-- python314Packages.wgpu-py.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.rendercanvas
-- python313Packages.rendercanvas.dist
-- python313Packages.wgpu-py
-- python313Packages.wgpu-py.dist
-- python314Packages.rendercanvas
-- python314Packages.rendercanvas.dist
-- python314Packages.wgpu-py
-- python314Packages.wgpu-py.dist
+There's no documentation available; I just couldn't find version 3.2.2 for CUDA 12.8 on the website. My knowledge is limited. What should do? Is it simply a matter of selecting the corresponding CUDA version, or are different .whl files provided for different CUDA versions?
