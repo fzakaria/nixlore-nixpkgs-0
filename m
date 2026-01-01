@@ -1,10 +1,12 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audiobookshelf: use Node.js 22 to resolve build failure
-Date: Thu, 01 Jan 2026 16:06:32 +0000
-Message-ID: <475939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiobookshelf: use Node.js 22 to resolve build failure
+Date: Thu, 01 Jan 2026 16:06:33 +0000
+Message-ID: <475939.patch.eadd95083bb7@nixpkgs.nixlore.dev>
+In-Reply-To: <475939@nixpkgs.nixlore.dev>
+References: <475939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475939/commits/eadd95083bb78ec7d9c78367ecdd52b2ebf09751
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +16,50 @@ Node.js 24 causes the following error duing a clean-install:
 
     Missing: fsevents@ from lock file
 
-Perhaps upstream needs to switch to Node.js 24 and regenerate their lockfile. Until then, we can use Node.js 22.
+Perhaps upstream needs to switch to Node.js 24 and regenerate their
+lockfile. Until then, we can use Node.js 22.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/au/audiobookshelf/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/475939
-base-commit: da1ad6e8eeaef2d7a9ee977655712a57a806431a
+diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
+index d8a3370426b0..e86b27abbfa3 100644
+--- a/pkgs/by-name/au/audiobookshelf/package.nix
++++ b/pkgs/by-name/au/audiobookshelf/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   runCommand,
+   buildNpmPackage,
+-  nodejs,
++  nodejs_22,
+   ffmpeg-full,
+   nunicode,
+   util-linux,
+@@ -32,6 +32,8 @@ let
+     pname = "audiobookshelf-client";
+     inherit (source) version;
+ 
++    nodejs = nodejs_22;
++
+     src = runCommand "cp-source" { } ''
+       cp -r ${src}/client $out
+     '';
+@@ -59,6 +61,7 @@ buildNpmPackage {
+ 
+   inherit src;
+   inherit (source) npmDepsHash version;
++  nodejs = nodejs_22;
+ 
+   buildInputs = [ util-linux ];
+   nativeBuildInputs = [ python3 ];
+@@ -73,7 +76,7 @@ buildNpmPackage {
+     mkdir $out/bin
+ 
+     echo '${wrapper}' > $out/bin/audiobookshelf
+-    echo "  exec ${nodejs}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
++    echo "  exec ${nodejs_22}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
+ 
+     chmod +x $out/bin/audiobookshelf
+   '';
