@@ -1,30 +1,50 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.extract-msg: relax dependency to beautifulsoup4
-Date: Thu, 01 Jan 2026 02:36:04 +0000
-Message-ID: <475772.patch.b1ffda617418@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.extract-msg: remove disabled
+Date: Thu, 01 Jan 2026 02:36:05 +0000
+Message-ID: <475772.patch.86d35ac42d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <475772@nixpkgs.nixlore.dev>
 References: <475772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475772/commits/b1ffda6174189c15bb85db7ef003bff5904da7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475772/commits/86d35ac42d6bece459cce66946c8872a7011aa28
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/extract-msg/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/extract-msg/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
-index 89f5e3ed885b..9e0c70b6f3ba 100644
+index 9e0c70b6f3ba..171ee9acbd11 100644
 --- a/pkgs/development/python-modules/extract-msg/default.nix
 +++ b/pkgs/development/python-modules/extract-msg/default.nix
-@@ -29,6 +29,7 @@ buildPythonPackage rec {
-   };
+@@ -7,7 +7,6 @@
+   fetchFromGitHub,
+   olefile,
+   pytestCheckHook,
+-  pythonOlder,
+   red-black-tree-mod,
+   rtfde,
+   setuptools,
+@@ -19,8 +18,6 @@ buildPythonPackage rec {
+   version = "0.55.0";
+   pyproject = true;
  
-   pythonRelaxDeps = [
-+    "beautifulsoup4"
-     "olefile"
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "TeamMsgExtractor";
+     repo = "msg-extractor";
+@@ -34,9 +31,7 @@ buildPythonPackage rec {
      "red-black-tree-mod"
    ];
+ 
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     beautifulsoup4
