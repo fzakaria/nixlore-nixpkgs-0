@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.228 -> 1.236
-Date: Thu, 01 Jan 2026 01:33:09 +0000
-Message-ID: <466110.merged.1767231189@nixpkgs.nixlore.dev>
-In-Reply-To: <466110@nixpkgs.nixlore.dev>
-References: <466110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gbinder-python: 1.1.2 -> 1.3.0, waydroid: 1.5.4 -> 1.6.0, nixos/waydroid: fix systemd service
+Date: Thu, 01 Jan 2026 03:59:21 +0000
+Message-ID: <466506.closed.1767239961@nixpkgs.nixlore.dev>
+In-Reply-To: <466506@nixpkgs.nixlore.dev>
+References: <466506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466110
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466506
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27d846b5db4d98e7a0451b5b1a81ca8f2cb6f223.
+Closed without merging.
