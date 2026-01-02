@@ -1,159 +1,57 @@
-From: "Varun Narravula" <varun@snare.dev>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pangolin-cli: init at 0.2.0
-Date: Fri, 02 Jan 2026 05:48:43 +0000
-Message-ID: <476132.patch.4d7428dd48f1@nixpkgs.nixlore.dev>
-In-Reply-To: <476132@nixpkgs.nixlore.dev>
-References: <476132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lingeling: Fix build errors with GCC 15
+Date: Fri, 02 Jan 2026 05:57:52 +0000
+Message-ID: <476133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476132/commits/4d7428dd48f137185bf406d143f879ba58223f77
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476133
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a772721da00be196b2213a6abcccf6c99db74b39)
----
- pkgs/by-name/pa/pangolin-cli/package.nix      | 55 +++++++++++++++
- .../use-tagged-newt-and-olm.patch             | 70 +++++++++++++++++++
- 2 files changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/pa/pangolin-cli/package.nix
- create mode 100644 pkgs/by-name/pa/pangolin-cli/use-tagged-newt-and-olm.patch
+- https://hydra.nixos.org/job/nixos/unstable/nixpkgs.lingeling.x86_64-linux
+- #475479
+- arminbiere/lingeling#11
 
-diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
-new file mode 100644
-index 000000000000..a9783b4107d1
---- /dev/null
-+++ b/pkgs/by-name/pa/pangolin-cli/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "pangolin-cli";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fosrl";
-+    repo = "cli";
-+    tag = finalAttrs.version;
-+    hash = "sha256-NR8GaOtFjOk6LLTdtDw6Nu691B76bPwllA2EOPSaM94=";
-+  };
-+
-+  patches = [ ./use-tagged-newt-and-olm.patch ];
-+
-+  vendorHash = "sha256-7LPnmbrIgWV5p4KCHfVVljRvadtZfg2FwLWIE/m3pi4=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/pangolin
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd pangolin \
-+      --bash <($out/bin/pangolin completion bash) \
-+      --fish <($out/bin/pangolin completion fish) \
-+      --zsh <($out/bin/pangolin completion zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+  versionCheckProgramArg = "version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Pangolin CLI tool and VPN client";
-+    homepage = "https://github.com/fosrl/cli";
-+    changelog = "https://github.com/fosrl/cli/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      water-sucks
-+    ];
-+    mainProgram = "pangolin";
-+  };
-+})
-diff --git a/pkgs/by-name/pa/pangolin-cli/use-tagged-newt-and-olm.patch b/pkgs/by-name/pa/pangolin-cli/use-tagged-newt-and-olm.patch
-new file mode 100644
-index 000000000000..14bba945ded8
---- /dev/null
-+++ b/pkgs/by-name/pa/pangolin-cli/use-tagged-newt-and-olm.patch
-@@ -0,0 +1,70 @@
-+commit f251229d0eed13b7863bac74c1a88dd45d94d3c5
-+Author: Varun Narravula <varun@snare.dev>
-+Date:   Tue Dec 23 15:00:11 2025 -0800
-+
-+    chore(deps): pin olm and newt to upstream tags
-+
-+diff --git a/go.mod b/go.mod
-+index 4635ea0..5d58e09 100644
-+--- a/go.mod
-++++ b/go.mod
-+@@ -7,11 +7,10 @@ require (
-+ 	github.com/charmbracelet/bubbletea v1.3.6
-+ 	github.com/charmbracelet/huh v0.8.0
-+ 	github.com/charmbracelet/lipgloss v1.1.0
-+-	github.com/fosrl/newt v0.0.0
-+-	github.com/fosrl/olm v0.0.0
-++	github.com/fosrl/newt v1.8.0
-++	github.com/fosrl/olm v1.3.0
-+ 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
-+ 	github.com/spf13/cobra v1.10.1
-+-	github.com/spf13/pflag v1.0.10
-+ 	github.com/spf13/viper v1.21.0
-+ )
-+ 
-+@@ -51,6 +50,7 @@ require (
-+ 	github.com/sourcegraph/conc v0.3.1-0.20240121214520-5f936abd7ae8 // indirect
-+ 	github.com/spf13/afero v1.15.0 // indirect
-+ 	github.com/spf13/cast v1.10.0 // indirect
-++	github.com/spf13/pflag v1.0.10 // indirect
-+ 	github.com/subosito/gotenv v1.6.0 // indirect
-+ 	github.com/vishvananda/netlink v1.3.1 // indirect
-+ 	github.com/vishvananda/netns v0.0.5 // indirect
-+@@ -74,6 +74,8 @@ require (
-+ 	software.sslmate.com/src/go-pkcs12 v0.6.0 // indirect
-+ )
-+ 
-+-replace github.com/fosrl/olm v0.0.0 => ../olm
-+-
-+-replace github.com/fosrl/newt v0.0.0 => ../newt
-++// If changes to Olm or Newt are required, use these
-++// replace directives during development.
-++//
-++// replace github.com/fosrl/olm => ../olm
-++// replace github.com/fosrl/newt => ../newt
-+diff --git a/go.sum b/go.sum
-+index b4118da..de27625 100644
-+--- a/go.sum
-++++ b/go.sum
-+@@ -50,6 +50,10 @@ github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkp
-+ github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
-+ github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f h1:Y/CXytFA4m6baUTXGLOoWe4PQhGxaX0KpnayAqC48p4=
-+ github.com/erikgeiser/coninput v0.0.0-20211004153227-1c3628e74d0f/go.mod h1:vw97MGsxSvLiUE2X8qFplwetxpGLQrlU1Q9AUEIzCaM=
-++github.com/fosrl/newt v1.8.0 h1:wIRCO2shhCpkFzsbNbb4g2LC7mPzIpp2ialNveBMJy4=
-++github.com/fosrl/newt v1.8.0/go.mod h1:pol958CEs0nQmo/35Ltv0CGksheIKCS2hoNvdTVLEcI=
-++github.com/fosrl/olm v1.3.0 h1:eYNFqcvTn5u8aujy4lIUDta8W3j09p91WkMcDWCp/VA=
-++github.com/fosrl/olm v1.3.0/go.mod h1:FZ0L5GufoIOyZ00/49g8LKtkknodJkhM+icW5gOFdiw=
-+ github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHkI4W8=
-+ github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
-+ github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
-+@@ -60,8 +64,8 @@ github.com/godbus/dbus/v5 v5.2.0 h1:3WexO+U+yg9T70v9FdHr9kCxYlazaAXUhx2VMkbfax8=
-+ github.com/godbus/dbus/v5 v5.2.0/go.mod h1:3AAv2+hPq5rdnr5txxxRwiGjPXamgoIHgz9FPBfOp3c=
-+ github.com/google/btree v1.1.3 h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=
-+ github.com/google/btree v1.1.3/go.mod h1:qOPhT0dTNdNzV6Z/lhRX0YXUafgPLFUh+gZMl761Gm4=
-+-github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
-+-github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
-++github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
-++github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-+ github.com/gorilla/websocket v1.5.3 h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=
-+ github.com/gorilla/websocket v1.5.3/go.mod h1:YR8l580nyteQvAITg2hZ9XVh4b55+EU/adAjf1fMHhE=
-+ github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476133
+base-commit: e19d29661482f5386f59cde3b24cfce2c477ef0d
