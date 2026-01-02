@@ -1,44 +1,61 @@
-From: "Manuel Hutter" <manuel@hutter.io>
+From: "rayanamal" <rayanamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnissa-horizon-client: 2506 -> 2512
-Date: Fri, 02 Jan 2026 08:43:10 +0000
-Message-ID: <476168.patch.2d4a8ac2fb49@nixpkgs.nixlore.dev>
-In-Reply-To: <476168@nixpkgs.nixlore.dev>
-References: <476168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove deprecated flags in system.autoUpgrade description
+Date: Fri, 02 Jan 2026 08:43:20 +0000
+Message-ID: <476169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476168/commits/2d4a8ac2fb49799d903c46273a9979f33ec4dfdb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476169
+X-GitHub-Login: rayanamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Manuel Hutter <manuel@hutter.io>
-(cherry picked from commit cf0e04eeb66c652c053542437bb085d778bad49a)
----
- pkgs/by-name/om/omnissa-horizon-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is my first PR, tell me if I've done something wrong.
 
-diff --git a/pkgs/by-name/om/omnissa-horizon-client/package.nix b/pkgs/by-name/om/omnissa-horizon-client/package.nix
-index 819508a31806..2ed97fb3eba2 100644
---- a/pkgs/by-name/om/omnissa-horizon-client/package.nix
-+++ b/pkgs/by-name/om/omnissa-horizon-client/package.nix
-@@ -12,7 +12,7 @@
-   configText ? "",
- }:
- let
--  version = "2506";
-+  version = "2512";
- 
-   sysArch =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-@@ -39,8 +39,8 @@ let
-     pname = "omnissa-horizon-files";
-     inherit version;
-     src = fetchurl {
--      url = "https://download3.omnissa.com/software/CART26FQ2_LIN_2506_TARBALL/Omnissa-Horizon-Client-Linux-2506-8.16.0-16536624989.tar.gz";
--      sha256 = "5515e79188e2605ced5a95c3a3829865b567be5d7a8de00a57455f7b5b2ae392";
-+      url = "https://download3.omnissa.com/software/CART26FQ4_LIN_2512_TARBALL/Omnissa-Horizon-Client-Linux-2512-8.17.0-20187591429.tar.gz";
-+      hash = "sha256-dYvP3W/tciqwazuVu4ib9gB98JUJykczd7sPCUih/Ew=";
-     };
-     nativeBuildInputs = [ makeWrapper ];
-     installPhase = ''
+The --update-input flag concerning flakes is deprecated now, see: https://nix.dev/manual/nix/2.25/command-ref/new-cli/nix3-build#opt-update-input
+
+I don't know what should we tell here to a flakes user. It seems `nix flake update` needs to be run before running nixos-rebuild, and auto-upgrade service doesn't do that yet.
+
+Setting the flags mentioned in the description already causes nixos-rebuild to error on unstable.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476169
+base-commit: e687a13b421cbc6864be00b05b9f29ceaa6477f7
