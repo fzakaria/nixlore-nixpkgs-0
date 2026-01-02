@@ -1,31 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: 0.3.12 -> 0.3.13
-Date: Fri, 02 Jan 2026 14:35:38 +0000
-Message-ID: <476151.c3705490278@nixpkgs.nixlore.dev>
-In-Reply-To: <476151@nixpkgs.nixlore.dev>
-References: <476151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasystray: 0.8.2 -> 0.8.2-unstable-2025-10-04
+Date: Fri, 02 Jan 2026 14:35:45 +0000
+Message-ID: <476235.c3705490461@nixpkgs.nixlore.dev>
+In-Reply-To: <476235@nixpkgs.nixlore.dev>
+References: <476235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476151#issuecomment-3705490278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476235#issuecomment-3705490461
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patka-123 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: patka-123 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 476235`
+Commit: [`51ac138c6800b2126db97c957472b0244e1808b9`](https://github.com/NixOS/nixpkgs/commit/51ac138c6800b2126db97c957472b0244e1808b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51ac138c6800b2126db97c957472b0244e1808b9..pull/476235/head))
+Merge: [`2d312c2f8626c5050a317012c880d3952348c29d`](https://github.com/NixOS/nixpkgs/commit/2d312c2f8626c5050a317012c880d3952348c29d)
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/20659983206
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pasystray
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pasystray
