@@ -1,17 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita6: init at 6.0.0-prealpha-5a2359089a
-Date: Fri, 02 Jan 2026 12:05:34 +0000
-Message-ID: <471326.c3705191678@nixpkgs.nixlore.dev>
-In-Reply-To: <471326@nixpkgs.nixlore.dev>
-References: <471326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] singularity: 4.3.5 -> 4.3.6
+Date: Fri, 02 Jan 2026 21:43:52 +0000
+Message-ID: <471429.c3706275258@nixpkgs.nixlore.dev>
+In-Reply-To: <471429@nixpkgs.nixlore.dev>
+References: <471429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471326#issuecomment-3705191678
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471429#issuecomment-3706275258
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The new `krita6/package.nix` file looks nearly identical to `krita/package.nix` so maybe we could use `callPackage` instead of duplicating the code?
-
-Thanks :+1: Pushed a change to reuse the code
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
