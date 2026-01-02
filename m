@@ -1,130 +1,64 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] haskellPackages.svgcairo: vendor patches of opened pr
-Date: Fri, 02 Jan 2026 22:16:01 +0000
-Message-ID: <476389.patch.4cd6ec463aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] haskellPackages.splot: vendor patch from opened pr
+Date: Fri, 02 Jan 2026 22:16:02 +0000
+Message-ID: <476389.patch.cdd7f743fc19@nixpkgs.nixlore.dev>
 In-Reply-To: <476389@nixpkgs.nixlore.dev>
 References: <476389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/4cd6ec463aa482bec3a0b3ad4ff99855e6413185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/cdd7f743fc19dc7d3a1026956bf2471a78ae0e6e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 10 +----
- .../svgcairo-fix-librsvg-2.51.0-greater.patch | 35 +++++++++++++++++
- ...o-update-cpp-option-to-fix-the-build.patch | 39 +++++++++++++++++++
- 3 files changed, 76 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch
- create mode 100644 pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch
+ .../haskell-modules/configuration-common.nix  |  5 +----
+ ...splot-fix-build-remove-broken-module.patch | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/patches/splot-fix-build-remove-broken-module.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 50fc79dcc066..03fc097308f1 100644
+index 03fc097308f1..d3b012f0f3a2 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1727,15 +1727,9 @@ with haskellLib;
-   svgcairo = overrideCabal (drv: {
-     patches = drv.patches or [ ] ++ [
-       # Remove when https://github.com/gtk2hs/svgcairo/pull/12 goes in.
--      (fetchpatch {
--        url = "https://github.com/gtk2hs/svgcairo/commit/348c60b99c284557a522baaf47db69322a0a8b67.patch";
--        sha256 = "0akhq6klmykvqd5wsbdfnnl309f80ds19zgq06sh1mmggi54dnf3";
--      })
-+      ./patches/svgcairo-update-cpp-option-to-fix-the-build.patch
-       # Remove when https://github.com/gtk2hs/svgcairo/pull/13 goes in.
--      (fetchpatch {
--        url = "https://github.com/dalpd/svgcairo/commit/d1e0d7ae04c1edca83d5b782e464524cdda6ae85.patch";
--        sha256 = "1pq9ld9z67zsxj8vqjf82qwckcp69lvvnrjb7wsyb5jc6jaj3q0a";
--      })
-+      ./patches/svgcairo-fix-librsvg-2.51.0-greater.patch
-     ];
-     editedCabalFile = null;
-     revision = null;
-diff --git a/pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch b/pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch
+@@ -1741,10 +1741,7 @@ with haskellLib;
+   ascii-numbers = doJailbreak super.ascii-numbers;
+ 
+   # Upstream PR: https://github.com/jkff/splot/pull/9
+-  splot = appendPatch (fetchpatch {
+-    url = "https://github.com/jkff/splot/commit/a6710b05470d25cb5373481cf1cfc1febd686407.patch";
+-    sha256 = "1c5ck2ibag2gcyag6rjivmlwdlp5k0dmr8nhk7wlkzq2vh7zgw63";
+-  }) super.splot;
++  splot = appendPatch ./patches/splot-fix-build-remove-broken-module.patch super.splot;
+ 
+   # Support ansi-terminal 1.1: https://github.com/facebookincubator/retrie/pull/73
+   retrie = appendPatch (fetchpatch {
+diff --git a/pkgs/development/haskell-modules/patches/splot-fix-build-remove-broken-module.patch b/pkgs/development/haskell-modules/patches/splot-fix-build-remove-broken-module.patch
 new file mode 100644
-index 000000000000..f96e4d3d19a1
+index 000000000000..6ad3e0220630
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch
-@@ -0,0 +1,35 @@
-+From d1e0d7ae04c1edca83d5b782e464524cdda6ae85 Mon Sep 17 00:00:00 2001
-+From: Deniz Alp <denizalpd@ogr.iu.edu.tr>
-+Date: Wed, 13 Oct 2021 23:40:38 +0300
-+Subject: [PATCH] Update svgcairo to work with librsvg version 2.51.0 and
-+ greater
++++ b/pkgs/development/haskell-modules/patches/splot-fix-build-remove-broken-module.patch
+@@ -0,0 +1,22 @@
++From a6710b05470d25cb5373481cf1cfc1febd686407 Mon Sep 17 00:00:00 2001
++From: Bas van Dijk <v.dijk.bas@gmail.com>
++Date: Tue, 7 Jul 2020 18:48:28 +0200
++Subject: [PATCH] Fix build by not requiring the broken Tools.SPlotTest module
 +
-+librsvg in nixpkgs was updated to version 2.52.0 recently which broke the
-+svgcairo build because one of the headers is renamed in version 2.51.0.
-+
-+This bumps the lower boundry for librsvg and updates the header's path.
++Also include Paths_splot to fix a cabal warning.
 +---
-+ svgcairo.cabal | 2 +-
-+ svgcairo.h     | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
++ splot.cabal | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/svgcairo.cabal b/svgcairo.cabal
-+index 9eac4bb9..357dfb4c 100644
-+--- a/svgcairo.cabal
-++++ b/svgcairo.cabal
-+@@ -49,4 +49,4 @@ Library
++diff --git a/splot.cabal b/splot.cabal
++index f644883..b76a45a 100644
++--- a/splot.cabal
+++++ b/splot.cabal
++@@ -29,6 +29,6 @@ executable splot
 + 
-+         Include-dirs: .
-+         x-c2hs-Header:  svgcairo.h
-+-        pkgconfig-depends: librsvg-2.0 >= 2.16.0
-++        pkgconfig-depends: librsvg-2.0 >= 2.51.0
-+diff --git a/svgcairo.h b/svgcairo.h
-+index 22f0ce7e..9f9d7531 100644
-+--- a/svgcairo.h
-++++ b/svgcairo.h
-+@@ -3,4 +3,4 @@
-+ #endif
-+ #include <librsvg/rsvg.h>
-+ #include <librsvg/rsvg-cairo.h>
-+-#include <librsvg/librsvg-features.h>
-++#include <librsvg/rsvg-features.h>
-diff --git a/pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch b/pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch
-new file mode 100644
-index 000000000000..3694f897e336
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch
-@@ -0,0 +1,39 @@
-+From 348c60b99c284557a522baaf47db69322a0a8b67 Mon Sep 17 00:00:00 2001
-+From: Deniz Alp <denizalpd@ogr.iu.edu.tr>
-+Date: Fri, 22 Oct 2021 09:03:37 +0300
-+Subject: [PATCH] Update cpp-options to fix the build
-+
-+This builds on
-+https://github.com/gtk2hs/svgcairo/pull/10/commits/df6c6172b52ecbd32007529d86ba9913ba001306.
-+Patching svgcairo on nixpkgs with this commit fixed the linux build but removing
-+one of the flags broke it for darwin.
-+
-+This adds a conditional for darwin and adds the `-D__attribute__(A)=` flag back.
-+---
-+ svgcairo.cabal | 6 ++++--
-+ 1 file changed, 4 insertions(+), 2 deletions(-)
-+
-+diff --git a/svgcairo.cabal b/svgcairo.cabal
-+index 9eac4bb9..fd55376e 100644
-+--- a/svgcairo.cabal
-++++ b/svgcairo.cabal
-+@@ -32,7 +32,7 @@ Source-Repository head
-+ 
-+ custom-setup
-+   setup-depends: base >= 4.6,
-+-                 Cabal >= 1.24 && < 3.1,
-++                 Cabal >= 1.24 && < 3.3,
-+                  gtk2hs-buildtools >= 0.13.2.0 && < 0.14
-+ 
-+ Library
-+@@ -40,7 +40,9 @@ Library
-+                         glib  >=0.13.0.0 && <0.14,
-+                         cairo >=0.13.0.0 && <0.14
-+ 
-+-        cpp-options:    -U__BLOCKS__ -D__attribute__(A)= -D_Nullable= -D_Nonnull=
-++        cpp-options:    -DGLIB_DISABLE_DEPRECATION_WARNINGS -D_Nullable= -D_Nonnull= -D_Noreturn=
-++        if os(darwin)
-++          cpp-options:    -DGLIB_DISABLE_DEPRECATION_WARNINGS -D__attribute__(A)= -D_Nullable= -D_Nonnull= -D_Noreturn=
-+         exposed-modules:
-+           Graphics.Rendering.Cairo.SVG
-+ 
++   Build-Depends: cairo, bytestring, bytestring-lexing == 0.5.*, strptime >= 0.1.7, time, 
++                  containers, colour, mtl, HUnit, template-haskell, vcs-revision >= 0.0.2
++-  Other-Modules: Tools.ColorMap Tools.SPlotTest Tools.SPlotTest Tools.StatePlot
+++  Other-Modules: Tools.ColorMap Tools.StatePlot Paths_splot
++   Main-Is: Tools/SPlotMain.hs
++   Ghc-Options: -O2 -rtsopts
