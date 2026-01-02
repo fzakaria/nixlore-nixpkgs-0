@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petsc: 3.24.2 -> 3.24.3
-Date: Fri, 02 Jan 2026 13:41:55 +0000
-Message-ID: <476239.patch.7622bb26ff5b@nixpkgs.nixlore.dev>
-In-Reply-To: <476239@nixpkgs.nixlore.dev>
-References: <476239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doggo: 1.1.2 -> 1.1.3
+Date: Fri, 02 Jan 2026 13:43:36 +0000
+Message-ID: <476207.c3705351466@nixpkgs.nixlore.dev>
+In-Reply-To: <476207@nixpkgs.nixlore.dev>
+References: <476207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476239/commits/7622bb26ff5bee22c52064b8e37840a818bb4e57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476207#issuecomment-3705351466
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/petsc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
-index 19724d8997fa..b17c45406c89 100644
---- a/pkgs/by-name/pe/petsc/package.nix
-+++ b/pkgs/by-name/pe/petsc/package.nix
-@@ -110,11 +110,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "petsc";
--  version = "3.24.2";
-+  version = "3.24.3";
- 
-   src = fetchzip {
-     url = "https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-${finalAttrs.version}.tar.gz";
--    hash = "sha256-cUd8hg+e9/IiJ9lUnxeTMg2lVMW77qV1CktTQKxL/qQ=";
-+    hash = "sha256-acrNcCTcjC4iLZD0lYvRhidnRTWsXs57XIQmZWKYIMg=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476207`
+Commit: [`c9993ff8871850468892ea74059c7c8ba931d4ea`](https://github.com/NixOS/nixpkgs/commit/c9993ff8871850468892ea74059c7c8ba931d4ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9993ff8871850468892ea74059c7c8ba931d4ea..pull/476207/head))
+Merge: [`2e1a1e0705cea9f08b7536c06f92360eb200b697`](https://github.com/NixOS/nixpkgs/commit/2e1a1e0705cea9f08b7536c06f92360eb200b697)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20658988713
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- doggo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- doggo
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- doggo
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- doggo
