@@ -1,30 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] cargo-codspeed: add hythera as maintainer
-Date: Fri, 02 Jan 2026 11:37:46 +0000
-Message-ID: <476212.patch.c60734ac00a5@nixpkgs.nixlore.dev>
-In-Reply-To: <476212@nixpkgs.nixlore.dev>
-References: <476212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-json: 0.21.0 -> 0.21.1
+Date: Fri, 02 Jan 2026 11:43:28 +0000
+Message-ID: <476213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212/commits/c60734ac00a5b8f14c4fe7d0c86d1206f31aae15
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-codspeed/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #475750.
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index 5386d18d150e..d4d3e62f35c1 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -61,6 +61,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       asl20
-     ];
-     mainProgram = "cargo-codspeed";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hythera ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476213
+base-commit: 42e40c66ce909aa87672abf848915796917ace60
