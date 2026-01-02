@@ -1,21 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "mse63" <mse63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: drop packages unmaintained upstream
-Date: Fri, 02 Jan 2026 16:38:03 +0000
-Message-ID: <476061.c3705743063@nixpkgs.nixlore.dev>
-In-Reply-To: <476061@nixpkgs.nixlore.dev>
-References: <476061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lichess-bot: 2025.12.23.1 -> 1.1.3
+Date: Fri, 02 Jan 2026 17:16:06 +0000
+Message-ID: <476085.c3705838751@nixpkgs.nixlore.dev>
+In-Reply-To: <476085@nixpkgs.nixlore.dev>
+References: <476085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061#issuecomment-3705743063
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476085#issuecomment-3705838751
+X-GitHub-Login: mse63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `backdown`
-- `checkpwn` 
-- `codemov`
-- `codevis`
-- `crabz`
+The tags in the lichess-bot git repo point to very old versions (8 years ago).
 
-I don't think they are going to get any updates upstream tho. We can keep them for now tho and I could check them now and then.
+The newer versions are on a bit of a rolling release with a bot that makes commit messages that increments the version after every commit or pull request. Will close this, and will see if I can fiddle with passthru.updateScript the next time I push an update.
