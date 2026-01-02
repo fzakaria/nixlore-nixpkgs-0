@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 0-unstable-2025-12-25 -> 0-unstable-2026-01-07
-Date: Fri, 02 Jan 2026 00:10:25 +0000
-Message-ID: <476080.patch.67e796e6822b@nixpkgs.nixlore.dev>
-In-Reply-To: <476080@nixpkgs.nixlore.dev>
-References: <476080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] units: fix GCC15 build and cleanup
+Date: Fri, 02 Jan 2026 00:17:35 +0000
+Message-ID: <476075.c3704260772@nixpkgs.nixlore.dev>
+In-Reply-To: <476075@nixpkgs.nixlore.dev>
+References: <476075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476080/commits/67e796e6822babedb4746444d74771facb2dd4b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476075#issuecomment-3704260772
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index e70d5ad09357..802806799660 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2025-12-25";
-+  version = "0-unstable-2026-01-07";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "91cdb0e2d574c64fae80d221f4bf09d5592e9ec2";
--    hash = "sha256-GKO35onS711ThCxwWcfuvbIBKXwriahGqs+WZuJ3v9E=";
-+    rev = "4fee4bd14b5e4178855ad0041df89fa44f3f2bea";
-+    hash = "sha256-DRhbz2dZaEmj5MgLFMXjEPfmKYfMG6LwNT9Bv8zeLPQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476075`
+Commit: `407114201534569793aad731f9438c25a23ed501`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- octavePackages.miscellaneous
+- units
+- units.info
+- units.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- octavePackages.miscellaneous
+- units
+- units.info
+- units.man
