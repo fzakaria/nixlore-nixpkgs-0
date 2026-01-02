@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] [Backport release-25.11] python3Packages.langchain*: security fix and updates; python3Packages.{uuid-utils,pymongo-search-utils}: init
-Date: Fri, 02 Jan 2026 22:09:15 +0000
-Message-ID: <475972.c3706305506@nixpkgs.nixlore.dev>
-In-Reply-To: <475972@nixpkgs.nixlore.dev>
-References: <475972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] {python3Packages.,}duckdb: 1.4.1 -> 1.4.3; update python hash in duckdb updateScript
+Date: Fri, 02 Jan 2026 22:14:45 +0000
+Message-ID: <475940.c3706313910@nixpkgs.nixlore.dev>
+In-Reply-To: <475940@nixpkgs.nixlore.dev>
+References: <475940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475972#issuecomment-3706305506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475940#issuecomment-3706313910
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,1624 +16,2679 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 475972`
-Commit: [`7827f4468876c6428439457faeac022c80593897`](https://github.com/NixOS/nixpkgs/commit/7827f4468876c6428439457faeac022c80593897) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7827f4468876c6428439457faeac022c80593897..pull/475972/head))
-Merge: [`c23c4ee4ec36e0b30240006b750d74c20e1d15b4`](https://github.com/NixOS/nixpkgs/commit/c23c4ee4ec36e0b30240006b750d74c20e1d15b4)
+Command: `nixpkgs-review pr 475940`
+Commit: [`cab8faf241319ef4d4a874da6bfe01b2306e0513`](https://github.com/NixOS/nixpkgs/commit/cab8faf241319ef4d4a874da6bfe01b2306e0513) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cab8faf241319ef4d4a874da6bfe01b2306e0513..pull/475940/head))
+Merge: [`6f74383051650429c761e573fbe55115c73c5dbd`](https://github.com/NixOS/nixpkgs/commit/6f74383051650429c761e573fbe55115c73c5dbd)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20667498438
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/20667503093
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
-nix-store -r --add-root nixpkgs-pr-475972-x86_64-linux \
+nix-store -r --add-root nixpkgs-pr-475940-x86_64-linux \
   --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
   --option trusted-public-keys '
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
   ' \
-  /nix/store/5f699z3h2rd3risw4p5q95p2r8k7z5yn-aider-chat-playwright-browser-help-bedrock-0.86.1 \
-  /nix/store/sjifz2k0rg1ah16zcr9vrsskasq992mz-aider-chat-playwright-browser-help-bedrock-0.86.1-dist \
-  /nix/store/h5bnjb3vsqd35wxkpbh5q8mglha1p1xm-aider-chat-bedrock-0.86.1 \
-  /nix/store/6g3bf0wnw4fdvk2f1b4hwwja2iqqz1m7-aider-chat-bedrock-0.86.1-dist \
-  /nix/store/9hrpx2w24wx8pv1pzdrbgfyg3qy4v17k-aider-chat-browser-0.86.1 \
-  /nix/store/91rfhjwklxa2bzdi85c4fr082k7ns605-aider-chat-browser-0.86.1-dist \
-  /nix/store/4fbz5abpcgx9nc7nhgd50h3164rfjwip-aider-chat-help-0.86.1 \
-  /nix/store/jr87llmkm2x88lb99zcp7qlbh9s5swns-aider-chat-help-0.86.1-dist \
-  /nix/store/756ydpymnfipllsr47cz9wy1scgf3i1d-aider-chat-playwright-0.86.1 \
-  /nix/store/hr2xh4bj52d25k7ywy6b288jnc5szp6n-aider-chat-playwright-0.86.1-dist \
-  /nix/store/ygg7apn15rnvxx0lsz7v4wwwwi15xzkl-aider-chat-0.86.1 \
-  /nix/store/ck8sq3lissxww9pi7xxys8nbjdkx1qx4-aider-chat-0.86.1-dist \
-  /nix/store/zmfwrsgjvkmglnwyaf6w8fa9mc53dhr5-alpaca-8.5.1 \
-  /nix/store/g8d9dx5iwhdlkgg2jk7bpnihnsb4d90v-python3.13-atopile-0.12.4 \
-  /nix/store/0gisycmnpwnj1phkbidw9z9g8d113gv7-python3.13-atopile-0.12.4-dist \
-  /nix/store/sv7bw2cyfilc8c3pyakpnjyjkz3x3s3y-python3.13-crewai-0.203.1 \
-  /nix/store/bcjwc1w4hkf59sfj88yd967pp2mw50gx-python3.13-crewai-0.203.1-dist \
-  /nix/store/yl158hrpll04xsz8wvw2nai81h7x3rh5-gnome-frog-1.6.0 \
-  /nix/store/s5idvnylc435hvdy1hrmhwgvm6fqchja-gpt-cli-0.4.3 \
-  /nix/store/1yigyjdm0plp4b8gdaf5lva5p1r5ri54-gpt-cli-0.4.3-dist \
-  /nix/store/ms6yxlmjkq9k5ll16v0hdakig781da7s-homeassistant-test-anthropic-2025.11.3 \
-  /nix/store/g4g9i9mk239yz77a3rkxrmfghqn9h16p-homeassistant-test-tami4-2025.11.3 \
-  /nix/store/f0ckij6hzlx7icbi1vfrphhhc03fsz0v-lacus-1.14.0 \
-  /nix/store/d0hq4gx06sn12bfy69r75xq2f1l1c4g9-lacus-1.14.0-dist \
-  /nix/store/rzwmspwx5aacb8s330viyabg184w37ak-python3.13-langgraph-cli-0.4.7 \
-  /nix/store/ha182ajpxmmhh1yhn8fv6pclly8alhds-python3.13-langgraph-cli-0.4.7-dist \
-  /nix/store/95j5j91xpcsx7fpbi9q140d0dc94qz7z-mcp-nixos-1.0.3 \
-  /nix/store/6s4lbbxycwmkyjh0c4fh9kirw5fhb8n5-mcp-nixos-1.0.3-dist \
-  /nix/store/7dcyqfmahs78hhfkzr4j516gvrsrmnbq-python3.13-mlflow-3.3.1 \
-  /nix/store/78b0qbf5jjidhxzb5qv56p8d5czrxnv4-python3.13-mlflow-3.3.1-dist \
-  /nix/store/ing9679qdrwxqc4x99zbk9kdxvgcax9r-newelle-1.0.1 \
-  /nix/store/vd4imniwf3bgl8ygacq4h4hcljnjq64s-python3.13-open-interpreter-0.4.2 \
-  /nix/store/bs45dwys02n6s10iaccis19f8pd81hnn-python3.13-open-interpreter-0.4.2-dist \
-  /nix/store/3c6bq2wgpbwj368c4wzzd2lhc8hi3l2c-open-webui-0.6.38 \
-  /nix/store/gd7w2vdfp8rzvv2q7asxd8f21k831ggr-open-webui-0.6.38-dist \
-  /nix/store/kcklk0m0cib1nd19hqkv9isl1spllsb8-pentestgpt-unstable-2023-06-27 \
-  /nix/store/ipk8aq2k929i926l9yhavrwysnv3x6pr-pentestgpt-unstable-2023-06-27-dist \
-  /nix/store/pm3ssqmgny2rp6i8j3yir6ajwak3msny-python3.12-anthropic-0.75.0 \
-  /nix/store/6q2x537h1ryp1zpsld5641nqilwdj88r-python3.12-anthropic-0.75.0-dist \
-  /nix/store/fqx9f1xf3k6zqgj2gsvshq9khm1d475g-python3.12-chatlas-0.13.2 \
-  /nix/store/1l6yyn3drin8qjq78mr2zz2y5p4g8c1q-python3.12-chatlas-0.13.2-dist \
-  /nix/store/78b586ajpbi8a39ava5ygg4jbfgiirr0-python3.12-chromadb-1.3.5 \
-  /nix/store/sxsjwz9czyj0qycablhljjn322faxngv-python3.12-chromadb-1.3.5-dist \
-  /nix/store/lz50wx4l5cv16q1qysmy6zq77psmgnw0-python3.12-crewai-0.203.1 \
-  /nix/store/m6wvxipdq42km82ykk4bid4rr670idan-python3.12-crewai-0.203.1-dist \
-  /nix/store/77jsm3fv6gh9di66g6rhs60xwiblrxm8-python3.12-databricks-sdk-0.67.0 \
-  /nix/store/hqsrj30k1hci2apqmgx19khf9lqzd9mq-python3.12-databricks-sdk-0.67.0-dist \
-  /nix/store/37v7j9x1188dkcpzclf3jlnyfvl1vv2d-python3.12-google-genai-1.54.0 \
-  /nix/store/m9h6jwxzg25r4ackv7dnic0qc5rx3crs-python3.12-google-genai-1.54.0-dist \
-  /nix/store/jr1ld6c2ki4rjg1c5n7z4b6yvc0h2zj2-python3.12-great-tables-0.20.0 \
-  /nix/store/5llk9xs42miis0a169m12cc9fxgblnf3-python3.12-great-tables-0.20.0-dist \
-  /nix/store/r9a9nq3nvzr7qyyd302lyjswrjyb36jp-python3.12-groq-1.0.0 \
-  /nix/store/bkdr0wp450prqdfw11w80m9yd06iac34-python3.12-groq-1.0.0-dist \
-  /nix/store/zbhz3vlg3w1hhs0r6d4n5f04ggzv5kw7-python3.12-instructor-1.11.3 \
-  /nix/store/132znpi8v3vs1cw3fryslzpq7f9y1pyg-python3.12-instructor-1.11.3-dist \
-  /nix/store/bmxfjpwwkcvkg7qz2hnwig8cjfgf981y-python3.12-jupysql-plugin-0.4.5 \
-  /nix/store/9kp8ib5dxqrsq1j8sy7nd79j1qx7a7b4-python3.12-jupysql-plugin-0.4.5-dist \
-  /nix/store/igabjzckyi4dhzvj3zzwfjsai7wh7557-python3.12-jupysql-0.11.1 \
-  /nix/store/jbljymhfhk5kmajlnr68qm1l30a4r5qm-python3.12-jupysql-0.11.1-dist \
-  /nix/store/ppr5myxcdni1yv43zwydcvk848l69nlz-python3.12-kserve-0.16.0 \
-  /nix/store/njlr1pr8lfqwvcwil4f18faw7a4y2gq4-python3.12-kserve-0.16.0-dist \
-  /nix/store/4a24ccjka2is80bdxzrd70fz7x11g5sc-python3.12-lacuscore-1.20.1 \
-  /nix/store/r4zc4ljb3lqdkh63s7hhab84ciacz6ai-python3.12-lacuscore-1.20.1-dist \
-  /nix/store/rawggcyxr5kvzsm8rvfafs2qrkqahy90-python3.12-langchain-anthropic-1.3.0 \
-  /nix/store/7hx562m2hmnq4ql2rbqhxry3r2vz2nvq-python3.12-langchain-anthropic-1.3.0-dist \
-  /nix/store/n20243696fmkk5jmbivb9gnbk6vdnryp-python3.12-langchain-aws-1.1.1 \
-  /nix/store/kqr0lk9qbj5r8v6s9jwf6n1w9m5jxdkf-python3.12-langchain-aws-1.1.1-dist \
-  /nix/store/kmjha06magxzn71l5g4khhn9zm1ngs9g-python3.12-langchain-azure-dynamic-sessions-0.2.0 \
-  /nix/store/1c1dxvanai2s25axqjpfzc6zqpa9qx6b-python3.12-langchain-azure-dynamic-sessions-0.2.0-dist \
-  /nix/store/7w7hf4nglhbv886wvcirq8k0ybrf7m9z-python3.12-langchain-chroma-1.0.0 \
-  /nix/store/fq4xd8jbgpd0acywkb26jmzfv3m8c6s1-python3.12-langchain-chroma-1.0.0-dist \
-  /nix/store/7950xiisb73y35x8kzpv1dbilqmfikjv-python3.12-langchain-classic-1.0.1 \
-  /nix/store/nrff3qs70163p6j4li10pk5hwlghw0j6-python3.12-langchain-classic-1.0.1-dist \
-  /nix/store/sjfj9i3pj17rcmg9rjslb858dcvlvwb5-python3.12-langchain-community-0.4.1 \
-  /nix/store/hmw89m11cf0br99f0mkjm1bl1abbqqcy-python3.12-langchain-community-0.4.1-dist \
-  /nix/store/x7l9h8p5z2xf1rwjymmsisgkvn0n9j6j-python3.12-langchain-core-1.2.5 \
-  /nix/store/w5l75sf48gfzimcwlhbvzp0h16ga361z-python3.12-langchain-core-1.2.5-dist \
-  /nix/store/rwn1g7pg5xrwac39lbvvipyk4d4bj3sp-python3.12-langchain-deepseek-1.0.1 \
-  /nix/store/a7fd9ryg49kai454gx5c4h08wr49vz5l-python3.12-langchain-deepseek-1.0.1-dist \
-  /nix/store/gbzr03rgx39awarf2nz7pil2k0rw2mm6-python3.12-langchain-experimental-0.4.0 \
-  /nix/store/wqrz8nv0in4qhrvc8snjshij06jflvq9-python3.12-langchain-experimental-0.4.0-dist \
-  /nix/store/k423xj3g4p90l4z3srm0d66r9rbb6rkq-python3.12-langchain-fireworks-1.1.0 \
-  /nix/store/rvdqz7p06z4xizfhpsmp9vq3wlpbb7rg-python3.12-langchain-fireworks-1.1.0-dist \
-  /nix/store/d8z4nhlmni5qvd994qf1h00ip0d277md-python3.12-langchain-google-genai-4.1.1 \
-  /nix/store/1r448xz23izkkb48083ypp3w36dy1y3w-python3.12-langchain-google-genai-4.1.1-dist \
-  /nix/store/5n9hhxb28i0phlfsdjzxfk8wgirbxvb4-python3.12-langchain-groq-1.1.1 \
-  /nix/store/7qnfzmqxcgbwb5l4h85xcbdxv5r7q81y-python3.12-langchain-groq-1.1.1-dist \
-  /nix/store/hb5frk2wdgq9iynmjbq7gkjxwkwjhn62-python3.12-langchain-huggingface-1.2.0 \
-  /nix/store/9yizbf55pv0d7j2nayrvqk2pn1pcxml3-python3.12-langchain-huggingface-1.2.0-dist \
-  /nix/store/jaywffkn894ycb0bhkl1x02z8l2l3kyn-python3.12-langchain-mistralai-1.1.1 \
-  /nix/store/arc2aif5b1w8lddsyv93kwxzjsm2m159-python3.12-langchain-mistralai-1.1.1-dist \
-  /nix/store/cf4i5087vn5s95l5ixknr4q69xfm28c0-python3.12-langchain-mongodb-0.8.0 \
-  /nix/store/3y7nvgwp4r2czw74a3v57sq83bigbpbq-python3.12-langchain-mongodb-0.8.0-dist \
-  /nix/store/i2kdlb39gllmsflj8p7g3wvim4qv6iw9-python3.12-langchain-ollama-1.0.0 \
-  /nix/store/p58jv514hvym9njn1j1dk7p7yzkah56w-python3.12-langchain-ollama-1.0.0-dist \
-  /nix/store/q5kw8j9kxg6wz8z54f6q076gvy5i181f-python3.12-langchain-openai-1.1.6 \
-  /nix/store/hdpg4zwja9lc8pcpqj4s8bi11v8fhpjr-python3.12-langchain-openai-1.1.6-dist \
-  /nix/store/49pv1cdlbqpyzfc0j4mav4g292p215mw-python3.12-langchain-perplexity-1.0.0 \
-  /nix/store/sxkwklviqrvz0g34nr57d5bqz93b2qkf-python3.12-langchain-perplexity-1.0.0-dist \
-  /nix/store/ck1ghzffl434shmddiypggddyj35nbkx-python3.12-langchain-tests-1.1.2 \
-  /nix/store/gx66nk6i8ydmia3g5rrci9ajrxdkk12a-python3.12-langchain-tests-1.1.2-dist \
-  /nix/store/8kw3azzjdl05xbn4jlwz9dqjq7hl8v1i-python3.12-langchain-text-splitters-1.1.0 \
-  /nix/store/p1n5185sl51zg6af44zj1r8xb79w4w6m-python3.12-langchain-text-splitters-1.1.0-dist \
-  /nix/store/lr9gysr98z7lsvgpx7j79np0si0nnw84-python3.12-langchain-1.2.0 \
-  /nix/store/cvkybgxb2ja4yfg0l6cidcg220yal2ak-python3.12-langchain-xai-1.1.0 \
-  /nix/store/lkqdaw1r9siwm0gfznlmzyhbm8yb2dbf-python3.12-langchain-xai-1.1.0-dist \
-  /nix/store/ksrsi3lj9lix4skghs17vmabj9gm3nql-python3.12-langchain-1.2.0-dist \
-  /nix/store/vj53fvskkir95wx9prpb0m2cz7xchz49-python3.12-langgraph-checkpoint-mongodb-0.3.0 \
-  /nix/store/8rs44fkvshk7s2cwf478ca1m3i8dfi36-python3.12-langgraph-checkpoint-mongodb-0.3.0-dist \
-  /nix/store/bj0pny2gb9lj62mngmhjzicvv55dclmg-python3.12-langgraph-checkpoint-postgres-3.0.0 \
-  /nix/store/m8mh3dan9cj7m7h6hmvqdr74l0508y15-python3.12-langgraph-checkpoint-postgres-3.0.0-dist \
-  /nix/store/7bp4387k0g7vfm4n2f3ladbwza87p5wg-python3.12-langgraph-checkpoint-sqlite-3.0.0 \
-  /nix/store/0c55447nq8372niz1zrccvq87zaz4r5b-python3.12-langgraph-checkpoint-sqlite-3.0.0-dist \
-  /nix/store/vn8ah8lk846rxqqifa9bl3zs71ld8fk0-python3.12-langgraph-checkpoint-3.0.0 \
-  /nix/store/w0xnwcqlkdj45yms717x8ksiaz50fxfw-python3.12-langgraph-checkpoint-3.0.0-dist \
-  /nix/store/cav9vh7rdi92mhg5lrifkl73zx653xj5-python3.12-langgraph-cli-0.4.7 \
-  /nix/store/m25z0jkiy2zlxwwgkyzmy171nskd0rw1-python3.12-langgraph-cli-0.4.7-dist \
-  /nix/store/lnr6sninq5xcqal9sjx6hwxqin41y53p-python3.12-langgraph-prebuilt-1.0.5 \
-  /nix/store/b39kd5i2yg1gp6n5kxshlrgr3zvkdj8y-python3.12-langgraph-prebuilt-1.0.5-dist \
-  /nix/store/z02p1fgral4cyrfbsc660hflmg2iz1mf-python3.12-langgraph-runtime-inmem-0.18.0 \
-  /nix/store/1q20rxy9cgjfivpgivpzfnf7mv5msb7f-python3.12-langgraph-runtime-inmem-0.18.0-dist \
-  /nix/store/48ajdll6ymbs7ianbqk7npign2p7zpnd-python3.12-langgraph-sdk-0.3.1 \
-  /nix/store/v9j514mzsx17454p655lfvshflbx4wyy-python3.12-langgraph-sdk-0.3.1-dist \
-  /nix/store/6r7my1wiawak65mb9bvg73zps7p68pc1-python3.12-langgraph-store-mongodb-0.1.1 \
-  /nix/store/5r7w1lr838143sdm475xka19nl2rdcy9-python3.12-langgraph-store-mongodb-0.1.1-dist \
-  /nix/store/5pdapnchb88wzwi2b1vsy9qa5jj6dinm-python3.12-langgraph-1.0.5 \
-  /nix/store/4a2v4vjjk387k3v7jdx2lwh5nffxm5kp-python3.12-langgraph-1.0.5-dist \
-  /nix/store/yagddiy7s5vzsyak5jg03c5nzd8vx8sq-python3.12-langsmith-0.4.41 \
-  /nix/store/4lm89vys20lpy09vv00160zrfvi52aff-python3.12-langsmith-0.4.41-dist \
-  /nix/store/d1bb9ykiy57rkm3dwjfzyrc4k2cz2pig-python3.12-llama-index-cli-0.5.3 \
-  /nix/store/6l0i32cjxahy7zjkm6xicc7kpjnhb18w-python3.12-llama-index-cli-0.5.3-dist \
-  /nix/store/hm2dd77k3ncfw27hqvxyhpbj6820dfx4-python3.12-llama-index-vector-stores-chroma-0.5.3 \
-  /nix/store/1rh2jgr651hiv6j9mn20fnnk60079n33-python3.12-llama-index-vector-stores-chroma-0.5.3-dist \
-  /nix/store/5rx5kdka34llbvjap00bngmgw3ywg2s6-python3.12-llama-index-0.14.8 \
-  /nix/store/a5kifyxlj5jd3ld1syawsc8b6zazv5fc-python3.12-llama-index-0.14.8-dist \
-  /nix/store/dxffysm5b3h4cvklp8r176avwli87kww-python3.12-llm-anthropic-0.20 \
-  /nix/store/8wgv5xvh4iv8ygqckfrcycifjrs7ckg0-python3.12-llm-anthropic-0.20-dist \
-  /nix/store/g2vhhjv6j7znfdh4jp4p0ffibkvnh1wh-python3.12-llm-groq-0.9 \
-  /nix/store/gasgp9fadiklm415xwbxiq6n29r7lwmn-python3.12-llm-groq-0.9-dist \
-  /nix/store/ahisw6s97sbakvv97m3gmms7phhqg607-python3.12-markitdown-0.1.3 \
-  /nix/store/spm9fyc7zmmn3v0vrq20yq4qx23xbm56-python3.12-markitdown-0.1.3-dist \
-  /nix/store/1df0cz2kg981f0k5rkxmmdczkacan1cb-python3.12-mlflow-3.3.1 \
-  /nix/store/4v9zns0bcix5ialx5i7c63xh38hsj5bl-python3.12-mlflow-3.3.1-dist \
-  /nix/store/i8dk0mmnpbfr67wggxxfxjvr8bj9xyd5-python3.12-mmcv-2.2.0 \
-  /nix/store/s0k550z0cazr1xxsfc874crq4lb6sxqn-python3.12-mmcv-2.2.0-dist \
-  /nix/store/ai654ys7ni57ybb9k3dj6f0xddzi7zza-python3.12-mmengine-0.10.7 \
-  /nix/store/a65axb8n8dx1h4q3a02hbkl09m9vwnqw-python3.12-mmengine-0.10.7-dist \
-  /nix/store/rcwic1mzdxrx84gzbfvzgl4lw79l6wgq-python3.12-open-interpreter-0.4.2 \
-  /nix/store/b5bz3gsb9cxwjzp0bn5b0brzvxz00fp8-python3.12-open-interpreter-0.4.2-dist \
-  /nix/store/p1g19v2qldpqiqkla0spkv4cq4ppwycd-python3.12-outlines-1.2.3 \
-  /nix/store/bm94yw2rysikzzdfmbs34kxgcvc3qkdd-python3.12-outlines-1.2.3-dist \
-  /nix/store/q0zpjiqrs7cmyrv4dkjmwif5ih7142vs-python3.12-ploomber-core-0.2.27 \
-  /nix/store/kfv3bidbgg052xsr21c3hs66x1wknf0p-python3.12-ploomber-core-0.2.27-dist \
-  /nix/store/wb80xrssak64xkg42631dj85jzdyrnfm-python3.12-ploomber-extension-0.1.1 \
-  /nix/store/y46gf6djmkvklxab8w2gpq2p15jckgrn-python3.12-ploomber-extension-0.1.1-dist \
-  /nix/store/w6mpkwi3gvb772l40ajby5pnl52g6r86-python3.12-posthog-6.7.0 \
-  /nix/store/gpmx8syjrvhjmhczf8z9fy0gfsyig3av-python3.12-posthog-6.7.0-dist \
-  /nix/store/ds55lnh2a9n0w9n0pvh28a710yy3689x-python3.12-pymongo-search-utils-0.1.0 \
-  /nix/store/l1s57if0al3zw20aqdpn4z890ly49g0c-python3.12-pymongo-search-utils-0.1.0-dist \
-  /nix/store/ablav4iqn1c3xchlj5765cilm8dk76jj-python3.12-pypasser-0.0.5 \
-  /nix/store/h59srks0lq1z62qwpcirfca7j5c46n41-python3.12-pypasser-0.0.5-dist \
-  /nix/store/c96d01xnmnpbxkk60cmn09kl29apia9d-python3.12-sagemaker-mlflow-0.1.1 \
-  /nix/store/zg1gq7m3wha3ls0d4jpxpp2brfyblv3a-python3.12-sagemaker-mlflow-0.1.1-dist \
-  /nix/store/vrsvh6i5h108xvxb0hd4cvaf7r3a1118-python3.12-shiny-1.5.0 \
-  /nix/store/kc48nwjg5rq0p6qh7dj7ansa3p8invgv-python3.12-shiny-1.5.0-dist \
-  /nix/store/dgvw93sr6dvsjshaqa9la7xfrkmsz91g-python3.12-speechrecognition-3.14.3 \
-  /nix/store/kbmd2mxl9sajclqdwjxic0halk5384vi-python3.12-speechrecognition-3.14.3-dist \
-  /nix/store/5vn5pp4ikfr5864y19xn3i498i4r029g-python3.12-tami4edgeapi-3.0 \
-  /nix/store/1hdqlkhgqhcq89rxvpk421dgcg5xmqgk-python3.12-tami4edgeapi-3.0-dist \
-  /nix/store/98ylw5jdngiw1y2gay0q7pp0px72n50j-python3.12-torchrl-0.10.1 \
-  /nix/store/d6dbhaz9ay0shnjr02s3lk8gjq0kg4gw-python3.12-torchrl-0.10.1-dist \
-  /nix/store/1d9n7ncw94vfggcxkm4vy1sfcsi7ynn1-python3.12-torchtune-0.6.1 \
-  /nix/store/wl4kmvr67xrms3pfj556y2blcvbs20qy-python3.12-torchtune-0.6.1-dist \
-  /nix/store/w1knr662blsiddvvfqpws39sspq7fv77-python3.12-uuid-utils-0.12.0 \
-  /nix/store/fa5jmimjcbw2m43vr2fqmklvrglbx1vg-python3.12-uuid-utils-0.12.0-dist \
-  /nix/store/1vqrm9hpvp8m5w68bfzcyadx0q4kp2zv-python3.13-anthropic-0.75.0 \
-  /nix/store/b2ysjp0rwf86rpff7vr8g68dbqdd5dqy-python3.13-anthropic-0.75.0-dist \
-  /nix/store/iqkk9zjqkcwd16y3qm7xbywkzgb40xjn-python3.13-chatlas-0.13.2 \
-  /nix/store/g1d0vgxsz29schl48zxf16k8l5nrjphz-python3.13-chatlas-0.13.2-dist \
-  /nix/store/c77v2ihc7yv4abcfvigdbgkcqq1blgb6-python3.13-chromadb-1.3.5 \
-  /nix/store/97nw2hhb6pddx29ghf0q7xv3w751h568-python3.13-chromadb-1.3.5-dist \
-  /nix/store/ipx3i1pywr91r138jgsv296nqlrqq0i0-python3.13-databricks-sdk-0.67.0 \
-  /nix/store/yyq50znazngg645z5zb4h715anrfjlb3-python3.13-databricks-sdk-0.67.0-dist \
-  /nix/store/8gxllk3w4803mgdqj465na836i39vnqr-python3.13-google-genai-1.54.0 \
-  /nix/store/bmcw46614bkz2rf6x5ps4i2v2i2xymhv-python3.13-google-genai-1.54.0-dist \
-  /nix/store/97n9vc6ccxwrgzlrhkhqfn80dxz4ld1b-python3.13-great-tables-0.20.0 \
-  /nix/store/r7sm8dzc23fd2vflpbgpw7y27nmxbqqp-python3.13-great-tables-0.20.0-dist \
-  /nix/store/79r77p3yfqisnkrxxnar0kf5iqx9fgxh-python3.13-groq-1.0.0 \
-  /nix/store/xklybk2fl030q6zkzd01v13fhklwd781-python3.13-groq-1.0.0-dist \
-  /nix/store/1w9xakdbkb15rslp896pi7fc3k02mgjw-python3.13-instructor-1.11.3 \
-  /nix/store/2vd4v1j7fzdyj0kycfrkmi20y9964n72-python3.13-instructor-1.11.3-dist \
-  /nix/store/r87pyl5bdglhdimz3snd74yr17kfl0q0-python3.13-jupysql-plugin-0.4.5 \
-  /nix/store/1zmqzsjh4j7iadzyn84lmwjn8vxjndpr-python3.13-jupysql-plugin-0.4.5-dist \
-  /nix/store/q3lyjz2mxh51m75fcbhyvya9lrwmzx5n-python3.13-jupysql-0.11.1 \
-  /nix/store/dl47jb8h94ymzmwlf56gsgpf7hlml3d9-python3.13-jupysql-0.11.1-dist \
-  /nix/store/igjc9zjl65acvm2q15lbgjk2yzkiacy9-python3.13-kserve-0.16.0 \
-  /nix/store/hghrg55kfhqxcrdard3sgd980mfd5y5i-python3.13-kserve-0.16.0-dist \
-  /nix/store/dirwlzpriqbb06ah44ihslk82c7sg34a-python3.13-lacuscore-1.20.1 \
-  /nix/store/9i8n3dj5njwhvmdsm596r17mg854vr16-python3.13-lacuscore-1.20.1-dist \
-  /nix/store/x93zjv8y2m14mllb4nw55cvni5i17833-python3.13-langchain-anthropic-1.3.0 \
-  /nix/store/7f3m3qjs90ci6dql8dqhwhla1yqvs5n2-python3.13-langchain-anthropic-1.3.0-dist \
-  /nix/store/jp795bbd67rcm10q5mp268k10bws3y0w-python3.13-langchain-aws-1.1.1 \
-  /nix/store/kas4p9qi0jv8d2wc4zcyg7g6mdp28nab-python3.13-langchain-aws-1.1.1-dist \
-  /nix/store/frs0fljc4xikcapbz0i4mw27xyy1ackg-python3.13-langchain-azure-dynamic-sessions-0.2.0 \
-  /nix/store/0snxqvfkd71vq9j2navvapd9lb5bsk1y-python3.13-langchain-azure-dynamic-sessions-0.2.0-dist \
-  /nix/store/isjw3qfznylxd2rs9hwb5jiz47khhgnl-python3.13-langchain-chroma-1.0.0 \
-  /nix/store/nsjiqdnc9y59phm7ly03qd4030d447q5-python3.13-langchain-chroma-1.0.0-dist \
-  /nix/store/31piy3g338rczi5z1lwmmd2vvkqqx7k8-python3.13-langchain-classic-1.0.1 \
-  /nix/store/xmpymqd1r92fagcn3csyxmzh5pcl663h-python3.13-langchain-classic-1.0.1-dist \
-  /nix/store/ncg6fwxjahbkhiz0q5346vg3cdgg9div-python3.13-langchain-community-0.4.1 \
-  /nix/store/q5ylcca1r8qxr6866nv0030df669apml-python3.13-langchain-community-0.4.1-dist \
-  /nix/store/s39nqdxdw8d529lbyl2v2cqkb3g2r53z-python3.13-langchain-core-1.2.5 \
-  /nix/store/185sf3c27hgn89mvpi8w6xinm9jg060i-python3.13-langchain-core-1.2.5-dist \
-  /nix/store/v9jqaza4ldzc7vx1h1j2idz7s9dqaqkr-python3.13-langchain-deepseek-1.0.1 \
-  /nix/store/ynqydmg0nq26rpbif3nxisypwy88jc6v-python3.13-langchain-deepseek-1.0.1-dist \
-  /nix/store/5bfixri75w59a5cnr0wkbjbamnra0qxl-python3.13-langchain-experimental-0.4.0 \
-  /nix/store/mfzcspn62ddkl0rabk24c63jp6pivffs-python3.13-langchain-experimental-0.4.0-dist \
-  /nix/store/ggjxd5jhbwk3vqjd9am7jm2acvv818bz-python3.13-langchain-fireworks-1.1.0 \
-  /nix/store/a1k4b7p6fjxanphsas1pmirgwrj26b55-python3.13-langchain-fireworks-1.1.0-dist \
-  /nix/store/494l1xcvsipkyk3wily100qnplsr53yj-python3.13-langchain-google-genai-4.1.1 \
-  /nix/store/ydz1fqaw1bcr0570fwkcbaf8203qrw1r-python3.13-langchain-google-genai-4.1.1-dist \
-  /nix/store/jhhjzyhdhvry1bwjr0sg2zzxrmxpvdjl-python3.13-langchain-groq-1.1.1 \
-  /nix/store/i993yp0hvznn2cdznvvz0pn8h9xl9bin-python3.13-langchain-groq-1.1.1-dist \
-  /nix/store/pxhl0sln7ym1z7507yfxj51cclm6vkzr-python3.13-langchain-huggingface-1.2.0 \
-  /nix/store/d51wl94xmfd9dvznswr30yifx8ablv48-python3.13-langchain-huggingface-1.2.0-dist \
-  /nix/store/4wksr9111kc3gfzbxzw1rcrlgzszv4w7-python3.13-langchain-mistralai-1.1.1 \
-  /nix/store/ivn8rp9smdsnrzn4mp5yw6y1qw4hq71r-python3.13-langchain-mistralai-1.1.1-dist \
-  /nix/store/rbd4y484n13yrdk0n19lqmj26q382cbh-python3.13-langchain-mongodb-0.8.0 \
-  /nix/store/kpas3zvz1vb9mdlcfn9v815sq73j9c5n-python3.13-langchain-mongodb-0.8.0-dist \
-  /nix/store/c32zjb5cxnsjirqwqf7bp6rhd23by8z1-python3.13-langchain-ollama-1.0.0 \
-  /nix/store/x5h20p9p6l93ry2w66l48lg1ww3xknp0-python3.13-langchain-ollama-1.0.0-dist \
-  /nix/store/5figj30wfzc9psggw8xsfs6sa40aq124-python3.13-langchain-openai-1.1.6 \
-  /nix/store/3jrhg1avqq730m8dw9rpipj9j2j5p7an-python3.13-langchain-openai-1.1.6-dist \
-  /nix/store/956m21d1922ajvcivcj5jgbfx5k6l97q-python3.13-langchain-perplexity-1.0.0 \
-  /nix/store/i6gv1slnlghmhpyl9w7556s2dadpksnk-python3.13-langchain-perplexity-1.0.0-dist \
-  /nix/store/7mp1ni47s8z1ajbivglb28j7fdfvadnf-python3.13-langchain-tests-1.1.2 \
-  /nix/store/a42a6f5171dk3ci2ymbfc9q2cg38snhg-python3.13-langchain-tests-1.1.2-dist \
-  /nix/store/iz8mw9ax11rpbbkgrxgd70zwd92bqnyv-python3.13-langchain-text-splitters-1.1.0 \
-  /nix/store/z1ky4ndny0hpqlk9r5qi7nw8agczsbkz-python3.13-langchain-text-splitters-1.1.0-dist \
-  /nix/store/aq65s5p5r66a26wh93a696n2hk6nyfg6-python3.13-langchain-1.2.0 \
-  /nix/store/217pf5cp4m0sznyj7hmr2l4plvjlzsq2-python3.13-langchain-xai-1.1.0 \
-  /nix/store/5q7hi0bnjjfv491z4k32g105nba1chnv-python3.13-langchain-xai-1.1.0-dist \
-  /nix/store/8qcacq1yjrilayv332hxxmhdnpbrdjin-python3.13-langchain-1.2.0-dist \
-  /nix/store/vb1c953809v44v4yifai9f4gvqw2m7wp-python3.13-langgraph-checkpoint-mongodb-0.3.0 \
-  /nix/store/x0djffd3phcsj6bqwchlihaa6mj8c5ls-python3.13-langgraph-checkpoint-mongodb-0.3.0-dist \
-  /nix/store/p5gza0rbq01qma0mi3gfvkmz3l6ai669-python3.13-langgraph-checkpoint-postgres-3.0.0 \
-  /nix/store/vxa7yikpzxpr3drh0ddac4rjjzgiw2hz-python3.13-langgraph-checkpoint-postgres-3.0.0-dist \
-  /nix/store/04yg1xxar89s57rsg2dvrrpa8pn0rl51-python3.13-langgraph-checkpoint-sqlite-3.0.0 \
-  /nix/store/qirp8lp1jhx2jqnphgg618bz1vpxil6a-python3.13-langgraph-checkpoint-sqlite-3.0.0-dist \
-  /nix/store/31rnciyhkbs20a764d08sl1r3czk3fb2-python3.13-langgraph-checkpoint-3.0.0 \
-  /nix/store/xyqbvglvgbnb1wqvndg56vrjai63pc2v-python3.13-langgraph-checkpoint-3.0.0-dist \
-  /nix/store/s1lc7rbb3a4vpyg5sg3dggqh42za2gb3-python3.13-langgraph-prebuilt-1.0.5 \
-  /nix/store/q062k98vr7lc3jlc5x8kxl0q55n9fvix-python3.13-langgraph-prebuilt-1.0.5-dist \
-  /nix/store/8a0va98sjhynx4059qa59f21wb57a9dd-python3.13-langgraph-runtime-inmem-0.18.0 \
-  /nix/store/pk859f1fxz5zg1vzb4wf3qgl2j3z5jav-python3.13-langgraph-runtime-inmem-0.18.0-dist \
-  /nix/store/w194dniyixyi7l5l74dd53d7px57ixqb-python3.13-langgraph-sdk-0.3.1 \
-  /nix/store/z6m0pbzvm8cxl7jnb39927pm8089wzjk-python3.13-langgraph-sdk-0.3.1-dist \
-  /nix/store/xcc73g75cpxr6kb2c4m75l2i2jy3d19c-python3.13-langgraph-store-mongodb-0.1.1 \
-  /nix/store/53rik8imnpjq37f9r7wjll1alnpl6hxc-python3.13-langgraph-store-mongodb-0.1.1-dist \
-  /nix/store/m8mz28rnc69xad1aww9g5n8cc9lr4gr6-python3.13-langgraph-1.0.5 \
-  /nix/store/bz8qgxh4zg2z05ir53ywl9fl3bjkwp2p-python3.13-langgraph-1.0.5-dist \
-  /nix/store/x1fdxmf6hhs2r6hbikfn07dlri4xn68s-python3.13-langsmith-0.4.41 \
-  /nix/store/j0b1372f609r5xh211maifygpj2jkpbs-python3.13-langsmith-0.4.41-dist \
-  /nix/store/x1ihdrhhmg58v1spn8f0y1d9gwh37gj4-python3.13-llama-index-cli-0.5.3 \
-  /nix/store/wjg7fyp4hb9l73sibn2zd4nyxq0b1czf-python3.13-llama-index-cli-0.5.3-dist \
-  /nix/store/r7ayz71r1yvdyhyii8h9s7fdg3hb05mp-python3.13-llama-index-vector-stores-chroma-0.5.3 \
-  /nix/store/39zybshgjrr10ygafjqh3w22a0n74sli-python3.13-llama-index-vector-stores-chroma-0.5.3-dist \
-  /nix/store/qxb4c8v70adhvkli42rm7vpvsmwsnwh6-python3.13-llama-index-0.14.8 \
-  /nix/store/xnyif9111rnzj6p6vzaalzbdz16ghsa3-python3.13-llama-index-0.14.8-dist \
-  /nix/store/bsm0ja52nwgi1hv3kqdwdh7z1xna33gw-python3.13-llm-anthropic-0.20 \
-  /nix/store/krhnsk5r21i89149pd101ma7xh3a77s6-python3.13-llm-anthropic-0.20-dist \
-  /nix/store/95cy35mnm6yxbycwbxnf5nacxxghr0yq-python3.13-llm-groq-0.9 \
-  /nix/store/ajyyzfzml9ljijij4sv1xnqxd7mk337j-python3.13-llm-groq-0.9-dist \
-  /nix/store/bapcnpskzlyk3fwgrpcslpdh1gq58301-python3.13-markitdown-0.1.3 \
-  /nix/store/3bb8yzldv598y54k11wymsk5946h7vzd-python3.13-markitdown-0.1.3-dist \
-  /nix/store/nzf1ffl26ivl0sggycvbgp5i2c8ypc3c-python3.13-mlflow-3.3.1 \
-  /nix/store/i6yb7l3ag2gkvn0c72h18pn87wr9adrp-python3.13-mlflow-3.3.1-dist \
-  /nix/store/imz8bhx3mq1mipfb9r955wqc61gl01hb-python3.13-mmcv-2.2.0 \
-  /nix/store/l92glx32lb7lhsgfz6rzjpfxrdz9p58f-python3.13-mmcv-2.2.0-dist \
-  /nix/store/zzxpmsih6gy86yxgrhw2ydn1bp3aabz2-python3.13-mmengine-0.10.7 \
-  /nix/store/25wqc55hb4i0haq19s14yx6kk5y3k07m-python3.13-mmengine-0.10.7-dist \
-  /nix/store/7yq518as66v60qyzhw3gz45k8smgi7il-python3.13-outlines-1.2.3 \
-  /nix/store/fhssym394lyi2r8dlkkj4v7vmkf4c7fg-python3.13-outlines-1.2.3-dist \
-  /nix/store/q841rd6pwyhqnrq4wfqmifndf3v4qwyy-python3.13-ploomber-core-0.2.27 \
-  /nix/store/j55pv2yvaf42j78bhx09mk2w62wlsjgc-python3.13-ploomber-core-0.2.27-dist \
-  /nix/store/liwagv7py89l00i1ihwxhc8143z7r1wp-python3.13-ploomber-extension-0.1.1 \
-  /nix/store/1dlb9z1lra3x90vmn334ila8kxcmv1zx-python3.13-ploomber-extension-0.1.1-dist \
-  /nix/store/lpkn8gdrwgxi6044qgf0n8iylzyppk89-python3.13-posthog-6.7.0 \
-  /nix/store/lji57r0x2f8rz9zyf85jagrhdx82v04d-python3.13-posthog-6.7.0-dist \
-  /nix/store/darczm44jl63rf9q5rcgpq8cn7lb92mp-python3.13-pymongo-search-utils-0.1.0 \
-  /nix/store/bif66hag52a1d7w25bd3n0hml07g4qfa-python3.13-pymongo-search-utils-0.1.0-dist \
-  /nix/store/r8mb8hx8w2fyhrhdxd88zfdv4pkdf1fi-python3.13-pypasser-0.0.5 \
-  /nix/store/vzqvy60fqxzb0nqj2a56x00wgkj8xw7f-python3.13-pypasser-0.0.5-dist \
-  /nix/store/y957cgbaaz10ijmn89xrmayq7bwq6l4y-python3.13-sagemaker-mlflow-0.1.1 \
-  /nix/store/snv7vsmzrl18ag5cblwk2dak1wc3w9sl-python3.13-sagemaker-mlflow-0.1.1-dist \
-  /nix/store/szh6cpcd4vw4mz72l3dynp3mw8cxcxkw-python3.13-shiny-1.5.0 \
-  /nix/store/ra3rqdy5ga43ln5qz81zh77qydwjd10c-python3.13-shiny-1.5.0-dist \
-  /nix/store/0yy0pyh1d3j01d9ksf5dkjaialvi51n1-python3.13-speechrecognition-3.14.3 \
-  /nix/store/80gcq2g4pbvynmhy36mxm21d4q9pc8sz-python3.13-speechrecognition-3.14.3-dist \
-  /nix/store/bxvf23hcpr6jjnjcwyaj7kni64winbj0-python3.13-tami4edgeapi-3.0 \
-  /nix/store/dfs3cjh7wzmyi7q9d18fsjndh3jms08b-python3.13-tami4edgeapi-3.0-dist \
-  /nix/store/2jq1nhl7y0zhr4yx5pknvsq4v31zrxcs-python3.13-torchrl-0.10.1 \
-  /nix/store/bvp9as7skkaaryqznnxry0x0dkg11b0i-python3.13-torchrl-0.10.1-dist \
-  /nix/store/jdnpgw9ndz416hd14092n8mm0xcmpc3r-python3.13-torchtune-0.6.1 \
-  /nix/store/rp0gw45ccqkc4gamvmg6w7d29rlnmh4y-python3.13-torchtune-0.6.1-dist \
-  /nix/store/6fqj1f5xrkl4g2l7gahqw2yr1rd46d8l-python3.13-uuid-utils-0.12.0 \
-  /nix/store/n05byjqvmja7d5sg9fyvr5icd7snyynh-python3.13-uuid-utils-0.12.0-dist \
-  /nix/store/k48zjbnx6s1l4d7yzgin82fkbpxd34mx-python3.13-vllm-0.11.2 \
-  /nix/store/8a4gxfy3b20b7fbqa2g946qd8pmdg6a8-python3.13-vllm-0.11.2-dist \
-  /nix/store/1h97icdvjwd2b4y23gbwxpdrrbc68dpm-seagoat-1.0.26 \
-  /nix/store/9nw27i4mr30x93a2wrxf0dzrpsn1pg7a-seagoat-1.0.26-dist \
-  /nix/store/j87k1a1ylirc0ihprmq2zqlplhll8c10-shell-gpt-1.4.5 \
-  /nix/store/1scx36hxz7mhbvr2a5fz3bqha6mbjva6-shell-gpt-1.4.5-dist \
-  /nix/store/nb4mf6p4rz6mvx0z927lbjr3zfgfdj3x-tftui-0.13.5 \
-  /nix/store/ra2ykd6pi7kfzvn76098r1277q5lg8jb-tftui-0.13.5-dist \
-  /nix/store/wl2fcq4yhan03rnxlar87ym0g0gznc9w-vectorcode-0.7.19 \
-  /nix/store/dk2ykwlirsi9qyvdwlkh0jq5lapifwq5-vectorcode-0.7.19-dist \
-  /nix/store/7frzqh8n3vvi5smilbc4lkfbzmbw9jg1-vimplugin-vectorcode.nvim-0.7.19 \
-  /nix/store/jpmlvgq66xgk50m6j9rrwh507kq64x81-python3.12-vllm-0.11.2 \
-  /nix/store/d9p04l5ijfmlpcri5nam9y4xf5q3dlmn-python3.12-vllm-0.11.2-dist
+  /nix/store/5psqgfqc511gzvf51jim019rl4ckzkxk-python3.13-acquire-3.20.1 \
+  /nix/store/9xqah3nk9nrn512d6c09z4p4z1hp2mml-python3.13-acquire-3.20.1-dist \
+  /nix/store/dj1vil3rgsdxvwgb7sadzs9ky3jbaq4n-aider-chat-playwright-browser-help-bedrock-0.86.1 \
+  /nix/store/fn2wvq5191clrpz6dj8p284jnqfs92h1-aider-chat-playwright-browser-help-bedrock-0.86.1-dist \
+  /nix/store/fiy6nn79r6m27gvjr3lsjiac6piqvyfq-aider-chat-browser-0.86.1 \
+  /nix/store/jbaz1jns5hryzggdsjmr16ckyngwgpbb-aider-chat-browser-0.86.1-dist \
+  /nix/store/ni1w5vf9gcjszx65w8mh7fzhc42mhcfv-aider-chat-help-0.86.1 \
+  /nix/store/9amiihmxm9i9dlxg40ibzh13lxxfy4aj-aider-chat-help-0.86.1-dist \
+  /nix/store/7pfaavwaf8hwjhncdqj91jlm8l2ki767-alpaca-8.5.1 \
+  /nix/store/9cxvhhffs833zgydldici8n045hsighp-apkleaks-2.6.3 \
+  /nix/store/5lfv99xrw7pk0lm7k2n8b4p31vl9jci0-apkleaks-2.6.3-dist \
+  /nix/store/fp9rv0dc04gna63qs369q0sdk0ah8aly-python3.13-rdbms-connect-1.0.7 \
+  /nix/store/kfhb3gcnqp4q77ygc6s74qs9g1rg2czn-python3.13-rdbms-connect-1.0.7-dist \
+  /nix/store/mi62xmy61m25m9zq3ncvx719zcd2ff06-checkov-3.2.495 \
+  /nix/store/mfxrdhpqdr7pc27yrqqw7rzcwcrdqmzl-checkov-3.2.495-dist \
+  /nix/store/d9h30pdq9r47cdvvizzrxysf3a3jlyr9-contact-1.4.3 \
+  /nix/store/sysyqc3p0yzrczqxc0idz7ccqhx0pgv3-contact-1.4.3-dist \
+  /nix/store/kk78cs8fbmlcqzibmjjzjwjplkrazg7i-python3.13-crewai-0.203.1 \
+  /nix/store/55f7ag7ghsx491isr1n5mpm6mibaxal7-python3.13-crewai-0.203.1-dist \
+  /nix/store/hjlc0h2n7chwykxb9hxjr4ivrvyrx54g-cve-bin-tool-3.4 \
+  /nix/store/4s9n891xyfxysf7f5n7yr77kj5k3fvj7-cve-bin-tool-3.4-dist \
+  /nix/store/vx687kinbh5k53i7rsdjn9jjckid9yy0-das-1.0.3 \
+  /nix/store/fdm6yf4xb18y8y4sdmz6a2hwyn6p8bck-das-1.0.3-dist \
+  /nix/store/h57mv7gmi83kgs17j7h9s94znl77dppr-deeptools-3.5.6 \
+  /nix/store/7q67b3rf8iy5iwqdalphfcdwm5m6yb4s-deeptools-3.5.6-dist \
+  /nix/store/1r33kraggw1x6867afv8ppqz257b3scs-duckdb-1.4.3 \
+  /nix/store/sxx4jg92j8l8ryi8i7l19znayykp86jv-duckdb-1.4.3-dev \
+  /nix/store/bhwa85v8xsr4kwpbplminyc03yc8qcsa-duckdb-1.4.3-lib \
+  /nix/store/2zx2h5whnryfdybbqbahl3x1mk0bgn8v-flatten-references-graph-0.1.0 \
+  /nix/store/x2ky82gj2janv1lkv82qyhk6010ymlg1-flatten-references-graph-0.1.0-dist \
+  /nix/store/8g9h7a6nm9x4knbrvkiz2rkxw315c8cb-harlequin-2.4.1 \
+  /nix/store/2hckkrkm7i5yg2b1pxgk4ykn397h6lq9-harlequin-2.4.1-dist \
+  /nix/store/kxx3020q6nr5vir971m3fl91scnqam8r-hp2p-4.2 \
+  /nix/store/xjix9xs0yfmrz4bsnx8p7xhg154qd0zv-jadx-1.5.0 \
+  /nix/store/rxagrjl0pxxnqpqkx7l717j4hzw0xdpx-python3.13-marimo-0.15.2 \
+  /nix/store/ar0y5847zn42v05c5jd0jk2i77vbjnk0-python3.13-marimo-0.15.2-dist \
+  /nix/store/w20nrkrbnis3xanw18wgnasl8xyfll55-multiqc-1.30 \
+  /nix/store/hcfi61aw14lqixwkf9qhdmnk5dvly7ky-multiqc-1.30-dist \
+  /nix/store/y9nzg8q1krp8frih8nyvadsg447r044a-mycli-1.31.2 \
+  /nix/store/4rmpvrckc6khpmkwggkyl26c0h3j3gqa-mycli-1.31.2-dist \
+  /nix/store/6hz11i0lnma8gmaza6hpwnsnqknmnn25-newelle-1.0.1 \
+  /nix/store/i1mzsj71jzmmbjhhidrjan1r2ad1bxlz-open-webui-0.6.38 \
+  /nix/store/970f60568qbb155hnab2kjyrr3cn49js-open-webui-0.6.38-dist \
+  /nix/store/xy4f19mgg7ab6kmlljma07yyny3mkjaj-prowler-5.12.3 \
+  /nix/store/c4xwn8rzlfvma4dics0bak0zcakfrzjw-prowler-5.12.3-dist \
+  /nix/store/56qf3zscngwmkr6aw1h6r2lm0fy3apag-python3.13-wacz-0.5.0 \
+  /nix/store/ibn0bywx1x1129dasasiwv3mi3h2yj8s-python3.13-wacz-0.5.0-dist \
+  /nix/store/vpfg5a8q4z799vkyd8zr0vx9bcg5381a-python3.12-altair-5.5.0 \
+  /nix/store/9zkhf9h1ssnh0vjjfcjpxrmj10higmzy-python3.12-altair-5.5.0-dist \
+  /nix/store/cykaiq58a6x70q4br44ny9ppf24pviv5-python3.12-backtesting-0.6.5 \
+  /nix/store/j7skxb8y6m87bbc718sracbl2dr1wd16-python3.12-backtesting-0.6.5-dist \
+  /nix/store/8nqd6ifb5k05vas9sbphsb04r2s49qfr-python3.12-bokeh-3.7.3 \
+  /nix/store/wsy3d83lkpdf6v6r35y5jfnx900pz7kq-python3.12-bokeh-3.7.3-dist \
+  /nix/store/vhnzla79ailwp83267ffqfhygc3dgg4p-python3.12-bumps-1.0.3 \
+  /nix/store/m1rdwz199fq1c3srnc2rhs2c8pz3crsy-python3.12-bumps-1.0.3-dist \
+  /nix/store/fpvi0v8fxww93aajny9nblg0q2xwzhva-python3.12-chart-studio-1.1.0-unstable-2025-01-30 \
+  /nix/store/6qgbzj0yxw6hv95id8an4mh2i85p1j6r-python3.12-chart-studio-1.1.0-unstable-2025-01-30-dist \
+  /nix/store/hpn40k8n4jkpcfrbgm9ka8l10dvk88cd-python3.12-coiled-1.129.2 \
+  /nix/store/4hgw56ciisdsvif91h8sjd1ry6mm182j-python3.12-coiled-1.129.2-dist \
+  /nix/store/pqqs0ksb4s5013ig6g44xayafdfmgjzk-python3.12-compressai-1.2.6 \
+  /nix/store/zmf65xybpa4fhb595hanj7m8gfpq5gz7-python3.12-compressai-1.2.6-dist \
+  /nix/store/n0fzbx12ql4v5jx6qc3yap7v53hwfx8a-python3.12-crewai-0.203.1 \
+  /nix/store/m5g3ihqyl4bcy9gxxhd0r42hqgirs3sq-python3.12-crewai-0.203.1-dist \
+  /nix/store/8dpc49n3jgggqniarcdhwxhwvdxy1w3m-python3.12-dalle-mini-0.1.5 \
+  /nix/store/v8fj7p6ah0vr0y91amy54awqf53xn0b3-python3.12-dalle-mini-0.1.5-dist \
+  /nix/store/i7man5hghcpqlx1viq303kp44p811i2r-python3.12-dash-bootstrap-components-2.0.4 \
+  /nix/store/wwsqkk9a0mr926hzgf6nxfvsgb46frxy-python3.12-dash-bootstrap-components-2.0.4-dist \
+  /nix/store/h29v93cwyj1zwradgizk81bkvzx7rq3z-python3.12-dash-bootstrap-templates-2.1.0 \
+  /nix/store/xhgfzsiipskn4aigishch6m56yi5rs96-python3.12-dash-bootstrap-templates-2.1.0-dist \
+  /nix/store/drbppfafz76hn4nk1c0s1cfchmydhx08-python3.12-dash-3.0.4 \
+  /nix/store/1941l4gyf7kwa4dvfrmrl8m7wgggrk0l-python3.12-dash-3.0.4-dist \
+  /nix/store/8mql1jd9m4qyzydzag56xf35r2fg0z9v-python3.12-dissect-cobaltstrike-1.2.1 \
+  /nix/store/s9klw8763qy8h7bjyh0hffmdcpfkwlzy-python3.12-dissect-cobaltstrike-1.2.1-dist \
+  /nix/store/5ix92b59vrkwh4bha845v9x7h3fvyfml-python3.12-dm-sonnet-2.0.2 \
+  /nix/store/fvxl2wp1bp4fjzi2mmcajmznlhchmjwc-python3.12-dm-sonnet-2.0.2-dist \
+  /nix/store/9k7cqgdk9haab95zn9w06kpy6328gm3j-python3.12-duckdb-engine-0.17.0 \
+  /nix/store/j0im9vm1053x9vv3mx9qa8q4xija3dwg-python3.12-duckdb-engine-0.17.0-dist \
+  /nix/store/25kld2bmh8mba820l3v2h71fcqr5aa30-python3.12-duckdb-1.4.3 \
+  /nix/store/0436fbsmwilkggxjwmw3h9vymckfd28r-python3.12-duckdb-1.4.3-dist \
+  /nix/store/f4qxw0zx3vdxk0lrzkh2yf1nafj7mgr1-python3.12-energyflow-1.4.0 \
+  /nix/store/4666qjhydrrqcji7sgsj3mlvlnp04rv2-python3.12-energyflow-1.4.0-dist \
+  /nix/store/g49pmc6r1y02kbagxaci3m92qlddxckw-python3.12-experiment-utilities-0.3.9 \
+  /nix/store/pxi87rgphxq3qpc4acsqs7j9s11alvhl-python3.12-experiment-utilities-0.3.9-dist \
+  /nix/store/imj3y91r9i411j47w9rckls4s1hp4fqr-python3.12-explorerscript-0.2.4 \
+  /nix/store/782ni88lv9fn2160cv00qhnja9bj90lv-python3.12-explorerscript-0.2.4-dist \
+  /nix/store/kkvhbhdqams6vlkig67xasi3mf0pfal6-python3.12-fastai-2.8.4 \
+  /nix/store/8m26ram00d4d1xpi658nj3gw2kdi3lin-python3.12-fastai-2.8.4-dist \
+  /nix/store/viswysil8a0xbdmis2gpm5kamg2wrxgk-python3.12-flow-record-3.20 \
+  /nix/store/72ghhc21ci8z0fy3qgs01jj6rlraxpr7-python3.12-flow-record-3.20-dist \
+  /nix/store/nmqjg4zg9qnr9na2plfd8dk8ffqmb56j-python3.12-formulaic-1.2.1 \
+  /nix/store/v013b6n1s0xamf7slm59636avg23zjrz-python3.12-formulaic-1.2.1-dist \
+  /nix/store/bfyp9nkvxrmn3f6p9xv717szyjbxsvgh-python3.12-frictionless-5.18.1 \
+  /nix/store/w7h299y7cxflnx4k82yrc8b0bjsbgcyg-python3.12-frictionless-5.18.1-dist \
+  /nix/store/2ja6yr2zf5nm8b4kpzh1vs1dz23k8f37-python3.12-gradio-5.49.1 \
+  /nix/store/b95zvfxf3s4hvbg9dyvzx4pg2wwl800w-python3.12-gradio-5.49.1-dist \
+  /nix/store/gfkhv12i91ailcz3vnpc3hknn6ldxpyz-python3.12-great-tables-0.20.0 \
+  /nix/store/zzma009kjqravyz96l8n2ax0pj6h4q8s-python3.12-great-tables-0.20.0-dist \
+  /nix/store/k5qwmqn2jad5qypma0zg6svijnavp8px-python3.12-heudiconv-1.3.4 \
+  /nix/store/gch2ipd95b558xl1sykswwq2wiavq4ci-python3.12-heudiconv-1.3.4-dist \
+  /nix/store/qjdh76wnv790835m60v69gyz7pd78vbd-python3.12-HolisticTraceAnalysis-0.5.0 \
+  /nix/store/8pfdws3nbpgqpmsjjsf38rvdwlq7jjr3-python3.12-HolisticTraceAnalysis-0.5.0-dist \
+  /nix/store/z4mldfvspq7zx1jnz0cyf3pq15f5zg5l-python3.12-holoviews-1.21.0 \
+  /nix/store/hnblqy6904yzb8izcigrahq1mc39by6b-python3.12-holoviews-1.21.0-dist \
+  /nix/store/4jw574qz47gr0ppmsy45q6xfkxjqfajg-python3.12-hvplot-0.11.3 \
+  /nix/store/5is0hn6607hwwp82fq8gnwi1y9jjq433-python3.12-hvplot-0.11.3-dist \
+  /nix/store/p3ywim87iq205f215msdrpdf2lf7ypc3-python3.12-ibis-framework-11.0.0 \
+  /nix/store/1bfcm3zppc42g1rk6zh8g2l3hlfhsz1s-python3.12-ibis-framework-11.0.0-dist \
+  /nix/store/dhydsmb9349797r4n9vq6xzhifvq4c3v-python3.12-igraph-1.0.0 \
+  /nix/store/p5aza4610ph1j90pnl7ms0y80hh0nxhh-python3.12-igraph-1.0.0-dist \
+  /nix/store/ckdljnhmchn9w3syspiwl4bayf8ggcw3-python3.12-intake-2.0.8 \
+  /nix/store/hk35zpp59dzqq7kjlkq39x4ackqxyvda-python3.12-intake-2.0.8-dist \
+  /nix/store/870dzhcqcv08z51hdi6d4z419b1d8sfm-python3.12-iplotx-0.9.0 \
+  /nix/store/pyfq03ckd4dbc4mw20y2sa57znbs0g01-python3.12-iplotx-0.9.0-dist \
+  /nix/store/2i4sk5w0xsg6cvl5c74zv3i3r8m1qxbq-python3.12-itables-2.5.2 \
+  /nix/store/9z1qns2m54jg21bc1k93qpycm61c4zim-python3.12-itables-2.5.2-dist \
+  /nix/store/rcx9k4pgf4add3g7lawnb4d96avsdkn3-python3.12-jupysql-0.11.1 \
+  /nix/store/wvryvy07bhbxyxp3jbiwdrmgvwylf8s0-python3.12-jupysql-0.11.1-dist \
+  /nix/store/7sj42csn0phzm5hwccpwim39cfk3wcdg-python3.12-k-diffusion-0.1.1.post1 \
+  /nix/store/6qfha4ip68ajfk1hl17igbs1ak8my5yv-python3.12-k-diffusion-0.1.1.post1-dist \
+  /nix/store/n0jb61dg5lmqbr0daw89d9bgmlwin2f5-python3.12-kmapper-2.1.0 \
+  /nix/store/2d3gsl0f9xm1rsxvrl5jvgzcxiyp6vd9-python3.12-kmapper-2.1.0-dist \
+  /nix/store/93v1skr6bll0rbgcw66m5h3ilw9kaal5-python3.12-kokoro-0-unstable-2025-06-16 \
+  /nix/store/gny2z1izy0r2wq7c6g18j0ymn9zfzxkq-python3.12-kokoro-0-unstable-2025-06-16-dist \
+  /nix/store/n9c0bkinvb4qip7x98m7hr8n3n0xah1c-python3.12-lancedb-0.21.2 \
+  /nix/store/9ilngqy6xhwkgrxmp805x0d6ia0lkk6p-python3.12-lancedb-0.21.2-dist \
+  /nix/store/xcjrbawxxdvyn3ka5b13i4xlnf39qfc6-python3.12-langchain-community-0.4.1 \
+  /nix/store/a3hhd6h2ribpzc1zpivl5kvnw3issi0q-python3.12-langchain-community-0.4.1-dist \
+  /nix/store/49qp88zxapknd80y45ixf8g704jrzsin-python3.12-langchain-experimental-0.4.0 \
+  /nix/store/95745b1bd76cbks8xvrf1rcfw4gdajgq-python3.12-langchain-experimental-0.4.0-dist \
+  /nix/store/ljp5lgvgw71kdpdj8f6vxhinmw71qmp2-python3.12-langchain-mongodb-0.8.0 \
+  /nix/store/fmh7jynji6b4q49s86009r6d4avcxx3q-python3.12-langchain-mongodb-0.8.0-dist \
+  /nix/store/z0jiq7gr03ssj48zh82afs9k2qdl30wx-python3.12-langgraph-checkpoint-mongodb-0.3.0 \
+  /nix/store/x9brgvnzwhggcj4varlb4xw1j7df8m5r-python3.12-langgraph-checkpoint-mongodb-0.3.0-dist \
+  /nix/store/3gknzjz2102jpbkfkm7imglv6hn3y3d9-python3.12-langgraph-store-mongodb-0.1.1 \
+  /nix/store/9shqpjs5wg23gyhd9b87i6589qq4cikk-python3.12-langgraph-store-mongodb-0.1.1-dist \
+  /nix/store/vmiy856vx87kybpxj098g4jxwm9igh37-python3.12-layoutparser-0.3.4 \
+  /nix/store/rw15ywrgw02sv33434byp5bph6sgdkr3-python3.12-layoutparser-0.3.4-dist \
+  /nix/store/c2i8n0rnwyvhvwyrqqw7w0m05aqgwdgc-python3.12-leidenalg-0.11.0 \
+  /nix/store/zkv0ajrx742dyaa8gzszci5n6jpyps2h-python3.12-leidenalg-0.11.0-dist \
+  /nix/store/x02v860cvy79ajsaac5i3qjvs8ihgbyw-python3.12-lerobot-0.4.0 \
+  /nix/store/sssrxjqywvj1zx36w6v603xvrc788yfg-python3.12-lerobot-0.4.0-dist \
+  /nix/store/9dxy4zjwg89l28jrdrfhhbfblibrpycy-python3.12-lida-0.0.14 \
+  /nix/store/jmzscfpsqzn72nnws6pj7dqvblabsjgh-python3.12-lida-0.0.14-dist \
+  /nix/store/xg92bvz4w8wa6b30461s96dj3551y8yq-python3.12-lifelines-0.30.0 \
+  /nix/store/cn4jh6plg4wg8rwva390l2l3gx0l9gmx-python3.12-lifelines-0.30.0-dist \
+  /nix/store/vnacikfklxc9i9323r1j0naqh203i80p-python3.12-linearmodels-6.1 \
+  /nix/store/0br9dahy8z21xlppwm8nyvfwlyzwkj1k-python3.12-linearmodels-6.1-dist \
+  /nix/store/ljh6l5d30fqvq4qxra3zcivxwanhgqzb-python3.12-livelossplot-0.5.6 \
+  /nix/store/rskn2426cg9n0k07clzg4ghfvn3gbbjm-python3.12-livelossplot-0.5.6-dist \
+  /nix/store/jc5qjyyrwkyv8zgm12kzjqaxp3bf034r-python3.12-llama-cloud-services-0.6.79 \
+  /nix/store/487il1xd5ni7r90nzs4w7s0kx4wp31c3-python3.12-llama-cloud-services-0.6.79-dist \
+  /nix/store/l5y7r9yrzsi8skbbr8c2ljwxv6xp1ghi-python3.12-llama-index-cli-0.5.3 \
+  /nix/store/5w2d1w59xiq03r32ln7vsslv09ga7wqs-python3.12-llama-index-cli-0.5.3-dist \
+  /nix/store/716pzgvnvcvc4f2j27zlm3m36ksxd2j8-python3.12-llama-index-core-0.14.8 \
+  /nix/store/nz22dpqgmv38szvd0la38n1l0sd6zwsb-python3.12-llama-index-core-0.14.8-dist \
+  /nix/store/h4g2bja2ds01rng5hja3lfzx7qxqsmvj-python3.12-llama-index-embeddings-gemini-0.4.1 \
+  /nix/store/pys11jgpqsm213fki1lpy66cdsiyss3z-python3.12-llama-index-embeddings-gemini-0.4.1-dist \
+  /nix/store/naq9s0426whfrlyrj3i77sap6m07qgri-python3.12-llama-index-embeddings-google-0.4.1 \
+  /nix/store/zglisdfpr7zv1gqxz4dx481gl5qrzysc-python3.12-llama-index-embeddings-google-0.4.1-dist \
+  /nix/store/8m3yl9g86vf4lxvgzcjpmr8hqmrxfqx3-python3.12-llama-index-embeddings-huggingface-0.6.1 \
+  /nix/store/4zspx3nxvi72hndzkg4k68a08k49b3x0-python3.12-llama-index-embeddings-huggingface-0.6.1-dist \
+  /nix/store/3imk3yvqq11sxjmpzpgf03kpfr3142qd-python3.12-llama-index-embeddings-ollama-0.8.4 \
+  /nix/store/j3szkgjvcsm4i6mkici7cqkpzgq56k95-python3.12-llama-index-embeddings-ollama-0.8.4-dist \
+  /nix/store/avisa8i98gayhl97hll7zs0xbzw8qbsy-python3.12-llama-index-embeddings-openai-0.5.1 \
+  /nix/store/7jxab31d94yc6d0n1pqqfxph7g3052iy-python3.12-llama-index-embeddings-openai-0.5.1-dist \
+  /nix/store/jb111vffb4b2nm1fvm8plc0wa143hqiz-python3.12-llama-index-graph-stores-nebula-0.5.1 \
+  /nix/store/wbs0n29sij3f8jzv4byqgfvk5d8qf1ir-python3.12-llama-index-graph-stores-nebula-0.5.1-dist \
+  /nix/store/84x1hag6pvkffcz5p16sq8v9fsjnzz05-python3.12-llama-index-graph-stores-neo4j-0.5.1 \
+  /nix/store/c8afjqf82x9aa9bnxf62a7hnrivyjfx1-python3.12-llama-index-graph-stores-neo4j-0.5.1-dist \
+  /nix/store/fb5y7ipnpbylcabc95gbfkyf9fqyqai2-python3.12-llama-index-graph-stores-neptune-0.4.1 \
+  /nix/store/sqf0ss16dpxp6siv83n8bdxxy42wn0dq-python3.12-llama-index-graph-stores-neptune-0.4.1-dist \
+  /nix/store/kx1h13a4swfmkg0jwal89m64ksx7qdjg-python3.12-llama-index-indices-managed-llama-cloud-0.9.4 \
+  /nix/store/nc9dlv921cb4ywq4307j9rdlmcpffra3-python3.12-llama-index-indices-managed-llama-cloud-0.9.4-dist \
+  /nix/store/vjj9zwy1dlbi4s8xwp9qprsk0lby5ykf-python3.12-llama-index-legacy-0.9.48.post4 \
+  /nix/store/gdcgwdasrssprghszz8jgj55ilwhdizf-python3.12-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/3xjk28zhsrmhgv5hqqpzyrn2im213b1s-python3.12-llama-index-llms-ollama-0.9.0 \
+  /nix/store/5vyv7arfjmdbgynfhz47idnwpsjfybfp-python3.12-llama-index-llms-ollama-0.9.0-dist \
+  /nix/store/qq0cvgjg6dhi5djx3iisaccqw2nlxxv0-python3.12-llama-index-llms-openai-like-0.5.3 \
+  /nix/store/pp14s1lycg5y5v46bpxcnb7932dcv8z9-python3.12-llama-index-llms-openai-like-0.5.3-dist \
+  /nix/store/fa3dgy61qj7zvivipdgp8l4b85afv3nq-python3.12-llama-index-llms-openai-0.6.9 \
+  /nix/store/nyalaxdwmzc75d61w636kidw7kf888q7-python3.12-llama-index-llms-openai-0.6.9-dist \
+  /nix/store/lvd6n88zgbbgcj5n4yrpna6vpsx6v2gi-python3.12-llama-index-multi-modal-llms-openai-0.6.2 \
+  /nix/store/3n415f37ca47yp3skvgbilxr73as3p11-python3.12-llama-index-multi-modal-llms-openai-0.6.2-dist \
+  /nix/store/w9q9sx67fihqlvj5lzgl9al6wvzix4cq-python3.12-llama-index-node-parser-docling-0.4.1 \
+  /nix/store/mniknaqi0i8k1m3y0d3816i6wrjq8605-python3.12-llama-index-node-parser-docling-0.4.1-dist \
+  /nix/store/kj6dg00r85k2nz1w449inx4riikmaxkw-python3.12-llama-index-readers-database-0.5.1 \
+  /nix/store/7v2rbfligzhpl8pj8nh70qhrdn9gp81r-python3.12-llama-index-readers-database-0.5.1-dist \
+  /nix/store/214mm184ds906fnbm5x3f6ldghn2k79m-python3.12-llama-index-readers-file-0.5.4 \
+  /nix/store/sfi7qdf5f9ba8ss4pnczj16i27cdziyw-python3.12-llama-index-readers-file-0.5.4-dist \
+  /nix/store/7j9dwqrhc0v6ghvy0nwppq0fmfnqbr7b-python3.12-llama-index-readers-json-0.4.2 \
+  /nix/store/ais3g2zdb5jva31wag15s5qir4z1rkbh-python3.12-llama-index-readers-json-0.4.2-dist \
+  /nix/store/wl87r0ln9xr9a0i4c0p457m7czjxv9jz-python3.12-llama-index-readers-llama-parse-0.5.1 \
+  /nix/store/fk4x8mkjgxybm6mn0x5nhm0gahzmwhx3-python3.12-llama-index-readers-llama-parse-0.5.1-dist \
+  /nix/store/ip9y20hhvfvxy1sbvbgjds44nl07ipa3-python3.12-llama-index-readers-s3-0.5.1 \
+  /nix/store/y461qh6m8fx2wn1n9rzilz5lqy9fy974-python3.12-llama-index-readers-s3-0.5.1-dist \
+  /nix/store/dbh9ii9qz51az5g0h5lc9sflzaa7qjds-python3.12-llama-index-readers-twitter-0.4.1 \
+  /nix/store/60121wzfs0k5cg2dsmnwhphhf1s1w2qr-python3.12-llama-index-readers-twitter-0.4.1-dist \
+  /nix/store/f18wwqcimh0qa55ryydj8yr27xdlvk7s-python3.12-llama-index-readers-txtai-0.4.1 \
+  /nix/store/a21jwag2xm0wr197azf8p3lr3lr7jn1h-python3.12-llama-index-readers-txtai-0.4.1-dist \
+  /nix/store/ygwp4h311y6zkgxhgdyx483pb9mhdjs4-python3.12-llama-index-readers-weather-0.4.1 \
+  /nix/store/jpc7vmsh71bbk25ngn4h6j0ygnry0bv5-python3.12-llama-index-readers-weather-0.4.1-dist \
+  /nix/store/hm2zfmpq67ajm80wfzry2p23kzf5f160-python3.12-llama-index-vector-stores-chroma-0.5.3 \
+  /nix/store/caxn121w7rb2nwz5k7xsf340dlbbb4r6-python3.12-llama-index-vector-stores-chroma-0.5.3-dist \
+  /nix/store/if0bg1fjkly7d78fv48lch2al6qrkqhm-python3.12-llama-index-vector-stores-google-0.4.1 \
+  /nix/store/z7na1p6ih1mr29cz4qcfpwzhas37l9x8-python3.12-llama-index-vector-stores-google-0.4.1-dist \
+  /nix/store/ihcg38i83y33vif3753qi6h3d0zmlzbv-python3.12-llama-index-vector-stores-milvus-0.9.4 \
+  /nix/store/9g0dn80983arda3fa04rvk11w1722agp-python3.12-llama-index-vector-stores-milvus-0.9.4-dist \
+  /nix/store/dagm1xpkcnmiwnb9ahpr1mv7q55rk7j4-python3.12-llama-index-vector-stores-postgres-0.7.1 \
+  /nix/store/b5wyqzwmgw57xg9bw2w74038khymphv7-python3.12-llama-index-vector-stores-postgres-0.7.1-dist \
+  /nix/store/x4r1lf41qcv1y8s16bw9xz2cl0ay82zs-python3.12-llama-index-vector-stores-qdrant-0.9.0 \
+  /nix/store/szy5xizgicv2rg9h5ys7yjsn3604z6bg-python3.12-llama-index-vector-stores-qdrant-0.9.0-dist \
+  /nix/store/1dkh8vj24mvcj93g0f778x51sli3b6al-python3.12-llama-index-0.14.8 \
+  /nix/store/sq105n84yamjm8ivi3yydp0j6y6anwnj-python3.12-llama-index-0.14.8-dist \
+  /nix/store/bawrbnh80kz1bxacqrdwq7lfk8v3dm5b-python3.12-llama-parse-0.6.79 \
+  /nix/store/mf5gv1hxp4h3lpl051plnn04svzscp1d-python3.12-llama-parse-0.6.79-dist \
+  /nix/store/vvl6cyjasaxmh7sr59y7hbbwnnc20cca-python3.12-marimo-0.15.2 \
+  /nix/store/dnzqa9zlginlnpfy8wkamv3rq9jagbnf-python3.12-marimo-0.15.2-dist \
+  /nix/store/577iq86zs45k28pyizv9nyy95l5imid5-python3.12-meshtastic-2.7.5 \
+  /nix/store/g90q5h8yb6d3vd3dk9ybxn0yrarak4zx-python3.12-meshtastic-2.7.5-dist \
+  /nix/store/297cs2gaj5mmp46cvr4978df5231gw0z-python3.12-mlcroissant-1.0.22 \
+  /nix/store/3m1szmgmyk9ap6fghb2algzd4fjmf9cd-python3.12-mlcroissant-1.0.22-dist \
+  /nix/store/sjv8qrdl7w9amkb6n22yjbig09znfwzj-python3.12-msticpy-2.17.2 \
+  /nix/store/zgb9an6235f9d7r4880pkbq3nyv3gc95-python3.12-msticpy-2.17.2-dist \
+  /nix/store/xxhxg4pqll6byzdas62clkn4shbry2lr-python3.12-narwhals-2.10.0 \
+  /nix/store/vnlnm707da15c9dph5sslvrvwns4lg5z-python3.12-narwhals-2.10.0-dist \
+  /nix/store/dhz88g5c4dpafs22rlzrqqlsqkhwy1r5-python3.12-nbsmoke-0.6.0 \
+  /nix/store/7xgfcsh97qdl1570pf3ac7bpxkm1lz9g-python3.12-nbsmoke-0.6.0-dist \
+  /nix/store/69901kjm2ms32vs2z83h2mj0gbcfi6q3-python3.12-neurokit2-0.2.12 \
+  /nix/store/aw7pvlh01wid48av865nvlrvw2wl3847-python3.12-neurokit2-0.2.12-dist \
+  /nix/store/na2k2i9xk5pkrzsg3pfn7drsjb9k33bz-python3.12-niaarm-0.13.4 \
+  /nix/store/qynpdy3g3hgnwxjnj0dhj71061021rsx-python3.12-niaarm-0.13.4-dist \
+  /nix/store/3dmnip6w0xm1i42gdlgsqcphxnj0x8np-python3.12-nipype-1.10.0 \
+  /nix/store/m3dfgslk3m61iq25dz17qsarpscayvhn-python3.12-nipype-1.10.0-dist \
+  /nix/store/6s1n6ywximyh5mvw7jghn6v95a3g19xh-python3.12-niworkflows-1.14.3 \
+  /nix/store/rlcrgqvjxh7sjvldzayp5aq6fpz4lwf5-python3.12-niworkflows-1.14.3-dist \
+  /nix/store/w2ck3jnzql8gj769j9b5iwphf93qjw15-python3.12-optuna-dashboard-0.20.0b1 \
+  /nix/store/3v6ha09jfk0ib74bll3x9lmy90p5l2dg-python3.12-optuna-dashboard-0.20.0b1-dist \
+  /nix/store/i0cv6bpr7v5aba9rw346aa6kjgxqcf0f-python3.12-optuna-4.5.0 \
+  /nix/store/10w2hpcfb8djrci3wwzmdjyns2wd77w8-python3.12-optuna-4.5.0-dist \
+  /nix/store/0hcmgfh1dv8xzv3ydcqvvj3qd3nq3s6d-python3.12-pandantic-1.0.1 \
+  /nix/store/b30hrhs1hva8wnzgmi9ps9wffqclvbw2-python3.12-pandantic-1.0.1-dist \
+  /nix/store/5yyrnnyhp4hdd9vvwnwrs2hnw15f1lr6-python3.12-pandas-stubs-2.3.2.250926 \
+  /nix/store/6838bwdr7s3l2n5pwli992xc64w7mv25-python3.12-pandas-stubs-2.3.2.250926-dist \
+  /nix/store/lsnik0kd3hl79r7lkfzqgmzgd2iafw4l-python3.12-pandera-0.27.0 \
+  /nix/store/7ba3954gi7py5gc4ixsh1vr5kq0aq565-python3.12-pandera-0.27.0-dist \
+  /nix/store/676qbcvw46kbcsddw2jrfch73y9bsn81-python3.12-panel-1.7.5 \
+  /nix/store/b1fn84f11ybls8lr1hv9jdvdz1c8wqin-python3.12-panel-1.7.5-dist \
+  /nix/store/3nlgpr6g31hwrm4sdj1y673hvn0hkkcd-python3.12-pdfplumber-0.11.8 \
+  /nix/store/07hcxf06h14hd7if5avsjlhj54bi2p0h-python3.12-pdfplumber-0.11.8-dist \
+  /nix/store/ahyxrgbmr43k0by1p0n0kdhdig2ijbc3-python3.12-plopp-25.11.0 \
+  /nix/store/rpkz2j9acsd9hl1bl4j2p8s27lb0cklr-python3.12-plopp-25.11.0-dist \
+  /nix/store/dblvyrp7csxwhsxhf9iqbxka9h6mf82c-python3.12-plotly-6.3.1 \
+  /nix/store/sj1hrslnhf2xgl2vimh3yg7zilljmmdh-python3.12-plotly-6.3.1-dist \
+  /nix/store/8cldsm91d6llgcck0v4d7pajj36p0wan-python3.12-pyannote-audio-4.0.1 \
+  /nix/store/irr8m1rvvi64nac6pk937rcckjmyjb10-python3.12-pyannote-audio-4.0.1-dist \
+  /nix/store/zhkrbmwzfva529ff5478hbwn3zjhn5dh-python3.12-pyannote-pipeline-4.0.0 \
+  /nix/store/7wdyyyax5sp08aa33xb476l6fmv8gf5c-python3.12-pyannote-pipeline-4.0.0-dist \
+  /nix/store/irgqv11fjcpakv48gr1azwicwizya38g-python3.12-pybids-0.21.0 \
+  /nix/store/qdi05q3h1s58igr76zb59rrf6d431sgc-python3.12-pybids-0.21.0-dist \
+  /nix/store/bzcbv7v4slv8wfs44yb798vm18pfvr9s-python3.12-pylance-0.39.0 \
+  /nix/store/zypcq8wp79q1fcvcgdngny3xpzcc3klw-python3.12-pylance-0.39.0-dist \
+  /nix/store/iqs3b2jj4xb4fq3j7pg1mgi6bqk7ddwl-python3.12-pymatgen-2025.6.14 \
+  /nix/store/0fhqcfjl4kk6b9j2ynr483yrqzmhmw3g-python3.12-pymatgen-2025.6.14-dist \
+  /nix/store/8590lgpy539r1ap7slrifvlarbxh0mbp-python3.12-pyreadstat-1.3.2 \
+  /nix/store/cij5kgscn142n3dbnnrnk63abzvbvxpn-python3.12-pyreadstat-1.3.2-dist \
+  /nix/store/6iymfigfnv4sdiqsa339dq1q7crgsz9b-python3.12-reflex-chakra-0.8.2 \
+  /nix/store/9wbx3cgay2kh1xxpv027wp515wjpgdvg-python3.12-reflex-chakra-0.8.2-dist \
+  /nix/store/irqs96iddqvj02n6690fw2fp08kgw304-python3.12-reflex-0.8.14 \
+  /nix/store/56l80wx76clvqwi2g9pqfnbk938w9yjr-python3.12-reflex-0.8.14-dist \
+  /nix/store/ngrcxn63lda9mrfvm48wkvp9mgq9vbv6-python3.12-sasmodels-1.0.11 \
+  /nix/store/ap954895d9ymfz0h1kphw739yyrz3gf7-python3.12-sasmodels-1.0.11-dist \
+  /nix/store/xnphp4ldkf9669wjl8xrpxlsr9l10b0a-python3.12-scikit-tda-1.1.1 \
+  /nix/store/2wnyxp3cwnahm84a306w6xvbqgganphr-python3.12-scikit-tda-1.1.1-dist \
+  /nix/store/w03hcf2rb9ilkkpwgdq7bvv3z5mvd183-python3.12-shiny-1.5.0 \
+  /nix/store/ffhdmqv5b71b7vaf51lff3m9y7rx4x2b-python3.12-shiny-1.5.0-dist \
+  /nix/store/3gv9y84sbfymw5lbwcwsx4yv0rhmxff5-python3.12-skops-0.13.0 \
+  /nix/store/zbxpz49444g8nyrdkg74d2a18wqjbb13-python3.12-skops-0.13.0-dist \
+  /nix/store/66kdvwzgxl0v83s0br72dqbjv76r9zq8-python3.12-skrl-1.4.3 \
+  /nix/store/lc5v9macga624hsz8hq5k78vblp4bk3j-python3.12-skrl-1.4.3-dist \
+  /nix/store/x029hps8q0glazksk8nqhqs518mnz287-python3.12-skytemple-dtef-1.8.0 \
+  /nix/store/q9h47m98m9jm7idcsmdkqvz87288y41j-python3.12-skytemple-dtef-1.8.0-dist \
+  /nix/store/3kzsq3nv4dfqws8a6z607dnddqhmighr-python3.12-skytemple-files-1.8.5 \
+  /nix/store/qcb9ykplvn6zvivv5v6iisd13ab9ad1r-python3.12-skytemple-files-1.8.5-dist \
+  /nix/store/hnxl1i6rs736gjssn84s4542v2bk9lc0-python3.12-skytemple-ssb-debugger-1.8.3 \
+  /nix/store/20ly8lx88xrw3s1l9vcqwi061w6g1yxb-python3.12-skytemple-ssb-debugger-1.8.3-dist \
+  /nix/store/wi6451b37pyqrb0mfl7qaigdlp56a5zk-python3.12-smolagents-1.21.3 \
+  /nix/store/71wn654dn7cfmihs0awghi64zy5s1yqg-python3.12-smolagents-1.21.3-dist \
+  /nix/store/dwlsnrb8qwmxhakmhpa4580m2j9pxm9r-python3.12-spacy-curated-transformers-2.1.2 \
+  /nix/store/lqdml60l4jza59l6vqfa4km1pwf8p3gn-python3.12-spacy-curated-transformers-2.1.2-dist \
+  /nix/store/k4w2nhlyi1145q1wwma1vmnwiikk3l06-python3.12-spacy-loggers-1.0.5 \
+  /nix/store/spqvmfi8ppc46az7k3m9rj7417wnx1n1-python3.12-spacy-loggers-1.0.5-dist \
+  /nix/store/wxca45y80k59ld49lj3a2k7z7x4aahq3-python3.12-spacy-lookups-data-1.0.5 \
+  /nix/store/bjnqzjsfj8k593sjffz47539av648h7c-python3.12-spacy-lookups-data-1.0.5-dist \
+  /nix/store/qb9qxr1rc6faqkjwiask4vsz4b81zyjq-python3.12-spacy-transformers-1.3.9 \
+  /nix/store/6x2xprspbbfy9j06ncr4fg50cwr9n3zj-python3.12-spacy-transformers-1.3.9-dist \
+  /nix/store/2n10d71m7aa5822wvg26gcdjm163l40n-python3.12-spacy-3.8.7 \
+  /nix/store/j4bw3dcp1lfjc5jh6fmdg7nhl6z7zahd-python3.12-spacy-3.8.7-dist \
+  /nix/store/a6q5z6prza1cck2c36b9fqn491vm7ir7-python3.12-sqlframe-3.43.7 \
+  /nix/store/nm6i7qgb4jji9pznsqafah4xqc7428bb-python3.12-sqlframe-3.43.7-dist \
+  /nix/store/vyazzxa4g5m62jz3g1lsjyr4csp8hgk9-python3.12-sqlglot-27.28.1 \
+  /nix/store/b102f1xasb8q21m30g3kqsc3q4hlm3mr-python3.12-sqlglot-27.28.1-dist \
+  /nix/store/a0yvswdg3r2zkzs1j2z82n7wfv8afs3i-python3.12-st-pages-1.0.1 \
+  /nix/store/9zbazarp59w7k4xx1vw7hysppxqa203b-python3.12-st-pages-1.0.1-dist \
+  /nix/store/m5bzxs1bhgg9myr298d9c26g9wyf97w5-python3.12-streamlit-1.51.0 \
+  /nix/store/7yg3xdsc3c0alb62n1f87db83qa75xdx-python3.12-streamlit-1.51.0-dist \
+  /nix/store/v2ww348vys6b5ddhpy3kv6v5p9pq0j7x-python3.12-sumo-2.3.12 \
+  /nix/store/39g3n6b2jn011f1zmgrxywbqb7s1fb7h-python3.12-sumo-2.3.12-dist \
+  /nix/store/50bn4v7hrs8zbcfvvssrs8ca92223185-python3.12-svgdigitizer-0.14.1 \
+  /nix/store/hgf4fvgl5c24j0mghkknijxib90mpcbd-python3.12-svgdigitizer-0.14.1-dist \
+  /nix/store/jp9v4asa88ana09hy5rzng7605vnkxc6-python3.12-synergy-1.0.0 \
+  /nix/store/2swdsyps0ggsccg2zpsc893yqmbic9kz-python3.12-synergy-1.0.0-dist \
+  /nix/store/axwvk0vammxksi4v8x0zw3560qrx29zh-python3.12-templateflow-25.0.4 \
+  /nix/store/h18k1sc6lknd14sxj0dm0ablh4m14jyr-python3.12-templateflow-25.0.4-dist \
+  /nix/store/glqyp6zkv2wp4d49ly4ccgar7lbvz7na-python3.12-tensorflow-datasets-4.9.9 \
+  /nix/store/mdmyggzkw3d4wsiidc30v4vcp8ssdha6-python3.12-tensorflow-datasets-4.9.9-dist \
+  /nix/store/1zf2i1z1yig3pl27i2r9hhyi1grkjf4y-python3.12-textacy-0.13.0 \
+  /nix/store/1gc0krm2v6dsl2yl35sl91q1ii90plql-python3.12-textacy-0.13.0-dist \
+  /nix/store/qb2r7xsllc5gqafhvkpmpsayg0sf6dz6-python3.12-textnets-0.10.4 \
+  /nix/store/z49ndsmmccs9kpziq0hffmn2ff56f3f3-python3.12-textnets-0.10.4-dist \
+  /nix/store/vnr5chw1qss4nafssknh5v0qg65nrwpg-python3.12-txtai-9.1.0 \
+  /nix/store/8d4x3sixz99hv7hg0qd2yzwa9hhc3wal-python3.12-txtai-9.1.0-dist \
+  /nix/store/fr0phhsda7wjf2561ssl4liirjhzfrcw-python3.12-unstructured-inference-1.1.2 \
+  /nix/store/ain9vpz5kx3w1g34rjxzacy13bqgxph8-python3.12-unstructured-inference-1.1.2-dist \
+  /nix/store/jmf5014qzvv505s6sqxdlyb8dpbgznf7-python3.12-vega-4.1.0 \
+  /nix/store/4pmpxkjs71l8napj0iyr8h0d6015f7fr-python3.12-vega-4.1.0-dist \
+  /nix/store/n5bvd7qh4kbix5g9vmgif0h8086y92jk-python3.12-wacz-0.5.0 \
+  /nix/store/ipa387d23vs7rp6vccyy4fjz1qsqsjn8-python3.12-wacz-0.5.0-dist \
+  /nix/store/ghd1dkpxdbmxlgq4zprnbnqssjyhswqa-python3.12-wandb-0.21.4 \
+  /nix/store/6gpwxmp5bkn75lzl9xvqffajw5fl4s2w-python3.12-wandb-0.21.4-dist \
+  /nix/store/pjrrvsk45zlh901a33ps0myy9map00b9-python3.12-whisperx-3.7.4 \
+  /nix/store/yh9kcy1b7y2i8l6br7azhb9kqvsdh3ni-python3.12-whisperx-3.7.4-dist \
+  /nix/store/bchzgj6hi6bl6fmsga6p4sdhx0nw758r-python3.13-altair-5.5.0 \
+  /nix/store/76v1z8ki822bnbz0x1z530hl3ifc05dm-python3.13-altair-5.5.0-dist \
+  /nix/store/6j4b5m1axsf6rf8ihnchfdky171396sf-python3.13-backtesting-0.6.5 \
+  /nix/store/d9804fg7yyapvgg409x6m5ifamcl3gj2-python3.13-backtesting-0.6.5-dist \
+  /nix/store/g39br4r1zb6f98agf74a7f2019gr3ns9-python3.13-bokeh-3.7.3 \
+  /nix/store/4nb1p6kj4glgpb0c84dpdnl4qn1b5whw-python3.13-bokeh-3.7.3-dist \
+  /nix/store/cfb1kngzd0mn5r4n6mifcs64khpdpr80-python3.13-bumps-1.0.3 \
+  /nix/store/2kcsnlj2a34qr384km7c2qajqpw324i2-python3.13-bumps-1.0.3-dist \
+  /nix/store/gfyp25hsaswshxp82pl95s99kznmndyc-python3.13-chart-studio-1.1.0-unstable-2025-01-30 \
+  /nix/store/4vv5mzbj7hznbslr3smimk3g4axxgbab-python3.13-chart-studio-1.1.0-unstable-2025-01-30-dist \
+  /nix/store/x37s7d7g4j5brdh5qsbvh5wdv7d2dk0w-python3.13-coiled-1.129.2 \
+  /nix/store/ckgd6gnayvx994z8bxdfbf8iyn1nh3q6-python3.13-coiled-1.129.2-dist \
+  /nix/store/1m89akphnq8clli1ch5bnv556bg6j0cl-python3.13-compressai-1.2.6 \
+  /nix/store/yrmklb8hb54207xnng5mgdcawggqd9l6-python3.13-compressai-1.2.6-dist \
+  /nix/store/xv6gbr00qy2w8h27b5ikp1hkhr69zb5a-python3.13-dalle-mini-0.1.5 \
+  /nix/store/qgp5vfnlpj7y79d68xmgd9gid9lvhip7-python3.13-dalle-mini-0.1.5-dist \
+  /nix/store/bdd9960f81k17pdr2pi79h2ylpbymarm-python3.13-dash-bootstrap-components-2.0.4 \
+  /nix/store/8sy743rd5hf484h2dy2zqljb5rp0j415-python3.13-dash-bootstrap-components-2.0.4-dist \
+  /nix/store/y1mzyp3jdq4jyiimq3n477g05m0a97xr-python3.13-dash-bootstrap-templates-2.1.0 \
+  /nix/store/lf5xrzrf4njl5nkydn5m0b0wzfsar8jc-python3.13-dash-bootstrap-templates-2.1.0-dist \
+  /nix/store/9yn30kygzzriw2ai3361a0mp9j1bkrdb-python3.13-dash-3.0.4 \
+  /nix/store/knspgbddyx5vhd27hjjq07w9a9jh2j2q-python3.13-dash-3.0.4-dist \
+  /nix/store/ln5hl0rak99pnqsi6q6hrqaxvryrlmy3-python3.13-dissect-cobaltstrike-1.2.1 \
+  /nix/store/2zsx1q9rh4l30r3a3g1r5w7r1g0yh09y-python3.13-dissect-cobaltstrike-1.2.1-dist \
+  /nix/store/7xqrhddcp88w0hag3kjpnjhib35qvnl5-python3.13-dissect-target-3.23.1 \
+  /nix/store/ahsvx213lfy5p12wgw3212y03xb3mhmc-python3.13-dissect-target-3.23.1-dist \
+  /nix/store/rd3v83mqlywwnadgav47xxmr24il9382-python3.13-dissect-3.20.1 \
+  /nix/store/835kwg7h08wnj0s9dy5kdrb9fpw9scfy-python3.13-dissect-3.20.1-dist \
+  /nix/store/632lylz0r8lwy6qv9hhiys69v88i95gg-python3.13-dm-sonnet-2.0.2 \
+  /nix/store/l4p5paamqvwl5v4mgy192ilgzxi05y7f-python3.13-dm-sonnet-2.0.2-dist \
+  /nix/store/da4hkpb8r7pda1x7a21xly3r3yd560h7-python3.13-duckdb-engine-0.17.0 \
+  /nix/store/16ccrrkkga0yj22y500jdhzwaahmplix-python3.13-duckdb-engine-0.17.0-dist \
+  /nix/store/pm6r88dfp1gicdw3daxyz9jl1aqjpb67-python3.13-duckdb-1.4.3 \
+  /nix/store/326bfqqhljgncg0cg5sl5klrw1xjwwlp-python3.13-duckdb-1.4.3-dist \
+  /nix/store/y4dix1y10iyh2rnd77q0ghnpmwp78wxg-python3.13-energyflow-1.4.0 \
+  /nix/store/7bgx6lb0sqc37x7yb0pja55rnlshv2zh-python3.13-energyflow-1.4.0-dist \
+  /nix/store/nyjlmnlwl1pv759c1yyjjqx3vn874rhf-python3.13-experiment-utilities-0.3.9 \
+  /nix/store/8b3jx8wy4afsrvq6xncfr8vpiismrma1-python3.13-experiment-utilities-0.3.9-dist \
+  /nix/store/f569ri3av57nnqcg69969j9p57sfs561-python3.13-explorerscript-0.2.4 \
+  /nix/store/rv6q7wq9zgv9x2w69rmr1ianrvkx45j6-python3.13-explorerscript-0.2.4-dist \
+  /nix/store/cg0d1cca2i500v9zhq45xh105pwsyhr9-python3.13-fastai-2.8.4 \
+  /nix/store/2jn8d800rda1ii16r78s551c6zff93ss-python3.13-fastai-2.8.4-dist \
+  /nix/store/xa928scbh7mrnx58dnw1fxhqmqgzca9g-python3.13-flow-record-3.20 \
+  /nix/store/d6264hfsz1aixrk2xcqzklx8w9q37gyb-python3.13-flow-record-3.20-dist \
+  /nix/store/a97is7fns71clm5967xgwqbh0r4mlqqx-python3.13-formulaic-1.2.1 \
+  /nix/store/mmv6r4110ya6qbpk4rpfckm27ngp9w99-python3.13-formulaic-1.2.1-dist \
+  /nix/store/jfhljdxzyci25nr3r48izqnr6fw65cqd-python3.13-frictionless-5.18.1 \
+  /nix/store/qk1nwn04hz1yrhk44ix72y84gjss97az-python3.13-frictionless-5.18.1-dist \
+  /nix/store/w745mqd9pmw75kn0an0l583lcyca39r6-python3.13-gradio-5.49.1 \
+  /nix/store/wz8wmakhrjg38hsjsd17628xpp955chc-python3.13-gradio-5.49.1-dist \
+  /nix/store/9pkgxgq23clgmnj9z38gvfja5rqp23v1-python3.13-great-tables-0.20.0 \
+  /nix/store/q0ld1fcqyncq1xvqmv0k61h3wz30474f-python3.13-great-tables-0.20.0-dist \
+  /nix/store/0pm2gaq12x72hvpf0z6bhxwqqpr1l0pn-python3.13-heudiconv-1.3.4 \
+  /nix/store/lg1zshqxc4wzp63vxcpfxgjpfsfzpw0g-python3.13-heudiconv-1.3.4-dist \
+  /nix/store/40qiqaz6byld9xnfjkjmyzs5dld7l8dh-python3.13-HolisticTraceAnalysis-0.5.0 \
+  /nix/store/903ckjhhgxz1vhgmln0pfrr20kzwx1fw-python3.13-HolisticTraceAnalysis-0.5.0-dist \
+  /nix/store/127cjkm8ag4vgqv7ffnj10rzsqqphfff-python3.13-holoviews-1.21.0 \
+  /nix/store/r73r4pxjkgqb63230qxdjy6yx9k7lxrk-python3.13-holoviews-1.21.0-dist \
+  /nix/store/9lhjf1sja7ggz1jbnagn80191azbpns1-python3.13-hvplot-0.11.3 \
+  /nix/store/lhj4y0m3x4k1sr5prkylwx2mdmlaha9g-python3.13-hvplot-0.11.3-dist \
+  /nix/store/bvlvq12hgn0a5pbdc96hhxwxj4mic1xr-python3.13-ibis-framework-11.0.0 \
+  /nix/store/b6rvsxg9951h0kg9ar8835395ai1xnw5-python3.13-ibis-framework-11.0.0-dist \
+  /nix/store/llk65x640ly6gp20vips39d3pvnfk0g9-python3.13-igraph-1.0.0 \
+  /nix/store/14mpi19b358r9bc55rjyxiknp7856ckv-python3.13-igraph-1.0.0-dist \
+  /nix/store/b61gs274ndn4p2qx597wqs40driphn73-python3.13-intake-2.0.8 \
+  /nix/store/0hxv8y983krw6cxw3hrqbdnws20asi2i-python3.13-intake-2.0.8-dist \
+  /nix/store/km6w5rv70dk54p2kx14lz7sacsskp8pj-python3.13-iplotx-0.9.0 \
+  /nix/store/x4zlj4x9xj53347f58vnrwhc1llzvxna-python3.13-iplotx-0.9.0-dist \
+  /nix/store/1mdvbflavg81z7pkwwwzk91za7qlwnw9-python3.13-itables-2.5.2 \
+  /nix/store/bkdkfmi8j098636bh59f4vi9fqgkc1l5-python3.13-itables-2.5.2-dist \
+  /nix/store/1lnbwxj2xvjxw5dm5gy42mvzvhkg41r9-python3.13-jupysql-0.11.1 \
+  /nix/store/dp7qs6sfgp5y4v5mm2r5060jpkl4pqgl-python3.13-jupysql-0.11.1-dist \
+  /nix/store/6byyapnpkgxigkz4dm5isqwcdvyaxz4c-python3.13-k-diffusion-0.1.1.post1 \
+  /nix/store/ic8jji1xai8wfqma7wlbz82d36g4vvvr-python3.13-k-diffusion-0.1.1.post1-dist \
+  /nix/store/089c6qbin9kdsivyggx5m45ix7i2hrqi-python3.13-kmapper-2.1.0 \
+  /nix/store/x1k7w7avhcznsszd855vwi2xdi11qdz4-python3.13-kmapper-2.1.0-dist \
+  /nix/store/dz9bb13jqvbfjmjnn6iqpvncq3zknq5k-python3.13-kokoro-0-unstable-2025-06-16 \
+  /nix/store/7axsbl4cbsvp6r1acv0gwp50ijplf3jz-python3.13-kokoro-0-unstable-2025-06-16-dist \
+  /nix/store/abzm1xy1crrpvc1g1qpswwv5wv9gb7ms-python3.13-lancedb-0.21.2 \
+  /nix/store/pa09ydiph8vdb1b26hg3pq3966bdmhpn-python3.13-lancedb-0.21.2-dist \
+  /nix/store/m4j4hnayxhix7bvb3yp23rs2l05z1zdx-python3.13-langchain-community-0.4.1 \
+  /nix/store/rb68nhyxhzjy5awcbgp135rnxw2dfqqs-python3.13-langchain-community-0.4.1-dist \
+  /nix/store/nwcb289f5c87ndpif6mgyvk0s2sjaqr5-python3.13-langchain-experimental-0.4.0 \
+  /nix/store/kxa57yk5cm84dacgbvli5bsmy7lffrm4-python3.13-langchain-experimental-0.4.0-dist \
+  /nix/store/0d3rjiahdy188nfgf0mvsm2b8cz1isji-python3.13-langchain-mongodb-0.8.0 \
+  /nix/store/4mi4sjs3hjlq7wdm0gsjkvqnlgwzpmg0-python3.13-langchain-mongodb-0.8.0-dist \
+  /nix/store/mqb946g5nijn4i4xbmc4qcx28pd9c2rh-python3.13-langgraph-checkpoint-mongodb-0.3.0 \
+  /nix/store/bwxfh66z2qx3b601np12qisnckm134nq-python3.13-langgraph-checkpoint-mongodb-0.3.0-dist \
+  /nix/store/g90fxdyp52hdhnylq3zdrwbz1q6yn8n6-python3.13-langgraph-store-mongodb-0.1.1 \
+  /nix/store/ipzp9kj9rfl3pxd02ij92ifd4ifqsgwg-python3.13-langgraph-store-mongodb-0.1.1-dist \
+  /nix/store/j6q1q79x6nq20yhp3gbgnzk7wgq7dk4x-python3.13-layoutparser-0.3.4 \
+  /nix/store/bnbmnn0c3rchn12y196sql1syzadqzj6-python3.13-layoutparser-0.3.4-dist \
+  /nix/store/b4gk09q524nqdds5s0l90bfvia0p5qxf-python3.13-leidenalg-0.11.0 \
+  /nix/store/f5fgpsbwzfswnir7pdnwqkd8i3ckrjam-python3.13-leidenalg-0.11.0-dist \
+  /nix/store/f8d536wdgcnbjdk3b6x9qj005qc5jlmg-python3.13-lerobot-0.4.0 \
+  /nix/store/vbkpr0p0y1brffadcwwbnanzsrh553q3-python3.13-lerobot-0.4.0-dist \
+  /nix/store/622zxidr6ck4jjr2gf8vch6xxr0gkafs-python3.13-lida-0.0.14 \
+  /nix/store/dh2ykfhjd4q9qak0h9wrv0va6i7134xs-python3.13-lida-0.0.14-dist \
+  /nix/store/1ikjlkf6s6zvp6pwhzgid7dkr37cwcwr-python3.13-lifelines-0.30.0 \
+  /nix/store/pp7q4xki91062gv1szzi9p7mggmfnkn3-python3.13-lifelines-0.30.0-dist \
+  /nix/store/2d5qmrq2wsk4zb824v6gksbp7g3lh9ac-python3.13-linearmodels-6.1 \
+  /nix/store/3wlsmwa93ghzd8hzh1lf84l09m9d2hkv-python3.13-linearmodels-6.1-dist \
+  /nix/store/sb7mz8i4g63ryn5gyicj32ddch125gp8-python3.13-livelossplot-0.5.6 \
+  /nix/store/051a2p57kfljdjn0gbf96m4sq7ykf57q-python3.13-livelossplot-0.5.6-dist \
+  /nix/store/3r3jldfv14y25yphm77a00jzhqr259df-python3.13-llama-cloud-services-0.6.79 \
+  /nix/store/0hp0v7q907yb0dmianmfan9pzsxcv64k-python3.13-llama-cloud-services-0.6.79-dist \
+  /nix/store/xx8hynz4q5a141kzblj2iifqyxq7rj9h-python3.13-llama-index-cli-0.5.3 \
+  /nix/store/13iikcjhzaanb8p8b1swr8clxdl47354-python3.13-llama-index-cli-0.5.3-dist \
+  /nix/store/2d8ic2h9a0jdfrprzc4llyiyvd1s9zkr-python3.13-llama-index-core-0.14.8 \
+  /nix/store/bh3wxm79aa71mw3dblrpcx55p6rrapl0-python3.13-llama-index-core-0.14.8-dist \
+  /nix/store/35khzw3ksvl3a7r2cbrs2hsjy2bbrcbr-python3.13-llama-index-embeddings-gemini-0.4.1 \
+  /nix/store/xc98cfy8hnapyd230g27qc5061d4ghgk-python3.13-llama-index-embeddings-gemini-0.4.1-dist \
+  /nix/store/n1g42kr66c8dpxcl6z45z76dyjfr228n-python3.13-llama-index-embeddings-google-0.4.1 \
+  /nix/store/w6678m61xj9h6kcmrapaqlgs8jb2n9ff-python3.13-llama-index-embeddings-google-0.4.1-dist \
+  /nix/store/l7739p748xs6c21dxkzkrgq7c60v9314-python3.13-llama-index-embeddings-huggingface-0.6.1 \
+  /nix/store/hmf52fmhk345q0dcpnqhkvwx2x37np90-python3.13-llama-index-embeddings-huggingface-0.6.1-dist \
+  /nix/store/0zxs36ikzcsnm76qdznd5gbykxyf1v66-python3.13-llama-index-embeddings-ollama-0.8.4 \
+  /nix/store/hdaa36b0advfkw17dy8904458j4kb0ln-python3.13-llama-index-embeddings-ollama-0.8.4-dist \
+  /nix/store/06sv2fv9c4w0d67sqlj75ilpz0nrm0as-python3.13-llama-index-embeddings-openai-0.5.1 \
+  /nix/store/565wzb2nzyk3mz0ryrxigzlsfc4knvyj-python3.13-llama-index-embeddings-openai-0.5.1-dist \
+  /nix/store/wngb36lwr0m0xpbm5cc8zf0p77jik0df-python3.13-llama-index-graph-stores-neo4j-0.5.1 \
+  /nix/store/10x32cryz7ap3ryb9kwd9hyc4j0a9xp5-python3.13-llama-index-graph-stores-neo4j-0.5.1-dist \
+  /nix/store/cnrl2phck9h97mhz68jwnf9r8yaqjswj-python3.13-llama-index-graph-stores-neptune-0.4.1 \
+  /nix/store/s94fj7iljvjp2rlvvmh7jnrv7wxs513c-python3.13-llama-index-graph-stores-neptune-0.4.1-dist \
+  /nix/store/7r9bc60xg8yv345b8ipsbcbnld3pfas1-python3.13-llama-index-indices-managed-llama-cloud-0.9.4 \
+  /nix/store/jrx275xms5hm46jkqz460mq9jn53s5l4-python3.13-llama-index-indices-managed-llama-cloud-0.9.4-dist \
+  /nix/store/rkqm05kcyglnl1c0nijqagys5dr0cqvx-python3.13-llama-index-legacy-0.9.48.post4 \
+  /nix/store/0sa26rq1qlrr8wmj01yljzy89zmlxy1f-python3.13-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/48263awh7d373fq0gqzz13qc7jmrrss0-python3.13-llama-index-llms-ollama-0.9.0 \
+  /nix/store/hz7p1i2cpj17nyq68mwz2v5mcj49d47n-python3.13-llama-index-llms-ollama-0.9.0-dist \
+  /nix/store/1r9a74q5v1fhrir61p972mn13rgn93j2-python3.13-llama-index-llms-openai-like-0.5.3 \
+  /nix/store/p5ngy493a2wrn7cw0lz4r4fljc13g90i-python3.13-llama-index-llms-openai-like-0.5.3-dist \
+  /nix/store/dsq68jv8id16h1svv1wz6r487zla952g-python3.13-llama-index-llms-openai-0.6.9 \
+  /nix/store/758hjm60md38v3mbi4rn5k770grbp9d7-python3.13-llama-index-llms-openai-0.6.9-dist \
+  /nix/store/s73lh4fhl3sjfdz0izmpmyy2ghgnqx0j-python3.13-llama-index-multi-modal-llms-openai-0.6.2 \
+  /nix/store/959ibphm9hq380ys3r07v0v476q652va-python3.13-llama-index-multi-modal-llms-openai-0.6.2-dist \
+  /nix/store/f0wfsy9akadblzsrbv27dlirdh2bi11i-python3.13-llama-index-node-parser-docling-0.4.1 \
+  /nix/store/v852ggs8skac28kh1ffh680jkd23s3rk-python3.13-llama-index-node-parser-docling-0.4.1-dist \
+  /nix/store/xdcna9szy59pfd416d9wg5m5zyls6qq4-python3.13-llama-index-readers-database-0.5.1 \
+  /nix/store/3d51rkhfx2a92fiqv1jm3dx25ws72zzm-python3.13-llama-index-readers-database-0.5.1-dist \
+  /nix/store/01b6pv4dqj4kc8pyc0w96702mbzbl8i0-python3.13-llama-index-readers-file-0.5.4 \
+  /nix/store/z416p21kj51nkfpwf3wpr9ickmmzkk6r-python3.13-llama-index-readers-file-0.5.4-dist \
+  /nix/store/fwziz8i3f2sw3g93f7ck856ra4hkl9xk-python3.13-llama-index-readers-json-0.4.2 \
+  /nix/store/0zhd9hynrv0zbq15z5pa5d42dn3yi8c4-python3.13-llama-index-readers-json-0.4.2-dist \
+  /nix/store/alds2967w7fn61bblgfpb0v97h5hwwya-python3.13-llama-index-readers-llama-parse-0.5.1 \
+  /nix/store/i6jkp520yzps9z6pvj3pd458ndwvbds0-python3.13-llama-index-readers-llama-parse-0.5.1-dist \
+  /nix/store/ykyk551ibww7zlhd4sq7p4pj7qffzqdq-python3.13-llama-index-readers-s3-0.5.1 \
+  /nix/store/43hs59xnz0immp6szmc93f52phcfvnyw-python3.13-llama-index-readers-s3-0.5.1-dist \
+  /nix/store/34r4fclb9is6w21ibp4jkwfc8l299lvr-python3.13-llama-index-readers-twitter-0.4.1 \
+  /nix/store/wipap57iwmnyfj2f6r026pjmj90rqdj5-python3.13-llama-index-readers-twitter-0.4.1-dist \
+  /nix/store/a0d4jg8wdxxasv94bjq6pb6cxlp5agdi-python3.13-llama-index-readers-txtai-0.4.1 \
+  /nix/store/dhhypj72zq78xbx21lvnjrzvy6nf509b-python3.13-llama-index-readers-txtai-0.4.1-dist \
+  /nix/store/rslz5xr4475glsj4sijcclnhzdjxqmgm-python3.13-llama-index-readers-weather-0.4.1 \
+  /nix/store/vxdl9v9aixdaxirmv7dvmj5ah268nh7l-python3.13-llama-index-readers-weather-0.4.1-dist \
+  /nix/store/68g8ynw54m5wk0pv2dl9c3lra01jswa3-python3.13-llama-index-vector-stores-chroma-0.5.3 \
+  /nix/store/phq6j3935gpln62xa9gs2x7f83yj800i-python3.13-llama-index-vector-stores-chroma-0.5.3-dist \
+  /nix/store/wa74rs4gwc1wjnqkqa5f6hbin8csb401-python3.13-llama-index-vector-stores-google-0.4.1 \
+  /nix/store/l61v16b8qw9n4rkgj2a04slghmjq1fsl-python3.13-llama-index-vector-stores-google-0.4.1-dist \
+  /nix/store/rin6pr0jlbaag4g46cv29yy1r3qwarfb-python3.13-llama-index-vector-stores-milvus-0.9.4 \
+  /nix/store/v2l2y6gb78wgdyacx64anhz2cdh31nyx-python3.13-llama-index-vector-stores-milvus-0.9.4-dist \
+  /nix/store/xzrv4ln93jy8dd5bj3ldaksy4b041xxm-python3.13-llama-index-vector-stores-postgres-0.7.1 \
+  /nix/store/9q6s5aav3q3hxf6786mslkxqwgpzg54x-python3.13-llama-index-vector-stores-postgres-0.7.1-dist \
+  /nix/store/i2dwsgg51wrjwi104v8vf0lqdknc9xb4-python3.13-llama-index-vector-stores-qdrant-0.9.0 \
+  /nix/store/zxd5d0pysilq541p7qgz35g6bkn7ign4-python3.13-llama-index-vector-stores-qdrant-0.9.0-dist \
+  /nix/store/l52gx77c7vg05xpcjfagpdm3d9m0k1kd-python3.13-llama-index-0.14.8 \
+  /nix/store/6vgb8fczjygfrh1avysv491zgl1hzd4a-python3.13-llama-index-0.14.8-dist \
+  /nix/store/gmmlnjhhc5v2317jigjf9fw6aj6s45na-python3.13-llama-parse-0.6.79 \
+  /nix/store/gqnfckbl3nrryllwvbxhjdj524k028p9-python3.13-llama-parse-0.6.79-dist \
+  /nix/store/81sg43ysdyq0kcdby2y1fksidn7a917j-python3.13-meshtastic-2.7.5 \
+  /nix/store/w3cadd4nwsdp1w4wq57rd0aamzb3hdz4-python3.13-meshtastic-2.7.5-dist \
+  /nix/store/p46v3392xj7qw180la0z020n7955wczh-python3.13-mlcroissant-1.0.22 \
+  /nix/store/9mnmj66332lrnwljmcca5gc5vwz8i538-python3.13-mlcroissant-1.0.22-dist \
+  /nix/store/bbv9agh3cxqm7cz5x4nnkqzibxq4s0h5-python3.13-msticpy-2.17.2 \
+  /nix/store/z3ylyvyas2n5vqgiyhq3mnp6zf97ff6a-python3.13-msticpy-2.17.2-dist \
+  /nix/store/my9rprkrjcv9c3lm6qk5y7q41mixfb87-python3.13-narwhals-2.10.0 \
+  /nix/store/xvzqplyvzrc134m02rcvyyf1cmxs7dkg-python3.13-narwhals-2.10.0-dist \
+  /nix/store/cx010frvx1jzh2vfbhmsymrkg3ggv56z-python3.13-nbsmoke-0.6.0 \
+  /nix/store/p4ll2v16wb0ix513j9rnzaj6wyh4jwgn-python3.13-nbsmoke-0.6.0-dist \
+  /nix/store/vy9r3z5g7wrml461kjmkg0vxhi95qnc2-python3.13-neurokit2-0.2.12 \
+  /nix/store/7p0v529frng1grrxflhdrp8dks4msn4x-python3.13-neurokit2-0.2.12-dist \
+  /nix/store/1hf6d4v1lsldfaimdjpl72zj7dk5c4p5-python3.13-niaarm-0.13.4 \
+  /nix/store/qy0f1ybs1gqqrcdfhdyaly18jbn8m36h-python3.13-niaarm-0.13.4-dist \
+  /nix/store/dnwznkcpznqii0i5nhra4py6il1xx8jn-python3.13-nipype-1.10.0 \
+  /nix/store/f6cygj0ylvk176s8jqz93l6jbz00xyl5-python3.13-nipype-1.10.0-dist \
+  /nix/store/fyrfhk1xlcg1qw9gmln1vljis2s2blw9-python3.13-niworkflows-1.14.3 \
+  /nix/store/0jiifaij5ghdnqx3hzl1z38b824116n2-python3.13-niworkflows-1.14.3-dist \
+  /nix/store/bsk0khvryhvdjv1qk33ga4pb0knsl90b-python3.13-optuna-dashboard-0.20.0b1 \
+  /nix/store/1nw14ln9dn1j7r7hhx0ndd31q2hbh702-python3.13-optuna-dashboard-0.20.0b1-dist \
+  /nix/store/kkf68gxqgx12r7bl7kznvzz309dj3zln-python3.13-optuna-4.5.0 \
+  /nix/store/zp0m2ps39ay9qizpyr0a2wqqypj7wsw0-python3.13-optuna-4.5.0-dist \
+  /nix/store/b1pd8bh22ilqzjrfj8i678ir4sxr56jq-python3.13-pandantic-1.0.1 \
+  /nix/store/7m1z85ly9qsxzzlc0lx38vxv2iljm8bb-python3.13-pandantic-1.0.1-dist \
+  /nix/store/8digj6kppyclwizisp6zkma1662qgax4-python3.13-pandas-stubs-2.3.2.250926 \
+  /nix/store/zjhaqbfaa9miwgmjb6vw003ybm16pz0r-python3.13-pandas-stubs-2.3.2.250926-dist \
+  /nix/store/2na4ix2d9m4n4j9mfcxfsi1i5fr75jdc-python3.13-pandera-0.27.0 \
+  /nix/store/8lfnlvp2srk8pz4h0mf5qa8zpfg7h1n9-python3.13-pandera-0.27.0-dist \
+  /nix/store/6cq9z4qbavavapd2z63c5q394g9fa9p0-python3.13-panel-1.7.5 \
+  /nix/store/8lppcc1ah5ndg8f71bs9q08xs5bfigb1-python3.13-panel-1.7.5-dist \
+  /nix/store/mp1xr2680dn6yi60l4l5bhyppvq7zxdd-python3.13-pdfplumber-0.11.8 \
+  /nix/store/li5wj7h8vw3sjvsw7n9abk96gq6ynf4b-python3.13-pdfplumber-0.11.8-dist \
+  /nix/store/y8rdqmrxffq7n73c6sljda60jfq75ssq-python3.13-plopp-25.11.0 \
+  /nix/store/ddsi0nvdy0i83rk896y5z3ayycrgd3bi-python3.13-plopp-25.11.0-dist \
+  /nix/store/jn5mw1yxlm4b7g93c7zw081adkwhns8x-python3.13-plotly-6.3.1 \
+  /nix/store/4v66qwirxwhg8zgjvhmb1kyjpfal4blw-python3.13-plotly-6.3.1-dist \
+  /nix/store/2r95g1gd9qdv52x5mmw58cbwq9bb4wjz-python3.13-pyannote-audio-4.0.1 \
+  /nix/store/33b5zg95b8dn0rm6gqd1mjgvb63h33cw-python3.13-pyannote-audio-4.0.1-dist \
+  /nix/store/8vdmky7xdxcgxxi859v4jgzbrmmq7brq-python3.13-pyannote-pipeline-4.0.0 \
+  /nix/store/vzx1n991lf6b2gj1al3gq81dfia8jp6x-python3.13-pyannote-pipeline-4.0.0-dist \
+  /nix/store/z6nhcvciyijq11dah0ciksd2g1dp8xv7-python3.13-pybids-0.21.0 \
+  /nix/store/8i9rbqhr166krh27xvmaai0xadk237nv-python3.13-pybids-0.21.0-dist \
+  /nix/store/462pwxigh1xv6f4xbz5hc3kqdaji2f70-python3.13-pylance-0.39.0 \
+  /nix/store/f7sxkbbccvxcarvviw43mna6m2qnvamb-python3.13-pylance-0.39.0-dist \
+  /nix/store/b7w9mzy5ma3yjgn32xzzi2m4nn6mgjx6-python3.13-pyreadstat-1.3.2 \
+  /nix/store/akxyrk5fip0chkr2m5w59xsx2lb5gq04-python3.13-pyreadstat-1.3.2-dist \
+  /nix/store/7cpc5q3jsxn7d93xybfrlh74w4yfrffr-python3.13-reflex-chakra-0.8.2 \
+  /nix/store/rdk2l7jzdx2dxx4ypp61ii72h2dxqjzj-python3.13-reflex-chakra-0.8.2-dist \
+  /nix/store/rs67fad03kc8wkb0l78hmh1xm25vs0m3-python3.13-reflex-0.8.14 \
+  /nix/store/fyw6yx0wi5xazdj8srlj29fqdwpvmcs4-python3.13-reflex-0.8.14-dist \
+  /nix/store/6fd1p5fd4xda47fhf292jm66qsir71qz-python3.13-sasmodels-1.0.11 \
+  /nix/store/4d10wz506v54d0g6rssdsny31g01qk9d-python3.13-sasmodels-1.0.11-dist \
+  /nix/store/bmmlbq0nai0f7f0nvjwzzz9kifm3ir3q-python3.13-scikit-tda-1.1.1 \
+  /nix/store/xyf4hhccwpsyx94458w79s6l3cd0ww1n-python3.13-scikit-tda-1.1.1-dist \
+  /nix/store/6p7nnl0zjdy8bmfzf62pzpp8s60wwqq0-python3.13-shiny-1.5.0 \
+  /nix/store/bwnbjfb8lik4xg4f430sx7bq1yrd7hl7-python3.13-shiny-1.5.0-dist \
+  /nix/store/rvnisb21ga9fa6rfaw2sjc9c7xdhmfpp-python3.13-skops-0.13.0 \
+  /nix/store/jwk371a7llf3ssbirz5kp697ja13dq9p-python3.13-skops-0.13.0-dist \
+  /nix/store/4116bh5c2f9id8vip17ygn9wh3daj17d-python3.13-skrl-1.4.3 \
+  /nix/store/pm3hzbi0flci51qfgvx3vwi7by19x5rk-python3.13-skrl-1.4.3-dist \
+  /nix/store/8zcfyw86bwpr77j7kvwvc0n4rml9x1p3-python3.13-skytemple-dtef-1.8.0 \
+  /nix/store/mma3d0z29n8dmwshk155pij3dv443z4s-python3.13-skytemple-dtef-1.8.0-dist \
+  /nix/store/nhd2pg4j0qbzvcpx7vfcrcn8wykaqka2-python3.13-skytemple-files-1.8.5 \
+  /nix/store/cxmzihlxmpbwf9zmazdgz4b6zajpfx14-python3.13-skytemple-files-1.8.5-dist \
+  /nix/store/3wsgvhqfxkpjhf435bn39swk2dcfkfvy-python3.13-skytemple-ssb-debugger-1.8.3 \
+  /nix/store/0niqh4nqa2kxvrrwr3km1na4l5a297xn-python3.13-skytemple-ssb-debugger-1.8.3-dist \
+  /nix/store/gqm7iiv01r1liibs8h3fcxvni113sb94-python3.13-smolagents-1.21.3 \
+  /nix/store/95hjqqw8fgb87qxzpz036h0sk1d6migq-python3.13-smolagents-1.21.3-dist \
+  /nix/store/vsd09q7xjikzxmzh495d0pnsd6rn0srl-python3.13-spacy-curated-transformers-2.1.2 \
+  /nix/store/hrwfcwypjb6z03wpmsgqm8l9l2q6x1js-python3.13-spacy-curated-transformers-2.1.2-dist \
+  /nix/store/kvbpbbqp0x02nv33w1sr0xscq53lnf2w-python3.13-spacy-loggers-1.0.5 \
+  /nix/store/pmj8hhg1a7cfw97nd1blzmnk76crvbsw-python3.13-spacy-loggers-1.0.5-dist \
+  /nix/store/5af5pvzwfalfkdnl4zhbhx9647dcvyn6-python3.13-spacy-lookups-data-1.0.5 \
+  /nix/store/wc512xxj3xkwm80ajrl8bf06wv4ran5k-python3.13-spacy-lookups-data-1.0.5-dist \
+  /nix/store/b5lrl8pd001mnr1jmvjh83xisd6dchrr-python3.13-spacy-transformers-1.3.9 \
+  /nix/store/vcy6bgy8z14hqnsziclipgpy5a5hx59i-python3.13-spacy-transformers-1.3.9-dist \
+  /nix/store/iz835il1f5r1w59yfbkfqr2ld5d746sv-python3.13-spacy-3.8.7 \
+  /nix/store/1518jn2pvkzjx7mxxdic4jcnyxsd72x6-python3.13-spacy-3.8.7-dist \
+  /nix/store/jarnk9fbn7vxin06d5jf0g69dv1yr6np-python3.13-sqlframe-3.43.7 \
+  /nix/store/x2hgm34xk2lkggwkkb7hazx5g6q12gjc-python3.13-sqlframe-3.43.7-dist \
+  /nix/store/2c7mpyldlpsycgww2sa24r0k639ndm5k-python3.13-sqlglot-27.28.1 \
+  /nix/store/xbhcch6f5w1qzbhr79r8ll3hpppgngj3-python3.13-sqlglot-27.28.1-dist \
+  /nix/store/flzg67h9lrldabxyh745gknrjrfs1pia-python3.13-st-pages-1.0.1 \
+  /nix/store/qclpqwir8wfqha072aiz5qqlylzwaz7y-python3.13-st-pages-1.0.1-dist \
+  /nix/store/wx7wph4cw0w7j2cajsiqcdl74si1g8rr-python3.13-svgdigitizer-0.14.1 \
+  /nix/store/vin3r524dm0a9kg36q9rcrhpwxb4hbp2-python3.13-svgdigitizer-0.14.1-dist \
+  /nix/store/qi8qa7q6ah7haq77kai93l4gvchf0420-python3.13-synergy-1.0.0 \
+  /nix/store/hwf88abizw1jsdjrgzpjrbcmw5nis5r0-python3.13-synergy-1.0.0-dist \
+  /nix/store/v69vkdyq2yraj7fibfy3k7lfs2k65ka5-python3.13-templateflow-25.0.4 \
+  /nix/store/pi532l5k0y9g6q4wzzhqv465rysi4a2c-python3.13-templateflow-25.0.4-dist \
+  /nix/store/jy9wz6qva7frvskp5l9rha6chm703lm2-python3.13-tensorflow-datasets-4.9.9 \
+  /nix/store/9v56r00954rh89xbazk0p6z6lla82bhg-python3.13-tensorflow-datasets-4.9.9-dist \
+  /nix/store/z4q0g1g1nvnvjjyha79qpwcbj35d630i-python3.13-textacy-0.13.0 \
+  /nix/store/3q9yxv5r0h4fd9v30qnllffva9z2qjam-python3.13-textacy-0.13.0-dist \
+  /nix/store/x203xn5677gdd2wivza4pnni674n5riw-python3.13-textnets-0.10.4 \
+  /nix/store/vs15hcmxh2dw9ycdx6bixbqg6xr1553c-python3.13-textnets-0.10.4-dist \
+  /nix/store/alrh1lqmw732fcpz5zzg388br5smvzw8-python3.13-txtai-9.1.0 \
+  /nix/store/3ldfigp311mpny05x2if050kmvf1i473-python3.13-txtai-9.1.0-dist \
+  /nix/store/w9vchymb8d66vjx1hi341bjb2b48asjr-python3.13-unstructured-inference-1.1.2 \
+  /nix/store/9x5p5gzwvcx38xkkdbcr7zkj7jnpr57y-python3.13-unstructured-inference-1.1.2-dist \
+  /nix/store/vh5hp34gg38grb5z1gfq19r970b4mnvv-python3.13-vega-4.1.0 \
+  /nix/store/4scv9jswylplhxj38sp0ld1igan5csa1-python3.13-vega-4.1.0-dist \
+  /nix/store/ksipkpypc4gbchjl0fdg2qjk4rjjbkvy-python3.13-wandb-0.21.4 \
+  /nix/store/sj5jncfsp1607mwx870pj89m69p99m74-python3.13-wandb-0.21.4-dist \
+  /nix/store/77hzwvwi5jdba7n4any30wj1k01dvr26-quark-engine-25.6.1 \
+  /nix/store/0sbna7k39ylb348slihscbgf1ad3vvmr-quark-engine-25.6.1-dist \
+  /nix/store/afxzd8rzsjhhi4n7bl66cw1pvz7jrf96-python3.13-rembg-2.0.67 \
+  /nix/store/m85qip6vwa3pcjc2z3wqk3xgjf9yxc70-python3.13-rembg-2.0.67-dist \
+  /nix/store/xg76kkqn1biswfhfvi2iq11grl3db245-skytemple-1.8.4 \
+  /nix/store/m4qssxlm1sv7yq42gh8mvrqk831sbv6r-skytemple-1.8.4-dist \
+  /nix/store/7rnv88xnlyp3fdg518brp2s0zk85wb6r-python3.13-streamlit-1.51.0 \
+  /nix/store/bzcdszg30dr07lb2fshk3mqrb72070c3-python3.13-streamlit-1.51.0-dist \
+  /nix/store/4wa06a30iic027j52vxxrvs62p4qa8ab-theharvester-4.8.2 \
+  /nix/store/p054fik25w5ym1y8f81sqz0anngvjsqm-theharvester-4.8.2-dist \
+  /nix/store/qwm9s93zb1fb8ag1np619mb9v5vyhvh7-tocpdf-0.3.9 \
+  /nix/store/kkp54v49lqigzq7xq23k88kyg52prxy7-tocpdf-0.3.9-dist \
+  /nix/store/3k5njck7dykjnxiah0abdnysayc24mm7-coqui-tts-0.26.2 \
+  /nix/store/vggr6bybpjsx67wfjh7avpb9jzahvbch-coqui-tts-0.26.2-dist \
+  /nix/store/4x4gbyl44q85814mg1b28aawi17ljgzg-unstructured-api-0.0.89 \
+  /nix/store/y6sczhp2yryssdrkha936q299dixf85p-vimplugin-nvim-dbee-0.1.9 \
+  /nix/store/rxs1h3s7pwy4hcmxpkajskwa72qm09iz-whisper-ctranslate2-0.5.5 \
+  /nix/store/vs5f7cza2qaisd6j7vm7s2kv6dyrp1xn-whisper-ctranslate2-0.5.5-dist \
+  /nix/store/gn5fqbhrgnwqw4xcf8br148qpw3ic343-python3.13-whisperx-3.7.4 \
+  /nix/store/35mavgn7kc16jdq19hwi12f25vy5vfbp-python3.13-whisperx-3.7.4-dist
 ```
 - `aarch64-linux`
 ```shell
-nix-store -r --add-root nixpkgs-pr-475972-aarch64-linux \
+nix-store -r --add-root nixpkgs-pr-475940-aarch64-linux \
   --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
   --option trusted-public-keys '
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
   ' \
-  /nix/store/h6y95w63044vfcghdyqx8y51pb1ypqpr-aider-chat-0.86.1 \
-  /nix/store/k3kisf71mpfsqlqd1xid4i7n5jr3nb1p-aider-chat-playwright-browser-help-bedrock-0.86.1 \
-  /nix/store/jz0ahf9ksvzbpb1kx8agnybazxhh3ibh-aider-chat-playwright-browser-help-bedrock-0.86.1-dist \
-  /nix/store/hwc9hpkna83z6kf94kn88d8cyf5lf3fp-aider-chat-bedrock-0.86.1 \
-  /nix/store/dzhxk4qdglvf8zh099v4hkq17ydbpyfn-aider-chat-bedrock-0.86.1-dist \
-  /nix/store/kmiwn68jfx346f8nqpzw8dnmbpbnm5p9-aider-chat-browser-0.86.1 \
-  /nix/store/bjwykm5h43qgdy0kpb9ah1hrc8i23pgh-aider-chat-browser-0.86.1-dist \
-  /nix/store/nf32pasxs5r7gjx8bma6jzkj2lmvpvvc-aider-chat-help-0.86.1 \
-  /nix/store/gf5rfj3knn5h9cjd25zgizbrifv3kak4-aider-chat-help-0.86.1-dist \
-  /nix/store/g87ia3r984gal7a53c1i45k6i921mh7m-aider-chat-playwright-0.86.1 \
-  /nix/store/q3ax711cvsh5wnsj6viz9jdj9p5i33x4-aider-chat-playwright-0.86.1-dist \
-  /nix/store/74kfg3cbcahgj0nkhbgf05562i25mz3h-aider-chat-0.86.1-dist \
-  /nix/store/4y1i0j179ffmzh5kwz022dkm3vgxj1jy-python3.13-atopile-0.12.4 \
-  /nix/store/6nwfzxvzg06vpga36mb9ij1jl44mnvls-python3.13-atopile-0.12.4-dist \
-  /nix/store/mjl5iq9zdmnp9v881sijkm8qwm8h4p2f-python3.13-crewai-0.203.1 \
-  /nix/store/s6bbfqmahqa0py0wnq844jrz7prlfw1j-python3.13-crewai-0.203.1-dist \
-  /nix/store/3rsjhw8x44g24z84ch33arfnam6h29pw-gnome-frog-1.6.0 \
-  /nix/store/zh0ib82vp1vn9diriiyia04fir7r3m71-gpt-cli-0.4.3 \
-  /nix/store/kbly1m1pbhvn0rd8pqaf5dld9kfbs9g3-gpt-cli-0.4.3-dist \
-  /nix/store/78a6pwa3x0xffc1bhr060ilxgv2pllsd-homeassistant-test-anthropic-2025.11.3 \
-  /nix/store/25y8dpr92zblqnqsibhh028ws7hjfcyw-homeassistant-test-tami4-2025.11.3 \
-  /nix/store/9h44vkg67ksscafbnyj3q9zha6lmpy1g-lacus-1.14.0 \
-  /nix/store/ipw7q1rlq6b4r6kpi9qxjgzarw50dgr9-lacus-1.14.0-dist \
-  /nix/store/m9b12xqxi1pzzaky1mm5xgja09wsgimm-python3.13-langgraph-cli-0.4.7 \
-  /nix/store/1c71gv22kv8z75ymklzgmdz832c87501-python3.13-langgraph-cli-0.4.7-dist \
-  /nix/store/sd5cpqx80a2hacs1s0s03nwc3as6dbim-mcp-nixos-1.0.3 \
-  /nix/store/b3y1xkfg2cba3rx6k5ivqcvbxmrhwhr2-mcp-nixos-1.0.3-dist \
-  /nix/store/552cg6yicv6g6j7lgl4zlrbgh8zafl4p-python3.13-mlflow-3.3.1 \
-  /nix/store/ccni3flx2g289gwp7s9skpsaq660gsrv-python3.13-mlflow-3.3.1-dist \
-  /nix/store/ps4w8rz0c2p10yy8wb530vnpdpxmjk8z-newelle-1.0.1 \
-  /nix/store/p7lbvhkjcmwq9hwqj5rpl2rfjxjxy84p-python3.13-open-interpreter-0.4.2 \
-  /nix/store/nsdjy5ph60dgi4avj48lm7kzc999khnh-python3.13-open-interpreter-0.4.2-dist \
-  /nix/store/kgqlcw6svha0lm34i2pjg1pwaj9cv8k2-open-webui-0.6.38 \
-  /nix/store/ibfai46xi27xn5c427vxp9fl5a9l5p8q-open-webui-0.6.38-dist \
-  /nix/store/x4slk0vq5sc4kack2fx22x0djhd7qkzz-pentestgpt-unstable-2023-06-27 \
-  /nix/store/yrl56mzygm2mzaak2pr96ppwn1snrl9l-pentestgpt-unstable-2023-06-27-dist \
-  /nix/store/wcqgv4m2lrvbzs835bn6yj01894p7raj-python3.12-anthropic-0.75.0 \
-  /nix/store/l31rgfn44s336nhvb4b9zx2b8clqqfm0-python3.12-anthropic-0.75.0-dist \
-  /nix/store/bmzrq1j6i86bb3sks8nz818r6g2274iw-python3.12-chatlas-0.13.2 \
-  /nix/store/2208d7k6x99jr698b5r4gq95ybx6mmrh-python3.12-chatlas-0.13.2-dist \
-  /nix/store/g7w3b5m0xq8044qpd3ddwnjll7xpxpwr-python3.12-chromadb-1.3.5 \
-  /nix/store/vyq78ghxwpkdcxzrfcykrj8ax4l6mlrk-python3.12-chromadb-1.3.5-dist \
-  /nix/store/gx6d317sr4r7ww92l3qw5gv436gbw54z-python3.12-crewai-0.203.1 \
-  /nix/store/dc0z84kiac122snqp3qsc9qi4zd95wrq-python3.12-crewai-0.203.1-dist \
-  /nix/store/wm8yddp13676ny9p94mwylfq2kz466av-python3.12-databricks-sdk-0.67.0 \
-  /nix/store/x46dvzbfxilhdjkxypkkqkv052rgpjlk-python3.12-databricks-sdk-0.67.0-dist \
-  /nix/store/08r1fb8xxhhq3xiil1njwp4phhz4c888-python3.12-google-genai-1.54.0 \
-  /nix/store/ip0702cvqrkxjb7l3d7brsdgfcds708v-python3.12-google-genai-1.54.0-dist \
-  /nix/store/nn1pjb7qbb6frjkr0k7w27vhs66qnmvh-python3.12-great-tables-0.20.0 \
-  /nix/store/2xk30sqlk8rqxp1idflrc4rlp53scl5z-python3.12-great-tables-0.20.0-dist \
-  /nix/store/mh5d3lz073b3gxcyra4vw3z9vjbal706-python3.12-groq-1.0.0 \
-  /nix/store/5lijaplkpzk42x6v2bhncnfml7gcc3fw-python3.12-groq-1.0.0-dist \
-  /nix/store/i7163d6yqq08raa20qs8v0rs24cf53y2-python3.12-instructor-1.11.3 \
-  /nix/store/nvys38gl9yn5wp0b9dlc8rrpbabrwjh3-python3.12-instructor-1.11.3-dist \
-  /nix/store/jaywgl1azp251q2issjip03h7vxaxml0-python3.12-jupysql-0.11.1 \
-  /nix/store/a80gkz058c44cqw744ii5a045gz2g78m-python3.12-jupysql-plugin-0.4.5 \
-  /nix/store/2d7wcfgmvm06l39sibnr2jcmkvrc69p8-python3.12-jupysql-plugin-0.4.5-dist \
-  /nix/store/5lvxjmgknqwjs0y4azvbf7l6k9bvasrd-python3.12-jupysql-0.11.1-dist \
-  /nix/store/r8vj8shzbkkfdri2r20snfis7xs8x99n-python3.12-lacuscore-1.20.1 \
-  /nix/store/69k5rn70pbb7v5vk6w84c79h6xkhrss5-python3.12-lacuscore-1.20.1-dist \
-  /nix/store/n69y92hgmd3az83r1fzhrciqgcrb8a5w-python3.12-langchain-1.2.0 \
-  /nix/store/w6r1mw5j7i2khmksqhpmaddrkp07jv14-python3.12-langchain-anthropic-1.3.0 \
-  /nix/store/8x1cndzgkyrx4afyjxjvdjcdjkhciar2-python3.12-langchain-anthropic-1.3.0-dist \
-  /nix/store/j6cczkipbarn3p5p00c9v7p73khhf1ix-python3.12-langchain-aws-1.1.1 \
-  /nix/store/6l7lfcjr55w40wsvrmmg70gicy54v64p-python3.12-langchain-aws-1.1.1-dist \
-  /nix/store/498vl1q53nm0w0vp1z8kkvpjr1cdv6c9-python3.12-langchain-azure-dynamic-sessions-0.2.0 \
-  /nix/store/kq29pq036zxl6cxlffmdlrmqq2qjbmnv-python3.12-langchain-azure-dynamic-sessions-0.2.0-dist \
-  /nix/store/k13lx2s2i95ibf8c5pz1ap6jazsbzs7m-python3.12-langchain-chroma-1.0.0 \
-  /nix/store/na7mzy7fpd4qfsjwwpwcacsf3m3pxbsc-python3.12-langchain-chroma-1.0.0-dist \
-  /nix/store/bpdd8hx7bb9aip357xqd5bdqq3w2v0g8-python3.12-langchain-classic-1.0.1 \
-  /nix/store/iqgh8h1fjl2i6mwx3wfvasyb9jng6710-python3.12-langchain-classic-1.0.1-dist \
-  /nix/store/3k3n37jc07kgixj6njm68xsbhm3z2g73-python3.12-langchain-community-0.4.1 \
-  /nix/store/r5y1l0m4i5rw84zi9062k9q3m208ydaf-python3.12-langchain-community-0.4.1-dist \
-  /nix/store/fsmlngzfhb77a6hj9l095l8n5aws8j1q-python3.12-langchain-core-1.2.5 \
-  /nix/store/ghiaxsx26zj3b01gdwsqiczc5vlnmk23-python3.12-langchain-core-1.2.5-dist \
-  /nix/store/dmm02c2xqqkiw1nn24qnyfgy7m1vlna8-python3.12-langchain-deepseek-1.0.1 \
-  /nix/store/xzkcpvgwmdildk8zdgrxhkm61i72xr3i-python3.12-langchain-deepseek-1.0.1-dist \
-  /nix/store/gp2nykvb5a7hvy4rwb7a3r86jsc381av-python3.12-langchain-experimental-0.4.0 \
-  /nix/store/ly4dkjgl59m7k5jmvixnb684d8223w3a-python3.12-langchain-experimental-0.4.0-dist \
-  /nix/store/j9k788dv59gyv208jg2hn79gm51xg2w3-python3.12-langchain-fireworks-1.1.0 \
-  /nix/store/5xgiddmjlnq5f4kqr5x51qsb4gcpzn46-python3.12-langchain-fireworks-1.1.0-dist \
-  /nix/store/idib4zh29klnccykzmli7rpc7s5fc88a-python3.12-langchain-google-genai-4.1.1 \
-  /nix/store/0gv8jqfksfqywnqw0vpgw203maf4syph-python3.12-langchain-google-genai-4.1.1-dist \
-  /nix/store/biwm92cdk8k3i7d9kydqlx4sj58rm5vn-python3.12-langchain-groq-1.1.1 \
-  /nix/store/sjkg7w9i3kqkq7xj5rjvibzx2n7ls1v7-python3.12-langchain-groq-1.1.1-dist \
-  /nix/store/c7yb6j38s3vis4zlhk3j4g5xzji3phhg-python3.12-langchain-huggingface-1.2.0 \
-  /nix/store/pnvpfydwxkjmv2kb052fjnc3247l19gj-python3.12-langchain-huggingface-1.2.0-dist \
-  /nix/store/kz3ch11wkfd84sbbn2wnfrlsw9100y8v-python3.12-langchain-mistralai-1.1.1 \
-  /nix/store/wp7ikpz3r44428h87aijnb2bpcgc5ifr-python3.12-langchain-mistralai-1.1.1-dist \
-  /nix/store/5chwpbvpadhbwh74jxvkfhij0lmfggii-python3.12-langchain-mongodb-0.8.0 \
-  /nix/store/g1izsqhgc9b0ma88jiss6qq19y7as5wr-python3.12-langchain-mongodb-0.8.0-dist \
-  /nix/store/0jxlw9vyxvw7mcbxcl4xxkcb0m9qa1cq-python3.12-langchain-ollama-1.0.0 \
-  /nix/store/g6k4kjp6vgv2xcpda066fdc8zz6nz66c-python3.12-langchain-ollama-1.0.0-dist \
-  /nix/store/5cs6ya9b4p16zipcyf2yxd2c983lkxjl-python3.12-langchain-openai-1.1.6 \
-  /nix/store/10fjri4s3nyai1mhss9g3kp2ldkgh0qr-python3.12-langchain-openai-1.1.6-dist \
-  /nix/store/vc3ipi8951vwdg1gxf7fhjj3mdwribga-python3.12-langchain-perplexity-1.0.0 \
-  /nix/store/kzagr1lj0axmrdi5rd9gz6f3hrrmxh5q-python3.12-langchain-perplexity-1.0.0-dist \
-  /nix/store/5cq6qp32fmjlkg8qpajh9sg7hyvi1zij-python3.12-langchain-tests-1.1.2 \
-  /nix/store/rn5b4p1qnq8h2b159l1c2dk8fjx6gnzz-python3.12-langchain-tests-1.1.2-dist \
-  /nix/store/ah4n2jawlw5mdsia3pkwy7167ix7z4a7-python3.12-langchain-text-splitters-1.1.0 \
-  /nix/store/p3r3grnmdk6xwin66bpka4l4dwldnllc-python3.12-langchain-text-splitters-1.1.0-dist \
-  /nix/store/dg2lrkxn9xvp3q0k1hvx2g3f7sbmb6j7-python3.12-langchain-xai-1.1.0 \
-  /nix/store/sssvx87rj350667wyvq4lzq80jwypdr9-python3.12-langchain-xai-1.1.0-dist \
-  /nix/store/lsmrxfzbsg8l5m1v1wyh30jmc21qmmmr-python3.12-langchain-1.2.0-dist \
-  /nix/store/7l6rsii7gwlhzgswqvz10v4l8zmkb5lg-python3.12-langgraph-1.0.5 \
-  /nix/store/bsx8p7wgjmxkhcv77p31vkvdb8jpyf5m-python3.12-langgraph-checkpoint-3.0.0 \
-  /nix/store/q2kc867090icdn01dm35f37n99scjc4h-python3.12-langgraph-checkpoint-mongodb-0.3.0 \
-  /nix/store/r1bxxs7b4dpp8vpz6czii2xng1qkair6-python3.12-langgraph-checkpoint-mongodb-0.3.0-dist \
-  /nix/store/dbanlnfxb7n2fb0n0fl8rxc1lmqvndms-python3.12-langgraph-checkpoint-postgres-3.0.0 \
-  /nix/store/xrvkvxlb8w3r0xsina1i7gnayjk0n64v-python3.12-langgraph-checkpoint-postgres-3.0.0-dist \
-  /nix/store/k6xs2hvi8z2nilldirfwl96nc9nk5mad-python3.12-langgraph-checkpoint-sqlite-3.0.0 \
-  /nix/store/07d35yx7lp4qafymcpwa0dig5ws7351h-python3.12-langgraph-checkpoint-sqlite-3.0.0-dist \
-  /nix/store/qrj0cmjg3bh0bb1gc9mlwxdrhiwr36f7-python3.12-langgraph-checkpoint-3.0.0-dist \
-  /nix/store/k8bmckpywy8wf92k4vdwr3hxncghm6km-python3.12-langgraph-cli-0.4.7 \
-  /nix/store/1g98csgmqh6hnl6prvmk8dp669pqwfhh-python3.12-langgraph-cli-0.4.7-dist \
-  /nix/store/2q1d0kcmigbvnmn5w8qsmmnc1p7w10j3-python3.12-langgraph-prebuilt-1.0.5 \
-  /nix/store/7bflx8hyqw6wgn7zh6nma8f9za51s68y-python3.12-langgraph-prebuilt-1.0.5-dist \
-  /nix/store/c51mzpw7if7k6pqxchnzs7c7611s72yw-python3.12-langgraph-runtime-inmem-0.18.0 \
-  /nix/store/zn9kl0wbxmdvl40f1isw48h43x5ch2hv-python3.12-langgraph-runtime-inmem-0.18.0-dist \
-  /nix/store/w4zab9kv6fnxfz6v2d391f31hf85y8a5-python3.12-langgraph-sdk-0.3.1 \
-  /nix/store/2hhs2iwz3xdhdnsyh2a234j1224rnp2q-python3.12-langgraph-sdk-0.3.1-dist \
-  /nix/store/9rkzwl6i6s4rff56wxi1wd2iz2lg01nm-python3.12-langgraph-store-mongodb-0.1.1 \
-  /nix/store/r2jc3qvinq65kk306vklv4mggmnsmlzn-python3.12-langgraph-store-mongodb-0.1.1-dist \
-  /nix/store/8nibbg5wchnls2y4a855aaabsc6v2296-python3.12-langgraph-1.0.5-dist \
-  /nix/store/n3lj0gvmr7ikj0y5wxcc7z934ha0jk75-python3.12-langsmith-0.4.41 \
-  /nix/store/ia9czg26srqpb065x26c15nx8b1xi0yd-python3.12-langsmith-0.4.41-dist \
-  /nix/store/zapx1h6j7in0cxmiw45vr0m7bdwbgwv6-python3.12-llama-index-0.14.8 \
-  /nix/store/dcb39pna5mhiq09mp8jmp40kprwgqj5v-python3.12-llama-index-cli-0.5.3 \
-  /nix/store/h75m3yn5sxw38b1rv9x2j02wwfq0zknw-python3.12-llama-index-cli-0.5.3-dist \
-  /nix/store/plbr6lqiy8dbq3gn9mbxrbfm35fcpndm-python3.12-llama-index-vector-stores-chroma-0.5.3 \
-  /nix/store/3ba133pxmplvqq00s0drsnkwdb5i7hjq-python3.12-llama-index-vector-stores-chroma-0.5.3-dist \
-  /nix/store/kmp6420hzc8slxfmxkc281dsl99z02ll-python3.12-llama-index-0.14.8-dist \
-  /nix/store/w8r9q2yfnmy7lf75svvzayjwlg1qfp6d-python3.12-llm-anthropic-0.20 \
-  /nix/store/22m0xzxivh1fgp6rmr9463bz95xqn6m4-python3.12-llm-anthropic-0.20-dist \
-  /nix/store/xvswrwvwxczaq60pcck94yb1kf8yqqz2-python3.12-llm-groq-0.9 \
-  /nix/store/wqfm87d2mr8rpgjc35qlaiw2j6ixmpvr-python3.12-llm-groq-0.9-dist \
-  /nix/store/zd6vm33ai6m0rmqmk5dzfsqhvyr2hbj9-python3.12-mlflow-3.3.1 \
-  /nix/store/idmjx05x58c9k9m6dx0viz91dnpb7knd-python3.12-mlflow-3.3.1-dist \
-  /nix/store/28lrik52vzc2y8j3g5v6m1qjs4p0dcny-python3.12-mmcv-2.2.0 \
-  /nix/store/z6yqvqqazpkhwmik94pppa0j7m4pqkfd-python3.12-mmcv-2.2.0-dist \
-  /nix/store/gh6v58pasckqakmlh0hw9gvhzml4iqfw-python3.12-mmengine-0.10.7 \
-  /nix/store/z1920pj11j5c4i4fpahakkp6z23qx5j2-python3.12-mmengine-0.10.7-dist \
-  /nix/store/2lvs67kg5djvk0i5nd90bp6fmng8bl7g-python3.12-open-interpreter-0.4.2 \
-  /nix/store/vkpx20jdjqkmlg46wmax12qcs9j1fvrw-python3.12-open-interpreter-0.4.2-dist \
-  /nix/store/wwbqdx4vfzcjcp954acarplj4d2x3scw-python3.12-outlines-1.2.3 \
-  /nix/store/2idh7pwjgrq5syzpbb074k64y5cwd9l0-python3.12-outlines-1.2.3-dist \
-  /nix/store/ca9qi6xgy5pk2by4x4w932xvvifwnbf6-python3.12-ploomber-core-0.2.27 \
-  /nix/store/2966xdvjr7x2wbli9zbcqcjqvsscwpyk-python3.12-ploomber-core-0.2.27-dist \
-  /nix/store/3mhry6fm7k9injchm4dqj7gcmfg99rcd-python3.12-ploomber-extension-0.1.1 \
-  /nix/store/cxwvky73afs2y3ljxhgajz94yx3iw88m-python3.12-ploomber-extension-0.1.1-dist \
-  /nix/store/0kv9d580bbbigd8j0nz2256bgjbr0wj5-python3.12-posthog-6.7.0 \
-  /nix/store/q9abrgx7mk8byfhrlhgdly9mhwp1v1z6-python3.12-posthog-6.7.0-dist \
-  /nix/store/dg0s6l3ad32ywxsb91dvxiba3ibzw5ff-python3.12-pymongo-search-utils-0.1.0 \
-  /nix/store/1h055w1spaq1k88vqqbimjdy8013w1kh-python3.12-pymongo-search-utils-0.1.0-dist \
-  /nix/store/m4bl1r0dl3p6yy4401zvnsazd53f58k8-python3.12-pypasser-0.0.5 \
-  /nix/store/jwc5i1hywwvqlhjjnz62lmg64cn2nia6-python3.12-pypasser-0.0.5-dist \
-  /nix/store/1zfja4mhbmynpld025ab0nf64gk75jil-python3.12-sagemaker-mlflow-0.1.1 \
-  /nix/store/2mb7jch2jyjrpv1a107gyi72xbw4rfhy-python3.12-sagemaker-mlflow-0.1.1-dist \
-  /nix/store/md79wpk1382yki473d2v2yi4x7qakvb9-python3.12-shiny-1.5.0 \
-  /nix/store/pwcsdsmp4nwqx7pdhh926h8iz99d6lby-python3.12-shiny-1.5.0-dist \
-  /nix/store/1hcd6821hlvl2bxw7bpr7sr907p4bn8r-python3.12-speechrecognition-3.14.3 \
-  /nix/store/3f4whpxykf52snfnnc8hzq2zb2j8diqh-python3.12-speechrecognition-3.14.3-dist \
-  /nix/store/k82gi9l764w5zzccjbj5vh1kf9nrb60c-python3.12-tami4edgeapi-3.0 \
-  /nix/store/5878rsc8rmr1dagwjznqcxxfilsym596-python3.12-tami4edgeapi-3.0-dist \
-  /nix/store/74qy6mk5kx5w0mwr4l1g8m8kn2a7nm77-python3.12-torchtune-0.6.1 \
-  /nix/store/rnvh4bn7za1jqxyx5c73lj7rz8cv3had-python3.12-torchtune-0.6.1-dist \
-  /nix/store/aalsv00na816hp983gqjgbjirb07lp7c-python3.12-uuid-utils-0.12.0 \
-  /nix/store/hlxsnrw6b289mnmck4yagqj73xl34fpb-python3.12-uuid-utils-0.12.0-dist \
-  /nix/store/dnrdq7f8kygvkmf7k8vcybvr009w7z1p-python3.13-anthropic-0.75.0 \
-  /nix/store/07vm10ryj8yjcnh6sxn707vqsd8107hv-python3.13-anthropic-0.75.0-dist \
-  /nix/store/n0f782wlm9kli8xq0v1i8mcanss0flpw-python3.13-chatlas-0.13.2 \
-  /nix/store/lgd7ccl2bqglkc21awqr85pidc2kqy41-python3.13-chatlas-0.13.2-dist \
-  /nix/store/3j4dz7pl8q570pp99dpj9p155h0ld7zs-python3.13-chromadb-1.3.5 \
-  /nix/store/13hg95iw3fhmnzkxkdjr90p2g26bqiqn-python3.13-chromadb-1.3.5-dist \
-  /nix/store/mnai7cmnsipvr0wry6qr2gxp08gpfd6m-python3.13-databricks-sdk-0.67.0 \
-  /nix/store/7zm1dknxay0pfw3jbqsi41c0vc2cjm8m-python3.13-databricks-sdk-0.67.0-dist \
-  /nix/store/5mdrsf4w6cinfyvyvs58mai7qq3gnq11-python3.13-google-genai-1.54.0 \
-  /nix/store/sh05pmpfslkb91ksg6g1ij6dxxpjdzgz-python3.13-google-genai-1.54.0-dist \
-  /nix/store/4p34j0xqlmk3k1wkini4ax0fkrai3j2h-python3.13-great-tables-0.20.0 \
-  /nix/store/l79vm27979s7nn7f0g57qy45py0pp4a2-python3.13-great-tables-0.20.0-dist \
-  /nix/store/7v3070qmzzx7cj89kcihc2jzfvb1fvcb-python3.13-groq-1.0.0 \
-  /nix/store/3dh6y6bgcch0iappzd0wxvdm2d96d573-python3.13-groq-1.0.0-dist \
-  /nix/store/0zqggv9b6yvmdcaxfgpy4ziyy56jyhcj-python3.13-instructor-1.11.3 \
-  /nix/store/7mq0qcz2dcwkwrxbr3gsaps4vmx9ylm1-python3.13-instructor-1.11.3-dist \
-  /nix/store/azrvr1jwxpjc0y1wsyjmszpqb4gh10bj-python3.13-jupysql-0.11.1 \
-  /nix/store/i5s6lp5hsq5r16vyh97w91c4mbni3p71-python3.13-jupysql-plugin-0.4.5 \
-  /nix/store/i33w5kjyzmc1nng8kxral1w8p1f54rmp-python3.13-jupysql-plugin-0.4.5-dist \
-  /nix/store/v40hpznpp4r4jvxx9zf5njb8x43mfvjk-python3.13-jupysql-0.11.1-dist \
-  /nix/store/myb27vifz1rszms6bvrfiphpd0zycr8q-python3.13-lacuscore-1.20.1 \
-  /nix/store/82dpa65vskvjj5cax9ffynnrzcksmkpi-python3.13-lacuscore-1.20.1-dist \
-  /nix/store/3dg7w9qq6y05lankkn3g4qn2141fw1py-python3.13-langchain-1.2.0 \
-  /nix/store/fvsn63fmpll14hxhrjf7cjd761d5yhhd-python3.13-langchain-anthropic-1.3.0 \
-  /nix/store/g465lk1g99sn12wi9lrcd4jrj81jw75n-python3.13-langchain-anthropic-1.3.0-dist \
-  /nix/store/qf8bsxbbpa4ly3avgrx2isbxfdr8bplc-python3.13-langchain-aws-1.1.1 \
-  /nix/store/hkb5f4aczxw4baq73xp4zyr1prm3w86f-python3.13-langchain-aws-1.1.1-dist \
-  /nix/store/x6a4jncwvws9cgb83na7zda6z930i06z-python3.13-langchain-azure-dynamic-sessions-0.2.0 \
-  /nix/store/5ayzfya3w5gmnrz0v0zh7rpqg5c93yw6-python3.13-langchain-azure-dynamic-sessions-0.2.0-dist \
-  /nix/store/x6d6a3nxa58pgl9mj6qs47q0w97ic7xf-python3.13-langchain-chroma-1.0.0 \
-  /nix/store/r0s6nnnff7xbwmpbs1zzjliwacnwb5jy-python3.13-langchain-chroma-1.0.0-dist \
-  /nix/store/ypf8bzpi30fy0j0pl63snqi6y2cad1cq-python3.13-langchain-classic-1.0.1 \
-  /nix/store/9ipj9whjr1v1rx58bxnw08lc2wz63b85-python3.13-langchain-classic-1.0.1-dist \
-  /nix/store/2iiv9dxq6clzlba3qqxscncck0n432g0-python3.13-langchain-community-0.4.1 \
-  /nix/store/dyxkq4s4n4b1r3q0q09g98hg95hylsyi-python3.13-langchain-community-0.4.1-dist \
-  /nix/store/n0zr0swsiy9qad78r4n23bycap8mgsyi-python3.13-langchain-core-1.2.5 \
-  /nix/store/ngwwhsnc83nvrjwmg78xz6hm14lpzhl1-python3.13-langchain-core-1.2.5-dist \
-  /nix/store/qqrzblkgb2wx647p7xsv9naadsbh7mpf-python3.13-langchain-deepseek-1.0.1 \
-  /nix/store/ijlq6ali9kw715psg9zqn4fxl3mvvg7l-python3.13-langchain-deepseek-1.0.1-dist \
-  /nix/store/pvv51fllzqlp819pwxs7knk25wzcllij-python3.13-langchain-experimental-0.4.0 \
-  /nix/store/j4knbhjd9fj4l71wkpn9knl9k7k790lh-python3.13-langchain-experimental-0.4.0-dist \
-  /nix/store/fdiz8hbrw2d17ybrfb72zmb9fmazpdbn-python3.13-langchain-fireworks-1.1.0 \
-  /nix/store/pq7lrxxp9kn11x2l3zyyjqqbcx1y6081-python3.13-langchain-fireworks-1.1.0-dist \
-  /nix/store/dpwrcpqarkkvpr686glnirx0mcahnflb-python3.13-langchain-google-genai-4.1.1 \
-  /nix/store/lrz3rjz1p4g366bvlr98ci33njpqm4n6-python3.13-langchain-google-genai-4.1.1-dist \
-  /nix/store/7lx216d7g9k4lw5d6svj1yhjzg0d82aj-python3.13-langchain-groq-1.1.1 \
-  /nix/store/m736crbflr5ns67df2wbia4vnmfcwxyy-python3.13-langchain-groq-1.1.1-dist \
-  /nix/store/m812dyfgg1dggz0f86a870h0z0scsg9h-python3.13-langchain-huggingface-1.2.0 \
-  /nix/store/0cpvxvh0q9pxp76xr2fv99sbmgriidjd-python3.13-langchain-huggingface-1.2.0-dist \
-  /nix/store/9whrs89lqanzn73dz5ygzascv6lza2p0-python3.13-langchain-mistralai-1.1.1 \
-  /nix/store/k6zy1hif81fwijj8i4w8lrlhz1jw4rqp-python3.13-langchain-mistralai-1.1.1-dist \
-  /nix/store/k4wn8wirwqybxjf2dbisi4gr0xnvxjij-python3.13-langchain-mongodb-0.8.0 \
-  /nix/store/3x7b10xwdri3zvd31rwl9gf7klfvdpy2-python3.13-langchain-mongodb-0.8.0-dist \
-  /nix/store/85ly4bg09f0192kkll40vxy5haadrhzv-python3.13-langchain-ollama-1.0.0 \
-  /nix/store/0d22vqgwmr0476ffcv3s7ldskphb34k1-python3.13-langchain-ollama-1.0.0-dist \
-  /nix/store/pnallnfvqfprnjikjj9zch2q7slhid3f-python3.13-langchain-openai-1.1.6 \
-  /nix/store/jkj2r206j4b6xgijyjai5rivq2xjrq3p-python3.13-langchain-openai-1.1.6-dist \
-  /nix/store/08ix8xx7101pvp4l29jl3kqxjhcjczcs-python3.13-langchain-perplexity-1.0.0 \
-  /nix/store/phwlxh0isqwg70iygr27vh0nslwsk92n-python3.13-langchain-perplexity-1.0.0-dist \
-  /nix/store/93ygkh5na9xp5pj3whm9iip9jmb1id55-python3.13-langchain-tests-1.1.2 \
-  /nix/store/1bc3l2mhm7sxmh9mrvzr2xv623szvc9l-python3.13-langchain-tests-1.1.2-dist \
-  /nix/store/8qjw6ad2xqfnbl9yn1y26gcpgxksdbk5-python3.13-langchain-text-splitters-1.1.0 \
-  /nix/store/8xyx9ywda11mcl0cq43dm3zv8kb2slnn-python3.13-langchain-text-splitters-1.1.0-dist \
-  /nix/store/5aj2flmx1ymsm6x3kzb4giqrvjpbva94-python3.13-langchain-xai-1.1.0 \
-  /nix/store/rg7r47kixkflm004w1qgsyw2v3fgvxix-python3.13-langchain-xai-1.1.0-dist \
-  /nix/store/775ry9h7sikykqyjsfyw6bxpv7gpqvsv-python3.13-langchain-1.2.0-dist \
-  /nix/store/n02dych5cawpzxbcxz020aa8clxxr3z9-python3.13-langgraph-1.0.5 \
-  /nix/store/i3aridpm3rf95pya5m74jw001pbhwhz3-python3.13-langgraph-checkpoint-3.0.0 \
-  /nix/store/z210rpb678acrp1pjyr170qhvwa3568d-python3.13-langgraph-checkpoint-mongodb-0.3.0 \
-  /nix/store/rjg6736zmq65kq0550vfmr6nqaz3ash4-python3.13-langgraph-checkpoint-mongodb-0.3.0-dist \
-  /nix/store/91f3fqj4qahb735hyminrpv348qwmhdk-python3.13-langgraph-checkpoint-postgres-3.0.0 \
-  /nix/store/g6f7j3z2vxsx0bn72vy12xk4ymw5q19w-python3.13-langgraph-checkpoint-postgres-3.0.0-dist \
-  /nix/store/wnzfqvmad0fkvqxwaax9815vc4na03j2-python3.13-langgraph-checkpoint-sqlite-3.0.0 \
-  /nix/store/hh0pc0b809wzlgv21liq4392cq2jvyfz-python3.13-langgraph-checkpoint-sqlite-3.0.0-dist \
-  /nix/store/wl87f669ngd7m0b249dp96yrnanzmgwv-python3.13-langgraph-checkpoint-3.0.0-dist \
-  /nix/store/7nc34qk5kbgqbym8ky39rmbil4ql9akn-python3.13-langgraph-prebuilt-1.0.5 \
-  /nix/store/n53l3mp33658jyj2i7l8nwk2vwzfq5ls-python3.13-langgraph-prebuilt-1.0.5-dist \
-  /nix/store/lnn9l9v0f8kxhb9x2pr55hchhgzy1jd8-python3.13-langgraph-runtime-inmem-0.18.0 \
-  /nix/store/d3svmahzlc9kz3h11wjvlycp5xqhjpcy-python3.13-langgraph-runtime-inmem-0.18.0-dist \
-  /nix/store/m9fbq10q54wvcaqrxnxxp2xij3yv1r32-python3.13-langgraph-sdk-0.3.1 \
-  /nix/store/w7rzsrn1yl6s3fnifdwm9bwsjn3bpbv7-python3.13-langgraph-sdk-0.3.1-dist \
-  /nix/store/ly64qmzvnjd4pbjza5bnmrr2whs5q570-python3.13-langgraph-store-mongodb-0.1.1 \
-  /nix/store/1xrwfrqhb9vbs9dzwv19v8kk94lrpn52-python3.13-langgraph-store-mongodb-0.1.1-dist \
-  /nix/store/7c5yqyrmgrl7dy5a68daxyawj1wkhhmq-python3.13-langgraph-1.0.5-dist \
-  /nix/store/rxcs0lzs2gnz0nkrjqfqz1v11kkp4hsi-python3.13-langsmith-0.4.41 \
-  /nix/store/617qlfh0md8y60kkydpbxjbmar37f09w-python3.13-langsmith-0.4.41-dist \
-  /nix/store/d8nx5vb7qg760hsq88sijrfpfzb6bihc-python3.13-llama-index-0.14.8 \
-  /nix/store/lf1agw9psgardjvs9p636j336f63w37q-python3.13-llama-index-cli-0.5.3 \
-  /nix/store/gk4sf7niwq756vinji6vjm4glwqfyaiz-python3.13-llama-index-cli-0.5.3-dist \
-  /nix/store/l8ld8vnkh6ahz8lfjaw2dbl9v5nb2v9l-python3.13-llama-index-vector-stores-chroma-0.5.3 \
-  /nix/store/07zdhaxlf6jkgf5szc0h3nhjrv4rjqyx-python3.13-llama-index-vector-stores-chroma-0.5.3-dist \
-  /nix/store/m9ndla0d974spk3kwj5ka6hqw4cc8ba9-python3.13-llama-index-0.14.8-dist \
-  /nix/store/fpskgrhgg4g6gs7nq4sb3k9dmi0db5rx-python3.13-llm-anthropic-0.20 \
-  /nix/store/k61cxf2xv6mjkfhk3i7fwsyllxrqi1i0-python3.13-llm-anthropic-0.20-dist \
-  /nix/store/pby6imrby4w42lz011y9zq6zc1499in8-python3.13-llm-groq-0.9 \
-  /nix/store/yd85l1hvnfj9rs1dwymw37931lsph1bw-python3.13-llm-groq-0.9-dist \
-  /nix/store/iipyn2qd05pfp92w69j5da6d1kym57v3-python3.13-mlflow-3.3.1 \
-  /nix/store/l0fdx1v497y67b26khf35kricdz2sfqv-python3.13-mlflow-3.3.1-dist \
-  /nix/store/7z947wdp6y06vws8gylqd97rirphxpih-python3.13-mmcv-2.2.0 \
-  /nix/store/57zs6alwv2c7bbf5ydwmpd8w6i5nzdan-python3.13-mmcv-2.2.0-dist \
-  /nix/store/7k19ici3w9lx5zg9qvn9f391r3nifwh8-python3.13-mmengine-0.10.7 \
-  /nix/store/mgs118hjc9rvgr3b363135nlqxslxx4z-python3.13-mmengine-0.10.7-dist \
-  /nix/store/v50bgsldx7j5vkkpr4y4d2hwwi73d6jv-python3.13-outlines-1.2.3 \
-  /nix/store/nvqj8rg98ajjl6585gsgxx9hhfdx0hah-python3.13-outlines-1.2.3-dist \
-  /nix/store/2hjkvahxp2vk5c9q9swhkn1waba0s2q5-python3.13-ploomber-core-0.2.27 \
-  /nix/store/mzvk940mnmn8i2fkn899iawp3smkgrng-python3.13-ploomber-core-0.2.27-dist \
-  /nix/store/0dmwy8jcwy0bkpv4inm2xk7jlicgwysg-python3.13-ploomber-extension-0.1.1 \
-  /nix/store/03aax3cfah8dndvl5si6zfw4jql9vr5k-python3.13-ploomber-extension-0.1.1-dist \
-  /nix/store/9xjpzg2czlfgsz73ccszj5pxarq9pbc4-python3.13-posthog-6.7.0 \
-  /nix/store/9whxs55nbwfrcilkkbzhnxn0kv1nna2j-python3.13-posthog-6.7.0-dist \
-  /nix/store/y5nigvps33wdl35rdmalq7qc534zckfz-python3.13-pymongo-search-utils-0.1.0 \
-  /nix/store/2p7c3h1zwj364phgr75ihdnkvrl5q8ph-python3.13-pymongo-search-utils-0.1.0-dist \
-  /nix/store/d88mgznrrq2pq03sjbiqaw2br1banmgb-python3.13-pypasser-0.0.5 \
-  /nix/store/hif2y57d9k0cz4ham5s3klwa21dhz48f-python3.13-pypasser-0.0.5-dist \
-  /nix/store/j8yd2cfksnlmajljjlzf55rwddx31pbx-python3.13-sagemaker-mlflow-0.1.1 \
-  /nix/store/hh4r8x21phwyh76fh5n6h473bqdw3vd4-python3.13-sagemaker-mlflow-0.1.1-dist \
-  /nix/store/m0qmq1q2j9amrf8zfp9hvffxprfy08d2-python3.13-shiny-1.5.0 \
-  /nix/store/bb2rxsk06jbs1hwy2d4bq67dq2faf0lv-python3.13-shiny-1.5.0-dist \
-  /nix/store/161jsvzbrsg5x2a04l6xxcvx0zl8lfxn-python3.13-speechrecognition-3.14.3 \
-  /nix/store/7y1fz8ldndq9f1h9wf46iivg7mcyyvi7-python3.13-speechrecognition-3.14.3-dist \
-  /nix/store/g5ywsfwwj2sac7q6384prmyv6qsahbsr-python3.13-tami4edgeapi-3.0 \
-  /nix/store/scxlh2689r27f6hm7qbzz0iib1d4nhwd-python3.13-tami4edgeapi-3.0-dist \
-  /nix/store/l8qmj1r0x0hj0j5vw47ycbsk6xp6v7gc-python3.13-torchtune-0.6.1 \
-  /nix/store/4j8p7vrxk3mjnclhgqplz1ar0a52dpjv-python3.13-torchtune-0.6.1-dist \
-  /nix/store/c5a92ir4s7m33zmq9p5wqr1w3dxfypgq-python3.13-uuid-utils-0.12.0 \
-  /nix/store/n88p75khywgdpigicwz5vdfbsham49my-python3.13-uuid-utils-0.12.0-dist \
-  /nix/store/lq46hbi4i1f4pq9cv21byrp0x4fp5jry-seagoat-1.0.26 \
-  /nix/store/9szbjq6rz1c4w7vqsrh0axvi4pj6vh75-seagoat-1.0.26-dist \
-  /nix/store/lg6bvihmbinhvkbg79066rks31ahazr9-shell-gpt-1.4.5 \
-  /nix/store/qi2bqw1wdyyxyy1anym975q1ijvhpkb4-shell-gpt-1.4.5-dist \
-  /nix/store/pdbbnp6w5q993nshjcxg5bp9s60vx4sv-tftui-0.13.5 \
-  /nix/store/5r72xb88jn2i9l8xyd8f8n610p10xxr5-tftui-0.13.5-dist
+  /nix/store/z79b4nbsy9zia03k0xkkcxkp9bkgjxzj-python3.13-acquire-3.20.1 \
+  /nix/store/lvfnkn8ki3w1db1zbl25lq49jik5qpha-python3.13-acquire-3.20.1-dist \
+  /nix/store/1hrd4fdaarzjngzclx017514mch2jx0y-aider-chat-playwright-browser-help-bedrock-0.86.1 \
+  /nix/store/20dvcjw4w6d30i1i3wsbx9hq5644vd5w-aider-chat-playwright-browser-help-bedrock-0.86.1-dist \
+  /nix/store/swlfxcs9nbshjkjbvw5fwj9f6zzswmag-aider-chat-browser-0.86.1 \
+  /nix/store/6qrskj39l5pjx62payfvdbmi4v779fv6-aider-chat-browser-0.86.1-dist \
+  /nix/store/fvbm1kh9wb2g13fzgbiibwa77j8ipf8y-aider-chat-help-0.86.1 \
+  /nix/store/ridk9wbvzkxrmpx5g8j489lbkx6qiyzx-aider-chat-help-0.86.1-dist \
+  /nix/store/71cwzz2zw1f3r3wisj8wdlk4x0czgc6l-apkleaks-2.6.3 \
+  /nix/store/y4c9arp6w376mvrnkyx9y688b6ggwph7-apkleaks-2.6.3-dist \
+  /nix/store/xx699xj60sbqhmyz2z0l52nzy0prjsas-python3.13-rdbms-connect-1.0.7 \
+  /nix/store/p0xzd4nk8f57m7kn9252xm8b3wkym7li-python3.13-rdbms-connect-1.0.7-dist \
+  /nix/store/36shqzpi0s7av820sajfp25j8p0l1xg3-contact-1.4.3 \
+  /nix/store/768qwy0p5znnbf1fnvv0b4c56q0rh6ab-contact-1.4.3-dist \
+  /nix/store/rva3rv0rjqpf2smx97mxjhl30s64k4pp-python3.13-crewai-0.203.1 \
+  /nix/store/92irhpv0kjlw24p3v6q6mxiyhp6z0cyy-python3.13-crewai-0.203.1-dist \
+  /nix/store/ai18s9whksrbpkvlvqgm0chbk6i44ala-cve-bin-tool-3.4 \
+  /nix/store/sd1d6yq0896rixy4chlmnxhybf344yb1-cve-bin-tool-3.4-dist \
+  /nix/store/k8ic6lb2q7syh1lr3chrmnah2423jvz3-das-1.0.3 \
+  /nix/store/jnd4h72p3ah101zdy019li33fnw8hpjf-das-1.0.3-dist \
+  /nix/store/gk1pf02ij729gar4n4b105iy5bnpbhvf-deeptools-3.5.6 \
+  /nix/store/cd85kh05cwlnb1kl7q4faf4qb3qwxb8i-deeptools-3.5.6-dist \
+  /nix/store/mr21x0j25xdnp66hjfjw4j5dpc0m3nlx-duckdb-1.4.3 \
+  /nix/store/7wma39xaanbvbaij16nvsgx9q7ry6b48-duckdb-1.4.3-dev \
+  /nix/store/cnq2h6j1n37mld6yl0clcs1hwri5xj59-duckdb-1.4.3-lib \
+  /nix/store/bip317j4dcj68r0xkh0l44zm1sx5jyfv-harlequin-2.4.1 \
+  /nix/store/2f4pixswx4yzb6rv82dl95501k4585rm-harlequin-2.4.1-dist \
+  /nix/store/bm4g77vqs0ql0wkdrhfwxsn3k5fvma5k-hp2p-4.2 \
+  /nix/store/b6n6a2l49h258wfkkjdrswwd1i2xvgjb-jadx-1.5.0 \
+  /nix/store/5nkdzvdgi6agf3hamf1izdi54ii4p7n6-python3.13-marimo-0.15.2 \
+  /nix/store/cm2wifj6zkycx370z10pk99w7lj2l8ay-python3.13-marimo-0.15.2-dist \
+  /nix/store/7yba6ynz1dxadv7hxncz8hvz2xx3w805-multiqc-1.30 \
+  /nix/store/8nbpnsxn99b42mhwpyg5hi0yavpnm6qx-multiqc-1.30-dist \
+  /nix/store/pdvg16ifd5a59inw7a8w0m34h7brqpb9-mycli-1.31.2 \
+  /nix/store/lf87lr965srbj31nfzjcqhm42ng1nz36-mycli-1.31.2-dist \
+  /nix/store/5zn113g03ynl4n2paljl3syylhid626n-newelle-1.0.1 \
+  /nix/store/cx33yra49l849am3scdrfgkvf0l1fmvv-open-webui-0.6.38 \
+  /nix/store/04mz6pz4kqkrdpdvm0shqqranvhsnf3f-open-webui-0.6.38-dist \
+  /nix/store/5pw6303r6a2a6qwa1ysv692rgsbxix2f-prowler-5.12.3 \
+  /nix/store/yk66g9l63avgm6qfkrc73vs6qd1f0x9f-prowler-5.12.3-dist \
+  /nix/store/mndk0iw3a7a995yiif3gm8s54ckmy3m5-python3.13-wacz-0.5.0 \
+  /nix/store/18kx3b4i5z49p0p9jl15ni9gh2nda3ym-python3.13-wacz-0.5.0-dist \
+  /nix/store/6a7mvd1v2j7hi6qbwr2wwdcq8c2zlx1m-python3.12-altair-5.5.0 \
+  /nix/store/24rxnvip6x4ig2ffbjaahy1dr8rwfn41-python3.12-altair-5.5.0-dist \
+  /nix/store/ggjqxwjj7xn900z10ivjcpwgsdhndc9k-python3.12-backtesting-0.6.5 \
+  /nix/store/sjq1g2n7mylh5xrqhk2bpkjs4pcj7byl-python3.12-backtesting-0.6.5-dist \
+  /nix/store/00n8rqq3wiwsbb7y0xc2cig8zd0m8v30-python3.12-bokeh-3.7.3 \
+  /nix/store/f2wfbw4imzrzadmv3cv0p39s5qrpz8bl-python3.12-bokeh-3.7.3-dist \
+  /nix/store/2l0ki7aplfa6kha9wq36xm91z6g1kngf-python3.12-bumps-1.0.3 \
+  /nix/store/f0mipv3dy4d99km9snipmvlhyjdylq28-python3.12-bumps-1.0.3-dist \
+  /nix/store/crahkkzsg0ccg099wisiyzjfdsssfy98-python3.12-chart-studio-1.1.0-unstable-2025-01-30 \
+  /nix/store/dza3fxggnspa82vhghwzbz3wb3d2b4sn-python3.12-chart-studio-1.1.0-unstable-2025-01-30-dist \
+  /nix/store/g9n24d13ck7vfdcxkgxsdf6zk6l7sgx3-python3.12-coiled-1.129.2 \
+  /nix/store/crfvk71bsa4kvvjrspc74ziqdkdphsfm-python3.12-coiled-1.129.2-dist \
+  /nix/store/gv2fjrc2pzwwgsxynh4rmdi6gm52hfnk-python3.12-compressai-1.2.6 \
+  /nix/store/x7k5i1qwi62nijiakxkm5cwwgkgxxrch-python3.12-compressai-1.2.6-dist \
+  /nix/store/jrac28pw1rdrhnrdzzzxwmbc14h09lcl-python3.12-crewai-0.203.1 \
+  /nix/store/yd36077cfdnqk5hyi43j45ppm20b7vhq-python3.12-crewai-0.203.1-dist \
+  /nix/store/0r05y5cpyxb0384cr54wnw4s1rl1kx8j-python3.12-dalle-mini-0.1.5 \
+  /nix/store/2sgyd19j96lkjn3rwrg55qiwic5gis7w-python3.12-dalle-mini-0.1.5-dist \
+  /nix/store/zqy7apbs0qcknirrv2kh0zdy040k79ym-python3.12-dash-3.0.4 \
+  /nix/store/5gqddxh6wcf05qcgvznpzn8vj98v78c3-python3.12-dash-bootstrap-components-2.0.4 \
+  /nix/store/i077532ap7zy0imxiw2yzlkw91p9nzij-python3.12-dash-bootstrap-components-2.0.4-dist \
+  /nix/store/wh993cd2a9z6idhgpjsnksvadwvnhhbx-python3.12-dash-bootstrap-templates-2.1.0 \
+  /nix/store/achrfv7hglrmc4yz6karky5yz28fwvs3-python3.12-dash-bootstrap-templates-2.1.0-dist \
+  /nix/store/6qgzgzp56fshpqfprymh57ffqfp6nd48-python3.12-dash-3.0.4-dist \
+  /nix/store/x0vjsbqgyfjgmwag1smvaff1hcskdj5b-python3.12-dissect-cobaltstrike-1.2.1 \
+  /nix/store/646mzwvqy3rg3nnqj3r2qkz0p3k94jml-python3.12-dissect-cobaltstrike-1.2.1-dist \
+  /nix/store/540ggzng42kbygsvyjrzza7b1s9r33lr-python3.12-duckdb-1.4.3 \
+  /nix/store/8gy3i1zwmbqqh4l681dkr08icadphlfv-python3.12-duckdb-engine-0.17.0 \
+  /nix/store/rsnsq8nybb6hgwd7lycshpyfj13xrry5-python3.12-duckdb-engine-0.17.0-dist \
+  /nix/store/5mg1jz06c4ga3bc7fbw9gn38x4fyq3l9-python3.12-duckdb-1.4.3-dist \
+  /nix/store/1s2xvc2myd9d6ysid5x8ydrknhj7b6y6-python3.12-experiment-utilities-0.3.9 \
+  /nix/store/mk6ahpgal8f1238zhrpzfzyak36q5sgq-python3.12-experiment-utilities-0.3.9-dist \
+  /nix/store/mazwhra16qkll4lw9il6c3nb361hrdki-python3.12-fastai-2.8.4 \
+  /nix/store/nq9cwcw3071rri43ngrmgl74wa4rm597-python3.12-fastai-2.8.4-dist \
+  /nix/store/as33gy17m7sj323x1q0ffb994f44jdys-python3.12-flow-record-3.20 \
+  /nix/store/nj4sp3ncma1xbgji87m1r4ll2w6dqhw7-python3.12-flow-record-3.20-dist \
+  /nix/store/94b9zzc3x8n23l2wljiacvf1s1af2gbs-python3.12-formulaic-1.2.1 \
+  /nix/store/c39i9qwiqb5s2bk1h1z3xrb74h423nvw-python3.12-formulaic-1.2.1-dist \
+  /nix/store/2qcg52pk6z2v0llyvjgzhnr2bjfpw70h-python3.12-frictionless-5.18.1 \
+  /nix/store/ns8hrznmj59mcrfvyhymjbkvlc22jbnc-python3.12-frictionless-5.18.1-dist \
+  /nix/store/24lb8idp1qf0rswkbmx40j23hzj51mqd-python3.12-gradio-5.49.1 \
+  /nix/store/q1r6wqf5amyb6msn5yxfj15bhb73cgs8-python3.12-gradio-5.49.1-dist \
+  /nix/store/xgbfj7ixbh9hzmhnpa86vak2i8j8d8xk-python3.12-great-tables-0.20.0 \
+  /nix/store/gm0wgyhxgslrvs2b085yg0js26s9wl4q-python3.12-great-tables-0.20.0-dist \
+  /nix/store/3bm4ic0n4dx4rcmsqhyz1ph4a9sj7pc5-python3.12-heudiconv-1.3.4 \
+  /nix/store/g1q13kp0a1x54xknx5ca7bd2zass37is-python3.12-heudiconv-1.3.4-dist \
+  /nix/store/j5gv6k01xijx3g9470v4n5i2jyn8hcji-python3.12-HolisticTraceAnalysis-0.5.0 \
+  /nix/store/09sfyik868jicddlk7rnxci6cqyrmvdv-python3.12-HolisticTraceAnalysis-0.5.0-dist \
+  /nix/store/2860vsvdjkry2p9vg6mk25qgrspap9i1-python3.12-holoviews-1.21.0 \
+  /nix/store/s5iznm84shkjbnv8298fn9vakybb0l2a-python3.12-holoviews-1.21.0-dist \
+  /nix/store/b22i9a1f8hm5lrvlx2xf8cbr78pgpzk0-python3.12-hvplot-0.11.3 \
+  /nix/store/vy2993h1gm3iawqy7yw9iqqjicwavbld-python3.12-hvplot-0.11.3-dist \
+  /nix/store/h04gz88fd9hk1x3aykkwgmj4z58ipkkf-python3.12-ibis-framework-11.0.0 \
+  /nix/store/z3f3092kcd68kwxyxpgvb9lr65ipqigy-python3.12-ibis-framework-11.0.0-dist \
+  /nix/store/5m8xzizlg6iqs3x18v53hbfh28102b21-python3.12-intake-2.0.8 \
+  /nix/store/l0z3icjw5c1vfr6idyfq6nx809wvsc2f-python3.12-intake-2.0.8-dist \
+  /nix/store/0p5b5vk1d7fvcza5jqff21an34na696s-python3.12-itables-2.5.2 \
+  /nix/store/l44hw5nyy2dvf176rscx2yiszvfk80gf-python3.12-itables-2.5.2-dist \
+  /nix/store/pifwsy302sp4hqi4vvi06war3qab4100-python3.12-jupysql-0.11.1 \
+  /nix/store/bykpff6q70yp10cjhkklbb7dizz70i09-python3.12-jupysql-0.11.1-dist \
+  /nix/store/8aqzn0vjnwl0p470wv45z1dy0zr0axm8-python3.12-kokoro-0-unstable-2025-06-16 \
+  /nix/store/czpmy8n85vc8s4rjf36f15kcqbah0fh1-python3.12-kokoro-0-unstable-2025-06-16-dist \
+  /nix/store/2snaqfxprvvarbl7f02y36zqank17h69-python3.12-lancedb-0.21.2 \
+  /nix/store/nyjkkhimr3s827ypajs0mcvbab9fcbwk-python3.12-lancedb-0.21.2-dist \
+  /nix/store/1ps6zjm8ngiha7fzp6wkhnyfy9szm830-python3.12-langchain-community-0.4.1 \
+  /nix/store/j7w95715l1r3r06kigdl7jyl5l8ffcbq-python3.12-langchain-community-0.4.1-dist \
+  /nix/store/9lj7m39amzvnkp19mji3gr2pjdn0ph5p-python3.12-langchain-experimental-0.4.0 \
+  /nix/store/8a7kj370syylfj955ggy003n5vyj76sb-python3.12-langchain-experimental-0.4.0-dist \
+  /nix/store/caq1jfxpvfwyng8r46q571y2ic3hrg2c-python3.12-langchain-mongodb-0.8.0 \
+  /nix/store/153jmrz65jhvfpdhnvam312aznachb34-python3.12-langchain-mongodb-0.8.0-dist \
+  /nix/store/fhc9s0hm8279nx5r89nj148z2kjcnzmc-python3.12-langgraph-checkpoint-mongodb-0.3.0 \
+  /nix/store/i9qlii0sakzirdc9kwpmd0pcka7gavv9-python3.12-langgraph-checkpoint-mongodb-0.3.0-dist \
+  /nix/store/9f7k420rlpgzk8k0q3w8x0a34j0lzlaz-python3.12-langgraph-store-mongodb-0.1.1 \
+  /nix/store/h0ycm8agjc1bsfmhvs5xjh2vxk6w799w-python3.12-langgraph-store-mongodb-0.1.1-dist \
+  /nix/store/d97m7kcwgh33l7mfglag6g0ijrrv5c9f-python3.12-layoutparser-0.3.4 \
+  /nix/store/swqvj8wc2fc9cklv3k0nrc2awscds1c6-python3.12-layoutparser-0.3.4-dist \
+  /nix/store/kvv4rvyqwq2ixclp79gf415c62mxv29p-python3.12-lerobot-0.4.0 \
+  /nix/store/wsvkhnwvf17n97ylivw44ckl655d8lbs-python3.12-lerobot-0.4.0-dist \
+  /nix/store/vgik1xx1474lz1wq44b56m2i115z8jcw-python3.12-lida-0.0.14 \
+  /nix/store/pwfcsg3cr08lrckshlmhh9pnr1304ik9-python3.12-lida-0.0.14-dist \
+  /nix/store/0hz3rj64dydwhpdlq4apphmsf5wnpvz5-python3.12-lifelines-0.30.0 \
+  /nix/store/rk4gvz2klmcarn7jby9ld73xmyzqbpab-python3.12-lifelines-0.30.0-dist \
+  /nix/store/5kdv9hmx2yvv7vq4v5m2ni3dldfqb35r-python3.12-linearmodels-6.1 \
+  /nix/store/qnn75akys1qprrhlanq1ggd8lqc84bsd-python3.12-linearmodels-6.1-dist \
+  /nix/store/3jjrpxwk0v2bz1wwbdh9s85dn6jcpnlb-python3.12-livelossplot-0.5.6 \
+  /nix/store/ca0x4swm6jp5c4vcb6y70jbi0ichaqhh-python3.12-livelossplot-0.5.6-dist \
+  /nix/store/4lq210jvamzgh5sch5qj0fardzb0sx77-python3.12-llama-cloud-services-0.6.79 \
+  /nix/store/a7kd815xgczdchjnmjwf20ahv513plb1-python3.12-llama-cloud-services-0.6.79-dist \
+  /nix/store/2n2fsl5d1h1kcy56qrlbgwd0c21711hn-python3.12-llama-index-0.14.8 \
+  /nix/store/iif93xdg9ajgscw0d2w3bmljx4i8hxiv-python3.12-llama-index-cli-0.5.3 \
+  /nix/store/rd10n00cj854zhh399rc2dpi3acv9mfk-python3.12-llama-index-cli-0.5.3-dist \
+  /nix/store/vr7hvjrvh03g1hd8j81rzmwi5q05grp5-python3.12-llama-index-core-0.14.8 \
+  /nix/store/776351ygqw1s5sw733qyh9dgjz6c37av-python3.12-llama-index-core-0.14.8-dist \
+  /nix/store/widwyr96bqby5k2mydi2r1a7p16qz4nr-python3.12-llama-index-embeddings-gemini-0.4.1 \
+  /nix/store/1wa2shkzl4v9i6d7sz4x03lh7nhxqnsr-python3.12-llama-index-embeddings-gemini-0.4.1-dist \
+  /nix/store/rzr3i0dnm4s0277pqs7xkwfvg7q1qqvq-python3.12-llama-index-embeddings-google-0.4.1 \
+  /nix/store/lwa6r1par66p6wza8349d73wzw70l54w-python3.12-llama-index-embeddings-google-0.4.1-dist \
+  /nix/store/k4z36xil9rh8103lyk762m2xyrx9n0dq-python3.12-llama-index-embeddings-huggingface-0.6.1 \
+  /nix/store/vfwmpb8c5b791fhsq6c3jsa11vdak4g9-python3.12-llama-index-embeddings-huggingface-0.6.1-dist \
+  /nix/store/frprj7jr78w6f9z83jr3rr8y2ljyrzrm-python3.12-llama-index-embeddings-ollama-0.8.4 \
+  /nix/store/b2kdvqr8kg7qwkzlfbrf807665i7qhzn-python3.12-llama-index-embeddings-ollama-0.8.4-dist \
+  /nix/store/vwfyvj4h56w2fwc8xp6safg69gg7cjk8-python3.12-llama-index-embeddings-openai-0.5.1 \
+  /nix/store/1vz9nxs03q93q3k39442dgmag25ds69a-python3.12-llama-index-embeddings-openai-0.5.1-dist \
+  /nix/store/kns2jcvx0v5hijs0lvijsaffn7sdxl2s-python3.12-llama-index-graph-stores-nebula-0.5.1 \
+  /nix/store/cwhwg0yh32mbpwkpgy0brfvyr8cncpjc-python3.12-llama-index-graph-stores-nebula-0.5.1-dist \
+  /nix/store/ldfkw2lswgwjb6ak9gqc8if5qngklgaq-python3.12-llama-index-graph-stores-neo4j-0.5.1 \
+  /nix/store/bb4g560xrxgw53grw34031psa8jg9pq9-python3.12-llama-index-graph-stores-neo4j-0.5.1-dist \
+  /nix/store/wfh9rks4k685r52nhlkf31q74k6sk6iz-python3.12-llama-index-graph-stores-neptune-0.4.1 \
+  /nix/store/y5a7rv79kylq86xrpmyc8dnr8vl5ld6y-python3.12-llama-index-graph-stores-neptune-0.4.1-dist \
+  /nix/store/pr0cfhfxx38c8zab5h6azlri0qnkvmm0-python3.12-llama-index-indices-managed-llama-cloud-0.9.4 \
+  /nix/store/hh82f458586zq40gvw34b60mmbzl85lw-python3.12-llama-index-indices-managed-llama-cloud-0.9.4-dist \
+  /nix/store/mv3c3b6i61c3f2l40qvhplf145s3nylq-python3.12-llama-index-legacy-0.9.48.post4 \
+  /nix/store/5wf4hr6gs0viqw8fjhh4smm6z6jr7fqs-python3.12-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/42wxxf2vhdb2npz2zfwllg182ig0j3ak-python3.12-llama-index-llms-ollama-0.9.0 \
+  /nix/store/nj4fg6ll4d64zqsjl8q1pbvn2pjar4y9-python3.12-llama-index-llms-ollama-0.9.0-dist \
+  /nix/store/x1blxx17xax8f85ibylsmzjlldxn67vd-python3.12-llama-index-llms-openai-0.6.9 \
+  /nix/store/fdgfdp48bqvbicns27r52svr515hmh39-python3.12-llama-index-llms-openai-like-0.5.3 \
+  /nix/store/h2a1d913af6qkv29nby5jgyiyy3fdm1m-python3.12-llama-index-llms-openai-like-0.5.3-dist \
+  /nix/store/cxzkr4pvyrvbfmzv9bb52z6xw2iab6yr-python3.12-llama-index-llms-openai-0.6.9-dist \
+  /nix/store/mbi2d27ww1jz2lmglvrwj8kkj0vc4lmq-python3.12-llama-index-multi-modal-llms-openai-0.6.2 \
+  /nix/store/15w73mz2k7dny57hjgpmlhmqwpmfqykq-python3.12-llama-index-multi-modal-llms-openai-0.6.2-dist \
+  /nix/store/s6ci556hwcmxy7zavw30a3kddhcmxzyi-python3.12-llama-index-node-parser-docling-0.4.1 \
+  /nix/store/hyf89kl0knjqzal1f8z938yxzily4na8-python3.12-llama-index-node-parser-docling-0.4.1-dist \
+  /nix/store/hccslz0cd5gvysb6b918ai20w0lfznkc-python3.12-llama-index-readers-database-0.5.1 \
+  /nix/store/yz68lc20v6yfr3bzc45asg18zw7bci03-python3.12-llama-index-readers-database-0.5.1-dist \
+  /nix/store/0yqjvfzwsd1fkq7lqqzh9kbp7bg72xh4-python3.12-llama-index-readers-file-0.5.4 \
+  /nix/store/dn7siydbs1g6gqndbzw5mymdwfa08kz8-python3.12-llama-index-readers-file-0.5.4-dist \
+  /nix/store/v3xiyb0lfagp6l7md61rwjdc5slknbs2-python3.12-llama-index-readers-json-0.4.2 \
+  /nix/store/3x8cji7ah9blkir7qq9skbgm9l392xl4-python3.12-llama-index-readers-json-0.4.2-dist \
+  /nix/store/hrchcby75wx3g08b6par8s6rxw6xn02l-python3.12-llama-index-readers-llama-parse-0.5.1 \
+  /nix/store/qq7jhh1jswgx39ixp26dqrsz6fizkr8g-python3.12-llama-index-readers-llama-parse-0.5.1-dist \
+  /nix/store/ca3fr4lhkdijkj1l2y5si2hk4cjh7d50-python3.12-llama-index-readers-s3-0.5.1 \
+  /nix/store/l34kg9chg3kakf3lmnvb7wz7kxwfk430-python3.12-llama-index-readers-s3-0.5.1-dist \
+  /nix/store/85asd8pmy2w6phrqjg799kc2wvm4vpyp-python3.12-llama-index-readers-twitter-0.4.1 \
+  /nix/store/fyly9z7pwwx4c1wj6ad08xfwqmxbksky-python3.12-llama-index-readers-twitter-0.4.1-dist \
+  /nix/store/l5hwj9958ilbsmx1rpkaccfxzbh73q3b-python3.12-llama-index-readers-txtai-0.4.1 \
+  /nix/store/r7ngyirvi39nxqnd833vil8jaanz9gzw-python3.12-llama-index-readers-txtai-0.4.1-dist \
+  /nix/store/v34qdrm8vhnbs8la46wwxb4fn63sj2js-python3.12-llama-index-readers-weather-0.4.1 \
+  /nix/store/hlsavnmcqh4mbnhy8c3d6z41qvp2s6c7-python3.12-llama-index-readers-weather-0.4.1-dist \
+  /nix/store/n8hkclfxk9jxk0d27j0zdfsvxyr4s6cm-python3.12-llama-index-vector-stores-chroma-0.5.3 \
+  /nix/store/kh32hwlfivvp03s4yprx9ibp4ssjvjyb-python3.12-llama-index-vector-stores-chroma-0.5.3-dist \
+  /nix/store/9yrdhibykq1hk9qpbypfdkfg1y02r5nh-python3.12-llama-index-vector-stores-google-0.4.1 \
+  /nix/store/0yb3f991z65ifdvm1qci0y42v3hf4hgz-python3.12-llama-index-vector-stores-google-0.4.1-dist \
+  /nix/store/qw3naz60b968qy7z6y0acnd5z228slsx-python3.12-llama-index-vector-stores-milvus-0.9.4 \
+  /nix/store/yhgvwn9frgdcigf5xgra02zzz5wa2lj7-python3.12-llama-index-vector-stores-milvus-0.9.4-dist \
+  /nix/store/fvlicfqai7zwi3qfrqw121a6rxy8q7im-python3.12-llama-index-vector-stores-postgres-0.7.1 \
+  /nix/store/655bx96k9982pjwqhipl7n59kfivhgdf-python3.12-llama-index-vector-stores-postgres-0.7.1-dist \
+  /nix/store/d83mawypkljfqx2yqzc3lk9dip5bqm7q-python3.12-llama-index-vector-stores-qdrant-0.9.0 \
+  /nix/store/q46zdky8pix6ayzjlsd3zan8mmjj8wpb-python3.12-llama-index-vector-stores-qdrant-0.9.0-dist \
+  /nix/store/l2y1p26488pmywhnacmx8440qzncvjna-python3.12-llama-index-0.14.8-dist \
+  /nix/store/ipx3676awcvy9jkvbvz8dr64rbwxm9rj-python3.12-llama-parse-0.6.79 \
+  /nix/store/fdlhrjjdf2w6bq8q3976i5x2pr2na84s-python3.12-llama-parse-0.6.79-dist \
+  /nix/store/i6fk0sxnwzq2n05lzzalmcv9ijvg133s-python3.12-marimo-0.15.2 \
+  /nix/store/0s81qz1sh6l1ykydxm0rjbmlml6mkzfa-python3.12-marimo-0.15.2-dist \
+  /nix/store/mcf8rr4h5g30yqn3qkvbkr8q00s7q5yz-python3.12-meshtastic-2.7.5 \
+  /nix/store/1vzl02qlj60rnq2zhmvhhlz7vf4an07q-python3.12-meshtastic-2.7.5-dist \
+  /nix/store/ngjkfvvs0a5bbnz194kx54np49clvrdp-python3.12-mlcroissant-1.0.22 \
+  /nix/store/838zamjxiawxj68v96l5l33mfz22ilfq-python3.12-mlcroissant-1.0.22-dist \
+  /nix/store/anvnsxpcki7209zikfryqrbk4c5adlbx-python3.12-msticpy-2.17.2 \
+  /nix/store/qwdf56lq6cr0592p6908ldck8bwl02bp-python3.12-msticpy-2.17.2-dist \
+  /nix/store/5l88qn3j2qmv6l8y56a4fybflvr0l76a-python3.12-narwhals-2.10.0 \
+  /nix/store/bq2cmjznwy27v62i7hk2dph6fqwji632-python3.12-narwhals-2.10.0-dist \
+  /nix/store/7xi73j98gz9k16f8252six9y0zdgp62b-python3.12-nbsmoke-0.6.0 \
+  /nix/store/gs7f6v46fn0w50ja367kj4zxi7qsnrz1-python3.12-nbsmoke-0.6.0-dist \
+  /nix/store/vc1siv8kbsrz4vlfpdx4n6nvcl7c80kr-python3.12-neurokit2-0.2.12 \
+  /nix/store/jkj0ny83l5bf1r52yd35msbgv45zg059-python3.12-neurokit2-0.2.12-dist \
+  /nix/store/lnmcdw0xhvhd9pj2lalrybnnay3j23v8-python3.12-niaarm-0.13.4 \
+  /nix/store/6g0pgc54lmkxd1415h080gkc31b4gr6b-python3.12-niaarm-0.13.4-dist \
+  /nix/store/37w585m2mn3kiny1d2is515fb3vh9ax6-python3.12-nipype-1.10.0 \
+  /nix/store/2gpp1xnqszbangb0xc4x9kqp483yinvb-python3.12-nipype-1.10.0-dist \
+  /nix/store/12qjcw1zjrqgnihf5v8i326nmwlvw3nx-python3.12-niworkflows-1.14.3 \
+  /nix/store/3p7fpl8hphwfzm7v0b84mhyk9ajrmxwg-python3.12-niworkflows-1.14.3-dist \
+  /nix/store/7p29ncd3v6nsw53ji4zgwr7cc0xd1wg6-python3.12-optuna-4.5.0 \
+  /nix/store/frdipbfw0hqls506pin3h8k54l96dd4q-python3.12-optuna-dashboard-0.20.0b1 \
+  /nix/store/q7diyrz6xvfrhmdgar00l9d0hfzg4px9-python3.12-optuna-dashboard-0.20.0b1-dist \
+  /nix/store/4kfdn9ffkgah5vaciz6i8x9h9xc7gqar-python3.12-optuna-4.5.0-dist \
+  /nix/store/61g65pqb42j6wq4cdf1jfi3vvhhqzr01-python3.12-pandantic-1.0.1 \
+  /nix/store/7ddycdsilq326bhfrq32g9aiz6vfisn4-python3.12-pandantic-1.0.1-dist \
+  /nix/store/qq0fzs2z46c4840yvm6zy0h23fg9r992-python3.12-pandas-stubs-2.3.2.250926 \
+  /nix/store/5yia5kf88q6vg4k170qwg2haqas9qcg0-python3.12-pandas-stubs-2.3.2.250926-dist \
+  /nix/store/d7n8v7c2kcd53ncv12p0y2a68lr3c5s8-python3.12-pandera-0.27.0 \
+  /nix/store/kig3gdv5msrpjv31ij931b6r5wxzgdw0-python3.12-pandera-0.27.0-dist \
+  /nix/store/gixf0lbypj81qrx8nd665ifhlkvgkdky-python3.12-panel-1.7.5 \
+  /nix/store/m9mypdqyyyins53qqm4nlamsm79k158y-python3.12-panel-1.7.5-dist \
+  /nix/store/9yhqzk3hps8w24q216dji6a2n8ldsyww-python3.12-pdfplumber-0.11.8 \
+  /nix/store/rqdfmz4h36dm9l147jgp80jw2fkk4llf-python3.12-pdfplumber-0.11.8-dist \
+  /nix/store/yz2hi126yh87240w4yhmx7ifqvcnvb8g-python3.12-plopp-25.11.0 \
+  /nix/store/hbaws6w563j68n2c1r5615jp369bj49v-python3.12-plopp-25.11.0-dist \
+  /nix/store/sgg3kfv6kcclzjg9mazmkb71hsdwn5jb-python3.12-plotly-6.3.1 \
+  /nix/store/vrfvb7bx4xz645imqi95bzyn8a1rr2b2-python3.12-plotly-6.3.1-dist \
+  /nix/store/lbyr5qsn75dvh7vrlm8s0yl1srrmk2fd-python3.12-pyannote-audio-4.0.1 \
+  /nix/store/2lwmkpcr3mp9j8qkhnskk5cr0h2hfd8y-python3.12-pyannote-audio-4.0.1-dist \
+  /nix/store/9yml8gh95lpdjn0mk554chn4i9zan04z-python3.12-pyannote-pipeline-4.0.0 \
+  /nix/store/p3ndihdkm6k3gfhrcs8jqhyc01r2q7k2-python3.12-pyannote-pipeline-4.0.0-dist \
+  /nix/store/04wmz8dx660qjq70wwhsifb6nlvlxj73-python3.12-pybids-0.21.0 \
+  /nix/store/k5ijn836lqdknps8pyg5aibs17wp4lab-python3.12-pybids-0.21.0-dist \
+  /nix/store/nkzna2fi4s2hd90wa484mlfsy4amvkl0-python3.12-pylance-0.39.0 \
+  /nix/store/avn39frpsdppz7s822d53hlla92iwy8v-python3.12-pylance-0.39.0-dist \
+  /nix/store/hqph88v9gpr5whgf04831a86rww0c1jh-python3.12-pymatgen-2025.6.14 \
+  /nix/store/j2g1g7196b5fb79vxjwq6jb23pfflxag-python3.12-pymatgen-2025.6.14-dist \
+  /nix/store/wfhqhpyvi8k4mdf7crdasgn1pza4wrp1-python3.12-pyreadstat-1.3.2 \
+  /nix/store/s4hcjh0jna0qdg9448fhj2w0r8pr2s1j-python3.12-pyreadstat-1.3.2-dist \
+  /nix/store/brrig93sk0yprg3q2p7a4hp6zpvl4kq3-python3.12-reflex-0.8.14 \
+  /nix/store/3dx3jmd6zikaq824fzgy8z48vpwd8xcj-python3.12-reflex-chakra-0.8.2 \
+  /nix/store/9ywpgch0729q5s4zcd8ql7mimzrj1nw4-python3.12-reflex-chakra-0.8.2-dist \
+  /nix/store/1jn3bbqymzhkkscmy7b2aps4jc1gh6ah-python3.12-reflex-0.8.14-dist \
+  /nix/store/n1szf161k1sgv9fjj1754wgsib7kan91-python3.12-sasmodels-1.0.11 \
+  /nix/store/q30r7nzyv03srp8x3y17vzyay0l8j94v-python3.12-sasmodels-1.0.11-dist \
+  /nix/store/7zj6i84xs6bk512izkmbdg5c4prpzgdg-python3.12-shiny-1.5.0 \
+  /nix/store/xrf3cn406w8fl13g043v0rxxcamvlz1l-python3.12-shiny-1.5.0-dist \
+  /nix/store/qisnnsc4ak7kdf79rapfxz5hy8jyc5sn-python3.12-skops-0.13.0 \
+  /nix/store/f0jgyc9wgfif6p764n9prprk41m3sf69-python3.12-skops-0.13.0-dist \
+  /nix/store/yj1b97vx98jg7iimdsw0x38p08h3mi0n-python3.12-skrl-1.4.3 \
+  /nix/store/aa5q6vz4dyb7b44a2z6fjy114pxyjwmz-python3.12-skrl-1.4.3-dist \
+  /nix/store/sc4g9ac7z70vd2syj5v21law81856a7i-python3.12-smolagents-1.21.3 \
+  /nix/store/54jqv5dnrxcrx212a2v1xb37qml3gg91-python3.12-smolagents-1.21.3-dist \
+  /nix/store/dk4lwsxlbxfiv1b44gmpw9cv52awq1w3-python3.12-spacy-3.8.7 \
+  /nix/store/7q4xns18wndw3pfrm7vr42zr52fqyfw2-python3.12-spacy-curated-transformers-2.1.2 \
+  /nix/store/cvp4hs6asngblc5204xlqv074nzcj5ai-python3.12-spacy-curated-transformers-2.1.2-dist \
+  /nix/store/sd9ghdssh5sdbhbzf43j7j8bm3iarifq-python3.12-spacy-loggers-1.0.5 \
+  /nix/store/brb3mxp85knvrs13fzjxxqkqv4zka6m8-python3.12-spacy-loggers-1.0.5-dist \
+  /nix/store/7im1wlsg8dm94x581ds1pl22djfkclix-python3.12-spacy-lookups-data-1.0.5 \
+  /nix/store/jlg6i64x116lvyzvzcddwrfj1pibzw1r-python3.12-spacy-lookups-data-1.0.5-dist \
+  /nix/store/sp7m22kjn99f82r5q7kacjvsi5p3bns5-python3.12-spacy-transformers-1.3.9 \
+  /nix/store/nhdj87hxfs2adgl0dm13264ymhp3anfs-python3.12-spacy-transformers-1.3.9-dist \
+  /nix/store/l4kynzxmkbq05179ql94ckq8p250kyrk-python3.12-spacy-3.8.7-dist \
+  /nix/store/71f58badnyhyhrl6ijjxlh0j3kd709lp-python3.12-sqlframe-3.43.7 \
+  /nix/store/440f4q6s0mxn8sdlnhl0l0290zhlqgy9-python3.12-sqlframe-3.43.7-dist \
+  /nix/store/yzg7bmvmwfz55zlfz5448ich8i6vgx31-python3.12-sqlglot-27.28.1 \
+  /nix/store/nxw0w6ynjalbhyr4bncxhfrxz1nhawb2-python3.12-sqlglot-27.28.1-dist \
+  /nix/store/k95pnxv9p932ycz8k698a3hcyxda28c8-python3.12-st-pages-1.0.1 \
+  /nix/store/frq6agn7vz1gncs1jpvxmacmvqa6wixz-python3.12-st-pages-1.0.1-dist \
+  /nix/store/h91z576dbcgg9prfrh59z0bm10i0rkd4-python3.12-streamlit-1.51.0 \
+  /nix/store/h5z33hfxqrifjyagrlgfvlpxb0qaf5zc-python3.12-streamlit-1.51.0-dist \
+  /nix/store/ifg5nahsrl29im0qrn6krjvq8h2ly5dw-python3.12-sumo-2.3.12 \
+  /nix/store/hqgfs9a0nxccksd9cdaz13rlaqc8is0y-python3.12-sumo-2.3.12-dist \
+  /nix/store/a876qz25pw97g9ax6nrslj8ghafr4298-python3.12-svgdigitizer-0.14.1 \
+  /nix/store/d0av0sij88nrmm8y1a1rz70b22zmf3hk-python3.12-svgdigitizer-0.14.1-dist \
+  /nix/store/a289xqmiqw0yky8k8x69wlj9q12kavbw-python3.12-synergy-1.0.0 \
+  /nix/store/8x3waq19hz9nh8nzcync9xgf2d8x7bh1-python3.12-synergy-1.0.0-dist \
+  /nix/store/yqrxn3x3941im62qplc9sd49dmw8wpdk-python3.12-templateflow-25.0.4 \
+  /nix/store/4b3n28y8b28rfgq58d58f0zzrd65g1v9-python3.12-templateflow-25.0.4-dist \
+  /nix/store/0c2qkgamghld3mv1zyx6iicfcif1275g-python3.12-textacy-0.13.0 \
+  /nix/store/fvffwism0rhqmick4q73dmklbv9fc0sn-python3.12-textacy-0.13.0-dist \
+  /nix/store/9n923b5hplv5p2s1n3nlvqgyx0sch8sz-python3.12-txtai-9.1.0 \
+  /nix/store/44pa1fpdc98zlid6s6gqj0dypv26hynl-python3.12-txtai-9.1.0-dist \
+  /nix/store/3bjcgxfax5izxrgvpy4br9kyc6kmkpg8-python3.12-vega-4.1.0 \
+  /nix/store/1hah8m68515ldmbh2qvcwlpqvdq628sa-python3.12-vega-4.1.0-dist \
+  /nix/store/ng6664dpa7j7dmb3n5r5il3bj9g2dzcl-python3.12-wacz-0.5.0 \
+  /nix/store/8pa7g2dj77avdsh8knkzr2p30jq6jb7j-python3.12-wacz-0.5.0-dist \
+  /nix/store/z9pkjwxzh9cxq5fx19n6fv58b9jba4cn-python3.12-wandb-0.21.4 \
+  /nix/store/2cn839ak2930kf9907i85pqzjvb4skr5-python3.12-wandb-0.21.4-dist \
+  /nix/store/b4r253fx6igd4i43f4dhqqb16h6r1ain-python3.12-whisperx-3.7.4 \
+  /nix/store/m96i3gmlzbdbyph01v3aap894rn47mfz-python3.12-whisperx-3.7.4-dist \
+  /nix/store/wq7c9m3n1lz9x2xgrfvp7zmlnay76zpq-python3.13-altair-5.5.0 \
+  /nix/store/wkv54xm4fpdp4pczsza7j8hcs1nhcwya-python3.13-altair-5.5.0-dist \
+  /nix/store/y329qlykdjg8d2fr9f3zv7vdvay45hiw-python3.13-backtesting-0.6.5 \
+  /nix/store/rd6rrjilshjjdnkw2ar7ha8qqiq43k88-python3.13-backtesting-0.6.5-dist \
+  /nix/store/gpm7a6bqqpxv9kvshnx6hashq2fbr2n1-python3.13-bokeh-3.7.3 \
+  /nix/store/5h1j69qwjlcsy0lxflnz9892z0sa9rlk-python3.13-bokeh-3.7.3-dist \
+  /nix/store/lbrdv854rqr561ld4yz8gdq02gm9qkpb-python3.13-bumps-1.0.3 \
+  /nix/store/253788drh8liz9fsnk31rnryk16xdksb-python3.13-bumps-1.0.3-dist \
+  /nix/store/krjxr0hysvq3z431s2r72vhq5zmv2hfa-python3.13-chart-studio-1.1.0-unstable-2025-01-30 \
+  /nix/store/38hch34n8hipza8p0fvzm520pvvilx2r-python3.13-chart-studio-1.1.0-unstable-2025-01-30-dist \
+  /nix/store/nhlkb5v04s1b58fzbyck8ghb99nmv9am-python3.13-coiled-1.129.2 \
+  /nix/store/63j6jla436bdqh4vrbxw736jpc617n0k-python3.13-coiled-1.129.2-dist \
+  /nix/store/xl9yrczz15klbzix3g4kzxfqvag177sj-python3.13-compressai-1.2.6 \
+  /nix/store/39bifighhjka32lp2b2mdw52q1ry5z7z-python3.13-compressai-1.2.6-dist \
+  /nix/store/41hnjbl2gbmgl12ypsv2xspcp09281b5-python3.13-dalle-mini-0.1.5 \
+  /nix/store/k41r478g1i8g0v6i6fpqd2a6bvdmnwaa-python3.13-dalle-mini-0.1.5-dist \
+  /nix/store/c2k1gp8c37w1gb4zlw1xkarjvnwy2jmd-python3.13-dash-3.0.4 \
+  /nix/store/8m2hkc9r2wynvfv6669xd5h87qpggldm-python3.13-dash-bootstrap-components-2.0.4 \
+  /nix/store/aqm1ir5lrwci05akcvh2zfdjjsgyxzjs-python3.13-dash-bootstrap-components-2.0.4-dist \
+  /nix/store/79lpc3dd7ppmxpdcb9qcrqnm9gmxgy28-python3.13-dash-bootstrap-templates-2.1.0 \
+  /nix/store/mgfk42vl37g3qdxgwxagmkrnhl6sx414-python3.13-dash-bootstrap-templates-2.1.0-dist \
+  /nix/store/bh6b2527fnvpc91racyx9530nfh9qxm8-python3.13-dash-3.0.4-dist \
+  /nix/store/mcg6ad51b7yri6fbmly2sj9yrmd711g2-python3.13-dissect-3.20.1 \
+  /nix/store/rliywkzakwvm0fjmbs1q2qvcr5a2pnsr-python3.13-dissect-cobaltstrike-1.2.1 \
+  /nix/store/87g4q8x6i1j8346p39mmbrazgj5qi8jl-python3.13-dissect-cobaltstrike-1.2.1-dist \
+  /nix/store/bc9p7szlp35bk9d0d5mhxcn608jllw7f-python3.13-dissect-target-3.23.1 \
+  /nix/store/81q71qdw7ibgaknfpwy4hdmp36kszbv6-python3.13-dissect-target-3.23.1-dist \
+  /nix/store/rcbjbqcaccj8smzxd1h3pwn1j9i4aiyj-python3.13-dissect-3.20.1-dist \
+  /nix/store/8v87vhv5xila5ip6azl5yd73xs2am06i-python3.13-duckdb-1.4.3 \
+  /nix/store/iygsy3574fc22c6hhwz77aib6caqc70i-python3.13-duckdb-engine-0.17.0 \
+  /nix/store/z9n1kl64k2lpw2jzpxci2gmwrh52aha6-python3.13-duckdb-engine-0.17.0-dist \
+  /nix/store/aqa0xmn29bszg6bckca2lzgyd75riy8z-python3.13-duckdb-1.4.3-dist \
+  /nix/store/vf01bwqmb63ymggrr2yzzyv3fi3zb1gy-python3.13-experiment-utilities-0.3.9 \
+  /nix/store/p9xhlccqkqq2ydgcpxigkfxbpy9nywlk-python3.13-experiment-utilities-0.3.9-dist \
+  /nix/store/4kx0cwwhkhk44nd2jny995ma6jbbkqj1-python3.13-fastai-2.8.4 \
+  /nix/store/4hxs1nlp6m7dllyy7vy44cxy936y3zw6-python3.13-fastai-2.8.4-dist \
+  /nix/store/r7yby1xxh7az9hi77v1k09vkfa39gy9x-python3.13-flow-record-3.20 \
+  /nix/store/jqzs5agkaf7ka86flfb0hxqsn8f3rh3l-python3.13-flow-record-3.20-dist \
+  /nix/store/hrigl7lfha262gp3lpmp981cp3qprk1z-python3.13-formulaic-1.2.1 \
+  /nix/store/zm6hc5q0pbcqvfzkrah5j09h7iqifmi9-python3.13-formulaic-1.2.1-dist \
+  /nix/store/hky76sg8qwwvbpr99hf3c6b3x07pik5a-python3.13-frictionless-5.18.1 \
+  /nix/store/lckk84r90v2jx0by7r250bqfmgz94zq5-python3.13-frictionless-5.18.1-dist \
+  /nix/store/cy33gfsmsg385icf8x9kvm2p3r0yp08g-python3.13-gradio-5.49.1 \
+  /nix/store/3lrnfvrfv8rl3pqy0vnxc8rxgzflp77l-python3.13-gradio-5.49.1-dist \
+  /nix/store/aqg6whk99n6p6ii664ysdqxj720sxdhj-python3.13-great-tables-0.20.0 \
+  /nix/store/i8x23ajni26zr5y3wprrz3dcy1fwc6xb-python3.13-great-tables-0.20.0-dist \
+  /nix/store/8dr344wf96lb8jiqa6cb1blyj8i53kfi-python3.13-heudiconv-1.3.4 \
+  /nix/store/f62csnib6ym5n46w7lkrkmn1f03ffigb-python3.13-heudiconv-1.3.4-dist \
+  /nix/store/7i54h1bwjr3cqfgdpxsdb0qim3mxc13q-python3.13-HolisticTraceAnalysis-0.5.0 \
+  /nix/store/rxvx9aknadsy4w88x99m9rn2cbzpf5vm-python3.13-HolisticTraceAnalysis-0.5.0-dist \
+  /nix/store/29aryynam3yisacj16bzxaj7flclds73-python3.13-holoviews-1.21.0 \
+  /nix/store/z14b7kw7wx8swp3jzb4xaihh6bm3k48d-python3.13-holoviews-1.21.0-dist \
+  /nix/store/z1m2m1v6p7y35qv6rhblgyaz4074gf46-python3.13-hvplot-0.11.3 \
+  /nix/store/c0iy9hf3qik9lh459pck2i91k33k0hra-python3.13-hvplot-0.11.3-dist \
+  /nix/store/9ixrrbs5l9lwcijx338rcfasz7vb144a-python3.13-ibis-framework-11.0.0 \
+  /nix/store/3pj8ni3nmn83j3irjkb967y42zqgkic1-python3.13-ibis-framework-11.0.0-dist \
+  /nix/store/zx709nw9adhr76zkiab5yzfz16xazzry-python3.13-intake-2.0.8 \
+  /nix/store/i3v6dw720nbmpi6shmisqrix4silk6qh-python3.13-intake-2.0.8-dist \
+  /nix/store/26xrfpf0ggf905nlhwdiqi9jwzca891m-python3.13-itables-2.5.2 \
+  /nix/store/61iblmq7m1py9i52by72qcs2knyijpf1-python3.13-itables-2.5.2-dist \
+  /nix/store/gdp407iraiz1aaparbmbp2xy4n1qwiv8-python3.13-jupysql-0.11.1 \
+  /nix/store/zglwarpc5jg9rfk7dwbs30r0izq5bpzp-python3.13-jupysql-0.11.1-dist \
+  /nix/store/ilmsy8l507183h3cdkjrh64j82yplx4z-python3.13-kokoro-0-unstable-2025-06-16 \
+  /nix/store/nsxjz9riykgnj97kkag407phk4fc4av7-python3.13-kokoro-0-unstable-2025-06-16-dist \
+  /nix/store/myj224d89xwchf3haacv5cf2v7x4px8j-python3.13-lancedb-0.21.2 \
+  /nix/store/mnljf96dzxka5l2g6i6x4cjz4x3fc30s-python3.13-lancedb-0.21.2-dist \
+  /nix/store/p37g0nc83a6s1y6az568yfqh2zaxf3hp-python3.13-langchain-community-0.4.1 \
+  /nix/store/izfwfl3ahpiir7dvpg17fd8xcgiakx89-python3.13-langchain-community-0.4.1-dist \
+  /nix/store/04zv2md50x701x12d36yybh2kpczdn3c-python3.13-langchain-experimental-0.4.0 \
+  /nix/store/23psk45xfy84m2d2amv4pvp3mwmbi0vc-python3.13-langchain-experimental-0.4.0-dist \
+  /nix/store/wx08asm61x07nwjfdiv2s1jxfb4vn0ww-python3.13-langchain-mongodb-0.8.0 \
+  /nix/store/5zqbz5zyk3xrfky3dafc6fqd0mjjhz24-python3.13-langchain-mongodb-0.8.0-dist \
+  /nix/store/7r2ii2qdjx9nc6qrs8aww46bnyxv3l4j-python3.13-langgraph-checkpoint-mongodb-0.3.0 \
+  /nix/store/bqh2fsvzk4nnj5qwsd3klnv3pfwdba3d-python3.13-langgraph-checkpoint-mongodb-0.3.0-dist \
+  /nix/store/4yj3msc1kpkx2jw8wr7fil86hjmdkq70-python3.13-langgraph-store-mongodb-0.1.1 \
+  /nix/store/fbdv6salam43c72nvrsldx99vpqscbqi-python3.13-langgraph-store-mongodb-0.1.1-dist \
+  /nix/store/cqm7q85dg3j2xfg9gnghji2s6hkpiahh-python3.13-layoutparser-0.3.4 \
+  /nix/store/bpda5pvyk7kxva9zd6n5sq8yzrf0h6v1-python3.13-layoutparser-0.3.4-dist \
+  /nix/store/bw2d039wad353i7vdgj0y995d7g91s9g-python3.13-lida-0.0.14 \
+  /nix/store/7lchmlf7vh5qqpzbyq076838w5hqsnpy-python3.13-lida-0.0.14-dist \
+  /nix/store/3bc5bvwc327ah1l010hp4gwwfjmr4lrw-python3.13-lifelines-0.30.0 \
+  /nix/store/8g8v8mbc2ibr1a5d4l8156b8fzkbi9rf-python3.13-lifelines-0.30.0-dist \
+  /nix/store/6r8pf35v0za9kc8xqxqqjarywwy5qmj7-python3.13-linearmodels-6.1 \
+  /nix/store/cxypr1rvir72s5crcnfv37ljfahhn2bg-python3.13-linearmodels-6.1-dist \
+  /nix/store/vmlyj7wqg5xblx70if71bhv761a41481-python3.13-livelossplot-0.5.6 \
+  /nix/store/y8sv2f35h2r8z3idhdpv3hx6al1z275v-python3.13-livelossplot-0.5.6-dist \
+  /nix/store/s74jban2y4ij3rgqxghfx4s1lrbc1czw-python3.13-llama-cloud-services-0.6.79 \
+  /nix/store/311bcxxnkm49ya90qhddlrl61lf24dql-python3.13-llama-cloud-services-0.6.79-dist \
+  /nix/store/wl1881md5jspfxypvlh4bvan49z9b9dr-python3.13-llama-index-0.14.8 \
+  /nix/store/w29nijzc3ykgfig281x15lnw44mnhyx3-python3.13-llama-index-cli-0.5.3 \
+  /nix/store/lnmw9gb06qsnj586nwfikhm7973q9yf1-python3.13-llama-index-cli-0.5.3-dist \
+  /nix/store/p5h5xynch2dkvpf2vfssc8fqfvq2aq5x-python3.13-llama-index-core-0.14.8 \
+  /nix/store/d34h4r1zgxl3d85v8ynzznw88b56h9rk-python3.13-llama-index-core-0.14.8-dist \
+  /nix/store/y3vjs9xfjwq86nyn06hfbzv9hrh08qxg-python3.13-llama-index-embeddings-gemini-0.4.1 \
+  /nix/store/s13car4dlc21c1mn7m2ifz1p1s075cai-python3.13-llama-index-embeddings-gemini-0.4.1-dist \
+  /nix/store/vqf0ardbr1bxqdwdbac299l7adjin129-python3.13-llama-index-embeddings-google-0.4.1 \
+  /nix/store/p3w75gqq5ijy3fza7hdb9k4qn08ix7w8-python3.13-llama-index-embeddings-google-0.4.1-dist \
+  /nix/store/927f7lq9l90y45f0ma3r4zikr8zzqiz3-python3.13-llama-index-embeddings-huggingface-0.6.1 \
+  /nix/store/3m17nzdldp3mhzyd3qxpq0ddjcpq37a5-python3.13-llama-index-embeddings-huggingface-0.6.1-dist \
+  /nix/store/iy2v1pp2p7jxrjy6bn2jcm6iq0afpvp2-python3.13-llama-index-embeddings-ollama-0.8.4 \
+  /nix/store/68bljacaqvfxv7ybs44k80xlb39c5k3l-python3.13-llama-index-embeddings-ollama-0.8.4-dist \
+  /nix/store/y74fc8ncjg9wyqwp6dcvnai8210iw8rm-python3.13-llama-index-embeddings-openai-0.5.1 \
+  /nix/store/vbcslpdnzrig9jvs9s5mi7nmgqm0ivnn-python3.13-llama-index-embeddings-openai-0.5.1-dist \
+  /nix/store/1fiwzg405c092q4djkflhg1cjilhq4k6-python3.13-llama-index-graph-stores-neo4j-0.5.1 \
+  /nix/store/7j9qby62gsng4n4jsxqaiq7ab3lxsp6v-python3.13-llama-index-graph-stores-neo4j-0.5.1-dist \
+  /nix/store/586qqab0bv6rdsw8kgp3pgiihks9gvqn-python3.13-llama-index-graph-stores-neptune-0.4.1 \
+  /nix/store/mwak8gcdcaa40ks5pxcp01w9jsrip6y3-python3.13-llama-index-graph-stores-neptune-0.4.1-dist \
+  /nix/store/qqmzb5j28pzi7sbr7hn4754lki6v9qwi-python3.13-llama-index-indices-managed-llama-cloud-0.9.4 \
+  /nix/store/iqfr7z944ywhk3gdhsj0y5j6wbyp62ar-python3.13-llama-index-indices-managed-llama-cloud-0.9.4-dist \
+  /nix/store/km8fz304v3mpsm2zgb38a4vp7zw9myyx-python3.13-llama-index-legacy-0.9.48.post4 \
+  /nix/store/ns4srf28hv8b8q4z5fb0hgxd9d5z0hfj-python3.13-llama-index-legacy-0.9.48.post4-dist \
+  /nix/store/rnq5h0bsbgcd36l4zg8rrr9dgal8cfc0-python3.13-llama-index-llms-ollama-0.9.0 \
+  /nix/store/xh4f5w3fsn3avbywvw5pb431z9nk1q5w-python3.13-llama-index-llms-ollama-0.9.0-dist \
+  /nix/store/ilsw53k6zgp77ybsrysvxgsfry201j27-python3.13-llama-index-llms-openai-0.6.9 \
+  /nix/store/1w9m01xshlvd8l4myp2gwbzibkkghvra-python3.13-llama-index-llms-openai-like-0.5.3 \
+  /nix/store/dq4xgq5wxm8z0kp654x3h8pcj887bqq6-python3.13-llama-index-llms-openai-like-0.5.3-dist \
+  /nix/store/bqavw6ssab5w4p92xlg8abhny5jwizmh-python3.13-llama-index-llms-openai-0.6.9-dist \
+  /nix/store/3fyjxrwyi37043wndx3hp17b29wmmssw-python3.13-llama-index-multi-modal-llms-openai-0.6.2 \
+  /nix/store/xdj0736zdi94spdqdhqmhwmjz1nm5avb-python3.13-llama-index-multi-modal-llms-openai-0.6.2-dist \
+  /nix/store/0hvfvd4bh9g0ykirpy6xmb0a1zpx8w4p-python3.13-llama-index-node-parser-docling-0.4.1 \
+  /nix/store/nkx3kbf1vx9awzgbj87z6wdh1mig87yc-python3.13-llama-index-node-parser-docling-0.4.1-dist \
+  /nix/store/lhvi6qc05brw4m946672xqiqlpnk2fai-python3.13-llama-index-readers-database-0.5.1 \
+  /nix/store/l0qq52h7ha64nrjxsvr37d47d0rrvvhn-python3.13-llama-index-readers-database-0.5.1-dist \
+  /nix/store/nj2qgc3zpighv56r7g1w2v29zld35vkz-python3.13-llama-index-readers-file-0.5.4 \
+  /nix/store/gb78fi8v4ni9y43dp083gj5dy4ln2x64-python3.13-llama-index-readers-file-0.5.4-dist \
+  /nix/store/sn711cphcc65774yvf7cykpkbrjyjdwh-python3.13-llama-index-readers-json-0.4.2 \
+  /nix/store/8zmbdg1zh9vpika1nrifa85555ygvfil-python3.13-llama-index-readers-json-0.4.2-dist \
+  /nix/store/1mwc7q0j1d1909fyb3yv03m9cskm1k55-python3.13-llama-index-readers-llama-parse-0.5.1 \
+  /nix/store/km361dabawhw953r7kdfc5pd05k7dv62-python3.13-llama-index-readers-llama-parse-0.5.1-dist \
+  /nix/store/fa9987y2l933vay3zv0hv5vb0z9i7n0z-python3.13-llama-index-readers-s3-0.5.1 \
+  /nix/store/hfa0kgz2l7sf9f1mzh4vz180i3qvrv5p-python3.13-llama-index-readers-s3-0.5.1-dist \
+  /nix/store/j0r1gph646gbg8wjlqzdvd2rkad0pvmx-python3.13-llama-index-readers-twitter-0.4.1 \
+  /nix/store/yli25w583jx60wz2x4hjvm9dgkh4w0cs-python3.13-llama-index-readers-twitter-0.4.1-dist \
+  /nix/store/7d5xj43xya17amnrc7z0ng76a37blckg-python3.13-llama-index-readers-txtai-0.4.1 \
+  /nix/store/1cah4nblzhxl0dlmljz8ygilhgkp9zdh-python3.13-llama-index-readers-txtai-0.4.1-dist \
+  /nix/store/z9sg4anirn574k4hhpn6mx3pbrl8n775-python3.13-llama-index-readers-weather-0.4.1 \
+  /nix/store/19hbyi5c6sc1cz122b9ikgil6f9czhgh-python3.13-llama-index-readers-weather-0.4.1-dist \
+  /nix/store/083813wpjaq4nksgw7pi5x26x6k7fzzd-python3.13-llama-index-vector-stores-chroma-0.5.3 \
+  /nix/store/x5yayry1g3lbsl0m4arvk4d53bf8594g-python3.13-llama-index-vector-stores-chroma-0.5.3-dist \
+  /nix/store/shyjj925ir4dgf04qn4jhbrj968fxql3-python3.13-llama-index-vector-stores-google-0.4.1 \
+  /nix/store/kqsz2yrvxxk1zgkb4mqvdvknqmx7vhyd-python3.13-llama-index-vector-stores-google-0.4.1-dist \
+  /nix/store/fqddrhbfn8bimh0jk5w2kvvxms2hcl38-python3.13-llama-index-vector-stores-milvus-0.9.4 \
+  /nix/store/166q0qayndyv5rb8hyp4mvg3s1hijipd-python3.13-llama-index-vector-stores-milvus-0.9.4-dist \
+  /nix/store/4h2xy6nrfx1srl4fpc2vkvp0rhf77sqk-python3.13-llama-index-vector-stores-postgres-0.7.1 \
+  /nix/store/zbgmlc37jq852r1ibqi8dfmgx64543b5-python3.13-llama-index-vector-stores-postgres-0.7.1-dist \
+  /nix/store/a1gzx8vvvy76m3bf5jm015dd0vyrygzw-python3.13-llama-index-vector-stores-qdrant-0.9.0 \
+  /nix/store/k0wvx9swky3zqz4k1c4dvbfmxvncmykq-python3.13-llama-index-vector-stores-qdrant-0.9.0-dist \
+  /nix/store/djbbbaglj7ggbf2c8v8yzcbdr3ks42s3-python3.13-llama-index-0.14.8-dist \
+  /nix/store/fyzhg2cn6ksi76rb8s84v7nzjvfzlm7v-python3.13-llama-parse-0.6.79 \
+  /nix/store/rggsavllri3iwb13jwgfxy2d8a4pmfd0-python3.13-llama-parse-0.6.79-dist \
+  /nix/store/y3np3njgjlg9scix01nzrxr6zbh7rzky-python3.13-meshtastic-2.7.5 \
+  /nix/store/phi081hwp80r6l7p7c7acn6pvlg1rn42-python3.13-meshtastic-2.7.5-dist \
+  /nix/store/q573yhpzmjg3vxjfpywds725iqql62iw-python3.13-mlcroissant-1.0.22 \
+  /nix/store/sir76c0hsf1qafas832hh0bgp6ydrh4x-python3.13-mlcroissant-1.0.22-dist \
+  /nix/store/h8bc5249lb3sqfi2idk76qkl82si713p-python3.13-msticpy-2.17.2 \
+  /nix/store/xh33w139jhmi8xg2n6h4a5akz5vz4gbc-python3.13-msticpy-2.17.2-dist \
+  /nix/store/4hdkna7xnrg8pvbldxh4x5w9vl7nq0wx-python3.13-narwhals-2.10.0 \
+  /nix/store/nj8023v7bfz31s6zinsv4y8v8m0ji5l1-python3.13-narwhals-2.10.0-dist \
+  /nix/store/w3i6nz0lxs56bcczpaaynab0v6vwygj6-python3.13-nbsmoke-0.6.0 \
+  /nix/store/6av73w8k09q88k80s2fkf3a7nnyp9jga-python3.13-nbsmoke-0.6.0-dist \
+  /nix/store/d1rq1m06ky6zh32rmmygj02875zzwpy6-python3.13-neurokit2-0.2.12 \
+  /nix/store/id3g8667n8hs4yxdanhmlrxslc7p67hw-python3.13-neurokit2-0.2.12-dist \
+  /nix/store/98ppjrfa9lkgjsbc9d2asm33bb0vkjh1-python3.13-niaarm-0.13.4 \
+  /nix/store/9q800c0ppyyk6ldrv7hhrlkbp0bh01yy-python3.13-niaarm-0.13.4-dist \
+  /nix/store/58q2fr3dxkhpxlnn7myr2p3sirzqx0ai-python3.13-nipype-1.10.0 \
+  /nix/store/q21ma8zb4khpfwim61bllnkvkib5i3fp-python3.13-nipype-1.10.0-dist \
+  /nix/store/0x1jbmk6m0k9397ss94h1zhn0nbnfrh2-python3.13-niworkflows-1.14.3 \
+  /nix/store/wsxsh6pp4m0bmf98x6276rdkb6wjq0ny-python3.13-niworkflows-1.14.3-dist \
+  /nix/store/7l4wbs4vjnl4acggghyyr8gypx1p92xk-python3.13-optuna-4.5.0 \
+  /nix/store/6a1rnmaw9k0i4wr8n8h32wy54sjgvi06-python3.13-optuna-dashboard-0.20.0b1 \
+  /nix/store/aaas71x7dl0p8lfxkbhxi623jyy0hwm4-python3.13-optuna-dashboard-0.20.0b1-dist \
+  /nix/store/0gdrbjq02hzwrxwrrdvbqi04zlqy9cmy-python3.13-optuna-4.5.0-dist \
+  /nix/store/lar4h2ap78gxb3iqbfb07s8qq2bnqbjp-python3.13-pandantic-1.0.1 \
+  /nix/store/k6cnfhmvqmixrq6qc0m98wd38yab7p6i-python3.13-pandantic-1.0.1-dist \
+  /nix/store/2qmp01cwsvz55dw98n0hvhvxx0fkfclc-python3.13-pandas-stubs-2.3.2.250926 \
+  /nix/store/mnc8ihl3353bxq5f95pf43rqwiyjaq53-python3.13-pandas-stubs-2.3.2.250926-dist \
+  /nix/store/khfqi0mxs2b6cpm94xh7nilmayb1lwhj-python3.13-pandera-0.27.0 \
+  /nix/store/swnchsah964k47z310mdqdv4q33njidm-python3.13-pandera-0.27.0-dist \
+  /nix/store/yx25lm4xvndwi91z35dcygr717afd34w-python3.13-panel-1.7.5 \
+  /nix/store/8432lkl1nk8fdz3r45gljkiq270c5hdd-python3.13-panel-1.7.5-dist \
+  /nix/store/1v6kbwqlh63xq0cry4nyxps85hdc4khs-python3.13-pdfplumber-0.11.8 \
+  /nix/store/gzcfxb5q26khhh0abimxsl8w3m1ncdyf-python3.13-pdfplumber-0.11.8-dist \
+  /nix/store/phg5i7p47myvk5j4frdsa57g59nvd2rs-python3.13-plopp-25.11.0 \
+  /nix/store/wa14nilh8fj78p2drgd3rkibj9hxgwj6-python3.13-plopp-25.11.0-dist \
+  /nix/store/p600cqh0rqvff7qk12l9fmb34v5z504f-python3.13-plotly-6.3.1 \
+  /nix/store/41l09xlkd5dr5ygng38kgqbazy0ijk1v-python3.13-plotly-6.3.1-dist \
+  /nix/store/00p9nx0cfki6vsarxbiw1qaj5xrl6b6x-python3.13-pyannote-audio-4.0.1 \
+  /nix/store/4dakmnl1cpx1dixsypzm3c3f7b6jardy-python3.13-pyannote-audio-4.0.1-dist \
+  /nix/store/ijbd9qg6fb2j9ccggy8fxl7pa30c7vff-python3.13-pyannote-pipeline-4.0.0 \
+  /nix/store/y8ajpvnqyk14m0cbawcbxijdaksqgi2i-python3.13-pyannote-pipeline-4.0.0-dist \
+  /nix/store/7ia8jfwbxyqigyy5h8wpy557brpihyjl-python3.13-pybids-0.21.0 \
+  /nix/store/lpwdx3gwlrxs0wpxr06nmvna1xb9bdsm-python3.13-pybids-0.21.0-dist \
+  /nix/store/ssskgh383cjnr7bfvbc0dgryrl6yxrxk-python3.13-pylance-0.39.0 \
+  /nix/store/wll5c2p15aqys7bf76zzddpgpms2q1ch-python3.13-pylance-0.39.0-dist \
+  /nix/store/g4af8phd4wr6j0h3iygz4df4p7ci9mzz-python3.13-pyreadstat-1.3.2 \
+  /nix/store/nqhfrna21qsjksl127f0minf5xxy0c5x-python3.13-pyreadstat-1.3.2-dist \
+  /nix/store/ndvjfx0yyvdvms2c9jrn9qam5msi5zkn-python3.13-reflex-0.8.14 \
+  /nix/store/icikn8rxdf3b4bbcqcpxisr1yzrkvqn8-python3.13-reflex-chakra-0.8.2 \
+  /nix/store/i6h0gwnqhyqk8h417vihk6bswwawh37n-python3.13-reflex-chakra-0.8.2-dist \
+  /nix/store/lajlh2camxf81x1ifr07wvn6midlqfx4-python3.13-reflex-0.8.14-dist \
+  /nix/store/i0247awzza96b472k1siqcap0s4lycac-python3.13-sasmodels-1.0.11 \
+  /nix/store/8y3vpfg2rcjcj3v23pf13kpgpqv1fjn1-python3.13-sasmodels-1.0.11-dist \
+  /nix/store/hzm27p2vnxif2kxv4fkfgn0pq2y91ycf-python3.13-shiny-1.5.0 \
+  /nix/store/xa2rzxa5mfiz12i7hj99hx463l1ld4l6-python3.13-shiny-1.5.0-dist \
+  /nix/store/qcw3c34hcvnz5yx51ksmznzqaarrbpax-python3.13-skops-0.13.0 \
+  /nix/store/hcqnr4xbl2fscxby2xmflrc2i0772152-python3.13-skops-0.13.0-dist \
+  /nix/store/4xjlc2zzmlpjvjyv64i7yw4l3kzwcbi3-python3.13-skrl-1.4.3 \
+  /nix/store/r9f52n61jwp8xz0iq0mriyxn7mynglz7-python3.13-skrl-1.4.3-dist \
+  /nix/store/q7krmvfzy02516yn878b3rbbp2vcqwdf-python3.13-smolagents-1.21.3 \
+  /nix/store/hn0g82srzbxs1kainqb084qcrkgm5mnj-python3.13-smolagents-1.21.3-dist \
+  /nix/store/xaxgw7np3xmv741b0y0zk0c41896mgrm-python3.13-spacy-3.8.7 \
+  /nix/store/f38svqv6cgca11k8dh0l0x4vppcbzri9-python3.13-spacy-curated-transformers-2.1.2 \
+  /nix/store/wfl1sk671qvva7pqbhf6l363v5l8fkdr-python3.13-spacy-curated-transformers-2.1.2-dist \
+  /nix/store/yjmyifkm5vhmrn29gp51dscj0c8y720c-python3.13-spacy-loggers-1.0.5 \
+  /nix/store/0nj250mjnphah6nqc7scwvckqi2crkml-python3.13-spacy-loggers-1.0.5-dist \
+  /nix/store/qxh4gdzjnzswsmhv0kkiyc9dzmdf6gfm-python3.13-spacy-lookups-data-1.0.5 \
+  /nix/store/2ijrpasm1w7chhd1gz3056gksx284sg3-python3.13-spacy-lookups-data-1.0.5-dist \
+  /nix/store/7hg0bi2lb89q2c3ikxsxfl9vaznv4gzw-python3.13-spacy-transformers-1.3.9 \
+  /nix/store/mgndvjng87ys5rgy1msss3a3a6sphzdd-python3.13-spacy-transformers-1.3.9-dist \
+  /nix/store/4q8sx63nqj147qr476q4jldl8z6d73c4-python3.13-spacy-3.8.7-dist \
+  /nix/store/kjdzdz3ij4f2lzcwcp8yysr4zjaqwzr6-python3.13-sqlframe-3.43.7 \
+  /nix/store/iy65rqdkjcm2bcv090bl0fqpbfjz45k5-python3.13-sqlframe-3.43.7-dist \
+  /nix/store/qcaw0qp2hzy6da9i4g55qrhiy08x437w-python3.13-sqlglot-27.28.1 \
+  /nix/store/q7rfbracxbxjjqj2kdsk3ma27wkhl94v-python3.13-sqlglot-27.28.1-dist \
+  /nix/store/syas60iv5agjwsjcbjkis5g83lrgfvak-python3.13-st-pages-1.0.1 \
+  /nix/store/p5iiqdaxnl1468xbaz2ksi33mishmq40-python3.13-st-pages-1.0.1-dist \
+  /nix/store/17lppr3fb69iji6fgysrdcy0jjmix1qg-python3.13-svgdigitizer-0.14.1 \
+  /nix/store/00pgf3raaay4x15hdfgnikds3w95ri4l-python3.13-svgdigitizer-0.14.1-dist \
+  /nix/store/4sd32sicqgqfj4p34yx7px0b7jw9gj7l-python3.13-synergy-1.0.0 \
+  /nix/store/c218i3zshpldh2l8d6cpc13h5xfvx79c-python3.13-synergy-1.0.0-dist \
+  /nix/store/p34hz0fj4r3w8pj6bvmwb26wwbigzx7i-python3.13-templateflow-25.0.4 \
+  /nix/store/3yjdqig12zrqys1mafz1pzx34biyqz5b-python3.13-templateflow-25.0.4-dist \
+  /nix/store/r617f0kab150hfm4jiq4wa1ya28j1kcs-python3.13-textacy-0.13.0 \
+  /nix/store/9l7jdx3yhdr949cxp9c867gn90r482gg-python3.13-textacy-0.13.0-dist \
+  /nix/store/2acxa271lm2fvs0wlx9ygkgyrv2bg89a-python3.13-txtai-9.1.0 \
+  /nix/store/x5bi05sjv8nagj2vznzsbiips1rw4j9g-python3.13-txtai-9.1.0-dist \
+  /nix/store/1fgpjiksnw8r29kr3v0d4qhiqly4z81r-python3.13-vega-4.1.0 \
+  /nix/store/gq1wgy4xwgha6s727jgakkc3c7iqd04w-python3.13-vega-4.1.0-dist \
+  /nix/store/hlb067a55shscim8lic297i7hnnanc9b-python3.13-wandb-0.21.4 \
+  /nix/store/217z9a3xjkmirdgfp6p8jmrv5yw6ay2f-python3.13-wandb-0.21.4-dist \
+  /nix/store/9p3xvwj0c646jfnrbxssiqfv4hn95cjb-quark-engine-25.6.1 \
+  /nix/store/11am76br75ggsir4b5nx3qaf85x19v01-quark-engine-25.6.1-dist \
+  /nix/store/gzmcf1lhqdnckq708qwvv5pr8hzy2569-python3.13-streamlit-1.51.0 \
+  /nix/store/jb1ax0c2frc2n44w3jaa6lj9pibq0qk4-python3.13-streamlit-1.51.0-dist \
+  /nix/store/bkfypdfr2kxswix5wpdl5nmzv1f15q4c-theharvester-4.8.2 \
+  /nix/store/ivysiyjrzn19cqwlx57wclvhsfpy6mi1-theharvester-4.8.2-dist \
+  /nix/store/y4m0h2wjagsl0nbp7m64l29v4iyypy04-tocpdf-0.3.9 \
+  /nix/store/6v0ym0z5h44f1scjdv9diw7davz45l5d-tocpdf-0.3.9-dist \
+  /nix/store/ijy38djqrvivy6rpkrpm1krby99dkvmh-vimplugin-nvim-dbee-0.1.9 \
+  /nix/store/f3394vb8acr0gm1x9y9ykdhajk49j3wh-whisper-ctranslate2-0.5.5 \
+  /nix/store/9b7ak7w19zv4m4y7v3ihcyvl3cq1pxzi-whisper-ctranslate2-0.5.5-dist \
+  /nix/store/j47jj0k6846nyfamrxkqxb1nlcmhkxly-python3.13-whisperx-3.7.4 \
+  /nix/store/idghph7nabri1iz6x2kr3mpar586pkd5-python3.13-whisperx-3.7.4-dist
 ```
 - `aarch64-darwin`
 ```shell
-nix-store -r --add-root nixpkgs-pr-475972-aarch64-darwin \
+nix-store -r --add-root nixpkgs-pr-475940-aarch64-darwin \
   --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
   --option trusted-public-keys '
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
   ' \
-  /nix/store/mzwsj0a2g3qlyaias0k1izyz5l201ja7-aider-chat-0.86.1 \
-  /nix/store/fy449p88drwabbr78fqbk3xifyknvdxm-aider-chat-bedrock-0.86.1 \
-  /nix/store/hxv1alpmvjvfj4wq83chs3vp0fsg9s0y-aider-chat-bedrock-0.86.1-dist \
-  /nix/store/sz8b9zs82sd9xm26dwkrza4y9fnqhpf8-aider-chat-playwright-0.86.1 \
-  /nix/store/9dwhgnyc0svh2vjs3zbr4adkkgi1d4sb-aider-chat-playwright-0.86.1-dist \
-  /nix/store/c4j0xqbfyzpldbca34cpkbhhvhpvz3nw-aider-chat-0.86.1-dist \
-  /nix/store/n5mnxqv4vyv97ql2w1g6v8aw0x79sjfc-gpt-cli-0.4.3 \
-  /nix/store/gk9b1iqyhnj8rzz7l047wpqdp8190q1a-gpt-cli-0.4.3-dist \
-  /nix/store/lml1xs9zqzmrrak0f3z59s8wjfp9x8ys-lacus-1.14.0 \
-  /nix/store/hvh2pydnawiz3ra7pz8brxqw1lfiplvy-lacus-1.14.0-dist \
-  /nix/store/bsdimqm8394n7d8r4160k2d9hwwirjb5-python3.13-langgraph-cli-0.4.7 \
-  /nix/store/3c61dkxbkfgjxxsi88k1iivs0incrnxn-python3.13-langgraph-cli-0.4.7-dist \
-  /nix/store/jf3k56r8v5bbk6gz3jjy22kfd3dyc0gm-mcp-nixos-1.0.3 \
-  /nix/store/hwr7x4fn8qx01wgy42zbp8m1lzchly2v-mcp-nixos-1.0.3-dist \
-  /nix/store/lck2lri3f4a807hkzyfv73jcnjnw20cz-python3.13-mlflow-3.3.1 \
-  /nix/store/v55pba39jy7sjrvic6flb7ka3m4f5y9d-python3.13-mlflow-3.3.1-dist \
-  /nix/store/nqw66ichhd2b9l9gwy2k27q9bpvyk3cz-pentestgpt-unstable-2023-06-27 \
-  /nix/store/hxsvhvpvszy8amd29gy89qagljkcg06l-pentestgpt-unstable-2023-06-27-dist \
-  /nix/store/70bj6x0bndqis17wl3cag96lg35kbf8g-python3.12-anthropic-0.75.0 \
-  /nix/store/dfisy672hds8nyw6j3143gqm1ypxzvpk-python3.12-anthropic-0.75.0-dist \
-  /nix/store/j3k49zm348r403vhigkz52ln3fdqz6hp-python3.12-chromadb-1.3.5 \
-  /nix/store/cx0flm2a9lvbms8y1y9nyhrklibf6cfb-python3.12-chromadb-1.3.5-dist \
-  /nix/store/1spvpkfzvdd3kx0v0645mrx2h47pcvsr-python3.12-databricks-sdk-0.67.0 \
-  /nix/store/a4hj50n5mgjksha7qm2c68ba9xhakm84-python3.12-databricks-sdk-0.67.0-dist \
-  /nix/store/f9wfps5hij29h395dsbaz30c40zgd10b-python3.12-google-genai-1.54.0 \
-  /nix/store/qj2lhswg35fla8bl2h5iavzipf2izd7w-python3.12-google-genai-1.54.0-dist \
-  /nix/store/164zwv66lz7z9038d4qwl28s0dzxdq71-python3.12-groq-1.0.0 \
-  /nix/store/4xqgz4z5km1vx8qgv88zb5wnk90i9wqd-python3.12-groq-1.0.0-dist \
-  /nix/store/8wfw3jq6rqzzfrlvlix8mhrpz95rqmdv-python3.12-instructor-1.11.3 \
-  /nix/store/kdc0f8l9gvdgv37lwfzqscfqh1p1v72f-python3.12-instructor-1.11.3-dist \
-  /nix/store/dkik7crvbp8i14prvr20n2j8vfswvm54-python3.12-jupysql-0.11.1 \
-  /nix/store/lwl726m8cgirwsdqlmjplqlrz8lhq6br-python3.12-jupysql-plugin-0.4.5 \
-  /nix/store/4hxdvway756a3y9xbxa5c3l05am15qrf-python3.12-jupysql-plugin-0.4.5-dist \
-  /nix/store/s3ri8pcy00a2zgig4256l0rrwhh1pcbk-python3.12-jupysql-0.11.1-dist \
-  /nix/store/4vd0a8sqhfpn7iy7x15phz6xjwgi5pqk-python3.12-lacuscore-1.20.1 \
-  /nix/store/47blpwr6sqvn82nzizydbay47afw9f1y-python3.12-lacuscore-1.20.1-dist \
-  /nix/store/f76s0qaizgwna9c2fvlpp0w1yx77dlvp-python3.12-langchain-1.2.0 \
-  /nix/store/qm0bklaraj50ymkqd321n8nc7d390by6-python3.12-langchain-anthropic-1.3.0 \
-  /nix/store/zcrqbvgjwskwmjjgsbmvbc04fph0l34f-python3.12-langchain-anthropic-1.3.0-dist \
-  /nix/store/lyi1lfwh28l0nc5j2aifbrhrp9vy9n5i-python3.12-langchain-aws-1.1.1 \
-  /nix/store/2kng9svxlqb4khgfckdmvr8sn9qd1ygc-python3.12-langchain-aws-1.1.1-dist \
-  /nix/store/wbl7rn5x1qxlfw4lxymgnlk0x418i3d3-python3.12-langchain-azure-dynamic-sessions-0.2.0 \
-  /nix/store/v5ncyz2zigi4wh6ri9l8sdcs9vn1jxp0-python3.12-langchain-azure-dynamic-sessions-0.2.0-dist \
-  /nix/store/qgd57rgck71a7zvpyh5a91x49vahxbvd-python3.12-langchain-chroma-1.0.0 \
-  /nix/store/bbxzg67cmvx4zciaa3d2d0c5fxv37dgw-python3.12-langchain-chroma-1.0.0-dist \
-  /nix/store/91aipg66znfij3s4l31pqcz9w8jxa479-python3.12-langchain-classic-1.0.1 \
-  /nix/store/rs7nfas2aphpfc2abyqchpil3q6z51bn-python3.12-langchain-classic-1.0.1-dist \
-  /nix/store/4f8i7wn5z7wzpail9cjqpishlr29pw8l-python3.12-langchain-community-0.4.1 \
-  /nix/store/jlkczkkb871vg0mwcmxjalfafaavdws8-python3.12-langchain-community-0.4.1-dist \
-  /nix/store/z4h51j71ms3j8wfwh42aspa2i398a52p-python3.12-langchain-core-1.2.5 \
-  /nix/store/746wbrpyvca3fp0gi0nwjws1kizm7imw-python3.12-langchain-core-1.2.5-dist \
-  /nix/store/hxda28965ifpkyr75gdk1f7nqmq0lcld-python3.12-langchain-deepseek-1.0.1 \
-  /nix/store/z6fjpp7nz3zdqrgyfjhin6gpsnwnpcqn-python3.12-langchain-deepseek-1.0.1-dist \
-  /nix/store/nra42hd3ydlxd18l5mxi07y54xa24nzl-python3.12-langchain-experimental-0.4.0 \
-  /nix/store/qbbjraixmprphkwf6lzzbf5218ynjasx-python3.12-langchain-experimental-0.4.0-dist \
-  /nix/store/jln0s5k3p45m662cfqq5l874a0bgd2x8-python3.12-langchain-fireworks-1.1.0 \
-  /nix/store/vry6kdvdqzvpzf72ry70gsprxaydhvri-python3.12-langchain-fireworks-1.1.0-dist \
-  /nix/store/6zdb3f16r2ibrnyfm0496a0ri0q99lls-python3.12-langchain-google-genai-4.1.1 \
-  /nix/store/w3ggjh4aplxp34cccdv49b4ni9vpc2h9-python3.12-langchain-google-genai-4.1.1-dist \
-  /nix/store/vll9h2k1w2ns22zgyql7ylky1bsxr3p6-python3.12-langchain-groq-1.1.1 \
-  /nix/store/383f0ml8q4ph4171nm2z43640m2rmncx-python3.12-langchain-groq-1.1.1-dist \
-  /nix/store/ckhz6h99s3vx7kq8cph8k8xqrb93lm4v-python3.12-langchain-huggingface-1.2.0 \
-  /nix/store/zgvyil5hi45pdzi179p1426zda5nvngg-python3.12-langchain-huggingface-1.2.0-dist \
-  /nix/store/37cvbfwhnq46cm38c1mkjn4dpmjx8zsz-python3.12-langchain-mistralai-1.1.1 \
-  /nix/store/qxxnrvp9klfr2ciz5psdwd65x6g3qfw4-python3.12-langchain-mistralai-1.1.1-dist \
-  /nix/store/zy6yx3904i9rxfaiz5c4fq0k28r92ic5-python3.12-langchain-mongodb-0.8.0 \
-  /nix/store/ms704czwvzfsc8809difx0aqrrg80anp-python3.12-langchain-mongodb-0.8.0-dist \
-  /nix/store/q1p2890bcibf3siapqq52xi7k8cjx6r3-python3.12-langchain-ollama-1.0.0 \
-  /nix/store/vmg716h23yjz2ph371mdba1fg7ngyp6l-python3.12-langchain-ollama-1.0.0-dist \
-  /nix/store/hrpahzkh57lyx9y7zk48b28m8bli25z2-python3.12-langchain-openai-1.1.6 \
-  /nix/store/k5nijdl8i1qdv2xx551l6nzb42yadq1q-python3.12-langchain-openai-1.1.6-dist \
-  /nix/store/149ms8dbsx12qcmjgj24j0pn79lki5mm-python3.12-langchain-perplexity-1.0.0 \
-  /nix/store/4nz751sw9lv76q11wcngajrpnhz0nna5-python3.12-langchain-perplexity-1.0.0-dist \
-  /nix/store/4bynnh8a5wmri7il6fdilikfildnik41-python3.12-langchain-tests-1.1.2 \
-  /nix/store/p4jhy9h1akdjx70alpk8gmif4frydd3v-python3.12-langchain-tests-1.1.2-dist \
-  /nix/store/qgwd0715w906wv76ckwyri5m0v6vvyar-python3.12-langchain-text-splitters-1.1.0 \
-  /nix/store/yy5x2r2wdmamchagp90k6qfgy9f6rl8l-python3.12-langchain-text-splitters-1.1.0-dist \
-  /nix/store/9i713pgin5gbnxbxk1x2ljafw3dgf5p3-python3.12-langchain-xai-1.1.0 \
-  /nix/store/cy9p9f4yqicg6rfa76gmgr4j6g0a297q-python3.12-langchain-xai-1.1.0-dist \
-  /nix/store/2xck1x05z6kmyn9zl6r86wx6rsn15q6n-python3.12-langchain-1.2.0-dist \
-  /nix/store/n56wkb5b5wbwd43v3fdvla6zcj1dzf8w-python3.12-langgraph-1.0.5 \
-  /nix/store/mzpqssmgmg6gxi3pyql3z626l0byalq7-python3.12-langgraph-checkpoint-3.0.0 \
-  /nix/store/zfixsy6c3113f098af1nywja4dipw8vx-python3.12-langgraph-checkpoint-mongodb-0.3.0 \
-  /nix/store/cfw5sl58xkxbd2m91nhxhf0s8z487lf0-python3.12-langgraph-checkpoint-mongodb-0.3.0-dist \
-  /nix/store/i8n6yz974ykrqjrwhc27acnv2hfccxm5-python3.12-langgraph-checkpoint-postgres-3.0.0 \
-  /nix/store/7v78cqrsmanfmkj31cv6qqrccprj4fav-python3.12-langgraph-checkpoint-postgres-3.0.0-dist \
-  /nix/store/l56yhyzv20gwgrf1wip6lqkr5bchpc35-python3.12-langgraph-checkpoint-sqlite-3.0.0 \
-  /nix/store/y61z3inpgywinvicnkk04nff0ja94q2h-python3.12-langgraph-checkpoint-sqlite-3.0.0-dist \
-  /nix/store/pvqsm4xw856ixifs85vj27rk5h6mfm9c-python3.12-langgraph-checkpoint-3.0.0-dist \
-  /nix/store/mdbk3yw1mcligvsz83ml5hra6n3waz7l-python3.12-langgraph-cli-0.4.7 \
-  /nix/store/lwalbbpx9i1w3pcb8k6dqrki5pxzylw2-python3.12-langgraph-cli-0.4.7-dist \
-  /nix/store/a038xprbpixqcp3w75h9qd8l24jllcsg-python3.12-langgraph-prebuilt-1.0.5 \
-  /nix/store/izv6jlaklskxakxmp5hyscf64v7lmf4x-python3.12-langgraph-prebuilt-1.0.5-dist \
-  /nix/store/dzvp8v4zx6wbb52cray2nqbn45vvl62j-python3.12-langgraph-runtime-inmem-0.18.0 \
-  /nix/store/q9x61yd6zdnlgllhpllww824w9ybwmsb-python3.12-langgraph-runtime-inmem-0.18.0-dist \
-  /nix/store/9yz4a4mbr2y9gqkz6ljcnxvg3kqdimss-python3.12-langgraph-sdk-0.3.1 \
-  /nix/store/2r3gz62pk84fs9wjkc4hkjm1qi6dh9ha-python3.12-langgraph-sdk-0.3.1-dist \
-  /nix/store/999rfwi4bkcixkbcrcwyxf8fdmmnkg63-python3.12-langgraph-store-mongodb-0.1.1 \
-  /nix/store/m8681dnzwry8349vnwqch46jk7j0k93w-python3.12-langgraph-store-mongodb-0.1.1-dist \
-  /nix/store/fyrhzxd9jlwdf1mv4ka79d38cindvc0b-python3.12-langgraph-1.0.5-dist \
-  /nix/store/3f1m276l0r33yr9lr4xqpl7bq6g41ns7-python3.12-langsmith-0.4.41 \
-  /nix/store/9ywslas7pqmni6xwhs8zbh53gbxq7z1m-python3.12-langsmith-0.4.41-dist \
-  /nix/store/i2fx7jrrvnr9vcwyy9a6lsi9p5py0dcb-python3.12-llm-anthropic-0.20 \
-  /nix/store/4d01h59d08klfbi16nir7vmkgldi7mmw-python3.12-llm-anthropic-0.20-dist \
-  /nix/store/66rfr68qlk334id9mbgckpkhzhllibsv-python3.12-llm-groq-0.9 \
-  /nix/store/mgc4zcmi4941lfcl7ibkgcdcb4m899x1-python3.12-llm-groq-0.9-dist \
-  /nix/store/3lxzl8i0la3wsmhg9ivzxpk09yxhhpsp-python3.12-markitdown-0.1.3 \
-  /nix/store/zcpqrmrs9fvdm52p23jzcii5mmxhzvby-python3.12-markitdown-0.1.3-dist \
-  /nix/store/nvp29lfraw4gcpy7yhxpr1p90z8xvkdk-python3.12-mlflow-3.3.1 \
-  /nix/store/g6xbqd2grfw5xq21y8wpbb944whz29z7-python3.12-mlflow-3.3.1-dist \
-  /nix/store/xrq21fa5p0l9s2ic1nry5679d92myv6r-python3.12-mmcv-2.2.0 \
-  /nix/store/drd48myyqyg38dihyw0v9646id42n053-python3.12-mmcv-2.2.0-dist \
-  /nix/store/bd4yi86rx046avif0lmiry6y8gjmab4r-python3.12-mmengine-0.10.7 \
-  /nix/store/2ahmc09rsgxq1d8bl8ygi4773ryyxz5f-python3.12-mmengine-0.10.7-dist \
-  /nix/store/ai3q6qvcb8j8wgkgwd51d413a65lksrj-python3.12-outlines-1.2.3 \
-  /nix/store/s5a7r2fgsyidw06bp8zlcg25c56bn2z3-python3.12-outlines-1.2.3-dist \
-  /nix/store/b815flj7fr9vdawgvj0h8sgl12nyglp4-python3.12-ploomber-core-0.2.27 \
-  /nix/store/m83mx7nsq4qfvkzffdc1adlr74rafrih-python3.12-ploomber-core-0.2.27-dist \
-  /nix/store/6d1lv2gxxgkhmmvmkkfl91q6gj5lzbvq-python3.12-ploomber-extension-0.1.1 \
-  /nix/store/fyybrc8cnmqa9bqkjypa9rirjmgn8899-python3.12-ploomber-extension-0.1.1-dist \
-  /nix/store/ly7r2a8mmv806yaj7idjz36hlwvb5gdi-python3.12-posthog-6.7.0 \
-  /nix/store/hvp0vlqi1wxgb8pyaqgia4zmrkign0zp-python3.12-posthog-6.7.0-dist \
-  /nix/store/ggi523h3r4m2bnkmyj316yqjd112nfqw-python3.12-pymongo-search-utils-0.1.0 \
-  /nix/store/9357vx1p3j6y97anxp0wmwwy6z0jb2ky-python3.12-pymongo-search-utils-0.1.0-dist \
-  /nix/store/jq4h3sffc4x64l43966c6r9rydfgvh8x-python3.12-pypasser-0.0.5 \
-  /nix/store/i83q3pm75b97r9q31shkwx7lk05w8l32-python3.12-pypasser-0.0.5-dist \
-  /nix/store/ac98bpx0ifbj26iv1anz3nfhs4fz3h1j-python3.12-sagemaker-mlflow-0.1.1 \
-  /nix/store/kc77ixk2a8jlsv0hxc28qb9r5pmabzl1-python3.12-sagemaker-mlflow-0.1.1-dist \
-  /nix/store/rq1ah6sn5d3fc1y82qxpjdfqggj8lbqp-python3.12-speechrecognition-3.14.3 \
-  /nix/store/hhkbaczscmj9n1vbzc19iqm24f7gn1pp-python3.12-speechrecognition-3.14.3-dist \
-  /nix/store/f91zi4k4fl3d16xbs68513n28xvzmga0-python3.12-tami4edgeapi-3.0 \
-  /nix/store/9scwca77npij5cp0pjl8pv02hsx2rwip-python3.12-tami4edgeapi-3.0-dist \
-  /nix/store/6dkn0rwcva05jrdmx09qr4jbsv953ibs-python3.12-uuid-utils-0.12.0 \
-  /nix/store/jn1r99p3ijx241faap7lln0q2h47i4rx-python3.12-uuid-utils-0.12.0-dist \
-  /nix/store/5bijljzir1fycns013id0nis50v5a4jy-python3.13-anthropic-0.75.0 \
-  /nix/store/0hi89jp375pmqw91z711rg0q7ra7i9fv-python3.13-anthropic-0.75.0-dist \
-  /nix/store/pclxyc3pvgm8707hf9pnkl37h342cs0k-python3.13-chromadb-1.3.5 \
-  /nix/store/pzbxd73kyqszv3i3mlswc2djs4irbcl3-python3.13-chromadb-1.3.5-dist \
-  /nix/store/x6rximw1hsql2v6hv00lynwyhc42q50l-python3.13-databricks-sdk-0.67.0 \
-  /nix/store/iz0733apmil2ydpdzhwpj10wpy1nca9y-python3.13-databricks-sdk-0.67.0-dist \
-  /nix/store/lg7bxsqf9bm2c026c54jhw4ay20s0656-python3.13-google-genai-1.54.0 \
-  /nix/store/gj9rymjhhh3h5yird82k4pbqg9wfp90k-python3.13-google-genai-1.54.0-dist \
-  /nix/store/g924n2z944nw67l491r6l1v8wf150qyd-python3.13-great-tables-0.20.0 \
-  /nix/store/yrnlzvphkvwhdxsvvhbb2fx9km5ab4si-python3.13-great-tables-0.20.0-dist \
-  /nix/store/mvlj1lrpfgj1pz4sdp1gqi0y4r9h7aq4-python3.13-groq-1.0.0 \
-  /nix/store/xc1pazz8a87x3a09w7g0p7ndsfwpnkl3-python3.13-groq-1.0.0-dist \
-  /nix/store/mzhjd6fbbs724j2vc3qijj3cvvxkdvlp-python3.13-instructor-1.11.3 \
-  /nix/store/1pfv0087rfs636bqq1gs8mqyhgpf06f2-python3.13-instructor-1.11.3-dist \
-  /nix/store/2irsiqgx6dyjxnnchcxighyp4cbbhd93-python3.13-jupysql-0.11.1 \
-  /nix/store/yf7pvimg0f124fzicgvlrzx0sh5daz8p-python3.13-jupysql-plugin-0.4.5 \
-  /nix/store/qi1criraqnzlzajczbm9jl1w2hciz0wv-python3.13-jupysql-plugin-0.4.5-dist \
-  /nix/store/7hk2qrq24w4aj1ycx5p9p56cjxnsb4r6-python3.13-jupysql-0.11.1-dist \
-  /nix/store/wsswg9d50q2081jx0z8vkh483mr1sggf-python3.13-lacuscore-1.20.1 \
-  /nix/store/j1nnhc6gppijrh2qg1ypr3qlznz83b2k-python3.13-lacuscore-1.20.1-dist \
-  /nix/store/vqvjgjd2xsajc7rf3asg6g2x8rvm46n7-python3.13-langchain-1.2.0 \
-  /nix/store/8fpkb6h6viv9vhq32warxlvkl2lfipci-python3.13-langchain-anthropic-1.3.0 \
-  /nix/store/pwbyb8zrilgq76ac1qcqhsnjqwjq42by-python3.13-langchain-anthropic-1.3.0-dist \
-  /nix/store/14r78nn8jiank5ykyzdpxdjq112g4g6f-python3.13-langchain-aws-1.1.1 \
-  /nix/store/61ax8qjrqk4i5f9j9zvyna1v51rp2l31-python3.13-langchain-aws-1.1.1-dist \
-  /nix/store/nba25w8zdc7fdqbgxarnygbb7bk46vcd-python3.13-langchain-azure-dynamic-sessions-0.2.0 \
-  /nix/store/3ql6myglysgwsk9sndc2ikzg6hxkrxlw-python3.13-langchain-azure-dynamic-sessions-0.2.0-dist \
-  /nix/store/38bxjll5fc37bmy01gsyy7kg9ana3rls-python3.13-langchain-chroma-1.0.0 \
-  /nix/store/i279kvjxf3021f8fy3g2wqsi1j58xjdz-python3.13-langchain-chroma-1.0.0-dist \
-  /nix/store/s2w5k9w3nm32mppz23k8slsj382hrd5m-python3.13-langchain-classic-1.0.1 \
-  /nix/store/pp7a8a18z6qfrg2y3dyqryz1qlc49xdv-python3.13-langchain-classic-1.0.1-dist \
-  /nix/store/2dka8hlxf9r3grp7xhxwcx2fwr27f7kh-python3.13-langchain-community-0.4.1 \
-  /nix/store/zrm3wqflkvjbl2ggjx7g9cyv6fc9gspf-python3.13-langchain-community-0.4.1-dist \
-  /nix/store/y204d97m9srg4klwlj1g8f1ri94c3163-python3.13-langchain-core-1.2.5 \
-  /nix/store/0ay05h0i7r65jcmkcsky45ldz271b2aw-python3.13-langchain-core-1.2.5-dist \
-  /nix/store/jsbz93qfmbdwpva6wcnz4hq6lqsslmfq-python3.13-langchain-deepseek-1.0.1 \
-  /nix/store/7n5i72yvd317s35lsirhvr0ljr7pnxa8-python3.13-langchain-deepseek-1.0.1-dist \
-  /nix/store/fjzpfibxzlv5776q3sxrlf71hwh6942m-python3.13-langchain-experimental-0.4.0 \
-  /nix/store/2r81fcy4fkjrivh486rp0nscz7xgn824-python3.13-langchain-experimental-0.4.0-dist \
-  /nix/store/3g4y5gwcn6hsfs78pcixrmr0pyvn9px1-python3.13-langchain-fireworks-1.1.0 \
-  /nix/store/6v7yx790ps1526y2q4ll5dvggl26mf5i-python3.13-langchain-fireworks-1.1.0-dist \
-  /nix/store/ww9km36zw5lhb1sw35dvhfz4cw5cp78h-python3.13-langchain-google-genai-4.1.1 \
-  /nix/store/9brdz5lpv0wq1dggimpz28kx6jyrf0c1-python3.13-langchain-google-genai-4.1.1-dist \
-  /nix/store/3fphkdgx1n5qhvc0r71r6y8h7wpr4mh4-python3.13-langchain-groq-1.1.1 \
-  /nix/store/y1ikiafpc5wajs3lz1zdqjparw4grb40-python3.13-langchain-groq-1.1.1-dist \
-  /nix/store/pnjam2kibxfr0nij9m2j3qyw53gq26hi-python3.13-langchain-huggingface-1.2.0 \
-  /nix/store/rx5bnr220705p4cbrzxa9xgv5as0syga-python3.13-langchain-huggingface-1.2.0-dist \
-  /nix/store/vhqllq8rph6pah4nddr6sxq1sawcxnsi-python3.13-langchain-mistralai-1.1.1 \
-  /nix/store/q23i9pfkxwm24n2n0nlmkppca3brb3xd-python3.13-langchain-mistralai-1.1.1-dist \
-  /nix/store/dbyc9d89zwmipr0nyfpwsc32aqmm9ccl-python3.13-langchain-mongodb-0.8.0 \
-  /nix/store/hbxdps1dylcsag610s4n77c352a777g2-python3.13-langchain-mongodb-0.8.0-dist \
-  /nix/store/n3giqqab26hlf4bh9fmikx963v9kcyzm-python3.13-langchain-ollama-1.0.0 \
-  /nix/store/riq7vr4baxjx1wqca4akgka3f3mj3ybb-python3.13-langchain-ollama-1.0.0-dist \
-  /nix/store/zq29bpj8m46cqvpxf4q3481ar7yr6w23-python3.13-langchain-openai-1.1.6 \
-  /nix/store/2mldzf3kkjbnin55ph8jzhj5zyf5cz0r-python3.13-langchain-openai-1.1.6-dist \
-  /nix/store/yg0sc77cgdrbwx2ccpk2z7i9jmnavhjc-python3.13-langchain-perplexity-1.0.0 \
-  /nix/store/pnqkm19r2nfym9f98pr3y7vgldk1by0l-python3.13-langchain-perplexity-1.0.0-dist \
-  /nix/store/6nsqdhygwbbzlm6a1bkj1sxhl7h89b0l-python3.13-langchain-tests-1.1.2 \
-  /nix/store/dn8gs9w98rayk10jsrlgmrqibhllh9ii-python3.13-langchain-tests-1.1.2-dist \
-  /nix/store/78pvhb7nhi0gn9hjrc9r9dmhmb2qvcza-python3.13-langchain-text-splitters-1.1.0 \
-  /nix/store/mabvalx3lrz8ajqgjalrhs78x57ayjb3-python3.13-langchain-text-splitters-1.1.0-dist \
-  /nix/store/08isjw499frdr4gba07rfh2cvghbhsma-python3.13-langchain-xai-1.1.0 \
-  /nix/store/6j3r87svrafhv25zjdi5m3yffgr2bwng-python3.13-langchain-xai-1.1.0-dist \
-  /nix/store/3z6mk97sgghhagkx8cvnilyyy2zvrx2h-python3.13-langchain-1.2.0-dist \
-  /nix/store/d24bz31nzygrzp822knjp98avkxq1yam-python3.13-langgraph-1.0.5 \
-  /nix/store/4xr54gxnghw2cwsnqpj2zlc96by5s1sb-python3.13-langgraph-checkpoint-3.0.0 \
-  /nix/store/fkmj5hrxg3arc5d2p9yp8kgssbapa5qa-python3.13-langgraph-checkpoint-mongodb-0.3.0 \
-  /nix/store/w573b4rgymvdbrsaz2n76f7bkg953qfg-python3.13-langgraph-checkpoint-mongodb-0.3.0-dist \
-  /nix/store/v5chd42v0ckww5zb80xk8whjfgpy05pd-python3.13-langgraph-checkpoint-postgres-3.0.0 \
-  /nix/store/0yk8qfvhrva38r52g6wh6jr83n27372k-python3.13-langgraph-checkpoint-postgres-3.0.0-dist \
-  /nix/store/2smz4sbqw3q6s2biaz2yn06ydvp2ksdz-python3.13-langgraph-checkpoint-sqlite-3.0.0 \
-  /nix/store/c2b9f1n66fgxj683gr91x7029isa8xp3-python3.13-langgraph-checkpoint-sqlite-3.0.0-dist \
-  /nix/store/78pv8ggjli0g1556h9qbsx3mx1722724-python3.13-langgraph-checkpoint-3.0.0-dist \
-  /nix/store/hz0ml02dpjyjsagahlpbsbyyl81s27r5-python3.13-langgraph-prebuilt-1.0.5 \
-  /nix/store/f77wlynshfk837lnfjd426q5cnx98xc7-python3.13-langgraph-prebuilt-1.0.5-dist \
-  /nix/store/6m5lq1zwf2rdjcra34n344c416abg9p6-python3.13-langgraph-runtime-inmem-0.18.0 \
-  /nix/store/z28vp4i885lfmzd8masdbk1h9npjdfl2-python3.13-langgraph-runtime-inmem-0.18.0-dist \
-  /nix/store/5i7xjbcssgbslgf9934b82rk6v45h1sr-python3.13-langgraph-sdk-0.3.1 \
-  /nix/store/zx7cgmh6zx40gdiflkbfyz2fwpq9ixzx-python3.13-langgraph-sdk-0.3.1-dist \
-  /nix/store/hagvkca5nfc3bi8qnzlfppcmjjzkmlgs-python3.13-langgraph-store-mongodb-0.1.1 \
-  /nix/store/aq74m2i59sfib8xhqr6x70j68ypxhnx3-python3.13-langgraph-store-mongodb-0.1.1-dist \
-  /nix/store/fzpx94bpjpd1y0vvw29mqa5zay0ixr9v-python3.13-langgraph-1.0.5-dist \
-  /nix/store/pznyp1jsirfa0hjp68cqhjn24ib30l64-python3.13-langsmith-0.4.41 \
-  /nix/store/y55lmly5rz2zkmmdi7zx3w8civn0lh03-python3.13-langsmith-0.4.41-dist \
-  /nix/store/qwfrxlyg0ffaqq4mwgdza8j9wrrb9jzi-python3.13-llama-index-0.14.8 \
-  /nix/store/bzm7yw1z3s5rvrk0zm85lzi1mgsz87v4-python3.13-llama-index-cli-0.5.3 \
-  /nix/store/plv3d655b9gz6gr22jbkp37zw1lvlfq2-python3.13-llama-index-cli-0.5.3-dist \
-  /nix/store/z81jqfx30zpwkcmbqjq4px2f7s49axpw-python3.13-llama-index-vector-stores-chroma-0.5.3 \
-  /nix/store/8bnskyyzsvn4yqphlq181m5ab9g8z3zx-python3.13-llama-index-vector-stores-chroma-0.5.3-dist \
-  /nix/store/rmmal9v459x86kzrv7rn20g8f38a5n8i-python3.13-llama-index-0.14.8-dist \
-  /nix/store/wp0a2mmn9xr1spbg5ry4s9gnrfnp7gw0-python3.13-llm-anthropic-0.20 \
-  /nix/store/x0lcq29piib15py73h6xv75244bgzdax-python3.13-llm-anthropic-0.20-dist \
-  /nix/store/ifryh47wk7dpdvm1bckavb029nlwx0lh-python3.13-llm-groq-0.9 \
-  /nix/store/6xlpny95wi7cddhlar5pbf14mi607bb2-python3.13-llm-groq-0.9-dist \
-  /nix/store/07wcyywca3cs186kn0p857b9wzig8509-python3.13-markitdown-0.1.3 \
-  /nix/store/mnznb47qq7avy8ks4yvmnmnj27k3k2lw-python3.13-markitdown-0.1.3-dist \
-  /nix/store/2rjz83fqda69g5hziik93syagsfnffyi-python3.13-mlflow-3.3.1 \
-  /nix/store/567dlnivbmsrvzghm96ywihyj82c58k5-python3.13-mlflow-3.3.1-dist \
-  /nix/store/8b0k88kas8rw220nb3s5b5i87a73gnil-python3.13-mmcv-2.2.0 \
-  /nix/store/4rg9j0dzrsin12img413kqaf2zspf00l-python3.13-mmcv-2.2.0-dist \
-  /nix/store/wdk567542k8l7msayw3wj8xlp02gnmsz-python3.13-mmengine-0.10.7 \
-  /nix/store/5wj7jmb8nizc0qxd2sqpacc7xmhq3g8p-python3.13-mmengine-0.10.7-dist \
-  /nix/store/493yp9hg7sx7r60an6i6454n4bbf45dd-python3.13-outlines-1.2.3 \
-  /nix/store/4lszyp9zi4vnxybmr5f4sij084pm3llq-python3.13-outlines-1.2.3-dist \
-  /nix/store/kr9calpqdkk445pbqsrbd45jcvcnp3qj-python3.13-ploomber-core-0.2.27 \
-  /nix/store/9rh0j6w39g1s9qpma7iwjwvzslxknik1-python3.13-ploomber-core-0.2.27-dist \
-  /nix/store/0h0v4dj40k11fgy5yp2bkxrf6p5p3dj2-python3.13-ploomber-extension-0.1.1 \
-  /nix/store/adddja86803yq103xm3pc2bfl8zjvv1y-python3.13-ploomber-extension-0.1.1-dist \
-  /nix/store/xrrj9nxww30aqc9x3pzpmjqgpvgl2kay-python3.13-posthog-6.7.0 \
-  /nix/store/ppvqz5kl77996w82rxqgddsv9x2bg7dp-python3.13-posthog-6.7.0-dist \
-  /nix/store/w5v87af8ywr71adhhdipbvnqrjiz62fh-python3.13-pymongo-search-utils-0.1.0 \
-  /nix/store/6av1k9q02x62sb8fwq2wp4aqq44ackmd-python3.13-pymongo-search-utils-0.1.0-dist \
-  /nix/store/2lr00q75irwvs0kww2p83bkg8jnn05s0-python3.13-pypasser-0.0.5 \
-  /nix/store/k65ddrbra1g6y7zdfnyqnmragwlcyghw-python3.13-pypasser-0.0.5-dist \
-  /nix/store/2i0l6nmi986zx0bzpq99ai23sp2qzdp4-python3.13-sagemaker-mlflow-0.1.1 \
-  /nix/store/xkif609iln85mshcnv0ss6lwjm0cgps8-python3.13-sagemaker-mlflow-0.1.1-dist \
-  /nix/store/3syla1ipb2z88542sq8xjfrwq06ylyjg-python3.13-shiny-1.5.0 \
-  /nix/store/byiz79dswhbppaxmwx1by9q9gmqdhr30-python3.13-shiny-1.5.0-dist \
-  /nix/store/yzl1n7jp04jysa4zbswrxqlalghaq87g-python3.13-speechrecognition-3.14.3 \
-  /nix/store/xs2ghfgxvff7xhzblkm0xniagqs4ibdd-python3.13-speechrecognition-3.14.3-dist \
-  /nix/store/70x7br18bl29sbjhi30j8k8lrbdlsq6g-python3.13-tami4edgeapi-3.0 \
-  /nix/store/3nmcv5jjfh72mmybg4b2d9ryjhci5j75-python3.13-tami4edgeapi-3.0-dist \
-  /nix/store/hdjawk79j5s4frhpvxwm4xfvs1yp9332-python3.13-uuid-utils-0.12.0 \
-  /nix/store/jc7y4ff04xxvcqq3wgq3da0188li3cw3-python3.13-uuid-utils-0.12.0-dist \
-  /nix/store/97db7zwh1sz0apdqaxqgpqhxkl0hg2nb-seagoat-1.0.26 \
-  /nix/store/hs81pcc5rkc5qb4bpia5ax60hw9s39sb-seagoat-1.0.26-dist \
-  /nix/store/rzhm15x5f8zg92xrg9g1jj4xwyfg2g02-shell-gpt-1.4.5 \
-  /nix/store/y8ykz6a8bwb8vgxn31rwmb82l5r48rcs-shell-gpt-1.4.5-dist \
-  /nix/store/mc9lv0birmxfgk0jpw6g1xabgqk9byi5-tftui-0.13.5 \
-  /nix/store/ppzs32pidb8v45zyh2fl1cwa9fj56g1w-tftui-0.13.5-dist \
-  /nix/store/50iy60ap28qja0rf7wysdb3wjpmxsq3g-vectorcode-0.7.19 \
-  /nix/store/0g6nmiwkwx14pzbl5ibi6d217x12rcnm-vectorcode-0.7.19-dist \
-  /nix/store/6fzdvycr0fiz39fl8gl4y1xn426nigg1-vimplugin-vectorcode.nvim-0.7.19
+  /nix/store/baw04dr62fbkih40gc3zns3i2s5glz7b-python3.13-acquire-3.20.1 \
+  /nix/store/iwryczgr7ff59zna03i4ck1lgraspxvw-python3.13-acquire-3.20.1-dist \
+  /nix/store/aqygbzmvdhbbx6ilvgs6m3mf7bf8bfz3-python3.13-rdbms-connect-1.0.7 \
+  /nix/store/75652bh4na7kv6flg6sakh7lixxk3s44-python3.13-rdbms-connect-1.0.7-dist \
+  /nix/store/cx4ps3vggcwv8c5c21g3bfsw8aq960al-duckdb-1.4.3 \
+  /nix/store/z7iwm63ljv2npn5n1xk5ivnp74gfb169-duckdb-1.4.3-dev \
+  /nix/store/3xv7plljvihx3pjfkdinrj6m938wprfs-duckdb-1.4.3-lib \
+  /nix/store/9f5sbr3gimll1qpmshrq7j6kwb1znimd-harlequin-2.4.1 \
+  /nix/store/z66pi1m2vcba6sp208hvr2p2hd33yi1v-harlequin-2.4.1-dist \
+  /nix/store/98bs2axim3arc4f5lxp1l7qq4wlc7si1-mycli-1.31.2 \
+  /nix/store/i4pkkd6gf78qx3jhg2skvldgqxmr2dlh-mycli-1.31.2-dist \
+  /nix/store/38c9ylrpxishif7d4qrzq0shqmsnj05l-python3.13-wacz-0.5.0 \
+  /nix/store/h6fb9r526lv0c429m0g1nzyfhnrpg0s9-python3.13-wacz-0.5.0-dist \
+  /nix/store/8bqx9ra5cxz8fd85fcl6x4ib7dh4zvcr-python3.12-dissect-cobaltstrike-1.2.1 \
+  /nix/store/2g6074vakkq88g0rw8lqrjl2fgl8dy4x-python3.12-dissect-cobaltstrike-1.2.1-dist \
+  /nix/store/0p9v1igrj9pxp2ap06v37ripdcjgsq17-python3.12-duckdb-1.4.3 \
+  /nix/store/smy7l6cjipbp393ra0c834p315xzbhn2-python3.12-duckdb-engine-0.17.0 \
+  /nix/store/3vqcgwx0655vnvilajx3dglhzmkchqf1-python3.12-duckdb-engine-0.17.0-dist \
+  /nix/store/jzhwhld89gmq0l5k8b3swna5shbjbxf6-python3.12-duckdb-1.4.3-dist \
+  /nix/store/3phkidxhfr6am6a9mh1xfqi7vqkyza8w-python3.12-flow-record-3.20 \
+  /nix/store/vh4aq1lah5x32cixd5656g5lmvms5gi4-python3.12-flow-record-3.20-dist \
+  /nix/store/4vxnq5rs8yg6l712lz62ymi4p0msh25s-python3.12-frictionless-5.18.1 \
+  /nix/store/km9brrdgzn7x7ws1c3yqfjqb8kpfn93r-python3.12-frictionless-5.18.1-dist \
+  /nix/store/ridpnqwdi6a46qnn6kpgz3zrzsbdamv6-python3.12-ibis-framework-11.0.0 \
+  /nix/store/4m4mni278a6sxjwzpc6j9xa2mbfqw0x6-python3.12-ibis-framework-11.0.0-dist \
+  /nix/store/15glr3c2rh5xvaap2asn8yjsm3gzqajy-python3.12-jupysql-0.11.1 \
+  /nix/store/gyj97waq3vl3irv1kqw9gb18jy9nx9ld-python3.12-jupysql-0.11.1-dist \
+  /nix/store/hh98jsaylbm7z1i99gszbjvw7zjd83jf-python3.12-lancedb-0.21.2 \
+  /nix/store/8ypsjigf2fnvxpdq3912iljrs9blp621-python3.12-lancedb-0.21.2-dist \
+  /nix/store/imva3367mvlf0lq6bb6ppvd20xab20qz-python3.12-langchain-community-0.4.1 \
+  /nix/store/9jrxx5767f2nwsqk6949h6klqsw2z215-python3.12-langchain-community-0.4.1-dist \
+  /nix/store/b012fbgs7dv5npz4570mrm49s97rk9gs-python3.12-langchain-experimental-0.4.0 \
+  /nix/store/m4nm6n5i39ymh1lv91k99dqg5zlzh1z0-python3.12-langchain-experimental-0.4.0-dist \
+  /nix/store/yifywacih1csw31c3pplx16s22nbssj0-python3.12-langchain-mongodb-0.8.0 \
+  /nix/store/vcy0c62xj4w4p7jbcz0vlmbzywdzf94b-python3.12-langchain-mongodb-0.8.0-dist \
+  /nix/store/f1w36y5cmirf2vjqpn7fvzav96ar9lsg-python3.12-langgraph-checkpoint-mongodb-0.3.0 \
+  /nix/store/dv9fc56yljv9xy532w4b11r120lglqvn-python3.12-langgraph-checkpoint-mongodb-0.3.0-dist \
+  /nix/store/cgn4dqyds0q3hdvkqrvxlx85lnfgmbpl-python3.12-langgraph-store-mongodb-0.1.1 \
+  /nix/store/9zpn565f37f7g9c9y2dyvphv40gx6m5v-python3.12-langgraph-store-mongodb-0.1.1-dist \
+  /nix/store/5sgj97q9l8lxz713h4ci70fv9i5k1iq8-python3.12-pylance-0.39.0 \
+  /nix/store/llqk6641v1hhywaw6cimkpwg71rizdc8-python3.12-pylance-0.39.0-dist \
+  /nix/store/dxffvcmihm6izblwy699rm689b5akcsy-python3.12-sqlframe-3.43.7 \
+  /nix/store/1qh7gghvynixdh7wjlhfkn9zsimdjqqb-python3.12-sqlframe-3.43.7-dist \
+  /nix/store/r3fjprffdphcz1197vv8rz0hgn3pgahr-python3.12-sqlglot-27.28.1 \
+  /nix/store/0sci2jh3m0ahd29k8zzqlr661v406a1j-python3.12-sqlglot-27.28.1-dist \
+  /nix/store/50n26z8asla682kxfa0sdd2rqj84vl1y-python3.12-svgdigitizer-0.14.1 \
+  /nix/store/hqk0x126kw2s3k68yq05kk0wsv413776-python3.12-svgdigitizer-0.14.1-dist \
+  /nix/store/9hc7zyn9i4gwxhjllgxnjzlviwzbmyv8-python3.12-wacz-0.5.0 \
+  /nix/store/15vzlqaj2qllhghgm50hngidq2jvb03l-python3.12-wacz-0.5.0-dist \
+  /nix/store/4zlbz3c6azkf96gqbvg6xzwig6nvrgbw-python3.13-dissect-3.20.1 \
+  /nix/store/y5kxybv2sqyblxx9f56v2n9yp9mvlyg0-python3.13-dissect-cobaltstrike-1.2.1 \
+  /nix/store/37ddqas3a53f79yaif00s7g3k2f0bgk4-python3.13-dissect-cobaltstrike-1.2.1-dist \
+  /nix/store/p090961lwrpv80y2zf3vkcqr8065mh1g-python3.13-dissect-target-3.23.1 \
+  /nix/store/whi3bga5fq308r9wxwzsp8m0vry3bypb-python3.13-dissect-target-3.23.1-dist \
+  /nix/store/dy9fc25i4i64j5yd5q31z9na7m55qmap-python3.13-dissect-3.20.1-dist \
+  /nix/store/ppapmjilyk1m6fbl746nczx27yrw4m4v-python3.13-duckdb-1.4.3 \
+  /nix/store/m9qv1ba4axsynin3v83vig15b6sm8ja4-python3.13-duckdb-engine-0.17.0 \
+  /nix/store/9wy5fqg7vdvqrwf40vrmdyanbrkd63rg-python3.13-duckdb-engine-0.17.0-dist \
+  /nix/store/xnwzssjghzwx44qcxs8lyq525p79zlzx-python3.13-duckdb-1.4.3-dist \
+  /nix/store/2s7y083vbcrbxp5vdf886fwd34iw7mi3-python3.13-flow-record-3.20 \
+  /nix/store/z451rj2x17nv3rrjh76agjpsi9zc64xa-python3.13-flow-record-3.20-dist \
+  /nix/store/kp3piz74bg8ndz2mrmz6fh8ds5n68l33-python3.13-frictionless-5.18.1 \
+  /nix/store/ampwbfhr4h1mhva5098f3pyj96j7pq80-python3.13-frictionless-5.18.1-dist \
+  /nix/store/rxbl3gbihc13ivrcls99zhm5s9pmi59a-python3.13-ibis-framework-11.0.0 \
+  /nix/store/z6i8a1flbcphb8gmgkdvd3ra3vk5g4lj-python3.13-ibis-framework-11.0.0-dist \
+  /nix/store/3dw2r0n2dvsmh0xacq7fsf6c8fcwjiag-python3.13-jupysql-0.11.1 \
+  /nix/store/pwrc7y1vg9mxd5idk1mpwa9jdrjdyj1q-python3.13-jupysql-0.11.1-dist \
+  /nix/store/mz1vpidwq5xhymcm03sdc4kfh8cjrg8w-python3.13-lancedb-0.21.2 \
+  /nix/store/hdazmnljlb84p9rskl00p02n1816vf6g-python3.13-lancedb-0.21.2-dist \
+  /nix/store/isiz552cy5lxvd3mq65n9cv4v73l8z0z-python3.13-langchain-community-0.4.1 \
+  /nix/store/qcpj6a8v08ay5lzd04b1anj79fy7vjmr-python3.13-langchain-community-0.4.1-dist \
+  /nix/store/12h5khxbfrxjp40ghknyzjshqc81q82p-python3.13-langchain-experimental-0.4.0 \
+  /nix/store/ib4hm5jasn6irkh1r8iv7582jfv8dc6w-python3.13-langchain-experimental-0.4.0-dist \
+  /nix/store/0spyfpr3k81n5j1khcma93fb177507fy-python3.13-langchain-mongodb-0.8.0 \
+  /nix/store/r16jn7pq73l1b0n707vrb6i3ip13fydv-python3.13-langchain-mongodb-0.8.0-dist \
+  /nix/store/a0navimxr4z3i3njaa9yrvv7waa0v59v-python3.13-langgraph-checkpoint-mongodb-0.3.0 \
+  /nix/store/zj7rdb0p5f350f1pyqfbkz1k80a8fi6k-python3.13-langgraph-checkpoint-mongodb-0.3.0-dist \
+  /nix/store/mjwc4vcpva323nv4sh1f59gd2xqcxg2f-python3.13-langgraph-store-mongodb-0.1.1 \
+  /nix/store/33jh4gx2jnlngabmj501pna5zmhw6124-python3.13-langgraph-store-mongodb-0.1.1-dist \
+  /nix/store/r9knhacfbdyx8p4dlc5may9fnn1ycq3v-python3.13-pylance-0.39.0 \
+  /nix/store/s45gj7lii4zvbz2wkvlm9bjd2vmqgbr6-python3.13-pylance-0.39.0-dist \
+  /nix/store/krh6mzj9lgmys3ryq36rfwb4gc77q5gk-python3.13-sqlframe-3.43.7 \
+  /nix/store/88iznzd506m15wr98v39650q9lia9fs6-python3.13-sqlframe-3.43.7-dist \
+  /nix/store/3p0rn8y8ifnpc2mhy1yw9ffgcckg4m7z-python3.13-sqlglot-27.28.1 \
+  /nix/store/hwchc3wzv29v7hlwi7qhg5gdvpw91igz-python3.13-sqlglot-27.28.1-dist \
+  /nix/store/h1lja497i4zlxrwpc7cffqipi34b8pp5-python3.13-svgdigitizer-0.14.1 \
+  /nix/store/f5gbd8ck1mrid85di2h5ajiyb35p8jmc-python3.13-svgdigitizer-0.14.1-dist \
+  /nix/store/8lcqp6bsws58zxviksj7dva5cp16dshq-vimplugin-nvim-dbee-0.1.9
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- home-assistant-component-tests.google_generative_ai_conversation
+- picosnitch
+- picosnitch.dist
 
-  :white_check_mark: 320 packages built:
+  :x: 4 packages failed to build:
 
-- aider-chat
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+
+  :white_check_mark: 623 packages built:
+
+- acquire (python313Packages.acquire)
+- acquire.dist (python313Packages.acquire.dist)
 - aider-chat-full
 - aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
 - alpaca
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
+- apkleaks
+- apkleaks.dist
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- checkov
+- checkov.dist
+- contact
+- contact.dist
 - crewai (python313Packages.crewai)
 - crewai.dist (python313Packages.crewai.dist)
-- gnome-frog
-- gpt-cli
-- gpt-cli.dist
-- home-assistant-component-tests.anthropic
-- home-assistant-component-tests.tami4
-- lacus
-- lacus.dist
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mcp-nixos
-- mcp-nixos.dist
-- mlflow-server
-- mlflow-server.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- flattenReferencesGraph
+- flattenReferencesGraph.dist
+- harlequin
+- harlequin.dist
+- hp2p
+- jadx
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- multiqc
+- multiqc.dist
+- mycli
+- mycli.dist
 - newelle
-- open-interpreter (python313Packages.open-interpreter)
-- open-interpreter.dist (python313Packages.open-interpreter.dist)
 - open-webui
 - open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.anthropic
-- python312Packages.anthropic.dist
-- python312Packages.chatlas
-- python312Packages.chatlas.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
+- prowler
+- prowler.dist
+- py-wacz (python313Packages.wacz)
+- py-wacz.dist (python313Packages.wacz.dist)
+- python312Packages.altair
+- python312Packages.altair.dist
+- python312Packages.backtesting
+- python312Packages.backtesting.dist
+- python312Packages.bokeh
+- python312Packages.bokeh.dist
+- python312Packages.bumps
+- python312Packages.bumps.dist
+- python312Packages.chart-studio
+- python312Packages.chart-studio.dist
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
 - python312Packages.crewai
 - python312Packages.crewai.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.google-genai
-- python312Packages.google-genai.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-templates
+- python312Packages.dash-bootstrap-templates.dist
+- python312Packages.dash.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.duckdb
+- python312Packages.duckdb-engine
+- python312Packages.duckdb-engine.dist
+- python312Packages.duckdb.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python312Packages.frictionless
+- python312Packages.frictionless.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
-- python312Packages.groq
-- python312Packages.groq.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.holistic-trace-analysis
+- python312Packages.holistic-trace-analysis.dist
+- python312Packages.holoviews
+- python312Packages.holoviews.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+- python312Packages.iplotx
+- python312Packages.iplotx.dist
+- python312Packages.itables
+- python312Packages.itables.dist
 - python312Packages.jupysql
-- python312Packages.jupysql-plugin
-- python312Packages.jupysql-plugin.dist
 - python312Packages.jupysql.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.langchain
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-classic
-- python312Packages.langchain-classic.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.kokoro
+- python312Packages.kokoro.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-deepseek
-- python312Packages.langchain-deepseek.dist
 - python312Packages.langchain-experimental
 - python312Packages.langchain-experimental.dist
-- python312Packages.langchain-fireworks
-- python312Packages.langchain-fireworks.dist
-- python312Packages.langchain-google-genai
-- python312Packages.langchain-google-genai.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mistralai
-- python312Packages.langchain-mistralai.dist
 - python312Packages.langchain-mongodb
 - python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-perplexity
-- python312Packages.langchain-perplexity.dist
-- python312Packages.langchain-tests
-- python312Packages.langchain-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
 - python312Packages.langgraph-checkpoint-mongodb
 - python312Packages.langgraph-checkpoint-mongodb.dist
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
-- python312Packages.langgraph-prebuilt
-- python312Packages.langgraph-prebuilt.dist
-- python312Packages.langgraph-runtime-inmem
-- python312Packages.langgraph-runtime-inmem.dist
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
 - python312Packages.langgraph-store-mongodb
 - python312Packages.langgraph-store-mongodb.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python312Packages.linearmodels
+- python312Packages.linearmodels.dist
+- python312Packages.livelossplot
+- python312Packages.livelossplot.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
 - python312Packages.llama-index-cli
 - python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-node-parser-docling
+- python312Packages.llama-index-node-parser-docling.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
 - python312Packages.llama-index-vector-stores-chroma
 - python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-milvus
+- python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
-- python312Packages.llm-anthropic
-- python312Packages.llm-anthropic.dist
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.ploomber-core
-- python312Packages.ploomber-core.dist
-- python312Packages.ploomber-extension
-- python312Packages.ploomber-extension.dist
-- python312Packages.posthog
-- python312Packages.posthog.dist
-- python312Packages.pymongo-search-utils
-- python312Packages.pymongo-search-utils.dist
-- python312Packages.pypasser
-- python312Packages.pypasser.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.marimo
+- python312Packages.marimo.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.narwhals
+- python312Packages.narwhals.dist
+- python312Packages.nbsmoke
+- python312Packages.nbsmoke.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.nipype
+- python312Packages.nipype.dist
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.optuna
+- python312Packages.optuna-dashboard
+- python312Packages.optuna-dashboard.dist
+- python312Packages.optuna.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.panel
+- python312Packages.panel.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.plopp
+- python312Packages.plopp.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pybids
+- python312Packages.pybids.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pyreadstat
+- python312Packages.pyreadstat.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.tami4edgeapi
-- python312Packages.tami4edgeapi.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- python312Packages.uuid-utils
-- python312Packages.uuid-utils.dist
-- vllm (python312Packages.vllm)
-- vllm.dist (python312Packages.vllm.dist)
-- python313Packages.anthropic
-- python313Packages.anthropic.dist
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python313Packages.chromadb
-- python313Packages.chromadb.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.google-genai
-- python313Packages.google-genai.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.sqlframe
+- python312Packages.sqlframe.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- python312Packages.st-pages
+- python312Packages.st-pages.dist
+- python312Packages.streamlit
+- python312Packages.streamlit.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.svgdigitizer
+- python312Packages.svgdigitizer.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+- python312Packages.templateflow
+- python312Packages.templateflow.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python312Packages.wacz
+- python312Packages.wacz.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.altair
+- python313Packages.altair.dist
+- python313Packages.backtesting
+- python313Packages.backtesting.dist
+- python313Packages.bokeh
+- python313Packages.bokeh.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+- python313Packages.chart-studio
+- python313Packages.chart-studio.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
+- python313Packages.duckdb
+- python313Packages.duckdb-engine
+- python313Packages.duckdb-engine.dist
+- python313Packages.duckdb.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+- python313Packages.frictionless
+- python313Packages.frictionless.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
-- python313Packages.groq
-- python313Packages.groq.dist
-- python313Packages.instructor
-- python313Packages.instructor.dist
+- python313Packages.heudiconv
+- python313Packages.heudiconv.dist
+- python313Packages.holistic-trace-analysis
+- python313Packages.holistic-trace-analysis.dist
+- python313Packages.holoviews
+- python313Packages.holoviews.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.itables
+- python313Packages.itables.dist
 - python313Packages.jupysql
-- python313Packages.jupysql-plugin
-- python313Packages.jupysql-plugin.dist
 - python313Packages.jupysql.dist
-- python313Packages.kserve
-- python313Packages.kserve.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
 - python313Packages.langchain-community
 - python313Packages.langchain-community.dist
-- python313Packages.langchain-core
-- python313Packages.langchain-core.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
 - python313Packages.langchain-experimental
 - python313Packages.langchain-experimental.dist
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-fireworks.dist
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
 - python313Packages.langchain-mongodb
 - python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-perplexity.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
 - python313Packages.langgraph-checkpoint-mongodb
 - python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-sdk.dist
 - python313Packages.langgraph-store-mongodb
 - python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.langsmith
-- python313Packages.langsmith.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+- python313Packages.linearmodels
+- python313Packages.linearmodels.dist
+- python313Packages.livelossplot
+- python313Packages.livelossplot.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
 - python313Packages.llama-index
 - python313Packages.llama-index-cli
 - python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
 - python313Packages.llama-index-vector-stores-chroma
 - python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.ploomber-core
-- python313Packages.ploomber-core.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
-- python313Packages.posthog
-- python313Packages.posthog.dist
-- python313Packages.pymongo-search-utils
-- python313Packages.pymongo-search-utils.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.narwhals
+- python313Packages.narwhals.dist
+- python313Packages.nbsmoke
+- python313Packages.nbsmoke.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.nipype
+- python313Packages.nipype.dist
+- python313Packages.niworkflows
+- python313Packages.niworkflows.dist
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.optuna.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.panel
+- python313Packages.panel.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
+- python313Packages.plotly
+- python313Packages.plotly.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.pybids
+- python313Packages.pybids.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python313Packages.pyreadstat
+- python313Packages.pyreadstat.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python313Packages.uuid-utils
-- python313Packages.uuid-utils.dist
-- python313Packages.vllm
-- python313Packages.vllm.dist
-- seagoat
-- seagoat.dist
-- shell-gpt
-- shell-gpt.dist
-- tftui
-- tftui.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.sqlframe
+- python313Packages.sqlframe.dist
+- python313Packages.sqlglot
+- python313Packages.sqlglot.dist
+- python313Packages.st-pages
+- python313Packages.st-pages.dist
+- streamlit (python313Packages.streamlit)
+- streamlit.dist (python313Packages.streamlit.dist)
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-datasets.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- quark-engine
+- quark-engine.dist
+- rembg
+- rembg.dist
+- skytemple
+- skytemple.dist
+- theharvester
+- theharvester.dist
+- tocpdf
+- tocpdf.dist
+- tts
+- tts.dist
+- unstructured-api
+- vimPlugins.nvim-dbee
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 
 ---
 
 Error logs: `x86_64-linux`
 
-home-assistant-component-tests.google_generative_ai_conversation
-<pre>2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.tts:entity_platform.py:436 Setting up google_generative_ai_conversation.tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new tts.google_generative_ai_conversation entity: tts.google_ai_tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.ai_task:entity_platform.py:436 Setting up google_generative_ai_conversation.ai_task
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.conversation:entity_platform.py:436 Setting up google_generative_ai_conversation.conversation
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.stt:entity_platform.py:436 Setting up google_generative_ai_conversation.stt
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.tts:entity_platform.py:436 Setting up google_generative_ai_conversation.tts
-=============================== warnings summary ===============================
-tests/components/google_generative_ai_conversation/test_config_flow.py: 12 warnings
-tests/components/google_generative_ai_conversation/test_diagnostics.py: 1 warning
-  /nix/store/8gxllk3w4803mgdqj465na836i39vnqr-python3.13-google-genai-1.54.0/lib/python3.13/site-packages/google/genai/_api_client.py:744: DeprecationWarning: Inheritance class AiohttpClientSession from ClientSession is discouraged
-    class AiohttpClientSession(aiohttp.ClientSession):  # type: ignore[misc]
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-6 snapshots passed. 1 snapshot unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/google_generative_ai_conversation/test_conversation.py::test_function_call - AssertionError: assert {&#x27;code_execut...l&#x27;: None, ...} == {&#x27;code_execut...l&#x27;...
-============ 1 failed, 104 passed, 13 warnings in 69.16s (0:01:09) =============</pre>
+python312Packages.ax-platform
+<pre>adding &#x27;website/static/img/dice-solid.svg&#x27;
+adding &#x27;website/static/img/favicon.png&#x27;
+adding &#x27;website/static/img/meta_opensource_logo_negative.svg&#x27;
+adding &#x27;website/static/img/oss_logo.png&#x27;
+adding &#x27;website/static/img/th-large-solid.svg&#x27;
+adding &#x27;website/static/img/favicon/favicon.ico&#x27;
+adding &#x27;website/static/js/plotUtils.js&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/METADATA&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/WHEEL&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/top_level.txt&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built ax_platform-1.2.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for ax_platform-1.2.0-py3-none-any.whl
+  - botorch&lt;0.16.1dev9999,&gt;=0.16.0 not satisfied by version 0.16.1</pre>
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- home-assistant-component-tests.google_generative_ai_conversation
+- picosnitch
+- picosnitch.dist
 
-  :white_check_mark: 300 packages built:
+  :x: 52 packages failed to build:
 
-- aider-chat
+- checkov
+- checkov.dist
+- flattenReferencesGraph
+- flattenReferencesGraph.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.iplotx
+- python312Packages.iplotx.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.lerobot
+- python313Packages.lerobot.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- skytemple
+- skytemple.dist
+
+  :white_check_mark: 549 packages built:
+
+- acquire (python313Packages.acquire)
+- acquire.dist (python313Packages.acquire.dist)
 - aider-chat-full
 - aider-chat-full.dist
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
-- atopile (python313Packages.atopile)
-- atopile.dist (python313Packages.atopile.dist)
+- apkleaks
+- apkleaks.dist
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- contact
+- contact.dist
 - crewai (python313Packages.crewai)
 - crewai.dist (python313Packages.crewai.dist)
-- gnome-frog
-- gpt-cli
-- gpt-cli.dist
-- home-assistant-component-tests.anthropic
-- home-assistant-component-tests.tami4
-- lacus
-- lacus.dist
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mcp-nixos
-- mcp-nixos.dist
-- mlflow-server
-- mlflow-server.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- harlequin
+- harlequin.dist
+- hp2p
+- jadx
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- multiqc
+- multiqc.dist
+- mycli
+- mycli.dist
 - newelle
-- open-interpreter (python313Packages.open-interpreter)
-- open-interpreter.dist (python313Packages.open-interpreter.dist)
 - open-webui
 - open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.anthropic
-- python312Packages.anthropic.dist
-- python312Packages.chatlas
-- python312Packages.chatlas.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
+- prowler
+- prowler.dist
+- py-wacz (python313Packages.wacz)
+- py-wacz.dist (python313Packages.wacz.dist)
+- python312Packages.altair
+- python312Packages.altair.dist
+- python312Packages.backtesting
+- python312Packages.backtesting.dist
+- python312Packages.bokeh
+- python312Packages.bokeh.dist
+- python312Packages.bumps
+- python312Packages.bumps.dist
+- python312Packages.chart-studio
+- python312Packages.chart-studio.dist
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
 - python312Packages.crewai
 - python312Packages.crewai.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.google-genai
-- python312Packages.google-genai.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-templates
+- python312Packages.dash-bootstrap-templates.dist
+- python312Packages.dash.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.duckdb
+- python312Packages.duckdb-engine
+- python312Packages.duckdb-engine.dist
+- python312Packages.duckdb.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python312Packages.frictionless
+- python312Packages.frictionless.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
-- python312Packages.groq
-- python312Packages.groq.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.holistic-trace-analysis
+- python312Packages.holistic-trace-analysis.dist
+- python312Packages.holoviews
+- python312Packages.holoviews.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+- python312Packages.itables
+- python312Packages.itables.dist
 - python312Packages.jupysql
-- python312Packages.jupysql-plugin
-- python312Packages.jupysql-plugin.dist
 - python312Packages.jupysql.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.langchain
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-classic
-- python312Packages.langchain-classic.dist
+- python312Packages.kokoro
+- python312Packages.kokoro.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-deepseek
-- python312Packages.langchain-deepseek.dist
 - python312Packages.langchain-experimental
 - python312Packages.langchain-experimental.dist
-- python312Packages.langchain-fireworks
-- python312Packages.langchain-fireworks.dist
-- python312Packages.langchain-google-genai
-- python312Packages.langchain-google-genai.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mistralai
-- python312Packages.langchain-mistralai.dist
 - python312Packages.langchain-mongodb
 - python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-perplexity
-- python312Packages.langchain-perplexity.dist
-- python312Packages.langchain-tests
-- python312Packages.langchain-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
 - python312Packages.langgraph-checkpoint-mongodb
 - python312Packages.langgraph-checkpoint-mongodb.dist
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
-- python312Packages.langgraph-prebuilt
-- python312Packages.langgraph-prebuilt.dist
-- python312Packages.langgraph-runtime-inmem
-- python312Packages.langgraph-runtime-inmem.dist
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
 - python312Packages.langgraph-store-mongodb
 - python312Packages.langgraph-store-mongodb.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.lerobot
+- python312Packages.lerobot.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python312Packages.linearmodels
+- python312Packages.linearmodels.dist
+- python312Packages.livelossplot
+- python312Packages.livelossplot.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
 - python312Packages.llama-index-cli
 - python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-node-parser-docling
+- python312Packages.llama-index-node-parser-docling.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
 - python312Packages.llama-index-vector-stores-chroma
 - python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-milvus
+- python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
-- python312Packages.llm-anthropic
-- python312Packages.llm-anthropic.dist
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.ploomber-core
-- python312Packages.ploomber-core.dist
-- python312Packages.ploomber-extension
-- python312Packages.ploomber-extension.dist
-- python312Packages.posthog
-- python312Packages.posthog.dist
-- python312Packages.pymongo-search-utils
-- python312Packages.pymongo-search-utils.dist
-- python312Packages.pypasser
-- python312Packages.pypasser.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.marimo
+- python312Packages.marimo.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.narwhals
+- python312Packages.narwhals.dist
+- python312Packages.nbsmoke
+- python312Packages.nbsmoke.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.nipype
+- python312Packages.nipype.dist
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.optuna
+- python312Packages.optuna-dashboard
+- python312Packages.optuna-dashboard.dist
+- python312Packages.optuna.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.panel
+- python312Packages.panel.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.plopp
+- python312Packages.plopp.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pybids
+- python312Packages.pybids.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pyreadstat
+- python312Packages.pyreadstat.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.tami4edgeapi
-- python312Packages.tami4edgeapi.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- python312Packages.uuid-utils
-- python312Packages.uuid-utils.dist
-- python313Packages.anthropic
-- python313Packages.anthropic.dist
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python313Packages.chromadb
-- python313Packages.chromadb.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.google-genai
-- python313Packages.google-genai.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.sqlframe
+- python312Packages.sqlframe.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- python312Packages.st-pages
+- python312Packages.st-pages.dist
+- python312Packages.streamlit
+- python312Packages.streamlit.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.svgdigitizer
+- python312Packages.svgdigitizer.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+- python312Packages.templateflow
+- python312Packages.templateflow.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python312Packages.wacz
+- python312Packages.wacz.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.altair
+- python313Packages.altair.dist
+- python313Packages.backtesting
+- python313Packages.backtesting.dist
+- python313Packages.bokeh
+- python313Packages.bokeh.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+- python313Packages.chart-studio
+- python313Packages.chart-studio.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+- python313Packages.dalle-mini
+- python313Packages.dalle-mini.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.duckdb
+- python313Packages.duckdb-engine
+- python313Packages.duckdb-engine.dist
+- python313Packages.duckdb.dist
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+- python313Packages.frictionless
+- python313Packages.frictionless.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
-- python313Packages.groq
-- python313Packages.groq.dist
-- python313Packages.instructor
-- python313Packages.instructor.dist
+- python313Packages.heudiconv
+- python313Packages.heudiconv.dist
+- python313Packages.holistic-trace-analysis
+- python313Packages.holistic-trace-analysis.dist
+- python313Packages.holoviews
+- python313Packages.holoviews.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.itables
+- python313Packages.itables.dist
 - python313Packages.jupysql
-- python313Packages.jupysql-plugin
-- python313Packages.jupysql-plugin.dist
 - python313Packages.jupysql.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
 - python313Packages.langchain-community
 - python313Packages.langchain-community.dist
-- python313Packages.langchain-core
-- python313Packages.langchain-core.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
 - python313Packages.langchain-experimental
 - python313Packages.langchain-experimental.dist
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-fireworks.dist
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
 - python313Packages.langchain-mongodb
 - python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-perplexity.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
 - python313Packages.langgraph-checkpoint-mongodb
 - python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-sdk.dist
 - python313Packages.langgraph-store-mongodb
 - python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.langsmith
-- python313Packages.langsmith.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+- python313Packages.linearmodels
+- python313Packages.linearmodels.dist
+- python313Packages.livelossplot
+- python313Packages.livelossplot.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
 - python313Packages.llama-index
 - python313Packages.llama-index-cli
 - python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
 - python313Packages.llama-index-vector-stores-chroma
 - python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.ploomber-core
-- python313Packages.ploomber-core.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
-- python313Packages.posthog
-- python313Packages.posthog.dist
-- python313Packages.pymongo-search-utils
-- python313Packages.pymongo-search-utils.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.narwhals
+- python313Packages.narwhals.dist
+- python313Packages.nbsmoke
+- python313Packages.nbsmoke.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.nipype
+- python313Packages.nipype.dist
+- python313Packages.niworkflows
+- python313Packages.niworkflows.dist
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.optuna.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.panel
+- python313Packages.panel.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
+- python313Packages.plotly
+- python313Packages.plotly.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.pybids
+- python313Packages.pybids.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python313Packages.pyreadstat
+- python313Packages.pyreadstat.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python313Packages.uuid-utils
-- python313Packages.uuid-utils.dist
-- seagoat
-- seagoat.dist
-- shell-gpt
-- shell-gpt.dist
-- tftui
-- tftui.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.sqlframe
+- python313Packages.sqlframe.dist
+- python313Packages.sqlglot
+- python313Packages.sqlglot.dist
+- python313Packages.st-pages
+- python313Packages.st-pages.dist
+- streamlit (python313Packages.streamlit)
+- streamlit.dist (python313Packages.streamlit.dist)
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- quark-engine
+- quark-engine.dist
+- theharvester
+- theharvester.dist
+- tocpdf
+- tocpdf.dist
+- vimPlugins.nvim-dbee
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
 
 ---
 
 Error logs: `aarch64-linux`
 
-home-assistant-component-tests.google_generative_ai_conversation
-<pre>2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.tts:entity_platform.py:436 Setting up google_generative_ai_conversation.tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.helpers.entity_registry:entity_registry.py:1075 Registered new tts.google_generative_ai_conversation entity: tts.google_ai_tts
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.ai_task:entity_platform.py:436 Setting up google_generative_ai_conversation.ai_task
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.conversation:entity_platform.py:436 Setting up google_generative_ai_conversation.conversation
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.stt:entity_platform.py:436 Setting up google_generative_ai_conversation.stt
-2024-05-24 12:00:00.000 INFO     MainThread homeassistant.components.tts:entity_platform.py:436 Setting up google_generative_ai_conversation.tts
-=============================== warnings summary ===============================
-tests/components/google_generative_ai_conversation/test_config_flow.py: 12 warnings
-tests/components/google_generative_ai_conversation/test_diagnostics.py: 1 warning
-  /nix/store/5mdrsf4w6cinfyvyvs58mai7qq3gnq11-python3.13-google-genai-1.54.0/lib/python3.13/site-packages/google/genai/_api_client.py:744: DeprecationWarning: Inheritance class AiohttpClientSession from ClientSession is discouraged
-    class AiohttpClientSession(aiohttp.ClientSession):  # type: ignore[misc]
+python312Packages.ax-platform
+<pre>adding &#x27;website/static/img/dice-solid.svg&#x27;
+adding &#x27;website/static/img/favicon.png&#x27;
+adding &#x27;website/static/img/meta_opensource_logo_negative.svg&#x27;
+adding &#x27;website/static/img/oss_logo.png&#x27;
+adding &#x27;website/static/img/th-large-solid.svg&#x27;
+adding &#x27;website/static/img/favicon/favicon.ico&#x27;
+adding &#x27;website/static/js/plotUtils.js&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/METADATA&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/WHEEL&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/top_level.txt&#x27;
+adding &#x27;ax_platform-1.2.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-aarch64/wheel
+Successfully built ax_platform-1.2.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for ax_platform-1.2.0-py3-none-any.whl
+  - botorch&lt;0.16.1dev9999,&gt;=0.16.0 not satisfied by version 0.16.1</pre>
+
+python312Packages.igraph
+<pre>                if g.ecount() == 0:
+                    with self.assertWarns(RuntimeWarning, msg=&quot;The graph has no edges&quot;):
+                        sc = g.hub_score()
+                elif not g.is_directed():
+                    with self.assertWarns(RuntimeWarning, msg=&quot;Hub and authority scores requested for undirected graph&quot;):
+                        sc = g.hub_score()
+                else:
+                    sc = g.hub_score()
+            except Exception as ex:
+&gt;               self.assertTrue(
+                    False,
+                    msg=&quot;Hub score calculation threw exception for graph #%d: %s&quot;
+                    % (idx, ex),
+                )
+E               AssertionError: False is not true : Hub score calculation threw exception for graph #215: Error at src/linalg/arpack.c:1025: No shifts could be applied during a cycle of the Implicitly restarted Arnoldi iteration. One possibility is to increase the size of NCV relative to NEV. -- ARPACK error
+
+tests/test_atlas.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_atlas.py::GraphAtlasTests::testHubScore - AssertionError: False is not true : Hub score calculation threw exception f...
+=========== 1 failed, 508 passed, 12 skipped, 4 deselected in 19.41s ===========</pre>
+
+python313Packages.igraph
+<pre>                if g.ecount() == 0:
+                    with self.assertWarns(RuntimeWarning, msg=&quot;The graph has no edges&quot;):
+                        sc = g.hub_score()
+                elif not g.is_directed():
+                    with self.assertWarns(RuntimeWarning, msg=&quot;Hub and authority scores requested for undirected graph&quot;):
+                        sc = g.hub_score()
+                else:
+                    sc = g.hub_score()
+            except Exception as ex:
+&gt;               self.assertTrue(
+                    False,
+                    msg=&quot;Hub score calculation threw exception for graph #%d: %s&quot;
+                    % (idx, ex),
+                )
+E               AssertionError: False is not true : Hub score calculation threw exception for graph #215: Error at src/linalg/arpack.c:1025: No shifts could be applied during a cycle of the Implicitly restarted Arnoldi iteration. One possibility is to increase the size of NCV relative to NEV. -- ARPACK error
+
+tests/test_atlas.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_atlas.py::GraphAtlasTests::testHubScore - AssertionError: False is not true : Hub score calculation threw exception f...
+=========== 1 failed, 508 passed, 12 skipped, 4 deselected in 19.36s ===========</pre>
+
+python313Packages.lerobot
+<pre>    self.pid = os.fork()
+
+tests/utils/test_replay_buffer.py::test_to_lerobot_dataset
+tests/utils/test_replay_buffer.py::test_from_lerobot_dataset
+  /nix/store/i6spiiisgcz411sx09yqyrny7vbcf6y6-python3.13-lerobot-0.4.0/lib/python3.13/site-packages/lerobot/datasets/compute_stats.py:154: RuntimeWarning: Converting input from bool to &lt;class &#x27;numpy.uint8&#x27;&gt; for compatibility.
+    hist, _ = np.histogram(batch[:, i], bins=self._bin_edges[i])
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-6 snapshots passed. 1 snapshot unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
 =========================== short test summary info ============================
-FAILED tests/components/google_generative_ai_conversation/test_conversation.py::test_function_call - AssertionError: assert {&#x27;code_execut...l&#x27;: None, ...} == {&#x27;code_execut...l&#x27;...
-============ 1 failed, 104 passed, 13 warnings in 94.53s (0:01:34) =============</pre>
+FAILED tests/datasets/test_image_transforms.py::test_get_image_transforms_sharpness[min_max0] - AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 21147 / 30000 (70.5%)
+Greatest absolute difference: nan at index (0, 19, 45) (up to 1e-05 allowed)
+Greatest relative difference: nan at index (0, 19, 45) (up to 1.3e-06 allowed)
+FAILED tests/datasets/test_image_transforms.py::test_get_image_transforms_sharpness[min_max1] - AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 21147 / 30000 (70.5%)
+Greatest absolute difference: nan at index (0, 19, 45) (up to 1e-05 allowed)
+Greatest relative difference: nan at index (0, 19, 45) (up to 1.3e-06 allowed)
+= 2 failed, 978 passed, 129 skipped, 126 deselected, 175 warnings in 174.75s (0:02:54) =</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = false)
 
-  :x: 24 packages failed to build:
+  :x: 452 packages failed to build:
 
 - aider-chat-full
 - aider-chat-full.dist
@@ -1641,383 +2696,588 @@ FAILED tests/components/google_generative_ai_conversation/test_conversation.py::
 - aider-chat-with-browser.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- python312Packages.chatlas
-- python312Packages.chatlas.dist
+- apkleaks
+- apkleaks.dist
+- checkov
+- checkov.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- das
+- das.dist
+- deeptools
+- deeptools.dist
+- flattenReferencesGraph
+- flattenReferencesGraph.dist
+- jadx
+- marimo (python313Packages.marimo)
+- marimo.dist (python313Packages.marimo.dist)
+- multiqc
+- multiqc.dist
+- prowler
+- prowler.dist
+- python312Packages.altair
+- python312Packages.altair.dist
+- python312Packages.ax-platform
+- python312Packages.ax-platform.dist
+- python312Packages.backtesting
+- python312Packages.backtesting.dist
+- python312Packages.bokeh
+- python312Packages.bokeh.dist
+- python312Packages.bumps
+- python312Packages.bumps.dist
+- python312Packages.chart-studio
+- python312Packages.chart-studio.dist
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.compressai
+- python312Packages.compressai.dist
+- python312Packages.dash
+- python312Packages.dash-bootstrap-components
+- python312Packages.dash-bootstrap-components.dist
+- python312Packages.dash-bootstrap-templates
+- python312Packages.dash-bootstrap-templates.dist
+- python312Packages.dash.dist
+- python312Packages.energyflow
+- python312Packages.energyflow.dist
+- python312Packages.experiment-utilities
+- python312Packages.experiment-utilities.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.formulaic
+- python312Packages.formulaic.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
 - python312Packages.great-tables
 - python312Packages.great-tables.dist
+- python312Packages.holistic-trace-analysis
+- python312Packages.holistic-trace-analysis.dist
+- python312Packages.holoviews
+- python312Packages.holoviews.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.igraph
+- python312Packages.igraph.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+- python312Packages.iplotx
+- python312Packages.iplotx.dist
+- python312Packages.itables
+- python312Packages.itables.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.kmapper
+- python312Packages.kmapper.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.leidenalg
+- python312Packages.leidenalg.dist
+- python312Packages.lifelines
+- python312Packages.lifelines.dist
+- python312Packages.linearmodels
+- python312Packages.linearmodels.dist
+- python312Packages.livelossplot
+- python312Packages.livelossplot.dist
+- python312Packages.llama-cloud-services
+- python312Packages.llama-cloud-services.dist
 - python312Packages.llama-index
 - python312Packages.llama-index-cli
 - python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-node-parser-docling
+- python312Packages.llama-index-node-parser-docling.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
 - python312Packages.llama-index-vector-stores-chroma
 - python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-milvus
+- python312Packages.llama-index-vector-stores-milvus.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.marimo
+- python312Packages.marimo.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.msticpy
+- python312Packages.msticpy.dist
+- python312Packages.narwhals
+- python312Packages.narwhals.dist
+- python312Packages.nbsmoke
+- python312Packages.nbsmoke.dist
+- python312Packages.neurokit2
+- python312Packages.neurokit2.dist
+- python312Packages.niaarm
+- python312Packages.niaarm.dist
+- python312Packages.optuna
+- python312Packages.optuna-dashboard
+- python312Packages.optuna-dashboard.dist
+- python312Packages.optuna.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.panel
+- python312Packages.panel.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.pyreadstat
+- python312Packages.pyreadstat.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python312Packages.scikit-tda
+- python312Packages.scikit-tda.dist
 - python312Packages.shiny
 - python312Packages.shiny.dist
-- python312Packages.torchtune
-- python312Packages.torchtune.dist
-- python313Packages.chatlas
-- python313Packages.chatlas.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-
-  :white_check_mark: 267 packages built:
-
-- aider-chat
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
-- aider-chat.dist
-- gpt-cli
-- gpt-cli.dist
-- lacus
-- lacus.dist
-- langgraph-cli (python313Packages.langgraph-cli)
-- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
-- mcp-nixos
-- mcp-nixos.dist
-- mlflow-server
-- mlflow-server.dist
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.anthropic
-- python312Packages.anthropic.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.databricks-sdk
-- python312Packages.databricks-sdk.dist
-- python312Packages.google-genai
-- python312Packages.google-genai.dist
-- python312Packages.groq
-- python312Packages.groq.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.jupysql
-- python312Packages.jupysql-plugin
-- python312Packages.jupysql-plugin.dist
-- python312Packages.jupysql.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.langchain
-- python312Packages.langchain-anthropic
-- python312Packages.langchain-anthropic.dist
-- python312Packages.langchain-aws
-- python312Packages.langchain-aws.dist
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-classic
-- python312Packages.langchain-classic.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-deepseek
-- python312Packages.langchain-deepseek.dist
-- python312Packages.langchain-experimental
-- python312Packages.langchain-experimental.dist
-- python312Packages.langchain-fireworks
-- python312Packages.langchain-fireworks.dist
-- python312Packages.langchain-google-genai
-- python312Packages.langchain-google-genai.dist
-- python312Packages.langchain-groq
-- python312Packages.langchain-groq.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mistralai
-- python312Packages.langchain-mistralai.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-ollama
-- python312Packages.langchain-ollama.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-perplexity
-- python312Packages.langchain-perplexity.dist
-- python312Packages.langchain-tests
-- python312Packages.langchain-tests.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-mongodb
-- python312Packages.langgraph-checkpoint-mongodb.dist
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph-cli
-- python312Packages.langgraph-cli.dist
-- python312Packages.langgraph-prebuilt
-- python312Packages.langgraph-prebuilt.dist
-- python312Packages.langgraph-runtime-inmem
-- python312Packages.langgraph-runtime-inmem.dist
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
-- python312Packages.langgraph-store-mongodb
-- python312Packages.langgraph-store-mongodb.dist
-- python312Packages.langgraph.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.llm-anthropic
-- python312Packages.llm-anthropic.dist
-- python312Packages.llm-groq
-- python312Packages.llm-groq.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.ploomber-core
-- python312Packages.ploomber-core.dist
-- python312Packages.ploomber-extension
-- python312Packages.ploomber-extension.dist
-- python312Packages.posthog
-- python312Packages.posthog.dist
-- python312Packages.pymongo-search-utils
-- python312Packages.pymongo-search-utils.dist
-- python312Packages.pypasser
-- python312Packages.pypasser.dist
-- python312Packages.sagemaker-mlflow
-- python312Packages.sagemaker-mlflow.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.tami4edgeapi
-- python312Packages.tami4edgeapi.dist
-- python312Packages.uuid-utils
-- python312Packages.uuid-utils.dist
-- python313Packages.anthropic
-- python313Packages.anthropic.dist
-- python313Packages.chromadb
-- python313Packages.chromadb.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.google-genai
-- python313Packages.google-genai.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.spacy
+- python312Packages.spacy-curated-transformers
+- python312Packages.spacy-curated-transformers.dist
+- python312Packages.spacy-loggers
+- python312Packages.spacy-loggers.dist
+- python312Packages.spacy-lookups-data
+- python312Packages.spacy-lookups-data.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.spacy.dist
+- python312Packages.st-pages
+- python312Packages.st-pages.dist
+- python312Packages.streamlit
+- python312Packages.streamlit.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python312Packages.synergy
+- python312Packages.synergy.dist
+- python312Packages.textacy
+- python312Packages.textacy.dist
+- python312Packages.textnets
+- python312Packages.textnets.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python312Packages.wandb
+- python312Packages.wandb.dist
+- python312Packages.whisperx
+- python312Packages.whisperx.dist
+- python313Packages.altair
+- python313Packages.altair.dist
+- python313Packages.ax-platform
+- python313Packages.ax-platform.dist
+- python313Packages.backtesting
+- python313Packages.backtesting.dist
+- python313Packages.bokeh
+- python313Packages.bokeh.dist
+- python313Packages.bumps
+- python313Packages.bumps.dist
+- python313Packages.chart-studio
+- python313Packages.chart-studio.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- python313Packages.compressai
+- python313Packages.compressai.dist
+- python313Packages.dash
+- python313Packages.dash-bootstrap-components
+- python313Packages.dash-bootstrap-components.dist
+- python313Packages.dash-bootstrap-templates
+- python313Packages.dash-bootstrap-templates.dist
+- python313Packages.dash.dist
+- python313Packages.energyflow
+- python313Packages.energyflow.dist
+- python313Packages.experiment-utilities
+- python313Packages.experiment-utilities.dist
+- python313Packages.explorerscript
+- python313Packages.explorerscript.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.formulaic
+- python313Packages.formulaic.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
 - python313Packages.great-tables
 - python313Packages.great-tables.dist
-- python313Packages.groq
-- python313Packages.groq.dist
-- python313Packages.instructor
-- python313Packages.instructor.dist
-- python313Packages.jupysql
-- python313Packages.jupysql-plugin
-- python313Packages.jupysql-plugin.dist
-- python313Packages.jupysql.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-anthropic.dist
-- python313Packages.langchain-aws
-- python313Packages.langchain-aws.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-chroma
-- python313Packages.langchain-chroma.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-core
-- python313Packages.langchain-core.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-fireworks.dist
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-google-genai.dist
-- python313Packages.langchain-groq
-- python313Packages.langchain-groq.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mistralai.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-ollama
-- python313Packages.langchain-ollama.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-perplexity.dist
-- python313Packages.langchain-tests
-- python313Packages.langchain-tests.dist
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-text-splitters.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langchain.dist
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-runtime-inmem.dist
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-sdk.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.langgraph.dist
-- python313Packages.langsmith
-- python313Packages.langsmith.dist
+- python313Packages.holistic-trace-analysis
+- python313Packages.holistic-trace-analysis.dist
+- python313Packages.holoviews
+- python313Packages.holoviews.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.igraph
+- python313Packages.igraph.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.iplotx
+- python313Packages.iplotx.dist
+- python313Packages.itables
+- python313Packages.itables.dist
+- python313Packages.k-diffusion
+- python313Packages.k-diffusion.dist
+- python313Packages.kmapper
+- python313Packages.kmapper.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.leidenalg
+- python313Packages.leidenalg.dist
+- python313Packages.lifelines
+- python313Packages.lifelines.dist
+- python313Packages.linearmodels
+- python313Packages.linearmodels.dist
+- python313Packages.livelossplot
+- python313Packages.livelossplot.dist
+- python313Packages.llama-cloud-services
+- python313Packages.llama-cloud-services.dist
 - python313Packages.llama-index
 - python313Packages.llama-index-cli
 - python313Packages.llama-index-cli.dist
+- python313Packages.llama-index-core
+- python313Packages.llama-index-core.dist
+- python313Packages.llama-index-embeddings-gemini
+- python313Packages.llama-index-embeddings-gemini.dist
+- python313Packages.llama-index-embeddings-google
+- python313Packages.llama-index-embeddings-google.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-ollama.dist
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai.dist
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neo4j.dist
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-graph-stores-neptune.dist
+- python313Packages.llama-index-indices-managed-llama-cloud
+- python313Packages.llama-index-indices-managed-llama-cloud.dist
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-legacy.dist
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-ollama.dist
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-llms-openai-like.dist
+- python313Packages.llama-index-llms-openai.dist
+- python313Packages.llama-index-multi-modal-llms-openai
+- python313Packages.llama-index-multi-modal-llms-openai.dist
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-node-parser-docling.dist
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-database.dist
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-file.dist
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-json.dist
+- python313Packages.llama-index-readers-llama-parse
+- python313Packages.llama-index-readers-llama-parse.dist
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-s3.dist
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-twitter.dist
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-txtai.dist
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-readers-weather.dist
 - python313Packages.llama-index-vector-stores-chroma
 - python313Packages.llama-index-vector-stores-chroma.dist
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-milvus.dist
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
-- python313Packages.llm-anthropic
-- python313Packages.llm-anthropic.dist
-- python313Packages.llm-groq
-- python313Packages.llm-groq.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.outlines
-- python313Packages.outlines.dist
-- python313Packages.ploomber-core
-- python313Packages.ploomber-core.dist
-- python313Packages.ploomber-extension
-- python313Packages.ploomber-extension.dist
-- python313Packages.posthog
-- python313Packages.posthog.dist
-- python313Packages.pymongo-search-utils
-- python313Packages.pymongo-search-utils.dist
-- python313Packages.pypasser
-- python313Packages.pypasser.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
+- python313Packages.llama-parse
+- python313Packages.llama-parse.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.msticpy
+- python313Packages.msticpy.dist
+- python313Packages.narwhals
+- python313Packages.narwhals.dist
+- python313Packages.nbsmoke
+- python313Packages.nbsmoke.dist
+- python313Packages.neurokit2
+- python313Packages.neurokit2.dist
+- python313Packages.niaarm
+- python313Packages.niaarm.dist
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
+- python313Packages.optuna.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.panel
+- python313Packages.panel.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.plotly
+- python313Packages.plotly.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pyannote-pipeline
+- python313Packages.pyannote-pipeline.dist
+- python313Packages.pyreadstat
+- python313Packages.pyreadstat.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.sasmodels
+- python313Packages.sasmodels.dist
+- python313Packages.scikit-tda
+- python313Packages.scikit-tda.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.tami4edgeapi
-- python313Packages.tami4edgeapi.dist
-- python313Packages.uuid-utils
-- python313Packages.uuid-utils.dist
-- seagoat
-- seagoat.dist
-- shell-gpt
-- shell-gpt.dist
-- tftui
-- tftui.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.skrl
+- python313Packages.skrl.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-curated-transformers.dist
+- python313Packages.spacy-loggers
+- python313Packages.spacy-loggers.dist
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-lookups-data.dist
+- python313Packages.spacy-transformers
+- python313Packages.spacy-transformers.dist
+- python313Packages.spacy.dist
+- python313Packages.st-pages
+- python313Packages.st-pages.dist
+- streamlit (python313Packages.streamlit)
+- streamlit.dist (python313Packages.streamlit.dist)
+- python313Packages.synergy
+- python313Packages.synergy.dist
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.textnets
+- python313Packages.textnets.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+- python313Packages.wandb
+- python313Packages.wandb.dist
+- whisperx (python313Packages.whisperx)
+- whisperx.dist (python313Packages.whisperx.dist)
+- quark-engine
+- quark-engine.dist
+- theharvester
+- theharvester.dist
+- tocpdf
+- tocpdf.dist
+- tts
+- tts.dist
+- unstructured-api
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  :white_check_mark: 88 packages built:
+
+- acquire (python313Packages.acquire)
+- acquire.dist (python313Packages.acquire.dist)
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- harlequin
+- harlequin.dist
+- mycli
+- mycli.dist
+- py-wacz (python313Packages.wacz)
+- py-wacz.dist (python313Packages.wacz.dist)
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.duckdb
+- python312Packages.duckdb-engine
+- python312Packages.duckdb-engine.dist
+- python312Packages.duckdb.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.frictionless
+- python312Packages.frictionless.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-experimental
+- python312Packages.langchain-experimental.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langgraph-checkpoint-mongodb
+- python312Packages.langgraph-checkpoint-mongodb.dist
+- python312Packages.langgraph-store-mongodb
+- python312Packages.langgraph-store-mongodb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.sqlframe
+- python312Packages.sqlframe.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- python312Packages.svgdigitizer
+- python312Packages.svgdigitizer.dist
+- python312Packages.wacz
+- python312Packages.wacz.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.duckdb
+- python313Packages.duckdb-engine
+- python313Packages.duckdb-engine.dist
+- python313Packages.duckdb.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.frictionless
+- python313Packages.frictionless.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+- python313Packages.jupysql
+- python313Packages.jupysql.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python313Packages.sqlframe
+- python313Packages.sqlframe.dist
+- python313Packages.sqlglot
+- python313Packages.sqlglot.dist
+- python313Packages.svgdigitizer
+- python313Packages.svgdigitizer.dist
+- vimPlugins.nvim-dbee
 
 ---
 
 Error logs: `aarch64-darwin`
 
-python312Packages.chatlas
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pytestCheckPhase&quot; }
-Executing pytestCheckPhase
-pytest flags: -m pytest --ignore-glob=tests/test_batch_chat.py --ignore-glob=tests/test_content.py --ignore-glob=tests/test_provider_anthropic.py --ignore-glob=tests/test_provider_azure.py --ignore-glob=tests/test_provider_databricks.py --ignore-glob=tests/test_provider_google.py --ignore-glob=tests/test_provider_openai.py --ignore-glob=tests/test_provider_snowflake.py --ignore-glob=tests/test_register_tool_models.py -k not\ \(test_async_tool_yielding_multiple_results\)\ and\ not\ \(test_basic_export\)\ and\ not\ \(test_basic_repr\)\ and\ not\ \(test_basic_str\)\ and\ not\ \(test_chat_callbacks\)\ and\ not\ \(test_chat_structured\)\ and\ not\ \(test_chat_structured_async\)\ and\ not\ \(test_chat_tool_request_reject\)\ and\ not\ \(test_chat_tool_request_reject2\)\ and\ not\ \(test_compute_cost\)\ and\ not\ \(test_content_tool_request_serializable\)\ and\ not\ \(test_cross_provider_compatibility\)\ and\ not\ \(test_deepcopy_chat\)\ and\ not\ \(test_get_token_prices\)\ and\ not\ \(test_get_tools_after_registration\)\ and\ not\ \(test_get_tools_empty\)\ and\ not\ \(test_google_provider_model_params\)\ and\ not\ \(test_google_provider_parameter_mapping\)\ and\ not\ \(test_invoke_tool_returns_tool_result\)\ and\ not\ \(test_json_serialize\)\ and\ not\ \(test_last_turn_retrieval\)\ and\ not\ \(test_model_params_integration_with_provider\)\ and\ not\ \(test_model_params_kwargs_priority\)\ and\ not\ \(test_model_params_preserved_across_calls\)\ and\ not\ \(test_modify_system_prompt\)\ and\ not\ \(test_old_style_tool_invocation_still_works\)\ and\ not\ \(test_parameter_validation_edge_cases\)\ and\ not\ \(test_provider_parameter_differences\)\ and\ not\ \(test_register_tool\)\ and\ not\ \(test_register_tool_duplicate_name_error\)\ and\ not\ \(test_register_tool_force_overwrite\)\ and\ not\ \(test_register_tool_instance_basic\)\ and\ not\ \(test_register_tool_instance_force_overwrite\)\ and\ not\ \(test_register_tool_instance_with_custom_name\)\ and\ not\ \(test_register_tool_instance_with_model_override\)\ and\ not\ \(test_register_tool_with_complex_parameters\)\ and\ not\ \(test_register_tool_with_custom_name\)\ and\ not\ \(test_register_tool_with_same_name_different_function\)\ and\ not\ \(test_set_model_params_all_parameters\)\ and\ not\ \(test_set_model_params_basic\)\ and\ not\ \(test_set_model_params_empty_call\)\ and\ not\ \(test_set_model_params_incremental_updates\)\ and\ not\ \(test_set_model_params_invalid_temperature\)\ and\ not\ \(test_set_model_params_invalid_top_p\)\ and\ not\ \(test_set_model_params_kwargs\)\ and\ not\ \(test_set_model_params_kwargs_replacement\)\ and\ not\ \(test_set_model_params_missing_values\)\ and\ not\ \(test_set_model_params_multiple_unsupported\)\ and\ not\ \(test_set_model_params_none_reset\)\ and\ not\ \(test_set_model_params_reset_specific_param\)\ and\ not\ \(test_set_model_params_type_validation\)\ and\ not\ \(test_set_model_params_unsupported_parameter\)\ and\ not\ \(test_set_model_params_updates_existing\)\ and\ not\ \(test_set_model_params_with_stop_sequences\)\ and\ not\ \(test_set_tools_mixed\)\ and\ not\ \(test_set_tools_replaces_existing\)\ and\ not\ \(test_set_tools_with_functions\)\ and\ not\ \(test_set_tools_with_tool_objects\)\ and\ not\ \(test_simple_async_batch_chat\)\ and\ not\ \(test_simple_batch_chat\)\ and\ not\ \(test_simple_streaming_chat\)\ and\ not\ \(test_simple_streaming_chat_async\)\ and\ not\ \(test_supported_model_params_openai\)\ and\ not\ \(test_system_prompt_retrieval\)\ and\ not\ \(test_token_count_method\)\ and\ not\ \(test_tokens_method\)\ and\ not\ \(test_tool_custom_result\)\ and\ not\ \(test_tool_yielding_content_tool_results\)\ and\ not\ \(test_tool_yielding_multiple_results\)\ and\ not\ \(test_tool_yielding_single_result_still_works\)\ and\ not\ \(test_tool_yielding_with_error\)\ and\ not\ \(test_translate_model_params_openai\)\ and\ not\ \(test_unknown_tool_error_format_updated\)
-============================= test session starts ==============================
-platform darwin -- Python 3.12.12, pytest-8.4.2, pluggy-1.6.0
-rootdir: /nix/build/nix-27685-3571197656/source
-configfile: pytest.ini
-plugins: anyio-4.11.0, asyncio-1.2.0, snapshot-0.9.0
-asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collecting ...
-collecting 41 items
-collecting 60 items
-collecting 77 items / 2 skipped
-collected 168 items / 75 deselected / 10 skipped / 93 selected
+python312Packages.narwhals
+<pre>tests/series_only/to_polars_test.py ....                                 [ 93%]
+tests/series_only/value_counts_test.py ................                  [ 93%]
+tests/series_only/zip_with_test.py ........                              [ 93%]
+tests/stable_api_test.py ....                                            [ 93%]
+tests/stable_v1_dependencies_test.py .                                   [ 93%]
+tests/system_info_test.py ...                                            [ 93%]
+tests/testing/assert_series_equal_test.py .............................. [ 94%]
+........................................................................ [ 94%]
+.......x                                                                 [ 94%]
+tests/tpch_q1_test.py .Fatal Python error: Segmentation fault
 
-tests/test_auto.py ........s............                                 [ 22%]
-tests/test_callbacks.py ..                                               [ 24%]
-tests/test_chat.py .                                                     [ 25%]
-tests/test_content_html.py ............                                  [ 38%]
-tests/test_content_image.py ..../nix/store/6iczh6hinaxbhwqdgm2097mshfrs2w4m-pytest-check-hook/nix-support/setup-hook: line 23: 30860 Trace/BPT trap: 5          /nix/store/76akvl2rr9dir78h8s4cr9dlzrhdkhpr-python3-3.12.12/bin/python3.12 &quot;${flagsArray[@]}&quot;</pre>
+Thread 0x0000000204dba200 (most recent call first):
+  File &quot;/nix/store/sl4cxdb2ix1j2x47a2pq5fjqms6igfl6-python3.12-polars-1.31.0/lib/python3.12/site-packages/polars/lazyframe/frame.py&quot;, line 2332 in collect
+  File &quot;/nix/store/sl4cxdb2ix1j2x47a2pq5fjqms6igfl6-python3.12-polars-1.31.0/lib/python3.12/site-packages/polars/lazyframe/opt_flags.py&quot;, line 330 in wrapper
+  File &quot;/nix/store/sl4cxdb2ix1j2x47a2pq5fjqms6igfl6-python3.12-polars-1.31.0/lib/python3.12/site-packages/polars/_utils/deprecation.py&quot;, line 97 in wrapper
+  File &quot;/nix/build/nix-10871-2588217008/source/narwhals/_polars/dataframe.py&quot;, line 687 in collect
+  File &quot;/nix/build/nix-10871-2588217008/source/narwhals/dataframe.py&quot;, line 2469 in collect
+  File &quot;/nix/build/nix-10871-2588217008/source/tests/utils.py&quot;, line 106 in assert_equal_data
+  File &quot;/nix/build/nix-10871-2588217008/source/tests/tpch_q1_test.py&quot;, line 96 in test_q1
+  File &quot;/nix/store/55lqzkbp2ylfzp7qd95mgv6yrfg8c5dp-python3.12-pytest-8.4.2/lib/python3./nix/store/6iczh6hinaxbhwqdgm2097mshfrs2w4m-pytest-check-hook/nix-support/setup-hook: line 23: 18066 Segmentation fault: 11     /nix/store/76akvl2rr9dir78h8s4cr9dlzrhdkhpr-python3-3.12.12/bin/python3.12 &quot;${flagsArray[@]}&quot;</pre>
 
-python312Packages.torchtune
-<pre>stripping (with command strip and flags -S) in  /nix/store/xzrsd75s3zbh4j6i4fxclldk6i2kybsm-python3.12-torchtune-0.6.1/lib /nix/store/xzrsd75s3zbh4j6i4fxclldk6i2kybsm-python3.12-torchtune-0.6.1/bin
-checking for references to /nix/build/nix-27685-3571197657/ in /nix/store/qpivff5k9311g107pljjfa2n21yn8lzn-python3.12-torchtune-0.6.1-dist...
-patching script interpreter paths in /nix/store/qpivff5k9311g107pljjfa2n21yn8lzn-python3.12-torchtune-0.6.1-dist
-Rewriting #!/nix/store/76akvl2rr9dir78h8s4cr9dlzrhdkhpr-python3-3.12.12/bin/python3.12 to #!/nix/store/76akvl2rr9dir78h8s4cr9dlzrhdkhpr-python3-3.12.12
-wrapping `/nix/store/xzrsd75s3zbh4j6i4fxclldk6i2kybsm-python3.12-torchtune-0.6.1/bin/tune&#x27;...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: torchtune
-W0102 22:06:13.459000 34300 torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
-/nix/store/h67pqa7wkk89vhhgn366yxrmyz70p04z-python-imports-check-hook.sh/nix-support/setup-hook: line 6: 34300 Segmentation fault: 11     ( cd &quot;$pythonImportsCheckOutput&quot; &amp;&amp; /nix/store/76akvl2rr9dir78h8s4cr9dlzrhdkhpr-python3-3.12.12/bin/python3.12 -c &#x27;import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))&#x27; ${pythonImportsCheck[*]} )</pre>
+python313Packages.narwhals
+<pre>tests/stable_v1_dependencies_test.py .                                   [ 93%]
+tests/system_info_test.py ...                                            [ 93%]
+tests/testing/assert_series_equal_test.py .............................. [ 94%]
+........................................................................ [ 94%]
+.......x                                                                 [ 94%]
+tests/tpch_q1_test.py .Fatal Python error: Segmentation fault
 
-python313Packages.chatlas
-<pre>platform darwin -- Python 3.13.9, pytest-8.4.2, pluggy-1.6.0
-rootdir: /nix/build/nix-27685-3571197655/source
-configfile: pytest.ini
-plugins: anyio-4.11.0, asyncio-1.2.0, snapshot-0.9.0
-asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collecting ...
-collecting 0 items
-collecting 41 items
-collecting 60 items
-collecting 75 items
-collecting 77 items / 2 skipped
-collecting 109 items / 9 skipped
-collecting 118 items / 10 skipped
-collected 168 items / 75 deselected / 10 skipped / 93 selected
-
-tests/test_auto.py ........s............                                 [ 22%]
-tests/test_callbacks.py ..                                               [ 24%]
-tests/test_chat.py .                                                     [ 25%]
-tests/test_content_html.py ............                                  [ 38%]
-tests/test_content_image.py ..../nix/store/cjk8g8cs1b4lrzg4bfb0m2185j3iw39q-pytest-check-hook/nix-support/setup-hook: line 23: 29990 Trace/BPT trap: 5          /nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
-
-python313Packages.torchtune
-<pre>stripping (with command strip and flags -S) in  /nix/store/3rgksm8yjbbrr4lcjkpvyr52lzx9xrnn-python3.13-torchtune-0.6.1/lib /nix/store/3rgksm8yjbbrr4lcjkpvyr52lzx9xrnn-python3.13-torchtune-0.6.1/bin
-checking for references to /nix/build/nix-27685-3571197658/ in /nix/store/qww1mxw66ya9h0w9pd7k36062dvg2f5m-python3.13-torchtune-0.6.1-dist...
-patching script interpreter paths in /nix/store/qww1mxw66ya9h0w9pd7k36062dvg2f5m-python3.13-torchtune-0.6.1-dist
-Rewriting #!/nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13 to #!/nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9
-wrapping `/nix/store/3rgksm8yjbbrr4lcjkpvyr52lzx9xrnn-python3.13-torchtune-0.6.1/bin/tune&#x27;...
-Executing pythonRemoveTestsDir
-Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: torchtune
-W0102 22:06:13.316000 34289 torch/distributed/elastic/multiprocessing/redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
-/nix/store/yhclbx49l7db5miizflvhy4m794n6pwq-python-imports-check-hook.sh/nix-support/setup-hook: line 6: 34289 Segmentation fault: 11     ( cd &quot;$pythonImportsCheckOutput&quot; &amp;&amp; /nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13 -c &#x27;import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))&#x27; ${pythonImportsCheck[*]} )</pre>
+Thread 0x0000000204dba200 (most recent call first):
+  File &quot;/nix/store/zl7j09zwnrdg868s4dq1d5hqxvff1dx8-python3.13-polars-1.31.0/lib/python3.13/site-packages/polars/lazyframe/frame.py&quot;, line 2332 in collect
+  File &quot;/nix/store/zl7j09zwnrdg868s4dq1d5hqxvff1dx8-python3.13-polars-1.31.0/lib/python3.13/site-packages/polars/lazyframe/opt_flags.py&quot;, line 330 in wrapper
+  File &quot;/nix/store/zl7j09zwnrdg868s4dq1d5hqxvff1dx8-python3.13-polars-1.31.0/lib/python3.13/site-packages/polars/_utils/deprecation.py&quot;, line 97 in wrapper
+  File &quot;/nix/build/nix-10871-2588217007/source/narwhals/_polars/dataframe.py&quot;, line 687 in collect
+  File &quot;/nix/build/nix-10871-2588217007/source/narwhals/dataframe.py&quot;, line 2469 in collect
+  File &quot;/nix/build/nix-10871-2588217007/source/tests/utils.py&quot;, line 106 in assert_equal_data
+  File &quot;/nix/build/nix-10871-2588217007/source/tests/tpch_q1_test.py&quot;, line 96 in test_q1
+  File &quot;/nix/store/f0z3fnjaijxlvj2rw3cs205zdc8hwp1n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/python.py&quot;, line 157 in pytest_pyfunc_call
+  File &quot;/nix/store/7ji0vf9ma4fgx2n3509glx5g0k5n5wbi-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_callers.py&quot;, line 121 in _multicall
+  File &quot;/nix/store/7ji0vf9ma4fgx2n3509glx5g0k5n5wbi-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py&quot;, line 120 in _hookexec
+  File &quot;/nix/store/7ji0vf9ma4fgx2n3509glx5g0k5n5wbi-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py&quot;, line 512 in __call__
+  File &quot;/nix/store/f0z3fnjaijxlvj2rw3cs205zdc8hwp1n-python3.13-pytest-8.4.2/lib/python3.13/site-packages/_pytest/python.py/nix/store/cjk8g8cs1b4lrzg4bfb0m2185j3iw39q-pytest-check-hook/nix-support/setup-hook: line 23: 16891 Segmentation fault: 11     /nix/store/bb2dww8j5afza69c8drndbxcz6b1cf2v-python3-3.13.9/bin/python3.13 &quot;${flagsArray[@]}&quot;</pre>
