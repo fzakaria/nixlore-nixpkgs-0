@@ -1,57 +1,74 @@
-From: "siphc" <siphc@users.noreply.github.com>
+From: "siphc" <ayfpan@ucla.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] discordo: 0-unstable-2025-12-06 -> 0-unstable-2026-01-23
-Date: Fri, 02 Jan 2026 07:31:29 +0000
-Message-ID: <476153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] discordo: 0-unstable-2025-12-06 -> 0-unstable-2026-01-23
+Date: Fri, 02 Jan 2026 07:31:30 +0000
+Message-ID: <476153.patch.5032bf8a832c@nixpkgs.nixlore.dev>
+In-Reply-To: <476153@nixpkgs.nixlore.dev>
+References: <476153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476153/commits/5032bf8a832c50130e5d3d5908ef378ad5f09418
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates discordo from revision a935920 to 08bda9e, which is the latest revision at time of writing. Since discordo's clipboard support system has changes since then, this PR also updates accordingly (namely enabling cgo).
-
-This PR also adds me as a maintainer of this package, as it is expected that I will be handling updates from this package often.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/di/discordo/package.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476153
-base-commit: 2dab65fe53a223428be22b5492a3a13ccc86d426
+diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
+index ea83a11a4100..9b198022a739 100644
+--- a/pkgs/by-name/di/discordo/package.nix
++++ b/pkgs/by-name/di/discordo/package.nix
+@@ -4,31 +4,36 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
++  libx11,
+   makeWrapper,
+-  xsel,
+   wl-clipboard,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "discordo";
+-  version = "0-unstable-2025-12-06";
++  version = "0-unstable-2026-01-23";
+ 
+   src = fetchFromGitHub {
+     owner = "ayn2op";
+     repo = "discordo";
+-    rev = "a9359209369cf816bdab76d4feeb8270a5410040";
+-    hash = "sha256-Dudlghaz3RGZaHSExyzmeVUZufU8w1ONSE3nh/GINHQ=";
++    rev = "08bda9e40541d32e9313405824550cff41f60912";
++    hash = "sha256-80ZG1lQV4/kf4zqW2ANkRIJSZbjwCKsV0TTwSZuoMGk=";
+   };
+ 
+-  vendorHash = "sha256-IFZcBq58qLRmU0eDrPNh/vEL3L+FZX1AHS09vtWmRaQ=";
++  vendorHash = "sha256-quRRGf9eVCK7OYgPhBn+qM6WTUGra9I2eUxkRbCXxB8=";
+ 
+-  env.CGO_ENABLED = 0;
++  env.CGO_ENABLED = 1;
+ 
+   ldflags = [
+     "-s"
+   ];
+ 
+-  # Clipboard support on X11 and Wayland
++  # Clipboard support on X11
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    libx11
++  ];
++
++  # Clipboard support on Wayland
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     makeWrapper
+   ];
+@@ -37,7 +42,6 @@ buildGoModule (finalAttrs: {
+     wrapProgram $out/bin/discordo \
+       --prefix PATH : ${
+         lib.makeBinPath [
+-          xsel
+           wl-clipboard
+         ]
+       }
