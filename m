@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] rocmPackages: 6.4.3 -> 7.0.2
-Date: Fri, 02 Jan 2026 20:15:43 +0000
-Message-ID: <469378.closed.1767384943@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 20:15:44 +0000
+Message-ID: <469378.reopened.1767384944@nixpkgs.nixlore.dev>
 In-Reply-To: <469378@nixpkgs.nixlore.dev>
 References: <469378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
