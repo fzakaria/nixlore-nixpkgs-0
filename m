@@ -1,19 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove deprecated flags in system.autoUpgrade description
-Date: Fri, 02 Jan 2026 09:20:14 +0000
-Message-ID: <476169.c3704829758@nixpkgs.nixlore.dev>
-In-Reply-To: <476169@nixpkgs.nixlore.dev>
-References: <476169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-enum: init at 0.9.2
+Date: Fri, 02 Jan 2026 09:20:55 +0000
+Message-ID: <476140.rc2657192170@nixpkgs.nixlore.dev>
+In-Reply-To: <476140.patch.b960356cff0a@nixpkgs.nixlore.dev>
+References: <476140@nixpkgs.nixlore.dev> <476140.patch.b960356cff0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476169#issuecomment-3704829758
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476140#discussion_r2657192170
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OP, note that we have local title conventions (apply for both commits and PRs). The correct format should be `PROGRAM: CHANGES`, if you're editing a package, or `nixos/PROGRAM: CHANGES`, if it's a NixOS module.
+> diff --git a/pkgs/by-name/go/go-enum/package.nix b/pkgs/by-name/go/go-enum/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "go-enum";
+> +  version = "0.9.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "abice";
+> +    repo = "go-enum";
+> +    rev = "v${version}";
 
-See more in the contributing docs.
-
-May `git commit --amend`, `git rebase -i` and `git push --force-with-lease` be with you 🖖
+```suggestion
+    tag = "v${version}";
+```
