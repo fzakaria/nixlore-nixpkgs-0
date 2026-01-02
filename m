@@ -1,61 +1,68 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gforth: fix build with GCC 15, 0.7.9_20251001-> 0.7.9_20251203
-Date: Fri, 02 Jan 2026 16:22:48 +0000
-Message-ID: <476276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gforth: fix build with GCC 15
+Date: Fri, 02 Jan 2026 16:22:49 +0000
+Message-ID: <476276.patch.4204cb57715b@nixpkgs.nixlore.dev>
+In-Reply-To: <476276@nixpkgs.nixlore.dev>
+References: <476276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476276/commits/4204cb57715b8d505403656523bbcee8af6e6162
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/476251
-
-Tracks https://github.com/NixOS/nixpkgs/issues/475479
-
-Compilation of the inner derivation `gforth-boot` failed due to assigning values to function pointers without explicit parameters, where C23 was enforced by default on GCC 15.
-
-This PR also bumps `gforth` to 0.7.9_20251203, cherry-picking changes from [the PR opened by r-ryantm](https://github.com/NixOS/nixpkgs/pull/464163).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/gf/gforth/boot-forth.nix         |  5 ++++
+ .../by-name/gf/gforth/function-pointers.patch | 26 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/gf/gforth/function-pointers.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476276
-base-commit: dd3662ec56b7f6456fbd36e76aefee4d7ccabf12
+diff --git a/pkgs/by-name/gf/gforth/boot-forth.nix b/pkgs/by-name/gf/gforth/boot-forth.nix
+index 13c0cd5955e2..5451e7d56382 100644
+--- a/pkgs/by-name/gf/gforth/boot-forth.nix
++++ b/pkgs/by-name/gf/gforth/boot-forth.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation {
+     sha256 = "1c1bahc9ypmca8rv2dijiqbangm1d9av286904yw48ph7ciz4qig";
+   };
+ 
++  patches = [
++    # Newer GCC rejects casting between function pointers omitting parameters
++    ./function-pointers.patch
++  ];
++
+   buildInputs = [ m4 ];
+ 
+   configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "--build=x86_64-apple-darwin" ];
+diff --git a/pkgs/by-name/gf/gforth/function-pointers.patch b/pkgs/by-name/gf/gforth/function-pointers.patch
+new file mode 100644
+index 000000000000..77311c0514f8
+--- /dev/null
++++ b/pkgs/by-name/gf/gforth/function-pointers.patch
+@@ -0,0 +1,26 @@
++diff --git a/engine/signals.c b/engine/signals.c
++index b522f19..7f89bcd 100644
++--- a/engine/signals.c
+++++ b/engine/signals.c
++@@ -399,7 +399,7 @@ void install_signal_handlers(void)
++ #endif
++   };
++   int i;
++-  void (*throw_handler)() = die_on_signal ? graceful_exit : signal_throw;
+++  void (*throw_handler)(int) = die_on_signal ? graceful_exit : signal_throw;
++ #ifdef SIGSTKSZ 
++   stack_t sigstack;
++   int sas_retval=-1;
++diff --git a/engine/support.c b/engine/support.c
++index 021fa22..069c32f 100644
++--- a/engine/support.c
+++++ b/engine/support.c
++@@ -79,7 +79,7 @@ char *tilde_cstr(Char *from, UCell size, int clear)
++ {
++   char *s1,*s2;
++   int s1_len, s2_len;
++-  struct passwd *getpwnam (), *user_entry;
+++  struct passwd *getpwnam (const char *), *user_entry;
++ 
++   if (size<1 || from[0]!='~')
++     return cstr(from, size, clear);
