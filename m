@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kirc: 1.0.7 -> 1.2.2
-Date: Fri, 02 Jan 2026 04:09:39 +0000
-Message-ID: <476114.patch.1eab56cfea3c@nixpkgs.nixlore.dev>
-In-Reply-To: <476114@nixpkgs.nixlore.dev>
-References: <476114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbida: fix build with GCC 15
+Date: Fri, 02 Jan 2026 04:15:56 +0000
+Message-ID: <476113.c3704432908@nixpkgs.nixlore.dev>
+In-Reply-To: <476113@nixpkgs.nixlore.dev>
+References: <476113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476114/commits/1eab56cfea3c89e3d81f23cca09b18775de3c28c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476113#issuecomment-3704432908
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kirc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kirc/package.nix b/pkgs/by-name/ki/kirc/package.nix
-index b5830bc07871..802b2c9f071e 100644
---- a/pkgs/by-name/ki/kirc/package.nix
-+++ b/pkgs/by-name/ki/kirc/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kirc";
--  version = "1.0.7";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "mcpcpc";
-     repo = "kirc";
--    rev = finalAttrs.version;
--    hash = "sha256-ModcUryLJTbf19ZKZDQ05Wqqac5vBsCN7SaT0/TD4Ro=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-0A2Es8/EAOMgxRNxT0P53E5QYeuYHv/p93UUeQxM5gc=";
-   };
- 
-   dontConfigure = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476113`
+Commit: `819134cdcdbfd2373025f80dd7a721e2dcde0615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- fbida
+- fgallery
+- geeqie
+- nixpkgs-manual
