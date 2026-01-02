@@ -1,27 +1,19 @@
-From: "Rickyxrc" <Rickyxrc@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build with gcc15
-Date: Fri, 02 Jan 2026 02:30:13 +0000
-Message-ID: <475996.c3704349323@nixpkgs.nixlore.dev>
-In-Reply-To: <475996@nixpkgs.nixlore.dev>
-References: <475996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasystray: fix gcc 15 build error
+Date: Fri, 02 Jan 2026 02:39:59 +0000
+Message-ID: <476003.c3704355902@nixpkgs.nixlore.dev>
+In-Reply-To: <476003@nixpkgs.nixlore.dev>
+References: <476003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475996#issuecomment-3704349323
-X-GitHub-Login: Rickyxrc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476003#issuecomment-3704355902
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In nixpkgs it is usually good practice not to use pull request links directly with fetchpatch, since they can change unpredictably. (Though in this case it will never change since it was merged, but still).
+The more appropriate solution is to use the actually merged commit as the url:
+ https://github.com/christophgysin/pasystray/commit/9883809c7956471cf085ae90af4a9831c1234417.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 475996`
-Commit: `14db750340fa478d35cffe074ac41c1141326a6a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-spellcheck
+You may still want to add a comment above the fetchpatch with a link to the PR.
