@@ -1,59 +1,79 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.grpclib: 0.4.8 -> 0.4.9
-Date: Fri, 02 Jan 2026 02:43:09 +0000
-Message-ID: <476105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.grpclib: 0.4.8 -> 0.4.9
+Date: Fri, 02 Jan 2026 02:43:10 +0000
+Message-ID: <476105.patch.fbb200d81ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <476105@nixpkgs.nixlore.dev>
+References: <476105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476105/commits/fbb200d81ae4158c730e67dc4c0f5f3384761b09
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/475732
-
-fixes build with 3.14
-
 Release notes: https://github.com/vmagamedov/grpclib/blob/v0.4.9/docs/changelog/index.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../python-modules/grpclib/default.nix        | 20 ++++++-------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476105
-base-commit: 8d81fe6b731e9ddd4933d9dd2e1ab81ebac6e5ed
+diff --git a/pkgs/development/python-modules/grpclib/default.nix b/pkgs/development/python-modules/grpclib/default.nix
+index 3dc8d48cb010..bb01d67bddf3 100644
+--- a/pkgs/development/python-modules/grpclib/default.nix
++++ b/pkgs/development/python-modules/grpclib/default.nix
+@@ -1,14 +1,14 @@
+ {
+   lib,
++  async-timeout,
+   buildPythonPackage,
+   certifi,
+   faker,
+   fetchFromGitHub,
+-  fetchpatch,
+   googleapis-common-protos,
+   h2,
+   multidict,
+-  pytest-asyncio_0,
++  pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
+   setuptools,
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "grpclib";
+-  version = "0.4.8";
++  version = "0.4.9";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,18 +25,9 @@ buildPythonPackage rec {
+     owner = "vmagamedov";
+     repo = "grpclib";
+     tag = "v${version}";
+-    hash = "sha256-Z+DMwGMUxNTQ7ABd4q/FgMHEZ/NCOtst+6QfQJm3jVU=";
++    hash = "sha256-9ElCIL084B+KihV1AXYJejBletj8y6LnoWRGEj4E1tQ=";
+   };
+ 
+-  patches = [
+-    # https://github.com/vmagamedov/grpclib/pull/209
+-    (fetchpatch {
+-      name = "replace-async-timeout-with-asyncio-timeout-patch";
+-      url = "https://github.com/vmagamedov/grpclib/commit/36b23ce3ca3f1742e39b50f939d13cd08b4f28ac.patch";
+-      hash = "sha256-3ztLBOFpTK8CFIp8a6suhWXY5kIBCBRWBX/oAyYU4yI=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -46,7 +37,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    pytest-asyncio_0
++    pytest-asyncio
++    async-timeout
+     faker
+     googleapis-common-protos
+     certifi
