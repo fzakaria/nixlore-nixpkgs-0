@@ -1,50 +1,53 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnumake: fix build on cygwin
-Date: Fri, 02 Jan 2026 16:47:00 +0000
-Message-ID: <476284.patch.0655be103f45@nixpkgs.nixlore.dev>
-In-Reply-To: <476284@nixpkgs.nixlore.dev>
-References: <476284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gzip: fix cygwin build
+Date: Fri, 02 Jan 2026 16:48:27 +0000
+Message-ID: <476285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476284/commits/0655be103f4547cc17623c38f19b4c3e09d4b28c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476285
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/gnumake/default.nix        | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
-index 795db4d57dd5..9cefbee3682d 100644
---- a/pkgs/development/tools/build-managers/gnumake/default.nix
-+++ b/pkgs/development/tools/build-managers/gnumake/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   autoreconfHook,
-+  gettext,
-   guileSupport ? false,
-   guile,
-   # avoid guile depend on bootstrap to prevent dependency cycles
-@@ -43,9 +44,17 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-     pkg-config
-   ];
--  buildInputs = lib.optionals guileEnabled [ guile ];
-+  buildInputs =
-+    lib.optionals guileEnabled [ guile ]
-+    # gettext gets pulled in via autoreconfHook because strictDeps is not set,
-+    # and is linked against. Without this, it doesn't end up in HOST_PATH.
-+    # TODO: enable strictDeps, and either make this dependency explicit, or remove it
-+    ++ lib.optional stdenv.isCygwin gettext;
- 
--  configureFlags = lib.optional guileEnabled "--with-guile";
-+  configureFlags =
-+    lib.optional guileEnabled "--with-guile"
-+    # fnmatch.c:124:14: error: conflicting types for 'getenv'; have 'char *(void)'
-+    ++ lib.optional stdenv.hostPlatform.isCygwin "CFLAGS=-std=gnu17";
- 
-   outputs = [
-     "out"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476285
+base-commit: b531851ea665756d705ceead757490c8101dbf03
