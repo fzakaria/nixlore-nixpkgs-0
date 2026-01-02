@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyvlx: 0.2.26 -> 0.2.27
-Date: Fri, 02 Jan 2026 14:02:47 +0000
-Message-ID: <476242.patch.7f23b88d3c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyvlx: modernize
+Date: Fri, 02 Jan 2026 14:02:48 +0000
+Message-ID: <476242.patch.96b36922b699@nixpkgs.nixlore.dev>
 In-Reply-To: <476242@nixpkgs.nixlore.dev>
 References: <476242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476242/commits/7f23b88d3c2afc06638640b57160e77dd15bc7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476242/commits/96b36922b699b34b23a5de531c7359f550535647
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvlx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyvlx/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyvlx/default.nix b/pkgs/development/python-modules/pyvlx/default.nix
-index 22bbb1197689..09019ff51e5f 100644
+index 09019ff51e5f..1dcc98be36bc 100644
 --- a/pkgs/development/python-modules/pyvlx/default.nix
 +++ b/pkgs/development/python-modules/pyvlx/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvlx";
--  version = "0.2.26";
-+  version = "0.2.27";
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
+   pyyaml,
+   setuptools,
+   typing-extensions,
+@@ -15,8 +14,6 @@ buildPythonPackage rec {
+   version = "0.2.27";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchFromGitHub {
      owner = "Julius2342";
      repo = "pyvlx";
-     tag = version;
--    hash = "sha256-JwgElt0FFSGs3v+04AKPwTTpxvn8YzihJeD/+llbSMI=";
-+    hash = "sha256-FOchtl3HDByHIBRh0MXYnQYh6opzkcHOOYaINmMPu7w=";
+@@ -43,7 +40,7 @@ buildPythonPackage rec {
+       devices, e.g. Velux Windows.
+     '';
+     homepage = "https://github.com/Julius2342/pyvlx";
+-    changelog = "https://github.com/Julius2342/pyvlx/releases/tag/${version}";
++    changelog = "https://github.com/Julius2342/pyvlx/releases/tag/${src.tag}";
+     license = lib.licenses.lgpl2Only;
+     maintainers = with lib.maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools ];
