@@ -1,27 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
-Date: Fri, 02 Jan 2026 18:49:14 +0000
-Message-ID: <473282.rc2658233993@nixpkgs.nixlore.dev>
-In-Reply-To: <473282.rc2658089305@nixpkgs.nixlore.dev>
-References: <473282@nixpkgs.nixlore.dev> <473282.rc2658089305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] maintainers/github-teams.json: Automated sync
+Date: Fri, 02 Jan 2026 21:43:24 +0000
+Message-ID: <473400.c3706274724@nixpkgs.nixlore.dev>
+In-Reply-To: <473400@nixpkgs.nixlore.dev>
+References: <473400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#discussion_r2658233993
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473400#issuecomment-3706274724
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -197,133 +218,205 @@ in
-> [...]
-> -          "--refresh"
-> -          "--flake ${cfg.flake}"
-> +  config = lib.mkMerge [
-> +
-> +    {
-> +      system = {
-> +        autoUpgrade.rebootTriggers = [
-> +          config.system.build.initialRamdisk
-
-Okie, fix at https://github.com/NixOS/nixpkgs/pull/476326.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
