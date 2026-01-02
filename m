@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/autoUpgrade: re-introduce reboot triggers
-Date: Fri, 02 Jan 2026 21:22:55 +0000
-Message-ID: <476361.c3706249647@nixpkgs.nixlore.dev>
-In-Reply-To: <476361@nixpkgs.nixlore.dev>
-References: <476361@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pasystray
+Date: Fri, 02 Jan 2026 21:23:05 +0000
+Message-ID: <476184.closed.1767388985@nixpkgs.nixlore.dev>
+In-Reply-To: <476184@nixpkgs.nixlore.dev>
+References: <476184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476361#issuecomment-3706249647
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476184
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran all the nixos-container tests locally and they succeeded (except the restart-networking one, which is also broken on master).
+Closed.
