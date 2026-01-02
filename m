@@ -1,8 +1,8 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-json: 0.21.0 -> 0.21.1
-Date: Fri, 02 Jan 2026 11:46:03 +0000
-Message-ID: <476213.closed.1767354363@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 11:46:07 +0000
+Message-ID: <476213.reopened.1767354367@nixpkgs.nixlore.dev>
 In-Reply-To: <476213@nixpkgs.nixlore.dev>
 References: <476213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
