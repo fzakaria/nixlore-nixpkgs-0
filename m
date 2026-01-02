@@ -1,19 +1,35 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.16.1 -> 4.17.0
-Date: Fri, 02 Jan 2026 19:58:20 +0000
-Message-ID: <475578.r3623805944@nixpkgs.nixlore.dev>
-In-Reply-To: <475578@nixpkgs.nixlore.dev>
-References: <475578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.extract-msg: relax dependency to beautifulsoup4
+Date: Fri, 02 Jan 2026 20:28:33 +0000
+Message-ID: <475772.c3706175320@nixpkgs.nixlore.dev>
+In-Reply-To: <475772@nixpkgs.nixlore.dev>
+References: <475772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475578#pullrequestreview-3623805944
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475772#issuecomment-3706175320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Command: `nixpkgs-review pr 475772`
+Commit: `b1ffda6174189c15bb85db7ef003bff5904da7b0`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.extract-msg
+- python313Packages.extract-msg.dist
+- python314Packages.extract-msg
+- python314Packages.extract-msg.dist
