@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> 0.12.2
-Date: Fri, 02 Jan 2026 19:36:54 +0000
-Message-ID: <428369.rc2658293602@nixpkgs.nixlore.dev>
-In-Reply-To: <428369.rc2589800354@nixpkgs.nixlore.dev>
-References: <428369@nixpkgs.nixlore.dev> <428369.rc2589800354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite: init at 0-unstable-2025-01-06
+Date: Fri, 02 Jan 2026 19:47:33 +0000
+Message-ID: <428206.c3706116734@nixpkgs.nixlore.dev>
+In-Reply-To: <428206@nixpkgs.nixlore.dev>
+References: <428206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428369#discussion_r2658293602
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428206#issuecomment-3706116734
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracy/cpm-dependencies.nix b/pkgs/by-name/tr/tracy/cpm-dependencies.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  # messages like these in the logs:
-> +  # CPM: Adding package zstd@1.5.7 (v1.5.7 to /build/source/cpm_source_cache/zstd/dfd2e0b6e613dcf44911302708e636a8aee527d2)
-> +  #
-> +  # If we pass git into nativeBuildDependencies and disable the no git patch, then the build logs also tell us
-> +  # the repository that CPM tries to download the sources from
-> +  cpmDeps = [
-> +    {
-> +      name = "zstd";
+Thanks, it builds and runs on X11 too:
 
-> So far i wouldn't know of any good reason to not do that, except that its more work :D
+## `nixpkgs-review` result
 
-We want to use nixpkgs libraries wherever possible as otherwise e.g. security updates do not cover everything. That is a standard procedure taken by distros.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 428206`
+Commit: `1708826449c20582bda00ddffbcb2b6d2b692e11`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graphite
