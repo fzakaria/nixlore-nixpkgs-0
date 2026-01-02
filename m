@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fava-portfolio-returns: init at 2.3.0
-Date: Fri, 02 Jan 2026 20:08:12 +0000
-Message-ID: <461734.merged.1767384492@nixpkgs.nixlore.dev>
-In-Reply-To: <461734@nixpkgs.nixlore.dev>
-References: <461734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] appium-inspector: 2025.3.1 -> 2025.8.2; bump to electron_38
+Date: Fri, 02 Jan 2026 21:45:59 +0000
+Message-ID: <462020.c3706277737@nixpkgs.nixlore.dev>
+In-Reply-To: <462020@nixpkgs.nixlore.dev>
+References: <462020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462020#issuecomment-3706277737
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0861e7d2dd67452a5c8cd69053d7dd5db986c8e6.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
