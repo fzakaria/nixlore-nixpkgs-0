@@ -1,15 +1,15 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] btdu: 0.6.0 -> 0.7.2
-Date: Thu, 01 Jan 2026 14:47:06 +0000
-Message-ID: <457875.c3703789405@nixpkgs.nixlore.dev>
-In-Reply-To: <457875@nixpkgs.nixlore.dev>
-References: <457875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] commit: 4.3 -> 4.4
+Date: Fri, 02 Jan 2026 21:48:48 +0000
+Message-ID: <458051.c3706281063@nixpkgs.nixlore.dev>
+In-Reply-To: <458051@nixpkgs.nixlore.dev>
+References: <458051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457875#issuecomment-3703789405
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458051#issuecomment-3706281063
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AtilaSaraiva Ping, we are now two versions behind.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
