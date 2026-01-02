@@ -1,17 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sshd: add enableRecommendedAlgorithms option
-Date: Fri, 02 Jan 2026 04:33:23 +0000
-Message-ID: <471330.c3704446603@nixpkgs.nixlore.dev>
-In-Reply-To: <471330@nixpkgs.nixlore.dev>
-References: <471330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gephgui-wry: init at 5.4.1
+Date: Fri, 02 Jan 2026 05:17:18 +0000
+Message-ID: <471304.c3704479828@nixpkgs.nixlore.dev>
+In-Reply-To: <471304@nixpkgs.nixlore.dev>
+References: <471304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471330#issuecomment-3704446603
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#issuecomment-3704479828
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The final segment in this IP is allocated according to the alphabetical order of machines in this test.
+> 5.4.1 has been published. I thought we only need to care about the tag. Why is this marked as draft? Is there anything to fix?
 
-Ah, I remember getting once confused by this, and adding a comment in 41911ed9d2ce9bc43fa32d796a62697bc62641b9. Alas, that comment wasn't enough, so I've updated this PR to rename the order-dependent machine to be alphabetically low (prefix with "aaa") so its IP ~won't change as new machines/tests are added.
+I've been quite busy these days and haven't been able to keep up with the PR status promptly. Once we fix the current issues we're working on, we can take it out of draft status.
