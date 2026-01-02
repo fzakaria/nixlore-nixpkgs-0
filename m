@@ -1,13 +1,13 @@
-From: "liammcdermott" <liammcdermott@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Fri, 02 Jan 2026 21:45:56 +0000
-Message-ID: <475201.rc2658443507@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 21:48:24 +0000
+Message-ID: <475201.rc2658445938@nixpkgs.nixlore.dev>
 In-Reply-To: <475201.rc2656557549@nixpkgs.nixlore.dev>
 References: <475201@nixpkgs.nixlore.dev> <475201.rc2656557549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2658443507
-X-GitHub-Login: liammcdermott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#discussion_r2658445938
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    fi
 > +  done
 
-Sadly, when I moved this to `composerInstallInstallHook` I started getting `Network disabled, request canceled` errors from `composer install` on our Drupal sites that use `extra.installer-paths` in their `composer.json` files.
-
-I'm thinking `composerInstallInstallHook` runs after `composerInstallBuildHook`? I guess the packages need to be restored before `composer install` is run in `composerInstallBuildHook`.
+Ok fair enough, let's move it back to where it was.
