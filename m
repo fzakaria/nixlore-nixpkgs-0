@@ -1,74 +1,44 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] devenv: apply mdbook 0.5 support patch to devenv_nix
-Date: Fri, 02 Jan 2026 15:12:42 +0000
-Message-ID: <476256.patch.2ce35ff13f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] nixVersions.git: 2.33pre20251107_479b6b73 -> 2.34pre20251217_b6add8dc
+Date: Fri, 02 Jan 2026 15:12:43 +0000
+Message-ID: <476256.patch.0768ca2fd9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <476256@nixpkgs.nixlore.dev>
 References: <476256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/2ce35ff13f7bc48b421eadf94d12cf055e000383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/0768ca2fd9b01eafe30ffff9b066b24db4083f55
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the mdbook 0.5 support patch to devenv's bundled Nix 2.30.4.
+Update to latest Nix master which includes mdbook 0.5 support merged in
+PR #14690.
 
-The patch is from upstream Nix commit 5cbd7856, which maintains
-compatibility with both mdbook 0.4.x and 0.5.x. The doc/manual/package.nix
-file is excluded as it doesn't exist in cachix's Nix fork.
-
-https://github.com/NixOS/nix/issues/14628
+https://github.com/NixOS/nix/pull/14690
 ---
- pkgs/by-name/de/devenv/package.nix | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index 1d9633ccf52e..6fe3cacc41ca 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   gitMinimal,
-   makeBinaryWrapper,
-   installShellFiles,
-@@ -20,16 +21,27 @@ let
-   devenvNixVersion = "2.30.4";
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 382971ff4db5..f804f83e6dd6 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -243,14 +243,14 @@ lib.makeExtensible (
+       nix_2_32 = addTests "nix_2_32" self.nixComponents_2_32.nix-everything;
  
-   devenv_nix =
-+    let
-+      components =
-+        (nixVersions.nixComponents_git.override { version = devenvNixVersion; }).overrideSource
-+          (fetchFromGitHub {
-+            owner = "cachix";
-+            repo = "nix";
-+            rev = "devenv-${devenvNixVersion}";
-+            hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
-+          });
-+    in
-     (
--      (nixVersions.nixComponents_git.override { version = devenvNixVersion; })
--      .nix-everything.overrideSource
--      (fetchFromGitHub {
--        owner = "cachix";
--        repo = "nix";
--        rev = "devenv-${devenvNixVersion}";
--        hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
--      })
--    ).overrideAttrs
-+      # Support for mdbook >= 0.5, https://github.com/NixOS/nix/issues/14628
-+      components.appendPatches [
-+        (fetchpatch2 {
-+          name = "nix-2.30-14695-mdbook-0.5-support.patch";
-+          url = "https://github.com/NixOS/nix/commit/5cbd7856de0a9c13351f98e32a1e26d0854d87fd.patch";
-+          excludes = [ "doc/manual/package.nix" ];
-+          hash = "sha256-GYaTOG9wZT9UI4G6za535PkLyjHKSxwBjJsXbjmI26g=";
-+        })
-+      ]
-+    ).nix-everything.overrideAttrs
-       (old: {
-         pname = "devenv-nix";
-         version = devenvNixVersion;
+       nixComponents_git = nixDependencies.callPackage ./modular/packages.nix rec {
+-        version = "2.33pre20251107_${lib.substring 0 8 src.rev}";
++        version = "2.34pre20251217_${lib.substring 0 8 src.rev}";
+         inherit maintainers teams;
+         otherSplices = generateSplicesForNixComponents "nixComponents_git";
+         src = fetchFromGitHub {
+           owner = "NixOS";
+           repo = "nix";
+-          rev = "479b6b73a9576452c14ca66b7f3cd4873969077e";
+-          hash = "sha256-eBjgsauQXFz2yeiNoPEzgkf7uyV+S8HYCQgZhPVx/9I=";
++          rev = "b6add8dcc6f4f6feb1ce83aaffe4d7e660e6f616";
++          hash = "sha256-2au7PdQ4HXSuktTPCtOJoD/LNjqMwbHIJmuzEYW1b7I=";
+         };
+       };
+ 
