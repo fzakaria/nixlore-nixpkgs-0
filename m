@@ -1,53 +1,55 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xsane: fix build with gcc 15
-Date: Fri, 02 Jan 2026 08:35:45 +0000
-Message-ID: <476164.patch.0495ae9a08b1@nixpkgs.nixlore.dev>
-In-Reply-To: <476164@nixpkgs.nixlore.dev>
-References: <476164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2025-11-11 -> 0-unstable-2025-12-28
+Date: Fri, 02 Jan 2026 08:38:03 +0000
+Message-ID: <476165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476164/commits/0495ae9a08b16ef31593358a2b79373c21ceff56
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476165
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xs/xsane/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Updates hyprlandPlugins.hypr-dynamic-cursors to build with latest hyprland
 
-diff --git a/pkgs/by-name/xs/xsane/package.nix b/pkgs/by-name/xs/xsane/package.nix
-index 574504608a66..0e953e621821 100644
---- a/pkgs/by-name/xs/xsane/package.nix
-+++ b/pkgs/by-name/xs/xsane/package.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-         { name, hash }:
-         fetchpatch {
-           inherit name hash;
--          url = "https://src.fedoraproject.org/rpms/xsane/raw/846ace0a29063335c708b01e9696eda062d7459c/f/${name}";
-+          url = "https://src.fedoraproject.org/rpms/xsane/raw/67c7f6591398ab46f71ba4f0eb33cb0539e56a4b/f/${name}";
-         };
-     in
-     map fetchFedoraPatch [
-@@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
-         name = "0001-Follow-new-convention-for-registering-gimp-plugin.patch";
-         hash = "sha256-yOY7URyc8HEHHynvdcZAV1Pri31N/rJ0ddPavOF5zLw=";
-       }
-+      {
-+        name = "0001-replace-gtk_timeout-with-g_timeout.patch";
-+        hash = "sha256-OMeukfbpagK05HI2R/2Gxrvk2nfrDK8ZmLmw0a6o10k=";
-+      }
-       {
-         name = "xsane-0.995-close-fds.patch";
-         hash = "sha256-qE7larHpBEikz6OaOQmmi9jl6iQxy/QM7iDg9QrVV1o=";
-@@ -107,6 +111,10 @@ stdenv.mkDerivation rec {
-         name = "xsane-configure-c99.patch";
-         hash = "sha256-ukaNGgzCGiQwbOzSguAqBIKOUzXofSC3lct812U/8gY=";
-       }
-+      {
-+        name = "xsane-gcc15-c23.patch";
-+        hash = "sha256-a1ZkVufpbwqL/bCFE2w44PoR42chl8aoRqeOP6L74Uw=";
-+      }
-     ];
- 
-   preConfigure = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476165
+base-commit: e687a13b421cbc6864be00b05b9f29ceaa6477f7
