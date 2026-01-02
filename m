@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.argh: fix build failure
-Date: Fri, 02 Jan 2026 21:44:46 +0000
-Message-ID: <476170.r3623932239@nixpkgs.nixlore.dev>
-In-Reply-To: <476170@nixpkgs.nixlore.dev>
-References: <476170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix cygwin build
+Date: Fri, 02 Jan 2026 21:45:47 +0000
+Message-ID: <476295.merged.1767390347@nixpkgs.nixlore.dev>
+In-Reply-To: <476295@nixpkgs.nixlore.dev>
+References: <476295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476170#pullrequestreview-3623932239
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476295
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as bce7b1041b19a11e802b4766b373c16adf2bbbe1.
