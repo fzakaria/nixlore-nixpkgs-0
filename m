@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nauty: 2.9.1 -> 2.9.3
-Date: Fri, 02 Jan 2026 00:52:37 +0000
-Message-ID: <476088.patch.618927c04ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <476088@nixpkgs.nixlore.dev>
-References: <476088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] age-plugin-se: 0.1.4 -> 0.2.1
+Date: Fri, 02 Jan 2026 00:53:17 +0000
+Message-ID: <476072.c3704284924@nixpkgs.nixlore.dev>
+In-Reply-To: <476072@nixpkgs.nixlore.dev>
+References: <476072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476088/commits/618927c04ad9a003fa7789829f1303d46dfe1245
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476072#issuecomment-3704284924
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nauty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/na/nauty/package.nix b/pkgs/by-name/na/nauty/package.nix
-index 06566a3de0f6..cbc616e372b4 100644
---- a/pkgs/by-name/na/nauty/package.nix
-+++ b/pkgs/by-name/na/nauty/package.nix
-@@ -5,13 +5,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nauty";
--  version = "2.9.1";
-+  version = "2.9.3";
- 
-   src = fetchurl {
-     url = "https://pallini.di.uniroma1.it/nauty${
-       builtins.replaceStrings [ "." ] [ "_" ] version
-     }.tar.gz";
--    sha256 = "sha256-SI+pBtEKNyxy0jZMXe5I4PcwcAT75SwrzlDFLejNhz4=";
-+    sha256 = "sha256-n8TtrgT4ig9Yg5hb47Oc9/iY/WzJbpa57iVFJ0PMG1s=";
-   };
- 
-   outputs = [
+Hey @koalalorenzo this is nice work for your first PR! This is pretty much what you should be doing, but as you pointed out, 0.2.1 now requires the swift 6.2.0 compiler. Upgrading the swift toolchain in nix has always been a pretty big challenge and I wouldn't expect it to catch up to 6.2.0 very soon. So the unfortunate news might be this is blocked until that swift upgrade is finished. I do have a simple binary package available in my [`github:josh/nurpkgs#age-plugin-se`](https://github.com/josh/nurpkgs/blob/main/pkgs/remko/age-plugin-se.nix) flake if you want a workaround. I'm not quite sure if re-packaging the binary would be acceptable in nixpkgs itself, but maybe given the circumstances.
