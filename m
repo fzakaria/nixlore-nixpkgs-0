@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.21.7 -> 0.23.0
-Date: Fri, 02 Jan 2026 10:21:34 +0000
-Message-ID: <476030.c3704999627@nixpkgs.nixlore.dev>
-In-Reply-To: <476030@nixpkgs.nixlore.dev>
-References: <476030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixVersions.nix_2_28: unbreak builds"
+Date: Fri, 02 Jan 2026 10:29:58 +0000
+Message-ID: <476006.merged.1767349798@nixpkgs.nixlore.dev>
+In-Reply-To: <476006@nixpkgs.nixlore.dev>
+References: <476006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476030#issuecomment-3704999627
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476006
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 21d9f41efa67318534e3a6e5c18f71f23772b6ed.
