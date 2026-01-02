@@ -1,15 +1,28 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typos: 1.40.0 -> 1.40.1
-Date: Fri, 02 Jan 2026 15:48:43 +0000
-Message-ID: <475091.c3705624389@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 15:53:35 +0000
+Message-ID: <475091.c3705636060@nixpkgs.nixlore.dev>
 In-Reply-To: <475091@nixpkgs.nixlore.dev>
 References: <475091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475091#issuecomment-3705624389
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475091#issuecomment-3705636060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@mgttlinger wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mgttlinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mgttlinger is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
