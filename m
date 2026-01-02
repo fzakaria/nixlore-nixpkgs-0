@@ -1,98 +1,130 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] haskellPackages.scat: vendor patch from opened pr
-Date: Fri, 02 Jan 2026 22:16:00 +0000
-Message-ID: <476389.patch.2b17b2081a20@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] haskellPackages.svgcairo: vendor patches of opened pr
+Date: Fri, 02 Jan 2026 22:16:01 +0000
+Message-ID: <476389.patch.4cd6ec463aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <476389@nixpkgs.nixlore.dev>
 References: <476389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/2b17b2081a20c41eed43fe1c21530874bd3a234c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/4cd6ec463aa482bec3a0b3ad4ff99855e6413185
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  |  5 +-
- .../scat-fix-build-in-stackage-lts-22.patch   | 56 +++++++++++++++++++
- 2 files changed, 57 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch
+ .../haskell-modules/configuration-common.nix  | 10 +----
+ .../svgcairo-fix-librsvg-2.51.0-greater.patch | 35 +++++++++++++++++
+ ...o-update-cpp-option-to-fix-the-build.patch | 39 +++++++++++++++++++
+ 3 files changed, 76 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch
+ create mode 100644 pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0fd91ad971b9..50fc79dcc066 100644
+index 50fc79dcc066..03fc097308f1 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1555,10 +1555,7 @@ with haskellLib;
-         hash = "sha256-FLr1KfBaSYzI6MiZIBY1CkgAb5sThvvgjrSAN8EV0h4=";
-       })
-       # Fix build with vector >= 0.13, mtl >= 2.3 (https://github.com/redelmann/scat/pull/8)
+@@ -1727,15 +1727,9 @@ with haskellLib;
+   svgcairo = overrideCabal (drv: {
+     patches = drv.patches or [ ] ++ [
+       # Remove when https://github.com/gtk2hs/svgcairo/pull/12 goes in.
 -      (fetchpatch {
--        url = "https://github.com/redelmann/scat/compare/e8e064f7e6a152fe25a6ccd743573a16974239d0..c6a3636548d628f32d8edc73a333188ce24141a7.patch";
--        hash = "sha256-BU4MUn/TnZHpZBlX1vDHE7QZva5yhlLTb8zwpx7UScI";
+-        url = "https://github.com/gtk2hs/svgcairo/commit/348c60b99c284557a522baaf47db69322a0a8b67.patch";
+-        sha256 = "0akhq6klmykvqd5wsbdfnnl309f80ds19zgq06sh1mmggi54dnf3";
 -      })
-+      ./patches/scat-fix-build-in-stackage-lts-22.patch
++      ./patches/svgcairo-update-cpp-option-to-fix-the-build.patch
+       # Remove when https://github.com/gtk2hs/svgcairo/pull/13 goes in.
+-      (fetchpatch {
+-        url = "https://github.com/dalpd/svgcairo/commit/d1e0d7ae04c1edca83d5b782e464524cdda6ae85.patch";
+-        sha256 = "1pq9ld9z67zsxj8vqjf82qwckcp69lvvnrjb7wsyb5jc6jaj3q0a";
+-      })
++      ./patches/svgcairo-fix-librsvg-2.51.0-greater.patch
      ];
-   }) super.scat;
- 
-diff --git a/pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch b/pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch
+     editedCabalFile = null;
+     revision = null;
+diff --git a/pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch b/pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch
 new file mode 100644
-index 000000000000..f0725ff063b3
+index 000000000000..f96e4d3d19a1
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch
-@@ -0,0 +1,56 @@
-+From e21cc9c17b5b605b5bc0aacad66d44bbe0beb8c4 Mon Sep 17 00:00:00 2001
-+From: rnhmjoj <rnhmjoj@inventati.org>
-+Date: Sat, 9 Dec 2023 14:56:21 +0100
-+Subject: [PATCH 1/2] update vector version
++++ b/pkgs/development/haskell-modules/patches/svgcairo-fix-librsvg-2.51.0-greater.patch
+@@ -0,0 +1,35 @@
++From d1e0d7ae04c1edca83d5b782e464524cdda6ae85 Mon Sep 17 00:00:00 2001
++From: Deniz Alp <denizalpd@ogr.iu.edu.tr>
++Date: Wed, 13 Oct 2021 23:40:38 +0300
++Subject: [PATCH] Update svgcairo to work with librsvg version 2.51.0 and
++ greater
 +
++librsvg in nixpkgs was updated to version 2.52.0 recently which broke the
++svgcairo build because one of the headers is renamed in version 2.51.0.
++
++This bumps the lower boundry for librsvg and updates the header's path.
 +---
-+ scat.cabal | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
++ svgcairo.cabal | 2 +-
++ svgcairo.h     | 2 +-
++ 2 files changed, 2 insertions(+), 2 deletions(-)
 +
-+diff --git a/scat.cabal b/scat.cabal
-+index 0e94fe6..b4e5f18 100644
-+--- a/scat.cabal
-++++ b/scat.cabal
-+@@ -72,7 +72,7 @@ executable scat
-+                      , bytestring
-+                      , optparse-applicative >= 0.5
-+                      , mtl
-+-                     , vector == 0.12.*
-++                     , vector == 0.13.*
-+                      , ansi-terminal >= 0.6.1
++diff --git a/svgcairo.cabal b/svgcairo.cabal
++index 9eac4bb9..357dfb4c 100644
++--- a/svgcairo.cabal
+++++ b/svgcairo.cabal
++@@ -49,4 +49,4 @@ Library
 + 
-+ test-suite scat-tests
-+@@ -84,5 +84,5 @@ test-suite scat-tests
-+                      , bytestring
-+                      , optparse-applicative >= 0.5
-+                      , mtl
-+-                     , vector == 0.12.*
-++                     , vector == 0.13.*
-+                      , ansi-terminal >= 0.6.1
++         Include-dirs: .
++         x-c2hs-Header:  svgcairo.h
++-        pkgconfig-depends: librsvg-2.0 >= 2.16.0
+++        pkgconfig-depends: librsvg-2.0 >= 2.51.0
++diff --git a/svgcairo.h b/svgcairo.h
++index 22f0ce7e..9f9d7531 100644
++--- a/svgcairo.h
+++++ b/svgcairo.h
++@@ -3,4 +3,4 @@
++ #endif
++ #include <librsvg/rsvg.h>
++ #include <librsvg/rsvg-cairo.h>
++-#include <librsvg/librsvg-features.h>
+++#include <librsvg/rsvg-features.h>
+diff --git a/pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch b/pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch
+new file mode 100644
+index 000000000000..3694f897e336
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/svgcairo-update-cpp-option-to-fix-the-build.patch
+@@ -0,0 +1,39 @@
++From 348c60b99c284557a522baaf47db69322a0a8b67 Mon Sep 17 00:00:00 2001
++From: Deniz Alp <denizalpd@ogr.iu.edu.tr>
++Date: Fri, 22 Oct 2021 09:03:37 +0300
++Subject: [PATCH] Update cpp-options to fix the build
 +
-+From c6a3636548d628f32d8edc73a333188ce24141a7 Mon Sep 17 00:00:00 2001
-+From: rnhmjoj <rnhmjoj@inventati.org>
-+Date: Wed, 5 Jun 2024 12:20:03 +0200
-+Subject: [PATCH 2/2] =?UTF-8?q?Fix=20build=20on=20mtl=20=E2=89=A5=202.3?=
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++This builds on
++https://github.com/gtk2hs/svgcairo/pull/10/commits/df6c6172b52ecbd32007529d86ba9913ba001306.
++Patching svgcairo on nixpkgs with this commit fixed the linux build but removing
++one of the flags broke it for darwin.
 +
-+mtl stopped (re)exporting some functions, causing a build error.
++This adds a conditional for darwin and adds the `-D__attribute__(A)=` flag back.
 +---
-+ src/Main.hs | 1 +
-+ 1 file changed, 1 insertion(+)
++ svgcairo.cabal | 6 ++++--
++ 1 file changed, 4 insertions(+), 2 deletions(-)
 +
-+diff --git a/src/Main.hs b/src/Main.hs
-+index 49837ba..7f0236e 100644
-+--- a/src/Main.hs
-++++ b/src/Main.hs
-+@@ -9,6 +9,7 @@ import System.IO
-+ import System.Exit
-+ import System.Console.ANSI
-+ import Control.Exception
-++import Control.Monad (when, unless)
-+ import Control.Monad.Reader
++diff --git a/svgcairo.cabal b/svgcairo.cabal
++index 9eac4bb9..fd55376e 100644
++--- a/svgcairo.cabal
+++++ b/svgcairo.cabal
++@@ -32,7 +32,7 @@ Source-Repository head
 + 
-+ import Scat
-+
++ custom-setup
++   setup-depends: base >= 4.6,
++-                 Cabal >= 1.24 && < 3.1,
+++                 Cabal >= 1.24 && < 3.3,
++                  gtk2hs-buildtools >= 0.13.2.0 && < 0.14
++ 
++ Library
++@@ -40,7 +40,9 @@ Library
++                         glib  >=0.13.0.0 && <0.14,
++                         cairo >=0.13.0.0 && <0.14
++ 
++-        cpp-options:    -U__BLOCKS__ -D__attribute__(A)= -D_Nullable= -D_Nonnull=
+++        cpp-options:    -DGLIB_DISABLE_DEPRECATION_WARNINGS -D_Nullable= -D_Nonnull= -D_Noreturn=
+++        if os(darwin)
+++          cpp-options:    -DGLIB_DISABLE_DEPRECATION_WARNINGS -D__attribute__(A)= -D_Nullable= -D_Nonnull= -D_Noreturn=
++         exposed-modules:
++           Graphics.Rendering.Cairo.SVG
++ 
