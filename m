@@ -1,22 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: drop packages unmaintained upstream
-Date: Fri, 02 Jan 2026 07:28:38 +0000
-Message-ID: <476061.rc2656994892@nixpkgs.nixlore.dev>
-In-Reply-To: <476061.rc2656974293@nixpkgs.nixlore.dev>
-References: <476061@nixpkgs.nixlore.dev> <476061.rc2656974293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: fix build with gcc 15
+Date: Fri, 02 Jan 2026 07:37:34 +0000
+Message-ID: <476073.merged.1767339454@nixpkgs.nixlore.dev>
+In-Reply-To: <476073@nixpkgs.nixlore.dev>
+References: <476073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061#discussion_r2656994892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476073
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -448,12 +455,15 @@ mapAliases {
->    clang_17 = throw "clang_17 has been removed, as it is unmaintained and obsolete"; # Added 2025-08-09
->    clasp = throw "'clasp' has been renamed to/replaced by 'clingo'"; # Converted to throw 2025-10-27
->    cli-visualizer = throw "'cli-visualizer' has been removed as the upstream repository is gone"; # Added 2025-06-05
-> +  clima = throw "'clima' has been removed, as it has been unmaintained since december 2024"; # Added 2026-01-01
-
-Well, okay. You can suggest `glow`, which should be much better
+Merged into master as ebb8aa94cab41c657f66e6a1b7641a344b051c64.
