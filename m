@@ -1,15 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batsignal: fix build
-Date: Fri, 02 Jan 2026 16:09:20 +0000
-Message-ID: <476228.merged.1767370160@nixpkgs.nixlore.dev>
-In-Reply-To: <476228@nixpkgs.nixlore.dev>
-References: <476228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sg3_utils: fix hard coded paths in scripts
+Date: Fri, 02 Jan 2026 16:09:28 +0000
+Message-ID: <476265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476228
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ef659202d715486e2ef6ec5779797733444ec80.
+Bot-based backport to `release-25.11`, triggered by a label in #476034.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476265
+base-commit: ea6a92e3220a894ecf2d13fa6264ad09fdc27a9b
