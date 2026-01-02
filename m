@@ -1,38 +1,22 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "pks-t" <pks-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arandr: make xrandr a propagated build input
-Date: Fri, 02 Jan 2026 13:05:13 +0000
-Message-ID: <476233.patch.0b5e7f235efa@nixpkgs.nixlore.dev>
-In-Reply-To: <476233@nixpkgs.nixlore.dev>
-References: <476233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd-filter-dkimsign: fix libexec path inconsistency
+Date: Fri, 02 Jan 2026 13:06:24 +0000
+Message-ID: <476203.rc2657688527@nixpkgs.nixlore.dev>
+In-Reply-To: <476203.patch.6227dce9766f@nixpkgs.nixlore.dev>
+References: <476203@nixpkgs.nixlore.dev> <476203.patch.6227dce9766f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476233/commits/0b5e7f235efa79a17d7de9e136cac13c6c833707
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476203#discussion_r2657688527
+X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as it's required for the application to function at run time
----
- pkgs/by-name/ar/arandr/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/op/opensmtpd-filter-dkimsign/package.nix b/pkgs/by-name/op/opensmtpd-filter-dkimsign/package.nix
+> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+>      "HAVE_ED25519=1"
+>      "DESTDIR=$(out)"
+>      "LOCALBASE="
+> +    "BINDIR=/libexec/smtpd/"
 
-diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
-index e1384ce83682..825959066533 100644
---- a/pkgs/by-name/ar/arandr/package.nix
-+++ b/pkgs/by-name/ar/arandr/package.nix
-@@ -39,10 +39,13 @@ buildPythonApplication rec {
-     wrapGAppsHook3
-   ];
- 
-+  propagatedBuildInputs = [
-+    xrandr
-+  ];
-+
-   buildInputs = [
-     gsettings-desktop-schemas
-     gtk3
--    xrandr
-   ];
- 
-   build-system = [ setuptools ];
+This makes sense to me. The package installs to `/libexec/opensmtpd`, but OpenSMTPD expects it to be `/libexec/smtpd`.
