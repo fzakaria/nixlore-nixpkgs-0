@@ -1,44 +1,53 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zammad: fix mail fetch failing with OpenSSL 3.6
-Date: Fri, 02 Jan 2026 01:30:07 +0000
-Message-ID: <476094.patch.c565034803b5@nixpkgs.nixlore.dev>
-In-Reply-To: <476094@nixpkgs.nixlore.dev>
-References: <476094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-staging: 10.19 -> 10.20
+Date: Fri, 02 Jan 2026 01:32:37 +0000
+Message-ID: <476095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476094/commits/c565034803b5f0a5a48463b8d8c8e8def868f1ab
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476095
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f8c66ceff00e7cd1920dbf7aac651f130ffb7f3)
----
- pkgs/by-name/za/zammad/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
-index 0e4e73f2d83e..a4562a1d0a7e 100644
---- a/pkgs/by-name/za/zammad/package.nix
-+++ b/pkgs/by-name/za/zammad/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   nixosTests,
-   fetchFromGitHub,
-+  fetchpatch,
-   applyPatches,
-   bundlerEnv,
-   callPackage,
-@@ -28,6 +29,12 @@ let
-     src = fetchFromGitHub (lib.importJSON ./source.json);
-     patches = [
-       ./fix-sendmail-location.diff
-+      # Fix mail fetch failing with OpenSSL 3.6
-+      # https://github.com/zammad/zammad/pull/5888
-+      (fetchpatch {
-+        url = "https://github.com/zammad/zammad/commit/01376d45f48df057e4377518e6f7e4a0db7de624.patch";
-+        hash = "sha256-uH1/t0dP5nvh12GsJz6Yf/RXpf8+hkYoVJnLJAXqpuc=";
-+      })
-     ];
- 
-     postPatch = ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476095
+base-commit: a1f2ba5adcd95d8a6559306db5e9d92e4a9838d5
