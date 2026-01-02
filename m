@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YuanYuYuan" <YuanYuYuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.7.0 -> 1.8.1
-Date: Fri, 02 Jan 2026 05:48:03 +0000
-Message-ID: <474930.c3704506954@nixpkgs.nixlore.dev>
-In-Reply-To: <474930@nixpkgs.nixlore.dev>
-References: <474930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: separate completion and integration cleanly, for real
+Date: Fri, 02 Jan 2026 09:56:47 +0000
+Message-ID: <474955.rc2657410159@nixpkgs.nixlore.dev>
+In-Reply-To: <474955.rc2654980696@nixpkgs.nixlore.dev>
+References: <474955@nixpkgs.nixlore.dev> <474955.rc2654980696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474930#issuecomment-3704506954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474955#discussion_r2657410159
+X-GitHub-Login: YuanYuYuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -43,16 +43,26 @@ let
+> [...]
+> +          }
+> +        ' television/utils/shell/completion.$shell completion.$shell
+> +
+> +        installShellCompletion --cmd tv completion_pure.$shell
+> +      done
+> +
+> +      # nushell doesn't contain regular completion for now
+> +      "$out/bin/tv" init nu > $out/share/television/completion.nu
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-474930-to-release-25.11 origin/release-25.11
-cd .worktree/backport-474930-to-release-25.11
-git switch --create backport-474930-to-release-25.11
-git cherry-pick -x 87395828986fb57a0edab39d23e32a274120b5cc
+> Really? Shouldn't it be loaded from `share/nushell/vendor/autoload/tv.nu`?
+
+@Aleksanaa Happy New Year!
+
+You're right. I forgot to specify your branch when testing this PR. It does work with Nushell. Thanks!
+```nix
+    nixpkgs-patched = {
+      url = "github:Aleksanaa/nixpkgs/television"; # <-- Branch name was missing
+    };
+
 ```
