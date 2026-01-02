@@ -1,71 +1,74 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] lixPackageSets: apply mdbook 0.5 support patches
-Date: Fri, 02 Jan 2026 15:12:41 +0000
-Message-ID: <476256.patch.5cd20ff81da5@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] devenv: apply mdbook 0.5 support patch to devenv_nix
+Date: Fri, 02 Jan 2026 15:12:42 +0000
+Message-ID: <476256.patch.2ce35ff13f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <476256@nixpkgs.nixlore.dev>
 References: <476256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/5cd20ff81da5232849eb782eb47af4078f606273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/2ce35ff13f7bc48b421eadf94d12cf055e000383
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply patches to lix_2_93, lix_2_94, and git versions to support
-building documentation with mdbook 0.5.
+Apply the mdbook 0.5 support patch to devenv's bundled Nix 2.30.4.
 
-The patch is from upstream Lix commit 54df89f6, which maintains
-compatibility with both mdbook 0.4.x and 0.5.x.
+The patch is from upstream Nix commit 5cbd7856, which maintains
+compatibility with both mdbook 0.4.x and 0.5.x. The doc/manual/package.nix
+file is excluded as it doesn't exist in cachix's Nix fork.
 
-https://git.lix.systems/lix-project/lix/issues/1051
+https://github.com/NixOS/nix/issues/14628
 ---
- pkgs/tools/package-management/lix/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/de/devenv/package.nix | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index ebf4a6fd6b09..b4eaa2d80269 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -30,6 +30,14 @@
-   confDir ? "/etc",
- }:
- let
-+  # Support for mdbook >= 0.5, https://git.lix.systems/lix-project/lix/issues/1051
-+  lixMdbookPatch = fetchpatch2 {
-+    name = "lix-mdbook-0.5-support.patch";
-+    url = "https://git.lix.systems/lix-project/lix/commit/54df89f601b3b4502a5c99173c9563495265d7e7.patch";
-+    excludes = [ "package.nix" ];
-+    hash = "sha256-uu/SIG8fgVVWhsGxmszTPHwe4SQtLgbxdShOMKbeg2w=";
-+  };
-+
-   makeLixScope =
-     {
-       attrName,
-@@ -214,6 +222,8 @@ lib.makeExtensible (
-             url = "https://git.lix.systems/lix-project/lix/commit/b6d5670bcffebdd43352ea79b36135e35a8148d9.patch";
-             hash = "sha256-f4s0TR5MhNMNM5TYLOR7K2/1rtZ389KDjTCKFVK0OcE=";
-           })
-+
-+          lixMdbookPatch
-         ];
-       };
-     };
-@@ -237,6 +247,8 @@ lib.makeExtensible (
-           inherit src;
-           hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
-         };
-+
-+        patches = [ lixMdbookPatch ];
-       };
-     };
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index 1d9633ccf52e..6fe3cacc41ca 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   gitMinimal,
+   makeBinaryWrapper,
+   installShellFiles,
+@@ -20,16 +21,27 @@ let
+   devenvNixVersion = "2.30.4";
  
-@@ -259,6 +271,8 @@ lib.makeExtensible (
-           inherit src;
-           hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
-         };
-+
-+        patches = [ lixMdbookPatch ];
-       };
-     };
- 
+   devenv_nix =
++    let
++      components =
++        (nixVersions.nixComponents_git.override { version = devenvNixVersion; }).overrideSource
++          (fetchFromGitHub {
++            owner = "cachix";
++            repo = "nix";
++            rev = "devenv-${devenvNixVersion}";
++            hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
++          });
++    in
+     (
+-      (nixVersions.nixComponents_git.override { version = devenvNixVersion; })
+-      .nix-everything.overrideSource
+-      (fetchFromGitHub {
+-        owner = "cachix";
+-        repo = "nix";
+-        rev = "devenv-${devenvNixVersion}";
+-        hash = "sha256-3+GHIYGg4U9XKUN4rg473frIVNn8YD06bjwxKS1IPrU=";
+-      })
+-    ).overrideAttrs
++      # Support for mdbook >= 0.5, https://github.com/NixOS/nix/issues/14628
++      components.appendPatches [
++        (fetchpatch2 {
++          name = "nix-2.30-14695-mdbook-0.5-support.patch";
++          url = "https://github.com/NixOS/nix/commit/5cbd7856de0a9c13351f98e32a1e26d0854d87fd.patch";
++          excludes = [ "doc/manual/package.nix" ];
++          hash = "sha256-GYaTOG9wZT9UI4G6za535PkLyjHKSxwBjJsXbjmI26g=";
++        })
++      ]
++    ).nix-everything.overrideAttrs
+       (old: {
+         pname = "devenv-nix";
+         version = devenvNixVersion;
