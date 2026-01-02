@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: fix GCC 15 build on MinGW
-Date: Fri, 02 Jan 2026 18:50:28 +0000
-Message-ID: <476274.c3706022633@nixpkgs.nixlore.dev>
-In-Reply-To: <476274@nixpkgs.nixlore.dev>
-References: <476274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/autoUpgrade: skip for containers
+Date: Fri, 02 Jan 2026 18:51:22 +0000
+Message-ID: <476326.c3706024067@nixpkgs.nixlore.dev>
+In-Reply-To: <476326@nixpkgs.nixlore.dev>
+References: <476326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476274#issuecomment-3706022633
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476326#issuecomment-3706024067
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks reasonable, but as it causes rebuilds on non-cross, it should target `staging`
+Ah, it seems the change got reverted in the meantime - https://github.com/NixOS/nixpkgs/commit/f62bcc9d82870afaa026830dc098bb7c82b46a4e.
+
+@K900, fwiw, with the changes here containers work again
