@@ -1,53 +1,68 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: set gl_cv_clean_version_stddef=yes on cygwin
-Date: Fri, 02 Jan 2026 14:57:20 +0000
-Message-ID: <476252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: set gl_cv_clean_version_stddef=yes on cygwin
+Date: Fri, 02 Jan 2026 14:57:21 +0000
+Message-ID: <476252.patch.9bbc709586f7@nixpkgs.nixlore.dev>
+In-Reply-To: <476252@nixpkgs.nixlore.dev>
+References: <476252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476252/commits/9bbc709586f77a1bcf8d9aac3a4f7f91314a4f6b
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/build-support/cc-wrapper/default.nix      | 4 ++++
+ pkgs/development/libraries/libidn2/default.nix | 6 ------
+ pkgs/tools/text/gnugrep/default.nix            | 5 -----
+ 3 files changed, 4 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476252
-base-commit: 16c7794d0a28b5a37904d55bcca36003b9109aaa
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index fe23d342a014..07efab5e75c1 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -603,6 +603,10 @@ stdenvNoCC.mkDerivation {
+         if targetPlatform.isCygwin then
+           ''
+             echo addToSearchPath "LINK_DLL_FOLDERS" "${cc_bin}/lib" >> $out
++            # Work around build failure caused by the gnulib workaround for
++            # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114870. remove after
++            # gnulib is updated in core packages (e.g. iconv, gnupatch, gnugrep)
++            echo appendToVar configureFlags gl_cv_clean_version_stddef=yes >> $out
+           ''
+         else
+           ''
+diff --git a/pkgs/development/libraries/libidn2/default.nix b/pkgs/development/libraries/libidn2/default.nix
+index c131f5afa902..067eee12bbef 100644
+--- a/pkgs/development/libraries/libidn2/default.nix
++++ b/pkgs/development/libraries/libidn2/default.nix
+@@ -44,12 +44,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libunistring ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
+-  configureFlags =
+-    # Work around build failure caused by the gnulib workaround for
+-    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114870.
+-    # remove after gnulib is updated
+-    lib.optional stdenv.hostPlatform.isCygwin "gl_cv_clean_version_stddef=yes";
+-
+   meta = {
+     homepage = "https://www.gnu.org/software/libidn/#libidn2";
+     description = "Free software implementation of IDNA2008 and TR46";
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index aab61444b524..d22e3434d738 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -80,11 +80,6 @@ stdenv.mkDerivation {
+     export MKDIR_P="mkdir -p"
+   '';
+ 
+-  configureFlags =
+-    # Work around build failure caused by the gnulib workaround for
+-    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114870. remove after GCC 15
+-    lib.optional stdenv.hostPlatform.isCygwin "gl_cv_clean_version_stddef=yes";
+-
+   enableParallelBuilding = true;
+ 
+   # Fix reference to sh in bootstrap-tools, and invoke grep via
