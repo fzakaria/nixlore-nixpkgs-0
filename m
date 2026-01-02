@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nufraw: Fix build for GCC 15
-Date: Fri, 02 Jan 2026 04:53:05 +0000
-Message-ID: <476022.merged.1767329585@nixpkgs.nixlore.dev>
-In-Reply-To: <476022@nixpkgs.nixlore.dev>
-References: <476022@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nufraw
+Date: Fri, 02 Jan 2026 04:53:06 +0000
+Message-ID: <476012.closed.1767329586@nixpkgs.nixlore.dev>
+In-Reply-To: <476012@nixpkgs.nixlore.dev>
+References: <476012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476012
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 950b4cf0e51ea7ec9afd9807f78774dcc098ee78.
+Closed.
