@@ -1,15 +1,15 @@
-From: "mse63" <mse63@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelorama: 1.1.5 -> 1.1.8
-Date: Thu, 01 Jan 2026 23:36:02 +0000
-Message-ID: <475356.c3704233476@nixpkgs.nixlore.dev>
-In-Reply-To: <475356@nixpkgs.nixlore.dev>
-References: <475356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: several fixes
+Date: Fri, 02 Jan 2026 01:09:48 +0000
+Message-ID: <475389.c3704294676@nixpkgs.nixlore.dev>
+In-Reply-To: <475389@nixpkgs.nixlore.dev>
+References: <475389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475356#issuecomment-3704233476
-X-GitHub-Login: mse63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475389#issuecomment-3704294676
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated this PR to go to pixelorama 1.1.8
+Hi there #475732
