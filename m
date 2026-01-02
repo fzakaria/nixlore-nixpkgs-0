@@ -1,15 +1,15 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.46.1 -> 0.46.3
-Date: Fri, 02 Jan 2026 03:12:53 +0000
-Message-ID: <476053.c3704378794@nixpkgs.nixlore.dev>
-In-Reply-To: <476053@nixpkgs.nixlore.dev>
-References: <476053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: fix build failure with GCC 15
+Date: Fri, 02 Jan 2026 03:13:05 +0000
+Message-ID: <475970.c3704378926@nixpkgs.nixlore.dev>
+In-Reply-To: <475970@nixpkgs.nixlore.dev>
+References: <475970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476053#issuecomment-3704378794
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475970#issuecomment-3704378926
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I don't know why GitHub returned nothing when I tried to search `zeroc-ice`. Also the first PR wasn't referenced in the corresponding issue. Anyway, I will close this PR.
