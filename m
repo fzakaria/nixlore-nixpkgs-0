@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Installer
-Date: Fri, 02 Jan 2026 06:17:38 +0000
-Message-ID: <475886.closed.1767334658@nixpkgs.nixlore.dev>
-In-Reply-To: <475886@nixpkgs.nixlore.dev>
-References: <475886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-04
+Date: Fri, 02 Jan 2026 06:23:00 +0000
+Message-ID: <476025.r3622309840@nixpkgs.nixlore.dev>
+In-Reply-To: <476025@nixpkgs.nixlore.dev>
+References: <476025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475886
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476025#pullrequestreview-3622309840
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Approved.
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
