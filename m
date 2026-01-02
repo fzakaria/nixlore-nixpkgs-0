@@ -1,93 +1,59 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "anna-oake" <anna-oake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pasystray: 0.8.2 -> 0.8.2-unstable-2025-10-04
-Date: Fri, 02 Jan 2026 13:24:02 +0000
-Message-ID: <476235.patch.51ac138c6800@nixpkgs.nixlore.dev>
-In-Reply-To: <476235@nixpkgs.nixlore.dev>
-References: <476235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] satdump: fix build with gcc15
+Date: Fri, 02 Jan 2026 13:33:44 +0000
+Message-ID: <476236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476235/commits/51ac138c6800b2126db97c957472b0244e1808b9
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476236
+X-GitHub-Login: anna-oake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pasystray/package.nix         | 20 ++++++-------------
- .../pa/pasystray/require-x11-backend.patch    | 19 ++++++++++++++++++
- 2 files changed, 25 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/by-name/pa/pasystray/require-x11-backend.patch
+Track: #475479
 
-diff --git a/pkgs/by-name/pa/pasystray/package.nix b/pkgs/by-name/pa/pasystray/package.nix
-index 26e344a7d3f5..b5b438879f48 100644
---- a/pkgs/by-name/pa/pasystray/package.nix
-+++ b/pkgs/by-name/pa/pasystray/package.nix
-@@ -15,30 +15,21 @@
-   gsettings-desktop-schemas,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "pasystray";
--  version = "0.8.2";
-+  version = "0.8.2-unstable-2025-10-04";
- 
-   src = fetchFromGitHub {
-     owner = "christophgysin";
-     repo = "pasystray";
--    rev = version;
--    sha256 = "sha256-QaTQ8yUviJaFEQaQm2vYAUngqHliKe8TDYqfWt1Nx/0=";
-+    rev = "5a199dc6958bcaac07a8031eb48b9fad8730bf71";
-+    sha256 = "sha256-1vP1ZNvq7raz9te5WK+RPTP09BzF/jAFoeRjsvYXmZo=";
-   };
- 
-   patches = [
--    # Use ayatana-appindicator instead of appindicator
--    # https://github.com/christophgysin/pasystray/issues/98
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/p/pasystray/0.8.1-1/debian/patches/0001-Build-against-ayatana-appindicator.patch";
--      sha256 = "sha256-/HKPqVARfHr/3Vyls6a1n8ejxqW9Ztu4+8KK4jK8MkI=";
--    })
-     # Require X11 backend
-     # https://github.com/christophgysin/pasystray/issues/90#issuecomment-361881076
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/p/pasystray/0.8.1-1/debian/patches/0002-Require-X11-backend.patch";
--      sha256 = "sha256-6njC3vqBPWFS1xAsa1katQ4C0KJdVkHAP1MCPiZ6ELM=";
--    })
-+    ./require-x11-backend.patch
-   ];
- 
-   nativeBuildInputs = [
-@@ -46,6 +37,7 @@ stdenv.mkDerivation rec {
-     autoreconfHook
-     wrapGAppsHook3
-   ];
-+
-   buildInputs = [
-     adwaita-icon-theme
-     avahi
-diff --git a/pkgs/by-name/pa/pasystray/require-x11-backend.patch b/pkgs/by-name/pa/pasystray/require-x11-backend.patch
-new file mode 100644
-index 000000000000..bfdfc9bf52f4
---- /dev/null
-+++ b/pkgs/by-name/pa/pasystray/require-x11-backend.patch
-@@ -0,0 +1,19 @@
-+From: Scott Leggett <scott@sl.id.au>
-+Date: Mon, 29 Oct 2018 22:40:16 +1100
-+Subject: Require X11 backend
-+Forwarded: not-needed
-+
-+---
-+ src/pasystray.c | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+--- a/src/pasystray.c
-++++ b/src/pasystray.c
-+@@ -38,6 +38,7 @@ static menu_infos_t* mis;
-+ 
-+ int main(int argc, char *argv[])
-+ {
-++    gdk_set_allowed_backends ("x11");
-+     GOptionEntry* options = get_options();
-+     GError *error = NULL;
-+     gtk_init_with_args(&argc, &argv, NULL, options, NULL, &error);
+satdump 1.2.2 doesn't build with gcc15 because of unsupported code in the underlying sol2 library.
+The fix has been in upstream satdump for a while, but there hasn't been a new release since then, so including it as a patch.
+Works on my machines.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476236
+base-commit: 68daab36c4868cb67d8b923d8ac9d1a06bef6679
