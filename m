@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] units: remove prePatch
-Date: Fri, 02 Jan 2026 19:27:27 +0000
-Message-ID: <476259.merged.1767382047@nixpkgs.nixlore.dev>
-In-Reply-To: <476259@nixpkgs.nixlore.dev>
-References: <476259@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mediawiki: users systematically logged out when settings are updated
+Date: Fri, 02 Jan 2026 19:28:28 +0000
+Message-ID: <476338.c3706082077@nixpkgs.nixlore.dev>
+In-Reply-To: <476338@nixpkgs.nixlore.dev>
+References: <476338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476259
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476338#issuecomment-3706082077
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d88c0798d9309e23f283f22c5faf5625465275ca.
+Side note:
+apcu should likely be enabled by default. Just adding
+```nix
+phpPackage = pkgs.php83.buildEnv {
+  extensions = { enabled, all }: enabled ++ [ all.apcu all.igbinary ];
+};
+```
+
+and ``$wgMainCacheType = CACHE_ACCEL;`` doubled the thoughtput of the main page (as measured by wrk).
