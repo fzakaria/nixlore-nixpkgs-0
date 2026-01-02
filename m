@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/tests/fish: test nixos-env-preinit.fish
-Date: Fri, 02 Jan 2026 14:15:31 +0000
-Message-ID: <476244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/fish: test nixos-env-preinit.fish
+Date: Fri, 02 Jan 2026 14:15:32 +0000
+Message-ID: <476244.patch.2323e56138cf@nixpkgs.nixlore.dev>
+In-Reply-To: <476244@nixpkgs.nixlore.dev>
+References: <476244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476244/commits/2323e56138cf74a283f38ab6839e8ecf387a3245
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #476081.
+Fish 4.3.1 broke preinit, and with it `environment.variables` in a fresh
+login shell.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a19a1fa394bec9d6bf1de85fd5be2ec4fb89ae83)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476244
-base-commit: 8fb4f01033f7047d4530ce365129fd5058a76e01
+ nixos/tests/fish.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/tests/fish.nix b/nixos/tests/fish.nix
+index 36dfd6b373d9..a134bf1f68c1 100644
+--- a/nixos/tests/fish.nix
++++ b/nixos/tests/fish.nix
+@@ -24,6 +24,10 @@
+       machine.succeed(
+           "fish -ic 'echo $fish_complete_path' | grep -q '/share/fish/vendor_completions.d /etc/fish/generated_completions /root/.cache/fish/generated_completions$'"
+       )
++      machine.wait_for_file("/etc/fish/nixos-env-preinit.fish")
++      machine.succeed(
++          "env -u __NIXOS_SET_ENVIRONMENT_DONE fish -lc 'set -q __NIXOS_SET_ENVIRONMENT_DONE'"
++      )
+       machine.wait_for_file("/etc/fish/config.fish")
+       config = machine.succeed("fish_indent -c /etc/fish/config.fish")
+     '';
