@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgpd: 4.1.0 -> 4.2.0
-Date: Thu, 01 Jan 2026 23:50:17 +0000
-Message-ID: <476011.merged.1767311417@nixpkgs.nixlore.dev>
-In-Reply-To: <476011@nixpkgs.nixlore.dev>
-References: <476011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.amdsmi: fix build with gcc15
+Date: Fri, 02 Jan 2026 00:15:41 +0000
+Message-ID: <476015.r3622102508@nixpkgs.nixlore.dev>
+In-Reply-To: <476015@nixpkgs.nixlore.dev>
+References: <476015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476015#pullrequestreview-3622102508
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6b457c20026aa7c4c8199df7d646e8f7e57cf5d.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
