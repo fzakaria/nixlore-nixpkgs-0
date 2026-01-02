@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyvlx: 0.2.26 -> 0.2.27
-Date: Fri, 02 Jan 2026 22:25:27 +0000
-Message-ID: <476242.r3623977937@nixpkgs.nixlore.dev>
-In-Reply-To: <476242@nixpkgs.nixlore.dev>
-References: <476242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcabber: fix compilation with GCC15 by correcting function prototypes
+Date: Fri, 02 Jan 2026 22:26:00 +0000
+Message-ID: <476382.r3623978734@nixpkgs.nixlore.dev>
+In-Reply-To: <476382@nixpkgs.nixlore.dev>
+References: <476382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476242#pullrequestreview-3623977937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476382#pullrequestreview-3623978734
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
