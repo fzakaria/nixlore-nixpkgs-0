@@ -1,52 +1,15 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switch-to-configuration-ng: change D-Bus method call timeout
-Date: Fri, 02 Jan 2026 18:23:40 +0000
-Message-ID: <476324.patch.17e9c813be20@nixpkgs.nixlore.dev>
-In-Reply-To: <476324@nixpkgs.nixlore.dev>
-References: <476324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batsignal: fix build
+Date: Fri, 02 Jan 2026 18:26:11 +0000
+Message-ID: <476228.c3705985051@nixpkgs.nixlore.dev>
+In-Reply-To: <476228@nixpkgs.nixlore.dev>
+References: <476228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476324/commits/17e9c813be209fc28b01ea91a4f6ab2399df68de
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476228#issuecomment-3705985051
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the D-Bus method call timeout to be consistent with what is used
-by systemd.
----
- pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index 2641aba9f13a..6d13b3c7605f 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -84,6 +84,9 @@ const RELOAD_BY_ACTIVATION_LIST_FILE: &str = "/run/nixos/activation-reload-list"
- const DRY_RESTART_BY_ACTIVATION_LIST_FILE: &str = "/run/nixos/dry-activation-restart-list";
- const DRY_RELOAD_BY_ACTIVATION_LIST_FILE: &str = "/run/nixos/dry-activation-reload-list";
- 
-+// Reuse the same default timeout that systemd uses. See https://github.com/systemd/systemd/blob/8b4278d12ec55cc3f96764bc8197e1055fbb6d3f/src/libsystemd/sd-bus/bus-internal.h#L312
-+const BUS_TIMEOUT: Duration = Duration::from_secs(25);
-+
- #[derive(Debug, Clone, PartialEq)]
- enum Action {
-     Switch,
-@@ -908,7 +911,7 @@ fn systemd1_proxy(conn: &LocalConnection) -> Proxy<'_, &LocalConnection> {
-     conn.with_proxy(
-         "org.freedesktop.systemd1",
-         "/org/freedesktop/systemd1",
--        Duration::from_millis(10000),
-+        BUS_TIMEOUT,
-     )
- }
- 
-@@ -916,7 +919,7 @@ fn login1_proxy(conn: &LocalConnection) -> Proxy<'_, &LocalConnection> {
-     conn.with_proxy(
-         "org.freedesktop.login1",
-         "/org/freedesktop/login1",
--        Duration::from_millis(10000),
-+        BUS_TIMEOUT,
-     )
- }
- 
+mentioning https://github.com/NixOS/nixpkgs/issues/475479 for exhaustiveness of the issue. I noticed pcalc and bcal have same errors
