@@ -1,27 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.untokenize: modernize
-Date: Fri, 02 Jan 2026 23:25:50 +0000
-Message-ID: <476395.rc2658541159@nixpkgs.nixlore.dev>
-In-Reply-To: <476395.patch.61a940745246@nixpkgs.nixlore.dev>
-References: <476395@nixpkgs.nixlore.dev> <476395.patch.61a940745246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] forge-mtg: 2.0.07 -> 2.0.08
+Date: Fri, 02 Jan 2026 23:26:04 +0000
+Message-ID: <476416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476395#discussion_r2658541159
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/untokenize/default.nix b/pkgs/development/python-modules/untokenize/default.nix
-> @@ -3,20 +3,31 @@
-> [...]
-> -    sha256 = "3865dbbbb8efb4bb5eaa72f1be7f3e0be00ea8b7f125c69cbd1f5fda926f37a2";
-> +    hash = "sha256-OGXbu7jvtLteqnLxvn8+C+AOqLfxJcacvR9f2pJvN6I=";
->    };
->  
-> +  postPatch = ''
-> +    # Fix AttributeError
-> +      substituteInPlace setup.py \
-> +        --replace-fail 'version=version(),' 'version="${version}"',
+Bot-based backport to `release-25.11`, triggered by a label in #476317.
 
-Any way we could use `__version__` from the package version directly? Just in case we have a mismatch
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476416
+base-commit: cf220424c9ad79914c5ef4e7dd4ded9178569381
