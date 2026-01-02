@@ -1,17 +1,27 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-25.11] smoked-salmon: init at 0.9.7.4
-Date: Fri, 02 Jan 2026 10:53:50 +0000
-Message-ID: <476193.c3705080928@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 10:55:03 +0000
+Message-ID: <476193.c3705082693@nixpkgs.nixlore.dev>
 In-Reply-To: <476193@nixpkgs.nixlore.dev>
 References: <476193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476193#issuecomment-3705080928
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476193#issuecomment-3705082693
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally.
+@undefined-landmark wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: undefined-landmark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
