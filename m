@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghw: init at 0.21.2
-Date: Wed, 31 Dec 2025 17:29:51 +0000
-Message-ID: <471745.merged.1767202191@nixpkgs.nixlore.dev>
-In-Reply-To: <471745@nixpkgs.nixlore.dev>
-References: <471745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: 21.1.20 -> 21.1.21
+Date: Fri, 02 Jan 2026 13:17:38 +0000
+Message-ID: <471756.c3705303590@nixpkgs.nixlore.dev>
+In-Reply-To: <471756@nixpkgs.nixlore.dev>
+References: <471756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471756#issuecomment-3705303590
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a21ef016253a8b171d51cf6da3d79eb8fe8f11b.
+@NixOS/nixpkgs-merge-bot merge
