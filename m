@@ -1,17 +1,60 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bbaserdem" <bbaserdem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] {README.md,.github/*}: remove/replace references to 25.05 release
-Date: Fri, 02 Jan 2026 23:32:32 +0000
-Message-ID: <476415.r3624054342@nixpkgs.nixlore.dev>
-In-Reply-To: <476415@nixpkgs.nixlore.dev>
-References: <476415@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3.13-beets-alternatives_0.13.4_=E2=86=92_?= =?utf-8?q?0.14.0?=
+Date: Fri, 02 Jan 2026 23:33:06 +0000
+Message-ID: <476419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476415#pullrequestreview-3624054342
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476419
+X-GitHub-Login: bbaserdem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+- Unstable (26.05)
+
+### Package name
+
+python3.13-beets-alternatives
+
+### Upstream version
+
+0.14.0
+
+### Nixpkgs version
+
+0.13.4
+
+### Changelog
+
+https://github.com/geigerzaehler/beets-alternatives/releases/tag/v0.14.0
+
+### Additional context
+
+This should also mainline the patch. This version uses hatchling instead of poetry as build system.
+
+### Notify maintainers
+
+@aszlig @lovesegfault 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/476419
