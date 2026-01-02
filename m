@@ -1,17 +1,27 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.19.1 -> 0.19.2
-Date: Fri, 02 Jan 2026 21:52:14 +0000
-Message-ID: <476351.c3706285580@nixpkgs.nixlore.dev>
-In-Reply-To: <476351@nixpkgs.nixlore.dev>
-References: <476351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dfu-programmer: 0.7.2 -> 1.1.0
+Date: Fri, 02 Jan 2026 21:52:16 +0000
+Message-ID: <476376.rc2658449853@nixpkgs.nixlore.dev>
+In-Reply-To: <476376.patch.2772a883a964@nixpkgs.nixlore.dev>
+References: <476376@nixpkgs.nixlore.dev> <476376.patch.2772a883a964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476351#issuecomment-3706285580
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476376#discussion_r2658449853
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @emilioziniades In general do you want me to wait for your review before triggering the merge bot or are you fine with me triggering it as soon as I get to reviewing it?
+> diff --git a/pkgs/by-name/df/dfu-programmer/package.nix b/pkgs/by-name/df/dfu-programmer/package.nix
+> @@ -1,29 +1,47 @@
+> [...]
+> +
+> +  # No build configured in source, automake requires ChangeLog to exist
+> +  preAutoreconf = ''
+> +    touch ChangeLog
+> +  '';
+> +
+> +  postPatch = ''
+> +        patchShebangs .
 
-@ginkogruen you can go ahead and merge it straight away! As long as it builds and basic CLI functionality works then I'm happy. But thank you for checking
+formatter is flagging this. dedent the patchShebangs line
