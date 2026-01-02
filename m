@@ -1,23 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: drop packages unmaintained upstream
-Date: Fri, 02 Jan 2026 07:01:12 +0000
-Message-ID: <476061.rc2656968008@nixpkgs.nixlore.dev>
-In-Reply-To: <476061.patch.0e01530cff2a@nixpkgs.nixlore.dev>
-References: <476061@nixpkgs.nixlore.dev> <476061.patch.0e01530cff2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/fish: test nixos-env-preinit.fish
+Date: Fri, 02 Jan 2026 07:05:42 +0000
+Message-ID: <476081.rc2656972262@nixpkgs.nixlore.dev>
+In-Reply-To: <476081.rc2656768897@nixpkgs.nixlore.dev>
+References: <476081@nixpkgs.nixlore.dev> <476081.rc2656768897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061#discussion_r2656968008
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476081#discussion_r2656972262
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -397,6 +401,8 @@ mapAliases {
->    cataract = throw "'cataract' has been removed due to a lack of maintenace"; # Added 2025-08-25
->    cataract-unstable = throw "'cataract-unstable' has been removed due to a lack of maintenace"; # Added 2025-08-25
->    catch = throw "catch has been removed. Please upgrade to catch2 or catch2_3"; # Added 2025-08-21
-> +  catnip-gtk4 = throw "'catnip-gtk4' has been removed, as it has been unmaintained since june 2023"; # Added 2026-01-01
-> +  cdwe = throw "'cdwe' has been removed, as it has been unmaintained since june 2023"; # Added 2026-01-01
+> diff --git a/nixos/tests/fish.nix b/nixos/tests/fish.nix
+> @@ -24,6 +24,10 @@
+>        machine.succeed(
+>            "fish -ic 'echo $fish_complete_path' | grep -q '/share/fish/vendor_completions.d /etc/fish/generated_completions /root/.cache/fish/generated_completions$'"
+>        )
+> +      machine.wait_for_file("/etc/fish/nixos-env-preinit.fish")
+> +      machine.succeed(
+> +          "env -u __NIXOS_SET_ENVIRONMENT_DONE fish -lic 'set -q __NIXOS_SET_ENVIRONMENT_DONE'"
 
-This is a silly direnv lol
+No, you're correct, it doesn't need to be interactive.
