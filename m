@@ -1,37 +1,55 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrs: fix compilation with gcc15
-Date: Fri, 02 Jan 2026 06:14:43 +0000
-Message-ID: <476136.c3704560956@nixpkgs.nixlore.dev>
-In-Reply-To: <476136@nixpkgs.nixlore.dev>
-References: <476136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack{,-x11}: fix build with GCC 15
+Date: Fri, 02 Jan 2026 06:14:45 +0000
+Message-ID: <476119.c3704561034@nixpkgs.nixlore.dev>
+In-Reply-To: <476119@nixpkgs.nixlore.dev>
+References: <476119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476136#issuecomment-3704560956
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476119#issuecomment-3704561034
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively, upgrade to lrs 7.3a, but I am unsure whether it is a stable version:
+## `nixpkgs-review` result
 
-```diff
-diff --git a/pkgs/by-name/lr/lrs/package.nix b/pkgs/by-name/lr/lrs/package.nix
-index 51f51296f9f5..2b6062a8cfb8 100644
---- a/pkgs/by-name/lr/lrs/package.nix
-+++ b/pkgs/by-name/lr/lrs/package.nix
-@@ -7,11 +7,11 @@
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
- stdenv.mkDerivation {
-   pname = "lrs";
--  version = "7.3";
-+  version = "7.3a";
+Command: `nixpkgs-review pr 476119`
+Commit: [`2c70baf800fead92662392251bffbd07886b9e2c`](https://github.com/NixOS/nixpkgs/commit/2c70baf800fead92662392251bffbd07886b9e2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c70baf800fead92662392251bffbd07886b9e2c..pull/476119/head))
+Merge: [`7e25037e2b18ae94e005f51f6b6e10599c7e50f4`](https://github.com/NixOS/nixpkgs/commit/7e25037e2b18ae94e005f51f6b6e10599c7e50f4)
 
-   src = fetchurl {
--    url = "http://cgm.cs.mcgill.ca/~avis/C/lrslib/archive/lrslib-073.tar.gz";
--    sha256 = "sha256-xJpOvYVhg0c9HVpieF/N/hBX1dZx1LlvOhJQ6xr+ToM=";
-+    url = "http://cgm.cs.mcgill.ca/~avis/C/lrslib/archive/lrslib-073a.tar.gz";
-+    sha256 = "sha256-f7Fq1cK3OA743q7L+vU1me7wdP0iUBKqQxt27gve1qY=";
-   };
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/20651970827
 
-   buildInputs = [ gmp ];
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nethack
+- nethack-qt
+- nethack-x11
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nethack
+- nethack-qt
+- nethack-x11
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nethack
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nethack
