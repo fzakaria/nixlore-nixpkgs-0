@@ -1,15 +1,60 @@
-From: "Kentaro1043" <Kentaro1043@users.noreply.github.com>
+From: "SkamDart" <SkamDart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin Build failure: uhd
-Date: Fri, 02 Jan 2026 16:55:09 +0000
-Message-ID: <476248.c3705775744@nixpkgs.nixlore.dev>
-In-Reply-To: <476248@nixpkgs.nixlore.dev>
-References: <476248@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_buildkite-agent_3.89.0_=E2=86=92_3.115.2?=
+Date: Fri, 02 Jan 2026 16:55:33 +0000
+Message-ID: <476293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476248#issuecomment-3705775744
-X-GitHub-Login: Kentaro1043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476293
+X-GitHub-Login: SkamDart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found a related issue in the upstream repository: https://github.com/EttusResearch/uhd/issues/881
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+buildkite-agent
+
+### Upstream version
+
+3.115.2
+
+### Nixpkgs version
+
+3.89.0
+
+### Changelog
+
+https://github.com/buildkite/agent/releases/tag/v3.115.2
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@mostlyobvious @zimbatm @jsoo1 @techknowlogick 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/476293
