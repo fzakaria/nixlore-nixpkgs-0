@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safeeyes: 3.2.0 -> 3.3.0
-Date: Fri, 02 Jan 2026 19:40:35 +0000
-Message-ID: <476349.patch.40eb0e805a51@nixpkgs.nixlore.dev>
-In-Reply-To: <476349@nixpkgs.nixlore.dev>
-References: <476349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcosmicAppHook: fix eval on cross
+Date: Fri, 02 Jan 2026 19:41:24 +0000
+Message-ID: <476334.rc2658300931@nixpkgs.nixlore.dev>
+In-Reply-To: <476334.patch.cc75df81b414@nixpkgs.nixlore.dev>
+References: <476334@nixpkgs.nixlore.dev> <476334.patch.cc75df81b414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476349/commits/40eb0e805a513a28518a3723d126420b168db1a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476334#discussion_r2658300931
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/safeeyes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libcosmicAppHook/package.nix b/pkgs/by-name/li/libcosmicAppHook/package.nix
+> @@ -57,7 +57,7 @@ makeSetupHook {
+>        lib.makeSearchPath "share" (
+>          lib.optionals includeSettings [ fallbackThemes ] ++ [ targetPackages.cosmic-icons or cosmic-icons ]
+>        );
+> -    cargoLinkerVar = targetPackages.stdenv.hostPlatform.rust.cargoEnvVarTarget;
+> +    cargoLinkerVar = (targetPackages.stdenv.hostPlatform or stdenv.hostPlatform).rust.cargoEnvVarTarget;
 
-diff --git a/pkgs/by-name/sa/safeeyes/package.nix b/pkgs/by-name/sa/safeeyes/package.nix
-index f3170d96e093..4f79a7a4adeb 100644
---- a/pkgs/by-name/sa/safeeyes/package.nix
-+++ b/pkgs/by-name/sa/safeeyes/package.nix
-@@ -19,12 +19,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "safeeyes";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-t8PMQxQjfyW3t0bamo8kAlminAMfUe0ThtzrgUc33Xo=";
-+    hash = "sha256-11nw13AAqupSIZRrhmDaViO3V/yYK8/xsVF8ylS49Rw=";
-   };
- 
-   nativeBuildInputs = [
+@avnik why are we not just using stdenv.targetPlatform here?
