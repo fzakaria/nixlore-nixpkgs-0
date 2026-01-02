@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] umami: update fetchPnpmDeps.fetcherVersion to 3
-Date: Fri, 02 Jan 2026 09:31:47 +0000
-Message-ID: <476185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umami: update fetchPnpmDeps.fetcherVersion to 3
+Date: Fri, 02 Jan 2026 09:31:48 +0000
+Message-ID: <476185.patch.4cab4bc1b48e@nixpkgs.nixlore.dev>
+In-Reply-To: <476185@nixpkgs.nixlore.dev>
+References: <476185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476185/commits/4cab4bc1b48e7cdc23cf37dff7078bf88c24481e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #476005.
+This results in a much smaller pnpmDeps derivation, since the store's
+contents are compressed into a tarball.
+Therefore, the workaround for reducing the derivation size has been
+removed, since it is now much smaller than the 4GB Hydra limit.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 270d14329c0cdd564fb1478b88bb446b6ae39ebb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476185
-base-commit: 88c009c52542c5d18e7dfc01d5327213c997cad3
+ pkgs/by-name/um/umami/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index 45ce1bcab642..3f638bbc4460 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -95,18 +95,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       version
+       src
+       ;
+-    # prevent downloading dependencies for windows
+-    # which bloat derivation size and fail to build on hydra
+-    # https://github.com/NixOS/nixpkgs/pull/467820#issuecomment-3624054271
+-    pnpmInstallFlags = [
+-      "--force=false"
+-      "--os=linux"
+-      "--os=darwin"
+-      "--cpu=x64"
+-      "--cpu=arm64"
+-    ];
+-    fetcherVersion = 2;
+-    hash = "sha256-bqeJ0wzCtnuR6V67Qe1N9UcaHPLziuBhsn7eN8JVJbQ=";
++    fetcherVersion = 3;
++    hash = "sha256-GFN94oySPCZA5K13XR8f/tByuHS571ohlYTFqaVw/Ns=";
+   };
+ 
+   env.CYPRESS_INSTALL_BINARY = "0";
