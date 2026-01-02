@@ -1,19 +1,22 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mediawiki: enable apcu per default
-Date: Fri, 02 Jan 2026 22:22:50 +0000
-Message-ID: <476386.c3706334262@nixpkgs.nixlore.dev>
-In-Reply-To: <476386@nixpkgs.nixlore.dev>
-References: <476386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcabber: fix compilation with GCC15 by correcting function prototypes
+Date: Fri, 02 Jan 2026 22:24:15 +0000
+Message-ID: <476382.rc2658481817@nixpkgs.nixlore.dev>
+In-Reply-To: <476382.rc2658455808@nixpkgs.nixlore.dev>
+References: <476382@nixpkgs.nixlore.dev> <476382.rc2658455808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476386#issuecomment-3706334262
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476382#discussion_r2658481817
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my tests, igbinary is also necessary for apcu to be used. (the documentation doesn’t make it obvious, but it’s also part of the debian package it recommend to use).
+> diff --git a/pkgs/by-name/mc/mcabber/package.nix b/pkgs/by-name/mc/mcabber/package.nix
+> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+>        sha256 = "01bc23z0mva9l9jv587sq2r9w3diachgkmb9ad99hlzgj02fmq4v";
+>        stripLen = 1;
+>      })
+> +    ./mcabber-prototypes.patch
 
-You would also likely want to explicitly set $wgSessionCacheType to CACHE_DB as explaine here: https://www.mediawiki.org/wiki/Manual:$wgSessionCacheType
-
-(althought it doesn’t really work as well it should as specified in #476338)
+That name sounds good, sure.
