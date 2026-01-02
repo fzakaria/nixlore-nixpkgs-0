@@ -1,39 +1,15 @@
-From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exegol: 5.1.2 -> 5.1.8
-Date: Fri, 02 Jan 2026 23:04:28 +0000
-Message-ID: <476408.patch.56518a9f8bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <476408@nixpkgs.nixlore.dev>
-References: <476408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 2.0.07 -> 2.0.08
+Date: Fri, 02 Jan 2026 23:05:51 +0000
+Message-ID: <476317.c3706446854@nixpkgs.nixlore.dev>
+In-Reply-To: <476317@nixpkgs.nixlore.dev>
+References: <476317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476408/commits/56518a9f8bcb7edb34849cd25391ec5c51eeaeea
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476317#issuecomment-3706446854
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exegol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index 8d4937f0fa31..032db58dda6a 100644
---- a/pkgs/by-name/ex/exegol/package.nix
-+++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "exegol";
--  version = "5.1.2";
-+  version = "5.1.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ThePorgs";
-     repo = "Exegol";
-     tag = version;
--    hash = "sha256-eoOCVYKHWPsaSxdOF3FTg6dS5JdTSlfNTM6Hrf6KTlc=";
-+    hash = "sha256-iObakSQZjc7Tsi397ygjOlRei+TGhnGkkqe+3+YdIn8=";
-   };
- 
-   build-system = with python3Packages; [ pdm-backend ];
+@NixOS/nixpkgs-merge-bot merge
