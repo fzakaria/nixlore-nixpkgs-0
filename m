@@ -1,32 +1,64 @@
-From: "stefan" <stefan.r.boca@gmail.com>
+From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnijfilter2: Fix build error with GCC 15
-Date: Fri, 02 Jan 2026 19:08:03 +0000
-Message-ID: <476341.patch.9f75f6ebd7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <476341@nixpkgs.nixlore.dev>
-References: <476341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luajit: enable MinGW build
+Date: Fri, 02 Jan 2026 19:08:49 +0000
+Message-ID: <476342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476341/commits/9f75f6ebd7bace864f0f0e8af708870549bb238a
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476342
+X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnijfilter2/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Enable cross-compilation to MinGW/Windows for LuaJIT.
 
-diff --git a/pkgs/by-name/cn/cnijfilter2/package.nix b/pkgs/by-name/cn/cnijfilter2/package.nix
-index aca035cd916f..37448716d99c 100644
---- a/pkgs/by-name/cn/cnijfilter2/package.nix
-+++ b/pkgs/by-name/cn/cnijfilter2/package.nix
-@@ -22,6 +22,9 @@ stdenv.mkDerivation {
-     sha256 = "3RoG83jLOsdTEmvUkkxb7wa8oBrJA4v1mGtxTGwSowU=";
-   };
- 
-+  # Until upstream updates their code to work with GCC 15.
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   nativeBuildInputs = [
-     automake
-     autoconf
+## Changes
+
+- Set `TARGET_SYS=Windows` when cross-compiling to MinGW to avoid ELF-specific assembly directives
+- Add `.exe` install compatibility workaround (copy `src/luajit.exe` to `src/luajit` in `preInstall`)
+- Allow Windows in `meta.platforms`
+
+## Motivation
+
+LuaJIT's build system needs an explicit Windows target when cross-compiling to MinGW.
+Without `TARGET_SYS=Windows`, the build emits ELF-specific assembler directives
+(`.hidden`, `.type`, `.size`) in `buildvm_x86.dasc`, which fail with the PE/COFF toolchain.
+
+Additionally, the upstream install rule expects `src/luajit` but MinGW produces `src/luajit.exe`,
+causing install failures.
+
+## Reference
+
+MSYS2 PKGBUILD: https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-luajit
+
+## Validation
+
+### Cross build (MinGW)
+`nix build .#pkgsCross.mingwW64.luajit --no-link -L`
+
+### Native build (regression check)
+`nix build .#luajit --no-link -L`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (cross to mingwW64)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476342
+base-commit: d9dd5de9b4a8ea1fbbe1ea496a8d74b4e4919750
