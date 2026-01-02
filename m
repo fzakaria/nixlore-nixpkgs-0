@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.joystick 20.1.9 -> 21.1.23
-Date: Fri, 02 Jan 2026 14:44:43 +0000
-Message-ID: <475960.merged.1767365083@nixpkgs.nixlore.dev>
-In-Reply-To: <475960@nixpkgs.nixlore.dev>
-References: <475960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {,skia-}aseprite: fix build
+Date: Fri, 02 Jan 2026 15:02:15 +0000
+Message-ID: <475963.r3623305428@nixpkgs.nixlore.dev>
+In-Reply-To: <475963@nixpkgs.nixlore.dev>
+References: <475963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475960
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475963#pullrequestreview-3623305428
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16c7794d0a28b5a37904d55bcca36003b9109aaa.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
