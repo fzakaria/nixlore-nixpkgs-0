@@ -1,41 +1,22 @@
-From: =?utf-8?q?Ga=C3=A9tan_Lepage?= <gaetan@glepage.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python3Packages: several fixes"
-Date: Fri, 02 Jan 2026 22:18:01 +0000
-Message-ID: <476390.patch.fad2ab8a4afb@nixpkgs.nixlore.dev>
-In-Reply-To: <476390@nixpkgs.nixlore.dev>
-References: <476390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcabber: fix compilation with GCC15 by correcting function prototypes
+Date: Fri, 02 Jan 2026 22:18:23 +0000
+Message-ID: <476382.rc2658475679@nixpkgs.nixlore.dev>
+In-Reply-To: <476382.rc2658455808@nixpkgs.nixlore.dev>
+References: <476382@nixpkgs.nixlore.dev> <476382.rc2658455808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476390/commits/fad2ab8a4afb76e3e04728e5241425dbcfc4668a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476382#discussion_r2658475679
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcp/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mc/mcabber/package.nix b/pkgs/by-name/mc/mcabber/package.nix
+> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+>        sha256 = "01bc23z0mva9l9jv587sq2r9w3diachgkmb9ad99hlzgj02fmq4v";
+>        stripLen = 1;
+>      })
+> +    ./mcabber-prototypes.patch
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index 9df48a47c598..1a0519f1e2ed 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -52,10 +52,15 @@ buildPythonPackage rec {
-     hash = "sha256-fSQCvKaNMeCzguM2tcTJJlAeZQmzSJmbfEK35D8pQcs=";
-   };
- 
--  # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
--  # testing this on macOS under load.
-   postPatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
--    substituteInPlace tests/client/test_stdio.py \
-+    # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
-+    # testing this on macOS under load.
-+    substituteInPlace \
-+      "tests/client/test_stdio.py" \
-+      "tests/server/fastmcp/test_integration.py" \
-+      "tests/shared/test_ws.py" \
-+      "tests/shared/test_sse.py" \
-+      "tests/shared/test_streamable_http.py" \
-       --replace-fail "time.sleep(0.1)" "time.sleep(1)"
-   '';
- 
+I wrote it in ~5 minutes based on the compiler messages and the actual use of the functions. (I guess setting the standard to year-17 would also be an option)
