@@ -1,22 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/matrix-conduit: default database backend to rocksdb on 27.05 or later
-Date: Fri, 02 Jan 2026 14:29:18 +0000
-Message-ID: <475068.rc2657813216@nixpkgs.nixlore.dev>
-In-Reply-To: <475068.rc2656908965@nixpkgs.nixlore.dev>
-References: <475068@nixpkgs.nixlore.dev> <475068.rc2656908965@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 15:26:50 +0000
+Message-ID: <475068.r3623344825@nixpkgs.nixlore.dev>
+In-Reply-To: <475068@nixpkgs.nixlore.dev>
+References: <475068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475068#discussion_r2657813216
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475068#pullrequestreview-3623344825
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -64,6 +64,8 @@
->  
->  - All Xfce packages have been moved to top level (e.g. if you previously added `pkgs.xfce.xfce4-whiskermenu-plugin` to `environment.systemPackages`, you will need to change it to `pkgs.xfce4-whiskermenu-plugin`). The `xfce` scope will be removed in NixOS 26.11.
->  
-> +- `matrix-conduit` now uses rocksdb as the default database backend in the system.stateVersion 26.05 or later. A manual migration is necessary if you used sqlite as the backend before.
+Approved.
 
-Thank you for the suggestion!
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
