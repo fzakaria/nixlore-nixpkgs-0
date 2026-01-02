@@ -1,60 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcp: update postPatch
-Date: Fri, 02 Jan 2026 21:07:55 +0000
-Message-ID: <476364.c3706228410@nixpkgs.nixlore.dev>
-In-Reply-To: <476364@nixpkgs.nixlore.dev>
-References: <476364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] immich: use vips_8_17
+Date: Fri, 02 Jan 2026 21:07:57 +0000
+Message-ID: <476371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476364#issuecomment-3706228410
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #476014.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 476364 --package python3Packages.mcp --package python314Packages.mcp`
-Commit: `fa82e35cff84e48b3fff7b58b4eae9b8f7f994fc`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.mcp
-- python314Packages.mcp.dist (python314Packages.mcp.dist.dist)
-- python3Packages.mcp
-- python3Packages.mcp.dist (python3Packages.mcp.dist.dist)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.mcp
-- python314Packages.mcp.dist (python314Packages.mcp.dist.dist)
-- python3Packages.mcp
-- python3Packages.mcp.dist (python3Packages.mcp.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.mcp
-- python314Packages.mcp.dist (python314Packages.mcp.dist.dist)
-- python3Packages.mcp
-- python3Packages.mcp.dist (python3Packages.mcp.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.mcp
-- python314Packages.mcp.dist (python314Packages.mcp.dist.dist)
-- python3Packages.mcp
-- python3Packages.mcp.dist (python3Packages.mcp.dist.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/476371
+base-commit: cd49ffafb0e185a0e29cdeacc8aa0391d9a1b669
