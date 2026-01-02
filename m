@@ -1,25 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
-Date: Fri, 02 Jan 2026 12:03:37 +0000
-Message-ID: <475582.c3705188566@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 12:17:39 +0000
+Message-ID: <475582.c3705212364@nixpkgs.nixlore.dev>
 In-Reply-To: <475582@nixpkgs.nixlore.dev>
 References: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3705188566
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3705212364
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this updated PR acceptable if knownVulnerabilities are always set?
+> It's not a from-source build, there will likely never be a patch.
 
-I also agree with @mdaniels5757 and maybe i should have explicitly said it earlier when stating the current maintenance policy: I think that we should keep `knownVulnerabilities` for now, as an user warning that this browser does not meet nixpkgs' security maintenance requirements.
-
-*Note/Edit: this is not my decision to take btw, and i happily leave it to the nixos security to decide what should be done.*
-
-Since you disagree with the current enforcement, open an issue and highlight your point on why the expectations established in https://github.com/NixOS/nixpkgs/pull/405187 are wrong to you. Otherwise, comply with them.
-
-## 
-
-I have already asked you to de-escalate the discussion but i feel like your last comment is getting back on a bad path, with accusatory remarks. I am re-iterating: stop this behavior which is inappropriate.
+i was going to mention the same thing myself, this package has received nothing but basic version + checksum bumps for new updates since the creation of the package... why are we blocking it from being updated?
+It's why I mentioned r-ryantm in the first place - If ryan opened the PR's for the version and checksum bumps quicker, the maintainers (no commiter needed) would be able to merge them without a commiter present. On the chance that a PR needs to be manually created, it's still in a better state than the package was previously.
