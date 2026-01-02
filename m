@@ -1,68 +1,59 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nixos/test-driver: Show elapsed time in assertion
-Date: Fri, 02 Jan 2026 15:13:43 +0000
-Message-ID: <476256.patch.b566fbfc58c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nixos/openssh: tests: Ease systemd unit timeouts to 60 seconds
+Date: Fri, 02 Jan 2026 15:13:44 +0000
+Message-ID: <476256.patch.2d05df9e8844@nixpkgs.nixlore.dev>
 In-Reply-To: <476256@nixpkgs.nixlore.dev>
 References: <476256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/b566fbfc58c0522cc6253c150934b7bb116726a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/2d05df9e8844aaf9e52409a2a8f32af171d92576
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Multiple VMs starting on my i5 laptop seems to fail around 38 seconds.
 ---
- nixos/lib/test-driver/src/test_driver/driver.py |  2 +-
- .../src/test_driver/machine/__init__.py         | 17 +++++++++++------
- 2 files changed, 12 insertions(+), 7 deletions(-)
+ nixos/tests/openssh.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 361bb1c2a93d..c4f268404cbc 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -344,7 +344,7 @@ class Driver:
-                     return ret
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 4bf584338c49..97ed224b5afb 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -290,23 +290,23 @@ in
+   testScript = ''
+     start_all()
  
-                 with driver.logger.nested(f"waiting for {self.condition.description}"):
--                    retry(condition, timeout=timeout)
-+                    retry(condition, timeout_seconds=timeout)
+-    server.wait_for_unit("sshd", timeout=30)
+-    server_allowed_users.wait_for_unit("sshd", timeout=30)
+-    server_localhost_only.wait_for_unit("sshd", timeout=30)
+-    server_match_rule.wait_for_unit("sshd", timeout=30)
+-    server_no_openssl.wait_for_unit("sshd", timeout=30)
+-    server_no_pam.wait_for_unit("sshd", timeout=30)
+-    server_null_pam.wait_for_unit("sshd", timeout=30)
++    server.wait_for_unit("sshd", timeout=60)
++    server_allowed_users.wait_for_unit("sshd", timeout=60)
++    server_localhost_only.wait_for_unit("sshd", timeout=60)
++    server_match_rule.wait_for_unit("sshd", timeout=60)
++    server_no_openssl.wait_for_unit("sshd", timeout=60)
++    server_no_pam.wait_for_unit("sshd", timeout=60)
++    server_null_pam.wait_for_unit("sshd", timeout=60)
+     server_null_pam.fail("journalctl -u sshd.service | grep 'Unsupported option UsePAM'")
+-    server_sftp.wait_for_unit("sshd", timeout=30)
++    server_sftp.wait_for_unit("sshd", timeout=60)
  
-         if fun_ is None:
-             return Poll
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 9f9a2fde94be..5d216a5d7c7a 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -93,20 +93,25 @@ def make_command(args: list) -> str:
-     return " ".join(map(shlex.quote, (map(str, args))))
+-    server_lazy.wait_for_unit("sshd.socket", timeout=30)
+-    server_localhost_only_lazy.wait_for_unit("sshd.socket", timeout=30)
+-    server_lazy_socket.wait_for_unit("sshd.socket", timeout=30)
++    server_lazy.wait_for_unit("sshd.socket", timeout=60)
++    server_localhost_only_lazy.wait_for_unit("sshd.socket", timeout=60)
++    server_lazy_socket.wait_for_unit("sshd.socket", timeout=60)
  
+     # sshd-keygen is a oneshot unit, so just wait for multi-user.target, which
+     # pulls it in.
+-    server_no_sshd_with_key.wait_for_unit("multi-user.target", timeout=30)
++    server_no_sshd_with_key.wait_for_unit("multi-user.target", timeout=60)
  
--def retry(fn: Callable, timeout: int = 900) -> None:
--    """Call the given function repeatedly, with 1 second intervals,
--    until it returns True or a timeout is reached.
-+def retry(fn: Callable, timeout_seconds: int = 900) -> None:
-+    """Call the given function repeatedly, with a one second interval between
-+    retries, until it returns True or a timeout is reached.
-+
-+    Note that the timeout shown will include the time of the last attempted run.
-     """
--    deadline = time.monotonic() + timeout
-+    start_time = time.monotonic()
- 
--    while deadline > time.monotonic():
-+    while time.monotonic() - start_time < timeout_seconds:
-         if fn(False):
-             return
-         time.sleep(1)
- 
-+    elapsed = time.monotonic() - start_time
-+
-     if not fn(True):
-         raise RequestedAssertionFailed(
--            f"action timed out after {timeout} seconds with one-second pause in-between"
-+            f"action timed out after {elapsed:.2f} seconds "
-+            f"(timeout={timeout_seconds})"
-         )
- 
- 
+     with subtest("manual-authkey"):
+         client.succeed(
