@@ -1,27 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] nixos/ncps: Add support for S3, PostgreSQL and Redis
-Date: Fri, 02 Jan 2026 08:43:37 +0000
-Message-ID: <475423.rc2657075493@nixpkgs.nixlore.dev>
-In-Reply-To: <475423.rc2655488054@nixpkgs.nixlore.dev>
-References: <475423@nixpkgs.nixlore.dev> <475423.rc2655488054@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 08:49:07 +0000
+Message-ID: <475423.rc2657081665@nixpkgs.nixlore.dev>
+In-Reply-To: <475423.rc2655476981@nixpkgs.nixlore.dev>
+References: <475423@nixpkgs.nixlore.dev> <475423.rc2655476981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423#discussion_r2657075493
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475423#discussion_r2657081665
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ncps-storage-s3.nix b/nixos/tests/ncps-storage-s3.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
+> @@ -174,6 +208,80 @@ in
 > [...]
-> +          };
-> +        };
-> +      };
+> +                    default = null;
+> +                    description = ''
+> +                      The S3 region.
+> +                    '';
+> +                  };
 > +
-> +      networking.firewall.allowedTCPPorts = [ 8501 ];
-> +    };
-> +
-> +    client01 = {
+> +                  accessKeyIdPath = lib.mkOption {
+> +                    type = lib.types.str;
 
-That's true, I can change that...
+If you look for `environmentFile` options in NixOS you see there many services which have that option as a `types.path` (and it's supposed to contain secrets).
