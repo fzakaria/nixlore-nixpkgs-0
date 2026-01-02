@@ -1,31 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: fix regression in `buildComposerProject2`
-Date: Fri, 02 Jan 2026 21:52:22 +0000
-Message-ID: <475201.c3706285767@nixpkgs.nixlore.dev>
-In-Reply-To: <475201@nixpkgs.nixlore.dev>
-References: <475201@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: julia
+Date: Fri, 02 Jan 2026 22:01:47 +0000
+Message-ID: <475534.c3706296656@nixpkgs.nixlore.dev>
+In-Reply-To: <475534@nixpkgs.nixlore.dev>
+References: <475534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475201#issuecomment-3706285767
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475534#issuecomment-3706296656
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When installing Drupal, I get:
+> Does Julia without CUDA fail in the same way, too?
 
-```
-The "composer/installers" plugin was not loaded as plugins are disabled.
-  - Installing drupal/core-composer-scaffold (11.3.1): Mirroring from composer/Plugin/Scaffold
-The "drupal/core-composer-scaffold" plugin was not loaded as plugins are disabled.
-  - Installing drupal/core-project-message (11.3.1): Mirroring from composer/Plugin/ProjectMessage
-The "drupal/core-project-message" plugin was not loaded as plugins are disabled.
-  - Installing drupal/core-recipe-unpack (11.3.1): Mirroring from composer/Plugin/RecipeUnpack
-The "drupal/core-recipe-unpack" plugin was not loaded as plugins are disabled.
-  - Installing drupal/core-vendor-hardening (11.3.1): Mirroring from composer/Plugin/VendorHardening
-The "drupal/core-vendor-hardening" plugin was not loaded as plugins are disabled.
-```
-
-While: `composerNoPlugins = false;` is set.
-
-I guess this need to be fixed.
+Search on Hydra isn't working now but I was trying to update 1.12.x recently and it was failing with the same error, it may be that it fails due to some updated dependency in nixpkgs.
