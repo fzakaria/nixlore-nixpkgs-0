@@ -1,15 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[25.05]_jujutsu:_0.29.0_=E2=86=92_0.33.0?=
-Date: Fri, 02 Jan 2026 21:51:13 +0000
-Message-ID: <447715.closed.1767390673@nixpkgs.nixlore.dev>
-In-Reply-To: <447715@nixpkgs.nixlore.dev>
-References: <447715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rimsort + dependencies: backport to 25.05
+Date: Fri, 02 Jan 2026 21:51:15 +0000
+Message-ID: <447705.c3706284267@nixpkgs.nixlore.dev>
+In-Reply-To: <447705@nixpkgs.nixlore.dev>
+References: <447705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447705#issuecomment-3706284267
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
