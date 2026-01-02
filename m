@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windmill: 1.601.0 -> 1.601.1
-Date: Fri, 02 Jan 2026 11:26:22 +0000
-Message-ID: <476109.merged.1767353182@nixpkgs.nixlore.dev>
-In-Reply-To: <476109@nixpkgs.nixlore.dev>
-References: <476109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] smoked-salmon: init at 0.9.7.4
+Date: Fri, 02 Jan 2026 11:30:30 +0000
+Message-ID: <476193.c3705136574@nixpkgs.nixlore.dev>
+In-Reply-To: <476193@nixpkgs.nixlore.dev>
+References: <476193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476109
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476193#issuecomment-3705136574
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bdf41852733843f9b20892350324279ca4735a8.
+`pkgs/top-level/python-packages.nix` also get touched. This shouldn't cause any issues however. Someone with commit permission can merge this.
