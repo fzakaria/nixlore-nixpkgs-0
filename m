@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: julia
-Date: Fri, 02 Jan 2026 14:33:40 +0000
-Message-ID: <475534.c3705486625@nixpkgs.nixlore.dev>
-In-Reply-To: <475534@nixpkgs.nixlore.dev>
-References: <475534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cgit: add gitHttpBackend options
+Date: Fri, 02 Jan 2026 14:45:18 +0000
+Message-ID: <475112.r3623278128@nixpkgs.nixlore.dev>
+In-Reply-To: <475112@nixpkgs.nixlore.dev>
+References: <475112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475534#issuecomment-3705486625
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475112#pullrequestreview-3623278128
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does Julia _without_ CUDA fail in the same way, too?
+> enable `checkExportOkFiles` and set `strict-export = "git-daemon-export-ok"` in `settings`.
+
+Would an assertion or warning for this invariant make sense?
+
+An eval warning might also be another option for a backport? Though, I guess even changing the default could be okay if this is considered a security fix, which it is IMO (not a cgit user myself).
+
+What do you think about testing both variants in the VM test and adding a check that ensures that private repos are actually private when checkExportOkFiles is set?
