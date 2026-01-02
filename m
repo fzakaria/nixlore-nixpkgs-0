@@ -1,15 +1,22 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: include wrapGAppsHook3
-Date: Fri, 02 Jan 2026 07:51:44 +0000
-Message-ID: <473788.c3704694645@nixpkgs.nixlore.dev>
-In-Reply-To: <473788@nixpkgs.nixlore.dev>
-References: <473788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5_5: init at 5.5.0
+Date: Fri, 02 Jan 2026 12:52:24 +0000
+Message-ID: <473564.rc2657669282@nixpkgs.nixlore.dev>
+In-Reply-To: <473564.rc2643051901@nixpkgs.nixlore.dev>
+References: <473564@nixpkgs.nixlore.dev> <473564.rc2643051901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473788#issuecomment-3704694645
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473564#discussion_r2657669282
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to approve these earlier, oops.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5528,6 +5530,7 @@ with pkgs;
+>    lua52Packages = recurseIntoAttrs lua5_2.pkgs;
+>    lua53Packages = recurseIntoAttrs lua5_3.pkgs;
+>    lua54Packages = recurseIntoAttrs lua5_4.pkgs;
+> +  lua55Packages = recurseIntoAttrs lua5_5.pkgs;
+
+todo: rebase this PR on staging when https://github.com/NixOS/nixpkgs/pull/475655 is merged.
