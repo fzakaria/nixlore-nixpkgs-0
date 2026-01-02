@@ -1,19 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel updates for 2026-01-02
-Date: Fri, 02 Jan 2026 14:53:33 +0000
-Message-ID: <476238.r3623290951@nixpkgs.nixlore.dev>
-In-Reply-To: <476238@nixpkgs.nixlore.dev>
-References: <476238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlisp: mark as broken
+Date: Fri, 02 Jan 2026 14:55:35 +0000
+Message-ID: <476249.c3705525927@nixpkgs.nixlore.dev>
+In-Reply-To: <476249@nixpkgs.nixlore.dev>
+References: <476249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476238#pullrequestreview-3623290951
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476249#issuecomment-3705525927
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+ @rc-zb 
+- This is an occurence of https://github.com/NixOS/nixpkgs/issues/475479
