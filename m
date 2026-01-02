@@ -1,15 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {README.md,.github/*}: remove/replace references to 25.05 release
-Date: Fri, 02 Jan 2026 21:57:45 +0000
-Message-ID: <476104.merged.1767391065@nixpkgs.nixlore.dev>
-In-Reply-To: <476104@nixpkgs.nixlore.dev>
-References: <476104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcabber: fix compilation with GCC15 by correcting function prototypes
+Date: Fri, 02 Jan 2026 21:58:08 +0000
+Message-ID: <476382.rc2658455808@nixpkgs.nixlore.dev>
+In-Reply-To: <476382.patch.0815f32bcf4d@nixpkgs.nixlore.dev>
+References: <476382@nixpkgs.nixlore.dev> <476382.patch.0815f32bcf4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476104
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476382#discussion_r2658455808
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964df80fb95216c56887ff2c306b208435168f60.
+> diff --git a/pkgs/by-name/mc/mcabber/package.nix b/pkgs/by-name/mc/mcabber/package.nix
+> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+>        sha256 = "01bc23z0mva9l9jv587sq2r9w3diachgkmb9ad99hlzgj02fmq4v";
+>        stripLen = 1;
+>      })
+> +    ./mcabber-prototypes.patch
+
+What is the source of this patch?
