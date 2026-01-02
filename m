@@ -1,51 +1,32 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doggo: 1.1.2 -> 1.1.3
-Date: Fri, 02 Jan 2026 13:43:36 +0000
-Message-ID: <476207.c3705351466@nixpkgs.nixlore.dev>
-In-Reply-To: <476207@nixpkgs.nixlore.dev>
-References: <476207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] umami: update fetchPnpmDeps.fetcherVersion to 3
+Date: Fri, 02 Jan 2026 13:45:18 +0000
+Message-ID: <476185.r3623152556@nixpkgs.nixlore.dev>
+In-Reply-To: <476185@nixpkgs.nixlore.dev>
+References: <476185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476207#issuecomment-3705351466
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476185#pullrequestreview-3623152556
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 476207`
-Commit: [`c9993ff8871850468892ea74059c7c8ba931d4ea`](https://github.com/NixOS/nixpkgs/commit/c9993ff8871850468892ea74059c7c8ba931d4ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9993ff8871850468892ea74059c7c8ba931d4ea..pull/476207/head))
-Merge: [`2e1a1e0705cea9f08b7536c06f92360eb200b697`](https://github.com/NixOS/nixpkgs/commit/2e1a1e0705cea9f08b7536c06f92360eb200b697)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20658988713
+Command: `nixpkgs-review pr 476185 --additional-package umami.tests`
+Commit: `4cab4bc1b48e7cdc23cf37dff7078bf88c24481e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- doggo
+- umami
+- umami.tests.umami
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- doggo
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- doggo
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- doggo
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
