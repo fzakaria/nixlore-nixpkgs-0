@@ -1,56 +1,38 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "SchweGELBin" <abramjannikmichael06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprtoolkit: 0.4.1 -> 0.5.1
-Date: Fri, 02 Jan 2026 22:47:15 +0000
-Message-ID: <476403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprtoolkit: 0.4.1 -> 0.5.1
+Date: Fri, 02 Jan 2026 22:47:16 +0000
+Message-ID: <476403.patch.dbc06d291c1b@nixpkgs.nixlore.dev>
+In-Reply-To: <476403@nixpkgs.nixlore.dev>
+References: <476403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476403/commits/dbc06d291c1b094b5902490a34eb6cc3d023c4f3
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hyprwm/hyprtoolkit/releases/tag/v0.5.1
-https://github.com/hyprwm/hyprtoolkit/releases/tag/v0.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/hy/hyprtoolkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476403
-base-commit: 33f0092d1a6d79482b7f82ab562801873b219523
+diff --git a/pkgs/by-name/hy/hyprtoolkit/package.nix b/pkgs/by-name/hy/hyprtoolkit/package.nix
+index f1baacb1999d..bf97ca524c9e 100644
+--- a/pkgs/by-name/hy/hyprtoolkit/package.nix
++++ b/pkgs/by-name/hy/hyprtoolkit/package.nix
+@@ -25,13 +25,13 @@
+ 
+ gcc15Stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprtoolkit";
+-  version = "0.4.1";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprtoolkit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IAGHOvvuCnJ6zWB3efxboJ/HUfSaXJ6pzrMwOMS2lJY=";
++    hash = "sha256-qxWKwg99yIV72E+xAUz82+TD3X3+VPgnGHBX6mOLp9Q=";
+   };
+ 
+   nativeBuildInputs = [
