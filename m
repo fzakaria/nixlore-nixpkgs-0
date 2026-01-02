@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lingeling: Fix build errors with GCC 15
-Date: Fri, 02 Jan 2026 06:09:40 +0000
-Message-ID: <476133.c3704546230@nixpkgs.nixlore.dev>
-In-Reply-To: <476133@nixpkgs.nixlore.dev>
-References: <476133@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_criterion:_2.4.2_=E2=86=92_2.4.3?=
+Date: Fri, 02 Jan 2026 06:09:41 +0000
+Message-ID: <476134.c3704546249@nixpkgs.nixlore.dev>
+In-Reply-To: <476134@nixpkgs.nixlore.dev>
+References: <476134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476133#issuecomment-3704546230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476134#issuecomment-3704546249
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
