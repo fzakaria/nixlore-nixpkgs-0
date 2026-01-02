@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pdns: 4.9.8 -> 5.0.2
-Date: Sat, 27 Dec 2025 20:44:39 +0000
-Message-ID: <447341.merged.1766868279@nixpkgs.nixlore.dev>
-In-Reply-To: <447341@nixpkgs.nixlore.dev>
-References: <447341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] restic: add openssh to PATH, refactor
+Date: Fri, 02 Jan 2026 21:51:17 +0000
+Message-ID: <447529.c3706284322@nixpkgs.nixlore.dev>
+In-Reply-To: <447529@nixpkgs.nixlore.dev>
+References: <447529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447341
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447529#issuecomment-3706284322
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ce351ead3a652005027552ae64b20f147e0b848.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
