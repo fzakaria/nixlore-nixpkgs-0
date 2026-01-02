@@ -1,13 +1,13 @@
-From: "SkamDart" <SkamDart@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_buildkite-agent:_3.89.0_=E2=86=92_3.114.1?=
-Date: Fri, 02 Jan 2026 19:25:34 +0000
-Message-ID: <469524.closed.1767381934@nixpkgs.nixlore.dev>
-In-Reply-To: <469524@nixpkgs.nixlore.dev>
-References: <469524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rocmPackages: 6.4.3 -> 7.0.2
+Date: Fri, 02 Jan 2026 20:15:43 +0000
+Message-ID: <469378.closed.1767384943@nixpkgs.nixlore.dev>
+In-Reply-To: <469378@nixpkgs.nixlore.dev>
+References: <469378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469524
-X-GitHub-Login: SkamDart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469378
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
