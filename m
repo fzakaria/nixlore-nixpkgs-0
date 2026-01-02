@@ -1,15 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] fosrl-pangolin: 1.10.3 -> 1.13.1
-Date: Fri, 02 Jan 2026 06:05:25 +0000
-Message-ID: <476130.c3704536591@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 06:05:28 +0000
+Message-ID: <476130.closed.1767333928@nixpkgs.nixlore.dev>
 In-Reply-To: <476130@nixpkgs.nixlore.dev>
 References: <476130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476130#issuecomment-3704536591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476130
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welp, I got bamboozled again. Forgot about the breaking changes.
+Closed without merging.
