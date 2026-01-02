@@ -1,52 +1,53 @@
-From: "siphc" <ayfpan@ucla.edu>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add siphc
-Date: Fri, 02 Jan 2026 07:31:31 +0000
-Message-ID: <476153.patch.e5d12e124cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <476153@nixpkgs.nixlore.dev>
-References: <476153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shntool: fix build with GCC 15, format and remove `rec`
+Date: Fri, 02 Jan 2026 07:31:51 +0000
+Message-ID: <476145.c3704671699@nixpkgs.nixlore.dev>
+In-Reply-To: <476145@nixpkgs.nixlore.dev>
+References: <476145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476153/commits/e5d12e124cd5f35a812f7bf608282c3d12c7ea25
-X-GitHub-Login: siphc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476145#issuecomment-3704671699
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix      | 6 ++++++
- pkgs/by-name/di/discordo/package.nix | 5 ++++-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a85a897ebb48..1ad5f81deb9c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24422,6 +24422,12 @@
-     github = "siph";
-     githubId = 6619112;
-   };
-+  siphc = {
-+    name = "siphc";
-+    github = "siphc";
-+    githubId = 42943030;
-+    email = "ayfpan@ucla.edu";
-+  };
-   sir4ur0n = {
-     github = "sir4ur0n";
-     githubId = 1204125;
-diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
-index 9b198022a739..a1c23deca917 100644
---- a/pkgs/by-name/di/discordo/package.nix
-+++ b/pkgs/by-name/di/discordo/package.nix
-@@ -55,7 +55,10 @@ buildGoModule (finalAttrs: {
-     description = "Lightweight, secure, and feature-rich Discord terminal client";
-     homepage = "https://github.com/ayn2op/discordo";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ arian-d ];
-+    maintainers = with lib.maintainers; [
-+      arian-d
-+      siphc
-+    ];
-     mainProgram = "discordo";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476145`
+Commit: [`f15e77fbdb9c858dfef7b28fc1ed88210b4fd87a`](https://github.com/NixOS/nixpkgs/commit/f15e77fbdb9c858dfef7b28fc1ed88210b4fd87a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f15e77fbdb9c858dfef7b28fc1ed88210b4fd87a..pull/476145/head))
+Merge: [`6bf01dab39107e90150327834cc11dbf3bd554cf`](https://github.com/NixOS/nixpkgs/commit/6bf01dab39107e90150327834cc11dbf3bd554cf)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/20653010840
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flacon
+- shntool
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- flacon
+- shntool
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shntool
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shntool
