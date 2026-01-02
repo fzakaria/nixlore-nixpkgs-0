@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: add missing dependency playwright
-Date: Fri, 02 Jan 2026 07:00:14 +0000
-Message-ID: <467379.c3704632766@nixpkgs.nixlore.dev>
-In-Reply-To: <467379@nixpkgs.nixlore.dev>
-References: <467379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deal: 4.24.5 -> 4.24.6
+Date: Fri, 02 Jan 2026 15:13:37 +0000
+Message-ID: <467392.c3705559976@nixpkgs.nixlore.dev>
+In-Reply-To: <467392@nixpkgs.nixlore.dev>
+References: <467392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467379#issuecomment-3704632766
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467392#issuecomment-3705559976
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #466066
+Fixes #476255.
