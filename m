@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle: handle missing release version in dependencies
-Date: Fri, 02 Jan 2026 21:07:25 +0000
-Message-ID: <471661.closed.1767388045@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 21:07:26 +0000
+Message-ID: <471661.reopened.1767388046@nixpkgs.nixlore.dev>
 In-Reply-To: <471661@nixpkgs.nixlore.dev>
 References: <471661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
