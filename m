@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.125 -> 3.3.126
-Date: Fri, 02 Jan 2026 09:57:43 +0000
-Message-ID: <475345.merged.1767347863@nixpkgs.nixlore.dev>
-In-Reply-To: <475345@nixpkgs.nixlore.dev>
-References: <475345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: choose default versions in centralised way
+Date: Fri, 02 Jan 2026 10:52:10 +0000
+Message-ID: <475335.r3622919784@nixpkgs.nixlore.dev>
+In-Reply-To: <475335@nixpkgs.nixlore.dev>
+References: <475335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475345
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475335#pullrequestreview-3622919784
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dc4237f8dc5191fa0517e9343673da1c98c3377.
+Approved.
+
+LGTM
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>
