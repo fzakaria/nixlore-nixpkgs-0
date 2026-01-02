@@ -1,24 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: fix cygwin build
-Date: Fri, 02 Jan 2026 17:20:38 +0000
-Message-ID: <476257.rc2658102715@nixpkgs.nixlore.dev>
-In-Reply-To: <476257.rc2658039108@nixpkgs.nixlore.dev>
-References: <476257@nixpkgs.nixlore.dev> <476257.rc2658039108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] units: remove prePatch
+Date: Fri, 02 Jan 2026 17:23:54 +0000
+Message-ID: <476259.r3623577941@nixpkgs.nixlore.dev>
+In-Reply-To: <476259@nixpkgs.nixlore.dev>
+References: <476259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476257#discussion_r2658102715
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476259#pullrequestreview-3623577941
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-> @@ -19,6 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-cVE6McAaQovM1TZ6Mv2V8RXW2sUPtbYMd51ceUKuwHE=";
->    };
->  
-> +  patches = [
-> +    ./fix-symver-on-non-elf.patch
-> +  ];
+Approved.
 
-I simplified it based on a recent upstream change for windows and made a PR: https://github.com/besser82/libxcrypt/pull/221
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
