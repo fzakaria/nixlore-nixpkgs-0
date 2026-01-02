@@ -1,41 +1,23 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdium: 7.1.0 -> 7.1.1
-Date: Fri, 02 Jan 2026 16:24:17 +0000
-Message-ID: <476277.patch.0c833cdcc721@nixpkgs.nixlore.dev>
-In-Reply-To: <476277@nixpkgs.nixlore.dev>
-References: <476277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: make xrandr a propagated build input
+Date: Fri, 02 Jan 2026 16:25:20 +0000
+Message-ID: <476233.r3623476781@nixpkgs.nixlore.dev>
+In-Reply-To: <476233@nixpkgs.nixlore.dev>
+References: <476233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476277/commits/0c833cdcc721a4915a16f9d350e34597eff94878
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476233#pullrequestreview-3623476781
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ferdium/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-index 527a8be60df5..04270c82c848 100644
---- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-@@ -15,15 +15,15 @@ let
-     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   hash =
-     {
--      amd64-linux_hash = "sha256-84W40++U+5/kTI84vGEqAVb93TCgFPduBkhMQG0yDRo=";
--      arm64-linux_hash = "sha256-lOQW559aXXBIDuindVj8YBB8pzNAJPoTSJ70y1YnZQ4=";
-+      amd64-linux_hash = "sha256-1jXo8MMk2EEkLo0n4ICmGJteKProLYKkMF//g63frHs=";
-+      arm64-linux_hash = "sha256-jYDGVZhL0bswowm1H/4aa35lNJalil6ymV34NQM5Gfc=";
-     }
-     ."${arch}-linux_hash";
- in
- mkFranzDerivation rec {
-   pname = "ferdium";
-   name = "Ferdium";
--  version = "7.1.0";
-+  version = "7.1.1";
-   src = fetchurl {
-     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
-     inherit hash;
+Thanks!
+After excluding `xrandr` from my system, I see that `arandr` fails on master and works on this PRs.
+
+I haven't really understood when should we use `propagatedBuildInputs` over `buildInputs`, from [stdenv dependency propagation docs](https://github.com/NixOS/nixpkgs/blob/c0b0e0fddf73fd517c3471e546c0df87a42d53f4/doc/stdenv/stdenv.chapter.md#dependency-propagation-ssec-stdenv-dependencies-propagated), I see it's usually used for interpreted languages like Python and important for cross compilation.
+But why don't we need to put eg. `gtk3` into `propagatedBuildInputs` or why is `buildInputs` enough for compiled packages?
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
