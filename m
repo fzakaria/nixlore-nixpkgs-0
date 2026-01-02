@@ -1,27 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 1.0.2 -> 1.1.0; feishin: 1.1.0 -> 1.2.0
-Date: Fri, 02 Jan 2026 14:06:48 +0000
-Message-ID: <476241.c3705391229@nixpkgs.nixlore.dev>
-In-Reply-To: <476241@nixpkgs.nixlore.dev>
-References: <476241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: 1.8.9-unstable-2024-12-09 -> 1.9.6
+Date: Fri, 02 Jan 2026 14:07:14 +0000
+Message-ID: <476118.c3705392751@nixpkgs.nixlore.dev>
+In-Reply-To: <476118@nixpkgs.nixlore.dev>
+References: <476118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476241#issuecomment-3705391229
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476118#issuecomment-3705392751
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476241`
-Commit: `07321702122ea9c03ec01250605033ab71cd4274`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- feishin
+Oops, forgot when switching to release tarball after failing to use a checkout
