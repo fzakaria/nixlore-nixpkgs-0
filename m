@@ -1,15 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: fix build due to gcc15
-Date: Fri, 02 Jan 2026 08:59:26 +0000
-Message-ID: <475907.merged.1767344366@nixpkgs.nixlore.dev>
-In-Reply-To: <475907@nixpkgs.nixlore.dev>
-References: <475907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sandhole: init module
+Date: Fri, 02 Jan 2026 09:01:46 +0000
+Message-ID: <476020.rc2657096765@nixpkgs.nixlore.dev>
+In-Reply-To: <476020.patch.f40bf4bdecb1@nixpkgs.nixlore.dev>
+References: <476020@nixpkgs.nixlore.dev> <476020.patch.f40bf4bdecb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475907
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476020#discussion_r2657096765
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b246cfabd10fef3bca66c60299b4e1ea5a78737.
+> diff --git a/nixos/modules/services/networking/sandhole.nix b/nixos/modules/services/networking/sandhole.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +        description = "Sandhole - Expose HTTP/SSH/TCP services through SSH port forwarding";
+> +        wantedBy = [ "multi-user.target" ];
+> +        after = [ "network-online.target" ];
+> +        wants = [ "network-online.target" ];
+> +        serviceConfig = {
+> +          User = name;
+> +          Group = name;
+> +          ExecStart = "${lib.getExe cfg.package} ${lib.cli.toCommandLineShellGNU { } cfg.settings}";
+
+Cool, I was not aware of that function !
