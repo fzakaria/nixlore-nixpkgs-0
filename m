@@ -1,17 +1,21 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/fish: test nixos-env-preinit.fish
-Date: Fri, 02 Jan 2026 09:41:10 +0000
-Message-ID: <476081.r3622705391@nixpkgs.nixlore.dev>
-In-Reply-To: <476081@nixpkgs.nixlore.dev>
-References: <476081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: drop packages unmaintained upstream
+Date: Fri, 02 Jan 2026 10:35:52 +0000
+Message-ID: <476061.c3705051865@nixpkgs.nixlore.dev>
+In-Reply-To: <476061@nixpkgs.nixlore.dev>
+References: <476061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476081#pullrequestreview-3622705391
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061#issuecomment-3705051865
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Thanks, So you don't want me to drop:
+- `backdown`
+- `checkpwn` 
+- `codemov`
+- `codevis`
+- `crabz`
+Should we still add a warning that those packages might be deprecated and removed in the future?
