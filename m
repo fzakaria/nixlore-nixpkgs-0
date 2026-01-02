@@ -1,23 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-textobjects: 0-unstable-2025-10-31 -> 0-unstable-2025-12-27
-Date: Fri, 02 Jan 2026 11:45:44 +0000
-Message-ID: <475611.rc2657578252@nixpkgs.nixlore.dev>
-In-Reply-To: <475611.rc2655489965@nixpkgs.nixlore.dev>
-References: <475611@nixpkgs.nixlore.dev> <475611.rc2655489965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
+Date: Fri, 02 Jan 2026 12:03:37 +0000
+Message-ID: <475582.c3705188566@nixpkgs.nixlore.dev>
+In-Reply-To: <475582@nixpkgs.nixlore.dev>
+References: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475611#discussion_r2657578252
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3705188566
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -928,7 +928,7 @@ https://github.com/theHamsta/nvim-treesitter-pairs/,HEAD,
->  https://github.com/eddiebergman/nvim-treesitter-pyfold/,,
->  https://github.com/nvim-treesitter/nvim-treesitter-refactor/,,
->  https://github.com/PaterJason/nvim-treesitter-sexp/,HEAD,
-> -https://github.com/nvim-treesitter/nvim-treesitter-textobjects/,,
-> +https://github.com/nvim-treesitter/nvim-treesitter-textobjects/,main,
+> Is this updated PR acceptable if knownVulnerabilities are always set?
 
-given that the pr is still not merged yet, i think it is wiser to merge this pr as is and add the -legacy version to the -legacy plugin pr
+I also agree with @mdaniels5757 and maybe i should have explicitly said it earlier when stating the current maintenance policy: I think that we should keep `knownVulnerabilities` for now, as an user warning that this browser does not meet nixpkgs' security maintenance requirements.
+
+*Note/Edit: this is not my decision to take btw, and i happily leave it to the nixos security to decide what should be done.*
+
+Since you disagree with the current enforcement, open an issue and highlight your point on why the expectations established in https://github.com/NixOS/nixpkgs/pull/405187 are wrong to you. Otherwise, comply with them.
+
+## 
+
+I have already asked you to de-escalate the discussion but i feel like your last comment is getting back on a bad path, with accusatory remarks. I am re-iterating: stop this behavior which is inappropriate.
