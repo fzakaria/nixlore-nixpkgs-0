@@ -1,28 +1,43 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/actual: Fix access denied errors by exposing user, group and dataDir options
-Date: Fri, 02 Jan 2026 20:25:23 +0000
-Message-ID: <470256.rc2658354270@nixpkgs.nixlore.dev>
-In-Reply-To: <470256.rc2637113527@nixpkgs.nixlore.dev>
-References: <470256@nixpkgs.nixlore.dev> <470256.rc2637113527@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 22:51:45 +0000
+Message-ID: <470256.c3706416381@nixpkgs.nixlore.dev>
+In-Reply-To: <470256@nixpkgs.nixlore.dev>
+References: <470256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470256#discussion_r2658354270
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470256#issuecomment-3706416381
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/actual.nix b/nixos/modules/services/web-apps/actual.nix
-> @@ -80,12 +121,9 @@ in
->  
->        serviceConfig = {
->          ExecStart = getExe cfg.package;
-> -        DynamicUser = true;
-> -        User = "actual";
-> -        Group = "actual";
-> -        StateDirectory = "actual";
-> +        StateDirectory = cfg.settings.dataDir;
+> > May I ask you to add a small test case to `nixos/tests/actual.nix` to ensure this is working as intended? Copying the existing node is probably sufficient.
+> 
+> Sorry, what exactly do I need to add? Should I edit the existing test or add a separate one?
 
-Yep, just tested and the problem also happens on a clean machine with unpatched latest unstable. Unrelated to this PR. Seems related to sqlite, maybe an update or something.
+Basically edit the same file, leave the current node as-is and add a second one testing with a different data dir:
 
-Since it’s unrelated I’ll add the StateDir fix back.
+```
+  # ...
+
+  nodes.machine2 =
+    { ... }:
+    {
+      services.actual.enable = true;
+      # set data dir
+    };
+
+  testScript = ''
+    start_all()
+
+    machine.wait_for_open_port(3000)
+    machine.succeed("curl -fvvv -Ls http://localhost:3000/ | grep 'Actual'")
+
+    machine2.wait_for_open_port(3000)
+    machine2.succeed("curl -fvvv -Ls http://localhost:3000/ | grep 'Actual'")
+  '';
+```
+
+
+I'll review your changes in detail tomorrow
