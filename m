@@ -1,15 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xow_dongle-firmware: set sourceProvenance, remove 'with lib'
-Date: Fri, 02 Jan 2026 13:54:23 +0000
-Message-ID: <463449.c3705369846@nixpkgs.nixlore.dev>
-In-Reply-To: <463449@nixpkgs.nixlore.dev>
-References: <463449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pwntools: 4.14.1 -> 4.15.0
+Date: Fri, 02 Jan 2026 17:46:31 +0000
+Message-ID: <463162.c3705902320@nixpkgs.nixlore.dev>
+In-Reply-To: <463162@nixpkgs.nixlore.dev>
+References: <463162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463449#issuecomment-3705369846
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463162#issuecomment-3705902320
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to avoid merge conflicts, I incorporated these changes in #472163 where I also fix the package.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/451511.
