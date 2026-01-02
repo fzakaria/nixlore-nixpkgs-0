@@ -1,82 +1,120 @@
 From: "bas" <github.plated100@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyoxipng: init at 9.1.1
-Date: Fri, 02 Jan 2026 10:20:24 +0000
-Message-ID: <476193.patch.72ca6936bbb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] smoked-salmon: init at 0.9.7.4
+Date: Fri, 02 Jan 2026 10:20:25 +0000
+Message-ID: <476193.patch.ecccee04ca18@nixpkgs.nixlore.dev>
 In-Reply-To: <476193@nixpkgs.nixlore.dev>
 References: <476193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476193/commits/72ca6936bbb840ebbdda428a2e5c415bf2b2438d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476193/commits/ecccee04ca18e615c512070e4d22f0e234cdc16e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9ace99a248ad969609c1daf97e0e37c8857624f0)
+(cherry picked from commit 2e5f95719e8e3c63707185083fa1c6c3fddcd47e)
 ---
- .../python-modules/pyoxipng/default.nix       | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyoxipng/default.nix
+ pkgs/by-name/sm/smoked-salmon/package.nix | 94 +++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smoked-salmon/package.nix
 
-diff --git a/pkgs/development/python-modules/pyoxipng/default.nix b/pkgs/development/python-modules/pyoxipng/default.nix
+diff --git a/pkgs/by-name/sm/smoked-salmon/package.nix b/pkgs/by-name/sm/smoked-salmon/package.nix
 new file mode 100644
-index 000000000000..f696a8a44b1c
+index 000000000000..9c38d4fbd84c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyoxipng/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/sm/smoked-salmon/package.nix
+@@ -0,0 +1,94 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  rustPlatform,
-+  pytestCheckHook,
++  ffmpeg-headless,
++  flac,
++  lame,
++  mp3val,
++  python3Packages,
++  sox,
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "pyoxipng";
-+  version = "9.1.1";
++let
++  runtimeDeps = [
++    ffmpeg-headless
++    flac
++    lame
++    mp3val
++    sox
++  ];
++in
++python3Packages.buildPythonApplication rec {
++  pname = "smoked-salmon";
++  version = "0.9.7.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "nfrasser";
-+    repo = "pyoxipng";
-+    tag = "v${version}";
-+    hash = "sha256-aVya+0+X2p0VaWCZTxVlVUFFlqkqZ7A2lJjhxiXAgrE=";
++    owner = "smokin-salmon";
++    repo = "smoked-salmon";
++    tag = version;
++    hash = "sha256-JOwqu/Hu7BjYLo3DdL6o+9TI/OQvlgj5Xu8WQ0cujwo=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-wMCx6cujqM4q96b1mg4eovKjWmsv0FcaDBCxy0OodmA=";
-+  };
++  # Upstream tends to use very narrow version constraints
++  pythonRelaxDeps = true;
 +
-+  nativeBuildInputs = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = with python3Packages; [
++    aiohttp
++    aiohttp-jinja2
++    beautifulsoup4
++    bitstring
++    click
++    deluge-client
++    ffmpeg-python
++    filetype
++    httpx
++    humanfriendly
++    jinja2
++    msgspec
++    musicbrainzngs
++    mutagen
++    pillow
++    platformdirs
++    pycambia
++    pyoxipng
++    pyperclip
++    qbittorrent-api
++    ratelimit
++    requests
++    rich
++    send2trash
++    setuptools
++    torf
++    tqdm
++    transmission-rpc
++    unidecode
++    wheel
++  ];
 +
-+  pythonImportsCheck = [ "oxipng" ];
++  makeWrapperArgs = [
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath runtimeDeps)
++  ];
++
++  passthru = {
++    inherit runtimeDeps;
++  };
 +
 +  meta = {
-+    description = "Python wrapper for multithreaded PNG optimizer oxipng";
-+    homepage = "https://github.com/nfrasser/pyoxipng";
-+    changelog = "https://github.com/nfrasser/pyoxipng/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ undefined-landmark ];
++    description = "Toolkit for checking, editing and uploading music to Gazelle-based trackers";
++    homepage = "https://github.com/smokin-salmon/smoked-salmon";
++    license = with lib.licenses; [ asl20 ];
++    mainProgram = "salmon";
++    maintainers = with lib.maintainers; [
++      ambroisie
++      undefined-landmark
++    ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 258f4e27a14f..2ce6ef443ce8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13984,6 +13984,8 @@ self: super: with self; {
- 
-   pyoxigraph = callPackage ../development/python-modules/pyoxigraph { };
- 
-+  pyoxipng = callPackage ../development/python-modules/pyoxipng { };
-+
-   pypager = callPackage ../development/python-modules/pypager { };
- 
-   pypalazzetti = callPackage ../development/python-modules/pypalazzetti { };
