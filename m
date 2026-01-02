@@ -1,27 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{autoUpgrade,switchable-system}: introduce the concepts of switch inhibitors and reboot triggers
-Date: Fri, 02 Jan 2026 17:32:36 +0000
-Message-ID: <473282.rc2658118887@nixpkgs.nixlore.dev>
-In-Reply-To: <473282.rc2658089305@nixpkgs.nixlore.dev>
-References: <473282@nixpkgs.nixlore.dev> <473282.rc2658089305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf3: 3.19.1 -> 3.20
+Date: Fri, 02 Jan 2026 18:24:54 +0000
+Message-ID: <473494.merged.1767378294@nixpkgs.nixlore.dev>
+In-Reply-To: <473494@nixpkgs.nixlore.dev>
+References: <473494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473282#discussion_r2658118887
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473494
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -197,133 +218,205 @@ in
-> [...]
-> -          "--refresh"
-> -          "--flake ${cfg.flake}"
-> +  config = lib.mkMerge [
-> +
-> +    {
-> +      system = {
-> +        autoUpgrade.rebootTriggers = [
-> +          config.system.build.initialRamdisk
-
-Ah, we can just add `or null` then.
+Merged into master as 21a961e6339ccf14e0b922b53fc9bb47385f07f2.
