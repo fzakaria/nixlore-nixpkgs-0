@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khard: 0.20.0 -> 0.20.1
-Date: Fri, 02 Jan 2026 15:30:43 +0000
-Message-ID: <476143.c3705590994@nixpkgs.nixlore.dev>
-In-Reply-To: <476143@nixpkgs.nixlore.dev>
-References: <476143@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec-firewall-bouncer: startup at boot fails due to missing `After` systemd directive
+Date: Fri, 02 Jan 2026 15:32:00 +0000
+Message-ID: <476253.c3705593462@nixpkgs.nixlore.dev>
+In-Reply-To: <476253@nixpkgs.nixlore.dev>
+References: <476253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476143#issuecomment-3705590994
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476253#issuecomment-3705593462
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@nicomem this might be interesting to you :D Do you also need help maintaining it? I could add myself to the `crowdsec-firewall-bouncer` module. I forgot your ping in your initial PR...
