@@ -1,51 +1,22 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: init at 1.3.2
-Date: Thu, 01 Jan 2026 20:59:23 +0000
-Message-ID: <470407.c3704101579@nixpkgs.nixlore.dev>
-In-Reply-To: <470407@nixpkgs.nixlore.dev>
-References: <470407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/actual: Fix access denied errors by exposing user, group and dataDir options
+Date: Fri, 02 Jan 2026 14:21:14 +0000
+Message-ID: <470256.rc2657799821@nixpkgs.nixlore.dev>
+In-Reply-To: <470256.rc2637118270@nixpkgs.nixlore.dev>
+References: <470256@nixpkgs.nixlore.dev> <470256.rc2637118270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470407#issuecomment-3704101579
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470256#discussion_r2657799821
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/actual.nix b/nixos/modules/services/web-apps/actual.nix
+> @@ -32,6 +31,26 @@ in
+>        description = "Whether to open the firewall for the specified port.";
+>      };
+>  
+> +    user = lib.mkOption {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 470407`
-Commit: [`49ea8c3d992fe9b770ea0309de2b1415bda8b078`](https://github.com/NixOS/nixpkgs/commit/49ea8c3d992fe9b770ea0309de2b1415bda8b078) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/49ea8c3d992fe9b770ea0309de2b1415bda8b078..pull/470407/head))
-Merge: [`b9c6c60bf5ad3cf8301fe5361157db7cf6f734a0`](https://github.com/NixOS/nixpkgs/commit/b9c6c60bf5ad3cf8301fe5361157db7cf6f734a0)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/20645275832
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- proton-pass-cli
+Done, tho do note this seems to be pretty standard among nixos modules. From what I've seen, no services create the users if you set the name to anything but null or whatever they use as default.
