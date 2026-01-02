@@ -1,15 +1,40 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Package.llm: build failure in tests
-Date: Fri, 02 Jan 2026 15:42:40 +0000
-Message-ID: <476258.c3705612867@nixpkgs.nixlore.dev>
-In-Reply-To: <476258@nixpkgs.nixlore.dev>
-References: <476258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] units: remove prePatch
+Date: Fri, 02 Jan 2026 15:44:06 +0000
+Message-ID: <476259.c3705615317@nixpkgs.nixlore.dev>
+In-Reply-To: <476259@nixpkgs.nixlore.dev>
+References: <476259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476258#issuecomment-3705612867
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476259#issuecomment-3705615317
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aldoborrero @mccartykim @philiptaron you might be interested in this issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476259`
+Commit: `6e70fa992ef1b06e6465943c634780a7586dbd24`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- octavePackages.miscellaneous
+- units
+- units.info
+- units.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- octavePackages.miscellaneous
+- units
+- units.info
+- units.man
