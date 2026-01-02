@@ -1,28 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-proxy: 0.8.2 -> 0.10.0
-Date: Fri, 02 Jan 2026 19:12:42 +0000
-Message-ID: <476329.c3706057426@nixpkgs.nixlore.dev>
-In-Reply-To: <476329@nixpkgs.nixlore.dev>
-References: <476329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libwebp: disable CLI tools on MinGW
+Date: Fri, 02 Jan 2026 19:14:27 +0000
+Message-ID: <476343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476329#issuecomment-3706057426
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476343
+X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Keyruu wants to merge this PR.
+Fix MinGW cross-compilation for libwebp by disabling fragile CLI tools.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Keyruu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Keyruu is a maintainer of all touched packages.
+## Dependencies
+- #476269 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+## Changes
+
+- Disable CLI tool builds on MinGW (`-DWEBP_BUILD_ANIM_UTILS=OFF`, `-DWEBP_BUILD_CWEBP=OFF`, etc.)
+- Consumers like `gdk-pixbuf` only need the libraries, not the CLI tools
+
+## Motivation
+
+When cross-compiling libwebp to MinGW, linking CLI tools (notably `img2webp.exe`) fails with
+unresolved references to `WebPAnim*` and `WebPMux*` symbols. MSYS2 takes the same approach
+of building library-only for MinGW.
+
+The libraries themselves build and link correctly; this change only affects the optional
+CLI utilities.
+
+It depends on: `mingw-libjpeg-turbo`
+
+## Reference
+
+MSYS2 PKGBUILD: https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-libwebp
+
+## Validation
+
+### Cross build (MinGW)
+`nix build .#pkgsCross.mingwW64.libwebp --no-link -L`
+
+### Native build (regression check)
+`nix build .#libwebp --no-link -L`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (cross to mingwW64)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476343
+base-commit: fb7944c166a3b630f177938e478f0378e64ce108
