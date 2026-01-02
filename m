@@ -1,24 +1,28 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop: correct homepage
-Date: Fri, 02 Jan 2026 08:27:22 +0000
-Message-ID: <476084.rc2657056738@nixpkgs.nixlore.dev>
-In-Reply-To: <476084.patch.f9d42b00249e@nixpkgs.nixlore.dev>
-References: <476084@nixpkgs.nixlore.dev> <476084.patch.f9d42b00249e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chow-kick: fix build for GCC 15
+Date: Fri, 02 Jan 2026 08:27:41 +0000
+Message-ID: <476083.c3704742022@nixpkgs.nixlore.dev>
+In-Reply-To: <476083@nixpkgs.nixlore.dev>
+References: <476083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476084#discussion_r2657056738
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476083#issuecomment-3704742022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-> @@ -42,7 +42,7 @@ let
->  
->    meta = {
->      description = "Hierarchical note taking application with focus on building large personal knowledge bases";
-> -    homepage = "https://github.com/TriliumNext/Notes";
-> +    homepage = "https://github.com/TriliumNext/Trilium";
+@magnetophon wants to merge this PR.
 
-We also have an official website: https://triliumnotes.org
-I think it's better to use that instead of the GitHub repo.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
