@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.21.7 -> 0.23.0
-Date: Fri, 02 Jan 2026 10:32:25 +0000
-Message-ID: <476030.c3705041334@nixpkgs.nixlore.dev>
-In-Reply-To: <476030@nixpkgs.nixlore.dev>
-References: <476030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code: 0.6.5 -> 0.6.45
+Date: Fri, 02 Jan 2026 10:37:16 +0000
+Message-ID: <475975.c3705055477@nixpkgs.nixlore.dev>
+In-Reply-To: <475975@nixpkgs.nixlore.dev>
+References: <475975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476030#issuecomment-3705041334
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475975#issuecomment-3705055477
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: konradmalik is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 475975`
+Commit: [`f650e1ea9a3a9b47488244ba8f2c72748952f355`](https://github.com/NixOS/nixpkgs/commit/f650e1ea9a3a9b47488244ba8f2c72748952f355) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f650e1ea9a3a9b47488244ba8f2c72748952f355..pull/475975/head))
+Merge: [`da6ef513c13b315921b15cd2112df9594dac9973`](https://github.com/NixOS/nixpkgs/commit/da6ef513c13b315921b15cd2112df9594dac9973)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/20654006807
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- code
