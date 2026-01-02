@@ -1,54 +1,89 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splayer: 3.0.0-beta.7 -> 3.0.0-beta.8.2025
-Date: Fri, 02 Jan 2026 06:39:38 +0000
-Message-ID: <476142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splayer: 3.0.0-beta.7 -> 3.0.0-beta.8.2025
+Date: Fri, 02 Jan 2026 06:39:39 +0000
+Message-ID: <476142.patch.20d15da7ea48@nixpkgs.nixlore.dev>
+In-Reply-To: <476142@nixpkgs.nixlore.dev>
+References: <476142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476142/commits/20d15da7ea480e62f891187c12c22d008b8c6440
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/imsyy/SPlayer/releases/tag/v3.0.0-beta.8.2025
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/sp/splayer/package.nix | 27 ++++++++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476142
-base-commit: 57cfff0277d53676d7383a8657cacdea9557861c
+diff --git a/pkgs/by-name/sp/splayer/package.nix b/pkgs/by-name/sp/splayer/package.nix
+index 6add11f7cd82..6ed52fb59373 100644
+--- a/pkgs/by-name/sp/splayer/package.nix
++++ b/pkgs/by-name/sp/splayer/package.nix
+@@ -7,6 +7,9 @@
+   pnpmConfigHook,
+   nodejs,
+   electron,
++  rustPlatform,
++  cargo,
++  rustc,
+   makeWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
+@@ -14,14 +17,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "splayer";
+-  version = "3.0.0-beta.7";
++  version = "3.0.0-beta.8.2025";
+ 
+   src = fetchFromGitHub {
+     owner = "imsyy";
+     repo = "SPlayer";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = false;
+-    hash = "sha256-W4XvYQ0O3Qnr9kRxTxt21UkU5dw66ww1qpIY3ph3elE=";
++    hash = "sha256-LS9Z+dfL50ICaF8WskiKswl3LD7aSrpJHu6DY9m6ByE=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -32,13 +35,25 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_10;
+     fetcherVersion = 2;
+-    hash = "sha256-lcSecyT55hFtRFPK7xtPhSbXynGIOgKIfV5T5tDQzfA=";
++    hash = "sha256-t1pZJ7j+VyvXSTctNVg2XkoQ4CA6DlkxOlK9akDghUU=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      ;
++    hash = "sha256-LJuY9BFI+/GSckilZCXs3cw1EEG5Oy/iSljIABqsD/E=";
+   };
+ 
+   nativeBuildInputs = [
+     pnpmConfigHook
+     pnpm_10
+     nodejs
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
+     makeWrapper
+     copyDesktopItems
+   ];
+@@ -49,6 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
+     cp .env.example .env
+   '';
+ 
++  postPatch = ''
++    # Workaround for https://github.com/electron/electron/issues/31121
++    substituteInPlace electron/main/utils/native-loader.ts \
++      --replace-fail 'process.resourcesPath' "'$out/share/splayer/resources'"
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
