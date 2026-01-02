@@ -1,33 +1,31 @@
-From: "hellodword" <46193371+hellodword@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batsignal: fix build
-Date: Fri, 02 Jan 2026 12:42:08 +0000
-Message-ID: <476228.patch.edbf509c0359@nixpkgs.nixlore.dev>
-In-Reply-To: <476228@nixpkgs.nixlore.dev>
-References: <476228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-json: 0.21.0 -> 0.21.1
+Date: Fri, 02 Jan 2026 12:42:19 +0000
+Message-ID: <476213.c3705250321@nixpkgs.nixlore.dev>
+In-Reply-To: <476213@nixpkgs.nixlore.dev>
+References: <476213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476228/commits/edbf509c0359cff5a80f7822902647305cdd45b7
-X-GitHub-Login: hellodword
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476213#issuecomment-3705250321
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/batsignal/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/ba/batsignal/package.nix b/pkgs/by-name/ba/batsignal/package.nix
-index 3f41df8f6263..17b20e4acc99 100644
---- a/pkgs/by-name/ba/batsignal/package.nix
-+++ b/pkgs/by-name/ba/batsignal/package.nix
-@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   installFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=incompatible-pointer-types"
-+  ];
-+
-   meta = {
-     homepage = "https://github.com/electrickite/batsignal";
-     description = "Lightweight battery daemon written in C";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
