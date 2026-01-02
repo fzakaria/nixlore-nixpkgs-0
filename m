@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylast: 7.0.0 -> 7.0.1
-Date: Fri, 02 Jan 2026 12:40:45 +0000
-Message-ID: <476126.merged.1767357645@nixpkgs.nixlore.dev>
-In-Reply-To: <476126@nixpkgs.nixlore.dev>
-References: <476126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] osu-lazer{,-bin}: 2025.1218.0 -> 2026.102.1
+Date: Fri, 02 Jan 2026 12:41:25 +0000
+Message-ID: <476222.merged.1767357685@nixpkgs.nixlore.dev>
+In-Reply-To: <476222@nixpkgs.nixlore.dev>
+References: <476222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476126
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476222
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c024b4d9b0aecb634fa15f7aef0c1d33a559c017.
+Merged into release-25.11 as b2768fcad0b082acb753bf5a855878ceaf74c68b.
