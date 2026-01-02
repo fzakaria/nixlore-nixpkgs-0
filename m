@@ -1,81 +1,58 @@
-From: "GDBlaster" <GDBlaster@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: exegol
-Date: Fri, 02 Jan 2026 22:27:18 +0000
-Message-ID: <476392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.aiogram: fix build failure
+Date: Fri, 02 Jan 2026 22:27:36 +0000
+Message-ID: <476393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476392
-X-GitHub-Login: GDBlaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476393
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+All the tests were failing with the following:
+> DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slate...
 
-- Unstable (26.05)
+- https://github.com/NixOS/nixpkgs/issues/475732
 
-### Steps to reproduce
+## Things done
 
-Try to build the package on 26.05
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### Can Hydra reproduce this build failure?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-> Successfully built exegol-5.1.2-py3-none-any.whl
-       > Finished creating a wheel...
-       > /build/source/dist /build/source
-       > Unpacking to: unpacked/exegol-5.1.2...OK
-       > Repacking wheel as ./exegol-5.1.2-py3-none-any.whl...OK
-       > /build/source
-       > Finished executing pypaBuildPhase
-       > Running phase: pythonRuntimeDepsCheckHook
-       > Executing pythonRuntimeDepsCheck
-       > Checking runtime dependencies for exegol-5.1.2-py3-none-any.whl
-       >   - pydantic~=2.11.1 not satisfied by version 2.12.4
-```
-
-### Additional context
-
-this seems to be caused by a missing dependency
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.61, NixOS, 26.05 (Yarara), 26.05.20251211.2fbfb1d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.2+1`
- - nixpkgs: `/nix/store/3x4zykgw2993df9a4l3dqcl7la79f4hf-source`
-
-### Notify maintainers
-
-@0b11stan @charB66
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/476392
+GitHub: https://github.com/NixOS/nixpkgs/pull/476393
+base-commit: 345510395cfff01d4384f370418c44d7f1e43efd
