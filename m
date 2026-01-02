@@ -1,22 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcabber: fix compilation with GCC15 by correcting function prototypes
-Date: Fri, 02 Jan 2026 22:24:15 +0000
-Message-ID: <476382.rc2658481817@nixpkgs.nixlore.dev>
-In-Reply-To: <476382.rc2658455808@nixpkgs.nixlore.dev>
-References: <476382@nixpkgs.nixlore.dev> <476382.rc2658455808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyvlx: 0.2.26 -> 0.2.27
+Date: Fri, 02 Jan 2026 22:24:58 +0000
+Message-ID: <476242.c3706339884@nixpkgs.nixlore.dev>
+In-Reply-To: <476242@nixpkgs.nixlore.dev>
+References: <476242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476382#discussion_r2658481817
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476242#issuecomment-3706339884
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcabber/package.nix b/pkgs/by-name/mc/mcabber/package.nix
-> @@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
->        sha256 = "01bc23z0mva9l9jv587sq2r9w3diachgkmb9ad99hlzgj02fmq4v";
->        stripLen = 1;
->      })
-> +    ./mcabber-prototypes.patch
+## `nixpkgs-review` result
 
-That name sounds good, sure.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476242`
+Commit: `96b36922b699b34b23a5de531c7359f550535647`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.velux
+- python313Packages.pyvlx
+- python313Packages.pyvlx.dist
+- python314Packages.pyvlx
+- python314Packages.pyvlx.dist
