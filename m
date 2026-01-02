@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] Merge master into staging-nixos
-Date: Fri, 02 Jan 2026 15:13:03 +0000
-Message-ID: <476256.patch.f823f1544851@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nixos/lix: init (#469067)
+Date: Fri, 02 Jan 2026 15:13:04 +0000
+Message-ID: <476256.patch.2caaa3f9e297@nixpkgs.nixlore.dev>
 In-Reply-To: <476256@nixpkgs.nixlore.dev>
 References: <476256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/f823f1544851d4c7e262cab0a8f431f172653f09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/2caaa3f9e2978513c2788f0dd875b380572f238c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f823f1544851d4c7e262cab0a8f431f172653f09 is a merge and has no patch of its own.]
+[nixlore: commit 2caaa3f9e2978513c2788f0dd875b380572f238c is a merge and has no patch of its own.]
