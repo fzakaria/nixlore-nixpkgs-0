@@ -1,15 +1,15 @@
-From: "thomas725" <thomas725@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode.extensions.ms-dotnettools.csdevkit: VSCode Debugger not working/available
-Date: Mon, 29 Dec 2025 13:25:07 +0000
-Message-ID: <449679.c3696512993@nixpkgs.nixlore.dev>
-In-Reply-To: <449679@nixpkgs.nixlore.dev>
-References: <449679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] hyperion-ng: 2.0.16 -> 2.1.1
+Date: Fri, 02 Jan 2026 21:50:55 +0000
+Message-ID: <449981.c3706283831@nixpkgs.nixlore.dev>
+In-Reply-To: <449981@nixpkgs.nixlore.dev>
+References: <449981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449679#issuecomment-3696512993
-X-GitHub-Login: thomas725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449981#issuecomment-3706283831
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I might be seeing the same issue. Can't manage to setup a C# development environment on my NixOS machine.. It seems the debugger somehow breaks out of the nix-shell containing the required dotnet sdk + runtime and therefore fails to find those...
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
