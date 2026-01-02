@@ -1,56 +1,63 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [25.11] kew: 3.6.4 -> 3.7.3
-Date: Fri, 02 Jan 2026 13:39:21 +0000
-Message-ID: <476237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kew: 3.6.4 -> 3.7.2
+Date: Fri, 02 Jan 2026 13:39:22 +0000
+Message-ID: <476237.patch.f545a3166020@nixpkgs.nixlore.dev>
+In-Reply-To: <476237@nixpkgs.nixlore.dev>
+References: <476237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476237/commits/f545a316602049f5130fbeb0d46d538db928f55f
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ravachol/kew/compare/v3.6.4...v3.7.3
-Manual backport of: #472051, #475095
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit bf027f64d46f01f54fc41615f1f89a2af9b26331)
 ---
+ pkgs/by-name/ke/kew/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476237
-base-commit: c3211ab1d56ce0b67aa4fc5ac143655e6118a70d
+diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+index 418e999bcbc6..aca9a620cf03 100644
+--- a/pkgs/by-name/ke/kew/package.nix
++++ b/pkgs/by-name/ke/kew/package.nix
+@@ -9,6 +9,7 @@
+   faad2,
+   fetchFromGitHub,
+   fftwFloat,
++  gdk-pixbuf,
+   glib,
+   libogg,
+   libopus,
+@@ -33,19 +34,20 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kew";
+-  version = "3.6.4";
++  version = "3.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ravachol";
+     repo = "kew";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PhNBAy+XS1wpU91GNoRc4jume9razD03xmmUER0p8I0=";
++    hash = "sha256-MCmOd8c2owIjtXkRUso3+4C0Hj/5HoOLa97E9+21FGA=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace-fail '$(shell uname -s)' '${uppercaseFirst stdenv.hostPlatform.parsed.kernel.name}' \
+-      --replace-fail '$(shell uname -m)' '${stdenv.hostPlatform.parsed.cpu.name}'
++      --replace-fail '$(shell uname -m)' '${stdenv.hostPlatform.parsed.cpu.name}' \
++      --replace-fail 'LANGDIRPREFIX = /usr' 'LANGDIRPREFIX = ${placeholder "out"}'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -59,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fftwFloat.dev
+     chafa
+     curl.dev
++    gdk-pixbuf
+     glib.dev
+     libopus
+     opusfile
