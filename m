@@ -1,63 +1,77 @@
-From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
+From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libyuv: enable Windows builds and disable tests on MinGW
-Date: Fri, 02 Jan 2026 19:06:33 +0000
-Message-ID: <476339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libyuv: enable Windows builds and disable tests on MinGW
+Date: Fri, 02 Jan 2026 19:06:34 +0000
+Message-ID: <476339.patch.3feffe71aa65@nixpkgs.nixlore.dev>
+In-Reply-To: <476339@nixpkgs.nixlore.dev>
+References: <476339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476339/commits/3feffe71aa6586dddca016cdfedac358167a7009
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable MinGW cross-compilation for libyuv.
+The unit test binary is huge and can fail to assemble on MinGW
 
-## Changes
+("too many sections" / "file too big"). It also cannot run in cross builds.
 
-- Use build-machine CMake in cross builds
-- Gate tests/checks to native builds only (disable for cross/MinGW)
-- Allow Windows in `meta.platforms`
+Gate tests/checks to native builds, use build-machine CMake in cross builds,
 
-## Motivation
-
-libyuv's unit test binary is enormous and can fail to assemble on MinGW with errors like
-"too many sections" or "file too big". Tests also cannot run in cross builds.
-
-The library itself builds and works correctly on MinGW; this change ensures tests are
-only built and run when they can actually execute (native builds).
-
-## Reference
-
-MSYS2 PKGBUILD: https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-libyuv
-
-## Validation
-
-### Cross build (MinGW)
-`nix build .#pkgsCross.mingwW64.libyuv --no-link -L`
-
-### Native build (regression check)
-`nix build .#libyuv --no-link -L`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (cross to mingwW64)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-
+and allow Windows in meta.platforms.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476339
-base-commit: fb7944c166a3b630f177938e478f0378e64ce108
+ pkgs/by-name/li/libyuv/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/li/libyuv/package.nix b/pkgs/by-name/li/libyuv/package.nix
+index f8de345929ea..ce0184c908d8 100644
+--- a/pkgs/by-name/li/libyuv/package.nix
++++ b/pkgs/by-name/li/libyuv/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchgit,
+   cmake,
++  buildPackages,
+   libjpeg,
+   gtest,
+ }:
+@@ -23,15 +24,19 @@ stdenv.mkDerivation {
+   ];
+ 
+   nativeBuildInputs = [
+-    cmake
++    # CMake must run on the build machine in cross builds.
++    buildPackages.cmake
+   ];
+ 
+   cmakeFlags = [
+-    "-DUNIT_TEST=ON"
++    # The unit test binary is huge and can fail to assemble on MinGW
++    # ("too many sections"/"file too big"). It's also not runnable in cross builds.
++    (lib.cmakeBool "UNIT_TEST" (stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isMinGW))
+   ];
+ 
+   buildInputs = [
+     libjpeg
++  ] ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isMinGW) [
+     gtest
+   ];
+ 
+@@ -47,7 +52,7 @@ stdenv.mkDerivation {
+   # [==========] 3454 tests from 8 test suites ran.
+   # [  PASSED  ] 3376 tests.
+   # [  FAILED  ] 78 tests
+-  doCheck = !stdenv.hostPlatform.isLoongArch64;
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isLoongArch64 && !stdenv.hostPlatform.isMinGW;
+ 
+   checkPhase = ''
+     runHook preCheck
+@@ -61,7 +66,7 @@ stdenv.mkDerivation {
+     homepage = "https://chromium.googlesource.com/libyuv/libyuv";
+     description = "Open source project that includes YUV scaling and conversion functionality";
+     mainProgram = "yuvconvert";
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
+     maintainers = with lib.maintainers; [ leixb ];
+     license = lib.licenses.bsd3;
+   };
