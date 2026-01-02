@@ -1,28 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "eldondev" <eldondev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add security.run0 module
-Date: Thu, 01 Jan 2026 14:35:07 +0000
-Message-ID: <468166.c3703780612@nixpkgs.nixlore.dev>
-In-Reply-To: <468166@nixpkgs.nixlore.dev>
-References: <468166@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cdesktopenv
+Date: Fri, 02 Jan 2026 05:25:59 +0000
+Message-ID: <468235.c3704487466@nixpkgs.nixlore.dev>
+In-Reply-To: <468235@nixpkgs.nixlore.dev>
+References: <468235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468166#issuecomment-3703780612
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468235#issuecomment-3704487466
+X-GitHub-Login: eldondev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems `--setenv PATH` doesn't work at least on 258.2
-
+After some research, I was able to move past this with the following in my configuration.nix:
 ```
-[arian@framework:~/Projects/nixos-stuff]$ echo $PATH
-/run/wrappers/bin:/home/arian/.nix-profile/bin:/nix/profile/bin:/home/arian/.local/state/nix/profile/bin:/etc/profiles/per-user/arian/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
-
-[arian@framework:~/Projects/nixos-stuff]$ sudo --setenv PATH
-
-[root@framework:/home/arian/Projects/nixos-stuff]# echo $PATH
-/run/wrappers/bin:/root/.nix-profile/bin:/nix/profile/bin:/root/.local/state/nix/profile/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
-
+nixpkgs.overlays = [
+  (self: super: {
+    xinetd = super.xinetd.overrideAttrs (old:  { NIX_CFLAGS_COMPILE = "-std=gnu17"; });
+  })
+];
 ```
-
-any other env var works. but `PATH` seems to be ignored.
