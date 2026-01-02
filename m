@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2296 -> 2.0.2309
-Date: Fri, 02 Jan 2026 02:29:59 +0000
-Message-ID: <473256.merged.1767320999@nixpkgs.nixlore.dev>
-In-Reply-To: <473256@nixpkgs.nixlore.dev>
-References: <473256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys-synlig: drop
+Date: Fri, 02 Jan 2026 13:50:07 +0000
+Message-ID: <473242.c3705362155@nixpkgs.nixlore.dev>
+In-Reply-To: <473242@nixpkgs.nixlore.dev>
+References: <473242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473256
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473242#issuecomment-3705362155
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d837951e6158cedb8ed190cce13a65909b83cca.
+> Is this package actually broken or simply "unmaintained"? If it still builds, marking is as `broken` is not the right action.
+
+It's broken with newer yosys and is the only reason (after you merged my patch for silice) to not update yosys.
+
+> Also, is there an official statement from upstream stating that development has stopped? Or is your observation just based on the date of the latest commit?
+
+The last commit is from Dec 2024, and I emailed the main commiter: No answer.
+
+> If it is indeed "archived/unmaintained" AND if it does not make any sense to keep it around, then we should properly drop the package. This means removing the files and adding an entry in `pkgs/top-level/aliases.nix`.
+
+I would vote to drop it; if the maintainer steps up again it should be easily ressurected, right?
