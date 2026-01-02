@@ -1,106 +1,98 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] haskellPackages.tdlib: vendor patch from opened pr
-Date: Fri, 02 Jan 2026 22:15:59 +0000
-Message-ID: <476389.patch.04e73380470a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] haskellPackages.scat: vendor patch from opened pr
+Date: Fri, 02 Jan 2026 22:16:00 +0000
+Message-ID: <476389.patch.2b17b2081a20@nixpkgs.nixlore.dev>
 In-Reply-To: <476389@nixpkgs.nixlore.dev>
 References: <476389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/04e73380470aa5956127b9dc53ed4755d4ba863f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/2b17b2081a20c41eed43fe1c21530874bd3a234c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  |  8 +--
- ...ependencies-and-fix-build-with-aeson.patch | 61 +++++++++++++++++++
- 2 files changed, 64 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/patches/tdlib-relax-dependencies-and-fix-build-with-aeson.patch
+ .../haskell-modules/configuration-common.nix  |  5 +-
+ .../scat-fix-build-in-stackage-lts-22.patch   | 56 +++++++++++++++++++
+ 2 files changed, 57 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 07b6269bedf3..0fd91ad971b9 100644
+index 0fd91ad971b9..50fc79dcc066 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -983,11 +983,9 @@ with haskellLib;
+@@ -1555,10 +1555,7 @@ with haskellLib;
+         hash = "sha256-FLr1KfBaSYzI6MiZIBY1CkgAb5sThvvgjrSAN8EV0h4=";
+       })
+       # Fix build with vector >= 0.13, mtl >= 2.3 (https://github.com/redelmann/scat/pull/8)
+-      (fetchpatch {
+-        url = "https://github.com/redelmann/scat/compare/e8e064f7e6a152fe25a6ccd743573a16974239d0..c6a3636548d628f32d8edc73a333188ce24141a7.patch";
+-        hash = "sha256-BU4MUn/TnZHpZBlX1vDHE7QZva5yhlLTb8zwpx7UScI";
+-      })
++      ./patches/scat-fix-build-in-stackage-lts-22.patch
+     ];
+   }) super.scat;
  
-   # Group of libraries by same upstream maintainer for interacting with
-   # Telegram messenger. Bit-rotted a bit since 2020.
--  tdlib = appendPatch (fetchpatch {
--    # https://github.com/poscat0x04/tdlib/pull/3
--    url = "https://github.com/poscat0x04/tdlib/commit/8eb9ecbc98c65a715469fdb8b67793ab375eda31.patch";
--    hash = "sha256-vEI7fTsiafNGBBl4VUXVCClW6xKLi+iK53fjcubgkpc=";
--  }) (doJailbreak super.tdlib);
-+  tdlib = appendPatch ./patches/tdlib-relax-dependencies-and-fix-build-with-aeson.patch (
-+    doJailbreak super.tdlib
-+  );
-   tdlib-types = doJailbreak super.tdlib-types;
-   tdlib-gen = doJailbreak super.tdlib-gen;
-   # https://github.com/poscat0x04/language-tl/pull/1
-diff --git a/pkgs/development/haskell-modules/patches/tdlib-relax-dependencies-and-fix-build-with-aeson.patch b/pkgs/development/haskell-modules/patches/tdlib-relax-dependencies-and-fix-build-with-aeson.patch
+diff --git a/pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch b/pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch
 new file mode 100644
-index 000000000000..33daf303c0c7
+index 000000000000..f0725ff063b3
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/tdlib-relax-dependencies-and-fix-build-with-aeson.patch
-@@ -0,0 +1,61 @@
-+From fba4ef913ca01890b2c3daca414e7ec6473caf36 Mon Sep 17 00:00:00 2001
-+From: Dmitry Bogatov <serenity@kaction.cc>
-+Date: Sat, 18 Feb 2023 23:00:48 -0500
-+Subject: [PATCH 1/2] Relax dependencies to build with recent polysemy and
-+ aeson
++++ b/pkgs/development/haskell-modules/patches/scat-fix-build-in-stackage-lts-22.patch
+@@ -0,0 +1,56 @@
++From e21cc9c17b5b605b5bc0aacad66d44bbe0beb8c4 Mon Sep 17 00:00:00 2001
++From: rnhmjoj <rnhmjoj@inventati.org>
++Date: Sat, 9 Dec 2023 14:56:21 +0100
++Subject: [PATCH 1/2] update vector version
 +
 +---
-+ package.yaml | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
++ scat.cabal | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
 +
-+diff --git a/package.yaml b/package.yaml
-+index 17008b5..c0374dd 100644
-+--- a/package.yaml
-++++ b/package.yaml
-+@@ -23,12 +23,12 @@ dependencies:
-+   - base >= 4.10 && < 5
-+   - bytestring
-+   - text
-+-  - aeson >= 1.4.7 && < 1.6
-++  - aeson >= 1.4.7
-+   - containers ^>= 0.6.2.1
-+   - unordered-containers ^>= 0.2.10.0
-+   - stm ^>= 2.5.0.0
-+-  - polysemy ^>= 1.3.0.0
-+-  - polysemy-plugin ^>= 0.2.5.0
-++  - polysemy >= 1.3.0.0
-++  - polysemy-plugin >= 0.2.5.0
-+   - monad-loops
-+   - tdlib-types ^>= 0.4.0
++diff --git a/scat.cabal b/scat.cabal
++index 0e94fe6..b4e5f18 100644
++--- a/scat.cabal
+++++ b/scat.cabal
++@@ -72,7 +72,7 @@ executable scat
++                      , bytestring
++                      , optparse-applicative >= 0.5
++                      , mtl
++-                     , vector == 0.12.*
+++                     , vector == 0.13.*
++                      , ansi-terminal >= 0.6.1
 + 
++ test-suite scat-tests
++@@ -84,5 +84,5 @@ test-suite scat-tests
++                      , bytestring
++                      , optparse-applicative >= 0.5
++                      , mtl
++-                     , vector == 0.12.*
+++                     , vector == 0.13.*
++                      , ansi-terminal >= 0.6.1
 +
-+From 8eb9ecbc98c65a715469fdb8b67793ab375eda31 Mon Sep 17 00:00:00 2001
-+From: Dmitry Bogatov <serenity@kaction.cc>
-+Date: Sat, 18 Feb 2023 23:10:12 -0500
-+Subject: [PATCH 2/2] Fix build with aeson >= 2.0.0
++From c6a3636548d628f32d8edc73a333188ce24141a7 Mon Sep 17 00:00:00 2001
++From: rnhmjoj <rnhmjoj@inventati.org>
++Date: Wed, 5 Jun 2024 12:20:03 +0200
++Subject: [PATCH 2/2] =?UTF-8?q?Fix=20build=20on=20mtl=20=E2=89=A5=202.3?=
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
++mtl stopped (re)exporting some functions, causing a build error.
 +---
-+ src/TDLib/EventLoop.hs | 5 +++++
-+ 1 file changed, 5 insertions(+)
++ src/Main.hs | 1 +
++ 1 file changed, 1 insertion(+)
 +
-+diff --git a/src/TDLib/EventLoop.hs b/src/TDLib/EventLoop.hs
-+index cf7a9b4..bd90b8e 100644
-+--- a/src/TDLib/EventLoop.hs
-++++ b/src/TDLib/EventLoop.hs
-+@@ -1,3 +1,4 @@
-++{-# LANGUAGE CPP #-}
-+ {-# LANGUAGE ExistentialQuantification #-}
++diff --git a/src/Main.hs b/src/Main.hs
++index 49837ba..7f0236e 100644
++--- a/src/Main.hs
+++++ b/src/Main.hs
++@@ -9,6 +9,7 @@ import System.IO
++ import System.Exit
++ import System.Console.ANSI
++ import Control.Exception
+++import Control.Monad (when, unless)
++ import Control.Monad.Reader
 + 
-+ -- | A heavyweight TDLib effect intepreter written using event loop
-+@@ -20,7 +21,11 @@ import Control.Monad
-+ import Control.Monad.Loops
-+ import Data.Aeson
-+ import Data.ByteString.Lazy (toStrict)
-++#if MIN_VERSION_aeson(2,0,0)
-++import qualified Data.Aeson.KeyMap as HM
-++#else
-+ import qualified Data.HashMap.Strict as HM
-++#endif
-+ import Data.IntMap.Strict (IntMap)
-+ import qualified Data.IntMap.Strict as M
-+ import Data.Maybe
++ import Scat
++
