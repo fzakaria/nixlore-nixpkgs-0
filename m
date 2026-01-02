@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpvacious: 0.41 -> 0.42
-Date: Fri, 02 Jan 2026 09:05:15 +0000
-Message-ID: <476175.patch.bea2e51308f3@nixpkgs.nixlore.dev>
-In-Reply-To: <476175@nixpkgs.nixlore.dev>
-References: <476175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmlive: 5.6.0-unstable-2025-06-21 -> 5.7.0-unstable-2026-01-02
+Date: Fri, 02 Jan 2026 09:05:51 +0000
+Message-ID: <476159.c3704796690@nixpkgs.nixlore.dev>
+In-Reply-To: <476159@nixpkgs.nixlore.dev>
+References: <476159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476175/commits/bea2e51308f378caf1d3043105f4ba59a7bb0255
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476159#issuecomment-3704796690
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/mpvacious.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#476159](https://github.com/NixOS/nixpkgs/pull/476159)
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/mpvacious.nix b/pkgs/by-name/mp/mpv/scripts/mpvacious.nix
-index a515da1d6fb4..6f1a4f586645 100644
---- a/pkgs/by-name/mp/mpv/scripts/mpvacious.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/mpvacious.nix
-@@ -10,13 +10,13 @@
- 
- buildLua rec {
-   pname = "mpvacious";
--  version = "0.41";
-+  version = "0.42";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "mpvacious";
-     rev = "v${version}";
--    sha256 = "sha256-bOW9hKDZ+S+/MJmZHN6N5rcZ9h6/s0bSPagYV7Zc2Yo=";
-+    sha256 = "sha256-26GbP969b6aT6UyYDYyC01QjAnIY4wUHqGUaXBaHQZo=";
-   };
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476159`
+Commit: [`01af1af2628ae57ea3889e2aec464bda2075fc1b`](https://github.com/NixOS/nixpkgs/commit/01af1af2628ae57ea3889e2aec464bda2075fc1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01af1af2628ae57ea3889e2aec464bda2075fc1b..pull/476159/head))
+Merge: [`bfd52c6b9ce5b93b9ce0995367fa7c7974754653`](https://github.com/NixOS/nixpkgs/commit/bfd52c6b9ce5b93b9ce0995367fa7c7974754653)
+
+Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/20653993178
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dmlive
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dmlive
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dmlive
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dmlive
