@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601011 -> 0.1.202601021
-Date: Fri, 02 Jan 2026 20:23:56 +0000
-Message-ID: <476214.merged.1767385436@nixpkgs.nixlore.dev>
-In-Reply-To: <476214@nixpkgs.nixlore.dev>
-References: <476214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.dreo: 1.5.3 -> 1.6.3
+Date: Fri, 02 Jan 2026 20:24:21 +0000
+Message-ID: <476323.r3623841516@nixpkgs.nixlore.dev>
+In-Reply-To: <476323@nixpkgs.nixlore.dev>
+References: <476323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476214
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476323#pullrequestreview-3623841516
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5684ddbecfc94fc2910aa36dea86303b382a06e9.
+Approved.
+
+Reviewed-by: CodedNil <CodedNil@users.noreply.github.com>
