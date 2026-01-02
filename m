@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gungnir: 1.3.1 -> 1.4.0
-Date: Fri, 02 Jan 2026 12:48:12 +0000
-Message-ID: <474263.merged.1767358092@nixpkgs.nixlore.dev>
-In-Reply-To: <474263@nixpkgs.nixlore.dev>
-References: <474263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse-sounds-manager: 2.0.4.872 -> 2.1.1.912
+Date: Fri, 02 Jan 2026 13:06:24 +0000
+Message-ID: <474405.c3705285736@nixpkgs.nixlore.dev>
+In-Reply-To: <474405@nixpkgs.nixlore.dev>
+References: <474405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474263
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474405#issuecomment-3705285736
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68daab36c4868cb67d8b923d8ac9d1a06bef6679.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474405`
+Commit: `5a0dc2fc27dc4d11a4e928f6c7f7ebf89bfb2eaa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- muse-sounds-manager
