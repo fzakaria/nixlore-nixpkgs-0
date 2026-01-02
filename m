@@ -1,51 +1,60 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lash: drop
-Date: Fri, 02 Jan 2026 13:11:33 +0000
-Message-ID: <476232.c3705293889@nixpkgs.nixlore.dev>
-In-Reply-To: <476232@nixpkgs.nixlore.dev>
-References: <476232@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_bash_5.3p3_=E2=86=92_5.3p9?=
+Date: Fri, 02 Jan 2026 13:15:04 +0000
+Message-ID: <476234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476232#issuecomment-3705293889
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476234
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 476232`
-Commit: [`3f845bfe16cbdbada761d68b2dd056936c8f4bb7`](https://github.com/NixOS/nixpkgs/commit/3f845bfe16cbdbada761d68b2dd056936c8f4bb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f845bfe16cbdbada761d68b2dd056936c8f4bb7..pull/476232/head))
-Merge: [`1a7444bb4867fe035604903df487fa52217c45d8`](https://github.com/NixOS/nixpkgs/commit/1a7444bb4867fe035604903df487fa52217c45d8)
+### Package name
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/20658345627
+bash
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 4 packages built:
+5.3p9
 
-- hydrogen
-- jackmix
-- jackmix_jack1
-- muse
+### Nixpkgs version
 
----
-### `aarch64-linux`
+5.3p3
 
-  :white_check_mark: 4 packages built:
+### Changelog
 
-- hydrogen
-- jackmix
-- jackmix_jack1
-- muse
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/476234
