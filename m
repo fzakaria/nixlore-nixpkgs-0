@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sandhole: init module
-Date: Fri, 02 Jan 2026 09:02:16 +0000
-Message-ID: <476020.rc2657097334@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 09:02:34 +0000
+Message-ID: <476020.rc2657097712@nixpkgs.nixlore.dev>
 In-Reply-To: <476020.patch.f40bf4bdecb1@nixpkgs.nixlore.dev>
 References: <476020@nixpkgs.nixlore.dev> <476020.patch.f40bf4bdecb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476020#discussion_r2657097334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476020#discussion_r2657097712
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/sandhole.nix b/nixos/modules/services/networking/sandhole.nix
 > @@ -0,0 +1,163 @@
 > [...]
+> +          all unprivileged TCP ports (i.e. >= 1024) will be opened.
 > +          :::
 > +
 > +        '';
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +
 > +      settings = lib.mkOption {
-> +        type = types.attrsOf types.anything;
 
-I guess this is not an attribute set of anything, but an attribute set of strings.
+How about adding sensible default value ?
