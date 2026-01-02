@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
-Date: Fri, 02 Jan 2026 11:13:56 +0000
-Message-ID: <475582.c3705112073@nixpkgs.nixlore.dev>
-In-Reply-To: <475582@nixpkgs.nixlore.dev>
-References: <475582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e-search: 15.2.1 -> 15.2.3
+Date: Fri, 02 Jan 2026 11:24:35 +0000
+Message-ID: <475781.c3705128139@nixpkgs.nixlore.dev>
+In-Reply-To: <475781@nixpkgs.nixlore.dev>
+References: <475781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3705112073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475781#issuecomment-3705128139
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this updated PR acceptable if knownVulnerabilities are always set?
+@NixOS/nixpkgs-merge-bot merge
