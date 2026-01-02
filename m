@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moreutils: Create sub-packages per executable
-Date: Fri, 02 Jan 2026 17:42:14 +0000
-Message-ID: <476282.closed.1767375734@nixpkgs.nixlore.dev>
-In-Reply-To: <476282@nixpkgs.nixlore.dev>
-References: <476282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arandr: make xrandr a propagated build input
+Date: Fri, 02 Jan 2026 17:42:48 +0000
+Message-ID: <476233.merged.1767375768@nixpkgs.nixlore.dev>
+In-Reply-To: <476233@nixpkgs.nixlore.dev>
+References: <476233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476282
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476233
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 95ece6cd80750799a5a9eb83e402ae8417e2479b.
