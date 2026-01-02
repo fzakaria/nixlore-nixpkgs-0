@@ -1,53 +1,111 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu: 2509 -> 2512
-Date: Fri, 02 Jan 2026 10:27:44 +0000
-Message-ID: <476195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu: 2509 -> 2512
+Date: Fri, 02 Jan 2026 10:27:45 +0000
+Message-ID: <476195.patch.779d2421fa44@nixpkgs.nixlore.dev>
+In-Reply-To: <476195@nixpkgs.nixlore.dev>
+References: <476195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476195/commits/779d2421fa446b283635c45721c58b5c486677e0
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/do/dolphin-emu/package.nix | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476195
-base-commit: e719260ae6c2036ca59d80d1d89ebd30e0a4c5e2
+diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+index 2d5a906d5d68..3edb8c1be552 100644
+--- a/pkgs/by-name/do/dolphin-emu/package.nix
++++ b/pkgs/by-name/do/dolphin-emu/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+ 
+   # nativeBuildInputs
+   cmake,
+@@ -19,6 +18,7 @@
+   enet,
+   ffmpeg,
+   fmt,
++  glslang,
+   gtest,
+   hidapi,
+   libXdmcp,
+@@ -27,7 +27,6 @@
+   libusb1,
+   lz4,
+   lzo,
+-  mbedtls,
+   miniupnpc,
+   minizip-ng,
+   openal,
+@@ -36,6 +35,7 @@
+   sfml,
+   xxHash,
+   xz,
++  zlib-ng,
+   # linux-only
+   alsa-lib,
+   bluez,
+@@ -55,13 +55,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dolphin-emu";
+-  version = "2509";
++  version = "2512";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+     tag = finalAttrs.version;
+-    hash = "sha256-ZTNg8DRgtC1jS3MoYK1wwzjJbMkLNdkRub+KOg3NmYM=";
++    hash = "sha256-VmDhYZfYyzf08FXZTeBYmdEp9P8AugUpiOxNj8aEJqw=";
+     fetchSubmodules = true;
+     leaveDotGit = true;
+     postFetch = ''
+@@ -72,13 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/dolphin-emu/dolphin/commit/8edef722ce1aae65d5a39faf58753044de48b6e0.patch?full_index=1";
+-      hash = "sha256-QEG0p+AzrExWrOxL0qRPa+60GlL0DlLyVBrbG6pGuog=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -98,6 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+     enet
+     ffmpeg
+     fmt
++    glslang
+     gtest
+     hidapi
+     libXdmcp
+@@ -106,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libusb1
+     lz4
+     lzo
+-    mbedtls
++    #mbedtls_2 # Use vendored, as using nixpkgs' would mark the package unsafe
+     miniupnpc
+     minizip-ng
+     openal
+@@ -117,8 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+     sfml
+     xxHash
+     xz
+-    # Causes linker errors with minizip-ng, prefer vendored. Possible reason why: https://github.com/dolphin-emu/dolphin/pull/12070#issuecomment-1677311838
+-    #zlib-ng
++    zlib-ng
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
