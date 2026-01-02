@@ -1,15 +1,15 @@
-From: "steveswe" <steveswe@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnissa-horizon-client: 2506 -> 2512
-Date: Fri, 02 Jan 2026 00:10:49 +0000
-Message-ID: <473511.c3704255963@nixpkgs.nixlore.dev>
-In-Reply-To: <473511@nixpkgs.nixlore.dev>
-References: <473511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-tools: 100.13.0 -> 100.14.0
+Date: Fri, 02 Jan 2026 01:51:59 +0000
+Message-ID: <473500.c3704319732@nixpkgs.nixlore.dev>
+In-Reply-To: <473500@nixpkgs.nixlore.dev>
+References: <473500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473511#issuecomment-3704255963
-X-GitHub-Login: steveswe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473500#issuecomment-3704319732
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this be backported to 25.11 ?
+@NixOS/nixpkgs-merge-bot merge
