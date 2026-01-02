@@ -1,15 +1,15 @@
-From: "ikcii" <ikcii@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiosource: init at 1.4
-Date: Fri, 02 Jan 2026 21:30:45 +0000
-Message-ID: <473776.c3706259498@nixpkgs.nixlore.dev>
-In-Reply-To: <473776@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] docker_29: 29.1.2 -> 29.1.3
+Date: Fri, 02 Jan 2026 21:43:20 +0000
+Message-ID: <473645.c3706274643@nixpkgs.nixlore.dev>
+In-Reply-To: <473645@nixpkgs.nixlore.dev>
+References: <473645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#issuecomment-3706259498
-X-GitHub-Login: ikcii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473645#issuecomment-3706274643
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait I think I messed things up by accident there? First time interacting with code reviewing, will do my best to sort it out as soon as I find some more free time
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
