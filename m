@@ -1,74 +1,23 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: 0.100 -> 0.101
-Date: Fri, 02 Jan 2026 08:37:09 +0000
-Message-ID: <469560.r3622441666@nixpkgs.nixlore.dev>
-In-Reply-To: <469560@nixpkgs.nixlore.dev>
-References: <469560@nixpkgs.nixlore.dev>
+Subject: Re: Idea: Split moreutils into separate packages
+Date: Fri, 02 Jan 2026 16:36:33 +0000
+Message-ID: <469882.c3705740617@nixpkgs.nixlore.dev>
+In-Reply-To: <469882@nixpkgs.nixlore.dev>
+References: <469882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469560#pullrequestreview-3622441666
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469882#issuecomment-3705740617
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See draft MR above. I tried to copy the approach of `pkgs/by-name/bi/bind/package.nix`, but I'm not familiar with this pattern, and during `fixupPhase` the following happens:
 
-```console
-$ nix-build -A factor-lang
-/nix/store/mmcmwsdf476pc21ajnsgi4v31kn8b0c0-factor-lang-env-0.101
-$ tree result
-result
-├── bin
-│   └── factor
-├── lib
-│   └── factor
-│       ├── basis -> /nix/store/jqbcv6dh59gvz3cy1nj71k4w4miq0p52-factor-lang-vocabs/lib/factor/basis
-│       ├── boot.unix-x86.32.image
-│       ├── boot.unix-x86.64.image
-│       ├── core -> /nix/store/jqbcv6dh59gvz3cy1nj71k4w4miq0p52-factor-lang-vocabs/lib/factor/core
-│       ├── extra -> /nix/store/jqbcv6dh59gvz3cy1nj71k4w4miq0p52-factor-lang-vocabs/lib/factor/extra
-│       ├── factor
-│       ├── factor.image -> .factor-wrapped.image
-│       ├── ld.so.cache
-│       ├── libfactor.a
-│       ├── libfactor-ffi-test.so
-│       ├── LICENSE.txt
-│       └── README.md
-└── share
-    ├── applications
-    │   └── Factor.desktop
-    └── icons
-        └── hicolor
-            ├── 128x128
-            │   └── apps
-            │       └── factor.png
-            ├── 16x16
-            │   └── apps
-            │       └── factor.png
-            ├── 256x256
-            │   └── apps
-            │       └── factor.png
-            ├── 32x32
-            │   └── apps
-            │       └── factor.png
-            ├── 48x48
-            │   └── apps
-            │       └── factor.png
-            ├── 512x512
-            │   └── apps
-            │       └── factor.png
-            ├── 64x64
-            │   └── apps
-            │       └── factor.png
-            └── scalable
-                └── apps
-                    ├── factor.ico
-                    └── factor.svg
+> Running phase: fixupPhase
+> Moving /nix/store/a4n5pskldxnwlfc0hw432nkslb2lwrqj-moreutils-0.70-chronic/share/man to /nix/store/hdizpgzihkmcs1vm61xylkfcz0ca4nz9-moreutils-0.70/share/man
+> Removing empty /nix/store/a4n5pskldxnwlfc0hw432nkslb2lwrqj-moreutils-0.70-chronic/share/ and (possibly) its parents
+> Moving /nix/store/xdsasfskddncl4s91zpm8xp3mr33fi0y-moreutils-0.70-combine/share/man to /nix/store/hdizpgzihkmcs1vm61xylkfcz0ca4nz9-moreutils-0.70/share/man
+> mv: cannot overwrite '/nix/store/hdizpgzihkmcs1vm61xylkfcz0ca4nz9-moreutils-0.70/share/man/man1': Directory not empty
 
-27 directories, 20 files
-```
-
-Launches & has improvements to the Nix UX too
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+That is, because the first output's `share/man` is already in the `$out` directory, the second output's `share/man` collides with it.
