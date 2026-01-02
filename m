@@ -1,81 +1,129 @@
-From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
+From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libavif: fix MinGW cross build
-Date: Fri, 02 Jan 2026 20:11:43 +0000
-Message-ID: <476353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libavif: fix MinGW cross build
+Date: Fri, 02 Jan 2026 20:11:44 +0000
+Message-ID: <476353.patch.1a7a229971f0@nixpkgs.nixlore.dev>
+In-Reply-To: <476353@nixpkgs.nixlore.dev>
+References: <476353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476353/commits/1a7a229971f0b8beeaeae045ea3e3ee11687fe9e
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add MinGW/Windows cross-compilation support for libavif.
+Avoid pulling target bash via wrapper tooling in cross builds and disable apps/tests when the build machine cannot execute the produced binaries.
 
-## Dependencies
+MinGW links shared libraries via import libraries (e.g. libaom.dll.a). Teach libavif's CMake Find module not to treat those as static archives, which otherwise results in *-NOTFOUND tokens being passed to the linker.
 
-- #476339 
-- #476344 
-
-## Changes
-
-### Cross build hygiene
-- Use `buildPackages.*` for build-time tooling (`cmake`, `pkg-config`)
-- Gate `makeWrapper` usage to native builds only (cross builds don't need wrapper scripts)
-- Disable apps and tests in cross builds (can't execute target binaries on the build machine)
-
-### MinGW import library detection
-- Fix `cmake/Modules/Findaom.cmake` to recognize MinGW import libraries (`libaom.dll.a`)
-- Upstream's CMake module treats any file ending in `.a` as static, causing linker failures on MinGW with bogus `*-NOTFOUND` tokens
-
-### gdk-pixbuf loader cache updates
-- For native builds: update cache directly using `gdk-pixbuf-query-loaders`
-- For cross builds with emulator (wine): attempt cache update via emulator; make non-fatal (`|| true`) since wine may be incomplete in the build environment
-- For cross builds without emulator: skip cache update
-
-## Motivation
-
-libavif is a key component of the image processing stack. MinGW support is needed to enable Windows cross builds for applications that depend on AVIF image format support (e.g., via gdk-pixbuf).
-
-The primary blockers were:
-1. **Evaluation failure**: wrapper hooks pulled in target `bash`, which is unsupported on Windows
-2. **Build failure**: CMake's `Findaom.cmake` module misidentified MinGW import libraries as static archives
-3. **Install failure**: attempting to run target binaries directly in cross builds
-
-Reference: MSYS2 `mingw-w64-libavif` packaging
-
-This depends on `mingw-libyuv` and `mingw-gdk-pixbuf`.
-
-## Validation
-### Cross build (MinGW)
-`nix build .#pkgsCross.mingwW64.libavif --no-link -L`
-
-### Native build (regression check)
-`nix build .#libavif --no-link -L`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (cross to mingwW64)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files (library builds; apps/tests disabled in cross builds).
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When an emulator (wine) is available, update the gdk-pixbuf loaders cache via the emulator and make the step non-fatal.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476353
-base-commit: 7f85202eea1eb6e97ae362bd203c51d11559ca77
+ pkgs/by-name/li/libavif/package.nix | 69 +++++++++++++++++++++--------
+ 1 file changed, 51 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/li/libavif/package.nix b/pkgs/by-name/li/libavif/package.nix
+index f406a9974792..d0fe133fb35b 100644
+--- a/pkgs/by-name/li/libavif/package.nix
++++ b/pkgs/by-name/li/libavif/package.nix
+@@ -13,7 +13,7 @@
+   dav1d,
+   libyuv,
+   gdk-pixbuf,
+-  makeWrapper,
++  buildPackages,
+   gtest,
+ }:
+ 
+@@ -46,6 +46,18 @@ stdenv.mkDerivation rec {
+   };
+ 
+   postPatch = ''
++    # Upstream ships `Findaom.cmake` which treats any library ending with ".a"
++    # as static. On MinGW, shared libraries are linked via import libraries
++    # named like "libaom.dll.a", and treating these as static causes bogus
++    # "*-NOTFOUND" tokens to be passed to the linker (e.g.
++    # "-l_aom_dep_lib_m-NOTFOUND").
++    substituteInPlace cmake/Modules/Findaom.cmake \
++      --replace-fail \
++        '    if("''${AOM_LIBRARY}" MATCHES "\\''${CMAKE_STATIC_LIBRARY_SUFFIX}$")' \
++        '    if(WIN32 AND "''${AOM_LIBRARY}" MATCHES "\\.dll\\''${CMAKE_STATIC_LIBRARY_SUFFIX}$")
++        add_library(aom SHARED IMPORTED GLOBAL)
++    elseif("''${AOM_LIBRARY}" MATCHES "\\''${CMAKE_STATIC_LIBRARY_SUFFIX}$")'
++
+     substituteInPlace contrib/gdk-pixbuf/avif.thumbnailer.in \
+       --replace-fail '@CMAKE_INSTALL_FULL_BINDIR@/gdk-pixbuf-thumbnailer' "$out/libexec/gdk-pixbuf-thumbnailer-avif"
+ 
+@@ -62,15 +74,24 @@ stdenv.mkDerivation rec {
+     "-DAVIF_BUILD_GDK_PIXBUF=ON"
+     "-DAVIF_LIBSHARPYUV=SYSTEM"
+     "-DAVIF_LIBXML2=SYSTEM"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    # Cross builds can't run the produced binaries; keep to library/loader only.
++    "-DAVIF_BUILD_APPS=OFF"
++    "-DAVIF_BUILD_TESTS=OFF"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
+     "-DAVIF_BUILD_TESTS=ON"
+     "-DAVIF_GTEST=SYSTEM"
+   ];
+ 
+   nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    gdk-pixbuf
+-    makeWrapper
++    buildPackages.cmake
++    buildPackages.pkg-config
++  ]
++  ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [
++    # Provides the `makeWrapper` shell function (no $out/bin/makeWrapper).
++    buildPackages.makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -91,19 +112,31 @@ stdenv.mkDerivation rec {
+ 
+   env.PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = gdkPixbufModuleDir;
+ 
+-  doCheck = true;
+-
+-  postInstall = ''
+-    GDK_PIXBUF_MODULEDIR=${gdkPixbufModuleDir} \
+-    GDK_PIXBUF_MODULE_FILE=${gdkPixbufModuleFile} \
+-    gdk-pixbuf-query-loaders --update-cache
+-  ''
+-  # Cross-compiled gdk-pixbuf doesn't support thumbnailers
+-  + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+-    mkdir -p "$out/bin"
+-    makeWrapper ${gdk-pixbuf}/bin/gdk-pixbuf-thumbnailer "$out/libexec/gdk-pixbuf-thumbnailer-avif" \
+-      --set GDK_PIXBUF_MODULE_FILE ${gdkPixbufModuleFile}
+-  '';
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
++
++  postInstall =
++    lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++      GDK_PIXBUF_MODULEDIR=${gdkPixbufModuleDir} \
++      GDK_PIXBUF_MODULE_FILE=${gdkPixbufModuleFile} \
++      ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders --update-cache
++    ''
++    + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
++      # Ensure Wine (the default Windows emulator) has a writable HOME/prefix.
++      export HOME="$TMPDIR/home"
++      export WINEPREFIX="$TMPDIR/wineprefix"
++      mkdir -p "$HOME" "$WINEPREFIX"
++
++      GDK_PIXBUF_MODULEDIR=${gdkPixbufModuleDir} \
++      GDK_PIXBUF_MODULE_FILE=${gdkPixbufModuleFile} \
++      ${stdenv.hostPlatform.emulator buildPackages} ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders --update-cache || true
++    ''
++    +
++      # Cross-compiled gdk-pixbuf doesn't support thumbnailers
++      lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++        mkdir -p "$out/bin"
++        makeWrapper ${gdk-pixbuf}/bin/gdk-pixbuf-thumbnailer "$out/libexec/gdk-pixbuf-thumbnailer-avif" \
++          --set GDK_PIXBUF_MODULE_FILE ${gdkPixbufModuleFile}
++      '';
+ 
+   postFixup = ''
+     substituteInPlace $dev/lib/cmake/libavif/libavif-config.cmake \
