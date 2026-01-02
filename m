@@ -1,12 +1,12 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] webmacs: pass custom stdenv to buildPythonApplication with an override
-Date: Fri, 02 Jan 2026 22:44:52 +0000
-Message-ID: <476401.patch.4abb28013cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] xpra: pass custom stdenv to buildPythonApplication with an override
+Date: Fri, 02 Jan 2026 22:44:53 +0000
+Message-ID: <476401.patch.8d063fdf3d11@nixpkgs.nixlore.dev>
 In-Reply-To: <476401@nixpkgs.nixlore.dev>
 References: <476401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401/commits/4abb28013cdcc2811a95934f47fb66edf0ae736a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401/commits/8d063fdf3d111e913edcad43d5c0e47a7c24d8f7
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,38 @@ Content-Transfer-Encoding: 8bit
 Passing `stdenv` directly to `buildPythonPackage` or `buildPythonApplication`
 is deprecated with `oldestSupportedRelease = 2511`.
 ---
- pkgs/applications/networking/browsers/webmacs/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/xp/xpra/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
-index 737affc42bb9..a3816002a53b 100644
---- a/pkgs/applications/networking/browsers/webmacs/default.nix
-+++ b/pkgs/applications/networking/browsers/webmacs/default.nix
-@@ -7,9 +7,7 @@
-   herbstluftwm,
- }:
+diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
+index fd921eb40923..b2344e9477aa 100644
+--- a/pkgs/by-name/xp/xpra/package.nix
++++ b/pkgs/by-name/xp/xpra/package.nix
+@@ -48,7 +48,7 @@
+   withHtml ? true,
+   xpra-html5,
+   udevCheckHook,
+-}@args:
++}:
  
--mkDerivationWith python3Packages.buildPythonApplication rec {
--  inherit stdenv;
--
-+mkDerivationWith (python3Packages.buildPythonApplication.override { inherit stdenv; }) rec {
-   pname = "webmacs";
-   version = "0.8";
+ let
+   inherit (python3.pkgs) cython buildPythonApplication;
+@@ -86,14 +86,15 @@ let
+     mkdir -p $out/include $out/lib/pkgconfig
+     substituteAll ${cudaPackages.libnvjpeg.dev}/share/pkgconfig/nvjpeg.pc $out/lib/pkgconfig/nvjpeg.pc
+   '';
++  effectiveBuildPythonApplication = buildPythonApplication.override {
++    stdenv = if withNvenc then cudaPackages.backendStdenv else stdenv;
++  };
+ in
+-buildPythonApplication rec {
++effectiveBuildPythonApplication rec {
+   pname = "xpra";
+   version = "6.3.6";
    format = "setuptools";
+ 
+-  stdenv = if withNvenc then cudaPackages.backendStdenv else args.stdenv;
+-
+   src = fetchFromGitHub {
+     owner = "Xpra-org";
+     repo = "xpra";
