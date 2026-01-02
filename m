@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix or-as-identifier
-Date: Fri, 02 Jan 2026 00:20:35 +0000
-Message-ID: <475723.c3704262842@nixpkgs.nixlore.dev>
-In-Reply-To: <475723@nixpkgs.nixlore.dev>
-References: <475723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgdboop: fix build
+Date: Fri, 02 Jan 2026 00:40:33 +0000
+Message-ID: <475718.c3704277056@nixpkgs.nixlore.dev>
+In-Reply-To: <475718@nixpkgs.nixlore.dev>
+References: <475718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475723#issuecomment-3704262842
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475718#issuecomment-3704277056
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't see a strong reason to deprecate tbh, but if there is one sure
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475718`
+Commit: `65ccb28169956a578527c484fc48eb754e0c671f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sgdboop
