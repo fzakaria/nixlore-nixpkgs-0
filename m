@@ -1,51 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-json: 0.21.0 -> 0.21.1
-Date: Fri, 02 Jan 2026 12:12:20 +0000
-Message-ID: <476213.c3705203004@nixpkgs.nixlore.dev>
-In-Reply-To: <476213@nixpkgs.nixlore.dev>
-References: <476213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-tuwunel: 1.4.8 -> 1.4.9.1
+Date: Fri, 02 Jan 2026 12:16:59 +0000
+Message-ID: <476200.c3705211188@nixpkgs.nixlore.dev>
+In-Reply-To: <476200@nixpkgs.nixlore.dev>
+References: <476200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476213#issuecomment-3705203004
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476200#issuecomment-3705211188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@scvalex wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: scvalex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: scvalex is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 476213`
-Commit: [`847fe27a536370d09f8752cc9d651139f3af3e20`](https://github.com/NixOS/nixpkgs/commit/847fe27a536370d09f8752cc9d651139f3af3e20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/847fe27a536370d09f8752cc9d651139f3af3e20..pull/476213/head))
-Merge: [`11d338277037c77590315ea9ab83ffd03d54d0f7`](https://github.com/NixOS/nixpkgs/commit/11d338277037c77590315ea9ab83ffd03d54d0f7)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/20657440771
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-json
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-json
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-json
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dprint-plugins.dprint-plugin-json
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
