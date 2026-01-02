@@ -1,70 +1,66 @@
-From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
+From: "Jarrad Hope" <jarrad@logos.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gperftools: avoid pthread benchmarks on MinGW
-Date: Fri, 02 Jan 2026 16:14:11 +0000
-Message-ID: <476270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gperftools: avoid pthread benchmarks on MinGW
+Date: Fri, 02 Jan 2026 16:14:12 +0000
+Message-ID: <476270.patch.59b4ef94e154@nixpkgs.nixlore.dev>
+In-Reply-To: <476270@nixpkgs.nixlore.dev>
+References: <476270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476270/commits/59b4ef94e1546f3420d17a16548637a56090aace
 X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix MinGW cross-compilation by disabling benchmark programs that require pthreads.
+The benchmark sources unconditionally include <pthread.h> and are not gated
+for MinGW builds.
 
-## Changes
-
-The benchmark sources (`benchmark/binary_trees.cc` and others) unconditionally include `<pthread.h>`, which is not available on MinGW in a usable form for the benchmark harness.
-
-This PR:
-- Adds `./mingw-disable-benchmarks.patch` to skip building benchmark programs on MinGW
-- The core gperftools library remains fully buildable and functional
-
-The patch wraps the benchmark build rules in `Makefile.am` with `if !MINGW ... endif` conditionals.
-
-## Reference
-
-MSYS2 PKGBUILD: [mingw-w64-gperftools](https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-gperftools)
-
-## Validation
-
-### Cross build (MinGW)
-`nix build .#pkgsCross.mingwW64.gperftools --no-link -L`
-
-### Native build (regression check)
-`nix build .#gperftools --no-link -L`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (cross to mingwW64)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Apply ./mingw-disable-benchmarks.patch on MinGW to skip building the
+benchmark programs (the core library remains buildable).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476270
-base-commit: dd3662ec56b7f6456fbd36e76aefee4d7ccabf12
+ .../gperftools/mingw-disable-benchmarks.patch | 21 +++++++++++++++++++
+ pkgs/by-name/gp/gperftools/package.nix        |  3 +++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/gp/gperftools/mingw-disable-benchmarks.patch
+
+diff --git a/pkgs/by-name/gp/gperftools/mingw-disable-benchmarks.patch b/pkgs/by-name/gp/gperftools/mingw-disable-benchmarks.patch
+new file mode 100644
+index 000000000000..647faee4ec47
+--- /dev/null
++++ b/pkgs/by-name/gp/gperftools/mingw-disable-benchmarks.patch
+@@ -0,0 +1,21 @@
++diff --git a/Makefile.am b/Makefile.am
++index 52d5e2b..62b8ae6 100644
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -523,6 +523,8 @@ debugallocation_test_LDADD = libtcmalloc_debug.la libgtest.la
++ 
++ endif WITH_DEBUGALLOC
++ 
+++if !MINGW
+++
++ noinst_LTLIBRARIES += librun_benchmark.la
++ librun_benchmark_la_SOURCES = \
++ 	benchmark/run_benchmark.cc
++@@ -552,8 +554,7 @@ binary_trees_shared_SOURCES = benchmark/binary_trees.cc
++ binary_trees_shared_LDFLAGS = $(TCMALLOC_FLAGS) $(AM_LDFLAGS)
++ binary_trees_shared_LDADD = libtcmalloc_minimal.la
++ 
++-if !MINGW
++ if WITH_HEAP_PROFILER_OR_CHECKER
++ 
++ noinst_PROGRAMS += malloc_bench_shared_full
+diff --git a/pkgs/by-name/gp/gperftools/package.nix b/pkgs/by-name/gp/gperftools/package.nix
+index 5dc08804834a..a5888096c827 100644
+--- a/pkgs/by-name/gp/gperftools/package.nix
++++ b/pkgs/by-name/gp/gperftools/package.nix
+@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://src.fedoraproject.org/rpms/gperftools/raw/88ce8ee43a12b1a8146781a1b4d9abbd8df8af0e/f/gperftools-2.17-disable-generic-dynamic-tls.patch";
+       hash = "sha256-IOLUf9mCEA+fVSJKU94akcnXTIm7+t+S9cjBHsEDwFA=";
+     })
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    ./mingw-disable-benchmarks.patch
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook ];
