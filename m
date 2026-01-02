@@ -1,31 +1,59 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.grpclib: enable darwin networking
-Date: Fri, 02 Jan 2026 02:43:11 +0000
-Message-ID: <476105.patch.07e50c8a1956@nixpkgs.nixlore.dev>
-In-Reply-To: <476105@nixpkgs.nixlore.dev>
-References: <476105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binaryen: fix build on aarch64/riscv64 with gcc15
+Date: Fri, 02 Jan 2026 03:02:31 +0000
+Message-ID: <476106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476105/commits/07e50c8a19565f277dc98b0674d0ecc8ae774d7f
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476106
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpclib/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Upstream PR: https://github.com/WebAssembly/binaryen/pull/8094
 
-diff --git a/pkgs/development/python-modules/grpclib/default.nix b/pkgs/development/python-modules/grpclib/default.nix
-index bb01d67bddf3..675f3f95439e 100644
---- a/pkgs/development/python-modules/grpclib/default.nix
-+++ b/pkgs/development/python-modules/grpclib/default.nix
-@@ -44,6 +44,8 @@ buildPythonPackage rec {
-     certifi
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "grpclib" ];
- 
-   meta = {
+Hydra log: https://hydra.nixos.org/build/317974762/nixlog/1
+
+Tracking: https://github.com/NixOS/nixpkgs/issues/475479
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476106
+base-commit: 477a044d0af83e5fea6d6b8e1cf8e41d16907738
