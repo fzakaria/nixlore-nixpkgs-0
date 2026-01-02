@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "lorinder" <lorinder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua51Packages.luarocks_bootstrap: 3.12.2 -> 3.13.0
-Date: Fri, 02 Jan 2026 12:51:58 +0000
-Message-ID: <475655.c3705264447@nixpkgs.nixlore.dev>
-In-Reply-To: <475655@nixpkgs.nixlore.dev>
-References: <475655@nixpkgs.nixlore.dev>
+Subject: Re: rawtherapee: Crash on startup
+Date: Fri, 02 Jan 2026 13:06:43 +0000
+Message-ID: <475835.c3705286205@nixpkgs.nixlore.dev>
+In-Reply-To: <475835@nixpkgs.nixlore.dev>
+References: <475835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475655#issuecomment-3705264447
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475835#issuecomment-3705286205
+X-GitHub-Login: lorinder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto this version supports Lua 5.5, see https://github.com/NixOS/nixpkgs/pull/473564#issuecomment-3688169231
+I can now confirm that applying the relevant patch from said bug report, <https://raw.githubusercontent.com/digitalcarp/RawTherapee/ded5d0cd297bbb9df8b17a5062de0fa72630c60f/patch/0001-Fix-static-init-order-fiasco-crashes.patch> fixes the problem for me.
