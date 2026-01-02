@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-hack: 0.6.39 -> 0.6.40
-Date: Fri, 02 Jan 2026 22:59:41 +0000
-Message-ID: <476396.merged.1767394781@nixpkgs.nixlore.dev>
-In-Reply-To: <476396@nixpkgs.nixlore.dev>
-References: <476396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.36.1 -> 2.36.2
+Date: Fri, 02 Jan 2026 23:01:46 +0000
+Message-ID: <476374.merged.1767394906@nixpkgs.nixlore.dev>
+In-Reply-To: <476374@nixpkgs.nixlore.dev>
+References: <476374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476396
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476374
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18b86c118b6737d9c139645a5ee5a10b492ed45c.
+Merged into master as 4f66edf40e63f008042cfa4227fa721890b1b308.
