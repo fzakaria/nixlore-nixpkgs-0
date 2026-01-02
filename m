@@ -1,51 +1,28 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.11] kew: 3.6.4 -> 3.7.3
-Date: Fri, 02 Jan 2026 13:52:43 +0000
-Message-ID: <476237.c3705367185@nixpkgs.nixlore.dev>
-In-Reply-To: <476237@nixpkgs.nixlore.dev>
-References: <476237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] umami: update fetchPnpmDeps.fetcherVersion to 3
+Date: Fri, 02 Jan 2026 13:53:20 +0000
+Message-ID: <476185.c3705368146@nixpkgs.nixlore.dev>
+In-Reply-To: <476185@nixpkgs.nixlore.dev>
+References: <476185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476237#issuecomment-3705367185
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476185#issuecomment-3705368146
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@diogotcorreia wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: diogotcorreia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: diogotcorreia is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 476237`
-Commit: [`65ec6e990620f99bd4bf22fc2f337575d6b515c5`](https://github.com/NixOS/nixpkgs/commit/65ec6e990620f99bd4bf22fc2f337575d6b515c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65ec6e990620f99bd4bf22fc2f337575d6b515c5..pull/476237/head))
-Merge: [`c477969b3e21e7520b1ac51abeb0c057cb520bc4`](https://github.com/NixOS/nixpkgs/commit/c477969b3e21e7520b1ac51abeb0c057cb520bc4)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/20659059869
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kew
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kew
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
