@@ -1,38 +1,57 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprpaper: 0.8.0 -> 0.8.1
-Date: Fri, 02 Jan 2026 22:46:06 +0000
-Message-ID: <476402.patch.189cb2911c6f@nixpkgs.nixlore.dev>
-In-Reply-To: <476402@nixpkgs.nixlore.dev>
-References: <476402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dfu-programmer: 0.7.2 -> 1.1.0
+Date: Fri, 02 Jan 2026 22:46:42 +0000
+Message-ID: <476376.c3706405411@nixpkgs.nixlore.dev>
+In-Reply-To: <476376@nixpkgs.nixlore.dev>
+References: <476376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476402/commits/189cb2911c6f593bf0943018a73e1c9c360057a7
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476376#issuecomment-3706405411
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprpaper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyprpaper/package.nix b/pkgs/by-name/hy/hyprpaper/package.nix
-index 06cdffc47b7c..0ab6330f93d0 100644
---- a/pkgs/by-name/hy/hyprpaper/package.nix
-+++ b/pkgs/by-name/hy/hyprpaper/package.nix
-@@ -36,13 +36,13 @@
- 
- gcc15Stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprpaper";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprpaper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5h8HbO71r+QD94WZ/Xm3K0X706+x5c+/96daRpL/0zo=";
-+    hash = "sha256-RDeDDRgmMnmEKJalIovpXKu9urHuCvH8tHP4RsplyXs=";
-   };
- 
-   prePatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476376`
+Commit: [`871c7448ffdda432fe6623a8251ad01dc583718b`](https://github.com/NixOS/nixpkgs/commit/871c7448ffdda432fe6623a8251ad01dc583718b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/871c7448ffdda432fe6623a8251ad01dc583718b..pull/476376/head))
+Merge: [`9ae580dbc25bbde3bf146ec3edf9d800c887df39`](https://github.com/NixOS/nixpkgs/commit/9ae580dbc25bbde3bf146ec3edf9d800c887df39)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/20667912011
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- dfu-programmer
+- qmk
+- qmk.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- dfu-programmer
+- qmk
+- qmk.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dfu-programmer
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- dfu-programmer
+- qmk
+- qmk.dist
