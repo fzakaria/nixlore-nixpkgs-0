@@ -1,33 +1,34 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.torchao: disable failing test on x86_64-darwin
-Date: Fri, 02 Jan 2026 23:09:59 +0000
-Message-ID: <476411.patch.794f6592bb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.torchao: add sarahec as maintainer
+Date: Fri, 02 Jan 2026 23:10:00 +0000
+Message-ID: <476411.patch.99063277dfb0@nixpkgs.nixlore.dev>
 In-Reply-To: <476411@nixpkgs.nixlore.dev>
 References: <476411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476411/commits/794f6592bb3662e2700da60ffa87745f85de84ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476411/commits/99063277dfb07a7d5a8330aad12c3f0246da4b38
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd81525292dfa6fb5646285e17edc552402295ff)
+(cherry picked from commit 5f095d936ef8fc235590f0194a464725f567dc7f)
 ---
- pkgs/development/python-modules/torchao/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/torchao/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
-index f0f8311f8077..3bb3bdce12d8 100644
+index 3bb3bdce12d8..9c394142f1f8 100644
 --- a/pkgs/development/python-modules/torchao/default.nix
 +++ b/pkgs/development/python-modules/torchao/default.nix
-@@ -203,6 +203,9 @@ buildPythonPackage rec {
-     "test_int8_weight_only_quant_with_freeze_0_cpu"
-     "test_int8_weight_only_quant_with_freeze_1_cpu"
-     "test_int8_weight_only_quant_with_freeze_2_cpu"
-+
-+    # Illegal instruction in subclass_4bit.py::dequantize
-+    "test_subclass_slice"
-   ];
- 
-   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -223,6 +223,9 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pytorch/ao";
+     changelog = "https://github.com/pytorch/ao/releases/tag/v${version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ GaetanLepage ];
++    maintainers = with lib.maintainers; [
++      GaetanLepage
++      sarahec
++    ];
+   };
+ }
