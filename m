@@ -1,32 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "ikcii" <ikcii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_5: init at 5.5.0
-Date: Fri, 02 Jan 2026 19:26:56 +0000
-Message-ID: <473564.c3706079840@nixpkgs.nixlore.dev>
-In-Reply-To: <473564@nixpkgs.nixlore.dev>
-References: <473564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiosource: init at 1.4
+Date: Fri, 02 Jan 2026 21:25:59 +0000
+Message-ID: <473776.c3706253684@nixpkgs.nixlore.dev>
+In-Reply-To: <473776@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473564#issuecomment-3706079840
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#issuecomment-3706253684
+X-GitHub-Login: ikcii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build on aarch64-darwin seems to be failing:
-> 
-> ```
->        > Undefined symbols for architecture arm64:
->        >   "_luaG_getfuncline", referenced from:
->        >       _PrintFunction in luac.o
->        >   "_luaU_dump", referenced from:
->        >       _pmain in luac.o
->        > ld: symbol(s) not found for architecture arm64
->        > clang: error: linker command failed with exit code 1 (use -v to see invocation)
->        > make[2]: *** [Makefile:69: luac] Error 1
->        > make[2]: Leaving directory '/nix/var/nix/builds/nix-79414-586306885/lua-5.5.0/src'
->        > make[1]: *** [Makefile:129: macosx] Error 2
->        > make[1]: Leaving directory '/nix/var/nix/builds/nix-79414-586306885/lua-5.5.0/src'
->        > make: *** [Makefile:55: macosx] Error 2
-> ```
-
-Fixed. Patch needed to be re-created for the Lua 5.5 source.
+Got it, I'll change it into a patch sometime next week. Sorry for the slow reply, got a bit busy around New Year's and I'm slightly behind on my Bachelor's Thesis, and then on top of that my main PC was hit with a y2k event and stopped POSTing randomly right after midnight perfectly as 2026 started...
