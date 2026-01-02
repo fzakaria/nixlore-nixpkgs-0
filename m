@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 1.14.10 -> 1.14.12
-Date: Fri, 02 Jan 2026 09:02:24 +0000
-Message-ID: <476117.c3704790482@nixpkgs.nixlore.dev>
-In-Reply-To: <476117@nixpkgs.nixlore.dev>
-References: <476117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.22.4 -> 0.22.5
+Date: Fri, 02 Jan 2026 09:02:25 +0000
+Message-ID: <476162.c3704790504@nixpkgs.nixlore.dev>
+In-Reply-To: <476162@nixpkgs.nixlore.dev>
+References: <476162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476117#issuecomment-3704790482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476162#issuecomment-3704790504
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+@ljxfstorm wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,8 +22,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+- :white_check_mark: ljxfstorm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ljxfstorm is a maintainer of all touched packages.
 
 :heavy_check_mark: Enabled Auto Merge (#306934)
 
