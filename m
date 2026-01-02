@@ -1,23 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trilium-desktop: correct homepage
-Date: Fri, 02 Jan 2026 08:35:00 +0000
-Message-ID: <476084.rc2657065794@nixpkgs.nixlore.dev>
-In-Reply-To: <476084.rc2657056738@nixpkgs.nixlore.dev>
-References: <476084@nixpkgs.nixlore.dev> <476084.rc2657056738@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 08:45:42 +0000
+Message-ID: <476084.r3622451056@nixpkgs.nixlore.dev>
+In-Reply-To: <476084@nixpkgs.nixlore.dev>
+References: <476084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476084#discussion_r2657065794
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476084#pullrequestreview-3622451056
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-> @@ -42,7 +42,7 @@ let
->  
->    meta = {
->      description = "Hierarchical note taking application with focus on building large personal knowledge bases";
-> -    homepage = "https://github.com/TriliumNext/Notes";
-> +    homepage = "https://github.com/TriliumNext/Trilium";
+Approved.
 
-updated
+Reviewed-by: eliandoran <eliandoran@users.noreply.github.com>
