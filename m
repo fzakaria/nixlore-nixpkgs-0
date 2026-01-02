@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hatchet: 0.7.2 -> 0.8.8
-Date: Fri, 02 Jan 2026 01:59:57 +0000
-Message-ID: <476100.patch.3bae846fcb4a@nixpkgs.nixlore.dev>
-In-Reply-To: <476100@nixpkgs.nixlore.dev>
-References: <476100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: drop packages unmaintained upstream
+Date: Fri, 02 Jan 2026 02:12:13 +0000
+Message-ID: <476061.c3704333055@nixpkgs.nixlore.dev>
+In-Reply-To: <476061@nixpkgs.nixlore.dev>
+References: <476061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476100/commits/3bae846fcb4aacc987ec2788cd159550b37fa449
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061#issuecomment-3704333055
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hatchet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Great!
 
-diff --git a/pkgs/by-name/ha/hatchet/package.nix b/pkgs/by-name/ha/hatchet/package.nix
-index 281bb09bdb71..bfc75f53be96 100644
---- a/pkgs/by-name/ha/hatchet/package.nix
-+++ b/pkgs/by-name/ha/hatchet/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hatchet";
--  version = "0.7.2";
-+  version = "0.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "simagix";
-     repo = "hatchet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L7n5qR6Ijs5wC4ITq6at8EznkiKEceUJgYJyeSoWFWY=";
-+    hash = "sha256-KoDiioIimktbA3SWHbLM+WAKdEb60cmkuqLw5WNgVRI=";
-   };
- 
--  vendorHash = "sha256-5YzrxSB/3tKxE1ObAnx1lbIc+Zlufc6wIJuDQqCcRKc=";
-+  vendorHash = "sha256-qZH6+zXcyHg7+KkQjtsZWHpIr0n22R4gH9uzGuFU5CY=";
- 
-   ldflags = [
-     "-s"
+I would prefer more bulk PRs over adding more to this one: smaller PRs are easier to review.
+
+I didn't comment on this because it's not worth your time to have you go back and fix it on this PR, but two nits about the alias/error messages for those future PRs:
+* The first letter of the names of months should be capitalized (e.g. "September")
+* Ideally the messages would specify that the package is being dropped because *upstream* maintenance is lacking (as opposed to Nixpkgs maintainenence). Just saying "it has been unmaintained upstream" instead of "it has been unmaintained" would be perfect.
