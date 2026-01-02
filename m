@@ -1,51 +1,51 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "Rickyxrc" <Rickyxrc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.46.1 -> 0.46.3
-Date: Fri, 02 Jan 2026 01:33:52 +0000
-Message-ID: <476053.c3704308759@nixpkgs.nixlore.dev>
-In-Reply-To: <476053@nixpkgs.nixlore.dev>
-References: <476053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build with gcc15
+Date: Fri, 02 Jan 2026 01:43:49 +0000
+Message-ID: <475996.c3704314849@nixpkgs.nixlore.dev>
+In-Reply-To: <475996@nixpkgs.nixlore.dev>
+References: <475996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476053#issuecomment-3704308759
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475996#issuecomment-3704314849
+X-GitHub-Login: Rickyxrc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 476053`
-Commit: [`50a2498996a65a76365cba3e9703a7cd02817486`](https://github.com/NixOS/nixpkgs/commit/50a2498996a65a76365cba3e9703a7cd02817486) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50a2498996a65a76365cba3e9703a7cd02817486..pull/476053/head))
-Merge: [`2a873e791cb248354ee35b5d027f19b06248485f`](https://github.com/NixOS/nixpkgs/commit/2a873e791cb248354ee35b5d027f19b06248485f)
-
-Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/20646266545
+Command: `nixpkgs-review pr 475996`
+Commit: `58d057e6133fe425c367a2a41bb6912c97fe4b7a`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- pyrefly
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pyrefly
+- cargo-spellcheck
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+Error logs: `aarch64-darwin`
 
-- pyrefly
+cargo-spellcheck
+<pre>  MACOSX_DEPLOYMENT_TARGET = Some(14.0)
+  HOST = Some(aarch64-apple-darwin)
+  cargo:rerun-if-env-changed=CXXFLAGS
+  CXXFLAGS = None
+  cargo:rerun-if-env-changed=HOST_CXXFLAGS
+  HOST_CXXFLAGS = None
+  cargo:rerun-if-env-changed=CXXFLAGS_aarch64_apple_darwin
+  CXXFLAGS_aarch64_apple_darwin = None
+  cargo:rerun-if-env-changed=CXXFLAGS_aarch64-apple-darwin
+  CXXFLAGS_aarch64-apple-darwin = None
+  cargo:warning=Inherited flag &quot;-fno-omit-frame-pointer&quot; is not supported by the currently used CC
+  cargo:warning=error: invalid argument &#x27;-std=gnu17&#x27; not allowed with &#x27;C++&#x27;
 
----
-### `aarch64-darwin` (sandbox = relaxed)
+  --- stderr
 
-  :white_check_mark: 1 package built:
+  error occurred in cc-rs: command did not execute successfully (status code exit status: 1): env -u IPHONEOS_DEPLOYMENT_TARGET LC_ALL=&quot;C&quot; &quot;/nix/store/8yy15sk3826gb00zp44xxrm8by9i3ia0-clang-wrapper-21.1.7/bin/c++&quot; &quot;-O3&quot; &quot;-ffunction-sections&quot; &quot;-fdata-sections&quot; &quot;-fPIC&quot; &quot;-gdwarf-2&quot; &quot;-fno-omit-frame-pointer&quot; &quot;-arch&quot; &quot;arm64&quot; &quot;-mmacosx-version-min=14.0&quot; &quot;-Wall&quot; &quot;-Wextra&quot; &quot;-DBUILDING_LIBHUNSPELL=1&quot; &quot;-o&quot; &quot;/nix/var/nix/builds/nix-3990-2744708906/source/target/aarch64-apple-darwin/release/build/hunspell-sys-24f7cee7d014572d/out/94493110a8168039-affentry.o&quot; &quot;-c&quot; &quot;vendor/src/hunspell/affentry.cxx&quot;
 
-- pyrefly
+warning: build failed, waiting for other jobs to finish...</pre>
