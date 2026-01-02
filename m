@@ -1,57 +1,75 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "Lu Wang" <rebmit@rebmit.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmlive: 5.6.0-unstable-2025-06-21 -> 5.7.0-unstable-2026-01-02
-Date: Fri, 02 Jan 2026 08:21:51 +0000
-Message-ID: <476159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmlive: 5.6.0-unstable-2025-06-21 -> 5.7.0-unstable-2026-01-02
+Date: Fri, 02 Jan 2026 08:21:52 +0000
+Message-ID: <476159.patch.01af1af2628a@nixpkgs.nixlore.dev>
+In-Reply-To: <476159@nixpkgs.nixlore.dev>
+References: <476159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476159/commits/01af1af2628ae57ea3889e2aec464bda2075fc1b
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/THMonster/dmlive/compare/485eae06737530360c0e6f6415c62791767d595b...47b06e57fc0fa9cf888f7c054f776a73d65e77ce
-
-See also the release notes at https://github.com/THMonster/Revda/releases/tag/5.7.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/dm/dmlive/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476159
-base-commit: 6e56af8a0532d7a3055279edc2b19d50ab77c04d
+diff --git a/pkgs/by-name/dm/dmlive/package.nix b/pkgs/by-name/dm/dmlive/package.nix
+index 928260641c6e..a301ddd61701 100644
+--- a/pkgs/by-name/dm/dmlive/package.nix
++++ b/pkgs/by-name/dm/dmlive/package.nix
+@@ -7,8 +7,7 @@
+   makeWrapper,
+   openssl,
+   mpv,
+-  ffmpeg_6,
+-  nodejs,
++  ffmpeg,
+ }:
+ 
+ let
+@@ -20,16 +19,16 @@ in
+ 
+ rustPlatform.buildRustPackage {
+   pname = "dmlive";
+-  version = "5.6.0-unstable-2025-06-21";
++  version = "5.7.0-unstable-2026-01-02";
+ 
+   src = fetchFromGitHub {
+     owner = "THMonster";
+     repo = "dmlive";
+-    rev = "485eae06737530360c0e6f6415c62791767d595b"; # no tag
+-    hash = "sha256-0JjPZPtAtbxdh0HDycWHEonZggBcoqv5SJUnhKzXNIk=";
++    rev = "47b06e57fc0fa9cf888f7c054f776a73d65e77ce"; # no tag
++    hash = "sha256-Q1QOJZ6VW65MG0wzJAgW9p4mF6a48qYRdDaeQyDTbk8=";
+   };
+ 
+-  cargoHash = "sha256-B1v9m4Nn5wXMbNBlh7+A8zBejJ0tHdqvSXVpRz+wC5g=";
++  cargoHash = "sha256-hRJ81Opxh3tHHZAVTXzQKTmv+psbeGW1KHyoRBfnnWI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -44,8 +43,7 @@ rustPlatform.buildRustPackage {
+     wrapProgram "$out/bin/dmlive" --suffix PATH : "${
+       lib.makeBinPath [
+         mpv
+-        ffmpeg_6
+-        nodejs
++        ffmpeg
+       ]
+     }"
+     install -Dm644 ${desktop} $out/share/applications/dmlive-mime.desktop
+@@ -58,6 +56,9 @@ rustPlatform.buildRustPackage {
+     homepage = "https://github.com/THMonster/dmlive";
+     license = lib.licenses.mit;
+     mainProgram = "dmlive";
+-    maintainers = with lib.maintainers; [ nickcao ];
++    maintainers = with lib.maintainers; [
++      nickcao
++      rebmit
++    ];
+   };
+ }
