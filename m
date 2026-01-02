@@ -1,49 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-ai-generativelanguage: adjust dependencies
-Date: Fri, 02 Jan 2026 23:38:17 +0000
-Message-ID: <476421.patch.3ec403ac1fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <476421@nixpkgs.nixlore.dev>
-References: <476421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pulumi-aws: fix version in pyproject.toml
+Date: Fri, 02 Jan 2026 23:40:23 +0000
+Message-ID: <476422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476421/commits/3ec403ac1fb788593baee9781a2ef5dbdda5aad7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476422
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #476410
----
- .../google-ai-generativelanguage/default.nix               | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/google-ai-generativelanguage/default.nix b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-index 600828a9000f..5d88dedcd2b5 100644
---- a/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-+++ b/pkgs/development/python-modules/google-ai-generativelanguage/default.nix
-@@ -3,9 +3,9 @@
-   buildPythonPackage,
-   fetchPypi,
-   google-api-core,
-+  google-auth,
-   google-cloud-testutils,
-   grpcio,
--  grpcio-status,
-   mock,
-   proto-plus,
-   protobuf,
-@@ -29,11 +29,12 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     google-api-core
-+    google-auth
-     grpcio
--    grpcio-status
-     proto-plus
-     protobuf
--  ];
-+  ]
-+  ++ google-api-core.optional-dependencies.grpc;
- 
-   nativeCheckInputs = [
-     google-cloud-testutils
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476422
+base-commit: e19d29661482f5386f59cde3b24cfce2c477ef0d
