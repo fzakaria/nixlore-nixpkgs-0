@@ -1,41 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mcp: update postPatch
-Date: Fri, 02 Jan 2026 20:46:20 +0000
-Message-ID: <476364.patch.fa82e35cff84@nixpkgs.nixlore.dev>
-In-Reply-To: <476364@nixpkgs.nixlore.dev>
-References: <476364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.20.0 -> 0.21.0
+Date: Fri, 02 Jan 2026 20:47:16 +0000
+Message-ID: <476352.merged.1767386836@nixpkgs.nixlore.dev>
+In-Reply-To: <476352@nixpkgs.nixlore.dev>
+References: <476352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476364/commits/fa82e35cff84e48b3fff7b58b4eae9b8f7f994fc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476352
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcp/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index 1a0519f1e2ed..9df48a47c598 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -52,15 +52,10 @@ buildPythonPackage rec {
-     hash = "sha256-fSQCvKaNMeCzguM2tcTJJlAeZQmzSJmbfEK35D8pQcs=";
-   };
- 
-+  # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
-+  # testing this on macOS under load.
-   postPatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
--    # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
--    # testing this on macOS under load.
--    substituteInPlace \
--      "tests/client/test_stdio.py" \
--      "tests/server/fastmcp/test_integration.py" \
--      "tests/shared/test_ws.py" \
--      "tests/shared/test_sse.py" \
--      "tests/shared/test_streamable_http.py" \
-+    substituteInPlace tests/client/test_stdio.py \
-       --replace-fail "time.sleep(0.1)" "time.sleep(1)"
-   '';
- 
+Merged into master as 1851202d42b0bfc7faf85d72260391f2e2516048.
