@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: 0.283 -> 0.284
-Date: Fri, 02 Jan 2026 12:28:42 +0000
-Message-ID: <476137.r3623047290@nixpkgs.nixlore.dev>
-In-Reply-To: <476137@nixpkgs.nixlore.dev>
-References: <476137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2025-12-23 -> 0-unstable-2025-12-29
+Date: Fri, 02 Jan 2026 12:29:45 +0000
+Message-ID: <476196.r3623048613@nixpkgs.nixlore.dev>
+In-Reply-To: <476196@nixpkgs.nixlore.dev>
+References: <476196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476137#pullrequestreview-3623047290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476196#pullrequestreview-3623048613
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
