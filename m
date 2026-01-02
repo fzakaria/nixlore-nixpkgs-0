@@ -1,15 +1,19 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 12.2.0 -> 12.3.0
-Date: Fri, 02 Jan 2026 18:14:36 +0000
-Message-ID: <476313.c3705968041@nixpkgs.nixlore.dev>
-In-Reply-To: <476313@nixpkgs.nixlore.dev>
-References: <476313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "nixos/auto-upgrade: fix for systems without initrd/kernel"
+Date: Fri, 02 Jan 2026 18:17:41 +0000
+Message-ID: <476320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476313#issuecomment-3705968041
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476320
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Reverts NixOS/nixpkgs#476316
+
+Didn't work, will revert this + original change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476320
+base-commit: d3d42f40a4397d0257560f9fc81a0a5a6a4ec84e
