@@ -1,39 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] haskellPackages.splitmix: vendor patch from opened pr
-Date: Fri, 02 Jan 2026 22:16:05 +0000
-Message-ID: <476389.patch.7fadc19a57d0@nixpkgs.nixlore.dev>
-In-Reply-To: <476389@nixpkgs.nixlore.dev>
-References: <476389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/autoUpgrade: re-introduce reboot triggers
+Date: Fri, 02 Jan 2026 22:17:39 +0000
+Message-ID: <476361.rc2658474783@nixpkgs.nixlore.dev>
+In-Reply-To: <476361.rc2658459465@nixpkgs.nixlore.dev>
+References: <476361@nixpkgs.nixlore.dev> <476361.rc2658459465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476389/commits/7fadc19a57d04a0c3eec21b0d37b324fba6bb12d
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476361#discussion_r2658474783
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix | 5 +----
- .../patches/splitmix-update-ghcjs-condition.patch            | 0
- 2 files changed, 1 insertion(+), 4 deletions(-)
- create mode 100644 pkgs/development/haskell-modules/patches/splitmix-update-ghcjs-condition.patch
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -114,6 +114,27 @@ in
+> [...]
+> +        default = [ ];
+> +        description = ''
+> +          List of derivations that will cause an auto-reboot when changed when
+> +          {option}`system.autoUpgrade.allowReboot` is set to true.
+> +        '';
+> +        defaultText = lib.literalExpression ''
+> +          [
+> +            (config.system.build.initialRamdisk or null)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-index 3d2268de643f..11aa6345dfac 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
-@@ -60,10 +60,7 @@ with haskellLib;
-   ];
- 
-   # https://github.com/haskellari/splitmix/pull/75
--  splitmix = appendPatch (pkgs.fetchpatch {
--    url = "https://github.com/haskellari/splitmix/commit/7ffb3158f577c48ab5de774abea47767921ef3e9.patch";
--    sha256 = "sha256-n2q4FGf/pPcI1bhb9srHjHLzaNVehkdN6kQgL0F4MMg=";
--  }) super.splitmix;
-+  splitmix = appendPatch ./pathces/splitmix-update-ghcjs-condition.patch super.splitmix;
- 
-   # See https://gitlab.haskell.org/ghc/ghc/-/issues/26019#note_621324, without this flag the build OOMs
-   SHA = haskellLib.appendConfigureFlag "--ghc-option=-fignore-interface-pragmas" super.SHA;
-diff --git a/pkgs/development/haskell-modules/patches/splitmix-update-ghcjs-condition.patch b/pkgs/development/haskell-modules/patches/splitmix-update-ghcjs-condition.patch
-new file mode 100644
-index 000000000000..e69de29bb2d1
+Yes, I took them out in the actual value below, but didn't see that they were also repeated here. I'll take those out too.
