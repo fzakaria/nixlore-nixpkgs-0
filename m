@@ -1,27 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages: several fixes
-Date: Fri, 02 Jan 2026 18:28:54 +0000
-Message-ID: <475389.rc2658207952@nixpkgs.nixlore.dev>
-In-Reply-To: <475389@nixpkgs.nixlore.dev>
-References: <475389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redlib: Make into modular service
+Date: Fri, 02 Jan 2026 18:28:59 +0000
+Message-ID: <475372.rc2658208130@nixpkgs.nixlore.dev>
+In-Reply-To: <475372.patch.b45307bdcf55@nixpkgs.nixlore.dev>
+References: <475372@nixpkgs.nixlore.dev> <475372.patch.b45307bdcf55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475389#discussion_r2658207952
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475372#discussion_r2658208130
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rembg/default.nix b/pkgs/development/python-modules/rembg/default.nix
-> @@ -83,7 +84,18 @@ buildPythonPackage rec {
+> diff --git a/nixos/modules/services/misc/redlib.nix b/nixos/modules/services/misc/redlib.nix
+> @@ -39,121 +28,47 @@ in
 > [...]
-> -  nativeCheckInputs = lib.optionals withCli [ versionCheckHook ];
-> +  nativeCheckInputs =
-> +    lib.optionals
-> +      (
-> +        withCli
-> +
-> +        # RuntimeError: cannot cache function '_make_tree': no locator available for file
-> +        # '{{storeDir}}/lib/python3.13/site-packages/pymatting/util/kdtree.py'
+> +          ]
+> +      )
+> +      [
+> +        "package"
+> +        "address"
+> +        "port"
+> +        "settings"
+> +      ];
 
-Doesn't this mean we should mark the package broken on Darwin?
+Tech debt / missing feature in module system: make this automatic when the path leads to an option tree instead of a single option.
+(no action required here)
