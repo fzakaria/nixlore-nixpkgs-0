@@ -1,13 +1,13 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.argh: fix build failure
-Date: Fri, 02 Jan 2026 08:52:00 +0000
-Message-ID: <476170.c3704774762@nixpkgs.nixlore.dev>
-In-Reply-To: <476170@nixpkgs.nixlore.dev>
-References: <476170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-wifi-hotspot: fix build with gcc 15
+Date: Fri, 02 Jan 2026 08:52:52 +0000
+Message-ID: <476171.c3704775813@nixpkgs.nixlore.dev>
+In-Reply-To: <476171@nixpkgs.nixlore.dev>
+References: <476171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476170#issuecomment-3704774762
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476171#issuecomment-3704775813
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,48 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 476170`
-Commit: [`4c97f4197861ecada414d7880b85751af8196d73`](https://github.com/NixOS/nixpkgs/commit/4c97f4197861ecada414d7880b85751af8196d73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c97f4197861ecada414d7880b85751af8196d73..pull/476170/head))
-Merge: [`1a9250cb7d28ad309d033313952692f7977c9f1c`](https://github.com/NixOS/nixpkgs/commit/1a9250cb7d28ad309d033313952692f7977c9f1c)
+Command: `nixpkgs-review pr 476171`
+Commit: [`ab4cfc85b54adbac38ac89a1dfd8735db62de642`](https://github.com/NixOS/nixpkgs/commit/ab4cfc85b54adbac38ac89a1dfd8735db62de642) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab4cfc85b54adbac38ac89a1dfd8735db62de642..pull/476171/head))
+Merge: [`2f215ab14964b9da9e84dfde4bca6760fcbf8f31`](https://github.com/NixOS/nixpkgs/commit/2f215ab14964b9da9e84dfde4bca6760fcbf8f31)
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/20654242932
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/20654307886
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.argh
-- python313Packages.argh.dist
-- python314Packages.argh
-- python314Packages.argh.dist
+- linux-wifi-hotspot
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.argh
-- python313Packages.argh.dist
-- python314Packages.argh
-- python314Packages.argh.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.argh
-- python313Packages.argh.dist
-- python314Packages.argh
-- python314Packages.argh.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.argh
-- python313Packages.argh.dist
-- python314Packages.argh
-- python314Packages.argh.dist
+- linux-wifi-hotspot
