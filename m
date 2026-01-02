@@ -1,55 +1,44 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-wifi-hotspot: fix build with gcc 15
-Date: Fri, 02 Jan 2026 08:47:28 +0000
-Message-ID: <476171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-wifi-hotspot: fix build with gcc 15
+Date: Fri, 02 Jan 2026 08:47:29 +0000
+Message-ID: <476171.patch.27f73850ce56@nixpkgs.nixlore.dev>
+In-Reply-To: <476171@nixpkgs.nixlore.dev>
+References: <476171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476171/commits/27f73850ce5617b1ba41141cc120fc76042df366
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Resolves #476152. Related to #475479.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/linux-wifi-hotspot/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476171
-base-commit: 3170825fe3a465a52f6d114d9eeff44c85e6e0ed
+diff --git a/pkgs/by-name/li/linux-wifi-hotspot/package.nix b/pkgs/by-name/li/linux-wifi-hotspot/package.nix
+index 4f10506fc3e3..2eda4a32df4d 100644
+--- a/pkgs/by-name/li/linux-wifi-hotspot/package.nix
++++ b/pkgs/by-name/li/linux-wifi-hotspot/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   which,
+   pkg-config,
+   glib,
+@@ -50,6 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [ "out" ];
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/lakinduakash/linux-wifi-hotspot/commit/a3fce4b3ee9371eeb7b300fa7e9f291d93986db3.patch";
++      hash = "sha256-tvWoYvQELYVq1Cr6NG+9kafYFHZloNMuOvaPeIbYlSI=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace ./src/scripts/Makefile \
+       --replace "etc" "$out/etc"
