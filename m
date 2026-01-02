@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-tools: 100.13.0 -> 100.14.0
-Date: Fri, 02 Jan 2026 02:29:59 +0000
-Message-ID: <473500.merged.1767320999@nixpkgs.nixlore.dev>
-In-Reply-To: <473500@nixpkgs.nixlore.dev>
-References: <473500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: avoid leaking zfs list into journald log
+Date: Fri, 02 Jan 2026 03:36:07 +0000
+Message-ID: <473450.merged.1767324967@nixpkgs.nixlore.dev>
+In-Reply-To: <473450@nixpkgs.nixlore.dev>
+References: <473450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d81fe6b731e9ddd4933d9dd2e1ab81ebac6e5ed.
+Merged into master as 8cda383d1cf75ff51b7f7ed599a559d1d3030e57.
