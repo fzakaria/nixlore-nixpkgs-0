@@ -1,23 +1,21 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Idea: Split moreutils into separate packages
-Date: Fri, 02 Jan 2026 16:36:33 +0000
-Message-ID: <469882.c3705740617@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jan 2026 17:13:25 +0000
+Message-ID: <469882.c3705831181@nixpkgs.nixlore.dev>
 In-Reply-To: <469882@nixpkgs.nixlore.dev>
 References: <469882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469882#issuecomment-3705740617
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469882#issuecomment-3705831181
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See draft MR above. I tried to copy the approach of `pkgs/by-name/bi/bind/package.nix`, but I'm not familiar with this pattern, and during `fixupPhase` the following happens:
+> moreutils' `parallel` conflicts with GNU Parallel, and the debugging+workaround is non-trivial
 
-> Running phase: fixupPhase
-> Moving /nix/store/a4n5pskldxnwlfc0hw432nkslb2lwrqj-moreutils-0.70-chronic/share/man to /nix/store/hdizpgzihkmcs1vm61xylkfcz0ca4nz9-moreutils-0.70/share/man
-> Removing empty /nix/store/a4n5pskldxnwlfc0hw432nkslb2lwrqj-moreutils-0.70-chronic/share/ and (possibly) its parents
-> Moving /nix/store/xdsasfskddncl4s91zpm8xp3mr33fi0y-moreutils-0.70-combine/share/man to /nix/store/hdizpgzihkmcs1vm61xylkfcz0ca4nz9-moreutils-0.70/share/man
-> mv: cannot overwrite '/nix/store/hdizpgzihkmcs1vm61xylkfcz0ca4nz9-moreutils-0.70/share/man/man1': Directory not empty
+We have `meta.priority` for this, which moreutils currently doesn't appear to be using.
 
-That is, because the first output's `share/man` is already in the `$out` directory, the second output's `share/man` collides with it.
+> Similar to how other compound packages (like coreutils and GNOME) have variants or partial packages
+
+Not really? We don't do one output or package per coreutils program.  We do program-specific outputs in certain situations where it's demonstrably helpful (e.g. util-linux), but usually with a much stronger justification than this.
