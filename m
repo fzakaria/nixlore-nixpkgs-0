@@ -1,54 +1,46 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/firewall-nftables: fix multicast ping
-Date: Fri, 02 Jan 2026 15:12:33 +0000
-Message-ID: <476256.patch.2ec19a64cc2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] wolfssl: 5.8.2 -> 5.8.4
+Date: Fri, 02 Jan 2026 15:12:34 +0000
+Message-ID: <476256.patch.b4bdc1b3773e@nixpkgs.nixlore.dev>
 In-Reply-To: <476256@nixpkgs.nixlore.dev>
 References: <476256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/2ec19a64cc2d4e5dcf0c85bc855f12a1a6576e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/b4bdc1b3773e487a577b57b4daaf91157fa47026
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can currently observe that pinging the multicast IPv6 address ff02::1
-does not work as expected. This is because conntrack is marking the
-ICMPv6 replies as invalid and thus is dropping them.
+Fixes CVE-2025-12888, CVE-2025-11936, CVE-2025-11935, CVE-2025-11934,
+CVE-2025-11933, CVE-2025-11931, CVE-2025-11932 and CVE-2025-12889.
 
-This can behaviour can be seen with these commands:
-1. Get handle of the rule above the conntrack rule:
-   ```
-   nft -a list ruleset inet
-   ```
-2. Insert a rule to log all packets marked as invalid by conntrack:
-   ```
-   nft insert rule inet nixos-fw \
-     input position <handle> ct state invalid \
-     log prefix \"ct invalid: \"
-   ```
-3. Starting pinging ff02::1 and observe dmesg
+Fixes #470470
+Fixes #470471
 
-This change adds a rule to allow all ICMPv6 echo replies (type 129)
-before the conntrack rule starts taking action.
-
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
+Changes:
+https://github.com/wolfSSL/wolfssl/releases/tag/v5.8.4-stable
 ---
- nixos/modules/services/networking/firewall-nftables.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
-index a22fc29d35ff..093160e78dbf 100644
---- a/nixos/modules/services/networking/firewall-nftables.nix
-+++ b/nixos/modules/services/networking/firewall-nftables.nix
-@@ -117,6 +117,10 @@ in
-           ifaceSet != ""
-         ) ''iifname { ${ifaceSet} } accept comment "trusted interfaces"''}
+diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
+index b85e2c2016e0..e904c4dfefcc 100644
+--- a/pkgs/by-name/wo/wolfssl/package.nix
++++ b/pkgs/by-name/wo/wolfssl/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wolfssl-${variant}";
+-  version = "5.8.2";
++  version = "5.8.4";
  
-+        # Multicast ICMPv6 echo replies get marked as invalid by conntrack.
-+        # Accept them before conntrack to avoid dropped replies.
-+        icmpv6 type echo-reply accept
-+
-         # Some ICMPv6 types like NDP is untracked
-         ct state vmap {
-           invalid : drop,
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     tag = "v${finalAttrs.version}-stable";
+-    hash = "sha256-rWBfpI6tdpKvQA/XdazBvU5hzyai5PtKRBpM4iplZDU=";
++    hash = "sha256-vfJKmDdM0r591t5GnuSS7NyiUYXCQOTKbWLVydB3N9s=";
+   };
+ 
+   postPatch = ''
