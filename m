@@ -1,55 +1,40 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wl-kbptr: 0.4.0 -> 0.4.1
-Date: Fri, 02 Jan 2026 10:23:00 +0000
-Message-ID: <476194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wl-kbptr: 0.4.0 -> 0.4.1
+Date: Fri, 02 Jan 2026 10:23:01 +0000
+Message-ID: <476194.patch.cb48e446cfb7@nixpkgs.nixlore.dev>
+In-Reply-To: <476194@nixpkgs.nixlore.dev>
+References: <476194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476194/commits/cb48e446cfb71d8af7d1aa2af5f17e00578fc6c7
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #475446
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/wl/wl-kbptr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476194
-base-commit: 74a6c30612152d8b186f55f9c8b998f978afd6eb
+diff --git a/pkgs/by-name/wl/wl-kbptr/package.nix b/pkgs/by-name/wl/wl-kbptr/package.nix
+index dd52dfcb01df..99acf8635be1 100644
+--- a/pkgs/by-name/wl/wl-kbptr/package.nix
++++ b/pkgs/by-name/wl/wl-kbptr/package.nix
+@@ -16,7 +16,7 @@
+ }:
+ let
+   pname = "wl-kbptr";
+-  version = "0.4.0";
++  version = "0.4.1";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+     owner = "moverest";
+     repo = "wl-kbptr";
+     tag = "v${version}";
+-    hash = "sha256-4ZxiRlIcVpYT9AzMguqzuZ5p7lZbH/m7ZX839tsCgMU=";
++    hash = "sha256-Z0ECLxkJChGe2ggwFRuKJj+J6+KcTAlZclqdvBzZDzs=";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
