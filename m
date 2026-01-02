@@ -1,52 +1,162 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] mdbook: 0.4.52 -> 0.5.1
-Date: Fri, 02 Jan 2026 15:12:38 +0000
-Message-ID: <476256.patch.f19b523d5c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixVersions: apply mdbook 0.5 support patches
+Date: Fri, 02 Jan 2026 15:12:39 +0000
+Message-ID: <476256.patch.9163ecb93ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <476256@nixpkgs.nixlore.dev>
 References: <476256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/f19b523d5c05d4f58256924cc8b05a7406127fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476256/commits/9163ecb93ed0bed7b38ca5b4010dc73162d0a86e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/md/mdbook/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 117 ++++++++++++------
+ 1 file changed, 78 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index 6a21c8180575..010aabc320d4 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -8,7 +8,7 @@
-   installShellFiles,
- }:
- let
--  version = "0.4.52";
-+  version = "0.5.1";
- in
- rustPlatform.buildRustPackage rec {
-   inherit version;
-@@ -18,18 +18,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = "mdBook";
-     tag = "v${version}";
--    hash = "sha256-a3GSMz1+8Ve5cp4x1NjBlsCU/wMC4Jl3/H9qx7+1XlI=";
-+    hash = "sha256-t7Qou3H6dlO97puWQGkPlyb0jjpGoYCrz041iZWWL/s=";
-   };
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 877ab89b4a8e..382971ff4db5 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -136,33 +136,56 @@ lib.makeExtensible (
+         version = "2.28.5";
+         hash = "sha256-oIfAHxO+BCtHXJXLHBnsKkGl1Pw+Uuq1PwNxl+lZ+Oc=";
+         self_attribute_name = "nix_2_28";
++        patches = [
++          (fetchpatch2 {
++            name = "nix-2.28-14764-mdbook-0.5-support.patch";
++            url = "https://github.com/NixOS/nix/commit/5a64138e862fe364e751c5c286e8db8c466aaee7.patch";
++            hash = "sha256-K5TNroqSRH9j7vSzWw/6/b19mu7q+J5XPTDvJ3xVWlE=";
++          })
++        ];
+       };
  
--  cargoHash = "sha256-wvTixSVHXglJM+nBMulZNZKF8pZfNd2G8Z+1PlAWmpk=";
--
--  patches = [
--    (fetchpatch2 {
--      name = "fix-rust-1.91-tests.patch";
--      url = "https://github.com/rust-lang/mdBook/commit/841c68d05e763b031524a2b4d679f033cd15e64c.patch?full_index=1";
--      hash = "sha256-KDQhmFX2TWamtdyssFL69MP3vg9LABb+bF8/7vaFsew=";
--    })
--  ];
-+  cargoHash = "sha256-bJr0u025syrP/LGgIbXD0mRvQrvnnOntiaAfr/9tQ90=";
+-      nixComponents_2_29 = nixDependencies.callPackage ./modular/packages.nix rec {
+-        version = "2.29.2";
+-        inherit maintainers teams;
+-        otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
+-        src = fetchFromGitHub {
+-          owner = "NixOS";
+-          repo = "nix";
+-          tag = version;
+-          hash = "sha256-50p2sG2RFuRnlS1/Vr5et0Rt+QDgfpNE2C2WWRztnbQ=";
+-        };
+-      };
++      nixComponents_2_29 =
++        (nixDependencies.callPackage ./modular/packages.nix rec {
++          version = "2.29.2";
++          inherit maintainers teams;
++          otherSplices = generateSplicesForNixComponents "nixComponents_2_29";
++          src = fetchFromGitHub {
++            owner = "NixOS";
++            repo = "nix";
++            tag = version;
++            hash = "sha256-50p2sG2RFuRnlS1/Vr5et0Rt+QDgfpNE2C2WWRztnbQ=";
++          };
++        }).appendPatches
++          [
++            (fetchpatch2 {
++              name = "nix-2.29-14763-mdbook-0.5-support.patch";
++              url = "https://github.com/NixOS/nix/commit/0501ae1e4965549cbf1314e471f92f4226e46ef1.patch";
++              hash = "sha256-w8WQfWxMtprDLoZUhrCm4zr6xZXKhoIirq3la0Y7/wU=";
++            })
++          ];
  
-   nativeBuildInputs = [ installShellFiles ];
+       nix_2_29 = addTests "nix_2_29" self.nixComponents_2_29.nix-everything;
+ 
+-      nixComponents_2_30 = nixDependencies.callPackage ./modular/packages.nix rec {
+-        version = "2.30.3";
+-        inherit maintainers teams;
+-        otherSplices = generateSplicesForNixComponents "nixComponents_2_30";
+-        src = fetchFromGitHub {
+-          owner = "NixOS";
+-          repo = "nix";
+-          tag = version;
+-          hash = "sha256-kBuwzMgIE9Tmve0Rpp+q+YCsE2mw9d62M/950ViWeJ0=";
+-        };
+-      };
++      nixComponents_2_30 =
++        (nixDependencies.callPackage ./modular/packages.nix rec {
++          version = "2.30.3";
++          inherit maintainers teams;
++          otherSplices = generateSplicesForNixComponents "nixComponents_2_30";
++          src = fetchFromGitHub {
++            owner = "NixOS";
++            repo = "nix";
++            tag = version;
++            hash = "sha256-kBuwzMgIE9Tmve0Rpp+q+YCsE2mw9d62M/950ViWeJ0=";
++          };
++        }).appendPatches
++          [
++            (fetchpatch2 {
++              name = "nix-2.30-14695-mdbook-0.5-support.patch";
++              url = "https://github.com/NixOS/nix/commit/5cbd7856de0a9c13351f98e32a1e26d0854d87fd.patch";
++              hash = "sha256-w8WQfWxMtprDLoZUhrCm4zr6xZXKhoIirq3la0Y7/wU=";
++            })
++          ];
+ 
+       nix_2_30 = addTests "nix_2_30" self.nixComponents_2_30.nix-everything;
+ 
+@@ -179,27 +202,43 @@ lib.makeExtensible (
+           };
+         }).appendPatches
+           (
+-            # issues on darwin: https://github.com/NixOS/nixpkgs/pull/468208#issuecomment-3626314109
+-            lib.optional stdenv.isLinux (fetchpatch2 {
+-              name = "nix-2.31-14240-sri-error-message.patch";
+-              url = "https://github.com/NixOS/nix/commit/56751b1cd2c4700c71c545f2246adf602c97fdf5.patch";
+-              hash = "sha256-CerSBAI+H2RqPp9jsCP0QIM2rZYx3yBZHVVUAztgc18=";
+-            })
++            [
++              (fetchpatch2 {
++                name = "nix-2.31-14692-mdbook-0.5-support.patch";
++                url = "https://github.com/NixOS/nix/commit/a4f5f365090980a6eeb2ef483e49c04bdefd71a8.patch";
++                hash = "sha256-GOWZtHSzHovnD8iUknr61bo7y85i0BKdw3kVBGDfBX0=";
++              })
++            ]
++            ++
++              # issues on darwin: https://github.com/NixOS/nixpkgs/pull/468208#issuecomment-3626314109
++              lib.optional stdenv.isLinux (fetchpatch2 {
++                name = "nix-2.31-14240-sri-error-message.patch";
++                url = "https://github.com/NixOS/nix/commit/56751b1cd2c4700c71c545f2246adf602c97fdf5.patch";
++                hash = "sha256-CerSBAI+H2RqPp9jsCP0QIM2rZYx3yBZHVVUAztgc18=";
++              })
+           );
+ 
+       nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
+ 
+-      nixComponents_2_32 = nixDependencies.callPackage ./modular/packages.nix rec {
+-        version = "2.32.4";
+-        inherit (self.nix_2_31.meta) maintainers teams;
+-        otherSplices = generateSplicesForNixComponents "nixComponents_2_32";
+-        src = fetchFromGitHub {
+-          owner = "NixOS";
+-          repo = "nix";
+-          tag = version;
+-          hash = "sha256-8QYnRyGOTm3h/Dp8I6HCmQzlO7C009Odqyp28pTWgcY=";
+-        };
+-      };
++      nixComponents_2_32 =
++        (nixDependencies.callPackage ./modular/packages.nix rec {
++          version = "2.32.4";
++          inherit (self.nix_2_31.meta) maintainers teams;
++          otherSplices = generateSplicesForNixComponents "nixComponents_2_32";
++          src = fetchFromGitHub {
++            owner = "NixOS";
++            repo = "nix";
++            tag = version;
++            hash = "sha256-8QYnRyGOTm3h/Dp8I6HCmQzlO7C009Odqyp28pTWgcY=";
++          };
++        }).appendPatches
++          [
++            (fetchpatch2 {
++              name = "nix-2.32-14693-mdbook-0.5-support.patch";
++              url = "https://github.com/NixOS/nix/commit/ba5bede9f51f126b29aaa01a3170da281cef0231.patch";
++              hash = "sha256-jY5fWnJSBfHRmB0RnBKeu3aYQ8wmDKYVqTj85cWVZRA=";
++            })
++          ];
+ 
+       nix_2_32 = addTests "nix_2_32" self.nixComponents_2_32.nix-everything;
  
