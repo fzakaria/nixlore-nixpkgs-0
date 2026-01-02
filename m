@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmixware: fix build with GCC 15
-Date: Fri, 02 Jan 2026 06:44:54 +0000
-Message-ID: <476087.c3704617145@nixpkgs.nixlore.dev>
-In-Reply-To: <476087@nixpkgs.nixlore.dev>
-References: <476087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector: fix build with gcc 15
+Date: Fri, 02 Jan 2026 06:49:43 +0000
+Message-ID: <476073.c3704621986@nixpkgs.nixlore.dev>
+In-Reply-To: <476073@nixpkgs.nixlore.dev>
+References: <476073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476087#issuecomment-3704617145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476073#issuecomment-3704621986
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 476087`
-Commit: [`92306f13ebdd53e1e17f23bb0f03a0f126c645f9`](https://github.com/NixOS/nixpkgs/commit/92306f13ebdd53e1e17f23bb0f03a0f126c645f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92306f13ebdd53e1e17f23bb0f03a0f126c645f9..pull/476087/head))
-Merge: [`9666b54b5c1a2df27b46f421fa5c1cd9ef020985`](https://github.com/NixOS/nixpkgs/commit/9666b54b5c1a2df27b46f421fa5c1cd9ef020985)
+Command: `nixpkgs-review pr 476073`
+Commit: [`25a16a29d59a0d8525f205e8bb97926020c4d5b3`](https://github.com/NixOS/nixpkgs/commit/25a16a29d59a0d8525f205e8bb97926020c4d5b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25a16a29d59a0d8525f205e8bb97926020c4d5b3..pull/476073/head))
+Merge: [`38f4b73fafda52467f60613a57dc4a3ed2a88706`](https://github.com/NixOS/nixpkgs/commit/38f4b73fafda52467f60613a57dc4a3ed2a88706)
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20652519084
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/20651142898
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 1 package built:
 
-- mmixware
+- vector
