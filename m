@@ -1,27 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pasystray: fix gcc 15 build error
-Date: Fri, 02 Jan 2026 19:36:42 +0000
-Message-ID: <476003.c3706094675@nixpkgs.nixlore.dev>
-In-Reply-To: <476003@nixpkgs.nixlore.dev>
-References: <476003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polybar: fix gcc15 compilation
+Date: Fri, 02 Jan 2026 20:30:39 +0000
+Message-ID: <475892.c3706178991@nixpkgs.nixlore.dev>
+In-Reply-To: <475892@nixpkgs.nixlore.dev>
+References: <475892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476003#issuecomment-3706094675
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475892#issuecomment-3706178991
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 476003`
-Commit: `5a4d98a175515b7059626371977bb4aa203f15ef`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pasystray
+https://discourse.nixos.org/t/troubleshooting-broken-packages/73913/2
