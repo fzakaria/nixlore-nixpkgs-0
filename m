@@ -1,15 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] tail-tray: 0.2.23 -> 0.2.27
-Date: Fri, 02 Jan 2026 21:47:10 +0000
-Message-ID: <460869.closed.1767390430@nixpkgs.nixlore.dev>
-In-Reply-To: <460869@nixpkgs.nixlore.dev>
-References: <460869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] python312Packages.libtmux: 0.46.1 -> 0.46.2
+Date: Fri, 02 Jan 2026 21:47:23 +0000
+Message-ID: <460720.c3706279459@nixpkgs.nixlore.dev>
+In-Reply-To: <460720@nixpkgs.nixlore.dev>
+References: <460720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460720#issuecomment-3706279459
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
