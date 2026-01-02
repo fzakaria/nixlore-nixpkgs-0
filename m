@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nrgkick-api: init at 1.3.1
-Date: Fri, 02 Jan 2026 16:08:18 +0000
-Message-ID: <476060.merged.1767370098@nixpkgs.nixlore.dev>
-In-Reply-To: <476060@nixpkgs.nixlore.dev>
-References: <476060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: drop packages unmaintained upstream
+Date: Fri, 02 Jan 2026 16:38:03 +0000
+Message-ID: <476061.c3705743063@nixpkgs.nixlore.dev>
+In-Reply-To: <476061@nixpkgs.nixlore.dev>
+References: <476061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476060
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476061#issuecomment-3705743063
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d17f7ac8d028ef9d6d009ffbc309067fc31781b.
+- `backdown`
+- `checkpwn` 
+- `codemov`
+- `codevis`
+- `crabz`
+
+I don't think they are going to get any updates upstream tho. We can keep them for now tho and I could check them now and then.
