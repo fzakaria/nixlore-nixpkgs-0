@@ -1,38 +1,44 @@
-From: "Tan Siewert" <tan@siewert.io>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove sinuscosinustan
-Date: Fri, 02 Jan 2026 21:21:12 +0000
-Message-ID: <476373.patch.523dba6e4ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <476373@nixpkgs.nixlore.dev>
-References: <476373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dmlive: 5.6.0-unstable-2025-06-21 -> 5.7.0-unstable-2026-01-02
+Date: Fri, 02 Jan 2026 21:21:28 +0000
+Message-ID: <476367.c3706247841@nixpkgs.nixlore.dev>
+In-Reply-To: <476367@nixpkgs.nixlore.dev>
+References: <476367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476373/commits/523dba6e4ff90de204c644e5ba404706c7c179d9
-X-GitHub-Login: sinuscosinustan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476367#issuecomment-3706247841
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove myself from the maintainers list as I do not have the time nor
-energy to contribute to the NixOS project anymore.
----
- maintainers/maintainer-list.nix | 7 -------
- 1 file changed, 7 deletions(-)
+## `nixpkgs-review` result for [#476367](https://github.com/NixOS/nixpkgs/pull/476367)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a85a897ebb48..20c10b8422c0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -26799,13 +26799,6 @@
-     name = "Tomodachi94";
-     keys = [ { fingerprint = "B208 D6E5 B8ED F47D 5687  627B 2E27 5F21 C4D5 54A3"; } ];
-   };
--  tomsiewert = {
--    email = "tom@siewert.io";
--    matrix = "@tom:frickel.earth";
--    github = "sinuscosinustan";
--    githubId = 8794235;
--    name = "Tom Siewert";
--  };
-   tomsmeets = {
-     email = "tom.tsmeets@gmail.com";
-     github = "TomSmeets";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 476367`
+Commit: [`c34314ba90ae6ef214fca794dbaf32276f083c6c`](https://github.com/NixOS/nixpkgs/commit/c34314ba90ae6ef214fca794dbaf32276f083c6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c34314ba90ae6ef214fca794dbaf32276f083c6c..pull/476367/head))
+Merge: [`5239082d497f29e53290137c2b17425bd76a64cb`](https://github.com/NixOS/nixpkgs/commit/5239082d497f29e53290137c2b17425bd76a64cb)
+
+Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/20666496855
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dmlive
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dmlive
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dmlive
