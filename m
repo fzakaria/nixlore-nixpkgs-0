@@ -1,27 +1,31 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] omnissa-horizon-client: 2506 -> 2512
-Date: Fri, 02 Jan 2026 09:02:07 +0000
-Message-ID: <476168.c3704790076@nixpkgs.nixlore.dev>
-In-Reply-To: <476168@nixpkgs.nixlore.dev>
-References: <476168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 1.14.10 -> 1.14.12
+Date: Fri, 02 Jan 2026 09:02:24 +0000
+Message-ID: <476117.c3704790482@nixpkgs.nixlore.dev>
+In-Reply-To: <476117@nixpkgs.nixlore.dev>
+References: <476117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476168#issuecomment-3704790076
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476117#issuecomment-3704790482
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 476168`
-Commit: `2d4a8ac2fb49799d903c46273a9979f33ec4dfdb`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- omnissa-horizon-client
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
