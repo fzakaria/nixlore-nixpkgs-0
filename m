@@ -1,17 +1,15 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbit-manage: init at 4.6.5
-Date: Thu, 01 Jan 2026 11:42:16 +0000
-Message-ID: <466747.c3703606594@nixpkgs.nixlore.dev>
-In-Reply-To: <466747@nixpkgs.nixlore.dev>
-References: <466747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ziafont: 0.10 -> 0.11
+Date: Fri, 02 Jan 2026 03:28:59 +0000
+Message-ID: <466686.merged.1767324539@nixpkgs.nixlore.dev>
+In-Reply-To: <466686@nixpkgs.nixlore.dev>
+References: <466686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466747#issuecomment-3703606594
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could also first merge the package with this PR and after that the module. Might make it a bit easier to keep things moving. Complex modules take a bit longer to get right, and probably will also receive more feedback. Whereas a package can be merged relatively quickly in most cases.
-
-And a happy new year of course!
+Merged into master as a01a58d80aea39de2cb00404aeff690236a7dddd.
