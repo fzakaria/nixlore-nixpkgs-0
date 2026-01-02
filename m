@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-mtg: 2.0.07 -> 2.0.08
-Date: Fri, 02 Jan 2026 18:04:07 +0000
-Message-ID: <476317.patch.63fd3849c249@nixpkgs.nixlore.dev>
-In-Reply-To: <476317@nixpkgs.nixlore.dev>
-References: <476317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasystray: 0.8.2 -> 0.8.2-unstable-2025-10-04
+Date: Fri, 02 Jan 2026 18:04:41 +0000
+Message-ID: <476235.c3705939961@nixpkgs.nixlore.dev>
+In-Reply-To: <476235@nixpkgs.nixlore.dev>
+References: <476235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476317/commits/63fd3849c24992244f376bba4120326fcd9a2b87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476235#issuecomment-3705939961
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-mtg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
-index 21d78fc19f0a..87e50d99a892 100644
---- a/pkgs/by-name/fo/forge-mtg/package.nix
-+++ b/pkgs/by-name/fo/forge-mtg/package.nix
-@@ -16,13 +16,13 @@
- }:
- 
- let
--  version = "2.0.07";
-+  version = "2.0.08";
- 
-   src = fetchFromGitHub {
-     owner = "Card-Forge";
-     repo = "forge";
-     rev = "forge-${version}";
--    hash = "sha256-hPE++/wcK0jkhM4LYt09HZPL6tUVajHaKxXxBYhBw2g=";
-+    hash = "sha256-BiBvHpEgvDp0u8g87LAt4/1FTc9t8FRAtSvPEedndEg=";
-   };
- 
-   # launch4j downloads and runs a native binary during the package phase.
-@@ -33,7 +33,7 @@ maven.buildMavenPackage {
-   pname = "forge-mtg";
-   inherit version src patches;
- 
--  mvnHash = "sha256-nAhULH7DGO0gkIyHwVmhvyO2lqmBpFWkfiCgtuK9T3A=";
-+  mvnHash = "sha256-pa6OMCN1j1l4Kb0oiRQ8ocLLNMeV3ujOeXNpWcODArA=";
- 
-   doCheck = false; # Needs a running Xorg
- 
+Closed as duplicated of https://github.com/NixOS/nixpkgs/pull/476003
