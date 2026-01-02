@@ -1,41 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.20.0 -> 0.21.0
-Date: Fri, 02 Jan 2026 20:15:47 +0000
-Message-ID: <476352.c3706157135@nixpkgs.nixlore.dev>
-In-Reply-To: <476352@nixpkgs.nixlore.dev>
-References: <476352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlmap: 1.9.12 -> 1.10
+Date: Fri, 02 Jan 2026 20:17:32 +0000
+Message-ID: <476227.r3623831947@nixpkgs.nixlore.dev>
+In-Reply-To: <476227@nixpkgs.nixlore.dev>
+References: <476227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476352#issuecomment-3706157135
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476227#pullrequestreview-3623831947
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 476352`
-Commit: `363c996b6d752524bfdcf8bbf0bae5df6a2c00cf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
