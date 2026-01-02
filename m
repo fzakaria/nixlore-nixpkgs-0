@@ -1,46 +1,55 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] test/overriding: remove python deprecated stdenv override tests
-Date: Fri, 02 Jan 2026 22:45:06 +0000
-Message-ID: <476401.patch.9667e939fa8d@nixpkgs.nixlore.dev>
-In-Reply-To: <476401@nixpkgs.nixlore.dev>
-References: <476401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprpaper: 0.8.0 -> 0.8.1
+Date: Fri, 02 Jan 2026 22:46:05 +0000
+Message-ID: <476402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401/commits/9667e939fa8d55fd49b360f15ffb73b45d116301
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476402
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests now throw a warning which is prohibited inside Nixpkgs:
-  Passing `stdenv` directly to `buildPythonPackage` or `buildPythonApplication` is deprecated. You should use their `.override` function instead, e.g:
-    buildPythonPackage.override { stdenv = customStdenv; } { }
----
- pkgs/test/overriding.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+https://github.com/hyprwm/hyprpaper/releases/tag/v0.8.1
 
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 9ee13e3778d2..9d2d0612d23a 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -446,20 +446,6 @@ let
-         expr = package-stub-libcxx.stdenv;
-         expected = pkgs.libcxxStdenv;
-       };
--      overridePythonAttrs-stdenv-deprecated = {
--        expr =
--          (package-stub.overridePythonAttrs (_: {
--            stdenv = pkgs.clangStdenv;
--          })).stdenv;
--        expected = pkgs.clangStdenv;
--      };
--      overridePythonAttrs-override-clangStdenv-deprecated-nested = {
--        expr =
--          (package-stub-gcc.overridePythonAttrs {
--            stdenv = pkgs.clangStdenv;
--          }).stdenv;
--        expected = pkgs.clangStdenv;
--      };
- 
-       overridePythonAttrs = {
-         expr = (applyOverridePythonAttrs package-stub).overridePythonAttrsFlag;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476402
+base-commit: 33f0092d1a6d79482b7f82ab562801873b219523
