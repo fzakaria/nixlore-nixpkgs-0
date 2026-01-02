@@ -1,22 +1,21 @@
-From: "eldondev" <eldondev@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cdesktopenv
-Date: Fri, 02 Jan 2026 05:25:59 +0000
-Message-ID: <468235.c3704487466@nixpkgs.nixlore.dev>
-In-Reply-To: <468235@nixpkgs.nixlore.dev>
-References: <468235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add security.run0 module
+Date: Fri, 02 Jan 2026 10:40:02 +0000
+Message-ID: <468166.r3622903355@nixpkgs.nixlore.dev>
+In-Reply-To: <468166@nixpkgs.nixlore.dev>
+References: <468166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468235#issuecomment-3704487466
-X-GitHub-Login: eldondev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468166#pullrequestreview-3622903355
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some research, I was able to move past this with the following in my configuration.nix:
-```
-nixpkgs.overlays = [
-  (self: super: {
-    xinetd = super.xinetd.overrideAttrs (old:  { NIX_CFLAGS_COMPILE = "-std=gnu17"; });
-  })
-];
-```
+Approved.
+
+LGTM; but might be worth adding a comment to the option description that  `run0` only picks up things in the `PATH` of the target user; not the caller.  so e.g. binaries set in `users.users.arian.packages` will not be visible to it.
+
+Which is quite different from sudo.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
