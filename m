@@ -1,57 +1,107 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "hustlerone" <nine-ball@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modemmanager: 1.24.0 -> 1.25.95-dev
-Date: Fri, 02 Jan 2026 23:47:43 +0000
-Message-ID: <476425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/modemmanager: 1.25.95-dev
+Date: Fri, 02 Jan 2026 23:47:44 +0000
+Message-ID: <476425.patch.d0f0775fbcbc@nixpkgs.nixlore.dev>
+In-Reply-To: <476425@nixpkgs.nixlore.dev>
+References: <476425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476425/commits/d0f0775fbcbc6042b38dadc876f157c736988636
 X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried building this on my machine. It compiles, but everything GTK crumbles because of this one random test timing out. Maybe my T480 is too weak?
-
-Therefore, I haven't tested it. However, I am eager to test the Fibocom 850-GL. I think this is the one where it's functional?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/li/libmbim/package.nix      | 4 ++--
+ pkgs/by-name/li/libqmi/package.nix       | 8 +++++---
+ pkgs/by-name/mo/modemmanager/package.nix | 4 ++--
+ 3 files changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476425
-base-commit: 39b396f85bc9b64b6d209a9aba23d17585a42aa5
+diff --git a/pkgs/by-name/li/libmbim/package.nix b/pkgs/by-name/li/libmbim/package.nix
+index b5c9160de6d4..6a222d89dda0 100644
+--- a/pkgs/by-name/li/libmbim/package.nix
++++ b/pkgs/by-name/li/libmbim/package.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmbim";
+-  version = "1.32.0";
++  version = "1.34.0";
+ 
+   outputs = [
+     "out"
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "mobile-broadband";
+     repo = "libmbim";
+     rev = version;
+-    hash = "sha256-+4INXuH2kbKs9C6t4bOJye7yyfYH/BLukmgDVvXo+u0=";
++    hash = "sha256-NhSjW1ZK4XFv7L/IaoTjN5ojwjTDQa178k73zoaneuE=";
+   };
+ 
+   mesonFlags = [
+diff --git a/pkgs/by-name/li/libqmi/package.nix b/pkgs/by-name/li/libqmi/package.nix
+index 6508bbc1f663..98c68b31d3c1 100644
+--- a/pkgs/by-name/li/libqmi/package.nix
++++ b/pkgs/by-name/li/libqmi/package.nix
+@@ -6,6 +6,7 @@
+   ninja,
+   pkg-config,
+   gobject-introspection,
++  gi-docgen,
+   gtk-doc,
+   docbook-xsl-nons,
+   docbook_xml_dtd_43,
+@@ -26,20 +27,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libqmi";
+-  version = "1.36.0";
++  version = "1.38.0";
+ 
+   outputs = [
+     "out"
+     "dev"
+   ]
+-  ++ lib.optional withIntrospection "devdoc";
++  ++ lib.optional withIntrospection "doc";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "libqmi";
+     rev = version;
+-    hash = "sha256-cGNnw0vO/Hr9o/eIf6lLTsoGiEkTvZiArgO7tAc208U=";
++    hash = "sha256-bJbNfnKVJuhy/6EJgu5b7t6vxNTex/5heTzMzTzVREw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optionals withIntrospection [
+     gobject-introspection
++    gi-docgen
+     gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+diff --git a/pkgs/by-name/mo/modemmanager/package.nix b/pkgs/by-name/mo/modemmanager/package.nix
+index d2f43bb42572..fdfc232bd78d 100644
+--- a/pkgs/by-name/mo/modemmanager/package.nix
++++ b/pkgs/by-name/mo/modemmanager/package.nix
+@@ -32,14 +32,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "modemmanager";
+-  version = "1.24.0";
++  version = "1.25.95-dev";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "ModemManager";
+     rev = version;
+-    hash = "sha256-3jI75aR2esmv5dkE4TrdCHIcCvtdOBKnBC5XLEKoVFs=";
++    hash = "sha256-xyb9LTkuJyTqt0yWDDJTYiICFVFJ5SqRlnOdrhrL2Ps=";
+   };
+ 
+   patches = [
