@@ -1,56 +1,70 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] cargo-codspeed: 3.0.5 -> 4.2.0, modernize, adopt
-Date: Fri, 02 Jan 2026 11:37:40 +0000
-Message-ID: <476212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cargo-codspeed: 3.0.5 -> 4.2.0
+Date: Fri, 02 Jan 2026 11:37:41 +0000
+Message-ID: <476212.patch.b5c68797d333@nixpkgs.nixlore.dev>
+In-Reply-To: <476212@nixpkgs.nixlore.dev>
+References: <476212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476212/commits/b5c68797d333adfcdec22bc5f530a1f423ad3023
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CodSpeedHQ/codspeed-rust/compare/v3.0.5...v4.2.0
-Part of #458096
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ doc/release-notes/rl-2605.section.md       |  2 ++
+ pkgs/by-name/ca/cargo-codspeed/package.nix | 13 ++++++++++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476212
-base-commit: a1b83f926c8eaed7b2992e214692fe0b0718ac9b
+diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
+index fc34a120d84d..5388280ecc98 100644
+--- a/doc/release-notes/rl-2605.section.md
++++ b/doc/release-notes/rl-2605.section.md
+@@ -18,6 +18,8 @@
+   adding `pkg-config`, `xfce4-dev-tools`, and `wrapGAppsHook3` to your `nativeBuildInputs` and
+   `--enable-maintainer-mode` to your `configureFlags`.
+ 
++- `cargo-codspeed` has been updated from `3.0.5` to `4.2.0`. Version `4.0.0` includes breaking changes. For more information read the [changelog for 4.0.0](https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v4.0.0).
++
+ - `corepack_latest` has been removed, as Corepack is no longer distributed with Node.js.
+ 
+ - `spoof` has been removed, as there are many issues upstream with it working on modern OS versions, and it appears to be unmaintained.
+diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
+index 93c12ae25c80..0c17ff1eb722 100644
+--- a/pkgs/by-name/ca/cargo-codspeed/package.nix
++++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-codspeed";
+-  version = "3.0.5";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CodSpeedHQ";
+     repo = "codspeed-rust";
+     rev = "v${version}";
+-    hash = "sha256-vQGPROaTkEwvKw+4aPpS1whUwfeqBcYWJTIKm4KnIiw=";
++    hash = "sha256-ofVgb+9YUNiCPhRZHY3Fm1nXRZK+9Uq8pc5XAm3P6oU=";
+   };
+ 
+-  cargoHash = "sha256-1bFd35JScS3x0ttfSyNUgtB9xgtVUMRl4oUOn2r+t5M=";
++  cargoHash = "sha256-xcLs2Tdi7wp7F5Jwl1QvEC1wQeK7pBjBZKxGVrzqzu0=";
+ 
+   nativeBuildInputs = [
+     curl
+@@ -39,6 +39,13 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # requires an extra dependency, blit
+     "--skip=test_package_in_deps_build"
++
++    # requires criteron, which requires additional dependencies
++    "--skip=test_cargo_config_rustflags"
++
++    # requires additional dependencies
++    "--skip=test_criterion_build_and_run_filtered_by_name"
++    "--skip=test_criterion_build_and_run_filtered_by_name_single"
+   ];
+ 
+   env = {
