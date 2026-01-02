@@ -1,21 +1,21 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tenacity
-Date: Fri, 02 Jan 2026 15:20:23 +0000
-Message-ID: <475574.c3705572736@nixpkgs.nixlore.dev>
-In-Reply-To: <475574@nixpkgs.nixlore.dev>
-References: <475574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] librewolf-bin-unwrapped: adopt, bump
+Date: Fri, 02 Jan 2026 15:28:50 +0000
+Message-ID: <475582.c3705587652@nixpkgs.nixlore.dev>
+In-Reply-To: <475582@nixpkgs.nixlore.dev>
+References: <475582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475574#issuecomment-3705572736
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475582#issuecomment-3705587652
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of right now, the PR isn't in nixos-unstable
+> Updates provided by r-ryantm can appear fast, but that's not a guarantee and with browsers we need to ship them fast consistently.
+> 
+> The migration path for existing users would be the librewolf source package, that currently has two committers.
 
-https://nixpk.gs/pr-tracker.html?pr=475771
+Which as mentioned above, is not getting updated on-time despite having two committers. 1-2 weeks or longer for a version bump is not what I would consider "consistently fast", especially for a browser, and they are also relying on r-ryantm or non-maintainers.
 
-https://status.nixos.org also says that nixos-unstable only bumped a day ago (probably before my PR landed). So keep an eye on that page and update your inputs when that changes or when the tracker linke shows the PR is in nixos-unstable. 
-
-You could also try nixpkgs-unstable if you urgently need the program.
+If consistency is really the point, then both librewolf and librewolf-bin should be removed from nixpkgs.
