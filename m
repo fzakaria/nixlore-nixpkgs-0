@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.traittypes: 0.2.1-unstable-2020-07-17 -> 0.2.3
-Date: Wed, 31 Dec 2025 16:44:14 +0000
-Message-ID: <455268.merged.1767199454@nixpkgs.nixlore.dev>
-In-Reply-To: <455268@nixpkgs.nixlore.dev>
-References: <455268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] batman-adv: 2025.3 -> 2025.4
+Date: Fri, 02 Jan 2026 21:49:12 +0000
+Message-ID: <455386.c3706281584@nixpkgs.nixlore.dev>
+In-Reply-To: <455386@nixpkgs.nixlore.dev>
+References: <455386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455386#issuecomment-3706281584
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79353b0530275c211a8e958c230a204a6ad46bf2.
+NixOS 25.05 is end of life, so this PR won't be merged anymore. Closing it. Ref #443568.
