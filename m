@@ -1,53 +1,32 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/trivial: bump oldestSupportedRelease to 2511
-Date: Fri, 02 Jan 2026 22:07:29 +0000
-Message-ID: <476384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/trivial: bump oldestSupportedRelease to 2511
+Date: Fri, 02 Jan 2026 22:07:30 +0000
+Message-ID: <476384.patch.58bcaa08e67c@nixpkgs.nixlore.dev>
+In-Reply-To: <476384@nixpkgs.nixlore.dev>
+References: <476384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476384/commits/58bcaa08e67c5520470585a5a47c040357cfa200
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+25.05 is EOL now.
 ---
+ lib/trivial.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476384
-base-commit: 964df80fb95216c56887ff2c306b208435168f60
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index be67e0f3d539..45a8ec9169f5 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -432,7 +432,7 @@ in
+   */
+   oldestSupportedRelease =
+     # Update on master only. Do not backport.
+-    2505;
++    2511;
+ 
+   /**
+     Whether a feature is supported in all supported releases (at the time of
