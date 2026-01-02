@@ -1,55 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/auto-upgrade: fix for systems without initrd/kernel
-Date: Fri, 02 Jan 2026 18:01:57 +0000
-Message-ID: <476316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/auto-upgrade: fix for systems without initrd/kernel
+Date: Fri, 02 Jan 2026 18:01:58 +0000
+Message-ID: <476316.patch.55ae32b36170@nixpkgs.nixlore.dev>
+In-Reply-To: <476316@nixpkgs.nixlore.dev>
+References: <476316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476316/commits/55ae32b36170b7cfc124ff1231f7289bdce2ecfe
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 e.g. containers
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ nixos/modules/tasks/auto-upgrade.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476316
-base-commit: 5e931b16fa2c996f2cbe227f525568264d52a471
+diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+index 8bb445db9352..c2e314817a28 100644
+--- a/nixos/modules/tasks/auto-upgrade.nix
++++ b/nixos/modules/tasks/auto-upgrade.nix
+@@ -123,8 +123,8 @@ in
+         '';
+         defaultText = lib.literalExpression ''
+           [
+-            config.system.build.initialRamdisk
+-            config.system.build.kernel
++            (config.system.build.initialRamdisk or null)
++            (config.system.build.kernel or null)
+             config.hardware.firmware
+             (pkgs.writeTextFile {
+               name = "kernel-params";
+@@ -223,8 +223,8 @@ in
+     {
+       system = {
+         autoUpgrade.rebootTriggers = [
+-          config.system.build.initialRamdisk
+-          config.system.build.kernel
++          (config.system.build.initialRamdisk or null)
++          (config.system.build.kernel or null)
+           config.hardware.firmware
+           (pkgs.writeTextFile {
+             name = "kernel-params";
