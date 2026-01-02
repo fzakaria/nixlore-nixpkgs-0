@@ -1,17 +1,27 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_picat:_Fix_build_with_GCC_15;_3.8#7_=E2=86=92_3?= =?utf-8?q?.9#4?=
-Date: Fri, 02 Jan 2026 15:52:42 +0000
-Message-ID: <476128.r3623391415@nixpkgs.nixlore.dev>
-In-Reply-To: <476128@nixpkgs.nixlore.dev>
-References: <476128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] units: remove prePatch
+Date: Fri, 02 Jan 2026 15:53:24 +0000
+Message-ID: <476259.rc2657948600@nixpkgs.nixlore.dev>
+In-Reply-To: <476259.rc2657933907@nixpkgs.nixlore.dev>
+References: <476259@nixpkgs.nixlore.dev> <476259.rc2657933907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476128#pullrequestreview-3623391415
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476259#discussion_r2657948600
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/un/units/package.nix b/pkgs/by-name/un/units/package.nix
+> @@ -30,16 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ++ lib.optionals enableCurrenciesUpdater [
+> -    pythonEnv
+> -  ];
+> +  buildInputs = [ readline ];
+>  
+> -  prePatch = lib.optionalString enableCurrenciesUpdater ''
+> +  postPatch = lib.optionalString enableCurrenciesUpdater ''
+>      substituteInPlace units_cur \
 
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+Adding `pythonEnv` to `buildInputs` should be enough to resolve your issue
