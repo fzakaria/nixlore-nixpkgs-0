@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gerandios" <gerandios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 1.4.8 -> 1.4.9.1
-Date: Fri, 02 Jan 2026 10:38:03 +0000
-Message-ID: <476200.patch.727f4fd73dac@nixpkgs.nixlore.dev>
-In-Reply-To: <476200@nixpkgs.nixlore.dev>
-References: <476200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] nixos/authelia: add minimal working example for settings
+Date: Fri, 02 Jan 2026 10:38:47 +0000
+Message-ID: <476201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476200/commits/727f4fd73dac7e020fe9ab6adbc7016759cfe4a2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476201
+X-GitHub-Login: gerandios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e9bc0bead84c1a7ea6191ceda3ba3eda3196ca7a)
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The Authelia module was missing a minimal configuration example in the `settings` option.
+Without required sections like `storage`, `notifier`, `session`, and `authentication_backend`, the service fails to start, causing confusion for users (as seen in issue #475965).
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index b4e0b3948e38..9c72a558ef38 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -88,16 +88,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "1.4.8";
-+  version = "1.4.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NKq5bEn40nHIewmaVPQ2aFJEZ4jkmnXDAZ/lL3rD8iQ=";
-+    hash = "sha256-Hm0k6N8nSj3nRsppqledtXOKlnWBwG1SjpB4IE5R4vk=";
-   };
- 
--  cargoHash = "sha256-7BC8I3urT9/fArVm9Ji5U0jzAqovUE914jgZz8ejiUk=";
-+  cargoHash = "sha256-uXZyAXajWstZ8+fm9BC5ru2BVAXx+vYoe1GXivCOY/8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+This PR adds a `literalExample` to the `settings` option, demonstrating a basic, functional configuration that satisfies Authelia's startup requirements. It also updates the description to explicitly warn users about these mandatory sections.
+
+Fixes: #475965
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476201
+base-commit: 9378e64792068446930d3cec66231a5f98fe8e2c
