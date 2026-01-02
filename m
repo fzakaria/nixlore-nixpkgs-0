@@ -1,31 +1,57 @@
 From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mattermost-desktop: fix version-regex in the update script
-Date: Fri, 02 Jan 2026 09:17:05 +0000
-Message-ID: <476180.patch.cef5de3958c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mattermost-desktop: 5.13.1 -> 6.0.4
+Date: Fri, 02 Jan 2026 09:17:06 +0000
+Message-ID: <476180.patch.ba497592e677@nixpkgs.nixlore.dev>
 In-Reply-To: <476180@nixpkgs.nixlore.dev>
 References: <476180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476180/commits/cef5de3958c07d837740f059a469f7bd6d2d0fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476180/commits/ba497592e677281aa588661409cb3fccc7c60afe
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mattermost-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ma/mattermost-desktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 8ba10e49bf26..5b2d568e3733 100644
+index 5b2d568e3733..12cc985b3f44 100644
 --- a/pkgs/by-name/ma/mattermost-desktop/package.nix
 +++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -87,7 +87,7 @@ buildNpmPackage rec {
-       command = "env HOME=/tmp ${meta.mainProgram} --version";
-     };
-     updateScript = nix-update-script {
--      extraArgs = [ "--version-regex=^(\\d+\\.\\d+\\.\\d+)$" ];
-+      extraArgs = [ "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$" ];
-     };
+@@ -2,7 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildNpmPackage,
+-  electron_37,
++  electron_38,
+   makeWrapper,
+   testers,
+   mattermost-desktop,
+@@ -10,21 +10,21 @@
+ }:
+ 
+ let
+-  electron = electron_37;
++  electron = electron_38;
+ in
+ 
+ buildNpmPackage rec {
+   pname = "mattermost-desktop";
+-  version = "5.13.1";
++  version = "6.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mattermost";
+     repo = "desktop";
+     tag = "v${version}";
+-    hash = "sha256-0SEA5zka7Uv82bFS0vqnzipu0Yhb5EJ/20sBkf150cc=";
++    hash = "sha256-9/HDkcQEyvcflHMk/M4181jT6xUzMUcD5GHRxqfgxSg=";
    };
+ 
+-  npmDepsHash = "sha256-KYaagZBdOSAwb+zefXn1AAe5pIuCKF0enb/rds60Vmc=";
++  npmDepsHash = "sha256-ug7PSLj/AB5krMVJAhCpJHOOKkAootG6oPeMHoW6E0A=";
+   npmBuildScript = "build-prod";
+   makeCacheWritable = true;
  
