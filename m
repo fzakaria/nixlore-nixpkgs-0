@@ -1,62 +1,101 @@
-From: "52" <52@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amber-lang: 0.4.0-alpha -> 0.5.1-alpha
-Date: Fri, 02 Jan 2026 23:24:02 +0000
-Message-ID: <476414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exegol: 5.1.2 -> 5.1.8
+Date: Fri, 02 Jan 2026 23:24:03 +0000
+Message-ID: <476408.c3706465795@nixpkgs.nixlore.dev>
+In-Reply-To: <476408@nixpkgs.nixlore.dev>
+References: <476408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476414
-X-GitHub-Login: 52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476408#issuecomment-3706465795
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
+## `nixpkgs-review` result
 
-- Updates [amber-lang](https://github.com/amber-lang/amber) from 0.4.0-alpha to 0.5.1-alpha.
-- Removes `fix_gnused_detection.patch` (merged upstream in [#686](https://github.com/amber-lang/amber/pull/686))
-- Adds `fix_word_boundaries.patch` since issue was reintroduced in:
-amber-lang/amber#717
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Diff: https://github.com/amber-lang/amber/compare/0.4.0-alpha...0.5.1-alpha
+Command: `nixpkgs-review pr 476408`
+Commit: [`56518a9f8bcb7edb34849cd25391ec5c51eeaeea`](https://github.com/NixOS/nixpkgs/commit/56518a9f8bcb7edb34849cd25391ec5c51eeaeea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56518a9f8bcb7edb34849cd25391ec5c51eeaeea..pull/476408/head))
+Merge: [`63eabfec0f3a0a16a75fb10391b5da76589f0727`](https://github.com/NixOS/nixpkgs/commit/63eabfec0f3a0a16a75fb10391b5da76589f0727)
 
-## Things done
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/20668482250
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+Download packages from cache:
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-476408-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/sz6grwd4dmckds6nhsv55zjvr2xp2w9w-exegol-5.1.8 \
+  /nix/store/2njlr5f2gr798lgg1y3vnyla0zzwmjf0-exegol-5.1.8-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-476408-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ma5nv139hhc0n3617mlpscp9m92jzpmm-exegol-5.1.8 \
+  /nix/store/ac27v0163fgyjxk2j5vc61g1lfymnklx-exegol-5.1.8-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-476408-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/75r0hvs2vj5lyl1q87n7rnr7fyizimhx-exegol-5.1.8 \
+  /nix/store/jkrb2wa0x21kja4qfl4d4px3vaanz3va-exegol-5.1.8-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-476408-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jdhagcignm2yqb1057isfmxla3lakwsk-exegol-5.1.8 \
+  /nix/store/g5zjyymzk8a4nxmxjpncnis6j7srs2ac-exegol-5.1.8-dist
+```
+---
+### `x86_64-linux`
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+  :white_check_mark: 2 packages built:
+
+- exegol
+- exegol.dist
 
 ---
+### `aarch64-linux`
 
-Add a :+1: [reaction] to [pull requests you find important].
+  :white_check_mark: 2 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+- exegol
+- exegol.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476414
-base-commit: 99df1e53f7f2ca696950d119ee5e44a1f5cdc090
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- exegol
+- exegol.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- exegol
+- exegol.dist
