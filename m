@@ -1,79 +1,102 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/modules: move nix options from nix-daemon module to nix
-Date: Sat, 03 Jan 2026 13:28:16 +0000
-Message-ID: <476593.patch.f7e1862abcd5@nixpkgs.nixlore.dev>
-In-Reply-To: <476593@nixpkgs.nixlore.dev>
-References: <476593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.51.0 -> 0.51.1
+Date: Sat, 03 Jan 2026 13:28:53 +0000
+Message-ID: <476572.r3624338752@nixpkgs.nixlore.dev>
+In-Reply-To: <476572@nixpkgs.nixlore.dev>
+References: <476572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476593/commits/f7e1862abcd5b074f9f89377cec5e54c94b93722
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476572#pullrequestreview-3624338752
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the dependency and allows the nix module to be used without
-nix-daemon.
----
- nixos/modules/config/nix.nix                 | 18 ++++++++++++++++++
- nixos/modules/services/system/nix-daemon.nix | 18 ------------------
- 2 files changed, 18 insertions(+), 18 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-index 9dfc4a1e664e..bc30e9c5a202 100644
---- a/nixos/modules/config/nix.nix
-+++ b/nixos/modules/config/nix.nix
-@@ -135,6 +135,24 @@ in
- 
-   options = {
-     nix = {
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Whether to enable Nix.
-+          Disabling Nix makes the system hard to modify and the Nix programs and configuration will not be made available by NixOS itself.
-+        '';
-+      };
-+
-+      package = lib.mkOption {
-+        type = lib.types.package;
-+        default = pkgs.nix;
-+        defaultText = lib.literalExpression "pkgs.nix";
-+        description = ''
-+          This option specifies the Nix package instance to use throughout the system.
-+        '';
-+      };
-+
-       checkConfig = mkOption {
-         type = types.bool;
-         default = true;
-diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index ef740b9ba8d9..ce09d339fb1f 100644
---- a/nixos/modules/services/system/nix-daemon.nix
-+++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -70,24 +70,6 @@ in
- 
-     nix = {
- 
--      enable = lib.mkOption {
--        type = lib.types.bool;
--        default = true;
--        description = ''
--          Whether to enable Nix.
--          Disabling Nix makes the system hard to modify and the Nix programs and configuration will not be made available by NixOS itself.
--        '';
--      };
--
--      package = lib.mkOption {
--        type = lib.types.package;
--        default = pkgs.nix;
--        defaultText = lib.literalExpression "pkgs.nix";
--        description = ''
--          This option specifies the Nix package instance to use throughout the system.
--        '';
--      };
--
-       daemonCPUSchedPolicy = lib.mkOption {
-         type = lib.types.enum [
-           "other"
+Backporting is required for these patch version ups.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476572`
+Commit: `0ef6e12703222fe5823bd43312f7baf365040155`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- dprint
+- dprint-plugins.dprint-plugin-biome
+- dprint-plugins.dprint-plugin-dockerfile
+- dprint-plugins.dprint-plugin-json
+- dprint-plugins.dprint-plugin-jupyter
+- dprint-plugins.dprint-plugin-markdown
+- dprint-plugins.dprint-plugin-ruff
+- dprint-plugins.dprint-plugin-toml
+- dprint-plugins.dprint-plugin-typescript
+- dprint-plugins.g-plane-malva
+- dprint-plugins.g-plane-markup_fmt
+- dprint-plugins.g-plane-pretty_graphql
+- dprint-plugins.g-plane-pretty_yaml
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
