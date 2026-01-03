@@ -1,36 +1,55 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkcl: fix build by setting std=gnu17
-Date: Sat, 03 Jan 2026 13:21:36 +0000
-Message-ID: <476591.patch.5d33c7ef3d73@nixpkgs.nixlore.dev>
-In-Reply-To: <476591@nixpkgs.nixlore.dev>
-References: <476591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wren, wren-cli: init at 0.4.0
+Date: Sat, 03 Jan 2026 13:25:49 +0000
+Message-ID: <476592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476591/commits/5d33c7ef3d73ecd61a69b589e9667ff05752eb7c
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476592
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mkcl/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+https://wren.io/
 
-diff --git a/pkgs/development/compilers/mkcl/default.nix b/pkgs/development/compilers/mkcl/default.nix
-index 58f36ab4a180..f5466bf43c59 100644
---- a/pkgs/development/compilers/mkcl/default.nix
-+++ b/pkgs/development/compilers/mkcl/default.nix
-@@ -58,8 +58,12 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-std=gnu17";
-+  };
-+
-   postInstall = ''
--    wrapProgram $out/bin/mkcl --prefix PATH : "${gcc}/bin"
-+    wrapProgram $out/bin/mkcl --prefix PATH : "${gcc}/bin" --set-default LANG "C.UTF-8"
-   '';
- 
-   enableParallelBuilding = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476592
+base-commit: 5ce1468d5f999af9e56b7b17cef1f0d5c152a46c
