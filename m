@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fonttosfnt: 1.2.4 -> 1.2.5
-Date: Sat, 03 Jan 2026 05:01:31 +0000
-Message-ID: <476507.patch.d34b0bc642e2@nixpkgs.nixlore.dev>
-In-Reply-To: <476507@nixpkgs.nixlore.dev>
-References: <476507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secretspec: 0.4.1 -> 0.5.1
+Date: Sat, 03 Jan 2026 05:01:40 +0000
+Message-ID: <476428.c3706703654@nixpkgs.nixlore.dev>
+In-Reply-To: <476428@nixpkgs.nixlore.dev>
+References: <476428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476507/commits/d34b0bc642e2d70658753f1023327d2ba3b4bdb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476428#issuecomment-3706703654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fonttosfnt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@domenkozar wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/fonttosfnt/package.nix b/pkgs/by-name/fo/fonttosfnt/package.nix
-index f7228391f4f9..10176a54726b 100644
---- a/pkgs/by-name/fo/fonttosfnt/package.nix
-+++ b/pkgs/by-name/fo/fonttosfnt/package.nix
-@@ -12,7 +12,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fonttosfnt";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "app";
-     repo = "fonttosfnt";
-     tag = "fonttosfnt-${finalAttrs.version}";
--    hash = "sha256-DPPouSLsPurJ7fscxraF9HEYENbuCvZcxZ44bBY7ytU=";
-+    hash = "sha256-W516e6ChCyvyjW4AT5DKzg12s+up0fO5UMDedAcO68o=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: domenkozar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: domenkozar is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
