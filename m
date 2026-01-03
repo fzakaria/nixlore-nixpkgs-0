@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] restic: add openssh to PATH, refactor
-Date: Fri, 02 Jan 2026 21:51:17 +0000
-Message-ID: <447529.closed.1767390677@nixpkgs.nixlore.dev>
-In-Reply-To: <447529@nixpkgs.nixlore.dev>
-References: <447529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] cygwin: add a system builder with a working nix
+Date: Sat, 03 Jan 2026 07:34:46 +0000
+Message-ID: <447520.c3706863535@nixpkgs.nixlore.dev>
+In-Reply-To: <447520@nixpkgs.nixlore.dev>
+References: <447520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447529
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447520#issuecomment-3706863535
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can you link the tarball https://github.com/NixOS/nixpkgs/pull/475998 to your list so the users can track our progress.
