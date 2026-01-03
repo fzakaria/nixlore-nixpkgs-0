@@ -1,21 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: use overlays to pass a custom stdenv to buildPythonPackage / bulidPythonApplication
-Date: Sat, 03 Jan 2026 12:18:49 +0000
-Message-ID: <476401.rc2658893958@nixpkgs.nixlore.dev>
-In-Reply-To: <476401.patch.2bd654f9b11f@nixpkgs.nixlore.dev>
-References: <476401@nixpkgs.nixlore.dev> <476401.patch.2bd654f9b11f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.48.0 -> 2.49.0
+Date: Sat, 03 Jan 2026 12:19:24 +0000
+Message-ID: <476553.c3707018163@nixpkgs.nixlore.dev>
+In-Reply-To: <476553@nixpkgs.nixlore.dev>
+References: <476553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476401#discussion_r2658893958
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476553#issuecomment-3707018163
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-
-From the `webmacs` change, we learned that inheriting `stdenv` does make a difference on Darwin.
-
-```suggestion
-buildPythonPackage.override { inherit stdenv; } rec {
-```
+@NixOS/nixpkgs-merge-bot merge
