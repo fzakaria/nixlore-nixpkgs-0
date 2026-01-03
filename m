@@ -1,57 +1,84 @@
 From: "Squawkykaka" <squawkykaka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nitrolaunch-cli-unwrapped: init at 0.29.0
-Date: Sat, 03 Jan 2026 02:27:59 +0000
-Message-ID: <476478.patch.a6d325dca43d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nitrolaunch: init at 0.29.0
+Date: Sat, 03 Jan 2026 02:28:00 +0000
+Message-ID: <476478.patch.97ed533d0df7@nixpkgs.nixlore.dev>
 In-Reply-To: <476478@nixpkgs.nixlore.dev>
 References: <476478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476478/commits/a6d325dca43dab6b3ce4eb7fe768225535846b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476478/commits/97ed533d0df73b6a918ebbeccd07c88ab0c4667d
 X-GitHub-Login: Squawkykaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nitrolaunch-cli-unwrapped/package.nix  | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ni/nitrolaunch-cli-unwrapped/package.nix
+ pkgs/by-name/ni/nitrolaunch/package.nix | 59 +++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nitrolaunch/package.nix
 
-diff --git a/pkgs/by-name/ni/nitrolaunch-cli-unwrapped/package.nix b/pkgs/by-name/ni/nitrolaunch-cli-unwrapped/package.nix
+diff --git a/pkgs/by-name/ni/nitrolaunch/package.nix b/pkgs/by-name/ni/nitrolaunch/package.nix
 new file mode 100644
-index 000000000000..2ced500d5ee9
+index 000000000000..9380133af3f6
 --- /dev/null
-+++ b/pkgs/by-name/ni/nitrolaunch-cli-unwrapped/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/ni/nitrolaunch/package.nix
+@@ -0,0 +1,59 @@
 +{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
++  symlinkJoin,
++  buildFHSEnv,
++  nitrolaunch-gui-unwrapped,
++  nitrolaunch-cli-unwrapped,
++  extraPkgs ? pkgs: [ ],
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nitrolaunch-cli";
-+  version = "0.29.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Nitrolaunch";
-+    repo = "nitrolaunch";
-+    tag = finalAttrs.version;
-+    hash = "sha256-RUJmnSOQwrN/8KPQiJBER77RDHZIjVHrLgTB2V8wXPc=";
++let
++  fhsEnv = {
++    inherit (nitrolaunch-gui-unwrapped) version;
++    targetPkgs =
++      pkgs:
++      with pkgs;
++      [
++        nitrolaunch-gui-unwrapped
++        nitrolaunch-cli-unwrapped
++        openal
++        glfw3-minecraft
++        alsa-lib
++        libjack2
++        libpulseaudio
++        pipewire
++        libGL
++        libx11
++        libxcursor
++        libxext
++        libxrandr
++        libxxf86vm
++        vulkan-loader
++      ]
++      ++ extraPkgs pkgs;
 +  };
-+
-+  cargoHash = "sha256-ZkqitSl5vcHU4COYyCVIwWPS1JU4IRtIQ7O81r8gORU=";
-+  buildType = "fast_release";
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "nitro_cli"
++in
++symlinkJoin {
++  name = "nitrolaunch";
++  paths = [
++    (buildFHSEnv (
++      fhsEnv
++      // {
++        pname = "Nitrolaunch";
++        runScript = "Nitrolaunch";
++      }
++    ))
++    (buildFHSEnv (
++      fhsEnv
++      // {
++        pname = "nitro";
++        runScript = "nitro";
++      }
++    ))
 +  ];
++  postBuild = ''
++    mkdir -p $out/share
++    ln -s ${nitrolaunch-gui-unwrapped}/share/applications $out/share
++    ln -s ${nitrolaunch-gui-unwrapped}/share/icons $out/share
++  '';
 +
-+  meta = with lib; {
-+    description = "Fast, extensible, and powerful Minecraft launcher";
-+    homepage = "https://github.com/Nitrolaunch/nitrolaunch";
-+    license = licenses.gpl3;
-+    mainProgram = "nitro";
-+    maintainers = with maintainers; [ squawkykaka ];
-+  };
-+})
++  inherit (nitrolaunch-gui-unwrapped) meta;
++}
