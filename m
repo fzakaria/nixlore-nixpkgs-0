@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/virtualisation: Add support for passing credentials
-Date: Sat, 03 Jan 2026 09:40:26 +0000
-Message-ID: <435886.rc2658827691@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 09:43:11 +0000
+Message-ID: <435886.rc2658828596@nixpkgs.nixlore.dev>
 In-Reply-To: <435886.rc2658825672@nixpkgs.nixlore.dev>
 References: <435886@nixpkgs.nixlore.dev> <435886.rc2658825672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#discussion_r2658827691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435886#discussion_r2658828596
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                ];
 > +                default = if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg";
 
-> Passing credentials via the SMBIOS mechanism is typically preferable over fw_cfg since it is faster and less specific to the chosen VMM implementation. Moreover, fw_cfg has a 55 character limitation on names passed that way. So some settings may not fit.
+So I think preferring it probably makes sense?
