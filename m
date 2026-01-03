@@ -1,57 +1,49 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.commoncode: 32.3.0 -> 32.4.0; fix build failure
-Date: Sat, 03 Jan 2026 04:39:26 +0000
-Message-ID: <476500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.commoncode: 32.3.0 -> 32.4.0; fix build failure
+Date: Sat, 03 Jan 2026 04:39:27 +0000
+Message-ID: <476500.patch.2b1c79aef6c4@nixpkgs.nixlore.dev>
+In-Reply-To: <476500@nixpkgs.nixlore.dev>
+References: <476500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476500/commits/2b1c79aef6c433ce630ac6b1bc5e828197ab9456
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare changes: https://github.com/aboutcode-org/commoncode/compare/v32.3.0...v32.4.0
-
-- https://github.com/NixOS/nixpkgs/issues/475732
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/development/python-modules/commoncode/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476500
-base-commit: f90d115c6814f7d9a8a312db6529759ca4536eee
+diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
+index 3765e422b354..fd63dac63ef4 100644
+--- a/pkgs/development/python-modules/commoncode/default.nix
++++ b/pkgs/development/python-modules/commoncode/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "commoncode";
+-  version = "32.3.0";
++  version = "32.4.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "nexB";
+     repo = "commoncode";
+     tag = "v${version}";
+-    hash = "sha256-FL9t8r53AJLR5D2XSEOq7qVHgvvHIbtPW5iVpSQCVsQ=";
++    hash = "sha256-k9E/Yz6G3IHJPf3BlscZNSL4Qk9WyGU3vXA+U+GwWA0=";
+   };
+ 
+   dontConfigure = true;
+@@ -69,7 +69,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Set of common utilities, originally split from ScanCode";
+     homepage = "https://github.com/nexB/commoncode";
+-    changelog = "https://github.com/nexB/commoncode/blob/v${version}/CHANGELOG.rst";
++    changelog = "https://github.com/nexB/commoncode/blob/${src.tag}/CHANGELOG.rst";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
