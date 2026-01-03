@@ -1,23 +1,73 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpilot-ng: fix build with gcc15
-Date: Sat, 03 Jan 2026 16:46:19 +0000
-Message-ID: <476629.rc2659020429@nixpkgs.nixlore.dev>
-In-Reply-To: <476629.rc2658993990@nixpkgs.nixlore.dev>
-References: <476629@nixpkgs.nixlore.dev> <476629.rc2658993990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.fava: 1.30.7 -> 1.30.9
+Date: Sat, 03 Jan 2026 16:47:34 +0000
+Message-ID: <476644.c3707188632@nixpkgs.nixlore.dev>
+In-Reply-To: <476644@nixpkgs.nixlore.dev>
+References: <476644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476629#discussion_r2659020429
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476644#issuecomment-3707188632
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blobby/package.nix b/pkgs/by-name/bl/blobby/package.nix
-> @@ -17,11 +17,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "blobby-volley";
-> -  version = "1.1.1";
-> +  version = "1.1.1-untagged-2025-07-26";
+## `nixpkgs-review` result
 
-There are more packages that use `unstable` to refer to the versions that upstream calls `stable` but not worth a version number.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476644`
+Commit: `ba8381a919cc530af6adcedddc060021dc50ac30`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 47 packages built:
+
+- beancount (python313Packages.beancount)
+- beancount-ing-diba
+- beancount-ing-diba.dist
+- beancount-share
+- beancount-share.dist
+- beancount.dist (python313Packages.beancount.dist)
+- beanprice
+- beanprice.dist
+- beanquery (python313Packages.beanquery)
+- beanquery.dist (python313Packages.beanquery.dist)
+- fava (python313Packages.fava)
+- fava-investor (python313Packages.fava-investor)
+- fava-investor.dist (python313Packages.fava-investor.dist)
+- fava.dist (python313Packages.fava.dist)
+- ledger2beancount
+- python313Packages.beancount-docverif
+- python313Packages.beancount-docverif.dist
+- python313Packages.beancount-periodic
+- python313Packages.beancount-periodic.dist
+- python313Packages.beancount-plugin-utils
+- python313Packages.beancount-plugin-utils.dist
+- python313Packages.beangulp
+- python313Packages.beangulp.dist
+- python313Packages.fava-dashboards
+- python313Packages.fava-dashboards.dist
+- python313Packages.fava-portfolio-returns
+- python313Packages.fava-portfolio-returns.dist
+- python314Packages.beancount
+- python314Packages.beancount-docverif
+- python314Packages.beancount-docverif.dist
+- python314Packages.beancount-periodic
+- python314Packages.beancount-periodic.dist
+- python314Packages.beancount-plugin-utils
+- python314Packages.beancount-plugin-utils.dist
+- python314Packages.beancount.dist
+- python314Packages.beangulp
+- python314Packages.beangulp.dist
+- python314Packages.beanquery
+- python314Packages.beanquery.dist
+- python314Packages.fava
+- python314Packages.fava-dashboards
+- python314Packages.fava-dashboards.dist
+- python314Packages.fava-investor
+- python314Packages.fava-investor.dist
+- python314Packages.fava-portfolio-returns
+- python314Packages.fava-portfolio-returns.dist
+- python314Packages.fava.dist
