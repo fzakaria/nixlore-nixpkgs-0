@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: 0.266.0 -> 0.268.0
-Date: Sat, 03 Jan 2026 19:18:54 +0000
-Message-ID: <476675.patch.94c1e2ccb5f9@nixpkgs.nixlore.dev>
-In-Reply-To: <476675@nixpkgs.nixlore.dev>
-References: <476675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retoswap: init at 1.2.2
+Date: Sat, 03 Jan 2026 19:20:47 +0000
+Message-ID: <476674.rc2659098209@nixpkgs.nixlore.dev>
+In-Reply-To: <476674.patch.d2e0c572bed9@nixpkgs.nixlore.dev>
+References: <476674@nixpkgs.nixlore.dev> <476674.patch.d2e0c572bed9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476675/commits/94c1e2ccb5f91c390c01269f9ee1cbd1891bd16a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476674#discussion_r2659098209
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/re/retoswap/package.nix b/pkgs/by-name/re/retoswap/package.nix
+> @@ -0,0 +1,54 @@
+> +{pkgs ? import <nixpkgs> {}}: let
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index 2e9226e5453d..17e78f75e3e5 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "pscale";
--  version = "0.266.0";
-+  version = "0.268.0";
- 
-   src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-9ctonJGiXRJtOzW28ZPfS2kj83fk29cWjOdLveciiXg=";
-+    sha256 = "sha256-z6hvjwrIscZHC/3pZkknyAMWpXEAItEhioRK37o82aw=";
-   };
- 
--  vendorHash = "sha256-i0yiDekaiIrbdGn2yzmbechOY9WPPU5FvZbw3WL/4KI=";
-+  vendorHash = "sha256-0Db91ESDf+5j4+da4F44uxycGDBV4A5Wkwz8Uvjo9ec=";
- 
-   ldflags = [
-     "-s"
+When shipping a package inside nixpkgs, you should not setup `pkgs` yourself, but retrieve the dependency by importing them
+
+```suggestion
+{
+ lib,
+ stdenv,
+ appimageTools,
+ fetchurl,
+}: let
+```
