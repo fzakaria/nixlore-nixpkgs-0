@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.05] opentofu: 1.9.1 -> 1.9.4
-Date: Fri, 02 Jan 2026 21:51:26 +0000
-Message-ID: <439980.closed.1767390686@nixpkgs.nixlore.dev>
-In-Reply-To: <439980@nixpkgs.nixlore.dev>
-References: <439980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verve: init at 0.3.2
+Date: Sat, 03 Jan 2026 03:18:32 +0000
+Message-ID: <439762.c3706648506@nixpkgs.nixlore.dev>
+In-Reply-To: <439762@nixpkgs.nixlore.dev>
+References: <439762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439980
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439762#issuecomment-3706648506
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this pr as following this comment: https://github.com/NixOS/nixpkgs/pull/439762#issuecomment-3694686757 If the package is wanted in nixpkgs feel free to open a pr again.
