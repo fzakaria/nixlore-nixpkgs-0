@@ -1,22 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build with gcc15
-Date: Sat, 03 Jan 2026 17:57:13 +0000
-Message-ID: <475996.rc2659056733@nixpkgs.nixlore.dev>
-In-Reply-To: <475996.rc2658778634@nixpkgs.nixlore.dev>
-References: <475996@nixpkgs.nixlore.dev> <475996.rc2658778634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sandhole: init module
+Date: Sat, 03 Jan 2026 18:28:20 +0000
+Message-ID: <476020.r3624492500@nixpkgs.nixlore.dev>
+In-Reply-To: <476020@nixpkgs.nixlore.dev>
+References: <476020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475996#discussion_r2659056733
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476020#pullrequestreview-3624492500
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-spellcheck/package.nix b/pkgs/by-name/ca/cargo-spellcheck/package.nix
-> @@ -19,6 +20,8 @@ rustPlatform.buildRustPackage rec {
->  
->    nativeBuildInputs = [ rustPlatform.bindgenHook ];
->  
-> +  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-std=gnu17";
+Approved.
 
-Thank you for catching that, I applied this!
+Reviewed-by: drupol <drupol@users.noreply.github.com>
