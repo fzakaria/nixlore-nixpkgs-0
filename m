@@ -1,17 +1,19 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hyprland: XDG_CURRENT_DESKTOP set to start-hyprland when starting with UWSM
-Date: Sat, 03 Jan 2026 20:32:08 +0000
-Message-ID: <476375.c3707336299@nixpkgs.nixlore.dev>
-In-Reply-To: <476375@nixpkgs.nixlore.dev>
-References: <476375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bthome-ble: 3.19.0 -> 3.19.1
+Date: Sat, 03 Jan 2026 20:40:44 +0000
+Message-ID: <476418.r3624555407@nixpkgs.nixlore.dev>
+In-Reply-To: <476418@nixpkgs.nixlore.dev>
+References: <476418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476375#issuecomment-3707336299
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476418#pullrequestreview-3624555407
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But, we need to add a `DesktopNames` field to the auto-generated UWSM entry (set to hyprland) in order to fully fix the bug.
+Approved.
 
-Either that or merge https://github.com/NixOS/nixpkgs/pull/474174
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
