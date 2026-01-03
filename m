@@ -1,37 +1,32 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] complgen: reorder meta attributes
-Date: Sat, 03 Jan 2026 20:54:51 +0000
-Message-ID: <476702.patch.44124d7f30b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] complgen: reorder inputs
+Date: Sat, 03 Jan 2026 20:54:52 +0000
+Message-ID: <476702.patch.d02dcaac40f6@nixpkgs.nixlore.dev>
 In-Reply-To: <476702@nixpkgs.nixlore.dev>
 References: <476702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476702/commits/44124d7f30b468683a315a298cafb8870b4252f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476702/commits/d02dcaac40f647775bb4afcd1b366a02a52b716c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 101dabfd8abef68173391ccde727ec4a0d24287e)
+(cherry picked from commit 60525056252d2f2e9385d8ad82fd336627ddc6c7)
 ---
- pkgs/by-name/co/complgen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/complgen/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/complgen/package.nix b/pkgs/by-name/co/complgen/package.nix
-index 8dff3549f64b..4dc91d645e8d 100644
+index 4dc91d645e8d..ecff7db73847 100644
 --- a/pkgs/by-name/co/complgen/package.nix
 +++ b/pkgs/by-name/co/complgen/package.nix
-@@ -18,11 +18,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-JexvR/djdRGq3BsOWfEhFCbTe3OaP/jqQgiO+RkK1Tg=";
+@@ -1,7 +1,7 @@
+ {
++  fetchFromGitHub,
+   lib,
+   rustPlatform,
+-  fetchFromGitHub,
+ }:
  
-   meta = {
-+    changelog = "https://github.com/adaszko/complgen/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
--    mainProgram = "complgen";
-     homepage = "https://github.com/adaszko/complgen";
--    changelog = "https://github.com/adaszko/complgen/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-+    mainProgram = "complgen";
-     maintainers = [ ];
-   };
- })
+ rustPlatform.buildRustPackage (finalAttrs: {
