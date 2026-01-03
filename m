@@ -1,52 +1,19 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bino3d: 2.5 -> 2.6, fix build
-Date: Sat, 03 Jan 2026 02:59:21 +0000
-Message-ID: <476484.patch.d38c99689721@nixpkgs.nixlore.dev>
-In-Reply-To: <476484@nixpkgs.nixlore.dev>
-References: <476484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediawiki: enable apcu per default
+Date: Sat, 03 Jan 2026 03:03:45 +0000
+Message-ID: <476386.c3706640123@nixpkgs.nixlore.dev>
+In-Reply-To: <476386@nixpkgs.nixlore.dev>
+References: <476386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476484/commits/d38c9968972117f632d1c43ffd0edad8c4f67775
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476386#issuecomment-3706640123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bino3d/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> From my tests, igbinary is also necessary for apcu to be used. (the documentation doesn’t make it obvious, but it’s also part of the debian package it recommend to use).
 
-diff --git a/pkgs/by-name/bi/bino3d/package.nix b/pkgs/by-name/bi/bino3d/package.nix
-index eb8237128034..964e355924ba 100644
---- a/pkgs/by-name/bi/bino3d/package.nix
-+++ b/pkgs/by-name/bi/bino3d/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchgit,
-+  fetchFromGitHub,
-   cmake,
-   ninja,
-   pkg-config,
-@@ -10,13 +10,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  pname = "bino";
--  version = "2.5";
-+  pname = "bino3d";
-+  version = "2.6";
- 
--  src = fetchgit {
--    url = "https://git.marlam.de/git/bino.git";
--    rev = "bino-${finalAttrs.version}";
--    hash = "sha256-vGPbSYTfRy414xVcLIvOnN4Te36HWVz7DQegNhYb3u4=";
-+  src = fetchFromGitHub {
-+    owner = "marlam";
-+    repo = "bino";
-+    tag = "bino-${finalAttrs.version}";
-+    hash = "sha256-izgiAmMou/EW5KOzC8HuPaH4uVFLajoDhVwkJkzXdP0=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/search?q=repo%3Awikimedia%2Fmediawiki%20igbinary&type=code
+
+I don't see where that is being used. 😅
