@@ -1,25 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hydra
-Date: Sat, 03 Jan 2026 12:06:50 +0000
-Message-ID: <476278.c3707009778@nixpkgs.nixlore.dev>
-In-Reply-To: <476278@nixpkgs.nixlore.dev>
-References: <476278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xinetd: drop
+Date: Sat, 03 Jan 2026 12:08:16 +0000
+Message-ID: <476499.c3707011559@nixpkgs.nixlore.dev>
+In-Reply-To: <476499@nixpkgs.nixlore.dev>
+References: <476499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476278#issuecomment-3707009778
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476499#issuecomment-3707011559
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could build `hydra` and `nixosTests.hydra` on 21d06af33cc5fd830324c0d26099fcc4807656c9, I don't think it's libpqxx related.
+> arch removed it in 2023, lets do the same
 
-GCC 15 broke many builds (https://github.com/NixOS/nixpkgs/issues/475479), but that usually causes build time failures and not test failures.
+I wouldn't count that as a reason to remove it. Debian and suse for example still package it.
 
-I'll start a git bisect.
-Edit:
-I hit the staging-next merge, it contains gcc: 14 -> 15 commit, no libpqxx.
-```bash
-git bisect good 8d1511672e79accad63324d1a653a8998a8ebf20
-git bisect bad 596f58fc1ce780c604943cf85fdd570d1134fa2f
-```
+Let's rather look at the users and maintenance status.
+
+Judging by #476485 the package is likely still in use. @eldondev can you confirm you need this package? 
+The maintenance status is ambiguous. The repo is not archived and it's still distributed by suse which is also the upstream. It's also "finished" software. On the other hand I see several unaddressed issues and PRs.
