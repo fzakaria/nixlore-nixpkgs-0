@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Kitt3120" <Kitt3120@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] varnish: fix cross compilation
-Date: Sat, 03 Jan 2026 10:46:09 +0000
-Message-ID: <448440.merged.1767437169@nixpkgs.nixlore.dev>
-In-Reply-To: <448440@nixpkgs.nixlore.dev>
-References: <448440@nixpkgs.nixlore.dev>
+Subject: Re: davinci-resolve: segfaulting
+Date: Sat, 03 Jan 2026 16:42:26 +0000
+Message-ID: <448456.c3707184881@nixpkgs.nixlore.dev>
+In-Reply-To: <448456@nixpkgs.nixlore.dev>
+References: <448456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448440
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448456#issuecomment-3707184881
+X-GitHub-Login: Kitt3120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7db1e626d7d2aa20329f710665106504f6cf9b63.
+Can confirm that my version still works for me for the studio version. I just have random crashes when using some AI-related filters (like Smooth cut) but that's it as far as I tested.
