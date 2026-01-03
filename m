@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: No Screen Capture Source
-Date: Sat, 03 Jan 2026 23:33:54 +0000
-Message-ID: <476699.c3707446338@nixpkgs.nixlore.dev>
-In-Reply-To: <476699@nixpkgs.nixlore.dev>
-References: <476699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thelounge: unbreak sqlite
+Date: Sat, 03 Jan 2026 23:34:26 +0000
+Message-ID: <476732.r3624597441@nixpkgs.nixlore.dev>
+In-Reply-To: <476732@nixpkgs.nixlore.dev>
+References: <476732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476699#issuecomment-3707446338
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476732#pullrequestreview-3624597441
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have working screen capture in anything else? I also run Pantheon, and I noticed that on 25.11, screen capture doesn't work in *any* application for me anymore (OBS, simplescreenrecorder, webrtc in firefox, discord). I'm thinking it's some issue with Pantheon specifically, and not OBS.
+At this point, let’s please add a test for SQLite functionality — even a simple grep for SQLite loading successfully is OK. (Maybe by seeing if the database was created.)
 
-(FWIW, on unstable ~ between 25.05 and 25.11, I remember screen capture working in the Pantheon wayland session. I don't have an exact Nixpkgs commit for this to do bisections though…)
+I’m going to block on this as this change has been affecting users for ~months, so I’m confident in blocking on a test to avoid further regressions. (cc @Tom-Hubrecht)
