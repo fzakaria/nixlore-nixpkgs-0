@@ -1,15 +1,15 @@
-From: "notchtc" <notchtc@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-diffutils: create symlink to diff
-Date: Sat, 03 Jan 2026 14:54:22 +0000
-Message-ID: <460673.closed.1767452062@nixpkgs.nixlore.dev>
-In-Reply-To: <460673@nixpkgs.nixlore.dev>
-References: <460673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: 0.5.3 -> 1.0.0
+Date: Sat, 03 Jan 2026 20:28:07 +0000
+Message-ID: <460915.c3707333935@nixpkgs.nixlore.dev>
+In-Reply-To: <460915@nixpkgs.nixlore.dev>
+References: <460915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460673
-X-GitHub-Login: notchtc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460915#issuecomment-3707333935
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@diogotcorreia is this ready?
