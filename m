@@ -1,166 +1,188 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] texworks: move to by-name, modernize
-Date: Sat, 03 Jan 2026 01:41:49 +0000
-Message-ID: <476463.patch.2b076df97f63@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] kernelshark: move to by-name
+Date: Sat, 03 Jan 2026 01:41:50 +0000
+Message-ID: <476463.patch.b2e1a996ffd4@nixpkgs.nixlore.dev>
 In-Reply-To: <476463@nixpkgs.nixlore.dev>
 References: <476463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/2b076df97f638827d006f763002fa84466e8f3b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463/commits/b2e1a996ffd48e7a6067f4c9ad33e5459659ce7c
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/editors/texworks/default.nix | 61 -------------------
- pkgs/by-name/te/texworks/package.nix          | 58 ++++++++++++++++++
+ pkgs/by-name/ke/kernelshark/package.nix       | 69 ++++++++++++++++++
+ .../linux/trace-cmd/kernelshark.nix           | 72 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/applications/editors/texworks/default.nix
- create mode 100644 pkgs/by-name/te/texworks/package.nix
+ 3 files changed, 69 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/by-name/ke/kernelshark/package.nix
+ delete mode 100644 pkgs/os-specific/linux/trace-cmd/kernelshark.nix
 
-diff --git a/pkgs/applications/editors/texworks/default.nix b/pkgs/applications/editors/texworks/default.nix
-deleted file mode 100644
-index 43753c97f1ad..000000000000
---- a/pkgs/applications/editors/texworks/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  wrapQtAppsHook,
--  hunspell,
--  poppler,
--  qt5compat,
--  qttools,
--  qtwayland,
--  withLua ? true,
--  lua,
--  withPython ? true,
--  python3,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "texworks";
--  version = "0.6.10";
--
--  src = fetchFromGitHub {
--    owner = "TeXworks";
--    repo = "texworks";
--    rev = "release-${version}";
--    sha256 = "sha256-tC3ADD35yrmwBJQ8JaXdr8trVf6WLt1r2/euzt0mvN8=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    hunspell
--    poppler
--    qt5compat
--    qttools
--  ]
--  ++ lib.optional withLua lua
--  ++ lib.optional withPython python3
--  ++ lib.optional stdenv.hostPlatform.isLinux qtwayland;
--
--  cmakeFlags = [
--    "-DQT_DEFAULT_MAJOR_VERSION=6"
--  ]
--  ++ lib.optional withLua "-DWITH_LUA=ON"
--  ++ lib.optional withPython "-DWITH_PYTHON=ON";
--
--  meta = {
--    changelog = "https://github.com/TeXworks/texworks/blob/${src.rev}/NEWS";
--    description = "Simple TeX front-end program inspired by TeXShop";
--    homepage = "http://www.tug.org/texworks/";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ dotlambda ];
--    platforms = with lib.platforms; linux;
--    mainProgram = "texworks";
--  };
--}
-diff --git a/pkgs/by-name/te/texworks/package.nix b/pkgs/by-name/te/texworks/package.nix
+diff --git a/pkgs/by-name/ke/kernelshark/package.nix b/pkgs/by-name/ke/kernelshark/package.nix
 new file mode 100644
-index 000000000000..8f4fb723e5be
+index 000000000000..a6a43e7fd72d
 --- /dev/null
-+++ b/pkgs/by-name/te/texworks/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/ke/kernelshark/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
++  fetchzip,
 +  qt6,
-+  qt6Packages,
-+  hunspell,
-+  withLua ? true,
-+  lua,
-+  withPython ? true,
-+  python3,
++  cmake,
++  json_c,
++  mesa_glu,
++  libglut,
++  trace-cmd,
++  pkg-config,
++  libtraceevent,
++  libtracefs,
++  freefont_ttf,
++  fetchpatch,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "texworks";
-+  version = "0.6.10";
++  pname = "kernelshark";
++  version = "2.4.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "TeXworks";
-+    repo = "texworks";
-+    rev = "release-${finalAttrs.version}";
-+    sha256 = "sha256-tC3ADD35yrmwBJQ8JaXdr8trVf6WLt1r2/euzt0mvN8=";
++  src = fetchzip {
++    url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/snapshot/kernelshark-v${finalAttrs.version}.tar.gz";
++    hash = "sha256-OT6ClyZRE+pxWwm+sfzvN3CnoCIyxcAiVsi1fdzaT4M=";
 +  };
 +
++  patches = [
++    # kernelshark: Allow building with CMake 4+
++    (fetchpatch {
++      url = "https://lore.kernel.org/linux-trace-devel/20251010131715.1123934-1-michal.sojka@cvut.cz/raw";
++      hash = "sha256-hT+EhauFlQGjhXyq7Z9FwjS3C+0Jlz6n5BDKCXwzBCc=";
++    })
++  ];
++
++  outputs = [ "out" ];
++
 +  nativeBuildInputs = [
-+    cmake
 +    pkg-config
++    cmake
 +    qt6.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    hunspell
-+    qt6Packages.poppler
-+    qt6.qt5compat
-+    qt6.qttools
-+  ]
-+  ++ lib.optional withLua lua
-+  ++ lib.optional withPython python3
-+  ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
++    qt6.qtbase
++    qt6.qtscxml
++    qt6.qtwayland
++    json_c
++    mesa_glu
++    libglut
++    libtraceevent
++    libtracefs
++    trace-cmd
++  ];
 +
 +  cmakeFlags = [
-+    "-DQT_DEFAULT_MAJOR_VERSION=6"
-+  ]
-+  ++ lib.optional withLua "-DWITH_LUA=ON"
-+  ++ lib.optional withPython "-DWITH_PYTHON=ON";
++    "-D_INSTALL_PREFIX=${placeholder "out"}"
++    "-D_POLKIT_INSTALL_PREFIX=${placeholder "out"}"
++    "-DPKG_CONGIG_DIR=${placeholder "out"}/lib/pkgconfig"
++    "-DTT_FONT_FILE=${freefont_ttf}/share/fonts/truetype/FreeSans.ttf"
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/TeXworks/texworks/blob/${finalAttrs.src.rev}/NEWS";
-+    description = "Simple TeX front-end program inspired by TeXShop";
-+    homepage = "http://www.tug.org/texworks/";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ dotlambda ];
++    description = "GUI for trace-cmd which is an interface for the Linux kernel ftrace subsystem";
++    homepage = "https://kernelshark.org/";
++    license = lib.licenses.gpl2Only;
 +    platforms = lib.platforms.linux;
-+    mainProgram = "texworks";
++    maintainers = with lib.maintainers; [ basvandijk ];
 +  };
 +})
+diff --git a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
+deleted file mode 100644
+index d7136f4a5d71..000000000000
+--- a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchzip,
+-  qtbase,
+-  qtscxml,
+-  cmake,
+-  json_c,
+-  mesa_glu,
+-  libglut,
+-  trace-cmd,
+-  pkg-config,
+-  libtraceevent,
+-  libtracefs,
+-  freefont_ttf,
+-  wrapQtAppsHook,
+-  qtwayland,
+-  fetchpatch,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "kernelshark";
+-  version = "2.4.0";
+-
+-  src = fetchzip {
+-    url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/snapshot/kernelshark-v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-OT6ClyZRE+pxWwm+sfzvN3CnoCIyxcAiVsi1fdzaT4M=";
+-  };
+-
+-  patches = [
+-    # kernelshark: Allow building with CMake 4+
+-    (fetchpatch {
+-      url = "https://lore.kernel.org/linux-trace-devel/20251010131715.1123934-1-michal.sojka@cvut.cz/raw";
+-      hash = "sha256-hT+EhauFlQGjhXyq7Z9FwjS3C+0Jlz6n5BDKCXwzBCc=";
+-    })
+-  ];
+-
+-  outputs = [ "out" ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    qtscxml
+-    qtwayland
+-    json_c
+-    mesa_glu
+-    libglut
+-    libtraceevent
+-    libtracefs
+-    trace-cmd
+-  ];
+-
+-  cmakeFlags = [
+-    "-D_INSTALL_PREFIX=${placeholder "out"}"
+-    "-D_POLKIT_INSTALL_PREFIX=${placeholder "out"}"
+-    "-DPKG_CONGIG_DIR=${placeholder "out"}/lib/pkgconfig"
+-    "-DTT_FONT_FILE=${freefont_ttf}/share/fonts/truetype/FreeSans.ttf"
+-  ];
+-
+-  meta = {
+-    description = "GUI for trace-cmd which is an interface for the Linux kernel ftrace subsystem";
+-    homepage = "https://kernelshark.org/";
+-    license = lib.licenses.gpl2Only;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ basvandijk ];
+-  };
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a90f8fced27..554dc5d71d46 100644
+index 554dc5d71d46..2502e8d9dffb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3656,8 +3656,6 @@ with pkgs;
-     extraFonts = true;
-   };
+@@ -3686,8 +3686,6 @@ with pkgs;
  
--  texworks = qt6Packages.callPackage ../applications/editors/texworks { };
+   trace-cmd = callPackage ../os-specific/linux/trace-cmd { };
+ 
+-  kernelshark = qt6Packages.callPackage ../os-specific/linux/trace-cmd/kernelshark.nix { };
 -
-   tiled = libsForQt5.callPackage ../applications/editors/tiled { };
+   translatelocally-models = recurseIntoAttrs (callPackages ../misc/translatelocally-models { });
  
-   tinc = callPackage ../tools/networking/tinc { };
+   translatepy = with python3.pkgs; toPythonApplication translatepy;
