@@ -1,45 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipeline: 3.0.1 -> 3.1.1
-Date: Sat, 03 Jan 2026 12:58:20 +0000
-Message-ID: <476585.patch.f3d4d867239a@nixpkgs.nixlore.dev>
-In-Reply-To: <476585@nixpkgs.nixlore.dev>
-References: <476585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/ISSUE_TEMPLATE: include closed issues when checking duplicates
+Date: Sat, 03 Jan 2026 13:00:19 +0000
+Message-ID: <476586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476585/commits/f3d4d867239a61da225c05f4a0dd884eb6c34bfe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476586
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eaa2e324f18e47fa7b8e8d07f89862c37148ef27)
----
- pkgs/by-name/pi/pipeline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Issues usually get closed after the related PR is merged. When users try to find an existing issue when the PR was recently merged and haven't landed in an unstable channel (or wasn't backported), they probably click on this duplicate issues link in this tempalte. The issue doesn't show up and they open a new one.
 
-diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
-index 81589daea35a..a1ef37c6b805 100644
---- a/pkgs/by-name/pi/pipeline/package.nix
-+++ b/pkgs/by-name/pi/pipeline/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pipeline";
--  version = "3.0.1";
-+  version = "3.1.1";
- 
-   src = fetchFromGitLab {
-     owner = "schmiddi-on-mobile";
-     repo = "pipeline";
-     rev = finalAttrs.version;
--    hash = "sha256-AF34En1MKlwyOd4zKQjGAeb/c6ElJipreBTCJhbbJuI=";
-+    hash = "sha256-iMBdyjN6fMDOSE110tA9i6+D4UaNGG2aBoq+4s0YyJI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-oO0c6DMmEmeP7Q2LoTDTNeEHUgRT0c3cJnZBVo2cX1U=";
-+    hash = "sha256-w+q90i6FQRPFceniUfwouU2p673O4sVnsRfowCu2fWY=";
-   };
- 
-   nativeBuildInputs = [
+Most recent example is https://github.com/NixOS/nixpkgs/issues/476571, it's not too uncommon, especially after staging-next merges.
+
+Personally when I search for anything in nixpkgs, I almost always go to the issues tab and query for `in:title PACKAGENAME`, deleting the `is:open` and `is:issue` to show both issues and PRs. Maybe we could also include PRs in the template?
+
+Alternatively we should only close build failure issues that have landed in the reporter's channel, but if we ever plan to do that it should be automated.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476586
+base-commit: d57e808518dd0cdc714a64df4291d6400d478a11
