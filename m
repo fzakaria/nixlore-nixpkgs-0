@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtfis: 0.13.0 -> 0.14.0
-Date: Sat, 03 Jan 2026 03:46:48 +0000
-Message-ID: <467829.c3706663925@nixpkgs.nixlore.dev>
-In-Reply-To: <467829@nixpkgs.nixlore.dev>
-References: <467829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {libtsm, kmscon}: version bumps
+Date: Sat, 03 Jan 2026 15:11:18 +0000
+Message-ID: <467831.rc2658969590@nixpkgs.nixlore.dev>
+In-Reply-To: <467831.rc2651141998@nixpkgs.nixlore.dev>
+References: <467831@nixpkgs.nixlore.dev> <467831.rc2651141998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467829#issuecomment-3706663925
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467831#discussion_r2658969590
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #476492
+> diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
+> @@ -19,17 +19,21 @@
+> [...]
+> -    sha256 = "sha256-l7Prt7CsYi4VCnp9xktvqqNT+4djSdO2GvP1JdxhNSI=";
+> +    rev = "04dca3ce1453c186a9020d64fadf8d984d2143bc";
+> +    sha256 = "sha256-bwmXXSBV+j4mpnAAmZ9SwFqWNY4LKwLYvh2zVJMO0fU=";
+>    };
+>  
+> +  patches = [
+> +    ./sandbox.patch # Generate system units where they should be (nix store) instead of /etc/systemd/system
+> +  ];
+
+We don't have `/bin/login` on NixOS so substitute the path to `login` from `shadow`.
