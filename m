@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-25.11] python3Packages.pynacl: 1.6.0 -> 1.6.2; libsodium: 1.0.20 -> 1.0.20-unstable-2025-12-31
-Date: Sat, 03 Jan 2026 16:40:39 +0000
-Message-ID: <476645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libsodium: add mdaniels5757 as co-maintainer
+Date: Sat, 03 Jan 2026 16:40:40 +0000
+Message-ID: <476645.patch.7c94d17d7797@nixpkgs.nixlore.dev>
+In-Reply-To: <476645@nixpkgs.nixlore.dev>
+References: <476645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476645/commits/7c94d17d7797ff8d79604779611df56b31074985
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #464379.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1534a22c766e15ca05262be88cff0a9016c7ef04)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/476645
-base-commit: 3f9883c8fca91352335c3f5707afc7be024dd6b7
+ pkgs/by-name/li/libsodium/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libsodium/package.nix b/pkgs/by-name/li/libsodium/package.nix
+index 734c84088d33..3de95adc0bfe 100644
+--- a/pkgs/by-name/li/libsodium/package.nix
++++ b/pkgs/by-name/li/libsodium/package.nix
+@@ -43,7 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Modern and easy-to-use crypto library";
+     homepage = "https://doc.libsodium.org/";
+     license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ raskin ];
++    maintainers = with lib.maintainers; [
++      mdaniels5757
++      raskin
++    ];
+     pkgConfigModules = [ "libsodium" ];
+     platforms = lib.platforms.all;
+   };
