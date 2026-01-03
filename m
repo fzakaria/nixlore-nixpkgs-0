@@ -1,24 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpilot-ng: fix build with gcc15
-Date: Sat, 03 Jan 2026 16:40:02 +0000
-Message-ID: <476629.rc2659017478@nixpkgs.nixlore.dev>
-In-Reply-To: <476629.rc2658993990@nixpkgs.nixlore.dev>
-References: <476629@nixpkgs.nixlore.dev> <476629.rc2658993990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-25.11] python3Packages.pynacl: 1.6.0 -> 1.6.2; libsodium: 1.0.20 -> 1.0.20-unstable-2025-12-31
+Date: Sat, 03 Jan 2026 16:40:39 +0000
+Message-ID: <476645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476629#discussion_r2659017478
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blobby/package.nix b/pkgs/by-name/bl/blobby/package.nix
-> @@ -17,11 +17,13 @@
->  
->  stdenv.mkDerivation {
->    pname = "blobby-volley";
-> -  version = "1.1.1";
-> +  version = "1.1.1-untagged-2025-07-26";
+Bot-based backport to `staging-25.11`, triggered by a label in #464379.
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
-> *If a package is a commit from a repository without a version assigned, then the version attribute should be the latest upstream version preceding that commit, followed by -unstable- and the date of the (fetched) commit*
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/476645
+base-commit: 3f9883c8fca91352335c3f5707afc7be024dd6b7
