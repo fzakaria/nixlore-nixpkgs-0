@@ -1,34 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "max-amb" <max-amb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memento: 1.6.0 -> 1.7.0 + moved to by-name + OCR (optional) support
-Date: Sat, 03 Jan 2026 10:28:35 +0000
-Message-ID: <476399.rc2658850327@nixpkgs.nixlore.dev>
-In-Reply-To: <476399.patch.809daf193c94@nixpkgs.nixlore.dev>
-References: <476399@nixpkgs.nixlore.dev> <476399.patch.809daf193c94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trayer: Fix compilation bug for new gcc
+Date: Sat, 03 Jan 2026 10:34:04 +0000
+Message-ID: <476210.rc2658852233@nixpkgs.nixlore.dev>
+In-Reply-To: <476210.rc2658775656@nixpkgs.nixlore.dev>
+References: <476210@nixpkgs.nixlore.dev> <476210.rc2658775656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476399#discussion_r2658850327
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476210#discussion_r2658852233
+X-GitHub-Login: max-amb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memento/package.nix b/pkgs/by-name/me/memento/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +    ];
-> +    dontWrapQtApps = true;
-> +    meta = with lib; {
-> +      description = "A library for Manga OCR";
-> +      homepage = "https://github.com/ripose-jp/libmocr";
-> +      license = licenses.gpl2;
-> +      platforms = platforms.linux;
-> +    };
+> diff --git a/pkgs/by-name/tr/trayer/package.nix b/pkgs/by-name/tr/trayer/package.nix
+> @@ -22,6 +23,15 @@ stdenv.mkDerivation rec {
+>      patchShebangs configure
+>    '';
+>  
+> +  patches = [
+> +    # Adding missing arg in function decleration
+> +    (fetchpatch {
+> +      name = "fix_function_dec.patch";
+> +      url = "https://gitweb.gentoo.org/repo/gentoo.git/tree/x11-misc/trayer-srg/files/trayer-srg-1.1.8-fix-define.patch";
 
-```suggestion
-    meta = {
-      description = "Library for Manga OCR";
-      homepage = "https://github.com/ripose-jp/libmocr";
-      license = lib.licenses.gpl2;
-      platforms = lib.platforms.linux;
-    };
-```
+Ah ok, this is to fix the file at its current point right?
