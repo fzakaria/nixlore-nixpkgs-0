@@ -1,62 +1,35 @@
 From: "Joey" <joeykerp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] we10xos-cursors: init at 2026-01-02
-Date: Sat, 03 Jan 2026 00:54:17 +0000
-Message-ID: <476444.patch.b9c841935457@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maintainers: add persn
+Date: Sat, 03 Jan 2026 00:54:18 +0000
+Message-ID: <476444.patch.8f8029aa5d7b@nixpkgs.nixlore.dev>
 In-Reply-To: <476444@nixpkgs.nixlore.dev>
 References: <476444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476444/commits/b9c841935457c3ce3e4eee3b0804f7bf7de0b873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476444/commits/8f8029aa5d7b2cb187274465aa5483fcdf68b5b3
 X-GitHub-Login: spjoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we10xos-cursors: changed version number
 ---
- pkgs/by-name/we/we10xos-cursors/package.nix | 36 +++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/we/we10xos-cursors/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/we/we10xos-cursors/package.nix b/pkgs/by-name/we/we10xos-cursors/package.nix
-new file mode 100644
-index 000000000000..1cd40d2d65cd
---- /dev/null
-+++ b/pkgs/by-name/we/we10xos-cursors/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "we10xos-cursors";
-+  version = "0-unstable-2026-01-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "yeyushengfan258";
-+    repo = "We10XOS-cursors";
-+    rev = "b971891cc016ba780af791ac9872a15406695ad8";
-+    hash = "sha256-dy6gA2jZa0pxwXDnc3ckxWd01k2UG0EWG8hoeU5T28Y=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6d0c3f8174b3..65e1c0a1ca2c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20398,6 +20398,12 @@
+     github = "peret";
+     githubId = 617977;
+   };
++  persn = {
++    email = "jkerper@persn.dev";
++    github = "spjoes";
++    githubId = 34802651;
++    name = "Joey Kerper";
 +  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons/We10XOS
-+    cp -r $src/dist/* $out/share/icons/We10XOS/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "We10XOS cursors for linux desktops";
-+    homepage = "https://github.com/yeyushengfan258/We10XOS-cursors";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ ];
-+  };
-+}
+   perstark = {
+     email = "perstark.se@gmail.com";
+     github = "perstarkse";
