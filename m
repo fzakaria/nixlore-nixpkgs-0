@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vytautassurvila.csharp-ls: 0.0.27 -> 0.0.28
-Date: Sat, 03 Jan 2026 23:48:36 +0000
-Message-ID: <476741.patch.a13b21f346fe@nixpkgs.nixlore.dev>
-In-Reply-To: <476741@nixpkgs.nixlore.dev>
-References: <476741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] EXODUS: init at unstable-2025-03-31
+Date: Sat, 03 Jan 2026 23:48:48 +0000
+Message-ID: <476733.rc2659217392@nixpkgs.nixlore.dev>
+In-Reply-To: <476733.rc2659207226@nixpkgs.nixlore.dev>
+References: <476733@nixpkgs.nixlore.dev> <476733.rc2659207226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476741/commits/a13b21f346fef2839f0ef461c9ebd2026d0d211f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476733#discussion_r2659217392
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ex/EXODUS/package.nix b/pkgs/by-name/ex/EXODUS/package.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5aac7a5cefe9..ad7c8ab4ed83 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5212,8 +5212,8 @@ let
-         mktplcRef = {
-           name = "csharp-ls";
-           publisher = "vytautassurvila";
--          version = "0.0.27";
--          hash = "sha256-kl6W1UQ36cNQNj3cOsMyZbxD6glaRm3W0Z1W+xuEcjs=";
-+          version = "0.0.28";
-+          hash = "sha256-gbYaZWPMmfCltPSr30aLglWMiYaRHZuDWp6CIW6caMI=";
-         };
-         meta = {
-           changelog = "https://github.com/vytautassurvila/vscode-csharp-ls/blob/master/CHANGELOG.md";
+Yeah I realise that, it's a weird unfree crypto wallet that isn't even regularly updated afaik, would be cool if we could just drop that wallet
