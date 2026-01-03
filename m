@@ -1,53 +1,84 @@
-From: "jim-ww" <jim-ww@users.noreply.github.com>
+From: "jim-ww" <jim.w2610@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retoswap: init at 1.2.2
-Date: Sat, 03 Jan 2026 18:54:05 +0000
-Message-ID: <476674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retoswap: init at 1.2.2
+Date: Sat, 03 Jan 2026 18:54:06 +0000
+Message-ID: <476674.patch.d2e0c572bed9@nixpkgs.nixlore.dev>
+In-Reply-To: <476674@nixpkgs.nixlore.dev>
+References: <476674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476674/commits/d2e0c572bed9dd1b350d12f000f76d6a07028ef6
 X-GitHub-Login: jim-ww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ pkgs/by-name/re/retoswap/package.nix | 59 ++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/re/retoswap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/476674
-base-commit: bb3cc9f51fca4f838d0b0aaa09e61899c89eabab
+diff --git a/pkgs/by-name/re/retoswap/package.nix b/pkgs/by-name/re/retoswap/package.nix
+new file mode 100644
+index 000000000000..18b50629e147
+--- /dev/null
++++ b/pkgs/by-name/re/retoswap/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  appimageTools,
++  fetchurl,
++}:
++let
++  version = "1.2.2";
++  releaseTag = "1.2.2-reto-app";
++
++  mkSrc = system: hash: {
++    url = "https://github.com/retoaccess1/haveno-reto/releases/download/${releaseTag}/haveno-v${version}-linux-${system}.AppImage";
++    hash = hash;
++  };
++
++  srcs = {
++    x86_64-linux = mkSrc "x86_64" "sha256-M+I7LRH5aBj4YxnUYOFEcRV2MeugF6A3uhGAJzqVj4o=";
++    aarch64-linux = mkSrc "aarch64" "sha256-at/ZMw1KeSLu8TBjaxoU5R9M6CnUGTuOZLHulHP6S3o=";
++  };
++
++  src = fetchurl srcs.${stdenv.hostPlatform.system};
++
++  icon = fetchurl {
++    url = "https://retoswap.com/images/webclip.png";
++    hash = "sha256-Lp0nNKL/0EwjUxa7+YeezOCMQ5AFUaISibMOs5FxziY=";
++  };
++in
++appimageTools.wrapType2 {
++  pname = "haveno-reto";
++  inherit version src;
++
++  extraInstallCommands = ''
++    mkdir -p $out/share/applications
++    mkdir -p $out/share/icons/hicolor/256x256/apps
++
++    cp ${icon} $out/share/icons/hicolor/256x256/apps/haveno-reto.png
++
++    cat > $out/share/applications/haveno-reto.desktop <<EOF
++    [Desktop Entry]
++    Type=Application
++    Name=RetoSwap
++    Exec=haveno-reto
++    Icon=haveno-reto
++    Categories=Finance;Network;
++    EOF
++  '';
++
++  meta = {
++    description = "P2P Monero decentralized exchange (DEX)";
++    homepage = "https://retoswap.com";
++    license = lib.licenses.agpl3Only;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    maintainers = [ ];
++  };
++}
