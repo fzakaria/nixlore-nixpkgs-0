@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pince: init at 0.4.5
-Date: Sat, 03 Jan 2026 22:31:29 +0000
-Message-ID: <475728.rc2659186749@nixpkgs.nixlore.dev>
-In-Reply-To: <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
-References: <475728@nixpkgs.nixlore.dev> <475728.patch.170a204e34cb@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 22:42:03 +0000
+Message-ID: <475728.rc2659191188@nixpkgs.nixlore.dev>
+In-Reply-To: <475728.rc2659186749@nixpkgs.nixlore.dev>
+References: <475728@nixpkgs.nixlore.dev> <475728.rc2659186749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2659186749
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475728#discussion_r2659191188
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-aCfqWNRNbxTw0EhZmqJXCO8WsO6DxjR4CzPOVnrUnvQ=";
 > +  };
 
-IMO we should try to build stuff from source. For an example, see my PR.
+The base `install.sh` upstream just uses the binary. It's faster and less likely to break. I'm gonna keep this unless someone else wants to chip in.
