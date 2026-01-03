@@ -1,25 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "redactedontop" <redactedontop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: fix cygwin build
-Date: Sat, 03 Jan 2026 18:50:27 +0000
-Message-ID: <476286.rc2659082484@nixpkgs.nixlore.dev>
-In-Reply-To: <476286.rc2659018694@nixpkgs.nixlore.dev>
-References: <476286@nixpkgs.nixlore.dev> <476286.rc2659018694@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hyprland: XDG_CURRENT_DESKTOP set to start-hyprland when starting with UWSM
+Date: Sat, 03 Jan 2026 18:54:54 +0000
+Message-ID: <476375.c3707276953@nixpkgs.nixlore.dev>
+In-Reply-To: <476375@nixpkgs.nixlore.dev>
+References: <476375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476286#discussion_r2659082484
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476375#issuecomment-3707276953
+X-GitHub-Login: redactedontop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
-> @@ -45,7 +45,10 @@ stdenv.mkDerivation rec {
->      "-DBUILD_SHARED_LIBS=ON"
->      "-DINSTALL_UTILS=ON"
->    ]
-> -  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ];
-> +  ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ]
-> +  ++ lib.optional (
-> +    stdenv.buildPlatform != stdenv.hostPlatform && stdenv.hostPlatform.isCygwin
-
-(I am looking into this)
+In uwsm 0.26, it works. The warning shows but atleast now display portals and everything else work fine (because the fallback portal is still Hyprland and it's added to the env var). But, we need to add a `DesktopNames` field to the auto-generated UWSM entry (set to hyprland) in order to fully fix the bug. Was blocked on uwsm 0.26 but that's merged soo...
