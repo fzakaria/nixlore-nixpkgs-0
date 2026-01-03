@@ -1,17 +1,15 @@
-From: "Kaydax" <Kaydax@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polymc: init at 8.2-unstable-2026-10-29
-Date: Fri, 02 Jan 2026 23:43:42 +0000
-Message-ID: <461881.c3706484009@nixpkgs.nixlore.dev>
-In-Reply-To: <461881@nixpkgs.nixlore.dev>
-References: <461881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-debug-tools: init at 0.2.10
+Date: Sat, 03 Jan 2026 16:07:07 +0000
+Message-ID: <461957.c3707160013@nixpkgs.nixlore.dev>
+In-Reply-To: <461957@nixpkgs.nixlore.dev>
+References: <461957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461881#issuecomment-3706484009
-X-GitHub-Login: Kaydax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461957#issuecomment-3707160013
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another good read as to why polymc should be allowed back in, check out: https://github.com/NixOS/SC-election-2025/issues/281
-
-Everyone here agrees PolyMC should have not been replaced by prism, and that it should be allowed back in as long as its maintained by a maintainer that does not violate the NixPKGs CoC.
+See also https://github.com/NixOS/nixpkgs/pull/436966, hopefully one of these can be merged...
