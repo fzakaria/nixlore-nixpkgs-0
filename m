@@ -1,22 +1,27 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoscope: use wrapGAppsHook3 instead of manual wrapping
-Date: Sat, 03 Jan 2026 09:39:31 +0000
-Message-ID: <476093.rc2658827315@nixpkgs.nixlore.dev>
-In-Reply-To: <476093.rc2658824618@nixpkgs.nixlore.dev>
-References: <476093@nixpkgs.nixlore.dev> <476093.rc2658824618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koodo-reader: fix build with higher nodejs and electron versions, 2.2.3 -> 2.2.4
+Date: Sat, 03 Jan 2026 11:51:58 +0000
+Message-ID: <476102.c3707002186@nixpkgs.nixlore.dev>
+In-Reply-To: <476102@nixpkgs.nixlore.dev>
+References: <476102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476093#discussion_r2658827315
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476102#issuecomment-3707002186
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/picoscope/package.nix b/pkgs/by-name/pi/picoscope/package.nix
-> @@ -57,6 +57,7 @@ stdenv.mkDerivation {
->    nativeBuildInputs = [
->      dpkg
->      makeWrapper
-> +    wrapGAppsHook3
+## `nixpkgs-review` result
 
-sry that i haven't checked it, i will update the commit later.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476102`
+Commit: `34c0180093214c7e89c76c6aea144bc26712fea8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koodo-reader
